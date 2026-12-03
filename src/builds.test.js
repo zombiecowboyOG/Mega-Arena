@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,Teams} from '@pkmn/sim';
-import {makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isMegaEquivalentItem,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove} from './roster.js';
+import {makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isMegaEquivalentItem,occupiesMegaSlot,megaBase,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove} from './roster.js';
 import {normalSpecies,buildCatalog,randomTeam} from './builds.js';
 
 const dex=Dex.mod('megaarena',makeMod(Dex));
@@ -11,17 +11,17 @@ test('catalog contains every released Mega and supports separate base and Mega s
  for(const m of [...customMegas,...officialMegas(Dex)]){
   const form=dex.species.get(m.name),p=byId.get(form.id);
   assert.ok(p?.mega,'Missing Mega preset: '+m.name);
-  assert.ok(p.curated,'Missing hand-tuned Mega set: '+m.name);
-  assert.equal(p.set.species,form.baseSpecies);
-  assert.ok(isMegaEquivalentItem(dex.items.get(p.set.item)));
+  if(customMegas.some(c=>c.name===m.name))assert.ok(p.curated,'Missing custom Mega preset: '+m.name);
+  assert.equal(p.set.species,megaBase(form));
+  assert.ok(occupiesMegaSlot(dex,p.set));
   assert.equal(p.megaAbility,form.abilities[0]);
-  assert.ok(byId.has(Dex.species.get(form.baseSpecies).id),'Missing regular preset: '+form.baseSpecies);
+  assert.ok(byId.has(Dex.species.get(megaBase(form)).id),'Missing regular preset: '+megaBase(form));
  }
  assert.equal(byId.get('jolteonmega').set.item,'Jolteonite');
  assert.notEqual(byId.get('jolteon').set.item,'Jolteonite');
  assert.equal(byId.get('golemmega').set.moves.includes('Head Smash'),true);
  assert.equal(byId.get('machampmega').set.moves.includes('Power-Up Punch'),false);
- assert.equal(byId.has('gengarmega'),false);
+ assert.equal(byId.has('gengarmega'),true);
 });
 test('regular final-stage catalog is broad; every preset is usable and has valid stats and moves',()=>{
  assert.ok(catalog.filter(p=>!p.mega).length>400,'Expected National Dex final-stage catalog');
@@ -44,7 +44,7 @@ test('random computer teams always contain exactly one Mega Stone and unique spe
  for(let size=1;size<=6;size++)for(let i=0;i<20;i++){
   const team=randomTeam(catalog,size);
   assert.equal(team.length,size);
-  assert.equal(team.filter(s=>isMegaEquivalentItem(dex.items.get(s.item))).length,1);
+  assert.equal(team.filter(s=>occupiesMegaSlot(dex,s)).length,1);
   assert.equal(new Set(team.map(s=>s.species)).size,size);
   for(const s of team)checkReleaseSet(Dex,dex,s);
   assert.ok(Teams.pack(team));
@@ -64,7 +64,7 @@ test('Mega roster and selectable builds follow National Dex order',()=>{
  assert.equal(roster[0].name,'Venusaur-Mega');
  assert.equal(roster[1].name,'Charizard-Mega-X');
  assert.equal(roster[2].name,'Charizard-Mega-Y');
- assert.equal(roster.at(-1).name,'Jolteon-Mega');
+ assert.ok(roster.some(m=>m.name==='Jolteon-Mega'));
  assert.ok(roster.every((m,i)=>!i||roster[i-1].num<=m.num));
  assert.ok(catalog.every((m,i)=>!i||catalog[i-1].num<=m.num));
  assert.deepEqual(catalog.filter(p=>p.mega).map(p=>p.label),roster.map(p=>p.name));
@@ -90,22 +90,22 @@ test('random player team preserves the chosen Mega and adds five distinct regula
   assert.equal(team.length,6);
   assert.equal(team[0].species,p.set.species);
   assert.equal(team[0].item,p.set.item);
-  assert.equal(team.filter(s=>isMegaEquivalentItem(dex.items.get(s.item))).length,1);
+  assert.equal(team.filter(s=>occupiesMegaSlot(dex,s)).length,1);
   assert.equal(new Set(team.map(s=>dex.species.get(s.species).baseSpecies)).size,6);
  }
  assert.throws(()=>randomTeam(catalog,6,Math.random,'jolteon'),/Choose an available Mega/);
 });
 
-test('Primal forms and orbs count as Mega equivalents but are unreleased in the current batch',()=>{
+test('Primal forms and orbs count as released Mega equivalents',()=>{
  for(const [base,orb] of [['Groudon','Red Orb'],['Kyogre','Blue Orb']]){
   const form=dex.species.get(base+'-Primal'),item=dex.items.get(orb);
   assert.ok(isPrimalEquivalent(form));
   assert.ok(isMegaEquivalentItem(item));
   assert.ok(!isOtherGimmickForm(form));
   assert.ok(!isOtherGimmickItem(item));
-  assert.ok(!byId.has(form.id));
+  assert.ok(byId.has(form.id));
   assert.ok(!isMegaEquivalentItem(dex.items.get(byId.get(idFor(base)).set.item)));
-  assert.throws(()=>checkReleaseSet(Dex,dex,{species:base,item:orb,moves:['Protect']}),/outside the current Mega playtest roster/);
+  assert.doesNotThrow(()=>checkReleaseSet(Dex,dex,{species:base,item:orb,moves:['Protect']}));
  }
 });
 function idFor(s){return s.toLowerCase().replace(/[^a-z0-9]/g,'')}
