@@ -1,1 +1,19 @@
-# Mega-Arena
+# Mega Arena — v0.1 source prototype
+
+Unofficial single-player browser battle sandbox using @pkmn/sim 0.11.0, a modular Pokémon Showdown engine. Static Gen V-style sprites, no move animations. The engine is separated from the interface for future multiplayer.
+
+## Start locally
+Install Node 22+, then run npm install, npm test, and npm run dev. For static hosting npm run build creates dist/. Set GitHub Pages source to GitHub Actions.
+
+## Scope and verification
+- Singles sandbox; import up to six Pokémon per side via Showdown team text; sample teams include Jolteon and Charizard.
+- Mega Jolteon: Kanto Layout 07, printed page 56: Electric, Electromorphosis, 65/70/85/140/110/155. Jolteonite is a provisional item name. Base sprite is a placeholder.
+- Official forms are supplied by the pinned simulator; coverage and engine behavior remain to be tested.
+- RandomPlayerAI is a baseline opponent. Doubles, multiplayer, original abilities, competitive legality, generated teams and advanced AI are not implemented.
+- Unit tests cover protocol helpers and roster construction only. Dependency installation, browser build, full battle integration and deployment remain unverified. This is not yet a finished playable release.
+
+## Next acceptance tests
+Install/build; verify custom Dex and format registration; test both Mega Evolutions, one Mega per side, moves, switching, ability activation, team saving, and mobile layout. Then import source-verified Kanto and Johto entries and test custom abilities.
+
+## Attribution
+Pokémon and sprites belong to their respective rights holders. Pokémon Showdown / @pkmn/sim are MIT-licensed; preserve upstream notices. Unofficial fan prototype, not affiliated with Pokémon or Showdown.

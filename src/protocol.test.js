@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCondition,sideOf,speciesOf,spriteURL,humanLine} from './protocol.js';import {customMegas,makeMod} from './roster.js';
+test('HP and status parsing',()=>{assert.deepEqual(parseCondition('125/271 par'),{hp:125,max:271,status:'par'});assert.equal(parseCondition('0 fnt').hp,0)});
+test('Showdown protocol',()=>{assert.equal(sideOf('p1a: Jolteon'),'p1');assert.equal(speciesOf('Charizard-Mega-X, L100'),'Charizard-Mega-X');assert.equal(humanLine('|move|p1a: Jolteon|Thunderbolt|p2a: Charizard'),'Jolteon used Thunderbolt!')});
+test('custom sprite fallback',()=>assert.match(spriteURL('Jolteon-Mega',true),/gen5-back\/jolteon.png$/));
+test('approved stats and mod construction',()=>{const m=customMegas[0];assert.equal(Object.values(m.stats).reduce((a,b)=>a+b,0),625);const mock={species:{get:()=>({exists:true,num:135,baseStats:{hp:65,atk:65,def:60,spa:110,spd:95,spe:130}})}};const mod=makeMod(mock);assert.equal(mod.Pokedex.jolteonmega.baseStats.def,85);assert.equal(mod.Items.jolteonite.megaStone,'Jolteon-Mega')});
