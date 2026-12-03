@@ -1,8 +1,9 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCondition,sideOf,speciesOf,spriteURL,humanLine,createBattleLog,displaySpecies} from './protocol.js';import {customMegas,makeMod} from './roster.js';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCondition,sideOf,speciesOf,spriteURL,humanLine,createBattleLog,displaySpecies} from './protocol.js';import {customMegas,makeMod,officialMegas,checkReleaseSet} from './roster.js';
+import {Dex} from '@pkmn/sim';
 test('HP and status parsing',()=>{assert.deepEqual(parseCondition('125/271 par'),{hp:125,max:271,status:'par'});assert.equal(parseCondition('0 fnt').hp,0)});
 test('Showdown protocol',()=>{assert.equal(sideOf('p1a: Jolteon'),'p1');assert.equal(speciesOf('Charizard-Mega-X, L100'),'Charizard-Mega-X');assert.equal(humanLine('|move|p1a: Jolteon|Thunderbolt|p2a: Charizard'),'Jolteon used Thunderbolt!')});
 test('custom sprite fallback',()=>assert.match(spriteURL('Jolteon-Mega',true),/gen5-back\/jolteon.png$/));
-test('approved stats and mod construction',()=>{const m=customMegas[0];assert.equal(Object.values(m.stats).reduce((a,b)=>a+b,0),625);const mock={species:{get:()=>({exists:true,num:135,baseStats:{hp:65,atk:65,def:60,spa:110,spd:95,spe:130}})}};const mod=makeMod(mock);assert.equal(mod.Pokedex.jolteonmega.baseStats.def,85);assert.equal(mod.Items.jolteonite.megaStone,'Jolteon-Mega')});
+test('approved stats and mod construction',()=>{const mod=makeMod(Dex);assert.equal(customMegas.length,21);assert.equal(mod.Pokedex.jolteonmega.baseStats.def,85);assert.equal(mod.Pokedex.golemmega.baseStats.def,160);assert.equal(mod.Pokedex.butterfreemega.abilities[0],'Magic Guard');assert.equal(mod.Pokedex.poliwrathmega.abilities[0],'Pure Power');assert.equal(mod.Abilities.fourarmed.name,'Four-Armed');});
 test('readable Mega Evolution and charge events',()=>{
  const log=createBattleLog();
  assert.equal(log.format('|switch|p1a: Jolteon|Jolteon, L100|271/271'),'Go! Jolteon!');

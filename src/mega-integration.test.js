@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
-import {makeMod} from './roster.js';
+import {makeMod,customMegas,officialMegas,checkReleaseSet} from './roster.js';
 
 test('custom and official Mega Evolution are available and resolve in the same battle',{timeout:15000},async()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex));
@@ -35,4 +35,11 @@ test('custom and official Mega Evolution are available and resolve in the same b
   assert.equal(b.side.pokemon[0].ability,'toughclaws');
   assert.ok(!a.active[0].canMegaEvo&&!a.active[0].canMegaEvoX&&!a.active[0].canMegaEvoY);
  }finally{await streams.omniscient.writeEnd()}
+});
+test('all released custom forms and official stones exist; later Mega Stones rejected',()=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex));
+ for(const m of customMegas){const s=dex.species.get(m.name);assert.ok(s.exists,m.name);assert.equal(s.abilities[0],m.ability);assert.deepEqual(s.baseStats,m.stats);assert.ok(dex.items.get(m.stone).exists,m.stone);assert.ok(dex.abilities.get(m.ability).exists,m.ability);}
+ for(const m of officialMegas(Dex)){assert.ok(m.num>=3&&m.num<=76);assert.ok(dex.species.get(m.name).exists);}
+ assert.throws(()=>checkReleaseSet(Dex,dex,{species:'Gengar',item:'Gengarite',moves:['Shadow Ball']}),/outside/);
+ assert.throws(()=>checkReleaseSet(Dex,dex,{species:'Machamp',moves:['Power-Up Punch']}),/removed/);
 });

@@ -1,7 +1,9 @@
 export function parseCondition(c=''){const [value,status='']=c.split(' ');const [hp,max]=value.split('/').map(Number);return {hp:Number.isFinite(hp)?hp:0,max:Number.isFinite(max)&&max>0?max:100,status};}
 export function sideOf(s=''){return s.slice(0,2)}
 export function speciesOf(s=''){return s.split(',')[0]}
-export function spriteURL(species,back=false){const key=species.toLowerCase().replace(/[^a-z0-9-]/g,'');const custom=key==='jolteon-mega'?'jolteon':key;return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+'/'+custom+'.png'}
+import {customMegas} from './roster.js';
+const customSpriteBases=new Map(customMegas.map(m=>[m.name.toLowerCase(),m.base.toLowerCase()]));
+export function spriteURL(species,back=false){const key=species.toLowerCase().replace(/[^a-z0-9-]/g,'');const custom=customSpriteBases.get(key)||key;return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+'/'+custom+'.png'}
 
 export function displaySpecies(value=''){
  return speciesOf(value).replace(/^(.*)-Mega(?:-([XY]))?$/i,(_,base,variant)=>'Mega '+base+(variant?' '+variant:''));
@@ -69,9 +71,14 @@ export function createBattleLog({dex}={}){
     const amount=delta===null?'':delta===0&&exactDelta>0?' less than 1%':' '+delta+'%';
     return who+(healing?' recovered':' lost')+amount+' HP'+(effectText?' from '+effectText:'')+'!';
    }
+   case '-block':return who+' was protected by '+effectName(b)+'!';
    case '-ability':return possessive(who)+' ability, '+resolve('abilities',b)+', activated!';
    case '-activate':{
     if(key==='electromorphosis')return possessive(who)+' Electromorphosis activated!';
+    if(key==='dreadpattern')return possessive(who)+' Dread Pattern prevented the Attack increase!';
+    if(key==='ironcurl')return possessive(who)+' Iron Curl reinforced its armor!';
+    if(key==='pounce')return possessive(who)+' Pounce boosted damage against the full-HP target!';
+    if(key==='neurotoxin')return possessive(who)+' Neurotoxin slowed the poisoned target!';
     if(key==='protect'||key==='detect'||key==='kingsshield'||key==='spikyshield'||key==='banefulbunker')return who+' protected itself!';
     if(key==='substitute')return possessive(who)+' substitute took the hit!';
     if(key==='confusion')return who+' is confused!';
@@ -123,7 +130,7 @@ export function createBattleLog({dex}={}){
    case 'faint':return who+' fainted!';
    case '-supereffective':return 'It was super effective!';
    case '-resisted':return 'It was not very effective.';
-   case '-immune':return 'It had no effect on '+who+'!';
+   case '-immune':return 'It had no effect on '+who+'!'+(effectText?' ('+effectText+')':'');
    case '-crit':return 'A critical hit!';
    case '-miss':return who+' missed!';
    case '-fail':return who+"'s action failed!";

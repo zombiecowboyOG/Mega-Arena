@@ -7,11 +7,14 @@ Unofficial single-player browser battle sandbox using @pkmn/sim 0.11.0, a modula
 ## Start locally
 Install Node 22+, then run npm install, npm test, and npm run dev. For static hosting npm run build creates dist/. Set GitHub Pages source to GitHub Actions.
 
+## Current playtest scope
+Venusaur through Golem (National Dex #003–076), plus Mega Jolteon. Later Mega Stones are rejected in team imports. Custom entries follow Kanto Layout 09; names of custom Mega Stones and the exact Spearhead move list are provisional. Custom abilities are implemented but require battle-specific playtesting. The sandbox does not enforce every official learnset restriction; added moves are documented and Power-Up Punch is prohibited for Machop's line.
+
 ## Scope and verification
 - Singles sandbox; import up to six Pokémon per side via Showdown team text; sample teams include Jolteon and Charizard.
 - Mega Jolteon: Kanto Layout 07, printed page 56: Electric, Electromorphosis, 65/70/85/140/110/155. Jolteonite is a provisional item name. Base sprite is a placeholder.
 - Official forms are supplied by the pinned simulator; coverage and engine behavior remain to be tested.
-- RandomPlayerAI is a baseline opponent. Doubles, multiplayer, original abilities, competitive legality, generated teams and advanced AI are not implemented.
+- RandomPlayerAI is a baseline opponent. Doubles, multiplayer, competitive legality, generated teams and advanced AI are not implemented.
 - Unit tests cover protocol helpers and roster construction only. Dependency installation, browser build, full battle integration and deployment remain unverified. This is not yet a finished playable release.
 
 ## Next acceptance tests

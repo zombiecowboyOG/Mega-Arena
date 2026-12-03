@@ -1,16 +1,375 @@
-// Source: Master Megas - Kanto Layout 07.pdf, Mega Jolteon entry.
-// Stone name is provisional; no added moves. Do not infer unpublished custom entries.
-export const customMegas = [{base:'Jolteon',name:'Jolteon-Mega',stone:'Jolteonite',types:['Electric'],ability:'Electromorphosis',stats:{hp:65,atk:70,def:85,spa:140,spd:110,spe:155},source:'Kanto Layout 07, printed page 56'}];
-export const id = s => String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+// Approved source: Master Megas - Kanto Layout 09.pdf, pages 1–28; Jolteon retained.
+// Mega Stone names are provisional. Custom species stats, abilities and moves are source-derived.
+import {makeCustomAbilities, makeCustomMoves} from './abilities.js';
+const entries=[
+ [
+  "Butterfree",
+  "Butterfrite",
+  "Bug/Psychic",
+  "Magic Guard",
+  [
+   60,
+   45,
+   65,
+   125,
+   90,
+   110
+  ],
+  5
+ ],
+ [
+  "Raticate",
+  "Raticatite",
+  "Normal/Dark",
+  "Strong Jaw",
+  [
+   55,
+   136,
+   85,
+   50,
+   85,
+   102
+  ],
+  8,
+  [
+   "Psychic Fangs",
+   "Fire Fang",
+   "Ice Fang",
+   "Thunder Fang",
+   "Jaw Lock"
+  ]
+ ],
+ [
+  "Fearow",
+  "Fearowite",
+  "Normal/Flying",
+  "Spearhead",
+  [
+   65,
+   120,
+   80,
+   61,
+   71,
+   145
+  ],
+  9
+ ],
+ [
+  "Arbok",
+  "Arbokite",
+  "Poison/Dark",
+  "Dread Pattern",
+  [
+   60,
+   135,
+   89,
+   55,
+   99,
+   110
+  ],
+  10
+ ],
+ [
+  "Sandslash",
+  "Sandslashite",
+  "Ground/Steel",
+  "Iron Curl",
+  [
+   75,
+   140,
+   150,
+   45,
+   85,
+   55
+  ],
+  11,
+  [
+   "Body Press"
+  ]
+ ],
+ [
+  "Nidoqueen",
+  "Nidoquenite",
+  "Poison/Ground",
+  "Friend Guard",
+  [
+   90,
+   112,
+   117,
+   100,
+   105,
+   81
+  ],
+  12
+ ],
+ [
+  "Nidoking",
+  "Nidokinite",
+  "Poison/Ground",
+  "Sheer Force",
+  [
+   81,
+   112,
+   92,
+   135,
+   85,
+   100
+  ],
+  13
+ ],
+ [
+  "Ninetales",
+  "Ninetalite",
+  "Fire/Ghost",
+  "Prankster",
+  [
+   73,
+   76,
+   95,
+   116,
+   125,
+   120
+  ],
+  14,
+  [
+   "Moonlight"
+  ]
+ ],
+ [
+  "Wigglytuff",
+  "Wigglytuffite",
+  "Normal/Fairy",
+  "Fluffy",
+  [
+   140,
+   85,
+   80,
+   115,
+   70,
+   45
+  ],
+  15,
+  [
+   "Recover"
+  ]
+ ],
+ [
+  "Vileplume",
+  "Vileplumite",
+  "Grass/Poison",
+  "Triage",
+  [
+   75,
+   90,
+   110,
+   140,
+   115,
+   60
+  ],
+  16
+ ],
+ [
+  "Parasect",
+  "Parasectite",
+  "Bug/Ghost",
+  "Dead Host",
+  [
+   60,
+   125,
+   115,
+   70,
+   105,
+   30
+  ],
+  17,
+  [
+   "Strength Sap",
+   "Poltergeist"
+  ]
+ ],
+ [
+  "Venomoth",
+  "Venomothite",
+  "Bug/Poison",
+  "Tinted Lens",
+  [
+   70,
+   70,
+   75,
+   125,
+   90,
+   120
+  ],
+  18
+ ],
+ [
+  "Dugtrio",
+  "Dugtrionite",
+  "Ground",
+  "Stakeout",
+  [
+   35,
+   135,
+   65,
+   50,
+   85,
+   155
+  ],
+  19
+ ],
+ [
+  "Persian",
+  "Persianite",
+  "Normal",
+  "Pounce",
+  [
+   65,
+   120,
+   70,
+   65,
+   80,
+   140
+  ],
+  20
+ ],
+ [
+  "Golduck",
+  "Golduckite",
+  "Water/Psychic",
+  "Psychic Surge",
+  [
+   80,
+   82,
+   93,
+   125,
+   100,
+   120
+  ],
+  21
+ ],
+ [
+  "Arcanine",
+  "Arcaninite",
+  "Fire",
+  "Guard Dog",
+  [
+   90,
+   145,
+   105,
+   100,
+   105,
+   110
+  ],
+  22
+ ],
+ [
+  "Poliwrath",
+  "Poliwrathite",
+  "Water/Fighting",
+  "Pure Power",
+  [
+   90,
+   85,
+   155,
+   70,
+   165,
+   45
+  ],
+  23
+ ],
+ [
+  "Machamp",
+  "Machampite",
+  "Fighting",
+  "Four-Armed",
+  [
+   90,
+   165,
+   105,
+   70,
+   105,
+   70
+  ],
+  25,
+  [],
+  [
+   "Power-Up Punch"
+  ]
+ ],
+ [
+  "Tentacruel",
+  "Tentacruelite",
+  "Water/Poison",
+  "Neurotoxin",
+  [
+   80,
+   80,
+   90,
+   105,
+   145,
+   115
+  ],
+  27
+ ],
+ [
+  "Golem",
+  "Golemite",
+  "Rock/Ground",
+  "Rock Head",
+  [
+   80,
+   145,
+   160,
+   65,
+   90,
+   55
+  ],
+  28,
+  [
+   "Head Smash"
+  ]
+ ],
+ [
+  "Jolteon",
+  "Jolteonite",
+  "Electric",
+  "Electromorphosis",
+  [
+   65,
+   70,
+   85,
+   140,
+   110,
+   155
+  ],
+  56
+ ]
+];
+export const customMegas=entries.map(([base,stone,type,ability,stats,page,addedMoves=[],removedMoves=[]])=>({base,name:base+'-Mega',stone,types:type.split('/'),ability,stats:Object.fromEntries(['hp','atk','def','spa','spd','spe'].map((key,i)=>[key,stats[i]])),addedMoves,removedMoves,source:'Kanto Layout '+(base==='Jolteon'?'07':'09')+', printed page '+page}));
+export const id=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+export const inRelease=s=>s?.num>=3&&s.num<=76||s?.id==='jolteonmega';
+export function officialMegas(Dex){return Dex.species.all().filter(s=>s.isMega&&s.num>=3&&s.num<=76);}
+export function allowedMega(Dex,s){return customMegas.some(m=>id(m.name)===s.id)||officialMegas(Dex).some(m=>m.id===s.id);}
 export function makeMod(Dex){
- const Pokedex={},Items={};
- const stoneUsesMap=typeof Dex.items?.get('Charizardite X').megaStone==='object';
- for(const m of customMegas){
-  const base=Dex.species.get(m.base), key=id(m.name);
+ const Pokedex={},Items={},Learnsets={};
+ const Abilities=makeCustomAbilities(Dex),Moves=makeCustomMoves(Dex);
+ const stoneUsesMap=typeof Dex.items.get('Charizardite X').megaStone==='object';
+ for(const [index,m] of customMegas.entries()){
+  const base=Dex.species.get(m.base),key=id(m.name);
   if(!base.exists||m.stats.hp!==base.baseStats.hp||Object.values(m.stats).reduce((a,b)=>a+b,0)!==Object.values(base.baseStats).reduce((a,b)=>a+b,0)+100)throw Error('Roster stat validation failed: '+m.name);
+  if(!Dex.abilities.get(m.ability).exists&&!Abilities[id(m.ability)])throw Error('Missing ability: '+m.ability);
   Pokedex[id(m.base)]={inherit:true,otherFormes:[...new Set([...(base.otherFormes||[]),m.name])],formeOrder:[...new Set([m.base,...(base.formeOrder||[]),m.name])]};
   Pokedex[key]={num:base.num,name:m.name,baseSpecies:m.base,forme:'Mega',types:m.types,baseStats:m.stats,abilities:{0:m.ability},heightm:base.heightm,weightkg:base.weightkg,color:base.color,eggGroups:base.eggGroups,requiredItem:m.stone,battleOnly:m.base,changesFrom:m.base};
-  Items[id(m.stone)]={name:m.stone,num:-1001,gen:9,megaStone:stoneUsesMap?{[m.base]:m.name}:m.name,megaEvolves:m.base,desc:'Allows '+m.base+' to Mega Evolve.',onTakeItem(item,pokemon,source){if(item.megaEvolves===pokemon.baseSpecies.baseSpecies||source&&item.megaEvolves===source.baseSpecies.baseSpecies)return false;return true;}};
+  Items[id(m.stone)]={name:m.stone,num:-1001-index,gen:9,megaStone:stoneUsesMap?{[m.base]:m.name}:m.name,megaEvolves:m.base,desc:'Allows '+m.base+' to Mega Evolve.',onTakeItem(item,pokemon,source){if(item.megaEvolves===pokemon.baseSpecies.baseSpecies||source&&item.megaEvolves===source.baseSpecies.baseSpecies)return false;return true;}};
+  if(m.addedMoves.length){const raw=Dex.data?.Learnsets?.[id(m.base)];if(raw?.learnset)Learnsets[id(m.base)]={...raw,learnset:{...raw.learnset,...Object.fromEntries(m.addedMoves.map(move=>[id(move),['9M']]))}};}
  }
- return {Scripts:{inherit:'gen9'},Pokedex,Items,Formats:[{name:'[Gen 9] Mega Arena',mod:'megaarena',gameType:'singles',ruleset:['NatDex Mod','Team Preview','Cancel Mod','Max Team Size = 6','Max Level = 100'],debug:true}]};
+ for(const name of ['machop','machoke','machamp']){const raw=Dex.data?.Learnsets?.[name];if(raw?.learnset){const learnset={...raw.learnset};delete learnset.poweruppunch;Learnsets[name]={...raw,learnset};}}
+ return {Scripts:{inherit:'gen9'},Pokedex,Items,Abilities,Moves,Learnsets,Formats:[{name:'[Gen 9] Mega Arena',mod:'megaarena',gameType:'singles',ruleset:['NatDex Mod','Team Preview','Cancel Mod','Max Team Size = 6','Max Level = 100'],debug:true}]};
+}
+export function checkReleaseSet(Dex,dex,set){
+ const species=dex.species.get(set.species),item=dex.items.get(set.item||'');
+ if(species.isMega)throw Error('Start with the base Pokémon and equip its Mega Stone.');
+ const targets=typeof item.megaStone==='string'?[item.megaStone]:Object.values(item.megaStone||{});
+ if(targets.length&&!targets.some(n=>allowedMega(Dex,dex.species.get(n))))throw Error(item.name+' is outside the current Mega playtest roster.');
+ if(['machop','machoke','machamp'].includes(species.id)&&set.moves.some(m=>id(m)==='poweruppunch'))throw Error('Power-Up Punch was removed from the Machop line.');
 }

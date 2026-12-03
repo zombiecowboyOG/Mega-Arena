@@ -1,0 +1,30 @@
+// Source: Kanto Layout 09 and approved ability clarifications.
+// Spearhead's exact move list is provisional pending playtest approval.
+export const spearheadMoves=new Set(['peck','drillpeck','pluck','beakblast','drillrun','horndrill','furyattack','furycutter','aerialace','powertrip','smartstrike'].filter(m=>!['furycutter','aerialace','powertrip','smartstrike'].includes(m)));
+const disruption=new Set(['flinch','confusion','attract','taunt','encore','torment','disable','healblock','throatchop','yawn']);
+const descriptions={
+ spearhead:'Beak- and drill-based moves always land critical hits.',
+ dreadpattern:'Lowers opposing Attack on entry; opposing Attack cannot be raised above neutral.',
+ ironcurl:'Using a contact move raises Defense by one stage after the attack, once per turn.',
+ deadhost:'Immune to major status and specified move disruption.',
+ pounce:'Attacks deal 50% more damage to targets at full HP.',
+ fourarmed:'Eligible single-target damaging moves strike twice; the second hit deals 25% damage.',
+ neurotoxin:'Poisoning an opponent lowers its Speed by two stages.'
+};
+export function makeCustomAbilities(Dex){
+ const parental=Dex.data.Abilities.parentalbond;
+ return {
+ spearhead:{name:'Spearhead',num:-101,desc:descriptions.spearhead,shortDesc:descriptions.spearhead,flags:{},onModifyMove(move){if(spearheadMoves.has(move.id))move.willCrit=true;}},
+ dreadpattern:{name:'Dread Pattern',num:-102,desc:descriptions.dreadpattern,shortDesc:descriptions.dreadpattern,flags:{},onStart(pokemon){this.add('-ability',pokemon,'Dread Pattern');for(const foe of pokemon.adjacentFoes())if(!foe.volatiles.substitute)this.boost({atk:-1},foe,pokemon);},onFoeTryBoost(boost,target){if(boost.atk>0){const cap=Math.max(0,-target.boosts.atk);if(boost.atk>cap){boost.atk=cap;this.add('-activate',this.effectState.target,'ability: Dread Pattern');}}}},
+ ironcurl:{name:'Iron Curl',num:-103,desc:descriptions.ironcurl,shortDesc:descriptions.ironcurl,flags:{},onAfterMoveSecondarySelf(pokemon,target,move){if(!move.flags?.contact||move.category==='Status'||this.effectState.lastTurn===this.turn)return;this.effectState.lastTurn=this.turn;this.add('-activate',pokemon,'ability: Iron Curl');this.boost({def:1},pokemon,pokemon);}},
+ deadhost:{name:'Dead Host',num:-104,desc:descriptions.deadhost,shortDesc:descriptions.deadhost,flags:{breakable:1},onSetStatus(status,target){if(status.id){this.add('-immune',target,'[from] ability: Dead Host');return false;}},onTryAddVolatile(status,target){if(disruption.has(status.id)){this.add('-block',target,'ability: Dead Host');return null;}},onUpdate(pokemon){if(pokemon.status){this.add('-activate',pokemon,'ability: Dead Host');pokemon.cureStatus();}for(const v of disruption)if(pokemon.volatiles[v])pokemon.removeVolatile(v);}},
+ pounce:{name:'Pounce',num:-105,desc:descriptions.pounce,shortDesc:descriptions.pounce,flags:{},onModifyDamage(damage,source,target,move){if(target.hp===target.maxhp){this.add('-activate',source,'ability: Pounce');return this.chainModify(1.5);}}},
+ fourarmed:{...parental,name:'Four-Armed',num:-106,desc:descriptions.fourarmed,shortDesc:descriptions.fourarmed},
+ neurotoxin:{name:'Neurotoxin',num:-107,desc:descriptions.neurotoxin,shortDesc:descriptions.neurotoxin,flags:{},onSourceAfterSetStatus(status,target,source){if(source&&target!==source&&!target.isAlly(source)&&['psn','tox'].includes(status.id)){this.add('-activate',source,'ability: Neurotoxin');this.boost({spe:-2},target,source);}}}
+ };
+}
+export function makeCustomMoves(Dex){
+ const raw=Dex.data.Moves.imprison;
+ const original=raw.condition;
+ return {imprison:{inherit:true,condition:{...original,onFoeDisableMove(pokemon){if(pokemon.hasAbility('deadhost'))return;return original.onFoeDisableMove.call(this,pokemon);},onFoeBeforeMove(attacker,defender,move){if(attacker.hasAbility('deadhost'))return;return original.onFoeBeforeMove.call(this,attacker,defender,move);}}}};
+}
