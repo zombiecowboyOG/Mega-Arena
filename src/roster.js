@@ -351,14 +351,18 @@ export const inRelease=s=>s?.num>=3&&s.num<=76||s?.id==='jolteonmega';
 export function isPrimalEquivalent(s){return ['kyogreprimal','groudonprimal'].includes(s?.id||id(s?.name||''));}
 export const primalTarget=item=>({redorb:'Groudon-Primal',blueorb:'Kyogre-Primal'}[item?.id]||null);
 export const isMegaEquivalentItem=item=>!!(item?.megaStone||primalTarget(item));
-export function officialMegas(Dex){return Dex.species.all().filter(s=>(s.isMega||isPrimalEquivalent(s))&&inRelease(s));}
+export const isMegaForm=s=>!!(s?.isMega||/(?:^|-)Mega(?:-[XYZ])?$/.test(s?.forme||''));
+export const megaBase=s=>typeof s.battleOnly==='string'?s.battleOnly:Array.isArray(s.battleOnly)?s.battleOnly[0]:s.baseSpecies;
+export const rayquazaMegaSet=set=>id(set.species)==='rayquaza'&&(set.moves||[]).some(m=>id(m)==='dragonascent');
+export const occupiesMegaSlot=(dex,set)=>isMegaEquivalentItem(dex.items.get(set.item||''))||rayquazaMegaSet(set);
+export function officialMegas(Dex){return Dex.species.all().filter(s=>s.num>0&&(isMegaForm(s)||isPrimalEquivalent(s))&&(!s.isNonstandard||['Past','Unobtainable','Future'].includes(s.isNonstandard)));}
 // Persistent regional and other ordinary forms remain valid. Generational gimmick forms do not.
 export function isOtherGimmickForm(species){
  if(isPrimalEquivalent(species))return false;
  return !!(species.isPrimal||species.isGigantamax||/(?:-gmax|-gigantamax|-dynamax|-primal|-ultra|-terastal|-stellar|-tera)$/i.test(species.name||''));
 }
 export function isOtherGimmickItem(item){
- if(primalTarget(item))return false;
+ if(isMegaEquivalentItem(item))return false;
  return !!(item.zMove||item.zMoveType||item.zMoveFrom||item.zMoveUser||item.onPrimal||item.primalOrb||['redorb','blueorb','ultranecroziumz'].includes(item.id)||/ Z$/.test(item.name||''));
 }
 export function isOtherGimmickMove(move){
@@ -366,7 +370,7 @@ export function isOtherGimmickMove(move){
 }
 export function releasedMegas(Dex,dex){
  const custom=customMegas.map(m=>({...m,num:dex.species.get(m.name).num,official:false}));
- const official=officialMegas(Dex).map(s=>({num:s.num,base:s.baseSpecies,name:s.name,stone:s.requiredItem||s.requiredItems?.[0],types:s.types,ability:s.abilities[0],stats:s.baseStats,addedMoves:[],removedMoves:[],source:'Official Mega Evolution',official:true}));
+ const official=officialMegas(Dex).map(s=>({num:s.num,base:megaBase(s),name:s.name,stone:s.requiredItem||s.requiredItems?.[0]||s.requiredMove,types:s.types,ability:s.abilities[0],stats:s.baseStats,addedMoves:[],removedMoves:[],source:'Official Mega Evolution',official:true}));
  return [...custom,...official].sort((a,b)=>a.num-b.num||a.name.localeCompare(b.name));
 }
 export function allowedMega(Dex,s){return customMegas.some(m=>id(m.name)===s.id)||officialMegas(Dex).some(m=>m.id===s.id);}
@@ -391,7 +395,7 @@ export function checkReleaseSet(Dex,dex,set){
  if(isOtherGimmickForm(species)||set.gigantamax)throw Error('Only Mega Evolution and Primal Reversion are enabled; this battle gimmick form is not allowed.');
  if(isOtherGimmickItem(item))throw Error(item.name+' is not allowed in Mega-only battles.');
  if((set.moves||[]).some(m=>isOtherGimmickMove(dex.moves.get(m))))throw Error('Z-Moves and Max Moves are not allowed in Mega-only battles.');
- if(species.isMega||isPrimalEquivalent(species))throw Error('Start with the base Pokémon and equip its Mega Stone or Primal Orb.');
+ if(isMegaForm(species)||isPrimalEquivalent(species))throw Error('Start with the base Pokémon and equip its Mega Stone or Primal Orb.');
  const targets=primalTarget(item)?[primalTarget(item)]:typeof item.megaStone==='string'?[item.megaStone]:Object.values(item.megaStone||{});
  if(targets.length&&!targets.some(n=>allowedMega(Dex,dex.species.get(n))))throw Error(item.name+' is outside the current Mega playtest roster.');
  if(primalTarget(item)&&id(dex.species.get(primalTarget(item)).baseSpecies)!==species.id)throw Error(item.name+' must be held by its corresponding Pokémon.');
