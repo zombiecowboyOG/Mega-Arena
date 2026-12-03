@@ -1,0 +1,70 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Dex,BattleStreams,Teams} from '@pkmn/sim';
+import {makeMod,customMegas} from './roster.js';
+const dex=Dex.mod('megaarena',makeMod(Dex));
+const mon=(species,item,ability,moves)=>({species,item,ability,moves,level:100,nature:'Serious'});
+const dummy=(moves=['Splash'],species='Avalugg',ability='Own Tempo')=>mon(species,'',ability,moves);
+async function scenario(base,moves,foe,exercise){
+ const m=customMegas.find(x=>x.base===base),original=Dex.species.get(base);
+ const own=mon(base,m.stone,original.abilities[0],moves);
+ if(base==='Arbok')own.ability='Shed Skin';
+ const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
+ async function request(s){for await(const chunk of s){for(const line of chunk.split('\n')){if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}}throw Error('No request');}
+ async function choose(a,b){await Promise.all([streams.p1.write(a),streams.p2.write(b)]);return Promise.all([request(streams.p1),request(streams.p2)]);}
+ try{
+  await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena',seed:[1,2,3,4]})+'\n>player p1 '+JSON.stringify({name:'Player',team:Teams.pack([own])})+'\n>player p2 '+JSON.stringify({name:'Computer',team:Teams.pack([foe])}));
+  let [a,b]=await Promise.all([request(streams.p1),request(streams.p2)]);
+  if(a.teamPreview&&b.teamPreview)await choose('team 1','team 1');
+  const battle=stream.battle;
+  await exercise({battle,choose,p:()=>battle.p1.active[0],q:()=>battle.p2.active[0],log:()=>battle.log.join('\n')});
+ }finally{await streams.omniscient.writeEnd();}
+}
+test('Spearhead guarantees a critical hit on Drill Peck', {timeout:10000},async()=>{
+ await scenario('Fearow',['Drill Peck'],dummy(),async({choose,log,p})=>{
+  await choose('move 1 mega','move 1');
+  assert.equal(p().ability,'spearhead');assert.match(log(),/\|-crit\|p2a:/);
+ });
+});
+test('Dread Pattern lowers Attack on Mega Evolution and caps subsequent boosts at neutral',{timeout:10000},async()=>{
+ await scenario('Arbok',['Splash'],dummy(['Swords Dance'],'Garchomp','Rough Skin'),async({choose,q,p})=>{
+  await choose('move 1 mega','move 1');assert.equal(p().ability,'dreadpattern');assert.ok(q().boosts.atk<=0);
+  await choose('move 1','move 1');assert.equal(q().boosts.atk,0);
+ });
+});
+test('Iron Curl boosts Defense after contact, not a noncontact attack',{timeout:10000},async()=>{
+ await scenario('Sandslash',['Iron Head','Earthquake'],dummy(['Splash'],'Shuckle','Sturdy'),async({choose,p})=>{
+  await choose('move 1 mega','move 1');assert.equal(p().boosts.def,1);
+  await choose('move 2','move 1');assert.equal(p().boosts.def,1);
+ });
+});
+test('Dead Host rejects poison and Taunt',{timeout:10000},async()=>{
+ await scenario('Parasect',['Splash'],dummy(['Toxic','Taunt'],'Gengar','Cursed Body'),async({choose,p})=>{
+  await choose('move 1 mega','move 1');assert.equal(p().status,'');
+  await choose('move 1','move 2');assert.ok(!p().volatiles.taunt);
+ });
+});
+test('Pounce activates on a full-HP target and does not activate again once damaged',{timeout:10000},async()=>{
+ await scenario('Persian',['Scratch'],dummy(),async({choose,log,q})=>{
+  await choose('move 1 mega','move 1');
+  assert.ok(q().hp<q().maxhp);assert.match(log(),/ability: Pounce/);
+  const count=()=>log().split('ability: Pounce').length;
+  const before=count();await choose('move 1','move 1');assert.equal(count(),before);
+ });
+});
+test('Four-Armed strikes twice with a single-target damaging move',{timeout:10000},async()=>{
+ await scenario('Machamp',['Ice Punch'],dummy(['Splash'],'Shuckle','Sturdy'),async({choose,log,p})=>{
+  await choose('move 1 mega','move 1');assert.equal(p().ability,'fourarmed');assert.match(log(),/\|-hitcount\|p2a:[^|]+\|2/);
+ });
+});
+test('Neurotoxin lowers Speed two stages on newly applied poison',{timeout:10000},async()=>{
+ await scenario('Tentacruel',['Toxic'],dummy(['Splash'],'Blissey','Natural Cure'),async({choose,q})=>{
+  await choose('move 1 mega','move 1');assert.equal(q().status,'tox');assert.equal(q().boosts.spe,-2);
+ });
+});
+test('Electromorphosis charges when hit and consumes charge on Electric attack',{timeout:10000},async()=>{
+ await scenario('Jolteon',['Growl','Thunderbolt'],dummy(['Tackle','Splash'],'Snorlax','Thick Fat'),async({choose,p})=>{
+  await choose('move 1 mega','move 1');assert.ok(p().volatiles.charge);
+  await choose('move 2','move 2');assert.ok(!p().volatiles.charge);
+ });
+});
