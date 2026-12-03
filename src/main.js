@@ -106,7 +106,7 @@ function battleTeam(key,side,watch,size=6){
  return randomTeam(catalog,size);
 }
 function chosen(){return catalog.find(p=>p.id===$('build-choice').value)}
-function updatePreview(){const p=chosen(),box=$('build-preview');box.replaceChildren();$('build-add').disabled=!p||currentTeam.length>=6;$('random-with-mega').disabled=!p?.mega;if(!p)return;const title=element('h3',displaySpecies(p.label));box.append(refButton('species',p.label,displaySpecies(p.label)),element('small',p.types.join(' / ')+' · '+(p.curated?'Curated competitive preset':'Suggested build from learnset')),describeSet(p.set,p.megaAbility))}
+function updatePreview(){const p=chosen(),box=$('build-preview');box.replaceChildren();$('build-add').disabled=!p||currentTeam.length>=6;$('random-with-mega').disabled=!p?.mega;if(!p)return;const title=element('h3',displaySpecies(p.label));box.append(refButton('species',p.label,displaySpecies(p.label)),element('small',p.types.join(' / ')+' · '+(p.source||'Arena build')),describeSet(p.set,p.megaAbility))}
 function updatePicker(){const query=id($('build-search').value),filter=$('build-filter').value,sel=$('build-choice'),prev=sel.value;sel.replaceChildren();for(const p of catalog){if(filter==='mega'&&!p.mega||filter==='normal'&&p.mega||query&&!id(displaySpecies(p.label)).includes(query)&&!id(p.base).includes(query))continue;const option=element('option',displaySpecies(p.label));option.value=p.id;sel.append(option)}if(Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;else if(sel.options.length)sel.selectedIndex=0;updatePreview()}
 function syncTeam(){const box=$('team-slots');box.replaceChildren();$('team-count').textContent='Your team ('+currentTeam.length+'/6)';for(let i=0;i<6;i++){const set=currentTeam[i],row=element('article');row.className='team-slot';if(!set){row.classList.add('empty-slot');row.append(element('span','Empty slot '+(i+1)));box.append(row);continue}const preset=catalog.find(p=>id(p.set.species)===id(set.species)&&id(p.set.item)===id(set.item));const h=element('div');h.className='slot-header';h.append(element('strong',displaySpecies(preset?.label||set.species)),button('Remove',()=>{currentTeam.splice(i,1);syncTeam()}));row.append(h,describeSet(set,preset?.megaAbility));box.append(row)}
  $('team1').value=currentTeam.length?Teams.export(currentTeam):'';updatePreview();
@@ -124,7 +124,7 @@ function renderDraft(){
  $('draft-status').textContent='Round '+(draftPicks.length+1)+' of 6 — select one Pokémon.';
  for(const p of draftChoices){
   const card=element('article');card.className='draft-card';const img=element('img');img.src=spriteURL(p.base);img.alt='';img.onerror=()=>img.hidden=true;
-  card.append(img,refButton('species',p.label,displaySpecies(p.label)),element('small',p.types.join(' / ')),describeSet(p.set),button('Choose '+p.label,()=>{draftPicks.push(p);draftChoices=draftOptions(dex,catalog,draftPicks);renderDraft()}));choices.append(card)
+  card.append(img,refButton('species',p.label,displaySpecies(p.label)),element('small',p.types.join(' / ')+' · '+(p.source||'Arena build')),describeSet(p.set),button('Choose '+p.label,()=>{draftPicks.push(p);draftChoices=draftOptions(dex,catalog,draftPicks);renderDraft()}));choices.append(card)
  }
 }
 function initDraft(){
