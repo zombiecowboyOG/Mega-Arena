@@ -33,7 +33,7 @@ test('Dread Pattern lowers Attack on Mega Evolution and caps subsequent boosts a
  });
 });
 test('Iron Curl boosts Defense after contact, not a noncontact attack',{timeout:10000},async()=>{
- await scenario('Sandslash',['Iron Head','Earthquake'],dummy(['Splash'],'Shuckle','Sturdy'),async({choose,p})=>{
+ await scenario('Sandslash',['Iron Head','Earthquake'],dummy(['Splash'],'Avalugg','Own Tempo'),async({choose,p})=>{
   await choose('move 1 mega','move 1');assert.equal(p().boosts.def,1);
   await choose('move 2','move 1');assert.equal(p().boosts.def,1);
  });
