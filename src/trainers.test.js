@@ -21,7 +21,7 @@ test('trainer teams have six competitive members and only their released ace get
  assert.equal(trainerAceMega(getTrainer('brock'),catalog),'5:golemmega');
  assert.equal(trainerAceMega(getTrainer('blue'),catalog),'5:charizardmegay');
  assert.equal(trainerAceMega(getTrainer('red'),catalog),'none');
- assert.equal(trainerAceMega(getTrainer('misty'),catalog),'none');
+ assert.equal(trainerAceMega(getTrainer('misty'),catalog),catalog.some(p=>p.id==='starmiemega')?'5:starmiemega':'none');
 });
 test('human trainer selection can use any released team member and exactly one stone',()=>{
  for(const t of trainers)for(const x of trainerMegaOptions(t,catalog)){
