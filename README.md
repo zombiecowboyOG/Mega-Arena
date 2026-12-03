@@ -25,3 +25,6 @@ Pokémon and sprites belong to their respective rights holders. Pokémon Showdow
 
 ## v0.3
 Mega Evolution and Primal Reversion only: Terastal and Dynamax clauses apply, and team imports reject Z-Crystals, Gigantamax flags/forms, and other gimmick moves/forms. Primal Groudon and Primal Kyogre count as Mega equivalents, with their Red Orb and Blue Orb subject to the same staged release restrictions. Neither is selectable until the Hoenn release. Regular regional forms remain available. The Mega roster and team picker are sorted by National Dex number. Select any released Mega build and use Random team with this Mega to replace your team with the chosen Mega and five random regular final-stage species.
+
+## v0.4
+Battle settings include Easy (random legal moves), Normal (type-aware move scoring with some randomness), and Hard (heuristic move selection, switching, setup, recovery and hazards). AI is not a full competitive search engine. Fast, Normal and Slow presentation speeds pace battle messages without changing engine outcomes. The arena message panel displays one event at a time; new choices are held until playback finishes.
