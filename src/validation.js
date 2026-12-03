@@ -1,4 +1,4 @@
-import {id,checkReleaseSet,isMegaEquivalentItem} from './roster.js';
+import {id,checkReleaseSet,isMegaEquivalentItem,occupiesMegaSlot,megaBase} from './roster.js';
 import {poolFor,moveId} from './builds.js';
 const stats=['hp','atk','def','spa','spd','spe'];
 export function validateTeam(Dex,dex,sets){
@@ -14,10 +14,10 @@ export function validateTeam(Dex,dex,sets){
   try{checkReleaseSet(Dex,dex,s)}catch(e){fail(e.message)}
   if(s.item&&!item.exists)fail('Unknown held item: '+s.item);
   if(item.exists&&item.isNonstandard&&!['Past','Unobtainable'].includes(item.isNonstandard)&&!isMegaEquivalentItem(item))fail('Unavailable held item.');
+  if(occupiesMegaSlot(dex,s))megaCount++;
   if(isMegaEquivalentItem(item)){
-   megaCount++;
    const targets=typeof item.megaStone==='string'?[item.megaStone]:Object.values(item.megaStone||{});
-   if(targets.length&&!targets.some(n=>id(dex.species.get(n).baseSpecies)===base.id))fail(item.name+' does not match this Pokémon.');
+   if(targets.length&&!targets.some(n=>id(megaBase(dex.species.get(n)))===base.id||Array.isArray(dex.species.get(n).battleOnly)&&dex.species.get(n).battleOnly.some(x=>id(x)===base.id)))fail(item.name+' does not match this Pokémon.');
   }
   if(base.requiredItems?.length&&!base.requiredItems.some(n=>id(n)===id(s.item)))fail('Requires '+base.requiredItems.join(' or ')+'.');
   else if(base.requiredItem&&id(base.requiredItem)!==id(s.item))fail('Requires '+base.requiredItem+'.');
@@ -39,7 +39,7 @@ export function validateTeam(Dex,dex,sets){
    if(item.id==='assaultvest'&&m.category==='Status')fail('Assault Vest prevents '+name+'.');
   }
  }
- if(megaCount>1)issues.push('Only one Mega Stone or Primal Orb per team.');
+ if(megaCount>1)issues.push('Only one Mega Stone, Primal Orb, or Mega-capable Rayquaza per team.');
  return issues;
 }
 export function requireValidTeam(Dex,dex,sets){
