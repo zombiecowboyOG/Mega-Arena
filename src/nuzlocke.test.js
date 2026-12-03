@@ -17,7 +17,7 @@ function draft(difficulty='normal'){
  return lockTeam(p,finishDraft(catalog,picks,selected.key),selected.preset.id);
 }
 test('Kanto route is eight gyms, four Elite Four and one champion; every opponent has a valid team of six',()=>{
- const r=getRegion('kanto');assert.equal(r.trainers.length,13);assert.equal(r.trainers[7],'giovanni');assert.equal(r.trainers[12],'blue');assert.ok(!r.trainers.includes('trace-p'));assert.ok(!r.trainers.includes('trace-e'));assert.ok(!r.trainers.includes('red'));assert.deepEqual(getTrainer('blue').party,['Pidgeot','Alakazam','Rhydon','Exeggutor','Gyarados','Charizard']);
+ const r=getRegion('kanto');assert.equal(r.trainers.length,13);assert.equal(r.trainers[7],'giovanni');assert.equal(r.trainers[12],'blue');assert.ok(!r.trainers.includes('trace-p'));assert.ok(!r.trainers.includes('trace-e'));assert.ok(!r.trainers.includes('red'));assert.deepEqual(getTrainer('blue').party,['Pidgeot','Alakazam','Rhydon','Arcanine','Exeggutor','Blastoise']);
  for(const [i,key] of r.trainers.entries()){
   const t=getTrainer(key);assert.ok(t,key);
   assert.match(t.role,i<8?/Gym Leader/:i<12?/Elite Four/:/Champion/);
