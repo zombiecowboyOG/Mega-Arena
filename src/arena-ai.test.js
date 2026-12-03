@@ -45,3 +45,16 @@ test('stopped playback does not emit stale events or requests',async()=>{
  alive=false;release();await Promise.resolve();await Promise.resolve();
  assert.equal(seen.length,1);
 });
+
+test('AI accounts for known defensive abilities, weather and terrain',()=>{
+ const form=dex.species.get('Jolteon-Mega'),move=dex.moves.get('Thunderbolt');
+ const foe={types:['Water'],baseStats:{def:85,spd:85},hp:1,grounded:true};
+ const normal=scoreMove(dex,move,form,foe,{difficulty:'hard'});
+ assert.ok(scoreMove(dex,move,form,{...foe,ability:'Volt Absorb'},{difficulty:'hard'})<0);
+ assert.ok(scoreMove(dex,move,form,foe,{difficulty:'hard',ability:'Electromorphosis',charged:true})>normal);
+ assert.ok(scoreMove(dex,move,form,foe,{difficulty:'hard',terrain:'electricterrain',grounded:true})>normal);
+ const fire=dex.moves.get('Flamethrower'),target={...foe,types:['Grass']};
+ assert.ok(scoreMove(dex,fire,form,target,{weather:'sunnyday'})>scoreMove(dex,fire,form,target,{weather:'raindance'}));
+ assert.ok(scoreMove(dex,dex.moves.get('Quick Attack'),form,foe,{terrain:'psychicterrain'})<0);
+ assert.ok(scoreMove(dex,dex.moves.get('Toxic'),form,{...foe,ability:'Dead Host'},{difficulty:'hard'})<0);
+});
