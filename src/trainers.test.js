@@ -2,22 +2,23 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {makeMod,id,checkReleaseSet,isMegaEquivalentItem} from './roster.js';
-import {buildCatalog} from './builds.js';
+import {buildCatalog,trainerPreset} from './builds.js';
 import {trainers,getTrainer,trainerMegaOptions,trainerAceMega,makeTrainerTeam} from './trainers.js';
 import {ArenaAI} from './arena-ai.js';
 const dex=Dex.mod('megaarena',makeMod(Dex));
 const catalog=buildCatalog(Dex,dex);
-test('trainer teams preserve source species and automatically equip only their released ace',()=>{
+test('trainer teams have six competitive members and only their released ace gets a Mega',()=>{
  for(const t of trainers){
   const team=makeTrainerTeam(Dex,dex,catalog,t);
-  assert.deepEqual(team.map(s=>id(s.species)),t.party.map(id),t.name);
+  assert.equal(team.length,6,t.name);assert.equal(new Set(team.map(s=>id(s.species))).size,6,t.name);assert.deepEqual(team.map(s=>id(s.species)),t.party.map(id),t.name);assert.ok(t.party.includes(t.ace),t.name);
+  for(const species of t.party)assert.ok(trainerPreset(Dex,dex,catalog,species).curated,t.name+' '+species+' needs a tailored set');
   const holding=team.filter(s=>isMegaEquivalentItem(dex.items.get(s.item)));
   assert.equal(holding.length,trainerAceMega(t,catalog)==='none'?0:1,t.name);
   if(holding.length)assert.equal(id(holding[0].species),id(t.ace),t.name);
-  for(const s of team){checkReleaseSet(Dex,dex,s);assert.ok(s.moves.length&&s.moves.every(m=>dex.moves.get(m).exists),t.name+' '+s.species);assert.ok(dex.abilities.get(s.ability).exists);assert.ok(dex.items.get(s.item).exists);}
+  for(const s of team){checkReleaseSet(Dex,dex,s);assert.equal(s.moves.length,4,t.name+' '+s.species);assert.ok(s.moves.every(m=>dex.moves.get(m).exists),t.name+' '+s.species);assert.equal(Object.values(s.evs).reduce((a,b)=>a+b,0),508,t.name+' EVs');assert.ok(s.nature);assert.ok(dex.abilities.get(s.ability).exists);assert.ok(dex.items.get(s.item).exists);}
   assert.ok(Teams.pack(team));
  }
- assert.equal(trainerAceMega(getTrainer('brock'),catalog),'4:golemmega');
+ assert.equal(trainerAceMega(getTrainer('brock'),catalog),'5:golemmega');
  assert.equal(trainerAceMega(getTrainer('blue'),catalog),'5:charizardmegay');
  assert.equal(trainerAceMega(getTrainer('red'),catalog),'none');
  assert.equal(trainerAceMega(getTrainer('misty'),catalog),'none');
