@@ -11,9 +11,9 @@ const EV={
 };
 const validSpecies=s=>s.exists&&s.num>0&&!s.isMega&&!isPrimalEquivalent(s)&&!isOtherGimmickForm(s)&&!s.battleOnly&&(!s.isNonstandard||s.isNonstandard==='Past')&&(!s.evos||!s.evos.length);
 export function normalSpecies(Dex){return Dex.species.all().filter(validSpecies).sort((a,b)=>a.num-b.num||a.name.localeCompare(b.name));}
-const moveId=name=>id(name).startsWith('hiddenpower')?'hiddenpower':id(name);
+export const moveId=name=>id(name).startsWith('hiddenpower')?'hiddenpower':id(name);
 const additions=base=>customMegas.find(m=>id(m.base)===base.id)?.addedMoves||[];
-function poolFor(Dex,base){
+export function poolFor(Dex,base){
  let pool;
  try{pool=Dex.species.getMovePool(base.id,true)}catch{}
  if(!pool?.size){
