@@ -1,0 +1,91 @@
+// Hand-tuned competitive singles presets for current Mega batch and selected common regulars.
+// Other final-stage forms get a learnset-based suggested set, not a proven metagame-optimal set.
+import {customMegas,officialMegas,id} from './roster.js';
+const rows=[["Venusaur","Chlorophyll","Life Orb","Timid","special","Giga Drain|Sludge Bomb|Earth Power|Growth"],["Venusaur-Mega","Chlorophyll","","Bold","physicalwall","Giga Drain|Sludge Bomb|Synthesis|Leech Seed"],["Charizard","Solar Power","Heavy-Duty Boots","Timid","special","Fire Blast|Hurricane|Focus Blast|Roost"],["Charizard-Mega-X","Blaze","","Jolly","physical","Dragon Dance|Flare Blitz|Dragon Claw|Earthquake"],["Charizard-Mega-Y","Blaze","","Timid","special","Fire Blast|Solar Beam|Focus Blast|Roost"],["Blastoise","Torrent","White Herb","Modest","special","Shell Smash|Hydro Pump|Ice Beam|Dark Pulse"],["Blastoise-Mega","Torrent","","Modest","special","Shell Smash|Water Pulse|Dark Pulse|Aura Sphere"],["Butterfree","Compound Eyes","Focus Sash","Timid","special","Sleep Powder|Quiver Dance|Hurricane|Bug Buzz"],["Butterfree-Mega","Compound Eyes","","Timid","special","Quiver Dance|Bug Buzz|Psychic|Sleep Powder"],["Beedrill","Swarm","Choice Band","Jolly","physical","U-turn|Poison Jab|Drill Run|Knock Off"],["Beedrill-Mega","Swarm","","Jolly","physical","U-turn|Poison Jab|Drill Run|Knock Off"],["Pidgeot","Tangled Feet","Heavy-Duty Boots","Jolly","physical","Brave Bird|U-turn|Quick Attack|Roost"],["Pidgeot-Mega","Tangled Feet","","Timid","special","Hurricane|Heat Wave|U-turn|Roost"],["Raticate","Guts","Flame Orb","Jolly","physical","Facade|Sucker Punch|Crunch|Protect"],["Raticate-Mega","Guts","","Jolly","physical","Crunch|Psychic Fangs|Fire Fang|Ice Fang"],["Fearow","Sniper","Choice Band","Jolly","physical","Brave Bird|Drill Run|U-turn|Double-Edge"],["Fearow-Mega","Sniper","","Jolly","physical","Drill Peck|Drill Run|U-turn|Quick Attack"],["Arbok","Intimidate","Black Sludge","Jolly","physical","Coil|Gunk Shot|Earthquake|Sucker Punch"],["Arbok-Mega","Intimidate","","Jolly","physical","Coil|Gunk Shot|Crunch|Earthquake"],["Raichu","Lightning Rod","Life Orb","Timid","special","Nasty Plot|Thunderbolt|Focus Blast|Grass Knot"],["Raichu-Mega-X","Lightning Rod","","Jolly","physical","Volt Tackle|Knock Off|Brick Break|Fake Out"],["Raichu-Mega-Y","Lightning Rod","","Timid","special","Thunder|Focus Blast|Nasty Plot|Grass Knot"],["Sandslash","Sand Rush","Life Orb","Jolly","physical","Swords Dance|Earthquake|Stone Edge|Knock Off"],["Sandslash-Mega","Sand Rush","","Impish","physicalwall","Earthquake|Body Press|Rapid Spin|Stealth Rock"],["Nidoqueen","Sheer Force","Life Orb","Modest","bulkySpecial","Earth Power|Sludge Wave|Ice Beam|Stealth Rock"],["Nidoqueen-Mega","Sheer Force","","Bold","physicalwall","Earth Power|Sludge Wave|Stealth Rock|Toxic Spikes"],["Nidoking","Sheer Force","Life Orb","Timid","special","Earth Power|Sludge Wave|Ice Beam|Flamethrower"],["Nidoking-Mega","Sheer Force","","Timid","special","Earth Power|Sludge Wave|Ice Beam|Flamethrower"],["Clefable","Magic Guard","Leftovers","Bold","physicalwall","Moonblast|Soft-Boiled|Calm Mind|Flamethrower"],["Clefable-Mega","Magic Guard","","Bold","physicalwall","Moonblast|Moonlight|Calm Mind|Flamethrower"],["Ninetales","Drought","Heat Rock","Timid","special","Flamethrower|Solar Beam|Will-O-Wisp|Encore"],["Ninetales-Mega","Drought","","Timid","special","Flamethrower|Hex|Will-O-Wisp|Moonlight"],["Wigglytuff","Competitive","Leftovers","Modest","bulkySpecial","Hyper Voice|Dazzling Gleam|Flamethrower|Stealth Rock"],["Wigglytuff-Mega","Competitive","","Bold","physicalwall","Hyper Voice|Dazzling Gleam|Recover|Flamethrower"],["Vileplume","Effect Spore","Black Sludge","Bold","physicalwall","Giga Drain|Sludge Bomb|Strength Sap|Sleep Powder"],["Vileplume-Mega","Effect Spore","","Modest","bulkySpecial","Giga Drain|Sludge Bomb|Strength Sap|Growth"],["Parasect","Dry Skin","Leftovers","Careful","specialwall","Spore|Leech Seed|Knock Off|X-Scissor"],["Parasect-Mega","Dry Skin","","Brave","bulkyPhysical","Spore|Poltergeist|Leech Life|Strength Sap"],["Venomoth","Tinted Lens","Focus Sash","Timid","special","Quiver Dance|Sleep Powder|Bug Buzz|Sludge Bomb"],["Venomoth-Mega","Tinted Lens","","Timid","special","Quiver Dance|Sleep Powder|Bug Buzz|Sludge Bomb"],["Dugtrio","Arena Trap","Focus Sash","Jolly","physical","Earthquake|Stone Edge|Reversal|Stealth Rock"],["Dugtrio-Mega","Arena Trap","","Jolly","physical","Earthquake|Stone Edge|Sucker Punch|Memento"],["Persian","Technician","Life Orb","Jolly","physical","Fake Out|Double-Edge|Knock Off|U-turn"],["Persian-Mega","Technician","","Jolly","physical","Double-Edge|Knock Off|U-turn|Fake Out"],["Golduck","Swift Swim","Life Orb","Modest","special","Hydro Pump|Ice Beam|Focus Blast|Psychic"],["Golduck-Mega","Cloud Nine","","Timid","special","Surf|Psychic|Ice Beam|Calm Mind"],["Arcanine","Intimidate","Heavy-Duty Boots","Impish","physicalwall","Flare Blitz|Extreme Speed|Will-O-Wisp|Morning Sun"],["Arcanine-Mega","Intimidate","","Jolly","physical","Flare Blitz|Extreme Speed|Wild Charge|Morning Sun"],["Poliwrath","Swift Swim","Life Orb","Adamant","physical","Liquidation|Close Combat|Ice Punch|Bulk Up"],["Poliwrath-Mega","Water Absorb","","Careful","specialwall","Drain Punch|Liquidation|Bulk Up|Rest"],["Alakazam","Magic Guard","Focus Sash","Timid","special","Psychic|Focus Blast|Shadow Ball|Nasty Plot"],["Alakazam-Mega","Magic Guard","","Timid","special","Psychic|Focus Blast|Shadow Ball|Nasty Plot"],["Machamp","Guts","Flame Orb","Adamant","bulkyPhysical","Close Combat|Facade|Knock Off|Bullet Punch"],["Machamp-Mega","Guts","","Adamant","bulkyPhysical","Drain Punch|Knock Off|Ice Punch|Bullet Punch"],["Victreebel","Chlorophyll","Life Orb","Modest","special","Growth|Giga Drain|Sludge Bomb|Weather Ball"],["Victreebel-Mega","Chlorophyll","","Modest","bulkySpecial","Giga Drain|Sludge Bomb|Sleep Powder|Knock Off"],["Tentacruel","Liquid Ooze","Black Sludge","Timid","fastSupport","Scald|Rapid Spin|Knock Off|Toxic Spikes"],["Tentacruel-Mega","Liquid Ooze","","Timid","fastSupport","Scald|Sludge Bomb|Rapid Spin|Toxic"],["Golem","Sturdy","Custap Berry","Adamant","bulkyPhysical","Earthquake|Stone Edge|Stealth Rock|Explosion"],["Golem-Mega","Sturdy","","Adamant","bulkyPhysical","Head Smash|Earthquake|Heavy Slam|Stealth Rock"],["Jolteon","Volt Absorb","Choice Specs","Timid","special","Thunderbolt|Volt Switch|Shadow Ball|Hidden Power Ice"],["Jolteon-Mega","Volt Absorb","","Timid","special","Thunderbolt|Volt Switch|Shadow Ball|Substitute"],["Ditto","Imposter","Choice Scarf","Relaxed","physicalwall","Transform"],["Unown","Levitate","Choice Specs","Modest","special","Hidden Power Psychic"],["Smeargle","Own Tempo","Focus Sash","Jolly","fastSupport","Spore|Sticky Web|Stealth Rock|Memento"],["Slaking","Truant","Choice Band","Adamant","physical","Double-Edge|Earthquake|Knock Off|Sucker Punch"],["Regigigas","Slow Start","Leftovers","Careful","specialwall","Body Slam|Knock Off|Protect|Thunder Wave"],["Shedinja","Wonder Guard","Heavy-Duty Boots","Adamant","physical","Shadow Sneak|Poltergeist|Will-O-Wisp|Protect"],["Wobbuffet","Shadow Tag","Leftovers","Bold","physicalwall","Counter|Mirror Coat|Encore|Destiny Bond"],["Toxapex","Regenerator","Black Sludge","Bold","physicalwall","Recover|Scald|Haze|Toxic Spikes"],["Landorus-Therian","Intimidate","Rocky Helmet","Impish","physicalwall","Earthquake|U-turn|Stealth Rock|Knock Off"],["Garchomp","Rough Skin","Rocky Helmet","Jolly","physical","Earthquake|Scale Shot|Swords Dance|Fire Fang"],["Dragonite","Multiscale","Heavy-Duty Boots","Adamant","physical","Dragon Dance|Extreme Speed|Earthquake|Ice Spinner"],["Kingambit","Supreme Overlord","Black Glasses","Adamant","bulkyPhysical","Swords Dance|Kowtow Cleave|Sucker Punch|Iron Head"],["Gholdengo","Good as Gold","Choice Scarf","Timid","special","Make It Rain|Shadow Ball|Focus Blast|Trick"],["Great Tusk","Protosynthesis","Heavy-Duty Boots","Jolly","physical","Headlong Rush|Close Combat|Rapid Spin|Ice Spinner"],["Corviknight","Pressure","Leftovers","Impish","physicalwall","Roost|U-turn|Defog|Body Press"],["Rotom-Wash","Levitate","Leftovers","Bold","physicalwall","Hydro Pump|Volt Switch|Will-O-Wisp|Pain Split"]];
+const curated=new Map(rows.map(r=>[id(r[0]),r]));
+const EV={
+ physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
+ bulkyPhysical:{hp:252,atk:252,spd:4},bulkySpecial:{hp:252,spa:252,spd:4},
+ physicalwall:{hp:252,def:252,spd:4},specialwall:{hp:252,spd:252,def:4},fastSupport:{hp:252,spe:252,def:4}
+};
+const validSpecies=s=>s.exists&&s.num>0&&!s.isMega&&!s.isPrimal&&!s.battleOnly&&!s.isGigantamax&&(!s.isNonstandard||s.isNonstandard==='Past')&&(!s.evos||!s.evos.length);
+export function normalSpecies(Dex){return Dex.species.all().filter(validSpecies).sort((a,b)=>a.num-b.num||a.name.localeCompare(b.name));}
+const moveId=name=>id(name).startsWith('hiddenpower')?'hiddenpower':id(name);
+const additions=base=>customMegas.find(m=>id(m.base)===base.id)?.addedMoves||[];
+function poolFor(Dex,base){
+ let pool;
+ try{pool=Dex.species.getMovePool(base.id,true)}catch{}
+ if(!pool?.size){
+  pool=new Set();let s=base;const seen=new Set();
+  while(s?.exists&&!seen.has(s.id)){
+   seen.add(s.id);const data=Dex.data?.Learnsets?.[s.id]?.learnset||{};
+   for(const k of Object.keys(data))pool.add(k);
+   s=s.prevo?Dex.species.get(s.prevo):s.baseSpecies!==s.name?Dex.species.get(s.baseSpecies):null;
+  }
+ }
+ for(const m of additions(base))pool.add(id(m));
+ if(['machop','machoke','machamp'].includes(base.id))pool.delete('poweruppunch');
+ if(base.id==='smeargle')for(const m of ['spore','stickyweb','stealthrock','memento'])pool.add(m);
+ return pool;
+}
+const recovery=['recover','roost','softboiled','slackoff','shoreup','strengthsap','milkdrink','synthesis','moonlight','morningsun','healorder','wish','rest'];
+const utility=['stealthrock','spikes','toxicspikes','stickyweb','rapidspin','defog','knockoff','uturn','voltswitch','flipturn','partingshot','willowisp','thunderwave','toxic','haze','encore','taunt','leechseed','spore','sleeppowder'];
+const setupPhys=['dragondance','swordsdance','bulkup','coil','shellsmash','bellydrum','curse'];
+const setupSpec=['quiverdance','nastyplot','calmmind','shellsmash','tailglow','geomancy'];
+const banned=new Set(['struggle','chatter','revivalblessing','metronome','assist','copycat','mimic','mirror move','sketch','celebrate','holdhands','splash','happyhour','bestow','transform','selfdestruct','explosion','mistyexplosion','finalgambit','healingwish','lunardance','memento','teleport','bide','naturalgift','fling','lastresort','belch','snore','sleeptalk','dream eater','synchronoise','present','spitup','swallow','stockpile','recycle','counter','mirrorcoat','metalburst']);
+const supportAbilities=['Regenerator','Magic Guard','Unaware','Poison Heal','Magic Bounce','Intimidate','Prankster','Multiscale','Natural Cure','Rough Skin','Iron Barbs','Levitate','Water Absorb','Volt Absorb','Flash Fire','Thick Fat','Filter','Sturdy','Competitive','Defiant','Sheer Force','Adaptability','Technician','Huge Power','Pure Power','Guts','Tough Claws','Speed Boost','Moxie','Tinted Lens','Sharpness','Strong Jaw','Protean','Libero','Contrary','Reckless','Scrappy','Skill Link','Infiltrator'];
+function pickAbility(base){const names=Object.values(base.abilities||{}).filter(Boolean);return supportAbilities.find(a=>names.includes(a))||names[0]||'';}
+function rankMove(m,s,category){let power=m.basePower||(['lowkick','grassknot','electroball','gyroball','heavy slam','heavyslam','heatcrash','eruption','waterspout','foulplay','bodypress','storedpower'].includes(m.id)?75:0);if(!power)return -1;
+ let n=power*(m.accuracy===true?1:(m.accuracy||100)/100);if(m.multihit)n*=Array.isArray(m.multihit)?3:Number(m.multihit);if(s.types.includes(m.type))n*=1.5;if(m.category!==category)n*=.68;if(m.recoil)n*=.88;if(m.flags?.charge||m.flags?.recharge)n*=.50;if(m.priority>0)n+=18;if(['knockoff','uturn','voltswitch','flipturn'].includes(m.id))n+=22;if(m.id==='facade'&&Object.values(s.abilities||{}).includes('Guts'))n+=70;if(m.id==='bodypress'&&s.baseStats.def>s.baseStats.atk+25)n+=45;return n;}
+function candidateMoves(dex,pool){return Array.from(pool).map(k=>dex.moves.get(k)).filter(m=>m.exists&&!m.isZ&&!m.isMax&&(!m.isNonstandard||m.isNonstandard==='Past'));}
+function generatedMoves(dex,form,pool,category,defensive,selected=[]){
+ const all=candidateMoves(dex,pool), byId=new Map(all.map(m=>[m.id,m]));const chosen=[...selected];const used=()=>new Set(chosen.map(moveId));const add=mid=>{const m=byId.get(mid);if(m&&chosen.length<4&&!used().has(mid))chosen.push(m.name)};
+ const ranked=all.filter(m=>m.category!=='Status'&&!banned.has(m.id)&&!m.ohko&&rankMove(m,form,category)>0).sort((a,b)=>rankMove(b,form,category)-rankMove(a,form,category));
+ if(!chosen.length){for(const t of form.types){const m=ranked.find(m=>m.type===t&&!used().has(m.id));if(m)add(m.id);}
+ if(defensive){const heal=recovery.find(m=>byId.has(m));if(heal)add(heal);const support=utility.find(m=>byId.has(m)&&!used().has(m));if(support)add(support);}
+ else{const setup=(category==='Physical'?setupPhys:setupSpec).find(m=>byId.has(m));if(setup)add(setup);}}
+ for(const m of ranked){if(chosen.length>=4)break;if(!chosen.some(n=>dex.moves.get(n).type===m.type))add(m.id);}
+ for(const m of ranked)add(m.id);
+ for(const m of [...recovery,...utility])add(m);
+ for(const m of all)if(!banned.has(m.id))add(m.id);
+ // Species with only one legal move (Ditto, Unown, etc.) retain that move.
+ if(!chosen.length&&all.length)add(all[0].id);
+ return chosen;
+}
+function createPreset(Dex,dex,base,form,stone=''){
+ const row=curated.get(form.id),s=form.baseStats;let pool=poolFor(Dex,base);
+ const category=s.atk>s.spa?'Physical':'Special';const defensive=Math.max(s.def,s.spd)+s.hp*.65>Math.max(s.atk,s.spa)+s.spe*.45&&s.spe<95;
+ const role=row?.[4]||(defensive?(s.def>=s.spd?'physicalwall':'specialwall'):category==='Physical'?(s.spe<65?'bulkyPhysical':'physical'):(s.spe<65?'bulkySpecial':'special'));
+ const nature=row?.[3]||({physical:'Jolly',special:'Timid',bulkyPhysical:'Adamant',bulkySpecial:'Modest',physicalwall:'Bold',specialwall:'Careful',fastSupport:'Timid'}[role]);
+ const ability=row&&Object.values(base.abilities||{}).includes(row[1])?row[1]:pickAbility(base);
+ let item=stone||row?.[2]||(defensive?'Leftovers':role==='physical'||role==='special'?'Life Orb':'Assault Vest');
+ if(!stone){const req=base.requiredItem||base.requiredItems?.[0];if(req)item=req;if(item==='Assault Vest')item='Leftovers';}
+ if(!dex.items.get(item).exists)item=stone||'Leftovers';
+ const preferred=(row?.[5]||'').split('|').filter(Boolean).filter(m=>pool.has(moveId(m))&&dex.moves.get(m).exists);
+ const moves=generatedMoves(dex,form,pool,category,defensive,preferred);
+ if(!moves.length||!ability)return null;
+ const ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+ if(moves.every(m=>dex.moves.get(m).category!=='Physical'))ivs.atk=0;
+ if(moves.some(m=>moveId(m)==='gyroball')||nature==='Brave'||nature==='Quiet')ivs.spe=0;
+ // Hidden Power variants need legal IVs. Omit custom IV line and let the simulator derive them from the move.
+ const set={species:base.name,item,ability,nature,evs:{...EV[role]},moves,level:100};
+ if(!moves.some(m=>moveId(m)==='hiddenpower'))set.ivs=ivs;
+ return {id:form.id,label:form.name,base:base.name,mega:!!stone,megaAbility:stone?form.abilities[0]:null,curated:!!row,role,types:form.types,set};
+}
+export function buildCatalog(Dex,dex){
+ const list=[];
+ for(const s of normalSpecies(Dex)){const p=createPreset(Dex,dex,s,s);if(p)list.push(p);}
+ for(const m of customMegas){const p=createPreset(Dex,dex,Dex.species.get(m.base),dex.species.get(m.name),m.stone);if(p)list.push(p);}
+ for(const s of officialMegas(Dex)){const p=createPreset(Dex,dex,Dex.species.get(s.baseSpecies),s,s.requiredItem||s.requiredItems?.[0]);if(p)list.push(p);}
+ return list;
+}
+export function randomTeam(catalog,size=6,rng=Math.random){
+ const pick=xs=>xs[Math.min(xs.length-1,Math.floor(rng()*xs.length))];
+ const megas=catalog.filter(p=>p.mega),mega=pick(megas);
+ if(!mega)throw Error('No Mega presets available');
+ const used=new Set([id(mega.base)]),team=[mega.set];
+ // Do not repeat species or add a second Mega Stone. Keep initial Mega lead to ensure it can be tested.
+ const regular=catalog.filter(p=>!p.mega&&!used.has(id(p.base)));
+ while(team.length<size){const candidates=regular.filter(p=>!used.has(id(p.base)));if(!candidates.length)throw Error('Insufficient regular Pokémon');const p=pick(candidates);team.push(p.set);used.add(id(p.base));}
+ return team.map(s=>({...s,moves:[...s.moves],evs:{...s.evs},...(s.ivs?{ivs:{...s.ivs}}:{})}));
+}
