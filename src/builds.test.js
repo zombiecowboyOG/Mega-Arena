@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,Teams} from '@pkmn/sim';
-import {makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isMegaEquivalentItem,occupiesMegaSlot,megaBase,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove} from './roster.js';
+import {makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isTotemForm,isMegaEquivalentItem,occupiesMegaSlot,megaBase,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove} from './roster.js';
 import {normalSpecies,buildCatalog,randomTeam} from './builds.js';
 
 const dex=Dex.mod('megaarena',makeMod(Dex));
@@ -109,3 +109,18 @@ test('Primal forms and orbs count as released Mega equivalents',()=>{
  }
 });
 function idFor(s){return s.toLowerCase().replace(/[^a-z0-9]/g,'')}
+
+test('all Totem forms are excluded, including Alolan and busted variants',()=>{
+ const forms=Dex.species.all().filter(s=>/totem/i.test(s.name)||/totem$/i.test(s.id));
+ assert.ok(forms.length>=10,'Expected Totem species in upstream Dex');
+ for(const s of forms){
+  assert.ok(isTotemForm(s),s.name);
+  assert.ok(isOtherGimmickForm(s),s.name);
+  assert.ok(!byId.has(s.id),s.name+' must not appear in the build catalog');
+  assert.throws(()=>checkReleaseSet(Dex,dex,{species:s.name,item:'Leftovers',moves:['Protect']}),/Totem Pokémon are not allowed/);
+ }
+ for(const name of ['Raticate-Alola','Marowak-Alola','Gumshoos','Vikavolt','Ribombee','Araquanid','Lurantis','Salazzle','Togedemaru','Mimikyu','Kommo-o']){
+  const s=dex.species.get(name);assert.ok(!isTotemForm(s),name);assert.ok(byId.has(s.id),name+' should remain selectable');
+ }
+ assert.ok(byId.has('groudonprimal'));assert.ok(byId.has('kyogreprimal'));assert.ok(byId.has('charizardmegax'));
+});
