@@ -1,0 +1,62 @@
+// A draft-based regional gauntlet. A fresh engine battle restores the exact locked
+// team after every victory (including fainted members). A loss/draw/forfeit ends it.
+export const regions=[
+ {id:'kanto',name:'Kanto',badge:'Kanto League Crest',symbol:'K',trainers:['brock','misty','surge','erika','koga','sabrina','blaine','giovanni','lorelei','bruno','agatha','lance','trace-p']},
+ ...[['johto','Johto'],['hoenn','Hoenn'],['sinnoh','Sinnoh'],['unova','Unova'],['kalos','Kalos'],['alola','Alola'],['galar','Galar'],['paldea','Paldea']].map(([id,name])=>({id,name,badge:name+' League Crest',symbol:name.slice(0,2),trainers:[]}))
+];
+export const getRegion=id=>regions.find(r=>r.id===id);
+const clone=x=>JSON.parse(JSON.stringify(x));
+export const freshProgress=()=>({version:1,run:null,badges:{}});
+export function loadProgress(raw){
+ try{
+  const p=JSON.parse(raw);
+  if(p?.version!==1||!p.badges||typeof p.badges!=='object')return freshProgress();
+  const r=p.run;
+  if(r&&(!getRegion(r.region)?.trainers.length||!['draft','ready','battle','failed','complete'].includes(r.status)||!Array.isArray(r.picks)||!Array.isArray(r.choices)))p.run=null;
+  // No battle resumption is supported. Refreshing during a battle counts as forfeiting.
+  if(p.run?.status==='battle'){p.run.status='failed';p.run.reason='Battle interrupted by reload or closing the page.';}
+  return p;
+ }catch{return freshProgress();}
+}
+export function beginRun(progress,region,difficulty,options){
+ const r=getRegion(region);
+ if(!r?.trainers.length)throw Error('This regional league is not available yet.');
+ if(!['easy','normal','hard'].includes(difficulty))throw Error('Choose a difficulty.');
+ if(progress.run&&['draft','ready','battle'].includes(progress.run.status))throw Error('Finish or abandon your active challenge first.');
+ if(options.length!==3||new Set(options).size!==3)throw Error('Draft requires three different choices.');
+ return {...progress,run:{region,difficulty,status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
+}
+export function pickPokemon(progress,pick,nextOptions){
+ const r=progress.run;if(r?.status!=='draft'||r.picks.length>=6||!r.choices.includes(pick)||r.picks.includes(pick))throw Error('Choose one of the offered Pokémon.');
+ const picks=[...r.picks,pick];
+ if(picks.length<6&&(nextOptions.length!==3||new Set(nextOptions).size!==3||nextOptions.some(n=>picks.includes(n))))throw Error('Invalid next draft options.');
+ return {...progress,run:{...r,picks,choices:picks.length===6?[]:[...nextOptions]}};
+}
+export function lockTeam(progress,team,megaId){
+ const r=progress.run;
+ if(r?.status!=='draft'||r.picks.length!==6||team.length!==6||!megaId)throw Error('Complete the draft and select your Mega first.');
+ return {...progress,run:{...r,team:clone(team),mega:megaId,status:'ready'}};
+}
+export function nextTrainer(run){return getRegion(run?.region)?.trainers[run.stage]||null;}
+export function enterBattle(progress){
+ const r=progress.run;if(r?.status!=='ready'||!nextTrainer(r)||!r.team)throw Error('No challenge battle is ready.');
+ return {...progress,run:{...r,status:'battle'}};
+}
+export function finishBattle(progress,outcome){
+ const r=progress.run;if(r?.status!=='battle')return progress;
+ const history=[...r.history,{trainer:nextTrainer(r),outcome}];
+ if(outcome==='error')return {...progress,run:{...r,status:'ready',reason:'Technical battle error; retry the same opponent.'}};
+ if(outcome!=='win')return {...progress,run:{...r,status:'failed',history,reason:outcome==='forfeit'?'Battle forfeited.':outcome==='draw'?'Battle ended in a draw.':'Battle lost.'}};
+ const stage=r.stage+1,complete=stage===getRegion(r.region).trainers.length;
+ const next={...progress,run:{...r,stage,status:complete?'complete':'ready',history,reason:''}};
+ if(complete){
+  const previous=progress.badges[r.mega]||{},old=previous[r.region],rank={easy:0,normal:1,hard:2};
+  next.badges={...progress.badges,[r.mega]:{...previous,[r.region]:{difficulty:old&&rank[old.difficulty]>rank[r.difficulty]?old.difficulty:r.difficulty,clears:(old?.clears||0)+1,earnedAt:old?.earnedAt||new Date().toISOString()}}};
+ }
+ return next;
+}
+export function abandonRun(progress){
+ const r=progress.run;if(!r||!['draft','ready','battle'].includes(r.status))return progress;
+ return {...progress,run:{...r,status:'failed',reason:'Challenge abandoned.'}};
+}
+export function badgesFor(progress,megaId){return Object.entries(progress.badges[megaId]||{}).map(([id,record])=>({region:getRegion(id),...record})).filter(x=>x.region);}
