@@ -58,19 +58,20 @@ export function createBattleLog({dex}={}){
    case 'move':return who+' used '+resolve('moves',b)+'!';
    case '-damage':case '-heal':case '-sethp':{
     const next=parseCondition(b);const prior=prev?.ident===a?prev:null;
-    const delta=prior?Math.round(Math.abs(next.hp/next.max-prior.hp/prior.max)*100):null;
+    const exactDelta=prior?Math.abs(next.hp/next.max-prior.hp/prior.max)*100:null;
+    const delta=exactDelta===null?null:Math.round(exactDelta);
     if(prior)Object.assign(prior,next);
     if(kind==='-sethp')return who+"'s HP changed to "+Math.round(100*next.hp/next.max)+'%.';
     const healing=kind==='-heal';
     if(!healing&&origin.key==='brn')return who+' was hurt by its burn'+(delta?' (−'+delta+'% HP)':'')+'!';
     if(!healing&&['psn','tox'].includes(origin.key))return who+' was hurt by poison'+(delta?' (−'+delta+'% HP)':'')+'!';
     if(!healing&&origin.key==='recoil')return who+' was hurt by recoil'+(delta?' (−'+delta+'% HP)':'')+'!';
-    const amount=delta===null?'':delta===0&&prior&&next.hp!==prior.hp?' less than 1%':' '+delta+'%';
+    const amount=delta===null?'':delta===0&&exactDelta>0?' less than 1%':' '+delta+'%';
     return who+(healing?' recovered':' lost')+amount+' HP'+(effectText?' from '+effectText:'')+'!';
    }
    case '-ability':return possessive(who)+' ability, '+resolve('abilities',b)+', activated!';
    case '-activate':{
-    if(key==='electromorphosis')return who+' charged up its next Electric-type attack with Electromorphosis!';
+    if(key==='electromorphosis')return possessive(who)+' Electromorphosis activated!';
     if(key==='protect'||key==='detect'||key==='kingsshield'||key==='spikyshield'||key==='banefulbunker')return who+' protected itself!';
     if(key==='substitute')return possessive(who)+' substitute took the hit!';
     if(key==='confusion')return who+' is confused!';
