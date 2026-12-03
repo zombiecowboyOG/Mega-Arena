@@ -47,7 +47,7 @@ export async function simulateBattle(dex,team1,team2,focus,{difficulty='normal',
     if(signal?.aborted){outcome='cancelled';return;}
     if(line.startsWith('|error|')){ai1.receiveError(new Error(line.slice(7)));continue;}
     if(line.startsWith('|request|')){if(line.length>9)ai1.receiveRequest(JSON.parse(line.slice(9)));continue;}
-    metrics.event(line);
+    ai1.observe(line);metrics.event(line);
     if(line.startsWith('|win|')){outcome=line.slice(5)==='Test Mega'?'win':'loss';return;}
     if(line.startsWith('|tie|')){outcome='draw';return;}
     if(metrics.tracked.turns>=turnLimit){outcome='turn-limit';return;}
