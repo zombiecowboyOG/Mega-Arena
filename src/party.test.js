@@ -1,0 +1,32 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createPartyTracker} from './party.js';
+const dex={items:{get:()=>({megaStone:'Jolteon-Mega'})}};
+test('party tracker hides opponents until revealed, remembers HP, tracks Mega and fainting',()=>{
+ const t=createPartyTracker(dex,[{species:'Jolteon'},{species:'Blastoise'}],[{species:'Charizard'},{species:'Golem'}]);
+ assert.deepEqual(t.state.p2.map(x=>x.species),[null,null]);
+ assert.equal(t.state.p1[0].species,'Jolteon');
+ t.event('|switch|p2a: Charizard|Charizard, L100|100/100');
+ t.event('|-damage|p2a: Charizard|45/100');
+ t.event('|switch|p2a: Golem|Golem, L100|100/100');
+ assert.equal(t.state.p2[0].hp,45);
+ assert.equal(t.state.p2[0].active,false);
+ t.event('|-status|p2a: Golem|brn');
+ t.event('|faint|p2a: Golem');
+ assert.equal(t.state.p2[1].status,'fnt');
+ t.event('|switch|p2a: Charizard|Charizard, L100|45/100');
+ assert.equal(t.state.p2[0].active,true);
+ t.event('|switch|p1a: Jolteon|Jolteon, L100|271/271');
+ t.event('|detailschange|p1a: Jolteon|Jolteon-Mega, L100');
+ assert.equal(t.state.p1[0].species,'Jolteon-Mega');
+ t.event('|-damage|p1a: Jolteon|200/271');
+ assert.equal(t.state.p1[0].hp,200);
+});
+test('spectator mode does not leak unrevealed team identities',()=>{
+ const t=createPartyTracker(dex,[{species:'Jolteon'}],[{species:'Golem'}],true);
+ t.syncOwn({side:{pokemon:[{ident:'p1: Jolteon',details:'Jolteon',condition:'271/271'}]}});
+ assert.equal(t.state.p1[0].species,null);
+ t.event('|switch|p1a: Jolteon|Jolteon|271/271');
+ assert.equal(t.state.p1[0].species,'Jolteon');
+ assert.equal(t.state.p2[0].species,null);
+});
