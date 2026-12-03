@@ -8,7 +8,7 @@ Unofficial single-player browser battle sandbox using @pkmn/sim 0.11.0, a modula
 Install Node 22+, then run npm install, npm test, and npm run dev. For static hosting npm run build creates dist/. Set GitHub Pages source to GitHub Actions.
 
 ## Current playtest scope
-Venusaur through Golem (National Dex #003–076), plus Mega Jolteon. Later Mega Stones are rejected in team imports. Custom entries follow Kanto Layout 09; names of custom Mega Stones and the exact Spearhead move list are provisional. Custom abilities are implemented but require battle-specific playtesting. The sandbox does not enforce every official learnset restriction; added moves are documented and Power-Up Punch is prohibited for Machop's line.
+Venusaur through Golem (National Dex #003–076), plus Mega Jolteon. Later Mega Stones and unreleased Primal Orbs are rejected in team imports. Custom entries follow Kanto Layout 09; names of custom Mega Stones and the exact Spearhead move list are provisional. Custom abilities are implemented but require battle-specific playtesting. The sandbox does not enforce every official learnset restriction; added moves are documented and Power-Up Punch is prohibited for Machop's line.
 
 ## Scope and verification
 - Singles sandbox; import up to six Pokémon per side via Showdown team text; sample teams include Jolteon and Charizard.
@@ -24,4 +24,4 @@ Install/build; verify custom Dex and format registration; test both Mega Evoluti
 Pokémon and sprites belong to their respective rights holders. Pokémon Showdown / @pkmn/sim are MIT-licensed; preserve upstream notices. Unofficial fan prototype, not affiliated with Pokémon or Showdown.
 
 ## v0.3
-Mega Evolution only: Terastal and Dynamax clauses apply, and team imports reject Z-Crystals, Primal Orbs, Gigantamax flags/forms, and other gimmick moves/forms. Regular regional forms remain available. The Mega roster and team picker are sorted by National Dex number. Select any released Mega build and use Random team with this Mega to replace your team with the chosen Mega and five random regular final-stage species.
+Mega Evolution and Primal Reversion only: Terastal and Dynamax clauses apply, and team imports reject Z-Crystals, Gigantamax flags/forms, and other gimmick moves/forms. Primal Groudon and Primal Kyogre count as Mega equivalents, with their Red Orb and Blue Orb subject to the same staged release restrictions. Neither is selectable until the Hoenn release. Regular regional forms remain available. The Mega roster and team picker are sorted by National Dex number. Select any released Mega build and use Random team with this Mega to replace your team with the chosen Mega and five random regular final-stage species.

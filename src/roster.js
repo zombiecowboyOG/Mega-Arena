@@ -348,12 +348,17 @@ const entries=[
 export const customMegas=entries.map(([base,stone,type,ability,stats,page,addedMoves=[],removedMoves=[]])=>({base,name:base+'-Mega',stone,types:type.split('/'),ability,stats:Object.fromEntries(['hp','atk','def','spa','spd','spe'].map((key,i)=>[key,stats[i]])),addedMoves,removedMoves,source:'Kanto Layout '+(base==='Jolteon'?'07':'09')+', printed page '+page}));
 export const id=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 export const inRelease=s=>s?.num>=3&&s.num<=76||s?.id==='jolteonmega';
-export function officialMegas(Dex){return Dex.species.all().filter(s=>s.isMega&&s.num>=3&&s.num<=76);}
+export function isPrimalEquivalent(s){return ['kyogreprimal','groudonprimal'].includes(s?.id||id(s?.name||''));}
+export const primalTarget=item=>({redorb:'Groudon-Primal',blueorb:'Kyogre-Primal'}[item?.id]||null);
+export const isMegaEquivalentItem=item=>!!(item?.megaStone||primalTarget(item));
+export function officialMegas(Dex){return Dex.species.all().filter(s=>(s.isMega||isPrimalEquivalent(s))&&inRelease(s));}
 // Persistent regional and other ordinary forms remain valid. Generational gimmick forms do not.
 export function isOtherGimmickForm(species){
+ if(isPrimalEquivalent(species))return false;
  return !!(species.isPrimal||species.isGigantamax||/(?:-gmax|-gigantamax|-dynamax|-primal|-ultra|-terastal|-stellar|-tera)$/i.test(species.name||''));
 }
 export function isOtherGimmickItem(item){
+ if(primalTarget(item))return false;
  return !!(item.zMove||item.zMoveType||item.zMoveFrom||item.zMoveUser||item.onPrimal||item.primalOrb||['redorb','blueorb','ultranecroziumz'].includes(item.id)||/ Z$/.test(item.name||''));
 }
 export function isOtherGimmickMove(move){
@@ -383,11 +388,12 @@ export function makeMod(Dex){
 }
 export function checkReleaseSet(Dex,dex,set){
  const species=dex.species.get(set.species),item=dex.items.get(set.item||'');
- if(isOtherGimmickForm(species)||set.gigantamax)throw Error('Only Mega Evolution is enabled; this battle gimmick form is not allowed.');
+ if(isOtherGimmickForm(species)||set.gigantamax)throw Error('Only Mega Evolution and Primal Reversion are enabled; this battle gimmick form is not allowed.');
  if(isOtherGimmickItem(item))throw Error(item.name+' is not allowed in Mega-only battles.');
  if((set.moves||[]).some(m=>isOtherGimmickMove(dex.moves.get(m))))throw Error('Z-Moves and Max Moves are not allowed in Mega-only battles.');
- if(species.isMega)throw Error('Start with the base Pokémon and equip its Mega Stone.');
- const targets=typeof item.megaStone==='string'?[item.megaStone]:Object.values(item.megaStone||{});
+ if(species.isMega||isPrimalEquivalent(species))throw Error('Start with the base Pokémon and equip its Mega Stone or Primal Orb.');
+ const targets=primalTarget(item)?[primalTarget(item)]:typeof item.megaStone==='string'?[item.megaStone]:Object.values(item.megaStone||{});
  if(targets.length&&!targets.some(n=>allowedMega(Dex,dex.species.get(n))))throw Error(item.name+' is outside the current Mega playtest roster.');
+ if(primalTarget(item)&&id(dex.species.get(primalTarget(item)).baseSpecies)!==species.id)throw Error(item.name+' must be held by its corresponding Pokémon.');
  if(['machop','machoke','machamp'].includes(species.id)&&set.moves.some(m=>id(m)==='poweruppunch'))throw Error('Power-Up Punch was removed from the Machop line.');
 }

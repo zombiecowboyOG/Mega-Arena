@@ -6,7 +6,7 @@ const customSpriteBases=new Map(customMegas.map(m=>[m.name.toLowerCase(),m.base.
 export function spriteURL(species,back=false){const key=species.toLowerCase().replace(/[^a-z0-9-]/g,'');const custom=customSpriteBases.get(key)||key;return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+'/'+custom+'.png'}
 
 export function displaySpecies(value=''){
- return speciesOf(value).replace(/^(.*)-Mega(?:-([XY]))?$/i,(_,base,variant)=>'Mega '+base+(variant?' '+variant:''));
+ return speciesOf(value).replace(/^(.*)-Primal$/i,(_,base)=>'Primal '+base).replace(/^(.*)-Mega(?:-([XY]))?$/i,(_,base,variant)=>'Mega '+base+(variant?' '+variant:''));
 }
 const statusNames={brn:'burned',par:'paralyzed',psn:'poisoned',tox:'badly poisoned',slp:'asleep',frz:'frozen'};
 const stats={atk:'Attack',def:'Defense',spa:'Special Attack',spd:'Special Defense',spe:'Speed',accuracy:'accuracy',evasion:'evasion'};
@@ -42,14 +42,14 @@ export function createBattleLog({dex}={}){
    case 'turn':return 'Turn '+a;
    case 'switch':case 'drag':case 'replace':{
     const name=displaySpecies(b);const nickname=readable(a);
-    active[side]={ident:a,name:nickname===speciesOf(b)||/Mega/.test(name)?name:nickname,species:name,...parseCondition(c)};
+    active[side]={ident:a,name:nickname===speciesOf(b)||/^(Mega|Primal) /.test(name)?name:nickname,species:name,...parseCondition(c)};
     return side==='p2'?'The opponent sent out '+name+'!':'Go! '+name+'!';
    }
    case 'detailschange':case '-formechange':{
     const name=displaySpecies(b);
     if(prev?.species===name)return '';
     if(prev){prev.name=name;prev.species=name}
-    return name.startsWith('Mega ')?who+' Mega Evolved into '+name+'!':who+' transformed into '+name+'!';
+    return name.startsWith('Mega ')?who+' Mega Evolved into '+name+'!':name.startsWith('Primal ')?who+' underwent Primal Reversion into '+name+'!':who+' transformed into '+name+'!';
    }
    case '-mega':{
     if(prev?.species?.startsWith('Mega '))return '';
