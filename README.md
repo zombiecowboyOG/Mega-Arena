@@ -1,5 +1,7 @@
 # Mega Arena — v0.1 source prototype
 
+**[Play Mega Arena](https://zombiecowboyog.github.io/Mega-Arena/)**
+
 Unofficial single-player browser battle sandbox using @pkmn/sim 0.11.0, a modular Pokémon Showdown engine. Static Gen V-style sprites, no move animations. The engine is separated from the interface for future multiplayer.
 
 ## Start locally
