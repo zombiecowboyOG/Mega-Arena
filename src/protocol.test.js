@@ -1,5 +1,27 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCondition,sideOf,speciesOf,spriteURL,humanLine} from './protocol.js';import {customMegas,makeMod} from './roster.js';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCondition,sideOf,speciesOf,spriteURL,humanLine,createBattleLog,displaySpecies} from './protocol.js';import {customMegas,makeMod} from './roster.js';
 test('HP and status parsing',()=>{assert.deepEqual(parseCondition('125/271 par'),{hp:125,max:271,status:'par'});assert.equal(parseCondition('0 fnt').hp,0)});
 test('Showdown protocol',()=>{assert.equal(sideOf('p1a: Jolteon'),'p1');assert.equal(speciesOf('Charizard-Mega-X, L100'),'Charizard-Mega-X');assert.equal(humanLine('|move|p1a: Jolteon|Thunderbolt|p2a: Charizard'),'Jolteon used Thunderbolt!')});
 test('custom sprite fallback',()=>assert.match(spriteURL('Jolteon-Mega',true),/gen5-back\/jolteon.png$/));
 test('approved stats and mod construction',()=>{const m=customMegas[0];assert.equal(Object.values(m.stats).reduce((a,b)=>a+b,0),625);const mock={species:{get:()=>({exists:true,num:135,baseStats:{hp:65,atk:65,def:60,spa:110,spd:95,spe:130}})}};const mod=makeMod(mock);assert.equal(mod.Pokedex.jolteonmega.baseStats.def,85);assert.equal(mod.Items.jolteonite.megaStone,'Jolteon-Mega')});
+test('readable Mega Evolution and charge events',()=>{
+ const log=createBattleLog();
+ assert.equal(log.format('|switch|p1a: Jolteon|Jolteon, L100|271/271'),'Go! Jolteon!');
+ assert.equal(log.format('|detailschange|p1a: Jolteon|Jolteon-Mega, L100'),'Jolteon Mega Evolved into Mega Jolteon!');
+ assert.equal(log.format('|-mega|p1a: Jolteon|Jolteon|Jolteonite'),'');
+ assert.equal(log.format('|-damage|p1a: Jolteon|203/271'),'Mega Jolteon lost 25% HP!');
+ assert.equal(log.format('|-start|p1a: Jolteon|Charge|[from] ability: Electromorphosis'),'Mega Jolteon became charged! Its next Electric-type attack will deal double damage.');
+ assert.equal(log.format('|move|p1a: Jolteon|Thunderbolt|p2a: Charizard'),'Mega Jolteon used Thunderbolt!');
+ assert.equal(log.format('|-end|p1a: Jolteon|Charge'),"Mega Jolteon's electric charge was used up!");
+ assert.equal(log.format('|-anim|p1a: Jolteon|Thunderbolt|p2a: Charizard'),'');
+});
+test('opponent, effects, status and HP are clearly identified',()=>{
+ const log=createBattleLog();
+ assert.equal(displaySpecies('Charizard-Mega-X, L100'),'Mega Charizard X');
+ assert.equal(log.format('|switch|p2a: Charizard|Charizard-Mega-X, L100|100/100'),'The opponent sent out Mega Charizard X!');
+ assert.equal(log.format('|-boost|p2a: Charizard|atk|2'),"The opposing Mega Charizard X's Attack sharply rose!");
+ assert.equal(log.format('|-status|p2a: Charizard|par'),'The opposing Mega Charizard X became paralyzed!');
+ assert.equal(log.format('|-damage|p2a: Charizard|75/100 par'),'The opposing Mega Charizard X lost 25% HP!');
+ assert.equal(log.format('|-heal|p2a: Charizard|81/100 par|[from] item: Leftovers'),'The opposing Mega Charizard X recovered 6% HP from Leftovers!');
+ assert.equal(log.format('|-activate|p2a: Charizard|ability: Custom Ability'),"The opposing Mega Charizard X's Custom Ability activated!");
+ log.reset();assert.equal(log.format('|move|p2a: Charizard|Flare Blitz|p1a: Jolteon'),'The opposing Charizard used Flare Blitz!');
+});
