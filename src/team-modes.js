@@ -1,0 +1,75 @@
+import {id,occupiesMegaSlot} from './roster.js';
+const types=['Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Psychic','Bug','Rock','Ghost','Dragon','Dark','Steel','Fairy'];
+const family=p=>p.family||id(p.base);
+const copy=s=>({...s,moves:[...s.moves],evs:{...s.evs},...(s.ivs?{ivs:{...s.ivs}}:{})});
+const resist=(dex,type,form)=>{try{if(!dex.getImmunity(type,form.types))return 0;return 2**dex.getEffectiveness(type,form.types);}catch{return 1;}};
+const damageTypes=(dex,p)=>new Set(p.set.moves.map(m=>dex.moves.get(m)).filter(m=>m.category!=='Status').map(m=>m.type));
+const moves=p=>p.set.moves.map(id);
+const hazards=new Set(['stealthrock','spikes','toxicspikes','stickyweb']);
+const removal=new Set(['rapidspin','defog','mortalspin','tidyup']);
+const role=p=>p.role||'';
+const physical=p=>['physical','bulkyPhysical'].includes(role(p));
+const special=p=>['special','bulkySpecial'].includes(role(p));
+const wall=p=>['physicalwall','specialwall','fastSupport'].includes(role(p));
+const ability=p=>id(p.megaAbility||p.set.ability||'');
+function defensiveFactor(dex,type,p){
+ const a=ability(p),immune={levitate:'Ground',eartheater:'Ground',voltabsorb:'Electric',lightningrod:'Electric',motordrive:'Electric',waterabsorb:'Water',stormdrain:'Water',dryskin:'Water',flashfire:'Fire',wellbakedbody:'Fire',sapsipper:'Grass'};
+ return immune[a]===type?0:resist(dex,type,p);
+}
+export function synergyScore(dex,team,candidate){
+ const all=[...team,candidate];let score=0;
+ for(const type of types){
+  const weaknesses=team.filter(p=>defensiveFactor(dex,type,p)>1).length;
+  const counters=team.filter(p=>defensiveFactor(dex,type,p)<1).length;
+  const factor=defensiveFactor(dex,type,candidate);
+  if(factor<1)score+=(weaknesses?6+2*weaknesses:0)/(1+counters)+(factor===0?1.5:0);
+  if(factor>1)score-=Math.max(0,weaknesses-counters+1)*(factor>=4?5:2.7);
+ }
+ const coverage=new Set(team.flatMap(p=>[...damageTypes(dex,p)]));
+ for(const type of damageTypes(dex,candidate))if(!coverage.has(type))score+=2;
+ score+=candidate.types.filter(t=>!team.some(p=>p.types.includes(t))).length*2;
+ if(physical(candidate)&&!team.some(physical))score+=12;
+ if(special(candidate)&&!team.some(special))score+=12;
+ if(wall(candidate)&&!team.some(wall))score+=10;
+ if(moves(candidate).some(m=>hazards.has(m))&&!team.some(p=>moves(p).some(m=>hazards.has(m))))score+=9;
+ if(moves(candidate).some(m=>removal.has(m))&&!team.some(p=>moves(p).some(m=>removal.has(m))))score+=10;
+ const weather=new Set(all.map(ability));
+ if(weather.has('drizzle')||weather.has('primordialsea')){if(['swiftswim','raindish','dryskin'].includes(ability(candidate)))score+=12;if(weather.has('drought')||weather.has('desolateland'))score-=18;}
+ if(weather.has('drought')||weather.has('desolateland')){if(['chlorophyll','solarpower'].includes(ability(candidate)))score+=12;}
+ if(weather.has('sandstream')&&['sandrush','sandforce','sandveil'].includes(ability(candidate)))score+=10;
+ const s=dex.species.get(candidate.label).baseStats;
+ if(s){const bst=Object.values(s).reduce((a,b)=>a+b,0);score+=Math.min(7,(bst-400)/35);if(s.spe>=100&&!team.some(p=>dex.species.get(p.label).baseStats.spe>=100))score+=6;}
+ return score;
+}
+const regulars=(dex,catalog)=>catalog.filter(p=>!p.mega&&!occupiesMegaSlot(dex,p.set));
+export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random){
+ const mega=catalog.find(p=>p.id===megaId&&p.mega);if(!mega)throw Error('Choose an available Mega.');
+ if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
+ const team=[mega],pool=regulars(dex,catalog);
+ while(team.length<size){
+  const ranked=pool.filter(p=>!team.some(x=>family(x)===family(p))).map(p=>({p,score:synergyScore(dex,team,p)})).sort((a,b)=>b.score-a.score);
+  if(!ranked.length)throw Error('Not enough eligible teammates.');
+  const shortlist=ranked.slice(0,Math.min(8,ranked.length));team.push(shortlist[Math.min(shortlist.length-1,Math.floor(rng()*shortlist.length))].p);
+ }
+ return team.map(p=>copy(p.set));
+}
+export const draftMegas=(catalog,picks)=>picks.flatMap((p,index)=>catalog.filter(m=>m.mega&&id(m.set.species)===id(p.set.species)).map(m=>({key:index+':'+m.id,index,preset:m})));
+export function draftOptions(dex,catalog,picks=[],rng=Math.random){
+ if(picks.length>=6)return [];
+ let pool=regulars(dex,catalog).filter(p=>!picks.some(x=>family(x)===family(p)));
+ // Guarantee at least one Mega-capable member by offering only eligible bases
+ // on the sixth round if the first five picks have no available Mega.
+ if(picks.length===5&&!draftMegas(catalog,picks).length)pool=pool.filter(p=>draftMegas(catalog,[p]).length);
+ const out=[];
+ for(let i=0;i<3&&pool.length;i++){
+  const p=pool[Math.min(pool.length-1,Math.floor(rng()*pool.length))];out.push(p);
+  pool=pool.filter(q=>family(q)!==family(p));
+ }
+ return out;
+}
+export function finishDraft(catalog,picks,key){
+ if(picks.length!==6)throw Error('Choose all six Pokémon first.');
+ const selected=draftMegas(catalog,picks).find(x=>x.key===key);
+ if(!selected)throw Error('Choose the team’s Mega Evolution.');
+ return picks.map((p,i)=>copy(i===selected.index?selected.preset.set:p.set));
+}
