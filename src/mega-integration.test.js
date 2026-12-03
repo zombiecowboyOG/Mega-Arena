@@ -5,7 +5,8 @@ import {makeMod} from './roster.js';
 
 test('custom and official Mega Evolution are available and resolve in the same battle',{timeout:15000},async()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex));
- const streams=BattleStreams.getPlayerStreams(new BattleStreams.BattleStream({dex}));
+ const battleStream=new BattleStreams.BattleStream({}, dex);
+ const streams=BattleStreams.getPlayerStreams(battleStream);
  const makeTeam=(species,item,ability)=>Teams.pack([{species,item,ability,moves:['Protect','Substitute'],level:100,nature:'Serious'}]);
  const player1=makeTeam('Jolteon','Jolteonite','Volt Absorb');
  const player2=makeTeam('Charizard','Charizardite X','Blaze');
@@ -21,6 +22,7 @@ test('custom and official Mega Evolution are available and resolve in the same b
  const write=async(a,b)=>{await Promise.all([streams.p1.write(a),streams.p2.write(b)])};
  try{
   await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena'})+'\n>player p1 '+JSON.stringify({name:'Player',team:player1})+'\n>player p2 '+JSON.stringify({name:'Computer',team:player2}));
+  assert.equal(battleStream.battle.dex.modid(),'megaarena','Battle must use the custom Dex');
   let [a,b]=await Promise.all([request(streams.p1),request(streams.p2)]);
   if(a.teamPreview&&b.teamPreview){await write('team 1','team 1');[a,b]=await Promise.all([request(streams.p1),request(streams.p2)])}
   const choice=r=>{const p=r.active?.[0];assert.ok(p?.canMegaEvo||p?.canMegaEvoX||p?.canMegaEvoY,'Mega Evolution is unavailable: '+JSON.stringify(r));return 'move 1 '+(p.canMegaEvo?'mega':p.canMegaEvoX?'megax':'megay')};
