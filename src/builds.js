@@ -91,3 +91,17 @@ export function randomTeam(catalog,size=6,rng=Math.random,selectedMegaId=null){
  while(team.length<size){const candidates=regular.filter(p=>!used.has(p.family||id(p.base)));if(!candidates.length)throw Error('Insufficient regular Pokémon');const p=pick(candidates);team.push(p.set);used.add(p.family||id(p.base));}
  return team.map(s=>({...s,moves:[...s.moves],evs:{...s.evs},...(s.ivs?{ivs:{...s.ivs}}:{})}));
 }
+
+// Official trainer parties may contain pre-evolutions, even though the general picker is final-stage only.
+export function trainerPreset(Dex,dex,catalog,species){
+ const base=Dex.species.get(species);
+ if(!base.exists||base.isMega||isPrimalEquivalent(base)||isOtherGimmickForm(base)||base.battleOnly)return null;
+ const found=catalog.find(p=>!p.mega&&p.id===base.id);
+ if(found)return found;
+ if(base.id==='pikachu'){
+  return {id:'pikachu',label:'Pikachu',base:'Pikachu',mega:false,set:{species:'Pikachu',item:'Light Ball',ability:'Static',nature:'Jolly',evs:{atk:252,spe:252,spd:4},moves:['Volt Tackle','Iron Tail','Quick Attack','Thunderbolt'],level:100}};
+ }
+ const p=createPreset(Dex,dex,base,base);
+ if(p&&base.evos?.length&&dex.items.get('Eviolite').exists)p.set.item='Eviolite';
+ return p;
+}

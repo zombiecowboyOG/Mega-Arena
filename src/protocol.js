@@ -15,7 +15,7 @@ const readable=(s='')=>effectName(s).replace(/^(p[12][a-z]?: )/,'');
 const possessive=s=>s.endsWith('s')?s+"'":s+"'s";
 const weatherNames={raindance:'rain',sunnyday:'harsh sunlight',sandstorm:'a sandstorm',hail:'hail',snow:'snow',deltastream:'strong winds',desolateland:'extremely harsh sunlight',primordialsea:'heavy rain'};
 const effectKey=s=>effectName(s).toLowerCase().replace(/[^a-z0-9]/g,'');
-export function createBattleLog({dex}={}){
+export function createBattleLog({dex,names={p1:'Player',p2:'Computer'},spectator=false}={}){
  const active={};const resolve=(kind,value)=>{
   const clean=effectName(value);const e=dex?.[kind]?.get(clean);
   return e?.exists?e.name:clean;
@@ -25,7 +25,7 @@ export function createBattleLog({dex}={}){
   if(!['p1','p2'].includes(side))return readable(ident);
   const entry=active[side], nickname=readable(ident);
   const label=entry?.ident===ident?entry.name:displaySpecies(nickname);
-  return (side==='p2'?'The opposing ':'')+label;
+  return spectator?(names[side]||side)+"'s "+label:(side==='p2'?'The opposing ':'')+label;
  };
  const source=(parts)=>{
   const from=parts.find(s=>s.startsWith('[from] '))?.slice(7)||'';
@@ -43,7 +43,7 @@ export function createBattleLog({dex}={}){
    case 'switch':case 'drag':case 'replace':{
     const name=displaySpecies(b);const nickname=readable(a);
     active[side]={ident:a,name:nickname===speciesOf(b)||/^(Mega|Primal) /.test(name)?name:nickname,species:name,...parseCondition(c)};
-    return side==='p2'?'The opponent sent out '+name+'!':'Go! '+name+'!';
+    return spectator?(names[side]||side)+' sent out '+name+'!':side==='p2'?(names.p2==='Computer'?'The opponent':names.p2)+' sent out '+name+'!':'Go! '+name+'!';
    }
    case 'detailschange':case '-formechange':{
     const name=displaySpecies(b);

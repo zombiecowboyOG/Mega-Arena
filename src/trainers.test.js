@@ -1,0 +1,45 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Dex,BattleStreams,Teams} from '@pkmn/sim';
+import {makeMod,id,checkReleaseSet,isMegaEquivalentItem} from './roster.js';
+import {buildCatalog} from './builds.js';
+import {trainers,getTrainer,trainerMegaOptions,trainerAceMega,makeTrainerTeam} from './trainers.js';
+import {ArenaAI} from './arena-ai.js';
+const dex=Dex.mod('megaarena',makeMod(Dex));
+const catalog=buildCatalog(Dex,dex);
+test('trainer teams preserve source species and automatically equip only their released ace',()=>{
+ for(const t of trainers){
+  const team=makeTrainerTeam(Dex,dex,catalog,t);
+  assert.deepEqual(team.map(s=>id(s.species)),t.party.map(id),t.name);
+  const holding=team.filter(s=>isMegaEquivalentItem(dex.items.get(s.item)));
+  assert.equal(holding.length,trainerAceMega(t,catalog)==='none'?0:1,t.name);
+  if(holding.length)assert.equal(id(holding[0].species),id(t.ace),t.name);
+  for(const s of team){checkReleaseSet(Dex,dex,s);assert.ok(s.moves.length&&s.moves.every(m=>dex.moves.get(m).exists),t.name+' '+s.species);assert.ok(dex.abilities.get(s.ability).exists);assert.ok(dex.items.get(s.item).exists);}
+  assert.ok(Teams.pack(team));
+ }
+ assert.equal(trainerAceMega(getTrainer('brock'),catalog),'4:golemmega');
+ assert.equal(trainerAceMega(getTrainer('blue'),catalog),'5:charizardmegay');
+ assert.equal(trainerAceMega(getTrainer('red'),catalog),'none');
+ assert.equal(trainerAceMega(getTrainer('misty'),catalog),'none');
+});
+test('human trainer selection can use any released team member and exactly one stone',()=>{
+ for(const t of trainers)for(const x of trainerMegaOptions(t,catalog)){
+  const team=makeTrainerTeam(Dex,dex,catalog,t,{ai:false,mega:x.key});
+  assert.equal(team[x.index].item,x.preset.set.item);
+  assert.equal(team.filter(s=>isMegaEquivalentItem(dex.items.get(s.item))).length,1);
+ }
+ const red=getTrainer('red');
+ assert.equal(makeTrainerTeam(Dex,dex,catalog,red,{ai:false,mega:'3:venusaurmega'})[3].item,'Venusaurite');
+ assert.throws(()=>makeTrainerTeam(Dex,dex,catalog,red,{ai:false,mega:'0:gengarmega'}),/available Mega/);
+});
+test('two AI sides play a complete real battle',{timeout:15000},async()=>{
+ const battle=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battle);
+ const team=(species,item,ability,moves)=>Teams.pack([{species,item,ability,moves,level:100,nature:'Serious'}]);
+ const a=new ArenaAI(streams.p1,dex,battle,{difficulty:'hard',rng:()=>.1}),b=new ArenaAI(streams.p2,dex,battle,{difficulty:'normal',rng:()=>.1});
+ let won=false;
+ const reader=(async()=>{for await(const chunk of streams.p1)for(const line of chunk.split('\n')){if(line.startsWith('|request|')&&line.length>9)a.receiveRequest(JSON.parse(line.slice(9)));if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|win|')){won=true;return;}}})();
+ const opponent=b.start();
+ try{await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena'})+'\n>player p1 '+JSON.stringify({name:'Trainer A',team:team('Jolteon','Jolteonite','Volt Absorb',['Thunderbolt'])})+'\n>player p2 '+JSON.stringify({name:'Trainer B',team:team('Blastoise','Blastoisinite','Torrent',['Surf'])}));
+ await reader;assert.ok(won);assert.ok(battle.battle.ended);
+ }finally{await streams.omniscient.writeEnd();await opponent;}
+});

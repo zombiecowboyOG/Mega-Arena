@@ -28,3 +28,6 @@ Mega Evolution and Primal Reversion only: Terastal and Dynamax clauses apply, an
 
 ## v0.4
 Battle settings include Easy (random legal moves), Normal (type-aware move scoring with some randomness), and Hard (heuristic move selection, switching, setup, recovery and hazards). AI is not a full competitive search engine. Fast, Normal and Slow presentation speeds pace battle messages without changing engine outcomes. The arena message panel displays one event at a time; new choices are held until playback finishes.
+
+## v0.5
+Player vs AI or AI vs AI, with separate difficulty controls in spectator mode. Select either random teams, your team, or the initial 17 official trainer party variants. Trainer parties preserve the indicated game-version species (including unevolved members); moves, items, levels and EVs are Arena presets. AI trainer teams equip only the version-specific ace's released Mega, if available. Player-controlled trainer teams can select any released team member as Mega, or none, and load the party into the builder. Raichu X/Y preferences are provisional when the source game has no actual Mega form. Sources: Serebii Let's Go gym/Elite Four rematches, HGSS rematches, Bulbapedia Red Mt. Silver party.

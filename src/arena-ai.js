@@ -74,7 +74,7 @@ export class ArenaAI extends RandomPlayerAI {
  receiveRequest(r){
   if(!r||r.wait)return;
   const party=r.side?.pokemon||[],dex=this.arenaDex,level=this.difficulty;
-  const battle=this.arenaBattle.battle,opponent=battle?.p1?.active?.[0];
+  const battle=this.arenaBattle.battle,ownSide=r.side?.id||'p2',foeSide=ownSide==='p1'?'p2':'p1',opponent=battle?.[foeSide]?.active?.[0];
   const visible=opponent?.illusion||opponent;
   const visibleSpecies=visible?.species;
   const foe=visibleSpecies?{types:visibleSpecies.types,baseStats:visibleSpecies.baseStats,hp:opponent.hp/opponent.maxhp,status:opponent.status,boosts:opponent.boosts}:{types:[],baseStats:{def:85,spd:85},hp:1,status:'',boosts:{}};
@@ -90,8 +90,8 @@ export class ArenaAI extends RandomPlayerAI {
   const moves=(a.moves||[]).map((slot,i)=>({slot,i,move:dex.moves.get(slot.id||slot.move)})).filter(x=>!x.slot.disabled);
   if(!moves.length){const pick=chooseSwitch();this.choose(pick?'switch '+(pick.i+1):'move 1'+mega);return;}
   if(level==='easy'){this.choose('move '+(randomPick(moves,this.rng).i+1)+mega);return;}
-  const self=battle?.p2?.active?.[0],turn=battle?.turn||0;
-  const context={difficulty:level,hp:hpFraction(own),hasBench:candidates.length>0,boosts:self?.boosts||{},danger:danger(dex,form,foe),activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,foeConditions:battle?.p1?.sideConditions||{},ownConditions:battle?.p2?.sideConditions||{},foeRemaining:battle?.p1?.pokemonLeft||1};
+  const self=battle?.[ownSide]?.active?.[0],turn=battle?.turn||0;
+  const context={difficulty:level,hp:hpFraction(own),hasBench:candidates.length>0,boosts:self?.boosts||{},danger:danger(dex,form,foe),activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,foeConditions:battle?.[foeSide]?.sideConditions||{},ownConditions:battle?.[ownSide]?.sideConditions||{},foeRemaining:battle?.[foeSide]?.pokemonLeft||1};
   const ranked=moves.map(x=>({...x,score:scoreMove(dex,x.move,form,foe,context)+(level==='normal'?this.rng()*22:this.rng()*5)})).sort((a,b)=>b.score-a.score);
   if(level==='hard'&&!mega&&!a.trapped&&candidates.length&&turn-this.lastSwitchTurn>1&&foe.types.length){
    const next=chooseSwitch(),currentRating=switchRating({p:own});

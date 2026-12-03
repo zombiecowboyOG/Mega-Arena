@@ -1,0 +1,30 @@
+// Official game party species/order; Arena builds, not historical move sets.
+// https://www.serebii.net/letsgopikachueevee/gymrematch.shtml
+// https://www.serebii.net/letsgopikachueevee/elitefour.shtml
+// https://www.serebii.net/letsgopikachueevee/gyms.shtml
+// https://www.serebii.net/heartgoldsoulsilver/gym-rematch.shtml
+// https://bulbapedia.bulbagarden.net/wiki/Red_(game_character)
+import {id} from './roster.js';
+import {trainerPreset} from './builds.js';
+const rows=[["brock","Brock","Kanto Gym Leader","Let's Go Pikachu / Eevee — rematch","Golem",["Onix","Kabutops","Omastar","Aerodactyl","Golem"]],["misty","Misty","Kanto Gym Leader","HeartGold / SoulSilver — rematch","Starmie",["Quagsire","Lapras","Lanturn","Floatzel","Milotic","Starmie"]],["surge","Lt. Surge","Kanto Gym Leader","Let's Go Pikachu / Eevee — rematch","Raichu",["Electrode","Jolteon","Electabuzz","Magneton","Raichu"],"raichumegax"],["erika","Erika","Kanto Gym Leader","Let's Go Pikachu / Eevee — rematch","Vileplume",["Tangela","Parasect","Victreebel","Exeggutor","Vileplume"]],["koga","Koga","Kanto Gym Leader","Let's Go Pikachu / Eevee — rematch","Muk",["Tentacruel","Golbat","Weezing","Venomoth","Muk"]],["janine","Janine","Kanto Gym Leader","HeartGold / SoulSilver — rematch","Venomoth",["Ariados","Toxicroak","Weezing","Drapion","Crobat","Venomoth"]],["sabrina","Sabrina","Kanto Gym Leader","Let's Go Pikachu / Eevee — rematch","Alakazam",["Mr. Mime","Jynx","Hypno","Slowbro","Alakazam"]],["blaine","Blaine","Kanto Gym Leader","Let's Go Pikachu / Eevee — rematch","Arcanine",["Magmar","Rapidash","Ninetales","Flareon","Arcanine"]],["giovanni","Giovanni","Kanto Gym Leader","Let's Go Pikachu / Eevee — Viridian Gym","Rhydon",["Dugtrio","Nidoqueen","Nidoking","Rhydon"]],["blue","Blue","Kanto Gym Leader","Let's Go Pikachu / Eevee — rematch","Charizard",["Tauros","Gyarados","Aerodactyl","Alakazam","Exeggutor","Charizard"],"charizardmegay"],["lorelei","Lorelei","Indigo Elite Four","Let's Go Pikachu / Eevee — rematch","Lapras",["Dewgong","Jynx","Cloyster","Slowbro","Sandslash-Alola","Lapras"]],["bruno","Bruno","Indigo Elite Four","Let's Go Pikachu / Eevee — rematch","Machamp",["Onix","Hitmonlee","Hitmonchan","Poliwrath","Golem","Machamp"]],["agatha","Agatha","Indigo Elite Four","Let's Go Pikachu / Eevee — rematch","Gengar",["Arbok","Gengar","Golbat","Weezing","Marowak-Alola","Gengar"]],["lance","Lance","Indigo Elite Four","Let's Go Pikachu / Eevee — rematch","Dragonite",["Seadra","Aerodactyl","Gyarados","Exeggutor-Alola","Charizard","Dragonite"]],["trace-p","Trace (Pikachu version)","Champion","Let's Go Pikachu — League rematch","Jolteon",["Pidgeot","Vileplume","Marowak","Rapidash","Slowbro","Jolteon"]],["trace-e","Trace (Eevee version)","Champion","Let's Go Eevee — League rematch","Raichu",["Pidgeot","Vileplume","Marowak","Rapidash","Slowbro","Raichu"],"raichumegay"],["red","Red","Champion","HeartGold / SoulSilver — Mt. Silver","Pikachu",["Pikachu","Lapras","Snorlax","Venusaur","Charizard","Blastoise"]]];
+export const trainers=rows.map(([key,name,role,version,ace,party,preferredMega])=>({key,name,role,version,ace,party,preferredMega}));
+export const getTrainer=key=>trainers.find(t=>t.key===key);
+export function trainerMegaOptions(trainer,catalog){
+ return trainer.party.flatMap((species,index)=>catalog.filter(p=>p.mega&&id(p.base)===id(species)).map(p=>({key:index+':'+p.id,index,preset:p})));
+}
+export function trainerAceMega(trainer,catalog){
+ const index=trainer.party.map(id).lastIndexOf(id(trainer.ace));
+ const options=trainerMegaOptions(trainer,catalog).filter(p=>p.index===index);
+ return (options.find(p=>p.preset.id===trainer.preferredMega)||options[0])?.key||'none';
+}
+export function makeTrainerTeam(Dex,dex,catalog,trainer,{ai=true,mega='none'}={}){
+ const choice=ai?trainerAceMega(trainer,catalog):mega;
+ const selected=trainerMegaOptions(trainer,catalog).find(x=>x.key===choice);
+ if(choice!=='none'&&!selected)throw Error('Choose an available Mega on this trainer team.');
+ return trainer.party.map((species,i)=>{
+  const p=selected?.index===i?selected.preset:trainerPreset(Dex,dex,catalog,species);
+  if(!p)throw Error('Missing build for '+species+' on '+trainer.name+"'s team");
+  const set=p.set;
+  return {...set,moves:[...set.moves],evs:{...set.evs},...(set.ivs?{ivs:{...set.ivs}}:{})};
+ });
+}
