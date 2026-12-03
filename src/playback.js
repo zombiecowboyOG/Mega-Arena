@@ -24,7 +24,7 @@ export function createPlayback({present,request,alive=()=>true,getSpeed=()=> 'no
      const delay=eventDelay(line,message,getSpeed());
      if(delay)await wait(delay);
      if(!alive())return;
-     if(line.startsWith('|win|')||line.startsWith('|tie|')){pending=null;queue=[];onEnd(message);return;}
+     if(line.startsWith('|win|')||line.startsWith('|tie|')){pending=null;queue=[];onEnd(message,line);return;}
     }
     if(!pending)return;
     await wait(40);
