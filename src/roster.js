@@ -356,10 +356,11 @@ export const megaBase=s=>typeof s.battleOnly==='string'?s.battleOnly:Array.isArr
 export const rayquazaMegaSet=set=>id(set.species)==='rayquaza'&&(set.moves||[]).some(m=>id(m)==='dragonascent');
 export const occupiesMegaSlot=(dex,set)=>isMegaEquivalentItem(dex.items.get(set.item||''))||rayquazaMegaSet(set);
 export function officialMegas(Dex){return Dex.species.all().filter(s=>s.num>0&&(isMegaForm(s)||isPrimalEquivalent(s))&&(!s.isNonstandard||['Past','Unobtainable','Future'].includes(s.isNonstandard)));}
-// Persistent regional and other ordinary forms remain valid. Generational gimmick forms do not.
+// Persistent regional and other ordinary forms remain valid. Totem and other generational gimmick forms do not.
+export const isTotemForm=species=>!!(species?.isTotem||/(?:^|-)totem(?:-|$)/i.test(species?.name||'')||/(?:^|-)totem(?:-|$)/i.test(species?.forme||'')||/totem$/i.test(species?.id||''));
 export function isOtherGimmickForm(species){
  if(isPrimalEquivalent(species))return false;
- return !!(species.isPrimal||species.isGigantamax||/(?:-gmax|-gigantamax|-dynamax|-primal|-ultra|-terastal|-stellar|-tera)$/i.test(species.name||''));
+ return !!(isTotemForm(species)||species.isPrimal||species.isGigantamax||/(?:-gmax|-gigantamax|-dynamax|-primal|-ultra|-terastal|-stellar|-tera)$/i.test(species.name||''));
 }
 export function isOtherGimmickItem(item){
  if(isMegaEquivalentItem(item))return false;
@@ -392,6 +393,7 @@ export function makeMod(Dex){
 }
 export function checkReleaseSet(Dex,dex,set){
  const species=dex.species.get(set.species),item=dex.items.get(set.item||'');
+ if(isTotemForm(species))throw Error('Totem Pokémon are not allowed. Use the ordinary or regional base form instead.');
  if(isOtherGimmickForm(species)||set.gigantamax)throw Error('Only Mega Evolution and Primal Reversion are enabled; this battle gimmick form is not allowed.');
  if(isOtherGimmickItem(item))throw Error(item.name+' is not allowed in Mega-only battles.');
  if((set.moves||[]).some(m=>isOtherGimmickMove(dex.moves.get(m))))throw Error('Z-Moves and Max Moves are not allowed in Mega-only battles.');
