@@ -150,14 +150,15 @@ async function start(){
   const token=++serial;partyTracker=createPartyTracker(dex,side1,side2,watch);$('party-p1-title').textContent=label1;$('party-p2-title').textContent=label2;renderParties();$('log').replaceChildren();battleLog=createBattleLog({dex,names:{p1:name1,p2:name2},spectator:watch});
   active.p1=active.p2=null;paint('p1');paint('p2');
   const battleStream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battleStream);
-  session={streams};lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
-  clearActions(watch?'Watching AI battle…':'Preparing battle…');setStatus('Battle in progress');
+  session={streams};$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
+  clearActions(watch?'Watching AI battle…':'Preparing battle…');setStatus('Battle in progress');$('matchup').scrollIntoView({block:'start',behavior:'instant'});
   const ai2=new ArenaAI(streams.p2,dex,battleStream,{difficulty:$('difficulty').value});
   const ai1=watch?new ArenaAI(streams.p1,dex,battleStream,{difficulty:$('difficulty1').value}):null;
   const failed=e=>{if(token===serial){log(String(e));const old=session;finish('Battle error');Promise.resolve(old?.streams.omniscient.writeEnd()).catch(()=>{})}};
   Promise.resolve(ai2.start()).catch(failed);
   // Only one reader consumes p1. Spectator AI choices are made AFTER visible playback.
   const playback=createPlayback({alive:()=>token===serial,getSpeed:()=>$('battle-speed').value,present:line=>{
+   if(ai1)ai1.observe(line);
    if(ai1&&line.startsWith('|error|')){ai1.receiveError(new Error(line.slice(7)));return ''}
    const message=event(line);if(message)arenaMessage(message);return message;
   },request:r=>{
