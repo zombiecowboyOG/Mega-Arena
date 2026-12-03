@@ -22,7 +22,8 @@ test('custom and official Mega Evolution are available and resolve in the same b
  const write=async(a,b)=>{await Promise.all([streams.p1.write(a),streams.p2.write(b)])};
  try{
   await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena'})+'\n>player p1 '+JSON.stringify({name:'Player',team:player1})+'\n>player p2 '+JSON.stringify({name:'Computer',team:player2}));
-  assert.equal(battleStream.battle.dex.modid(),'megaarena','Battle must use the custom Dex');
+  assert.equal(battleStream.battle.dex.species.get('Jolteon-Mega').baseStats.def,85,'Battle must use our custom Mega stats');
+  assert.ok(battleStream.battle.dex.items.get('Jolteonite').exists,'Battle must recognize Jolteonite');
   let [a,b]=await Promise.all([request(streams.p1),request(streams.p2)]);
   if(a.teamPreview&&b.teamPreview){await write('team 1','team 1');[a,b]=await Promise.all([request(streams.p1),request(streams.p2)])}
   const choice=r=>{const p=r.active?.[0];assert.ok(p?.canMegaEvo||p?.canMegaEvoX||p?.canMegaEvoY,'Mega Evolution is unavailable: '+JSON.stringify(r));return 'move 1 '+(p.canMegaEvo?'mega':p.canMegaEvoX?'megax':'megay')};
