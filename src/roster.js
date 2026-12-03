@@ -349,6 +349,21 @@ export const customMegas=entries.map(([base,stone,type,ability,stats,page,addedM
 export const id=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 export const inRelease=s=>s?.num>=3&&s.num<=76||s?.id==='jolteonmega';
 export function officialMegas(Dex){return Dex.species.all().filter(s=>s.isMega&&s.num>=3&&s.num<=76);}
+// Persistent regional and other ordinary forms remain valid. Generational gimmick forms do not.
+export function isOtherGimmickForm(species){
+ return !!(species.isPrimal||species.isGigantamax||/(?:-gmax|-gigantamax|-dynamax|-primal|-ultra|-terastal|-stellar|-tera)$/i.test(species.name||''));
+}
+export function isOtherGimmickItem(item){
+ return !!(item.zMove||item.zMoveType||item.zMoveFrom||item.zMoveUser||item.onPrimal||item.primalOrb||['redorb','blueorb','ultranecroziumz'].includes(item.id)||/ Z$/.test(item.name||''));
+}
+export function isOtherGimmickMove(move){
+ return !!(move.isZ||move.isMax||/^(?:G-Max |Max )/.test(move.name||''));
+}
+export function releasedMegas(Dex,dex){
+ const custom=customMegas.map(m=>({...m,num:dex.species.get(m.name).num,official:false}));
+ const official=officialMegas(Dex).map(s=>({num:s.num,base:s.baseSpecies,name:s.name,stone:s.requiredItem||s.requiredItems?.[0],types:s.types,ability:s.abilities[0],stats:s.baseStats,addedMoves:[],removedMoves:[],source:'Official Mega Evolution',official:true}));
+ return [...custom,...official].sort((a,b)=>a.num-b.num||a.name.localeCompare(b.name));
+}
 export function allowedMega(Dex,s){return customMegas.some(m=>id(m.name)===s.id)||officialMegas(Dex).some(m=>m.id===s.id);}
 export function makeMod(Dex){
  const Pokedex={},Items={},Learnsets={};
@@ -364,10 +379,13 @@ export function makeMod(Dex){
   if(m.addedMoves.length){const raw=Dex.data?.Learnsets?.[id(m.base)];if(raw?.learnset)Learnsets[id(m.base)]={...raw,learnset:{...raw.learnset,...Object.fromEntries(m.addedMoves.map(move=>[id(move),['9M']]))}};}
  }
  for(const name of ['machop','machoke','machamp']){const raw=Dex.data?.Learnsets?.[name];if(raw?.learnset){const learnset={...raw.learnset};delete learnset.poweruppunch;Learnsets[name]={...raw,learnset};}}
- return {Scripts:{inherit:'gen9'},Pokedex,Items,Abilities,Moves,Learnsets,Formats:[{name:'[Gen 9] Mega Arena',mod:'megaarena',gameType:'singles',ruleset:['NatDex Mod','Team Preview','Cancel Mod','Max Team Size = 6','Max Level = 100'],debug:true}]};
+ return {Scripts:{inherit:'gen9'},Pokedex,Items,Abilities,Moves,Learnsets,Formats:[{name:'[Gen 9] Mega Arena',mod:'megaarena',gameType:'singles',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Max Team Size = 6','Max Level = 100'],debug:true}]};
 }
 export function checkReleaseSet(Dex,dex,set){
  const species=dex.species.get(set.species),item=dex.items.get(set.item||'');
+ if(isOtherGimmickForm(species)||set.gigantamax)throw Error('Only Mega Evolution is enabled; this battle gimmick form is not allowed.');
+ if(isOtherGimmickItem(item))throw Error(item.name+' is not allowed in Mega-only battles.');
+ if((set.moves||[]).some(m=>isOtherGimmickMove(dex.moves.get(m))))throw Error('Z-Moves and Max Moves are not allowed in Mega-only battles.');
  if(species.isMega)throw Error('Start with the base Pokémon and equip its Mega Stone.');
  const targets=typeof item.megaStone==='string'?[item.megaStone]:Object.values(item.megaStone||{});
  if(targets.length&&!targets.some(n=>allowedMega(Dex,dex.species.get(n))))throw Error(item.name+' is outside the current Mega playtest roster.');

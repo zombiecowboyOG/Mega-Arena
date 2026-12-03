@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,Teams} from '@pkmn/sim';
-import {makeMod,customMegas,officialMegas,checkReleaseSet} from './roster.js';
+import {makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove} from './roster.js';
 import {normalSpecies,buildCatalog,randomTeam} from './builds.js';
 
 const dex=Dex.mod('megaarena',makeMod(Dex));
@@ -57,4 +57,42 @@ test('selected preset team survives text export and import',()=>{
  assert.equal(roundTrip[0].item,'Jolteonite');
  assert.equal(roundTrip[0].species,'Jolteon');
  assert.deepEqual(roundTrip[0].moves,team[0].moves);
+});
+
+test('Mega roster and selectable builds follow National Dex order',()=>{
+ const roster=releasedMegas(Dex,dex);
+ assert.equal(roster[0].name,'Venusaur-Mega');
+ assert.equal(roster[1].name,'Charizard-Mega-X');
+ assert.equal(roster[2].name,'Charizard-Mega-Y');
+ assert.equal(roster.at(-1).name,'Jolteon-Mega');
+ assert.ok(roster.every((m,i)=>!i||roster[i-1].num<=m.num));
+ assert.ok(catalog.every((m,i)=>!i||catalog[i-1].num<=m.num));
+ assert.deepEqual(catalog.filter(p=>p.mega).map(p=>p.label),roster.map(p=>p.name));
+});
+test('other generational gimmicks are excluded from presets and imported teams',()=>{
+ for(const p of catalog){
+  assert.ok(!isOtherGimmickForm(dex.species.get(p.set.species)),p.label);
+  assert.ok(!isOtherGimmickItem(dex.items.get(p.set.item)),p.label);
+  assert.ok(p.set.moves.every(m=>!isOtherGimmickMove(dex.moves.get(m))),p.label);
+ }
+ const reject=(species,item,moves=['Protect'],extra={})=>assert.throws(()=>checkReleaseSet(Dex,dex,{species,item,moves,...extra}),/not allowed/);
+ reject('Charizard-Gmax','Leftovers');
+ reject('Charizard','Leftovers',['Protect'],{gigantamax:true});
+ reject('Groudon','Red Orb');
+ reject('Kyogre','Blue Orb');
+ reject('Pikachu','Electrium Z');
+ reject('Necrozma-Dusk-Mane','Ultranecrozium Z');
+ reject('Charizard','Leftovers',['Max Flare']);
+ reject('Charizard','Leftovers',['Inferno Overdrive']);
+});
+test('random player team preserves the chosen Mega and adds five distinct regulars',()=>{
+ for(const p of catalog.filter(p=>p.mega)){
+  const team=randomTeam(catalog,6,Math.random,p.id);
+  assert.equal(team.length,6);
+  assert.equal(team[0].species,p.set.species);
+  assert.equal(team[0].item,p.set.item);
+  assert.equal(team.filter(s=>!!dex.items.get(s.item).megaStone).length,1);
+  assert.equal(new Set(team.map(s=>dex.species.get(s.species).baseSpecies)).size,6);
+ }
+ assert.throws(()=>randomTeam(catalog,6,Math.random,'jolteon'),/Choose an available Mega/);
 });

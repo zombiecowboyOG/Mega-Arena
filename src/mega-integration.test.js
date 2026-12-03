@@ -43,3 +43,18 @@ test('all released custom forms and official stones exist; later Mega Stones rej
  assert.throws(()=>checkReleaseSet(Dex,dex,{species:'Gengar',item:'Gengarite',moves:['Shadow Ball']}),/outside/);
  assert.throws(()=>checkReleaseSet(Dex,dex,{species:'Machamp',moves:['Power-Up Punch']}),/removed/);
 });
+
+test('battle requests allow Mega Evolution but no Terastallization or Dynamax',{timeout:15000},async()=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex));
+ const battleStream=new BattleStreams.BattleStream({},dex);
+ const streams=BattleStreams.getPlayerStreams(battleStream);
+ const team=(species,item,ability)=>Teams.pack([{species,item,ability,moves:['Protect','Substitute'],level:100,nature:'Serious'}]);
+ const request=async stream=>{for await(const chunk of stream){for(const line of chunk.split('\n'))if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}throw Error('No request');};
+ try{
+  await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena'})+'\n>player p1 '+JSON.stringify({name:'Player',team:team('Jolteon','Jolteonite','Volt Absorb')})+'\n>player p2 '+JSON.stringify({name:'Computer',team:team('Charizard','Leftovers','Blaze')}));
+  let [a,b]=await Promise.all([request(streams.p1),request(streams.p2)]);
+  if(a.teamPreview&&b.teamPreview){await Promise.all([streams.p1.write('team 1'),streams.p2.write('team 1')]);[a,b]=await Promise.all([request(streams.p1),request(streams.p2)]);}
+  assert.ok(a.active[0].canMegaEvo);
+  for(const r of [a,b]){assert.ok(!r.active[0].canTerastallize,'Terastallization is enabled');assert.ok(!r.active[0].canDynamax,'Dynamax is enabled');assert.ok(!r.active[0].canZMove,'Z-Moves are enabled');}
+ }finally{await streams.omniscient.writeEnd()}
+});

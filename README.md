@@ -22,3 +22,6 @@ Install/build; verify custom Dex and format registration; test both Mega Evoluti
 
 ## Attribution
 Pokémon and sprites belong to their respective rights holders. Pokémon Showdown / @pkmn/sim are MIT-licensed; preserve upstream notices. Unofficial fan prototype, not affiliated with Pokémon or Showdown.
+
+## v0.3
+Mega Evolution only: Terastal and Dynamax clauses apply, and team imports reject Z-Crystals, Primal Orbs, Gigantamax flags/forms, and other gimmick moves/forms. Regular regional forms remain available. The Mega roster and team picker are sorted by National Dex number. Select any released Mega build and use Random team with this Mega to replace your team with the chosen Mega and five random regular final-stage species.
