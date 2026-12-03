@@ -1,1 +1,406 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142321"><title>Mega Arena</title><link rel="stylesheet" href="./src/style.css"></head><body><header><div><small>INDEPENDENT BATTLE SANDBOX</small><h1>Mega Arena</h1></div><span class="tag">Single player · v0.12</span></header><main><nav><button data-tab="battle" class="selected">Battle</button><button data-tab="teams">Teams</button><button data-tab="dex">Mega roster</button><button data-tab="playtest">Playtest</button><button data-tab="nuzlocke">Nuzlocke</button></nav><section id="battle" class="page"><div class="toolbar"><button id="start">Start battle</button><button id="stop" disabled>End battle</button><span id="status">Ready to start</span></div><div id="challenge-battle" class="panel challenge-battle" hidden><p id="challenge-battle-label"></p><button id="challenge-return">Regional challenge</button></div><details id="match-settings" class="match-settings" open><summary>Battle setup</summary><div class="battle-setup"><label>Battle mode<select id="battle-mode"><option value="human">Player vs AI</option><option value="spectate">AI vs AI</option></select></label><label id="side1-label">Your team source<select id="side1-source"></select></label><label id="player-mega-label" hidden>Choose your Mega<select id="player-mega"></select></label><button id="load-trainer" hidden>Load this team into Teams</button><p id="side1-info" class="setup-info"></p><label>Opponent team<select id="side2-source"></select></label><p id="side2-info" class="setup-info"></p></div><div class="battle-settings"><label id="difficulty1-label" hidden>Side 1 difficulty<select id="difficulty1"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label><label>Opponent difficulty<select id="difficulty"><option value="easy">Easy — random moves</option><option value="normal" selected>Normal — matchup aware</option><option value="hard">Hard — tactical</option></select></label></div></details><div class="battle-speed-control"><label>Battle speed<select id="battle-speed"><option value="fast">Fast</option><option value="normal" selected>Normal</option><option value="slow">Slow</option></select></label></div><div id="matchup" class="matchup" hidden></div><div class="battlegrid"><div><div class="arena-layout"><aside class="party-panel" aria-label="Side one party"><h3 id="party-p1-title">Your party</h3><div id="party-p1" class="party-list"></div></aside><div class="arena"><div class="opponent"><div class="health" id="p2health">Opponent</div><div class="platform"><img id="p2sprite" alt="Opponent Pokémon" hidden></div></div><div class="player"><div class="platform"><img id="p1sprite" alt="Your Pokémon" hidden></div><div class="health" id="p1health">Your Pokémon</div></div><div id="arena-message" role="status" aria-live="polite">Ready for battle</div></div><aside class="party-panel" aria-label="Side two party"><h3 id="party-p2-title">Opponent</h3><div id="party-p2" class="party-list"></div></aside></div><div class="panel"><h2 id="prompt">Choose Start battle</h2><div id="actions" class="moves"></div><div id="mega"></div><div id="switches" class="moves"></div></div></div><aside class="panel logpanel"><h2>Battle log</h2><div id="log" role="log" aria-live="polite"></div><button id="exportlog">Export log</button></aside></div></section><section id="teams" class="page" hidden><h2>Team builder</h2><p>Official Pokémon use Pokémon Showdown Random Battles role-based presets where available, adapted to Mega Arena’s level 100 rules. Newer Megas without dedicated Randbats data use labeled adaptations. Custom Mega builds remain unchanged. Add up to six. Mega Evolution and Primal Reversion are the only permitted battle gimmicks. Totem forms are excluded. All supported official Megas and both Primals are enabled. Choose a random opponent or an six-member competitive trainer team on the Battle tab. Random teams have one Mega-equivalent slot; trainer teams use their released ace.</p><div class="panel starter-draft"><div class="toolbar"><h2>Choose your starter</h2><button id="start-draft">Start new draft</button></div><p>Choose one of three Pokémon in each of six rounds. Then select one eligible member to Mega Evolve. The last round guarantees an eligible Mega if needed.</p><div id="draft-picked"></div><div id="draft-options"></div><div id="draft-final" hidden><label>Choose the team’s Mega<select id="draft-mega"></select></label><button id="finish-draft">Use drafted team</button></div><p id="draft-status" role="status"></p></div><div class="builder"><div class="panel"><h2>Add Pokémon</h2><div class="builder-filters"><label>Search<input id="build-search" placeholder="Search Pokémon..." type="search" autocomplete="off"></label><label>Form<select id="build-filter"><option value="all">All final-stage Pokémon</option><option value="mega">Current Megas</option><option value="normal">Regular Pokémon</option></select></label></div><label>Available builds<select id="build-choice" size="6" aria-label="Available Pokémon builds"></select></label><div id="build-preview"></div><button id="build-add" disabled>Add to team</button><button id="random-with-mega" class="random-with-mega" disabled>Complementary team with this Mega</button><p class="builder-help">Choose a Mega build above to replace your current team with that Mega and five complementary regular Pokémon selected for coverage, resistances and team roles.</p></div><div class="panel"><div class="toolbar"><h2 id="team-count">Your team (0/6)</h2><button id="clear-team">Clear team</button></div><div id="team-slots"></div><div class="toolbar"><button id="save">Save team</button><button id="reset">Restore sample team</button></div><p id="saveinfo" role="status"></p><details><summary>Advanced: import or edit Showdown text</summary><textarea id="team1" spellcheck="false" aria-label="Your team in Showdown format"></textarea><button id="apply-text">Apply edited text</button><button id="validate-team">Validate team</button><pre id="validation-result" role="status"></pre></details></div></div></section><section id="dex" class="page" hidden><h2>Mega roster</h2><p>Official and custom Mega Evolutions in National Pokédex order. All supported official Megas and Primals; custom playtest batch remains Venusaur through Golem, plus Jolteon. Custom sprites use the base species until artwork is ready.</p><div id="roster"></div></section><section id="playtest" class="page" hidden><h2>Automated Mega playtesting</h2><p>Run AI battles without visual delays. Each game uses the selected Mega on side 1, with randomized teammates. Opponents may be randomized or a trainer team. Results measure the performance of the current AI and builds, not universal competitive strength.</p><div class="panel playtest-form"><label>Mega to test<select id="test-mega"></select></label><label>Opponent<select id="test-opponent"></select></label><label>Number of battles<select id="test-count"><option>10</option><option>25</option><option>50</option><option>100</option></select></label><label>Difficulty (both sides)<select id="test-difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label><label>Random team size<select id="test-size"><option>6</option><option>3</option><option>1</option></select></label><div class="toolbar"><button id="run-test">Run playtest</button><button id="cancel-test" disabled>Stop after current battle</button><button id="export-test" disabled>Export report</button></div><p id="test-status" role="status"></p><div id="test-results"></div></div><p class="builder-help">Keep this page open while testing. Battles stop at 150 turns if unresolved; these are reported separately. Direct damage is measured in opponent maximum-HP percentage points after Mega Evolution. Ability counts reflect explicit activation messages only.</p></section><section id="nuzlocke" class="page" hidden><h2>Regional Nuzlocke</h2><p>Draft six Pokémon, select one Mega, and defeat the regional Gym Leaders, Elite Four and Champion consecutively. Your exact team is locked. All six Pokémon, HP, PP, held items and status recover between victories. A loss, draw or forfeit ends the challenge.</p><div class="panel challenge-setup"><label>Region<select id="challenge-region"></select></label><label>Difficulty<select id="challenge-difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label><button id="challenge-start">Start regional draft</button><button id="challenge-abandon" hidden>Abandon challenge</button></div><p id="challenge-status" role="status"></p><div id="challenge-draft" class="panel" hidden><h3 id="challenge-round"></h3><div id="challenge-picks" class="challenge-picks"></div><div id="challenge-choices"></div><div id="challenge-mega-step" hidden><label>Select your Mega<select id="challenge-mega"></select></label><button id="challenge-lock">Lock team and begin league</button></div></div><div id="challenge-run" class="panel" hidden><h3 id="challenge-heading"></h3><div id="challenge-team" class="challenge-picks"></div><div id="challenge-route"></div><button id="challenge-next" hidden>Battle next trainer</button></div><div class="panel"><h3>Earned regional crests</h3><p>One distinct crest per region, recorded on the exact Mega form that completed the league. Best difficulty and repeat clears are saved in this browser.</p><div id="challenge-badges"></div></div><p class="builder-help">Kanto is currently available; other regions unlock as their complete trainer routes are added. Progress is saved between battles. Refreshing or closing the page during an unfinished battle counts as a forfeit.</p></section></main><dialog id="reference-dialog"><div class="reference-head"><h2 id="reference-title">Battle reference</h2><button id="close-reference">Close</button></div><div id="reference-body"></div></dialog><footer>Unofficial, noncommercial fan prototype. Pokémon belongs to its respective rights holders. Battle engine: Pokémon Showdown / @pkmn/sim (MIT). Static sprites sourced from Pokémon Showdown; custom sprites temporarily use base forms.</footer><script type="module" src="./src/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a2b">
+<title>Mega Arena</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header>
+<div class="brand">
+<span class="brand-mark" aria-hidden="true">
+<svg viewBox="0 0 32 32">
+<path d="M16 2 28 9v14L16 30 4 23V9Z" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="m16 7 8 9-8 9-8-9Z" fill="currentColor"/>
+</svg>
+</span>
+<div>
+<small>MEGA EVOLUTION SANDBOX</small>
+<h1>Mega Arena</h1>
+</div>
+</div>
+<span class="tag">v0.13</span>
+</header>
+<main>
+<nav aria-label="Main navigation">
+<button data-tab="battle" class="selected" aria-current="page">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 20 20 4M14 4h6v6M4 14v6h6M4 4l16 16M4 10V4h6M14 20h6v-6"/>
+</svg>
+<span>Battle</span>
+</button>
+<button data-tab="teams">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/>
+</svg>
+<span>Teams</span>
+</button>
+<button data-tab="dex">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="m12 2 8 10-8 10-8-10zM8 12h8"/>
+</svg>
+<span>Megas</span>
+</button>
+<button data-tab="nuzlocke">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6"/>
+</svg>
+<span>Nuzlocke</span>
+</button>
+<button data-tab="playtest">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 20V4M4 20h16M8 15v-4M12 15V7M16 15v-8M20 15V3"/>
+</svg>
+<span>Playtest</span>
+</button>
+</nav>
+<section id="battle" class="page">
+<div class="page-heading">
+<div>
+<span class="eyebrow">BATTLE ARENA</span>
+<h2>Battle</h2>
+<p>Challenge a trainer, fight a random opponent, or watch two AI teams.</p>
+</div>
+</div>
+<div class="toolbar battle-toolbar">
+<button id="start">Start battle</button>
+<button id="stop" disabled>End battle</button>
+<span id="status">Ready to start</span>
+</div>
+<div id="challenge-battle" class="panel challenge-battle" hidden>
+<p id="challenge-battle-label">
+</p>
+<button id="challenge-return">Regional challenge</button>
+</div>
+<details id="match-settings" class="match-settings" open>
+<summary>Battle setup</summary>
+<div class="battle-setup">
+<label>Battle mode<select id="battle-mode">
+<option value="human">Player vs AI</option>
+<option value="spectate">AI vs AI</option>
+</select>
+</label>
+<label id="side1-label">Your team source<select id="side1-source">
+</select>
+</label>
+<label id="player-mega-label" hidden>Choose your Mega<select id="player-mega">
+</select>
+</label>
+<button id="load-trainer" hidden>Load this team into Teams</button>
+<p id="side1-info" class="setup-info">
+</p>
+<label>Opponent team<select id="side2-source">
+</select>
+</label>
+<p id="side2-info" class="setup-info">
+</p>
+</div>
+<div class="battle-settings">
+<label id="difficulty1-label" hidden>Side 1 difficulty<select id="difficulty1">
+<option value="easy">Easy</option>
+<option value="normal" selected>Normal</option>
+<option value="hard">Hard</option>
+</select>
+</label>
+<label>Opponent difficulty<select id="difficulty">
+<option value="easy">Easy — random moves</option>
+<option value="normal" selected>Normal — matchup aware</option>
+<option value="hard">Hard — tactical</option>
+</select>
+</label>
+</div>
+</details>
+<div class="battle-speed-control">
+<label>Battle speed<select id="battle-speed">
+<option value="fast">Fast</option>
+<option value="normal" selected>Normal</option>
+<option value="slow">Slow</option>
+</select>
+</label>
+</div>
+<div id="matchup" class="matchup" hidden>
+</div>
+<div class="battlegrid">
+<div>
+<div class="arena-layout">
+<aside class="party-panel" aria-label="Side one party">
+<h3 id="party-p1-title">Your party</h3>
+<div id="party-p1" class="party-list">
+</div>
+</aside>
+<div class="arena">
+<div class="opponent">
+<div class="health" id="p2health">Opponent</div>
+<div class="platform">
+<img id="p2sprite" alt="Opponent Pokémon" hidden>
+</div>
+</div>
+<div class="player">
+<div class="platform">
+<img id="p1sprite" alt="Your Pokémon" hidden>
+</div>
+<div class="health" id="p1health">Your Pokémon</div>
+</div>
+<div id="arena-message" role="status" aria-live="polite">Ready for battle</div>
+</div>
+<aside class="party-panel" aria-label="Side two party">
+<h3 id="party-p2-title">Opponent</h3>
+<div id="party-p2" class="party-list">
+</div>
+</aside>
+</div>
+<div class="panel">
+<h2 id="prompt">Choose Start battle</h2>
+<div id="actions" class="moves">
+</div>
+<div id="mega">
+</div>
+<div id="switches" class="moves">
+</div>
+</div>
+</div>
+<aside class="panel logpanel">
+<details id="log-details" open>
+<summary>Battle log</summary>
+<div id="log" role="log" aria-live="polite">
+</div>
+<button id="exportlog">Export log</button>
+</details>
+</aside>
+</div>
+</section>
+<section id="teams" class="page" hidden>
+<div class="page-heading">
+<div>
+<span class="eyebrow">BUILD YOUR PARTY</span>
+<h2>Team builder</h2>
+<p>Draft six Pokémon, create a complementary team, or choose each member yourself.</p>
+</div>
+<button id="team-to-battle">Go to battle</button>
+</div>
+<details class="rules-note">
+<summary>Team rules &amp; build sources</summary>
+<p>Official Pokémon use Pokémon Showdown Random Battles role-based presets where available, adapted to Mega Arena’s level 100 rules. Newer Megas without dedicated Randbats data use labeled adaptations. Custom Mega builds remain unchanged. Add up to six. Mega Evolution and Primal Reversion are the only permitted battle gimmicks. Totem forms are excluded. All supported official Megas and both Primals are enabled. Choose a random opponent or an six-member competitive trainer team on the Battle tab. Random teams have one Mega-equivalent slot; trainer teams use their released ace.</p>
+</details>
+<div class="panel starter-draft">
+<div class="toolbar">
+<h2>Choose your starter</h2>
+<button id="start-draft">Start new draft</button>
+</div>
+<p>Pick one of three Pokémon in each round. Choose your Mega after round six.</p>
+<div class="draft-progress" id="draft-progress" aria-label="Draft progress">
+</div>
+<div id="draft-picked">
+</div>
+<div id="draft-options">
+</div>
+<div id="draft-final" hidden>
+<label>Choose the team’s Mega<select id="draft-mega">
+</select>
+</label>
+<button id="finish-draft">Use drafted team</button>
+</div>
+<p id="draft-status" role="status">
+</p>
+</div>
+<div class="builder">
+<div class="panel">
+<h2>Add Pokémon</h2>
+<div class="builder-filters">
+<label>Search<input id="build-search" placeholder="Search Pokémon..." type="search" autocomplete="off">
+</label>
+<label>Form<select id="build-filter">
+<option value="all">All final-stage Pokémon</option>
+<option value="mega">Current Megas</option>
+<option value="normal">Regular Pokémon</option>
+</select>
+</label>
+</div>
+<label>Available builds<select id="build-choice" size="6" aria-label="Available Pokémon builds">
+</select>
+</label>
+<div id="build-count" class="result-count" role="status">
+</div>
+<div id="build-preview">
+</div>
+<button id="build-add" disabled>Add to team</button>
+<button id="random-with-mega" class="random-with-mega" disabled>Complementary team with this Mega</button>
+<p class="builder-help">Choose a Mega build above to replace your current team with that Mega and five complementary regular Pokémon selected for coverage, resistances and team roles.</p>
+</div>
+<div class="panel">
+<div class="toolbar">
+<h2 id="team-count">Your team (0/6)</h2>
+<button id="clear-team">Clear team</button>
+</div>
+<div id="team-slots">
+</div>
+<div class="toolbar">
+<button id="save">Save team</button>
+<button id="reset">Restore sample team</button>
+</div>
+<p id="saveinfo" role="status">
+</p>
+<details>
+<summary>Advanced: import or edit Showdown text</summary>
+<textarea id="team1" spellcheck="false" aria-label="Your team in Showdown format">
+</textarea>
+<button id="apply-text">Apply edited text</button>
+<button id="validate-team">Validate team</button>
+<pre id="validation-result" role="status">
+</pre>
+</details>
+</div>
+</div>
+</section>
+<section id="dex" class="page" hidden>
+<div class="page-heading">
+<div>
+<span class="eyebrow">NATIONAL POKÉDEX</span>
+<h2>Mega roster</h2>
+<p>Explore official and custom Mega Evolutions, stats, abilities and earned crests.</p>
+</div>
+</div>
+<details class="rules-note">
+<summary>Roster availability &amp; sprites</summary>
+<p>Official and custom Mega Evolutions in National Pokédex order. All supported official Megas and Primals; custom playtest batch remains Venusaur through Golem, plus Jolteon. Custom sprites use the base species until artwork is ready.</p>
+</details>
+<div class="panel roster-filters">
+<label>Search Megas<input id="roster-search" type="search" placeholder="Name, type, ability, or stone" autocomplete="off">
+</label>
+<label>Category<select id="roster-filter">
+<option value="all">All Megas &amp; Primals</option>
+<option value="official">Official</option>
+<option value="custom">Custom</option>
+<option value="earned">Crests earned</option>
+</select>
+</label>
+<p id="roster-count" class="result-count" role="status">
+</p>
+</div>
+<div id="roster">
+</div>
+</section>
+<section id="playtest" class="page" hidden>
+<div class="page-heading">
+<div>
+<span class="eyebrow">BALANCE LAB</span>
+<h2>Automated playtesting</h2>
+<p>Run AI battles without visual delays. Each game uses the selected Mega on side 1, with randomized teammates. Opponents may be randomized or a trainer team. Results measure the performance of the current AI and builds, not universal competitive strength.</p>
+</div>
+</div>
+<div class="panel playtest-form">
+<label>Mega to test<select id="test-mega">
+</select>
+</label>
+<label>Opponent<select id="test-opponent">
+</select>
+</label>
+<label>Number of battles<select id="test-count">
+<option>10</option>
+<option>25</option>
+<option>50</option>
+<option>100</option>
+</select>
+</label>
+<label>Difficulty (both sides)<select id="test-difficulty">
+<option value="easy">Easy</option>
+<option value="normal" selected>Normal</option>
+<option value="hard">Hard</option>
+</select>
+</label>
+<label>Random team size<select id="test-size">
+<option>6</option>
+<option>3</option>
+<option>1</option>
+</select>
+</label>
+<div class="toolbar">
+<button id="run-test">Run playtest</button>
+<button id="cancel-test" disabled>Stop after current battle</button>
+<button id="export-test" disabled>Export report</button>
+</div>
+<p id="test-status" role="status">
+</p>
+<progress id="test-progress" max="100" value="0" aria-label="Playtest progress" hidden>
+</progress>
+<div id="test-results">
+</div>
+</div>
+<p class="builder-help">Keep this page open while testing. Battles stop at 150 turns if unresolved; these are reported separately. Direct damage is measured in opponent maximum-HP percentage points after Mega Evolution. Ability counts reflect explicit activation messages only.</p>
+</section>
+<section id="nuzlocke" class="page" hidden>
+<div class="page-heading">
+<div>
+<span class="eyebrow">LEAGUE CHALLENGE</span>
+<h2>Regional Nuzlocke</h2>
+<p>Draft six Pokémon, select one Mega, and defeat the regional Gym Leaders, Elite Four and Champion consecutively. Your exact team is locked. All six Pokémon, HP, PP, held items and status recover between victories. A loss, draw or forfeit ends the challenge.</p>
+</div>
+</div>
+<div class="panel challenge-setup">
+<label>Region<select id="challenge-region">
+</select>
+</label>
+<label>Difficulty<select id="challenge-difficulty">
+<option value="easy">Easy</option>
+<option value="normal" selected>Normal</option>
+<option value="hard">Hard</option>
+</select>
+</label>
+<button id="challenge-start">Start regional draft</button>
+<button id="challenge-abandon" hidden>Abandon challenge</button>
+</div>
+<p id="challenge-status" role="status">
+</p>
+<div id="challenge-draft" class="panel" hidden>
+<h3 id="challenge-round">
+</h3>
+<div id="challenge-draft-progress" class="draft-progress" aria-label="Draft progress">
+</div>
+<div id="challenge-picks" class="challenge-picks">
+</div>
+<div id="challenge-choices">
+</div>
+<div id="challenge-mega-step" hidden>
+<label>Select your Mega<select id="challenge-mega">
+</select>
+</label>
+<button id="challenge-lock">Lock team and begin league</button>
+</div>
+</div>
+<div id="challenge-run" class="panel" hidden>
+<h3 id="challenge-heading">
+</h3>
+<progress id="challenge-progress" max="13" value="0" aria-label="League progress">
+</progress>
+<div id="challenge-upcoming">
+</div>
+<div id="challenge-team" class="challenge-picks">
+</div>
+<div id="challenge-route">
+</div>
+<button id="challenge-next" hidden>Battle next trainer</button>
+</div>
+<div class="panel">
+<h3>Earned regional crests</h3>
+<p>One distinct crest per region, recorded on the exact Mega form that completed the league. Best difficulty and repeat clears are saved in this browser.</p>
+<div id="challenge-badges">
+</div>
+</div>
+<p class="builder-help">Kanto is currently available; other regions unlock as their complete trainer routes are added. Progress is saved between battles. Refreshing or closing the page during an unfinished battle counts as a forfeit.</p>
+</section>
+</main>
+<dialog id="reference-dialog" aria-labelledby="reference-title">
+<div class="reference-head">
+<h2 id="reference-title">Battle reference</h2>
+<button id="close-reference">Close</button>
+</div>
+<div id="reference-body">
+</div>
+</dialog>
+<footer>Unofficial, noncommercial fan prototype. Pokémon belongs to its respective rights holders. Battle engine: Pokémon Showdown / @pkmn/sim (MIT). Static sprites sourced from Pokémon Showdown; custom sprites temporarily use base forms.</footer>
+<script type="module" src="./src/main.js">
+</script>
+</body>
+</html>
