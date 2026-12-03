@@ -1,0 +1,35 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Dex,BattleStreams,Teams} from '@pkmn/sim';
+import {makeMod} from './roster.js';
+
+test('custom and official Mega Evolution are available and resolve in the same battle',{timeout:15000},async()=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex));
+ const streams=BattleStreams.getPlayerStreams(new BattleStreams.BattleStream({dex}));
+ const makeTeam=(species,item,ability)=>Teams.pack([{species,item,ability,moves:['Protect','Substitute'],level:100,nature:'Serious'}]);
+ const player1=makeTeam('Jolteon','Jolteonite','Volt Absorb');
+ const player2=makeTeam('Charizard','Charizardite X','Blaze');
+ const request=async stream=>{
+  for await(const chunk of stream){
+   for(const line of chunk.split('\n')){
+    if(line.startsWith('|error|'))throw new Error(line);
+    if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}
+   }
+  }
+  throw new Error('Stream closed without a battle request');
+ };
+ const write=async(a,b)=>{await Promise.all([streams.p1.write(a),streams.p2.write(b)])};
+ try{
+  await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena'})+'\n>player p1 '+JSON.stringify({name:'Player',team:player1})+'\n>player p2 '+JSON.stringify({name:'Computer',team:player2}));
+  let [a,b]=await Promise.all([request(streams.p1),request(streams.p2)]);
+  if(a.teamPreview&&b.teamPreview){await write('team 1','team 1');[a,b]=await Promise.all([request(streams.p1),request(streams.p2)])}
+  const choice=r=>{const p=r.active?.[0];assert.ok(p?.canMegaEvo||p?.canMegaEvoX||p?.canMegaEvoY,'Mega Evolution is unavailable: '+JSON.stringify(r));return 'move 1 '+(p.canMegaEvo?'mega':p.canMegaEvoX?'megax':'megay')};
+  await write(choice(a),choice(b));
+  [a,b]=await Promise.all([request(streams.p1),request(streams.p2)]);
+  assert.match(a.side.pokemon[0].details,/Jolteon-Mega/);
+  assert.match(b.side.pokemon[0].details,/Charizard-Mega-X/);
+  assert.equal(a.side.pokemon[0].ability,'electromorphosis');
+  assert.equal(b.side.pokemon[0].ability,'toughclaws');
+  assert.ok(!a.active[0].canMegaEvo&&!a.active[0].canMegaEvoX&&!a.active[0].canMegaEvoY);
+ }finally{await streams.omniscient.writeEnd()}
+});
