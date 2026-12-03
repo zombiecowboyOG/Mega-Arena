@@ -2,4 +2,140 @@ export function parseCondition(c=''){const [value,status='']=c.split(' ');const 
 export function sideOf(s=''){return s.slice(0,2)}
 export function speciesOf(s=''){return s.split(',')[0]}
 export function spriteURL(species,back=false){const key=species.toLowerCase().replace(/[^a-z0-9-]/g,'');const custom=key==='jolteon-mega'?'jolteon':key;return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+'/'+custom+'.png'}
-export function humanLine(line){const p=line.split('|'),a=p[2]||'',b=p[3]||'',c=p[4]||'';const name=s=>s.replace(/^p[12][a-z]?: /,'');switch(p[1]){case 'turn':return '— Turn '+a+' —';case 'switch':case 'drag':return name(a)+' enters the battle!';case 'move':return name(a)+' used '+b+'!';case '-damage':return name(a)+' HP: '+b;case '-heal':return name(a)+' recovered HP: '+b;case '-mega':return name(a)+' Mega Evolved!';case '-ability':return name(a)+' — '+b;case 'faint':return name(a)+' fainted!';case '-supereffective':return 'It was super effective!';case '-resisted':return 'It was not very effective.';case '-immune':return name(a)+' was unaffected.';case '-crit':return 'A critical hit!';case '-miss':return name(a)+' missed!';case 'win':return a+' wins!';case 'tie':return 'The battle ended in a tie.';case '-status':return name(a)+' gained '+b+'.';case 'error':return a;case '-boost':case '-unboost':return name(a)+' '+b+' '+(p[1]==='-boost'?'rose':'fell')+' ('+c+').';case '-weather':return 'Weather: '+a;case '-fieldstart':case '-fieldend':return a+' '+(p[1]==='-fieldstart'?'started':'ended')+'.';case 'detailschange':case '-formechange':return name(a)+' became '+speciesOf(b)+'.';default:return /^\|-/.test(line)?p.slice(1).join(' · '):'';}}
+
+export function displaySpecies(value=''){
+ return speciesOf(value).replace(/^(.*)-Mega(?:-([XY]))?$/i,(_,base,variant)=>'Mega '+base+(variant?' '+variant:''));
+}
+const statusNames={brn:'burned',par:'paralyzed',psn:'poisoned',tox:'badly poisoned',slp:'asleep',frz:'frozen'};
+const stats={atk:'Attack',def:'Defense',spa:'Special Attack',spd:'Special Defense',spe:'Speed',accuracy:'accuracy',evasion:'evasion'};
+const effectName=s=>String(s||'').replace(/^(ability|move|item):\s*/i,'');
+const readable=(s='')=>effectName(s).replace(/^(p[12][a-z]?: )/,'');
+const possessive=s=>s.endsWith('s')?s+"'":s+"'s";
+const weatherNames={raindance:'rain',sunnyday:'harsh sunlight',sandstorm:'a sandstorm',hail:'hail',snow:'snow',deltastream:'strong winds',desolateland:'extremely harsh sunlight',primordialsea:'heavy rain'};
+const effectKey=s=>effectName(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+export function createBattleLog({dex}={}){
+ const active={};const resolve=(kind,value)=>{
+  const clean=effectName(value);const e=dex?.[kind]?.get(clean);
+  return e?.exists?e.name:clean;
+ };
+ const actor=ident=>{
+  const side=sideOf(ident);
+  if(!['p1','p2'].includes(side))return readable(ident);
+  const entry=active[side], nickname=readable(ident);
+  const label=entry?.ident===ident?entry.name:displaySpecies(nickname);
+  return (side==='p2'?'The opposing ':'')+label;
+ };
+ const source=(parts)=>{
+  const from=parts.find(s=>s.startsWith('[from] '))?.slice(7)||'';
+  const of=parts.find(s=>s.startsWith('[of] '))?.slice(5)||'';
+  return {from,of,key:effectKey(from),name:effectName(from)};
+ };
+ const out=(line)=>{
+  const p=line.split('|'),kind=p[1],a=p[2]||'',b=p[3]||'',c=p[4]||'';
+  const side=sideOf(a),prev=active[side],who=actor(a),origin=source(p.slice(4)),eff=effectName(b),key=effectKey(b);
+  const owner=origin.of?actor(origin.of):who;
+  const effectText=origin.from?origin.from.startsWith('ability:')?resolve('abilities',origin.name):origin.from.startsWith('item:')?resolve('items',origin.name):origin.name:'';
+  switch(kind){
+   case 'start':return 'The battle began!';
+   case 'turn':return 'Turn '+a;
+   case 'switch':case 'drag':case 'replace':{
+    const name=displaySpecies(b);const nickname=readable(a);
+    active[side]={ident:a,name:nickname===speciesOf(b)||/Mega/.test(name)?name:nickname,species:name,...parseCondition(c)};
+    return side==='p2'?'The opponent sent out '+name+'!':'Go! '+name+'!';
+   }
+   case 'detailschange':case '-formechange':{
+    const name=displaySpecies(b);
+    if(prev?.species===name)return '';
+    if(prev){prev.name=name;prev.species=name}
+    return name.startsWith('Mega ')?who+' Mega Evolved into '+name+'!':who+' transformed into '+name+'!';
+   }
+   case '-mega':{
+    if(prev?.species?.startsWith('Mega '))return '';
+    const stone=dex?.items?.get(c),target=typeof stone?.megaStone==='string'?stone.megaStone:stone?.megaStone?.[b]||Object.values(stone?.megaStone||{})[0];
+    if(target){const name=displaySpecies(target);if(prev){prev.name=name;prev.species=name}return who+' Mega Evolved into '+name+'!'}
+    return who+' Mega Evolved!';
+   }
+   case 'move':return who+' used '+resolve('moves',b)+'!';
+   case '-damage':case '-heal':case '-sethp':{
+    const next=parseCondition(b);const prior=prev?.ident===a?prev:null;
+    const delta=prior?Math.round(Math.abs(next.hp/next.max-prior.hp/prior.max)*100):null;
+    if(prior)Object.assign(prior,next);
+    if(kind==='-sethp')return who+"'s HP changed to "+Math.round(100*next.hp/next.max)+'%.';
+    const healing=kind==='-heal';
+    if(!healing&&origin.key==='brn')return who+' was hurt by its burn'+(delta?' (−'+delta+'% HP)':'')+'!';
+    if(!healing&&['psn','tox'].includes(origin.key))return who+' was hurt by poison'+(delta?' (−'+delta+'% HP)':'')+'!';
+    if(!healing&&origin.key==='recoil')return who+' was hurt by recoil'+(delta?' (−'+delta+'% HP)':'')+'!';
+    const amount=delta===null?'':delta===0&&prior&&next.hp!==prior.hp?' less than 1%':' '+delta+'%';
+    return who+(healing?' recovered':' lost')+amount+' HP'+(effectText?' from '+effectText:'')+'!';
+   }
+   case '-ability':return possessive(who)+' ability, '+resolve('abilities',b)+', activated!';
+   case '-activate':{
+    if(key==='electromorphosis')return who+' charged up its next Electric-type attack with Electromorphosis!';
+    if(key==='protect'||key==='detect'||key==='kingsshield'||key==='spikyshield'||key==='banefulbunker')return who+' protected itself!';
+    if(key==='substitute')return possessive(who)+' substitute took the hit!';
+    if(key==='confusion')return who+' is confused!';
+    if(b.startsWith('ability:'))return possessive(who)+' '+resolve('abilities',eff)+' activated!';
+    if(b.startsWith('item:'))return who+' activated its '+resolve('items',eff)+'!';
+    return who+' activated '+eff+'!';
+   }
+   case '-start':{
+    if(key==='charge')return who+' became charged! Its next Electric-type attack will deal double damage.';
+    if(key==='substitute')return who+' created a substitute!';
+    if(key==='confusion')return who+' became confused!';
+    if(key==='leechseed')return who+' was seeded!';
+    if(key==='taunt')return who+' fell for the taunt!';
+    if(key==='encore')return who+' received an encore!';
+    if(key==='perish3'||key==='perish2'||key==='perish1'||key==='perish0')return possessive(who)+' perish count fell to '+key.slice(-1)+'!';
+    return who+' is now affected by '+eff+(effectText?' ('+effectText+')':'')+'!';
+   }
+   case '-end':
+    if(key==='charge')return possessive(who)+' electric charge was used up!';
+    if(key==='substitute')return possessive(who)+' substitute faded!';
+    if(key==='confusion')return who+' snapped out of confusion!';
+    return who+' is no longer affected by '+eff+'!';
+   case '-singleturn':return key==='protect'||key==='detect'?who+' is protecting itself!':who+' is using '+eff+' this turn.';
+   case '-singlemove':return who+' prepared '+eff+'!';
+   case '-status':return who+' became '+(statusNames[b]||b)+'!';
+   case '-curestatus':return who+' recovered from '+({brn:'its burn',par:'paralysis',psn:'poison',tox:'poison',slp:'sleep',frz:'being frozen'}[b]||b)+'!';
+   case 'cant':{
+    const why=effectKey(b);
+    return why==='slp'?who+' is fast asleep.':why==='par'?who+' is fully paralyzed!':why==='frz'?who+' is frozen solid!':why==='flinch'?who+' flinched and could not move!':why==='recharge'?who+' must recharge!':who+' could not move because of '+eff+'!';
+   }
+   case '-boost':case '-unboost':{
+    const n=Number(c),verb=kind==='-boost'?'rose':'fell';
+    return possessive(who)+' '+(stats[b]||b)+' '+(n>=3?'drastically ':n===2?'sharply ':'')+verb+'!';
+   }
+   case '-setboost':return possessive(who)+' '+(stats[b]||b)+' was set to stage '+c+'.';
+   case '-clearboost':return possessive(who)+' stat changes were reset!';
+   case '-clearallboost':return 'All stat changes were reset!';
+   case '-item':return who+' obtained '+resolve('items',b)+'!';
+   case '-enditem':return who+(p.includes('[eat]')?' ate its ':' lost its ')+resolve('items',b)+'!';
+   case '-weather':{
+    if(a==='none')return 'The weather returned to normal.';
+    const w=weatherNames[effectKey(a)]||effectName(a);
+    return p.includes('[upkeep]')?'The '+w+' continues.':'The weather changed to '+w+'!';
+   }
+   case '-fieldstart':return effectName(a)+' began!';
+   case '-fieldend':return effectName(a)+' ended!';
+   case '-sidestart':return eff+' appeared on '+(side==='p2'?"the opponent's":"your")+' side!';
+   case '-sideend':return eff+' disappeared from '+(side==='p2'?"the opponent's":"your")+' side!';
+   case 'faint':return who+' fainted!';
+   case '-supereffective':return 'It was super effective!';
+   case '-resisted':return 'It was not very effective.';
+   case '-immune':return 'It had no effect on '+who+'!';
+   case '-crit':return 'A critical hit!';
+   case '-miss':return who+' missed!';
+   case '-fail':return who+"'s action failed!";
+   case '-notarget':return 'There was no target!';
+   case '-hitcount':return 'Hit '+b+' times!';
+   case 'win':return a==='Player'?'You won the battle!':a==='Computer'?'The computer won the battle.':a+' won the battle!';
+   case 'tie':return 'The battle ended in a tie.';
+   case 'error':return 'Battle error: '+a;
+   case '-message':case 'message':case '-hint':return a;
+   // Technical and rendering-only events do not belong in the readable log.
+   default:return '';
+  }
+ };
+ return {format:out,reset(){for(const side of Object.keys(active))delete active[side]}};
+}
+export function humanLine(line){return createBattleLog().format(line)}
