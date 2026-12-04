@@ -3,7 +3,16 @@ export function sideOf(s=''){return s.slice(0,2)}
 export function speciesOf(s=''){return s.split(',')[0]}
 import {customMegas} from './roster.js';
 const customSpriteBases=new Map(customMegas.map(m=>[m.name.toLowerCase(),m.base.toLowerCase()]));
-export function spriteURL(species,back=false){const key=species.toLowerCase().replace(/[^a-z0-9-]/g,'');const custom=customSpriteBases.get(key)||key;return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+'/'+custom+'.png'}
+// Approved custom artwork. A single front sprite is used for both sides until a rear view is supplied.
+const customSpriteURLs=new Map([
+ ['butterfree-mega','https://cdn.openart.ai/openart-ai/production/2026-12/create-image/WeDEadZNeblaLrL7w4Jh/0217963577667879e89f26b858b9d25ce524a85522bfdafd64fb8_1796357780975_7b546607.png']
+]);
+export function spriteURL(species,back=false,{fallback=false}={}){
+ const key=speciesOf(species).toLowerCase().replace(/[^a-z0-9-]/g,'');
+ if(!fallback&&customSpriteURLs.has(key))return customSpriteURLs.get(key);
+ const custom=customSpriteBases.get(key)||key;
+ return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+'/'+custom+'.png';
+}
 
 export function displaySpecies(value=''){
  return speciesOf(value).replace(/^(.*)-Primal$/i,(_,base)=>'Primal '+base).replace(/^(.*)-Mega(?:-([XY]))?$/i,(_,base,variant)=>'Mega '+base+(variant?' '+variant:''));
