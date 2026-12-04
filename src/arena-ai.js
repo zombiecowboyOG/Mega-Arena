@@ -1,5 +1,6 @@
 import {RandomPlayerAI} from '@pkmn/sim';
 import {id} from './roster.js';
+import {alivePokemon,availableSwitches,megaSuffix,moveTargets,moveChoice,switchChoices} from './doubles.js';
 const recovery=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest']);
 const setup=new Set(['dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
 const hazards=new Set(['stealthrock','spikes','toxicspikes','stickyweb']);
@@ -112,7 +113,66 @@ export class ArenaAI extends RandomPlayerAI {
   if(['detailschange','-formechange','replace'].includes(kind))this.observedAbilities.delete(ident);
  }
  receiveLine(line){this.observe(line);return super.receiveLine(line);}
+ receiveDoubles(r){
+  if(!r||r.wait)return;
+  if(r.teamPreview){this.choose('default');return;}
+  const party=r.side?.pokemon||[],dex=this.arenaDex,battle=this.arenaBattle.battle,ownSide=r.side.id,foeSide=ownSide==='p1'?'p2':'p1',level=this.difficulty;
+  const own=party.slice(0,2),foes=battle?.[foeSide]?.active||[];
+  const publicFoe=p=>{
+   const s=(p?.illusion||p)?.species,abilities=Object.values(s?.abilities||{}),observed=this.observedAbilities.get(p?.toString?.()),known=observed||(new Set(abilities).size===1?abilities[0]:'');
+   return {types:s?.types||[],baseStats:s?.baseStats||{def:85,spd:85},hp:p?.maxhp?p.hp/p.maxhp:1,status:p?.status||'',boosts:p?.boosts||{},ability:known,grounded:!s?.types?.includes('Flying')&&id(known)!=='levitate'};
+  };
+  const visible=foes.filter(alivePokemon).map(publicFoe);
+  const rate=p=>{const f=formFor(dex,p);return hpFraction(p)*60+Math.max(0,...(p.moves||[]).flatMap(n=>visible.map(v=>offense(dex,dex.moves.get(n),f,v,{ability:p.ability}))))*.35-Math.max(1,...visible.map(v=>danger(dex,f,v)))*30;};
+  if(r.forceSwitch){this.choose(switchChoices(r.forceSwitch,party,xs=>level==='easy'?randomPick(xs,this.rng):[...xs].sort((a,b)=>rate(b.p)-rate(a.p))[0]));return;}
+  let usedMega=false;const usedSwitches=[];
+  const choices=r.active.map((a,i)=>{
+   const p=own[i];if(!a||!alivePokemon(p)||p.commanding)return 'pass';
+   const suffix=usedMega?'':megaSuffix(a),form=formFor(dex,p,suffix?(a.canMegaEvo||a.canMegaEvoX||a.canMegaEvoY):null);
+   const self=battle?.[ownSide]?.active?.[i];
+   const ctx={difficulty:level,ability:suffix?form.abilities?.[0]:p.ability,status:self?.status,charged:!!self?.volatiles?.charge,weather:battle?.field?.weather,terrain:battle?.field?.terrain,grounded:!form.types.includes('Flying')&&id(p.ability||'')!=='levitate',hp:hpFraction(p),boosts:self?.boosts||{},activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,hasBench:availableSwitches(party).length>0,foeRemaining:battle?.[foeSide]?.pokemonLeft||1};
+   const candidates=[];
+   for(const [j,slot] of (a.moves||[]).entries()){
+    if(slot.disabled)continue;
+    const m=dex.moves.get(slot.id||slot.move),targets=moveTargets(slot.target||m.target,i,own,foes);
+    const score=v=>scoreMove(dex,m,form,v,{...ctx,danger:danger(dex,form,v)});
+    if(targets!==null){
+     for(const t of targets){
+      if(t.side==='ally'){
+       const ally=dex.species.get(String(t.p.details||'').split(',')[0]);
+       let value=damageCategory(m)?-900:['heal pulse','floral healing'].includes(m.name.toLowerCase())?120*(1-hpFraction(t.p)):['helpinghand','decorate','coaching','howl'].includes(m.id)?85:-25;
+       if(damageCategory(m)&&['Water Absorb','Volt Absorb','Flash Fire','Storm Drain','Lightning Rod','Sap Sipper','Motor Drive'].includes(t.p.ability)&&abilityFactor(m,form,{types:ally.types,ability:t.p.ability},{...ctx,typeFactor:effectiveness(dex,m,ally.types)})===0)value=15;
+       if(damageCategory(m)&&value<0)continue;
+       candidates.push({choice:moveChoice(j+1,t.loc,suffix),score:value});
+      }else candidates.push({choice:moveChoice(j+1,t.loc,suffix),score:score(publicFoe(t.p))});
+     }
+     if(!targets.length)candidates.push({choice:moveChoice(j+1,0,suffix),score:-1000});
+    }else{
+     let value=visible.length?Math.max(...visible.map(score)):0;
+     if(damageCategory(m)&&['allAdjacent','allAdjacentFoes','all'].includes(m.target)){
+      value=visible.reduce((sum,v)=>sum+Math.max(0,score(v)),0)*(visible.length>1?.75:1);
+      if(['allAdjacent','all'].includes(m.target)&&alivePokemon(own[i^1])){
+       const ally=formFor(dex,own[i^1]);
+       const harm=offense(dex,m,form,{types:ally.types,baseStats:ally.baseStats,ability:own[i^1].ability},ctx);
+       value-=harm*1.15;
+      }
+     }
+     if(['protect','detect'].includes(m.id))value=ctx.protectLast?-90:ctx.hp<.3?95:20;
+     candidates.push({choice:moveChoice(j+1,0,suffix),score:value});
+    }
+   }
+   const switches=availableSwitches(party,usedSwitches);
+   if(!a.trapped&&switches.length&&(!candidates.length||level==='hard'&&Math.max(...candidates.map(c=>c.score))<0)){
+    const pick=[...switches].sort((a,b)=>rate(b.p)-rate(a.p))[0];usedSwitches.push(pick.index);return 'switch '+pick.index;
+   }
+   const pick=level==='easy'?randomPick(candidates,this.rng):candidates.map(c=>({...c,score:c.score+this.rng()*(level==='normal'?22:5)})).sort((a,b)=>b.score-a.score)[0];
+   if(suffix)usedMega=true;
+   return pick?.choice||'move 1'+suffix;
+  });
+  this.choose(choices.join(', '));
+ }
  receiveRequest(r){
+  if(r?.active?.length>1||r?.forceSwitch?.length>1||this.arenaBattle.battle?.gameType==='doubles'){this.receiveDoubles(r);return;}
   if(!r||r.wait)return;
   const party=r.side?.pokemon||[],dex=this.arenaDex,level=this.difficulty;
   const battle=this.arenaBattle.battle,ownSide=r.side?.id||'p2',foeSide=ownSide==='p1'?'p2':'p1',opponent=battle?.[foeSide]?.active?.[0];
