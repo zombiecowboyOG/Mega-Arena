@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,Teams} from '@pkmn/sim';
-import {makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isTotemForm,isMegaEquivalentItem,occupiesMegaSlot,megaBase,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove} from './roster.js';
+import {makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isTotemForm,isMegaEquivalentItem,occupiesMegaSlot,megaBase,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove,unevolvedItems} from './roster.js';
 import {normalSpecies,buildCatalog,randomTeam,poolFor,doublesCatalog} from './builds.js';
 
 const dex=Dex.mod('megaarena',makeMod(Dex));
@@ -29,7 +29,7 @@ test('regular final-stage catalog is broad; every preset is usable and has valid
   const s=p.set;
   const base=dex.species.get(s.species);
   assert.ok(base.exists,p.label);
-  if(!p.mega)assert.ok(!base.evos?.length,p.label+' is not fully evolved');
+  if(!p.mega&&base.evos?.length)assert.equal(s.item,unevolvedItems[base.id],p.label+' must be an approved item-dependent exception');
   assert.ok(dex.items.get(s.item).exists,p.label+' item');
   assert.ok(dex.abilities.get(s.ability).exists,p.label+' ability');
   assert.ok(Object.values(base.abilities).includes(s.ability),p.label+' pre-Mega ability');
@@ -223,4 +223,14 @@ test('Mega Wigglytuff retains recovery and both STAB attacks in Doubles',()=>{
   for(const move of p.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Wigglytuff')).has(idFor(move)),move);
  }
  assert.equal(dex.species.get('Wigglytuff-Mega').abilities[0],'Fluffy');
+});
+
+test('unevolved roster is limited to approved item-dependent exceptions in both formats',()=>{
+ for(const builds of [catalog,doublesCatalog(Dex,dex,catalog)])for(const [species,item] of Object.entries(unevolvedItems)){
+  const p=builds.find(p=>p.id===species);assert.ok(p,'Missing exception '+species);assert.equal(p.set.item,item,species);assert.doesNotThrow(()=>checkReleaseSet(Dex,dex,p.set));
+  assert.throws(()=>checkReleaseSet(Dex,dex,{...p.set,item:'Leftovers'}),/must hold/);
+ }
+ for(const species of ['Bulbasaur','Charmander','Squirtle','Onix','Flaaffy','Weepinbell','Sealeo','Girafarig','Primeape','Magneton']){
+  assert.ok(!byId.has(Dex.species.get(species).id),species);assert.throws(()=>checkReleaseSet(Dex,dex,{species,item:'Eviolite',moves:['Protect']}),/not an eligible unevolved/);
+ }
 });

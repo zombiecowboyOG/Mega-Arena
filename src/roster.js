@@ -347,6 +347,9 @@ const entries=[
 ];
 export const customMegas=entries.map(([base,stone,type,ability,stats,page,addedMoves=[],removedMoves=[]])=>({base,name:base+'-Mega',stone,types:type.split('/'),ability,stats:Object.fromEntries(['hp','atk','def','spa','spd','spe'].map((key,i)=>[key,stats[i]])),addedMoves,removedMoves,source:'Kanto Layout '+(base==='Jolteon'?'07':'09')+', printed page '+page}));
 export const id=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+// Only these item-dependent unevolved species are eligible in ordinary Arena teams.
+export const unevolvedItems=Object.freeze({"pikachu":"Light Ball","clamperl":"Deep Sea Tooth","chansey":"Eviolite","porygon2":"Eviolite","dusclops":"Eviolite","clefairy":"Eviolite","murkrow":"Eviolite","gligar":"Eviolite","rhydon":"Eviolite","bisharp":"Eviolite","duraludon":"Eviolite","corsolagalar":"Eviolite","tangela":"Eviolite","ferroseed":"Eviolite","gurdurr":"Eviolite","golbat":"Eviolite","scyther":"Eviolite","piloswine":"Eviolite"});
+export const eligibleEvolution=s=>!s?.evos?.length||Object.hasOwn(unevolvedItems,s.id);
 export const inRelease=s=>s?.num>=3&&s.num<=76||s?.id==='jolteonmega';
 export function isPrimalEquivalent(s){return ['kyogreprimal','groudonprimal'].includes(s?.id||id(s?.name||''));}
 export const primalTarget=item=>({redorb:'Groudon-Primal',blueorb:'Kyogre-Primal'}[item?.id]||null);
@@ -443,5 +446,6 @@ export function checkReleaseSet(Dex,dex,set){
  if(targets.some(n=>deferredOfficialMegas.has(id(n))))throw Error(item.name+' is temporarily unavailable until its official Mega ability is released. The base Pokémon remains playable.');
  if(targets.length&&!targets.some(n=>allowedMega(Dex,dex.species.get(n))))throw Error(item.name+' is outside the current Mega playtest roster.');
  if(primalTarget(item)&&id(dex.species.get(primalTarget(item)).baseSpecies)!==species.id)throw Error(item.name+' must be held by its corresponding Pokémon.');
+ if(species.evos?.length){const required=unevolvedItems[species.id];if(!required)throw Error(species.name+' is not an eligible unevolved Pokémon.');if(item.id!==id(required))throw Error(species.name+' must hold '+required+' to be eligible.');}
  if(['machop','machoke','machamp'].includes(species.id)&&set.moves.some(m=>id(m)==='poweruppunch'))throw Error('Power-Up Punch was removed from the Machop line.');
 }

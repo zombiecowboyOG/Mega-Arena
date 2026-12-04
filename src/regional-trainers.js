@@ -33,7 +33,7 @@ const groups=[
     "Whitney",
     "Gym Leader",
     "Miltank",
-    "Bibarel|Lickilicky|Clefable|Girafarig|Delcatty|Miltank"
+    "Bibarel|Lickilicky|Clefable|Farigiraf|Delcatty|Miltank"
    ],
    [
     "morty",
@@ -47,7 +47,7 @@ const groups=[
     "Chuck",
     "Gym Leader",
     "Poliwrath",
-    "Medicham|Hitmonchan|Hitmonlee|Breloom|Primeape|Poliwrath"
+    "Medicham|Hitmonchan|Hitmonlee|Breloom|Annihilape|Poliwrath"
    ],
    [
     "jasmine",
@@ -131,7 +131,7 @@ const groups=[
     "Wattson",
     "Gym Leader",
     "Manectric",
-    "Magneton|Electrode|Lanturn|Ampharos|Raichu|Manectric"
+    "Magnezone|Electrode|Lanturn|Ampharos|Raichu|Manectric"
    ],
    [
     "flannery",
@@ -173,7 +173,7 @@ const groups=[
     "Wallace",
     "Gym Leader",
     "Milotic",
-    "Luvdisc|Whiscash|Sealeo|Seaking|Ludicolo|Milotic"
+    "Luvdisc|Whiscash|Walrein|Seaking|Ludicolo|Milotic"
    ],
    [
     "sidney",
@@ -215,7 +215,7 @@ const groups=[
     "Juan",
     "Gym Leader",
     "Kingdra",
-    "Luvdisc|Whiscash|Sealeo|Crawdaunt|Ludicolo|Kingdra",
+    "Luvdisc|Whiscash|Walrein|Crawdaunt|Ludicolo|Kingdra",
     null,
     true
    ]
@@ -308,7 +308,7 @@ const groups=[
     "Lucian",
     "Elite Four",
     "Bronzong",
-    "Mr. Mime|Girafarig|Medicham|Alakazam|Espeon|Bronzong"
+    "Mr. Mime|Farigiraf|Medicham|Alakazam|Espeon|Bronzong"
    ],
    [
     "cynthia",
@@ -350,7 +350,7 @@ const groups=[
     "Elesa",
     "Gym Leader",
     "Zebstrika",
-    "Emolga|Flaaffy|Galvantula|Eelektross|Stunfisk|Zebstrika"
+    "Emolga|Ampharos|Galvantula|Eelektross|Stunfisk|Zebstrika"
    ],
    [
     "clay",
@@ -488,7 +488,7 @@ const groups=[
     "Grant",
     "Gym Leader",
     "Tyrantrum",
-    "Aurorus|Onix|Probopass|Cradily|Aerodactyl|Tyrantrum"
+    "Aurorus|Steelix|Probopass|Cradily|Aerodactyl|Tyrantrum"
    ],
    [
     "korrina",
@@ -502,14 +502,14 @@ const groups=[
     "Ramos",
     "Gym Leader",
     "Gogoat",
-    "Jumpluff|Weepinbell|Trevenant|Leafeon|Roserade|Gogoat"
+    "Jumpluff|Victreebel|Trevenant|Leafeon|Roserade|Gogoat"
    ],
    [
     "clemont",
     "Clemont",
     "Gym Leader",
     "Heliolisk",
-    "Emolga|Magneton|Ampharos|Luxray|Dedenne|Heliolisk"
+    "Emolga|Magnezone|Ampharos|Luxray|Dedenne|Heliolisk"
    ],
    [
     "valerie",
@@ -586,7 +586,7 @@ const groups=[
     "Hala",
     "Island Kahuna",
     "Crabominable",
-    "Hariyama|Primeape|Bewear|Poliwrath|Machamp|Crabominable"
+    "Hariyama|Annihilape|Bewear|Poliwrath|Machamp|Crabominable"
    ],
    [
     "lana",
