@@ -77,6 +77,10 @@ test('Mega Raticate uses distinct bundled front and rear sprites',()=>{
 test('Mega Fearow uses distinct bundled front and rear sprites',()=>{
  assert.equal(spriteURL('Fearow-Mega, L100'),'./sprites/fearow-mega.png');
  assert.equal(spriteURL('fearowmega',true),'./sprites/fearow-mega-back.png');
+ assert.equal(spriteURL('Fearow-Mega',false,{shiny:true}),'./sprites/fearow-mega-shiny.png');
+ assert.equal(spriteURL('Fearow-Mega',true,{shiny:true}),'./sprites/fearow-mega-back-shiny.png');
+ assert.equal(spriteNeedsMegaMark('Fearow-Mega',true,{shiny:true}),false);
+ assert.notDeepEqual(checkPNG('fearow-mega-shiny'),checkPNG('fearow-mega-back-shiny'));
  assert.match(spriteURL('Fearow'),/gen5\/fearow\.png$/);
  assert.match(spriteURL('Fearow-Mega',true,{fallback:true}),/gen5-back\/fearow\.png$/);
  assert.equal(spriteNeedsMegaMark('Fearow-Mega',true,{fallback:true}),true);
