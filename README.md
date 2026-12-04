@@ -60,3 +60,6 @@ Easy still chooses random legal actions. Normal and Hard estimate speed order, d
 
 ## v0.21 — Game-title crests and ball ranks
 Regional Singles and Doubles crests use original paired game titles and matching color accents. Each displays the best earned ball: Poké Ball (Easy), Great Ball (Normal), Ultra Ball (Hard), Master Ball (Hard with no player Pokémon fainting anywhere in the entire run). Player-side simulator faint events are tracked across all battles, including doubles, healing, revival and technical retries. Legacy Hard records without verified flawless history remain Ultra Ball. Repeated clears retain the highest rank and increment the clear count. Earlier untracked battles cannot qualify for Master Ball. Active runs show current faint count and possible ball rank.
+
+### v0.21.1 — Locked-move target fix
+Use the simulator's requested target field rather than falling back to ordinary move metadata. Meteor Beam and other locked/recharging actions do not accept another target on continuation. Required target positions remain valid even if a partner has fainted; the simulator decides the resulting failure or retargeting. Applies to automated playtesting, both AI sides, and manual doubles.
