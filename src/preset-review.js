@@ -1,0 +1,124 @@
+// Post-selection competitive review. Historical Randbats pools are useful
+// move sources, but their level-scaled roles aren't level-100 EV spreads.
+// Only default presets are adjusted; imported/locked player teams are untouched.
+import {id,isOtherGimmickMove} from './roster.js';
+import {coherentMoves} from './randbats.js';
+const utility=new Set(['uturn','voltswitch','flipturn','rapidspin','mortalspin','knockoff','fakeout','nuzzle','icywind','electroweb','snarl','chillingwater','foulplay','bodypress','seismictoss','nightshade','superfang','naturesmadness','ruination','counter','mirrorcoat','metalburst','endeavor','finalgambit']);
+const hazards=new Set(['stealthrock','spikes','toxicspikes','stickyweb']);
+const recovery=new Set(['recover','roost','softboiled','slackoff','shoreup','strengthsap','milkdrink','synthesis','moonlight','morningsun','healorder','wish']);
+const physSetup=new Set(['dragondance','swordsdance','bulkup','coil','bellydrum','shiftgear','victorydance','curse']);
+const specSetup=new Set(['calmmind','nastyplot','quiverdance','tailglow','geomancy','takeheart']);
+const excluded=new Set(['struggle','explosion','selfdestruct','mistyexplosion','mindblown','steelbeam','hyperbeam','gigaimpact','focuspunch','lastresort','belch','fling','naturalgift','dreameater','storedpower','powertrip','spitup','recharge','terablast','synchronoise','present','bide','skyattack','meteorbeam','electroshot','solarbeam','solarblade','weatherball','futuresight','doomdesire','snore','dream eater']);
+const attack=m=>m.category==='Physical'||m.category==='Special';
+const stat=m=>m.category==='Physical'?'atk':'spa';
+const direct=m=>attack(m)&&!utility.has(m.id);
+const speedAbilities=new Set(['unburden','speedboost','swiftswim','chlorophyll','sandrush','slushrush','surgesurfer']);
+export function effectiveMoveType(m,form,item,ability){
+ const a=id(ability);
+ if(m.id==='judgment'&&a==='multitype'&&item.onPlate)return item.onPlate;
+ if(m.id==='multiattack'&&a==='rkssystem'&&item.onMemory)return item.onMemory;
+ if(m.type==='Normal')return ({aerilate:'Flying',pixilate:'Fairy',refrigerate:'Ice',galvanize:'Electric'})[a]||m.type;
+ return m.type;
+}
+export function refinePreset(dex,p,form,pool,format='singles'){
+ const s={...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},bs=form.baseStats;
+ const ability=p.megaAbility||s.ability,a=id(ability),item=dex.items.get(s.item),held=id(s.item),custom=p.source==='Approved custom Mega build'||p.source.includes('Approved custom Mega build');
+ const changes=[];
+ const setMoves=(moves,reason)=>{if(moves.join('|')!==s.moves.join('|')){s.moves=moves;changes.push(reason);}};
+ const ms=()=>s.moves.map(n=>dex.moves.get(n)),has=n=>ms().some(m=>m.id===n);
+ const type=m=>effectiveMoveType(m,form,item,ability);
+ const strength=k=>k==='atk'&&['hugepower','purepower'].includes(a)?bs[k]*2:bs[k];
+ const main=held==='choiceband'?'atk':held==='choicespecs'?'spa':(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
+ const valid=m=>m.exists&&pool.has(m.id)&&!isOtherGimmickMove(m)&&(!m.isNonstandard||['Past','Unobtainable'].includes(m.isNonstandard));
+ const compatible=moves=>coherentMoves(dex,moves,ability,s.item,form.types);
+ const candidates=[...pool].map(n=>dex.moves.get(n)).filter(m=>valid(m)&&attack(m)&&!excluded.has(m.id)&&!m.ohko&&!m.flags?.charge&&!m.flags?.recharge&&!utility.has(m.id)&&(m.basePower>=55||['lowkick','grassknot','gyroball','heavyslam','heatcrash','eruption','waterspout'].includes(m.id)));
+ const power=m=>(m.basePower||75)*(m.accuracy===true?1:(m.accuracy||100)/100)*(Array.isArray(m.multihit)?a==='skilllink'?m.multihit[1]:3:m.multihit||1)*(m.recoil&&a!=='rockhead'?.85:1);
+ const rank=(m,others)=>power(m)*(form.types.includes(type(m))?1.5:1)*(stat(m)===main?1:.62)*(others.some(n=>type(n)===type(m)&&direct(n))?.5:1)+(m.priority>0?12:0);
+ function replace(index,filter,reason){
+  const others=ms().filter((_,i)=>i!==index),used=new Set(others.map(m=>m.id));
+  const choices=candidates.filter(m=>!used.has(m.id)&&filter(m)).sort((a,b)=>rank(b,others)-rank(a,others));
+  for(const m of choices){const moves=s.moves.map((n,i)=>i===index?m.name:n);if(compatible(moves)){setMoves(moves,reason);return true;}}
+  return false;
+ }
+ function supportReplace(index,names,reason){
+  for(const name of names){const m=dex.moves.get(name);if(!valid(m)||has(m.id))continue;
+   const moves=s.moves.map((n,i)=>i===index?m.name:n);
+   if(compatible(moves)){setMoves(moves,reason);return true;}
+  }return false;
+ }
+ // Explicit, documented mixed attacker. Both attacks are genuinely useful.
+ if(p.id==='pheromosa'){
+  s.moves=format==='doubles'?['Close Combat','U-turn','Ice Beam','Protect']:['Close Combat','U-turn','Ice Beam','Poison Jab'];
+  s.item='Life Orb';s.ability='Beast Boost';s.nature='Naive';s.evs={atk:252,spa:4,spe:252};s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'physical',review:['Mixed attacker with maximum Speed and non-reducing nature']};
+ }
+ // Rest without a way to function during sleep is a poor default for this Mega.
+ if(p.id==='poliwrathmega'&&has('rest')&&!has('sleeptalk')&&!compatible(s.moves)){
+  const i=ms().findIndex(m=>m.id==='rest');
+  // Retain Bulk Up, both STAB moves, and the approved Mega's ability/stats.
+  supportReplace(i,['Ice Punch','Protect','Substitute','Encore'],'Remove unsupported Rest');
+ }
+ if(!custom){
+  // Correct substantially weaker off-category coverage, not useful pivot moves.
+  for(const [i,m] of ms().entries()){
+   if(!direct(m)||stat(m)===main||id(form.requiredMove||'')===m.id)continue;
+   if(strength(stat(m))<strength(main)*.7&&(s.evs[main]||0)>=200&&(s.evs[stat(m)]||0)<=4){
+    replace(i,n=>stat(n)===main&&!ms().some(x=>x.id!==m.id&&direct(x)&&type(x)===type(n)), 'Replace weak off-category attack: '+m.name);
+   }
+  }
+  // Charge moves without their enabling item are inferior in generic sets.
+  for(const [i,m] of ms().entries())if(direct(m)&&m.flags?.charge&&held!=='powerherb'&&!['solarbeam','solarblade','electroshot','geomancy'].includes(m.id)&&id(form.requiredMove||'')!==m.id){
+   replace(i,n=>stat(n)===stat(m)&&(type(n)===type(m)||form.types.includes(type(n))), 'Replace unsupported charging move: '+m.name);
+  }
+  // Give typed signature attacks their real type, and prioritize them on
+  // Arceus/Silvally forms rather than counting them as Normal coverage.
+  if(form.id.startsWith('silvally')&&a==='rkssystem'&&!has('multiattack')){
+   const i=ms().findIndex(m=>direct(m)&&!form.types.includes(type(m)));
+   if(i>=0)supportReplace(i,['Multi-Attack'],'Restore form-specific STAB');
+  }
+  if(form.id.startsWith('arceus')&&a==='multitype'&&!has('judgment')&&form.types[0]!=='Normal'&&!ms().some(m=>attack(m)&&form.types.includes(type(m)))){
+   const i=ms().findIndex(m=>direct(m)&&!form.types.includes(type(m)));
+   if(i>=0&&main==='spa')supportReplace(i,['Judgment'],'Restore plate-specific STAB');
+  }
+  if(ms().filter(direct).length>=2&&!ms().some(m=>attack(m)&&form.types.includes(type(m)))&&!['protean','libero','normalize'].includes(a)){
+   const off=ms().map((m,i)=>({m,i})).filter(x=>direct(x.m)&&x.m.id!==id(form.requiredMove||'')).sort((a,b)=>rank(a.m,[])-rank(b.m,[]));
+   if(off.length)replace(off[0].i,n=>stat(n)===main&&form.types.includes(type(n)),'Restore usable STAB attack');
+  }
+ }
+ if(format==='doubles'){
+  // Hazards can be intentional in doubles, but ordinary presets prefer
+  // immediately useful partner support unless there is no coherent substitute.
+  for(const [i,m] of ms().entries())if(hazards.has(m.id)){
+   supportReplace(i,['Protect','Tailwind','Helping Hand','Wide Guard','Icy Wind','Electroweb','Snarl','Taunt','Encore','Will-O-Wisp','Thunder Wave'],'Replace low-priority doubles hazard: '+m.name);
+  }
+ }
+ // Preserve approved custom Mega nature/EV choices unless explicitly fixed above.
+ if(!custom){
+  const attacking=ms().filter(direct),physical=attacking.filter(m=>m.category==='Physical'),special=attacking.filter(m=>m.category==='Special');
+  const mixed=physical.length>0&&special.length>0&&Math.min(strength('atk'),strength('spa'))>=.7*Math.max(strength('atk'),strength('spa'));
+  const slow=has('trickroom')||has('gyroball')||bs.spe<=55;
+  const fast=bs.spe>=105&&Math.min(bs.def,bs.spd)<=70&&!slow&&!speedAbilities.has(a);
+  const offensive=(s.evs.atk||0)>=200||(s.evs.spa||0)>=200;
+  if(fast&&(s.evs.spe||0)<100&&offensive){
+   s.evs={[main]:252,spe:252,[mixed?(main==='atk'?'spa':'atk'):'hp']:4};
+   s.nature=mixed?'Naive':main==='atk'?'Jolly':'Timid';changes.push('Prioritize Speed on fragile fast attacker');
+  }else if(fast&&(s.evs.spe||0)<100&&!offensive&&(p.role==='fastSupport'||p.role?.endsWith('wall'))){
+   s.evs={hp:252,spe:252,[bs.def<=bs.spd?'def':'spd']:4};
+   s.nature=mixed?'Naive':physical.length?'Jolly':'Timid';changes.push('Prioritize Speed on fast support');
+  }else if(mixed){
+   const nature=dex.natures.get(s.nature);
+   if(nature.minus==='atk'||nature.minus==='spa'){
+    const boost=nature.plus;
+    const lowerDefense=bs.def<bs.spd?'def':'spd';
+    const choices={spe:lowerDefense==='def'?'Hasty':'Naive',atk:slow?'Brave':lowerDefense==='def'?'Lonely':'Naughty',spa:slow?'Quiet':lowerDefense==='def'?'Mild':'Rash',def:slow?'Relaxed':'Lax',spd:slow?'Sassy':'Gentle'};
+    s.nature=choices[boost]||'Serious';changes.push('Preserve both offensive stats on mixed set');
+   }
+  }
+  if(!ms().some(m=>id(m.name).startsWith('hiddenpower'))){
+   s.ivs={...(s.ivs||{hp:31,def:31,spa:31,spd:31,spe:31}),atk:ms().some(m=>m.category==='Physical'&&m.id!=='bodypress'&&m.id!=='foulplay')?31:0};
+   if(has('trickroom')&&bs.spe<=65||has('gyroball')||['Brave','Quiet','Relaxed','Sassy'].includes(s.nature))s.ivs.spe=0;
+   else if((s.evs.spe||0)>0)s.ivs.spe=31;
+  }
+ }
+ return {...p,set:s,review:changes};
+}
