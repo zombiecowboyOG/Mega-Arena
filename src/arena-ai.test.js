@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {makeMod} from './roster.js';
-import {ArenaAI,scoreMove} from './arena-ai.js';
+import {ArenaAI,scoreMove,chooseLeads} from './arena-ai.js';
 import {createPlayback,eventDelay} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex));
 test('tactical score respects type matchups, low HP recovery and setup',()=>{
@@ -57,4 +57,35 @@ test('AI accounts for known defensive abilities, weather and terrain',()=>{
  assert.ok(scoreMove(dex,fire,form,target,{weather:'sunnyday'})>scoreMove(dex,fire,form,target,{weather:'raindance'}));
  assert.ok(scoreMove(dex,dex.moves.get('Quick Attack'),form,foe,{terrain:'psychicterrain'})<0);
  assert.ok(scoreMove(dex,dex.moves.get('Toxic'),form,{...foe,ability:'Dead Host'},{difficulty:'hard'})<0);
+});
+
+test('team-preview lead scoring can bench the Mega and selects two distinct Doubles leads',()=>{
+ const party=[
+  {details:'Jolteon, L100',item:'Jolteonite',ability:'Volt Absorb',condition:'100/100',moves:['Thunderbolt','Protect']},
+  {details:'Swampert, L100',item:'Leftovers',ability:'Torrent',condition:'100/100',moves:['Surf','Earthquake','Stealth Rock','Protect']},
+  {details:'Ludicolo, L100',item:'Life Orb',ability:'Swift Swim',condition:'100/100',moves:['Energy Ball','Scald','Fake Out','Protect']}
+ ];
+ const foes=['Golem, L100','Rhyperior, L100'];
+ for(const difficulty of ['normal','hard']){
+  const single=chooseLeads(dex,party,foes,{difficulty});
+  assert.equal(single.length,1);assert.notEqual(single[0],1);
+  const doubles=chooseLeads(dex,party,foes,{difficulty,doubles:true});
+  assert.deepEqual([...doubles].sort(),[2,3]);
+ }
+ assert.deepEqual(chooseLeads(dex,party,foes,{difficulty:'easy',rng:()=>.99}),[3]);
+ assert.deepEqual(chooseLeads(dex,[party[0]],foes,{difficulty:'hard'}),[1]);
+});
+test('AI reads public preview species and emits a full team order',()=>{
+ const ai=Object.create(ArenaAI.prototype);
+ ai.arenaDex=dex;ai.difficulty='hard';ai.rng=()=>.1;ai.previewSpecies=new Map();
+ ai.observe('|poke|p1|Golem, L100|');
+ ai.observe('|poke|p1|Rhyperior, L100|');
+ assert.deepEqual(ai.previewSpecies.get('p1'),['Golem, L100','Rhyperior, L100']);
+ const party=[
+  {details:'Jolteon',item:'Jolteonite',ability:'Volt Absorb',condition:'100/100',moves:['Thunderbolt']},
+  {details:'Swampert',item:'Leftovers',ability:'Torrent',condition:'100/100',moves:['Surf','Stealth Rock']}
+ ];
+ let choice;ai.choose=x=>{choice=x;};
+ ai.choosePreview({side:{id:'p2',pokemon:party}});
+ assert.equal(choice,'team 21');
 });
