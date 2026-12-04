@@ -205,11 +205,11 @@ function doubleRequest(r){
  function advance(choice,label,switchIndex=0,mega=false){
   selections.push({choice,label,switchIndex,mega});if(switchIndex)used.push(switchIndex);if(mega)megaUsed=true;index++;render();
  }
- function undo(){if(!selections.length)return;const last=selections.pop();if(last.switchIndex)used.splice(used.indexOf(last.switchIndex),1);if(last.mega)megaUsed=false;index--;render();}
+ function undo(){if(!selections.length)return;while(selections.length){const last=selections.pop();if(last.switchIndex)used.splice(used.indexOf(last.switchIndex),1);if(last.mega)megaUsed=false;index--;if(last.choice!=='pass')break}render();}
  function render(){
   box.replaceChildren();
   const summary=element('div');summary.className='double-summary';for(const [i,p] of own.entries())summary.append(element('div',speciesOf(p.details)+': '+(selections[i]?.label||'Choose action')));box.append(summary);
-  if(index>=2){box.append(button('Confirm both actions',()=>send(selections.map(s=>s.choice).join(', '))),button('Change last action',undo));return;}
+  if(index>=2){box.append(button('Confirm both actions',()=>send(selections.map(s=>s.choice).join(', '))));if(selections.some(s=>s.choice!=='pass'))box.append(button('Change last action',undo));return;}
   const a=r.active?.[index],p=own[index],switches=availableSwitches(party,used);
   if(force&&!force[index]||!force&&(!a||!alivePokemon(p)||p.commanding)){advance('pass','Pass');return;}
   if(force&&switches.length===0){advance('pass','No replacement available');return;}
@@ -234,7 +234,7 @@ function doubleRequest(r){
    box.append(grid);
   }
   if((force||!a?.trapped)&&switches.length){const grid=element('div');grid.className='double-options';for(const sw of switches)grid.append(button('Switch: '+speciesOf(sw.p.details),()=>advance('switch '+sw.index,'Switch to '+speciesOf(sw.p.details),sw.index)));box.append(grid)}
-  if(selections.length)box.append(button('Change previous action',undo));
+  if(selections.some(s=>s.choice!=='pass'))box.append(button('Change previous action',undo));
  }
  render();
 }
