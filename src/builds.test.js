@@ -213,3 +213,14 @@ test('Mega Nidoking preserves both STAB types and avoids friendly damage in Doub
  for(const move of doubles.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Nidoking')).has(idFor(move)),move);
  assert.equal(dex.species.get('Nidoking-Mega').abilities[0],'Sheer Force');
 });
+
+test('Mega Wigglytuff retains recovery and both STAB attacks in Doubles',()=>{
+ const singles=byId.get('wigglytuffmega'),doubles=doublesCatalog(Dex,dex,catalog).find(p=>p.id==='wigglytuffmega');
+ assert.deepEqual(singles.set.moves,['Hyper Voice','Dazzling Gleam','Recover','Flamethrower']);
+ assert.deepEqual(doubles.set.moves,['Hyper Voice','Dazzling Gleam','Recover','Protect']);
+ for(const p of [singles,doubles]){
+  assert.equal(p.set.nature,'Bold');assert.deepEqual(p.set.evs,{hp:252,def:252,spd:4});
+  for(const move of p.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Wigglytuff')).has(idFor(move)),move);
+ }
+ assert.equal(dex.species.get('Wigglytuff-Mega').abilities[0],'Fluffy');
+});
