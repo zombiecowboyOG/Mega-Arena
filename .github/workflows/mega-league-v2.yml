@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        focus: [venusaurmega, charizardmegax, charizardmegay, blastoisemega, butterfreemega, beedrillmega, pidgeotmega, raticatemega]
+        focus: [fearowmega]
     runs-on: ubuntu-latest
     env:
       MEGA_LEAGUE_FOCUS: ${{ matrix.focus }}
@@ -70,7 +70,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync} from 'node:fs';
-          const ids=['venusaurmega','charizardmegax','charizardmegay','blastoisemega','butterfreemega','beedrillmega','pidgeotmega','raticatemega'];
+          const ids=['venusaurmega','charizardmegax','charizardmegay','blastoisemega','butterfreemega','beedrillmega','pidgeotmega','raticatemega','fearowmega'];
           const reports=ids.map(id=>JSON.parse(readFileSync('reports/league-v2-'+id+'-role-v1.json','utf8')));
           const formats=['singles','doubles'].map(format=>({format,megas:reports.map(r=>{const f=r.results.find(x=>x.format===format);return {mega:r.focus,intendedRole:f.intendedRole,megaStats:f.megaStats,megaAbility:f.megaAbility,winRate:f.winRate,averageDamage:f.averageDamage,rolePerformance:f.rolePerformance};})}));
           writeFileSync('reports/league-v2-role-v1-comparison.json',JSON.stringify({benchmark:'league-v2',roleMetricsVersion:1,formats},null,2)+'\n');

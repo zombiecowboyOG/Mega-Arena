@@ -13,7 +13,8 @@ const roles={
  butterfreemega:['Special setup sweeper','Special setup sweeper'],
  beedrillmega:['Fast offensive pivot','Fast physical attacker'],
  pidgeotmega:['Fast special attacker','Fast special attacker'],
- raticatemega:['Fast physical wallbreaker / revenge killer','Fast physical attacker']
+ raticatemega:['Fast physical wallbreaker / revenge killer','Fast physical attacker'],
+ fearowmega:['Fast physical wallbreaker / revenge killer / offensive pivot','Fast physical attacker / revenge killer']
 };
 export const intendedRole=(mega,format)=>roles[mega]?.[format==='doubles'?1:0]||'Not yet assigned';
 const hazardNames=new Set(['stealthrock','spikes','toxicspikes','stickyweb','gmaxsteelsurge']);

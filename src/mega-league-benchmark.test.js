@@ -36,8 +36,9 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
   let opponents=panel.map((key,i)=>make(key,418927+i*293));
   // Paired Raticate retest: reconstruct original lineups with the current
   // Mega build. Regular presets are unchanged by this revision.
-  if(process.env.MEGA_LEAGUE_ROLE_RETEST==='1'||focusId==='raticatemega'&&process.env.MEGA_LEAGUE_RATICATE_RETEST==='1'){
-   const baseline=JSON.parse(readFileSync(new URL('../reports/league-v2-'+focusId+'.json',import.meta.url),'utf8')).results.find(r=>r.format===format);
+  const baselinePath=new URL('../reports/league-v2-'+focusId+'.json',import.meta.url);
+  if((process.env.MEGA_LEAGUE_ROLE_RETEST==='1'||focusId==='raticatemega'&&process.env.MEGA_LEAGUE_RATICATE_RETEST==='1')&&existsSync(baselinePath)){
+   const baseline=JSON.parse(readFileSync(baselinePath,'utf8')).results.find(r=>r.format===format);
    const restore=(names,megaId)=>requireValidTeam(Dex,dex,names.map((name,i)=>{
     const preset=i===0?builds.find(x=>x.id===megaId):builds.find(x=>!x.mega&&id(x.set.species)===id(name));
     assert.ok(preset&&id(preset.set.species)===id(name),'Original lineup unavailable: '+name);
@@ -66,7 +67,7 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
    }catch(e){errors.push({scenario:i,opponent:panel[index],message:String(e.message||e)});}
   }
   const matchups=panel.map(key=>({mega:key,...summarize(rows.filter(r=>r.opponent===key))}));
-  const result={focus:focusId,format,difficulty:'hard',requested:100,set:p.set,megaStats:dex.species.get(p.label).baseStats,megaAbility:p.megaAbility,intendedRole:intendedRole(focusId,format),...summarize(rows),focusLed:rows.filter(r=>r.focusLed).length,participated:rows.filter(r=>r.participated).length,errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),rows};
+  const result={focus:focusId,format,difficulty:'hard',requested:100,set:p.set,megaStats:dex.species.get(p.label).baseStats,megaAbility:p.megaAbility,intendedRole:intendedRole(focusId,format),...summarize(rows),focusLed:rows.filter(r=>r.focusLed).length,participated:rows.filter(r=>r.participated).length,errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),focusTeamSets:focusTeams,opponentTeamSets:opponents,rows};
   if(reportDir){writeFileSync(join(reportDir,focusId+'-'+format+'.json'),JSON.stringify(result,null,2)+'\n');console.log('LEAGUE_SUMMARY '+JSON.stringify({focus:focusId,format,games:result.games,wins:result.wins,losses:result.losses,limited:result.limited,winRate:result.winRate,errors:result.errors,rolePerformance:result.rolePerformance}));}
   else console.log('LEAGUE_RESULT '+JSON.stringify(result));
   assert.equal(rows.length+errors.length,100);
