@@ -1,4 +1,4 @@
-import {id,occupiesMegaSlot} from './roster.js';
+import {id,occupiesMegaSlot,pickSpeciesFirst} from './roster.js';
 const types=['Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Psychic','Bug','Rock','Ghost','Dragon','Dark','Steel','Fairy'];
 const family=p=>p.family||id(p.base);
 const copy=s=>({...s,moves:[...s.moves],evs:{...s.evs},...(s.ivs?{ivs:{...s.ivs}}:{})});
@@ -49,7 +49,8 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random){
  while(team.length<size){
   const ranked=pool.filter(p=>!team.some(x=>family(x)===family(p))).map(p=>({p,score:synergyScore(dex,team,p)})).sort((a,b)=>b.score-a.score);
   if(!ranked.length)throw Error('Not enough eligible teammates.');
-  const shortlist=ranked.slice(0,Math.min(8,ranked.length));team.push(shortlist[Math.min(shortlist.length-1,Math.floor(rng()*shortlist.length))].p);
+  const bestByFamily=new Map();for(const x of ranked)if(!bestByFamily.has(family(x.p)))bestByFamily.set(family(x.p),x.p);
+  const shortlist=[...bestByFamily.values()].slice(0,8);team.push(pickSpeciesFirst(shortlist,rng));
  }
  return team.map(p=>copy(p.set));
 }
@@ -62,7 +63,7 @@ export function draftOptions(dex,catalog,picks=[],rng=Math.random){
  if(picks.length===5&&!draftMegas(catalog,picks).length)pool=pool.filter(p=>draftMegas(catalog,[p]).length);
  const out=[];
  for(let i=0;i<3&&pool.length;i++){
-  const p=pool[Math.min(pool.length-1,Math.floor(rng()*pool.length))];out.push(p);
+  const p=pickSpeciesFirst(pool,rng);out.push(p);
   pool=pool.filter(q=>family(q)!==family(p));
  }
  return out;
