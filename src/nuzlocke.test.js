@@ -2,19 +2,21 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex} from '@pkmn/sim';
 import {makeMod,occupiesMegaSlot} from './roster.js';
-import {buildCatalog} from './builds.js';
+import {buildCatalog,doublesCatalog} from './builds.js';
 import {getTrainer,makeTrainerTeam} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
 import {regions,getRegion,createRoute,routeFor,formatFor,championPools,freshProgress,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
+let doublePresets;
 function draft(difficulty='normal',region='kanto',rng=()=>0,format='singles'){
- const picks=[];let choices=draftOptions(dex,catalog,picks,()=>.2);
+ const builds=format==='doubles'?(doublePresets||(doublePresets=doublesCatalog(Dex,dex,catalog))):catalog;
+ const picks=[];let choices=draftOptions(dex,builds,picks,()=>.2);
  let p=beginRun(freshProgress(),region,difficulty,choices.map(x=>x.id),rng,format);
- for(let i=0;i<6;i++){const choice=choices[0];picks.push(choice);choices=draftOptions(dex,catalog,picks,()=>.2);p=pickPokemon(p,choice.id,choices.map(x=>x.id));}
- const selected=draftMegas(catalog,picks)[0];
- return lockTeam(p,finishDraft(catalog,picks,selected.key),selected.preset.id);
+ for(let i=0;i<6;i++){const choice=choices[0];picks.push(choice);choices=draftOptions(dex,builds,picks,()=>.2);p=pickPokemon(p,choice.id,choices.map(x=>x.id));}
+ const selected=draftMegas(builds,picks)[0];
+ return lockTeam(p,finishDraft(builds,picks,selected.key),selected.preset.id);
 }
 test('Kanto route is eight gyms, four Elite Four and one champion; every opponent has a valid team of six',()=>{
  const r=getRegion('kanto');assert.equal(r.trainers.length,13);assert.equal(r.trainers[7],'giovanni');assert.equal(r.trainers[12],'blue');assert.ok(!r.trainers.includes('trace-p'));assert.ok(!r.trainers.includes('trace-e'));assert.ok(!r.trainers.includes('red'));assert.deepEqual(getTrainer('blue').party,['Pidgeot','Alakazam','Rhydon','Arcanine','Exeggutor','Blastoise']);
@@ -149,7 +151,7 @@ test('doubles leagues use their own crests and preserve format and route on relo
   assert.equal(route.length,region.id==='hoenn'?13:region.trainers.length);
   if(region.id==='hoenn'){assert.ok(route.includes('hoenn-tate-liza'));assert.ok(!route.includes('hoenn-tate'));assert.ok(!route.includes('hoenn-liza'));}
   assert.deepEqual(loadProgress(JSON.stringify(p)),p);
-  for(const key of route){assert.equal(nextTrainer(p.run),key);assert.ok(getTrainer(key));p=finishBattle(enterBattle(p),'win');}
+  for(const key of route){assert.equal(nextTrainer(p.run),key);const t=getTrainer(key);assert.ok(t);assert.deepEqual(validateTeam(Dex,dex,makeTrainerTeam(Dex,dex,doublePresets,t)),[],key);p=finishBattle(enterBattle(p),'win');}
   assert.equal(p.run.status,'complete');assert.equal(JSON.stringify(p.run.team),locked);
   const b=badgesFor(p,p.run.mega)[0];assert.equal(b.format,'doubles');assert.match(b.badge,/Doubles/);
  }
