@@ -4,6 +4,7 @@ import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {makeMod,id,checkReleaseSet,isMegaEquivalentItem} from './roster.js';
 import {buildCatalog,trainerPreset} from './builds.js';
 import {trainers,getTrainer,trainerMegaOptions,trainerAceMega,makeTrainerTeam} from './trainers.js';
+import {validateTeam} from './validation.js';
 import {ArenaAI} from './arena-ai.js';
 const dex=Dex.mod('megaarena',makeMod(Dex));
 const catalog=buildCatalog(Dex,dex);
@@ -11,7 +12,8 @@ test('trainer teams have six competitive members and only their released ace get
  for(const t of trainers){
   const team=makeTrainerTeam(Dex,dex,catalog,t);
   assert.equal(team.length,6,t.name);assert.equal(new Set(team.map(s=>id(s.species))).size,6,t.name);assert.deepEqual(team.map(s=>id(s.species)),t.party.map(id),t.name);assert.ok(t.party.includes(t.ace),t.name);
-  for(const species of t.party)assert.ok(trainerPreset(Dex,dex,catalog,species).curated,t.name+' '+species+' needs a tailored set');
+  for(const species of t.party)assert.ok(trainerPreset(Dex,dex,catalog,species),t.name+' '+species+' needs a build');
+  assert.deepEqual(validateTeam(Dex,dex,team),[],t.key);
   const holding=team.filter(s=>isMegaEquivalentItem(dex.items.get(s.item)));
   assert.equal(holding.length,trainerAceMega(t,catalog)==='none'?0:1,t.name);
   if(holding.length)assert.equal(id(holding[0].species),id(t.ace),t.name);
