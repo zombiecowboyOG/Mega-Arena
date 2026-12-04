@@ -59,6 +59,11 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
  const team=[mega],pool=regulars(dex,catalog);
  if(format==='doubles'&&megaId==='butterfreemega'&&size>=2){const p=pool.find(p=>p.id==='amoonguss');if(p)team.push({...p,set:{...p.set,ability:'Regenerator',item:'Rocky Helmet',nature:'Calm',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100}});}
+ // Approved Singles partnership: a slow defensive pivot for Mega Raticate.
+ if(format==='singles'&&megaId==='raticatemega'&&size>=2){
+  const p=pool.find(p=>p.id==='corviknight');
+  if(p)team.push({...p,role:'physicalwall',set:{...p.set,ability:'Pressure',item:'Leftovers',nature:'Impish',evs:{hp:252,def:252,spd:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:0},moves:['Roost','U-turn','Defog','Body Press'],level:100}});
+ }
  while(team.length<size){
   const ranked=pool.filter(p=>!team.some(x=>family(x)===family(p))).map(p=>({p,score:synergyScore(dex,team,p,format)})).sort((a,b)=>b.score-a.score);
   if(!ranked.length)throw Error('Not enough eligible teammates.');
