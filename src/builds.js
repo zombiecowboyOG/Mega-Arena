@@ -175,6 +175,7 @@ export function doublesCatalog(Dex,dex,catalog){
   }
   // Explicit approved doubles sets retain signature utility rather than
   // letting automatic Protect insertion remove Spore or Fake Out.
+  if(p.id==='sandslashmega')set.moves=['Earthquake','Body Press','Iron Head','Protect'];
   if(p.id==='arbokmega')set.moves=['Gunk Shot','Crunch','Protect','Glare'];
   if(p.id==='raticatemega')set.moves=['Crunch','Psychic Fangs','Protect','Ice Fang'];
   if(p.id==='butterfreemega')set.moves=['Quiver Dance','Bug Buzz','Psychic','Protect'];

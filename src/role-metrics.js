@@ -16,7 +16,8 @@ const roles={
  raticatemega:['Fast physical wallbreaker / revenge killer','Fast physical attacker'],
  fearowmega:['Fast physical wallbreaker / revenge killer / offensive pivot','Fast physical attacker / revenge killer'],
  arbokmega:['Fast physical attacker / physical disruption','Physical suppression / offensive support'],
- sandslashmega:['Physical tank / defensive setup attacker / hazard control','Physical tank / offensive support']
+ sandslashmega:['Physical tank / defensive setup attacker / hazard control','Physical tank / offensive support'],
+ nidoqueenmega:['Bulky hazard setter / tank','Partner protection / bulky offensive support']
 };
 export const intendedRole=(mega,format)=>roles[mega]?.[format==='doubles'?1:0]||'Not yet assigned';
 const hazardNames=new Set(['stealthrock','spikes','toxicspikes','stickyweb','gmaxsteelsurge']);
