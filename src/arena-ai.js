@@ -1,8 +1,8 @@
 import {RandomPlayerAI} from '@pkmn/sim';
-import {id} from './roster.js';
+import {id,occupiesMegaSlot,primalTarget} from './roster.js';
 import {movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMove,allySpread,setupMove,redirectMove} from './tactics.js';
 import {strategicMoveScore,hazardCost,trickRoomEdge} from './strategy.js';
-import {alivePokemon,availableSwitches,megaSuffix,requestedTargets,moveChoice,switchChoices} from './doubles.js';
+import {alivePokemon,availableSwitches,megaSuffix,requestedTargets,moveChoice,switchChoices,leadChoice} from './doubles.js';
 const recovery=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest']);
 const setup=new Set(['bellydrum','dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
 const hazards=new Set(['stealthrock','spikes','toxicspikes','stickyweb']);
@@ -129,14 +129,88 @@ function formFor(dex,p,megaName){
  }
  return base;
 }
+// Team preview exposes species, never the opposing items, moves, abilities or chosen leads.
+const leadWeather={drought:'sunnyday',drizzle:'raindance',sandstream:'sandstorm',snowwarning:'snow',desolateland:'desolateland',primordialsea:'primordialsea'};
+function previewForm(dex,p){
+ const base=formFor(dex,p),item=dex.items.get(p.item||'');
+ const primal=primalTarget(item);
+ if(primal)return dex.species.get(primal);
+ return occupiesMegaSlot(dex,{species:base.name,item:p.item,moves:p.moves})?formFor(dex,p,true):base;
+}
+export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='normal',rng=Math.random}={}){
+ const count=Math.min(doubles?2:1,party.length);
+ if(!count)return [];
+ const available=party.map((p,i)=>({p,index:i+1,form:previewForm(dex,p)})).filter(x=>alivePokemon(x.p)&&x.form.exists);
+ if(available.length<=count)return available.map(x=>x.index);
+ if(difficulty==='easy'){
+  const pool=[...available],picks=[];
+  while(picks.length<count)picks.push(pool.splice(Math.min(pool.length-1,Math.floor(rng()*pool.length)),1)[0].index);
+  return picks;
+ }
+ const foes=preview.map(n=>dex.species.get(String(n).split(',')[0])).filter(f=>f.exists).map(f=>{
+  const abilities=[...new Set(Object.values(f.abilities||{}))];
+  return {types:f.types,baseStats:f.baseStats,hp:1,ability:abilities.length===1?abilities[0]:'',grounded:!f.types.includes('Flying')};
+ });
+ const info=available.map(x=>{
+  const {p,form}=x,ability=id(form.id!==formFor(dex,p).id?form.abilities[0]:p.ability),weather=leadWeather[ability],ms=(p.moves||[]).map(n=>dex.moves.get(n)),has=m=>ms.some(x=>x.id===m),bs=form.baseStats;
+  const ctx={ability,item:p.item,hp:1,weather,grounded:!form.types.includes('Flying')&&ability!=='levitate',doubles};
+  const attacks=ms.filter(damageCategory);
+  const match=foes.map(f=>{
+   const best=Math.max(0,...attacks.map(m=>offense(dex,m,form,f,ctx)));
+   const incoming=Math.max(0,...f.types.flatMap(type=>['Physical','Special'].map(category=>offense(dex,{id:'inferredstab',type,category,basePower:80,accuracy:100,flags:{}},f,{...form,hp:1,ability,item:p.item}, {ability:f.ability,weather}))));
+   return Math.min(180,best)*.48-Math.min(220,incoming)*.42+(bs.spe>f.baseStats.spe?10:-7);
+  });
+  const mean=match.length?match.reduce((a,b)=>a+b,0)/match.length:0;
+  let score=mean+(match.length?Math.min(...match)*.17:0)+Math.min(20,bs.spe/7)+Math.min(18,(bs.hp+bs.def+bs.spd)/22);
+  if(!doubles&&ms.some(m=>hazards.has(m.id)))score+=24;
+  if(!doubles&&has('taunt'))score+=10;
+  if(ms.some(m=>['uturn','voltswitch','flipturn','partingshot'].includes(m.id)))score+=12;
+  if(['intimidate','disguise','multiscale','regenerator'].includes(ability))score+=9;
+  if(weather)score+=8;
+  if(id(p.item)==='focussash')score+=8;
+  if(doubles){
+   if(has('fakeout'))score+=16;
+   if(has('tailwind')||has('trickroom'))score+=12;
+   if(has('protect')||has('detect'))score+=4;
+   if(ms.some(redirectMove))score+=5;
+   if(attacks.some(spreadMove))score+=7;
+  }
+  return {...x,ability,weather,ms,attacks,has,ctx,score};
+ });
+ if(!doubles)return [info.sort((a,b)=>b.score-a.score||a.index-b.index)[0].index];
+ const pairScore=(a,b)=>{
+  let score=a.score+b.score;
+  for(const [x,y] of [[a,b],[b,a]]){
+   if(x.ms.some(redirectMove)&&y.ms.some(setupMove))score+=34;
+   if(x.has('fakeout')&&y.ms.some(setupMove))score+=15;
+   if(x.has('helpinghand')&&y.attacks.length)score+=8;
+   if(x.has('tailwind')&&y.form.baseStats.spe>=65)score+=9;
+   if(x.has('trickroom'))score+=y.form.baseStats.spe<=60?15:-12;
+   if(x.weather==='sunnyday'&&['chlorophyll','solarpower'].includes(y.ability)||x.weather==='raindance'&&['swiftswim','dryskin','raindish'].includes(y.ability)||x.weather==='sandstorm'&&['sandrush','sandforce','sandveil'].includes(y.ability)||x.weather==='snow'&&y.ability==='slushrush')score+=20;
+   if(x.attacks.length&&x.attacks.every(allySpread))score-=Math.max(0,...x.attacks.map(m=>offense(dex,m,x.form,{...y.form,hp:1,ability:y.ability},x.ctx)))*.22;
+  }
+  if(a.weather&&b.weather&&a.weather!==b.weather)score-=24;
+  if(a.ms.some(redirectMove)&&b.ms.some(redirectMove))score-=12;
+  if(a.has('tailwind')&&b.has('trickroom')||b.has('tailwind')&&a.has('trickroom'))score-=20;
+  return score;
+ };
+ let best=null;
+ for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){
+  const score=pairScore(info[i],info[j]);
+  if(!best||score>best.score)best={score,picks:[info[i].index,info[j].index]};
+ }
+ return best.picks;
+}
 // Uses only the AI's own request and the publicly observable opposing active species,
 // HP percentage, status, typing, stat stages, and field conditions. No opponent movesets.
 export class ArenaAI extends RandomPlayerAI {
  constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random}={}){
-  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.switchTurns=new Map();
+  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();
  }
  observe(line){
   const [,kind,ident,value]=String(line).split('|');
+  if(kind==='clearpoke'){this.previewSpecies.clear();return;}
+  if(kind==='poke'&&/^p[12]$/.test(ident)){const list=this.previewSpecies.get(ident)||[];list.push(value);this.previewSpecies.set(ident,list);return;}
   if(!ident||!/^p[12][a-z]?: /.test(ident))return;
   const key=ident.replace(/^(p[12])[a-z]?: /,'$1: ');
   if(kind==='move'){const record=this.observedMoves.get(key)||{moves:new Set(),last:''};record.moves.add(value);record.last=value;this.observedMoves.set(key,record);}
@@ -174,9 +248,14 @@ export class ArenaAI extends RandomPlayerAI {
   if(ctx.hp<=entry)return -900;
   return Math.min(240,best)*.55+ctx.hp*65-ctx.incoming*155-entry*180+(ctx.speedDisadvantage?-18:18)+(id(p.ability)==='intimidate'&&foes.some(f=>f.baseStats?.atk>f.baseStats?.spa)?22:0);
  }
+ choosePreview(r,doubles=false){
+  const party=r.side?.pokemon||[],foeSide=r.side?.id==='p1'?'p2':'p1';
+  const picks=chooseLeads(this.arenaDex,party,this.previewSpecies.get(foeSide)||[],{doubles,difficulty:this.difficulty,rng:this.rng});
+  this.choose(picks.length?leadChoice(picks,party.length):'default');
+ }
  receiveDoubles(r){
   if(!r||r.wait)return;
-  if(r.teamPreview){this.choose('default');return;}
+  if(r.teamPreview){this.choosePreview(r,true);return;}
   const party=r.side?.pokemon||[],dex=this.arenaDex,battle=this.arenaBattle.battle,ownSide=r.side.id,foeSide=ownSide==='p1'?'p2':'p1',level=this.difficulty,turn=battle?.turn||0;
   const own=party.slice(0,2),foes=battle?.[foeSide]?.active||[],publicFoes=foes.map(p=>alivePokemon(p)?this.publicFoe(p,battle?.[foeSide]):null),visible=publicFoes.filter(Boolean);
   const rate=p=>this.rateSwitch(p,visible,battle,ownSide,foeSide,party);
@@ -262,7 +341,7 @@ export class ArenaAI extends RandomPlayerAI {
   const candidates=party.map((p,i)=>({p,i})).filter(({p})=>!p.active&&!fainted(p));
   const switchRating=({p})=>this.rateSwitch(p,[foe],battle,ownSide,foeSide,party);
   const chooseSwitch=()=>level==='easy'||!foe.types.length?randomPick(candidates,this.rng):[...candidates].sort((a,b)=>switchRating(b)-switchRating(a))[0];
-  if(r.teamPreview){this.choose('default');return;}
+  if(r.teamPreview){this.choosePreview(r);return;}
   if(r.forceSwitch){const pick=chooseSwitch();this.choose(pick?'switch '+(pick.i+1):'pass');return;}
   const a=r.active?.[0],own=party.find(p=>p.active)||party[0];
   if(!a||!own)return;
