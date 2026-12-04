@@ -88,3 +88,17 @@ test('individual stats use private simulator requests and refresh after Mega Evo
  watch.syncOwn(request('Jolteon, L50','140/140',before));
  assert.equal(watch.state.p1[0].stats,null);
 });
+
+test('own party exposes current moves and refreshes them from private requests without leaking opponents',()=>{
+ const original=['Thunderbolt','Volt Switch','Protect','Shadow Ball'];
+ const t=createPartyTracker(dex,[{species:'Jolteon',moves:original},{species:'Blastoise',moves:['Surf','Ice Beam']}],[{species:'Golem',moves:['Earthquake']}]);
+ const [j,b]=t.state.p1;
+ assert.deepEqual(j.moves,original);assert.notEqual(j.moves,original);
+ assert.deepEqual(b.moves,['Surf','Ice Beam']);assert.equal(t.state.p2[0].moves,null);
+ const request={side:{pokemon:[{ident:'p1: Blastoise',details:'Blastoise',condition:'100/100',active:false,moves:['surf','icebeam']},{ident:'p1: Jolteon',details:'Jolteon-Mega',condition:'100/100',active:true,moves:['thunderbolt','voltswitch','substitute','shadowball']}]}};
+ t.syncOwn(request);
+ assert.deepEqual(j.moves,['thunderbolt','voltswitch','substitute','shadowball']);assert.deepEqual(b.moves,['surf','icebeam']);
+ t.event('|switch|p2a: Golem|Golem|100/100');t.event('|move|p2a: Golem|Earthquake|p1a: Jolteon');assert.equal(t.state.p2[0].moves,null);
+ t.syncOwn({wait:true});assert.equal(j.moves[2],'substitute');
+ const spectator=createPartyTracker(dex,[{species:'Jolteon',moves:original}],[],true);spectator.syncOwn(request);assert.equal(spectator.state.p1[0].moves,null);
+});

@@ -64,6 +64,16 @@ function showReference(kind,name,member=null){
     details.append(row);
    }
    body.append(details);
+   body.append(element('h3','Current moves'));
+   if(member.moves?.length){
+    const moves=element('div');moves.className='set-details';
+    for(const [index,name] of member.moves.entries()){
+     const move=dex.moves.get(name),row=element('div');row.className='set-detail';
+     row.append(element('span','Move '+(index+1)),move.exists?refButton('moves',move.name):element('strong',name));
+     moves.append(row);
+    }
+    body.append(moves);
+   }else body.append(element('p',member.moves?'No moves available.':'Moves update when the simulator sends the next battle request.'));
   }else{
    for(const ability of new Set(Object.values(data.abilities||{})))body.append(refButton('abilities',ability));
   }

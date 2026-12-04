@@ -2,9 +2,9 @@ import {parseCondition,speciesOf,megaEventTarget} from './protocol.js';
 const nick=ident=>String(ident||'').replace(/^p[12][a-z]?: /,'');
 const sideOf=ident=>String(ident||'').slice(0,2);
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const slot=()=>({species:null,ident:null,hp:null,max:null,status:'',active:false,revealed:false,item:null,ability:null,baseAbility:null,stats:null,level:null,maxHP:null});
+const slot=()=>({species:null,ident:null,hp:null,max:null,status:'',active:false,revealed:false,item:null,ability:null,baseAbility:null,stats:null,level:null,maxHP:null,moves:null});
 export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
- const state={p1:team1.map(s=>spectator?slot():({...slot(),species:s.species,ident:'p1: '+(s.name||s.species),hp:100,max:100,revealed:true,item:s.item??'',ability:s.ability??null,baseAbility:s.ability??null})),p2:team2.map(()=>slot())};
+ const state={p1:team1.map(s=>spectator?slot():({...slot(),species:s.species,ident:'p1: '+(s.name||s.species),hp:100,max:100,revealed:true,item:s.item??'',ability:s.ability??null,baseAbility:s.ability??null,moves:Array.isArray(s.moves)?[...s.moves]:null})),p2:team2.map(()=>slot())};
  const active={};const pos=ident=>/^p[12][ab]: /.test(ident||'')?String(ident).slice(0,3):null;
  function resolve(side,ident,species,preferActive=false){
   const list=state[side],name=nick(ident);
@@ -31,6 +31,7 @@ export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
    if(x.maxHP&&String(p.condition).includes('fnt'))x.max=x.maxHP;
    x.level=Number(String(p.details).match(/(?:^|,\s*)L(\d+)(?:,|$)/)?.[1]||100);
    // Private request data is authoritative, including an explicitly empty item.
+   if(Array.isArray(p.moves))x.moves=[...p.moves];
    if(typeof p.item==='string')x.item=p.item;
    if(typeof p.baseAbility==='string')x.baseAbility=p.baseAbility;
    if(typeof p.ability==='string')x.ability=p.ability;
