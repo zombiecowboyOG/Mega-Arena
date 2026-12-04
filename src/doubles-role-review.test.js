@@ -29,3 +29,22 @@ test('every available Doubles preset is reviewed, legal, and preserves establish
  assert.equal(summary.invalid,0);
  if(process.env.DOUBLES_AUDIT_OUTPUT){mkdirSync('reports',{recursive:true});writeFileSync('reports/doubles-role-review.json',JSON.stringify({method:'Pinned Doubles roles and legal role-sensitive fallback; not per-species battle optimization',summary,rows},null,2)+'\n');}
 });
+
+test('resolve the eight actionable Doubles audit findings without altering intentional support builds',()=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex)),s=buildCatalog(Dex,dex),d=new Map(doublesCatalog(Dex,dex,s).map(p=>[p.id,p]));
+ for(const key of ['arceusfairy','arceusgrass','arceuspsychic','arceussteel','arceuswater']){
+  const p=d.get(key);assert.ok(p.set.moves.includes('Judgment'));assert.ok(p.set.moves.includes('Recover'));assert.ok(p.set.moves.includes('Tailwind'));
+  assert.equal(p.set.evs.hp,252);assert.equal(dex.items.get(p.set.item).onPlate,p.types[0]);assert.deepEqual(validateTeam(Dex,dex,[p.set]),[]);
+ }
+ const electric=d.get('silvallyelectric'),ghost=d.get('silvallyghost');
+ assert.deepEqual(electric.set.moves,['Multi-Attack','U-turn','Tailwind','Protect']);
+ assert.ok(ghost.set.moves.includes('Multi-Attack')&&ghost.set.moves.includes('Swords Dance'));
+ assert.ok(ghost.set.moves.filter(n=>dex.moves.get(n).category==='Physical').length>=2);
+ assert.equal(ghost.set.ivs.atk,31);assert.equal(ghost.set.evs.atk,252);
+ const deoxys=d.get('deoxysdefense');
+ assert.deepEqual(deoxys.set.moves,['Icy Wind','Night Shade','Recover','Taunt']);assert.deepEqual(deoxys.set.evs,{hp:252,spe:252,def:4});assert.equal(deoxys.role,'fastSupport');
+ for(const p of [electric,ghost,deoxys])assert.deepEqual(validateTeam(Dex,dex,[p.set]),[]);
+ const buzz=d.get('electabuzz'),bast=d.get('bastiodon');
+ assert.ok(buzz.set.moves.includes('Follow Me')&&buzz.set.item==='Eviolite'&&buzz.set.evs.hp===252);
+ assert.ok(bast.set.moves.includes('Body Press')&&bast.set.moves.includes('Iron Defense')&&bast.set.evs.def===252);
+});

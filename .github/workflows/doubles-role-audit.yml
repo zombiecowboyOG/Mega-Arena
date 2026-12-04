@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Audit every playable Doubles set
+      - name: Re-audit every playable Doubles set after individual corrections
         env:
           DOUBLES_AUDIT_OUTPUT: '1'
         run: node --test src/doubles-role-review.test.js src/doubles.test.js src/builds.test.js src/sample-set-audit.test.js

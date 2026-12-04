@@ -65,3 +65,27 @@ export function reviewDoublesFallback(dex,p,singles,form,pool){
  }
  return {...p,set,sourceRole:role,review:[...(p.review||[]),'Role-aware doubles fallback']};
 }
+
+// Targeted final pass on the eight actionable findings of the 840-set audit.
+// Keep explicit sets outside the heuristic scorer so signature STAB cannot be
+// displaced by generic support bonuses. Do not alter Singles or custom Megas.
+const plateSupport=new Set(['arceusfairy','arceusgrass','arceuspsychic','arceussteel','arceuswater']);
+export function finalizeDoublesReview(dex,p,form,pool){
+ let moves,nature,evs,role,sourceRole,atk=0;
+ if(plateSupport.has(p.id)){
+  moves=['Judgment','Tailwind','Recover',p.id==='arceuswater'?'Will-O-Wisp':'Taunt'];
+  nature='Bold';evs={hp:252,def:252,spd:4};role='physicalwall';sourceRole='Doubles Support';
+ }else if(p.id==='silvallyelectric'){
+  moves=['Multi-Attack','U-turn','Tailwind','Protect'];
+  nature='Impish';evs={hp:252,def:252,spd:4};role='physicalwall';sourceRole='Doubles Support';atk=31;
+ }else if(p.id==='silvallyghost'){
+  const coverage=['Rock Slide','Crunch','Flame Charge'].find(n=>pool.has(id(n))&&dex.moves.get(n).exists);
+  moves=['Multi-Attack','Swords Dance',coverage,'Protect'];
+  nature='Jolly';evs={atk:252,spe:252,spd:4};role='physical';sourceRole='Doubles Setup Sweeper';atk=31;
+ }else if(p.id==='deoxysdefense'){
+  moves=['Icy Wind','Night Shade','Recover','Taunt'];
+  nature='Timid';evs={hp:252,spe:252,def:4};role='fastSupport';sourceRole='Doubles Support';
+ }else return p;
+ if(!moves.every(n=>n&&pool.has(id(n))&&dex.moves.get(n).exists)||!coherentMoves(dex,moves,p.megaAbility||p.set.ability,p.set.item,form.types))throw Error('Invalid final Doubles review: '+p.id);
+ return {...p,role,sourceRole,set:{...p.set,moves,nature,evs,ivs:{hp:31,atk,def:31,spa:31,spd:31,spe:31}},review:[...(p.review||[]),'Resolve individual Doubles audit finding']};
+}
