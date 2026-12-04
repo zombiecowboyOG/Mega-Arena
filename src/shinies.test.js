@@ -44,15 +44,15 @@ test('shiny sprite resolver handles official Megas, ZA and custom fallback',()=>
  assert.match(spriteURL('Charizard-Mega-X',false,{shiny:true}),/gen5-shiny\/charizard-megax\.png$/);
  assert.match(spriteURL('Clefable-Mega',true,{shiny:true}),/pokemon\/back\/shiny\/10278\.png$/);
  assert.match(spriteURL('Clefable-Mega',false,{shiny:true}),/pokemon\/shiny\/10278\.png$/);
- assert.match(spriteURL('Fearow-Mega',true,{shiny:true}),/gen5-back-shiny\/fearow\.png$/);
- assert.equal(spriteNeedsMegaMark('Fearow-Mega',true,{shiny:true}),true);
+ assert.match(spriteURL('Fearow-Mega',true,{shiny:true,fallback:true}),/gen5-back-shiny\/fearow\.png$/);
+ assert.equal(spriteNeedsMegaMark('Fearow-Mega',true,{shiny:true,fallback:true}),true);
  assert.equal(spriteNeedsMegaMark('Fearow-Mega',true),false);
 });
 test('actual simulator triggers shiny entry hook for lead and switches',{timeout:15000},async()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex));
  const battleStream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battleStream);
  const pack=sets=>Teams.pack(sets.map(([species,ability])=>({species,ability,moves:['Protect'],level:100,nature:'Serious'})));
- const requests=async stream=>{for await(const chunk of stream){for(const line of chunk.split('\n'))if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}throw Error('No request');};
+ const requests=async stream=>{for await(const chunk of stream){for(const line of chunk.split('\n')){if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}}throw Error('No request');};
  const read=()=>Promise.all([requests(streams.p1),requests(streams.p2)]);
  const write=(a,b)=>Promise.all([streams.p1.write(a),streams.p2.write(b)]);
  const collection=loadShinies(null);let rolls=0;
@@ -63,8 +63,10 @@ test('actual simulator triggers shiny entry hook for lead and switches',{timeout
   await streams.omniscient.write('>player p1 '+JSON.stringify({name:'Player',team:pack([['Jolteon','Volt Absorb'],['Blastoise','Torrent']])})+'\n>player p2 '+JSON.stringify({name:'Computer',team:pack([['Charizard','Blaze']])}));
   const [a,b]=await read();if(a.teamPreview&&b.teamPreview){await write('team 12','team 1');await read();}
   assert.equal(hasShiny(collection,'jolteon'),true);assert.equal(hasShiny(collection,'blastoise'),false);assert.equal(rolls,1);
-  await write('switch 2','move 1');await read();assert.equal(hasShiny(collection,'blastoise'),true);assert.equal(rolls,2);
-  await write('switch 1','move 1');await read();assert.equal(rolls,2);assert.equal(hasShiny(collection,'charizard'),false);
+  await write('switch 2','move 1');const [afterSwitch]=await read();assert.equal(hasShiny(collection,'blastoise'),true);assert.equal(rolls,2);
+  const jolteonSlot=afterSwitch.side.pokemon.findIndex(p=>!p.active&&p.details.startsWith('Jolteon'))+1;
+  assert.ok(jolteonSlot);
+  await write('switch '+jolteonSlot,'move 1');await read();assert.equal(rolls,2);assert.equal(hasShiny(collection,'charizard'),false);
  }finally{await streams.omniscient.writeEnd();}
 });
 
