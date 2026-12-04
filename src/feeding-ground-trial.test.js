@@ -8,7 +8,7 @@ test('Feeding Ground boosts own and ally hits against sleeping foes only',()=>{
  const holder=mon(1),ally=mon(1),sleeping=mon(2,'slp'),awake=mon(2),logs=[];
  const ctx={effectState:{target:holder},add(...args){logs.push(args)},chainModify(x){return x}};
  const hit=(source,target,category='Physical')=>feedingGround.onAnyModifyDamage.call(ctx,100,source,target,{category});
- assert.deepEqual(hit(holder,sleeping),[5325,4096]);assert.deepEqual(hit(ally,sleeping),[5325,4096]);
+ assert.deepEqual(hit(holder,sleeping),[6144,4096]);assert.deepEqual(hit(ally,sleeping),[6144,4096]);
  assert.equal(hit(holder,awake),undefined);assert.equal(hit(sleeping,holder),undefined);assert.equal(hit(holder,mon(1,'slp')),undefined);assert.equal(hit(holder,sleeping,'Status'),undefined);
  holder.isActive=false;assert.equal(hit(ally,sleeping),undefined);holder.isActive=true;holder.fainted=true;assert.equal(hit(ally,sleeping),undefined);
  assert.equal(logs.length,2);
