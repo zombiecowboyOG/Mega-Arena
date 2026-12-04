@@ -124,3 +124,15 @@ test('all Totem forms are excluded, including Alolan and busted variants',()=>{
  }
  assert.ok(byId.has('groudonprimal'));assert.ok(byId.has('kyogreprimal'));assert.ok(byId.has('charizardmegax'));
 });
+
+test('cosmetic forms do not occupy independent roster slots; different stats or battle mechanics remain',()=>{
+ for(const [base,excluded] of [
+  ['alcremie',['alcremierubycream','alcremierainbowswirl']],['unown',['unownb','unownquestion']],['vivillon',['vivillonfancy','vivillonpokeball','vivillonpolar']],['furfrou',['furfrouheart']],['sawsbuck',['sawsbuckwinter']],['florges',['florgesblue']],['gastrodon',['gastrodoneast']],['magearna',['magearnaoriginal','magearnaoriginalmega']]
+ ]){
+  assert.ok(byId.has(base),base);
+  for(const x of excluded)assert.ok(!byId.has(x),x);
+ }
+ for(const x of ['pikachucosplay','pikachulibre','pikachuoriginal','pikachupartner','pikachuworld'])assert.ok(!byId.has(x),x);
+ for(const x of ['raichualola','rotomwash','rotomheat','gourgeistsmall','gourgeistsuper','indeedeef','meowsticf','tatsugiridroopy','tatsugiristretchy','squawkabillyyellow','charizardmegax','charizardmegay','magearnamega'])assert.ok(byId.has(x),x);
+ assert.ok(catalog.filter(p=>!p.mega&&p.family==='squawkabilly').length===2);
+});
