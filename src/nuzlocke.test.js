@@ -6,12 +6,12 @@ import {buildCatalog} from './builds.js';
 import {getTrainer,makeTrainerTeam} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
-import {regions,getRegion,createRoute,routeFor,championPools,freshProgress,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
+import {regions,getRegion,createRoute,routeFor,formatFor,championPools,freshProgress,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
-function draft(difficulty='normal',region='kanto',rng=()=>0){
+function draft(difficulty='normal',region='kanto',rng=()=>0,format='singles'){
  const picks=[];let choices=draftOptions(dex,catalog,picks,()=>.2);
- let p=beginRun(freshProgress(),region,difficulty,choices.map(x=>x.id),rng);
+ let p=beginRun(freshProgress(),region,difficulty,choices.map(x=>x.id),rng,format);
  for(let i=0;i<6;i++){const choice=choices[0];picks.push(choice);choices=draftOptions(dex,catalog,picks,()=>.2);p=pickPokemon(p,choice.id,choices.map(x=>x.id));}
  const selected=draftMegas(catalog,picks)[0];
  return lockTeam(p,finishDraft(catalog,picks,selected.key),selected.preset.id);
@@ -140,4 +140,22 @@ test('failed runs reroll Champion and party on starting a fresh draft, not on re
  assert.deepEqual(routeFor(retry.run),routeFor(old.run));
  const sameChampion=beginRun(finishBattle(enterBattle(draft('normal','kanto',()=>0)),'loss'),'kanto','normal',options,()=>0);
  assert.equal(routeFor(sameChampion.run).at(-1),'blue','A fresh roll may legitimately repeat the same opponent');
+});
+
+test('doubles leagues use their own crests and preserve format and route on reload',()=>{
+ for(const region of regions){
+  let p=draft('normal',region.id,()=>0,'doubles');assert.equal(formatFor(p.run),'doubles');
+  const route=routeFor(p.run),locked=JSON.stringify(p.run.team);
+  assert.equal(route.length,region.id==='hoenn'?13:region.trainers.length);
+  if(region.id==='hoenn'){assert.ok(route.includes('hoenn-tate-liza'));assert.ok(!route.includes('hoenn-tate'));assert.ok(!route.includes('hoenn-liza'));}
+  assert.deepEqual(loadProgress(JSON.stringify(p)),p);
+  for(const key of route){assert.equal(nextTrainer(p.run),key);assert.ok(getTrainer(key));p=finishBattle(enterBattle(p),'win');}
+  assert.equal(p.run.status,'complete');assert.equal(JSON.stringify(p.run.team),locked);
+  const b=badgesFor(p,p.run.mega)[0];assert.equal(b.format,'doubles');assert.match(b.badge,/Doubles/);
+ }
+ let p=draft('normal','kanto');while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win');
+ const q=draft('hard','kanto',()=>0,'doubles');q.badges=p.badges;
+ let both=q;while(both.run.status==='ready')both=finishBattle(enterBattle(both),'win');
+ assert.deepEqual(badgesFor(both,both.run.mega).map(x=>x.format).sort(),['doubles','singles']);
+ const old=draft();delete old.run.format;assert.equal(formatFor(loadProgress(JSON.stringify(old)).run),'singles');
 });
