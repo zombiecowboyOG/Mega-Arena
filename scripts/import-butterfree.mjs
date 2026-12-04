@@ -4,6 +4,17 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { PNG } from 'pngjs';
 const directory = new URL('../public/sprites/', import.meta.url);
 const files = ['butterfree-mega.png','butterfree-mega-back.png'];
+// Clear exact-black pixels connected to the outside of the extracted sheet cell.
+// Transparent pixels are traversable, but colored pixels and enclosed black
+// details are never modified. Preserve interior outline pixels by limiting
+// cleanup to the edge-connected black component(s) that touch the actual frame.
+import { clearFrameBackground } from './sprite-transparency.mjs';
+function clean(png,file){
+ const removed=clearFrameBackground(png);
+ if(removed)console.log('Cleaned '+removed+' stray background pixels from '+file+'.');
+ validate(png);
+ return PNG.sync.write(png,{colorType:6});
+}
 function validate(png) {
  if (png.width !== 96 || png.height !== 96) throw Error('Unexpected sprite dimensions');
  let opaque=0, transparent=0;
@@ -14,7 +25,8 @@ try {
  const existing=await Promise.all(files.map(f=>readFile(new URL(f,directory))));
  existing.forEach(b=>validate(PNG.sync.read(b)));
  if(existing[0].equals(existing[1])) throw Error('Front and back sprites are identical');
- console.log('Using existing licensed Mega Butterfree PNGs.');
+ await Promise.all(files.map((f,i)=>writeFile(new URL(f,directory),clean(PNG.sync.read(existing[i]),f))));
+ console.log('Using cleaned licensed Mega Butterfree PNGs.');
 } catch {
  const url="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5d593771-5eab-464a-91a2-1e4af6b88b2f/dg2gbsd-86f9fe96-e284-4dfa-9bf3-fcdea772321d.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi81ZDU5Mzc3MS01ZWFiLTQ2NGEtOTFhMi0xZTRhZjZiODhiMmYvZGcyZ2JzZC04NmY5ZmU5Ni1lMjg0LTRkZmEtOWJmMy1mY2RlYTc3MjMyMWQucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.49mRUvjciwAOyM7IjzjWjBAqaAdSCXPUZHz0xj85g-g";
  let image;
@@ -31,11 +43,10 @@ try {
  }
  if(!image)throw Error('Could not retrieve the original licensed sprite sheet.');
  await mkdir(directory,{recursive:true});
- const output=[0,100].map(y=>{
+ const output=[0,100].map((y,i)=>{
   const cropped=new PNG({width:96,height:96});
   PNG.bitblt(image,cropped,0,y,96,96,0,0);
-  validate(cropped);
-  return PNG.sync.write(cropped);
+  return clean(cropped,files[i]);
  });
  if(output[0].equals(output[1]))throw Error('Front and back sprites are identical');
  await Promise.all(files.map((f,i)=>writeFile(new URL(f,directory),output[i])));
