@@ -165,3 +165,31 @@ progress{appearance:none;-webkit-appearance:none;width:100%;height:9px;border:0;
 .ball-legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .ball-legend span{padding:4px 7px;background:var(--surface);border-radius:5px;font-size:11px}
 @media(max-width:480px){.game-crest .rank-ball{width:20px;height:20px}.crest-games{font-size:10px}.game-crest{gap:4px!important}.crest-info small{font-size:7px}}
+
+/* Compact public battle information. Detailed volatile effects live outside
+   the sprite area to preserve mobile readability. */
+.battle-effects{margin-bottom:8px;padding:10px 12px;border:1px solid var(--line);background:var(--panel);border-radius:10px}
+.field-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}
+.field-heading span{color:var(--muted);font-size:11px}
+.effect-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
+.effect-chips>span:not(.effect-chip){font-size:11px;color:var(--muted)}
+.global-effects{padding:6px 0 8px;border-bottom:1px solid var(--line)}
+.side-effect-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.side-effect-grid>div{min-width:0}
+.side-effect-grid>div+div{border-left:1px solid var(--line);padding-left:8px}
+.side-effect-grid strong{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.effect-chip{display:inline-flex;align-items:center;font-size:10px;line-height:1.25;font-weight:650;border-radius:4px;padding:3px 5px;border:1px solid #657b91;background:#25374a;color:#dce7f2;max-width:100%;overflow-wrap:anywhere}
+.effect-hazard{background:#463342;color:#f4c8d4;border-color:#9c627c}
+.effect-weather{background:#263e57;border-color:#678eb7;color:#cfe6ff}
+.effect-volatile{background:#423d57;border-color:#877ba3;color:#e2d9f5}
+.effect-up{background:#dceee0;color:#1e613e;border-color:#9bc5a6}
+.effect-down{background:#f7e2d8;color:#853d32;border-color:#d3ac9e}
+.health-boosts{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}
+.health-boosts .effect-chip{font-size:9px;padding:2px 3px;font-variant-numeric:tabular-nums}
+.active-effects-panel{padding:10px 12px;margin-top:8px}
+.active-effects-panel>summary{font-size:13px;font-weight:650;cursor:pointer}
+#active-effects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.active-effect-row{padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);min-width:0}
+.active-effect-row strong{font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+#active-effects p{font-size:11px;margin:8px 0 0}
+@media(max-width:480px){.battle-effects{padding:7px 9px}.effect-chip{font-size:10px;padding:2px 4px}.health-boosts{max-height:38px;overflow-y:auto}.health-boosts .effect-chip{font-size:8px;padding:1px 2px}.arena-layout .arena.is-doubles{height:390px}.arena-layout .is-doubles .platform img{max-height:76px}.active-effect-row{padding:6px}.side-effect-grid strong{font-size:10px}}
