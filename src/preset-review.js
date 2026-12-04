@@ -8,7 +8,7 @@ const hazards=new Set(['stealthrock','spikes','toxicspikes','stickyweb']);
 const recovery=new Set(['recover','roost','softboiled','slackoff','shoreup','strengthsap','milkdrink','synthesis','moonlight','morningsun','healorder','wish']);
 const physSetup=new Set(['dragondance','swordsdance','bulkup','coil','bellydrum','shiftgear','victorydance','curse']);
 const specSetup=new Set(['calmmind','nastyplot','quiverdance','tailglow','geomancy','takeheart']);
-const excluded=new Set(['struggle','explosion','selfdestruct','mistyexplosion','mindblown','steelbeam','hyperbeam','gigaimpact','focuspunch','lastresort','belch','fling','naturalgift','dreameater','storedpower','powertrip','spitup','recharge','terablast','synchronoise','present','bide','skyattack','meteorbeam','electroshot','solarbeam','solarblade','weatherball','futuresight','doomdesire','snore','dream eater']);
+const excluded=new Set(['struggle','explosion','selfdestruct','mistyexplosion','mindblown','steelbeam','hyperbeam','gigaimpact','focuspunch','lastresort','belch','fling','naturalgift','dreameater','storedpower','powertrip','spitup','recharge','terablast','synchronoise','present','bide','skyattack','meteorbeam','electroshot','solarbeam','solarblade','weatherball','futuresight','doomdesire','snore','dream eater','hiddenpower']);
 const attack=m=>m.category==='Physical'||m.category==='Special';
 const stat=m=>m.category==='Physical'?'atk':'spa';
 const direct=m=>attack(m)&&!utility.has(m.id);
@@ -32,8 +32,8 @@ export function refinePreset(dex,p,form,pool,format='singles'){
  const valid=m=>m.exists&&pool.has(m.id)&&!isOtherGimmickMove(m)&&(!m.isNonstandard||['Past','Unobtainable'].includes(m.isNonstandard));
  const compatible=moves=>coherentMoves(dex,moves,ability,s.item,form.types);
  const candidates=[...pool].map(n=>dex.moves.get(n)).filter(m=>valid(m)&&attack(m)&&!excluded.has(m.id)&&!m.ohko&&!m.flags?.charge&&!m.flags?.recharge&&!utility.has(m.id)&&(m.basePower>=55||['lowkick','grassknot','gyroball','heavyslam','heatcrash','eruption','waterspout'].includes(m.id)));
- const power=m=>(m.basePower||75)*(m.accuracy===true?1:(m.accuracy||100)/100)*(Array.isArray(m.multihit)?a==='skilllink'?m.multihit[1]:3:m.multihit||1)*(m.recoil&&a!=='rockhead'?.85:1);
- const rank=(m,others)=>power(m)*(form.types.includes(type(m))?1.5:1)*(stat(m)===main?1:.62)*(others.some(n=>type(n)===type(m)&&direct(n))?.5:1)+(m.priority>0?12:0);
+ const power=m=>(m.basePower||75)*(m.accuracy===true?1:(m.accuracy||100)/100)*(Array.isArray(m.multihit)?a==='skilllink'?m.multihit[1]:3:m.multihit||1)*(m.recoil&&a!=='rockhead' ? .85 : 1);
+ const rank=(m,others)=>power(m)*(form.types.includes(type(m))?1.5:1)*(stat(m)===main?1:.62)*(others.some(n=>type(n)===type(m)&&direct(n)) ? .5 : 1)+(m.priority>0?12:0);
  function replace(index,filter,reason){
   const others=ms().filter((_,i)=>i!==index),used=new Set(others.map(m=>m.id));
   const choices=candidates.filter(m=>!used.has(m.id)&&filter(m)).sort((a,b)=>rank(b,others)-rank(a,others));
