@@ -63,3 +63,6 @@ Regional Singles and Doubles crests use original paired game titles and matching
 
 ### v0.21.1 — Locked-move target fix
 Use the simulator's requested target field rather than falling back to ordinary move metadata. Meteor Beam and other locked/recharging actions do not accept another target on continuation. Required target positions remain valid even if a partner has fainted; the simulator decides the resulting failure or retargeting. Applies to automated playtesting, both AI sides, and manual doubles.
+
+## v0.22 — Battle information
+The battlefield now displays turn number, weather, terrain, rooms, both teams' side conditions (hazards with layer counts, screens, Tailwind), and compact active stat-stage indicators. Expand Active Pokémon effects for volatiles such as Substitute, confusion, Taunt, Encore, Leech Seed, Protect, charging and recharge. The display follows public simulator protocol events in playback order, handles field/side resets, switching, form changes, boost changes and swaps, and never reveals hidden opposing information. Timers are not guessed when exact remaining durations are unknown.
