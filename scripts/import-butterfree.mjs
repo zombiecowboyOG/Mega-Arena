@@ -1,9 +1,9 @@
-// Extract the two normal-color battlers from Dracoyan's CC BY-SA 3.0 sheet.
+// Extract the normal and shiny front/back battlers from Dracoyan's CC BY-SA 3.0 sheet.
 // Source and full attribution: public/sprites/butterfree-license.txt.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { PNG } from 'pngjs';
 const directory = new URL('../public/sprites/', import.meta.url);
-const files = ['butterfree-mega.png','butterfree-mega-back.png'];
+const files = ['butterfree-mega.png','butterfree-mega-back.png','butterfree-mega-shiny.png','butterfree-mega-back-shiny.png'];
 // Clear exact-black pixels connected to the outside of the extracted sheet cell.
 // Transparent pixels are traversable, but colored pixels and enclosed black
 // details are never modified. Preserve interior outline pixels by limiting
@@ -24,7 +24,7 @@ function validate(png) {
 try {
  const existing=await Promise.all(files.map(f=>readFile(new URL(f,directory))));
  existing.forEach(b=>validate(PNG.sync.read(b)));
- if(existing[0].equals(existing[1])) throw Error('Front and back sprites are identical');
+ if(existing[0].equals(existing[1])||existing[2].equals(existing[3])||existing[0].equals(existing[2])||existing[1].equals(existing[3])) throw Error('Front and back sprites are identical');
  await Promise.all(files.map((f,i)=>writeFile(new URL(f,directory),clean(PNG.sync.read(existing[i]),f))));
  console.log('Using cleaned licensed Mega Butterfree PNGs.');
 } catch {
@@ -43,12 +43,12 @@ try {
  }
  if(!image)throw Error('Could not retrieve the original licensed sprite sheet.');
  await mkdir(directory,{recursive:true});
- const output=[0,100].map((y,i)=>{
+ const output=[[0,0],[0,100],[100,0],[100,100]].map(([x,y],i)=>{
   const cropped=new PNG({width:96,height:96});
-  PNG.bitblt(image,cropped,0,y,96,96,0,0);
+  PNG.bitblt(image,cropped,x,y,96,96,0,0);
   return clean(cropped,files[i]);
  });
- if(output[0].equals(output[1]))throw Error('Front and back sprites are identical');
+ if(output[0].equals(output[1])||output[2].equals(output[3])||output[0].equals(output[2])||output[1].equals(output[3]))throw Error('Front and back sprites are identical');
  await Promise.all(files.map((f,i)=>writeFile(new URL(f,directory),output[i])));
- console.log('Imported licensed Mega Butterfree front and rear sprites.');
+ console.log('Imported licensed normal and shiny Mega Butterfree front and rear sprites.');
 }

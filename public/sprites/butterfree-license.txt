@@ -9,4 +9,4 @@ Published by Anarlaurendil / Pokémon Sacred Phoenix
 License: Creative Commons Attribution-ShareAlike 3.0 Unported
 https://creativecommons.org/licenses/by-sa/3.0/
 
-Changes: normal-color front and rear battle sprites extracted as individual 96x96 PNGs. Stray black sheet-frame/background pixels at the edges were made transparent; no recoloring, redrawing, or AI alteration of the Pokémon. Extracted sprites are distributed under the same CC BY-SA 3.0 license. Pokémon belongs to its respective rights holders.
+Changes: normal-color and original artist-made shiny front and rear battle sprites extracted as individual 96x96 PNGs. Stray black sheet-frame/background pixels at the edges were made transparent; no recoloring, redrawing, or AI alteration of the Pokémon. Extracted sprites are distributed under the same CC BY-SA 3.0 license. Pokémon belongs to its respective rights holders.
