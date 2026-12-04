@@ -1,0 +1,12 @@
+Mega Butterfree — Pokémon Sacred Phoenix
+
+Original work: Mega Butterfree - full sprite set (July 12, 2023)
+Source: https://www.deviantart.com/anarlaurendil/art/Mega-Butterfree-full-sprite-set-971579821
+Concept: SplittingJaws
+Artwork: Eysselia
+Front and back sprites: Dracoyan
+Published by Anarlaurendil / Pokémon Sacred Phoenix
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Changes: normal-color front and rear battle sprites extracted as individual 96x96 PNGs. No recoloring, redrawing, or AI alteration. Extracted sprites are distributed under the same CC BY-SA 3.0 license. Pokémon belongs to its respective rights holders.

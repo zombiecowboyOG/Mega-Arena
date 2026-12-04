@@ -5,13 +5,12 @@ import {customMegas} from './roster.js';
 const customSpriteBases=new Map(customMegas.map(m=>[m.name.toLowerCase(),m.base.toLowerCase()]));
 // Bundled Gen V-style Z-A artwork (DoveKyle / MyMarshlands, via PokéAPI).
 // RetroNC's previously bundled Raichu fronts are retained.
-const bundledMegaFronts=new Set(["staraptor-mega","scolipede-mega","scrafty-mega","eelektross-mega","pyroar-mega","malamar-mega","barbaracle-mega","dragalge-mega","falinks-mega"]);
-const bundledMegaBacks=new Set(["staraptor-mega","scolipede-mega","scrafty-mega","eelektross-mega","pyroar-mega","malamar-mega","barbaracle-mega","dragalge-mega","falinks-mega","raichu-megax","raichu-megay","absol-megaz","garchomp-megaz","lucario-megaz","golisopod-mega","baxcalibur-mega"]);
+const bundledMegaFronts=new Set(["butterfree-mega","staraptor-mega","scolipede-mega","scrafty-mega","eelektross-mega","pyroar-mega","malamar-mega","barbaracle-mega","dragalge-mega","falinks-mega"]);
+const bundledMegaBacks=new Set(["butterfree-mega","staraptor-mega","scolipede-mega","scrafty-mega","eelektross-mega","pyroar-mega","malamar-mega","barbaracle-mega","dragalge-mega","falinks-mega","raichu-megax","raichu-megay","absol-megaz","garchomp-megaz","lucario-megaz","golisopod-mega","baxcalibur-mega"]);
 // Approved custom artwork, or front-only artwork when no rear view is supplied.
 const customSpriteURLs=new Map([
  ['raichu-mega-x','./sprites/raichu-megax.png'],
- ['raichu-mega-y','./sprites/raichu-megay.png'],
- ['butterfree-mega','https://cdn.openart.ai/openart-ai/production/2026-12/create-image/WeDEadZNeblaLrL7w4Jh/0217963577667879e89f26b858b9d25ce524a85522bfdafd64fb8_1796357780975_7b546607.png']
+ ['raichu-mega-y','./sprites/raichu-megay.png']
 ]);
 export function spriteURL(species,back=false,{fallback=false}={}){
  const key=speciesOf(species).toLowerCase().replace(/[^a-z0-9-]/g,'');

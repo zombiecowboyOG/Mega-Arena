@@ -28,10 +28,10 @@ test('opponent, effects, status and HP are clearly identified',()=>{
  log.reset();assert.equal(log.format('|move|p2a: Charizard|Flare Blitz|p1a: Jolteon'),'The opposing Charizard used Flare Blitz!');
 });
 
-test('approved Mega Butterfree artwork replaces only its custom Mega sprite',()=>{
- const approved='https://cdn.openart.ai/openart-ai/production/2026-12/create-image/WeDEadZNeblaLrL7w4Jh/0217963577667879e89f26b858b9d25ce524a85522bfdafd64fb8_1796357780975_7b546607.png';
+test('licensed Sacred Phoenix Mega Butterfree uses distinct battle sprites',()=>{
+ const approved='./sprites/butterfree-mega.png';
  assert.equal(spriteURL('Butterfree-Mega'),approved);
- assert.equal(spriteURL('Butterfree-Mega',true),approved);
+ assert.equal(spriteURL('Butterfree-Mega',true),'./sprites/butterfree-mega-back.png');
  assert.equal(spriteURL('Butterfree-Mega, L100'),approved);
  assert.match(spriteURL('Butterfree'),/gen5\/butterfree\.png$/);
  assert.match(spriteURL('Butterfree-Mega',true,{fallback:true}),/gen5-back\/butterfree\.png$/);
