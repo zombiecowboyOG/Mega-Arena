@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex} from '@pkmn/sim';
-import {makeMod,occupiesMegaSlot,officialMegas} from './roster.js';
+import {makeMod,occupiesMegaSlot,officialMegas,pickSpeciesFirst} from './roster.js';
 import {buildCatalog} from './builds.js';
 import {validateTeam} from './validation.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft,synergyScore} from './team-modes.js';
@@ -36,4 +36,12 @@ test('official roster includes classic, new and primal forms without CAP species
  const forms=new Set(officialMegas(Dex).map(s=>s.id));
  for(const id of ['gengarmega','rayquazamega','kyogreprimal','groudonprimal','lucariomegaz','baxcaliburmega'])assert.ok(forms.has(id),id);
  assert.ok(!forms.has('crucibellemega'));
+});
+
+test('species-first sampling gives equal family odds despite unequal form counts',()=>{
+ const form=(family,id)=>({family,id});
+ const pool=[form('a','a1'),form('a','a2'),form('a','a3'),form('b','b1'),form('c','c1')];
+ const counts={a:0,b:0,c:0};
+ for(let i=0;i<300;i++){const values=[(i+.5)/300,.99];const x=pickSpeciesFirst(pool,()=>values.shift());counts[x.family]++;}
+ assert.deepEqual(counts,{a:100,b:100,c:100});
 });
