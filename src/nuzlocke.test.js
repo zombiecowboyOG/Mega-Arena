@@ -6,7 +6,7 @@ import {buildCatalog,doublesCatalog} from './builds.js';
 import {getTrainer,makeTrainerTeam} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
-import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,freshProgress,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
+import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 let doublePresets;
@@ -209,4 +209,25 @@ test('legacy hard clears remain Ultra Ball and incomplete old runs cannot claim 
  assert.equal(badgesFor(p,p.run.mega)[0].tier,'ultraball');
  const old={...freshProgress(),badges:{testmega:{kanto:{difficulty:'hard',clears:4,earnedAt:'2026-01-01'}}}};
  assert.equal(badgesFor(loadProgress(JSON.stringify(old)),'testmega')[0].tier,'ultraball');
+});
+
+test('Hall of Fame records each successful run with exact team and variant, no duplicate on reload',()=>{
+ let p=draft('hard','kanto',()=>0,'doubles');const team=JSON.stringify(p.run.team),route=[...p.run.route],firstId=p.run.id;
+ while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win');
+ assert.equal(p.hall.length,1);const h=p.hall[0];assert.equal(h.id,firstId);assert.equal(JSON.stringify(h.team),team);assert.deepEqual(h.route,route);assert.equal(h.champion,'blue');assert.equal(h.tier,'masterball');assert.equal(h.faints,0);
+ assert.deepEqual(loadProgress(JSON.stringify(p)),p);
+ let q=draft('easy','kanto');q.badges=p.badges;q.hall=p.hall;
+ while(q.run.status==='ready')q=finishBattle(enterBattle(q),'win');
+ assert.equal(q.hall.length,2);assert.equal(hallRecords(q,{format:'doubles',tier:'masterball'}).length,1);
+ assert.equal(hallRecords(q,{search:'Blue'}).length,2);assert.equal(hallSummary(q).recorded,2);assert.equal(hallSummary(q).master,1);
+ assert.notEqual(q.hall[0].id,q.hall[1].id);
+ assert.equal(finishBattle(q,'win').hall.length,2);
+});
+test('legacy completion recovery preserves aggregate crests without inventing old teams or dates',()=>{
+ let p=draft('hard','kanto');while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win');
+ delete p.hall;delete p.run.id;delete p.run.startedAt;delete p.run.completedAt;delete p.run.faintTracking;delete p.run.faints;
+ p.badges[p.run.mega].kanto={difficulty:'hard',clears:4,earnedAt:'2026-01-01'};
+ const loaded=loadProgress(JSON.stringify(p));assert.equal(loaded.hall.length,1);assert.equal(loaded.hall[0].completedAt,null);assert.equal(loaded.hall[0].faints,null);assert.equal(loaded.hall[0].tier,'ultraball');assert.equal(hallSummary(loaded).legacyUnrecorded,3);
+ assert.equal(loadProgress(JSON.stringify(loaded)).hall.length,1);
+ for(const outcome of ['loss','draw','forfeit','error'])assert.equal(finishBattle(enterBattle(draft()),outcome).hall.length,0);
 });
