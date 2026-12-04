@@ -360,7 +360,7 @@ export function officialMegas(Dex){return Dex.species.all().filter(s=>s.num>0&&(
 export const isTotemForm=species=>!!(species?.isTotem||/(?:^|-)totem(?:-|$)/i.test(species?.name||'')||/(?:^|-)totem(?:-|$)/i.test(species?.forme||'')||/totem$/i.test(species?.id||''));
 export function isOtherGimmickForm(species){
  if(isPrimalEquivalent(species))return false;
- return !!(isTotemForm(species)||species.isPrimal||species.isGigantamax||/(?:-gmax|-gigantamax|-dynamax|-primal|-ultra|-terastal|-stellar|-tera)$/i.test(species.name||''));
+ return !!(isTotemForm(species)||species.isPrimal||species.isGigantamax||/(?:-gmax|-gigantamax|-dynamax|-eternamax|-primal|-ultra|-terastal|-stellar|-tera)$/i.test(species.name||''));
 }
 // Canonical display/selection forms. Keep distinct stats, typings, abilities and
 // item-dependent forms, but remove palettes, costumes and patterns. Tatsugiri's
