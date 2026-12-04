@@ -355,7 +355,9 @@ export const isMegaForm=s=>!!(s?.isMega||/(?:^|-)Mega(?:-[XYZ])?$/.test(s?.forme
 export const megaBase=s=>typeof s.battleOnly==='string'?s.battleOnly:Array.isArray(s.battleOnly)?s.battleOnly[0]:s.baseSpecies;
 export const rayquazaMegaSet=set=>id(set.species)==='rayquaza'&&(set.moves||[]).some(m=>id(m)==='dragonascent');
 export const occupiesMegaSlot=(dex,set)=>isMegaEquivalentItem(dex.items.get(set.item||''))||rayquazaMegaSet(set);
-export function officialMegas(Dex){return Dex.species.all().filter(s=>s.num>0&&(isMegaForm(s)||isPrimalEquivalent(s))&&s.id!=='magearnaoriginalmega'&&(!s.isNonstandard||['Past','Unobtainable','Future'].includes(s.isNonstandard)));}
+// Temporarily unavailable: Z-A Mega forms with no released ability in Champions M-D.
+export const deferredOfficialMegas=new Set(['darkraimega','zygardemega','magearnamega','zeraoramega','magearnaoriginalmega']);
+export function officialMegas(Dex,{includeDeferred=false}={}){return Dex.species.all().filter(s=>(includeDeferred||!deferredOfficialMegas.has(s.id))&&s.num>0&&(isMegaForm(s)||isPrimalEquivalent(s))&&s.id!=='magearnaoriginalmega'&&(!s.isNonstandard||['Past','Unobtainable','Future'].includes(s.isNonstandard)));}
 // Persistent regional and other ordinary forms remain valid. Totem and other generational gimmick forms do not.
 export const isTotemForm=species=>!!(species?.isTotem||/(?:^|-)totem(?:-|$)/i.test(species?.name||'')||/(?:^|-)totem(?:-|$)/i.test(species?.forme||'')||/totem$/i.test(species?.id||''));
 export function isOtherGimmickForm(species){
@@ -437,6 +439,7 @@ export function checkReleaseSet(Dex,dex,set){
  if((set.moves||[]).some(m=>isOtherGimmickMove(dex.moves.get(m))))throw Error('Z-Moves and Max Moves are not allowed in Mega-only battles.');
  if(isMegaForm(species)||isPrimalEquivalent(species))throw Error('Start with the base Pokémon and equip its Mega Stone or Primal Orb.');
  const targets=primalTarget(item)?[primalTarget(item)]:typeof item.megaStone==='string'?[item.megaStone]:Object.values(item.megaStone||{});
+ if(targets.some(n=>deferredOfficialMegas.has(id(n))))throw Error(item.name+' is temporarily unavailable until its official Mega ability is released. The base Pokémon remains playable.');
  if(targets.length&&!targets.some(n=>allowedMega(Dex,dex.species.get(n))))throw Error(item.name+' is outside the current Mega playtest roster.');
  if(primalTarget(item)&&id(dex.species.get(primalTarget(item)).baseSpecies)!==species.id)throw Error(item.name+' must be held by its corresponding Pokémon.');
  if(['machop','machoke','machamp'].includes(species.id)&&set.moves.some(m=>id(m)==='poweruppunch'))throw Error('Power-Up Punch was removed from the Machop line.');

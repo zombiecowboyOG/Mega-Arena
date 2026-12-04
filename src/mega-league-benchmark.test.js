@@ -19,7 +19,9 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
  const dex=Dex.mod('megaarena',makeMod(Dex)),singles=buildCatalog(Dex,dex),custom=new Set(customMegas.map(m=>id(m.name)));
  const megas=singles.filter(p=>p.mega);
  const focus=megas.find(p=>p.id===focusId);assert.ok(focus,'Unknown released Mega');
- const panel=[...shuffled(megas.filter(p=>!custom.has(p.id)),rng(867701)).slice(0,15),...shuffled(megas.filter(p=>custom.has(p.id)),rng(867702)).slice(0,5)].map(p=>p.id);
+ // Preserve the already-tested V2 opponent panel even when new Megas are added or deferred.
+ const panel=["pidgeotmega","blazikenmega","garchompmegaz","manectricmega","ampharosmega","gardevoirmega","charizardmegax","dragalgemega","slowbromega","salamencemega","greninjamega","emboarmega","scraftymega","venusaurmega","absolmegaz","venomothmega","dugtriomega","machampmega","golemmega","tentacruelmega"];
+ assert.ok(panel.every(key=>megas.some(p=>p.id===key)),'V2 opponent panel must remain playable');
  assert.equal(panel.length,20);
  console.log('LEAGUE_PANEL '+JSON.stringify({focus:focusId,roster:megas.length,panel,method:'15 official and 5 custom opponents; 5 battles per opponent; fixed seeds; Hard vs Hard; six-member complementary teams'}));
  for(const [format,builds] of [['singles',singles],['doubles',doublesCatalog(Dex,dex,singles)]]){

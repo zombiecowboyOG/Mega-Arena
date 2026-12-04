@@ -133,6 +133,13 @@ test('cosmetic forms do not occupy independent roster slots; different stats or 
   for(const x of excluded)assert.ok(!byId.has(x),x);
  }
  for(const x of ['pikachucosplay','pikachulibre','pikachuoriginal','pikachupartner','pikachuworld'])assert.ok(!byId.has(x),x);
- for(const x of ['raichualola','rotomwash','rotomheat','gourgeistsmall','gourgeistsuper','indeedeef','meowsticf','tatsugiridroopy','tatsugiristretchy','squawkabillyyellow','charizardmegax','charizardmegay','magearnamega'])assert.ok(byId.has(x),x);
+ for(const x of ['raichualola','rotomwash','rotomheat','gourgeistsmall','gourgeistsuper','indeedeef','meowsticf','tatsugiridroopy','tatsugiristretchy','squawkabillyyellow','charizardmegax','charizardmegay','magearna'])assert.ok(byId.has(x),x);
  assert.ok(catalog.filter(p=>!p.mega&&p.family==='squawkabilly').length===2);
+});
+
+test('unreleased Z-A abilities defer Mega forms only, including team imports',()=>{
+ const deferred=['Darkrai-Mega','Zygarde-Mega','Magearna-Mega','Zeraora-Mega'];
+ const roster=releasedMegas(Dex,dex);
+ for(const name of deferred){const form=dex.species.get(name);assert.ok(form.exists,name);assert.ok(!byId.has(form.id),name);assert.ok(!roster.some(m=>m.name===name),name);const base=dex.species.get(megaBase(form));assert.ok(byId.has(base.id),base.name);const item=form.requiredItem||form.requiredItems?.[0];assert.ok(item,name);assert.throws(()=>checkReleaseSet(Dex,dex,{species:base.name,item,moves:[]}),/temporarily unavailable/);assert.doesNotThrow(()=>checkReleaseSet(Dex,dex,{species:base.name,item:'Leftovers',moves:[]}));}
+ for(const key of ['heatranmega','tatsugiricurlymega','tatsugiridroopymega','tatsugiristretchymega','raichumegax','raichumegay','mewtwomegax','mewtwomegay'])assert.ok(byId.has(key),key);
 });
