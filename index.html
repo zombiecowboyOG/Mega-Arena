@@ -21,7 +21,7 @@
 <h1>Mega Arena</h1>
 </div>
 </div>
-<span class="tag">v0.20</span>
+<span class="tag">v0.21</span>
 </header>
 <main>
 <nav aria-label="Main navigation">
@@ -70,8 +70,8 @@
 <span id="status">Ready to start</span>
 </div>
 <div id="challenge-battle" class="panel challenge-battle" hidden>
-<p id="challenge-battle-label">
-</p>
+<div><p id="challenge-battle-label">
+</p><div id="challenge-battle-faints" hidden></div></div>
 <button id="challenge-return">Regional challenge</button>
 </div>
 <details id="match-settings" class="match-settings" open>
@@ -383,6 +383,7 @@
 </progress>
 <div id="challenge-upcoming">
 </div>
+<div id="challenge-faint-status" hidden></div>
 <div id="challenge-team" class="challenge-picks">
 </div>
 <div id="challenge-route">
@@ -391,7 +392,8 @@
 </div>
 <div class="panel">
 <h3>Earned regional crests</h3>
-<p>Separate Singles and Doubles crests for each region, recorded on the exact Mega form that completed the league. Best difficulty and repeat clears are saved in this browser.</p>
+<p>Separate game-title Singles and Doubles crests are recorded on the exact Mega that cleared the league. The highest ball rank is retained, with total clears saved in this browser.</p>
+<div class="ball-legend"><span>Poké Ball · Easy</span><span>Great Ball · Normal</span><span>Ultra Ball · Hard</span><span>Master Ball · Hard, zero faints</span></div>
 <div id="challenge-badges">
 </div>
 </div>
