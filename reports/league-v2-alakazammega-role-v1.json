@@ -2,8 +2,8 @@
   "version": 2,
   "benchmark": "league-v2",
   "focus": "alakazammega",
-  "sourceCommit": "f8739631990ec0fda781fc01ee63317715cd579b",
-  "workflowRun": "47434212543",
+  "sourceCommit": "3a55e2789499858a8efd4d19cb4ddc677312fe7a",
+  "workflowRun": "47434326236",
   "panel": {
     "focus": "alakazammega",
     "roster": 115,
@@ -11891,16 +11891,16 @@
       "megaAbility": "Trace",
       "intendedRole": "Fast special attacker / revenge killer",
       "games": 100,
-      "wins": 50,
-      "losses": 50,
+      "wins": 51,
+      "losses": 49,
       "draws": 0,
       "limited": 0,
-      "winRate": 50,
+      "winRate": 51,
       "transformed": 89,
       "survived": 10,
       "transformedCompleted": 89,
       "averageDamage": 90.52118060724885,
-      "averageTurns": 11.35,
+      "averageTurns": 11.38,
       "averageActivations": 0,
       "rolePerformance": {
         "samples": 89,
@@ -13314,16 +13314,16 @@
         {
           "mega": "tentacruelmega",
           "games": 5,
-          "wins": 2,
-          "losses": 3,
+          "wins": 3,
+          "losses": 2,
           "draws": 0,
           "limited": 0,
-          "winRate": 40,
+          "winRate": 60,
           "transformed": 5,
           "survived": 0,
           "transformedCompleted": 5,
           "averageDamage": 113.74997814044954,
-          "averageTurns": 8.6,
+          "averageTurns": 9.2,
           "averageActivations": 0,
           "rolePerformance": {
             "samples": 5,
@@ -18225,7 +18225,7 @@
               "def": 4
             },
             "moves": [
-              "Hydro Pump",
+              "Muddy Water",
               "Sludge Bomb",
               "Protect",
               "Icy Wind"
@@ -21624,7 +21624,7 @@
           "fainted": true,
           "damage": 67.1875,
           "activations": 0,
-          "turns": 9,
+          "turns": 11,
           "moves": 1,
           "roleMetricsVersion": 1,
           "roleMetrics": {
@@ -22719,12 +22719,12 @@
           "participated": true
         },
         {
-          "outcome": "loss",
+          "outcome": "win",
           "transformed": true,
           "fainted": true,
           "damage": 175.99782327222232,
           "activations": 0,
-          "turns": 10,
+          "turns": 11,
           "moves": 2,
           "roleMetricsVersion": 1,
           "roleMetrics": {
