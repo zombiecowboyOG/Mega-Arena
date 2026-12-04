@@ -21,7 +21,7 @@
 <h1>Mega Arena</h1>
 </div>
 </div>
-<span class="tag">v0.22</span>
+<span class="tag">v0.23</span>
 </header>
 <main>
 <nav aria-label="Main navigation">
@@ -186,7 +186,7 @@
 <div>
 <span class="eyebrow">BUILD YOUR PARTY</span>
 <h2>Team builder</h2>
-<p>Draft six Pokémon, create a complementary team, or choose each member yourself.</p>
+<p>Save named Singles and Doubles teams, draft six Pokémon, or build a complementary team.</p>
 </div>
 <button id="team-to-battle">Go to battle</button>
 </div>
@@ -194,6 +194,17 @@
 <summary>Team rules &amp; build sources</summary>
 <p>Official Pokémon use Pokémon Showdown Random Battles role-based presets where available, adapted to Mega Arena’s level 100 rules. Newer Megas without dedicated Randbats data use labeled adaptations. Custom Mega builds remain unchanged. Add up to six. Mega Evolution and Primal Reversion are the only permitted battle gimmicks. Totem forms are excluded. All supported official Megas and both Primals are enabled. Choose a random opponent or an six-member competitive trainer team on the Battle tab. Random teams have one Mega-equivalent slot; trainer teams use their released ace.</p>
 </details>
+<div class="panel team-library">
+<div class="toolbar"><h2>Saved teams</h2><span id="team-collection-count" class="result-count"></span></div>
+<div class="team-library-fields">
+<label>Collection<select id="build-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
+<label>Saved team<select id="saved-team"></select></label>
+<label class="team-name-field">Team name<input id="team-name" maxlength="80" autocomplete="off" placeholder="Name your team"></label>
+</div>
+<p id="team-editor-status" role="status"></p>
+<div class="toolbar"><button id="new-team">New team</button><button id="duplicate-team" disabled>Duplicate</button><button id="delete-team" disabled>Delete</button></div>
+<details class="team-backup"><summary>Export or import team collections</summary><div class="toolbar"><button id="export-library">Export all teams</button><label class="import-library-label">Import backup<input id="import-library" type="file" accept=".json,application/json"></label></div><p>Backups include both collections. Importing merges teams without replacing your existing teams. Saved teams are stored in this browser.</p></details>
+</div>
 <div class="panel starter-draft">
 <div class="toolbar">
 <h2>Choose your starter</h2>
@@ -228,7 +239,6 @@
 </select>
 </label>
 </div>
-<label>Build format<select id="build-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
 <label>Available builds<select id="build-choice" size="6" aria-label="Available Pokémon builds">
 </select>
 </label>
@@ -249,6 +259,8 @@
 </div>
 <div class="toolbar">
 <button id="save">Save team</button>
+<button id="save-as-team">Save as new</button>
+<button id="export-team">Export team text</button>
 <button id="reset">Restore sample team</button>
 </div>
 <p id="saveinfo" role="status">
