@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Mega Beedrill's historical random-battle pool can omit its defining pivot move.
+ if(p.id==='beedrillmega'){
+  const moves=format==='doubles'?['Knock Off','Poison Jab','Protect','X-Scissor']:['U-turn','Poison Jab','Drill Run','Knock Off'];
+  if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Preserve format-specific Mega Beedrill offensive role'))throw Error('Illegal Mega Beedrill role preset');
+  s.ability='Swarm';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'physical',review:changes};
+ }
  if(p.id==='thundurus'&&held==='choicespecs'){
   install(['Thunderbolt','Volt Switch','Focus Blast','Grass Knot'],{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Align Choice Specs with special attacks');
  }

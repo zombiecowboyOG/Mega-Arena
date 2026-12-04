@@ -12,11 +12,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        focus: [fearowmega]
+        focus: [beedrillmega]
     runs-on: ubuntu-latest
     env:
       MEGA_LEAGUE_FOCUS: ${{ matrix.focus }}
       MEGA_LEAGUE_ROLE_RETEST: '1'
+      MEGA_LEAGUE_ROLE_BASELINE_SUFFIX: '-role-v1'
       MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
     steps:
       - uses: actions/checkout@v4
@@ -46,7 +47,7 @@ jobs:
             console.log(JSON.stringify({focus:result.focus,format:result.format,wins:result.wins,losses:result.losses,limited:result.limited,draws:result.draws,winRate:result.winRate,focusLed:result.focusLed,participated:result.participated,transformed:result.transformed,survived:result.survived,transformedCompleted:result.transformedCompleted,averageDamage:result.averageDamage,averageTurns:result.averageTurns,set:result.set}));
           }
           mkdirSync('out',{recursive:true});
-          writeFileSync('out/league-v2-'+process.env.MEGA_LEAGUE_FOCUS+'-role-v1.json',JSON.stringify({version:2,benchmark:'league-v2',focus:process.env.MEGA_LEAGUE_FOCUS,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results},null,2)+'\n');
+          writeFileSync('out/league-v2-'+process.env.MEGA_LEAGUE_FOCUS+'-role-v1-pivot-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus:process.env.MEGA_LEAGUE_FOCUS,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results},null,2)+'\n');
           JS
       - uses: actions/upload-artifact@v4
         with:
@@ -71,9 +72,9 @@ jobs:
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync} from 'node:fs';
           const ids=['venusaurmega','charizardmegax','charizardmegay','blastoisemega','butterfreemega','beedrillmega','pidgeotmega','raticatemega','fearowmega'];
-          const reports=ids.map(id=>JSON.parse(readFileSync('reports/league-v2-'+id+'-role-v1.json','utf8')));
+          const reports=ids.map(id=>JSON.parse(readFileSync('reports/league-v2-'+id+(id==='beedrillmega'?'-role-v1-pivot-retest':'-role-v1')+'.json','utf8')));
           const formats=['singles','doubles'].map(format=>({format,megas:reports.map(r=>{const f=r.results.find(x=>x.format===format);return {mega:r.focus,intendedRole:f.intendedRole,megaStats:f.megaStats,megaAbility:f.megaAbility,winRate:f.winRate,averageDamage:f.averageDamage,rolePerformance:f.rolePerformance};})}));
-          writeFileSync('reports/league-v2-role-v1-comparison.json',JSON.stringify({benchmark:'league-v2',roleMetricsVersion:1,formats},null,2)+'\n');
+          writeFileSync('reports/league-v2-role-v1-pivot-retest-comparison.json',JSON.stringify({benchmark:'league-v2',roleMetricsVersion:1,formats},null,2)+'\n');
           JS
       - name: Save versioned reports
         run: |

@@ -165,3 +165,14 @@ test('Mega Raticate restored Strong Jaw build retains revised stats',()=>{
  assert.deepEqual(doubles.set.moves,['Crunch','Psychic Fangs','Protect','Ice Fang']);
  for(const p of [singles,doubles])for(const m of p.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Raticate')).has(idFor(m)),m);
 });
+
+test('Mega Beedrill uses a legal Singles pivot preset and preserves its Doubles preset',()=>{
+ const singles=byId.get('beedrillmega'),doubles=doublesCatalog(Dex,dex,catalog).find(p=>p.id==='beedrillmega');
+ assert.deepEqual(singles.set.moves,['U-turn','Poison Jab','Drill Run','Knock Off']);
+ assert.deepEqual(doubles.set.moves,['Knock Off','Poison Jab','Protect','X-Scissor']);
+ for(const p of [singles,doubles]){
+  assert.equal(p.set.ability,'Swarm');assert.equal(p.set.nature,'Jolly');assert.equal(p.set.item,'Beedrillite');
+  assert.deepEqual(p.set.evs,{atk:252,spe:252,spd:4});
+  for(const m of p.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Beedrill')).has(idFor(m)),m);
+ }
+});
