@@ -1,6 +1,7 @@
 // Role-specific options sampled from Pokémon Showdown Random Battles by pkmn/randbats.
 // Arena selects a compatible combination and retains level 100 and competitive EVs.
 import gen9 from './randbats-gen9.js';
+import doubles9 from './randbats-doubles.js';
 import gen8 from './randbats-gen8.js';
 import gen7 from './randbats-gen7.js';
 import {id,isOtherGimmickItem,isMegaEquivalentItem,isOtherGimmickMove} from './roster.js';
@@ -49,7 +50,8 @@ export function coherentMoves(dex,moves,ability='',item='',types=[]){
  if(has('rest')&&!has('sleeptalk')&&!has('snore')&&!['chestoberry','lumberry'].includes(held)&&!['naturalcure','hydration','shedskin','earlybird'].includes(a))return false;
  return true;
 }
-function sourceRows(base,form,mega){
+function sourceRows(base,form,mega,doubles=false){
+ if(doubles){const rows=doubles9[form.id]||doubles9[base.id];return rows?[{gen:9,rows,source:mega?'Gen 9 Doubles Randbats (Mega adaptation)':'Gen 9 Doubles Randbats',adapted:mega}]:[];}
  const exact=[];
  for(const [gen,data] of sources){
   if(data[form.id])exact.push({gen,rows:data[form.id],source:'Gen '+gen+' Randbats',adapted:false});
@@ -116,10 +118,10 @@ function roleFor(form,role,ms,ability){
  }
  return category==='Physical'?(bulky?'bulkyPhysical':'physical'):(bulky?'bulkySpecial':'special');
 }
-export function randbatsBuild(dex,base,form,pool,{stone='',mega=false,preferred=[]}={}){
+export function randbatsBuild(dex,base,form,pool,{stone='',mega=false,preferred=[],doubles=false}={}){
  const available=abilityNames(base),preferredIds=new Set(preferred.map(id));
  const legal=name=>{const m=dex.moves.get(name);return m.exists&&pool.has(hpId(name))&&!isOtherGimmickMove(m)&&(!m.isNonstandard||['Past','Unobtainable'].includes(m.isNonstandard))&&!forbidden.has(m.id);};
- for(const source of sourceRows(base,form,mega)){
+ for(const source of sourceRows(base,form,mega,doubles)){
   let best=null;
   for(const [role,names,abilities,items] of source.rows){
    if(/tera blast|z-move/i.test(role))continue;
@@ -144,7 +146,7 @@ export function randbatsBuild(dex,base,form,pool,{stone='',mega=false,preferred=
     combos(poolMoves,Math.min(4,poolMoves.length),ms=>{
      if(mega&&form.requiredMove&&!ms.some(m=>id(m.name)===id(form.requiredMove)))return;
      if(!coherentMoves(dex,ms,effective,item,form.types))return;
-     const value=score(ms,form,role,effective,item,preferredIds);
+     const value=score(ms,form,role,effective,item,preferredIds)+(doubles?ms.reduce((sum,m)=>sum+(['protect','detect','fakeout','followme','ragepowder','tailwind','helpinghand','wideguard','trickroom','icywind','electroweb','snarl'].includes(m.id)?12:0)+(['allAdjacentFoes','allAdjacent'].includes(m.target)&&attack(m)?5:0),0):0);
      if(!best||value>best.value)best={value,moves:ms.map(m=>m.name),ability:preAbility,item,role:roleFor(form,role,ms,effective),source:source.source,sourceRole:role,adapted:source.adapted};
     });
    }
