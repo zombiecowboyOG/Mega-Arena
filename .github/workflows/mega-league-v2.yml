@@ -13,52 +13,49 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [control, trick-room]
+        format: [singles, doubles]
+        variant: [dead-host, feeding-ground]
     runs-on: ubuntu-latest
     env:
       MEGA_LEAGUE_FOCUS: parasectmega
-      MEGA_LEAGUE_FORMAT: doubles
+      MEGA_LEAGUE_FORMAT: ${{ matrix.format }}
       MEGA_LEAGUE_ROLE_RETEST: '1'
-      MEGA_LEAGUE_ROLE_BASELINE_SUFFIX: '-role-v1-defensive-doubles-retest'
-      MEGA_LEAGUE_PARASECT_VARIANT: ${{ matrix.variant }}
+      MEGA_LEAGUE_ROLE_BASELINE_SUFFIX: ${{ matrix.format == 'singles' && '-role-v1' || '-role-v1-defensive-doubles-retest' }}
+      MEGA_LEAGUE_PARASECT_ABILITY: ${{ matrix.variant == 'dead-host' && 'Dead Host' || 'Feeding Ground' }}
       MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
+      TRIAL_VARIANT: ${{ matrix.variant }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install
-      - name: Verify approved presets and AI strategy
-        run: node --test src/psychic-fighter-followup.test.js src/poison-followup.test.js src/custom-abilities.test.js src/butterfree-partnership.test.js
-      - name: Run 100 paired Parasect Doubles battles
+      - name: Verify standalone experimental ability
+        run: node --test src/feeding-ground-trial.test.js src/custom-abilities.test.js
+      - name: Run 100 paired battles
         run: |
           node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
           import assert from 'node:assert/strict';
-          const focus=process.env.MEGA_LEAGUE_FOCUS,variant=process.env.MEGA_LEAGUE_PARASECT_VARIANT;
+          const focus=process.env.MEGA_LEAGUE_FOCUS,format=process.env.MEGA_LEAGUE_FORMAT,variant=process.env.TRIAL_VARIANT;
           const load=name=>JSON.parse(readFileSync(process.env.MEGA_LEAGUE_OUTPUT_DIR+'/'+focus+'-'+name+'.json','utf8'));
-          const panel=load('panel'),result=load('doubles');
-          const baseline=JSON.parse(readFileSync('reports/league-v2-parasectmega-role-v1-defensive-doubles-retest.json','utf8')).results[0];
+          const panel=load('panel'),result=load(format);
+          const baseline=JSON.parse(readFileSync('reports/league-v2-'+focus+process.env.MEGA_LEAGUE_ROLE_BASELINE_SUFFIX+'.json','utf8')).results.find(r=>r.format===format);
           assert.equal(result.focus,focus);assert.equal(result.games,100);assert.equal(result.errors.length,0);
-          assert.equal(result.megaAbility,'Dead Host');assert.deepEqual(result.megaStats,baseline.megaStats);
-          assert.deepEqual(result.set,baseline.set);assert.equal(result.roomTrial,variant);
-          assert.deepEqual(result.opponentTeamSets,baseline.opponentTeamSets);
-          assert.deepEqual(result.rows.map(r=>r.seed),baseline.rows.map(r=>r.seed));
+          assert.equal(result.megaAbility,process.env.MEGA_LEAGUE_PARASECT_ABILITY);assert.deepEqual(result.megaStats,baseline.megaStats);
+          assert.deepEqual(result.set,baseline.set);assert.deepEqual(result.focusTeamSets,baseline.focusTeamSets);
+          assert.deepEqual(result.opponentTeamSets,baseline.opponentTeamSets);assert.deepEqual(result.rows.map(r=>r.seed),baseline.rows.map(r=>r.seed));
           assert.equal(result.rolePerformance.samples,result.transformed);
-          if(variant==='control')assert.deepEqual(result.focusTeamSets,baseline.focusTeamSets);
-          else{
-            assert.equal(result.focusLed,100);
-            assert.ok(result.rows.every(r=>r.leads.includes('Parasect')&&r.leads.includes('Cresselia')));
-            assert.ok(result.focusTeamSets.every(t=>t[1].species==='Cresselia'&&t[1].moves.includes('Trick Room')));
-          }
-          console.log(JSON.stringify({variant,wins:result.wins,losses:result.losses,winRate:result.winRate,room:result.roomPerformance}));
+          if(variant==='feeding-ground')assert.ok(result.feedingPerformance.selfBoostedHits+result.feedingPerformance.allyBoostedHits>0,'Feeding Ground must activate in real battles');
+          else assert.equal(result.feedingPerformance.boostedGames,0);
+          console.log(JSON.stringify({format,variant,wins:result.wins,losses:result.losses,winRate:result.winRate,feeding:result.feedingPerformance}));
           mkdirSync('out',{recursive:true});
-          writeFileSync('out/league-v2-parasectmega-role-v1-'+variant+'-partnership-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results:[result]},null,2)+'\n');
+          writeFileSync('out/league-v2-parasectmega-'+variant+'-'+format+'-ability-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results:[result]},null,2)+'\n');
           JS
       - uses: actions/upload-artifact@v4
         with:
-          name: league-v2-parasect-${{ matrix.variant }}
+          name: league-v2-parasect-${{ matrix.variant }}-${{ matrix.format }}
           path: out/*.json
   save-reports:
     needs: benchmark
@@ -74,16 +71,15 @@ jobs:
           pattern: league-v2-parasect-*
           merge-multiple: true
           path: reports
-      - name: Assemble paired comparison
+      - name: Assemble ability comparison
         run: |
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync} from 'node:fs';
           import assert from 'node:assert/strict';
-          const load=variant=>JSON.parse(readFileSync('reports/league-v2-parasectmega-role-v1-'+variant+'-partnership-retest.json','utf8')).results[0];
-          const control=load('control'),trickRoom=load('trick-room');
-          assert.deepEqual(control.opponentTeamSets,trickRoom.opponentTeamSets);
-          const summary=r=>({set:r.set,wins:r.wins,losses:r.losses,draws:r.draws,limited:r.limited,winRate:r.winRate,transformed:r.transformed,survived:r.survived,averageDamage:r.averageDamage,rolePerformance:r.rolePerformance,deadHostPerformance:r.deadHostPerformance,roomPerformance:r.roomPerformance,focusLed:r.focusLed});
-          writeFileSync('reports/league-v2-parasectmega-partnership-comparison.json',JSON.stringify({benchmark:'league-v2',format:'doubles',method:'Exact defensive retest lineups and seeds as control; replace one teammate with Cresselia and force both leads for Trick Room trial; no live Parasect changes.',control:summary(control),trickRoom:summary(trickRoom),partner:trickRoom.focusTeamSets[0][1]},null,2)+'\n');
+          const load=(variant,format)=>JSON.parse(readFileSync('reports/league-v2-parasectmega-'+variant+'-'+format+'-ability-retest.json','utf8')).results[0];
+          const summary=r=>({set:r.set,megaAbility:r.megaAbility,wins:r.wins,losses:r.losses,draws:r.draws,limited:r.limited,winRate:r.winRate,transformed:r.transformed,survived:r.survived,averageDamage:r.averageDamage,rolePerformance:r.rolePerformance,deadHostPerformance:r.deadHostPerformance,feedingPerformance:r.feedingPerformance,focusLed:r.focusLed});
+          const formats=['singles','doubles'].map(format=>{const control=load('dead-host',format),feedingGround=load('feeding-ground',format);assert.deepEqual(control.focusTeamSets,feedingGround.focusTeamSets);assert.deepEqual(control.opponentTeamSets,feedingGround.opponentTeamSets);return {format,control:summary(control),feedingGround:summary(feedingGround)};});
+          writeFileSync('reports/league-v2-parasectmega-feeding-ground-comparison.json',JSON.stringify({benchmark:'league-v2',method:'Identical full teams, seeds, approved sets and stats; change only Mega Parasect ability; no forced leads or live roster changes.',formats},null,2)+'\n');
           JS
       - name: Save versioned reports
         run: |
@@ -91,6 +87,6 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add reports/league-v2-parasectmega-*.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Save paired Parasect Trick Room retest reports'
+            git commit -m 'Save Parasect standalone Feeding Ground ability retest'
             git push origin main
           fi
