@@ -204,8 +204,8 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
 // Uses only the AI's own request and the publicly observable opposing active species,
 // HP percentage, status, typing, stat stages, and field conditions. No opponent movesets.
 export class ArenaAI extends RandomPlayerAI {
- constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random}={}){
-  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();
+ constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null}={}){
+  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;
  }
  observe(line){
   const [,kind,ident,value]=String(line).split('|');
@@ -250,6 +250,7 @@ export class ArenaAI extends RandomPlayerAI {
  }
  choosePreview(r,doubles=false){
   const party=r.side?.pokemon||[],foeSide=r.side?.id==='p1'?'p2':'p1';
+  if(this.previewLeads){this.choose(leadChoice(this.previewLeads,party.length));return;}
   const picks=chooseLeads(this.arenaDex,party,this.previewSpecies.get(foeSide)||[],{doubles,difficulty:this.difficulty,rng:this.rng});
   this.choose(picks.length?leadChoice(picks,party.length):'default');
  }
