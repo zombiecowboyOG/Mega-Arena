@@ -52,3 +52,10 @@ test('headless doubles playtests support real two-member and full trainer teams'
  assert.deepEqual(validateTeam(Dex,dex,trainer),[]);
  await assert.rejects(runPlaytest(dex,builds,{focus:mega,count:1,size:1,format:'doubles'}),/at least two/);
 });
+
+test('role telemetry credits direct KOs, damage per attack, boosts and allied healing without crediting residual or partner damage',()=>{
+ const m=createMetrics(focus,dex);
+ for(const line of ['|switch|p1a: Jolteon|Jolteon|100/100','|switch|p1b: Persian|Persian|60/100','|switch|p2a: Blastoise|Blastoise|100/100','|switch|p2b: Golem|Golem|100/100','|detailschange|p1a: Jolteon|Jolteon-Mega','|turn|1','|move|p1a: Jolteon|Calm Mind|p1a: Jolteon','|-boost|p1a: Jolteon|spa|1','|-boost|p1a: Jolteon|spd|1','|move|p2a: Blastoise|Surf|p1a: Jolteon','|-damage|p1a: Jolteon|70/100','|turn|2','|move|p1a: Jolteon|Discharge|p2a: Blastoise','|-damage|p2a: Blastoise|0 fnt','|faint|p2a: Blastoise','|-damage|p2b: Golem|75/100','|-damage|p1b: Persian|40/100','|move|p1b: Persian|Scratch|p2b: Golem','|-damage|p2b: Golem|0 fnt','|faint|p2b: Golem','|move|p1a: Jolteon|Pollen Puff|p1b: Persian','|-heal|p1b: Persian|70/100','|-heal|p1a: Jolteon|90/100'])m.event(line);
+ const r=m.tracked.roleMetrics;assert.equal(r.directKOs,1);assert.equal(r.setupKOs,1);assert.equal(r.damage,125);assert.equal(r.damagingActions,1);assert.equal(r.attackAttempts,2);assert.equal(r.selfBoostStages,2);assert.ok(Math.abs(r.specialTaken-30)<1e-8);assert.equal(r.allyHealing,30);assert.equal(r.healing,20);assert.equal(r.friendlyDamage,20);assert.equal(r.activeTurns,2);
+ const s=summarize([{...m.tracked,outcome:'win'},{transformed:true,outcome:'loss',damage:10,turns:1,activations:0}]);assert.equal(s.rolePerformance.samples,1);assert.equal(s.rolePerformance.damagePerAttack,62.5);
+});

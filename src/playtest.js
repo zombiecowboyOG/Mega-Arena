@@ -6,15 +6,17 @@ import {parseCondition,speciesOf} from './protocol.js';
 import {id} from './roster.js';
 import {createFieldTracker,findFieldSlot,battleIdentity} from './field.js';
 import {requireValidTeam} from './validation.js';
+import {createRoleMetrics,summarizeRole} from './role-metrics.js';
 // Direct move damage only (not weather, recoil, hazards, poison, etc.).
 export function createMetrics(focus,dex,side='p1'){
  const foeSide=side==='p1'?'p2':'p1';
  const tracked={transformed:false,fainted:false,damage:0,activations:0,turns:0,moves:0};
  const field=createFieldTracker(dex||{items:{get:()=>({})}}),active=field.state;let action=false;
  const focusId=id(focus?.set?.species||focus?.base||''),formId=id(focus?.label||''),ability=id(focus?.megaAbility||'');
+ const role=createRoleMetrics(dex,side,focus,active);tracked.roleMetricsVersion=1;tracked.roleMetrics=role.totals;
  let identity=null;
  const isFocus=x=>{const ref=battleIdentity(x?.ident);return !!focus&&ref?.side===side&&(identity?ref.name===identity:[focusId,formId].includes(id(x.species)));};
- function event(line){
+ function coreEvent(line){
   const [,kind,a='',b='',c='',...rest]=line.split('|'),key=findFieldSlot(active,a),x=key?active[key]:null,focusActor=isFocus(x),prior=x?{...x}:null;
   if(kind==='turn'){tracked.turns=Number(a)||tracked.turns;action=false;return;}
   field.event(line);
@@ -26,6 +28,11 @@ export function createMetrics(focus,dex,side='p1'){
   if(kind==='-damage'&&prior&&key?.startsWith(foeSide)&&action&&![c,...rest].some(v=>v.startsWith('[from]'))){const next=parseCondition(b);tracked.damage+=Math.max(0,prior.hp/prior.max-next.hp/next.max)*100;}
   if(kind==='faint'){if(focusActor)tracked.fainted=true;/* A spread attack may faint one target before damaging another. */}
   if((kind==='-ability'||kind==='-activate')&&focusActor&&tracked.transformed&&id(b.replace(/^ability:\s*/i,''))===ability)tracked.activations++;
+ }
+ function event(line){
+  const [,kind,a]=line.split('|'),ref=battleIdentity(a);const key=['switch','drag','replace'].includes(kind)&&ref?.position?ref.side+(ref.position==='b'?'b':''):findFieldSlot(active,a);
+  const prior=key&&active[key]?{...active[key]}:null;
+  coreEvent(line);role.event(line,prior,tracked.transformed);
  }
  return {tracked,event};
 }
@@ -60,7 +67,7 @@ export async function simulateBattle(dex,team1,team2,focus,{difficulty='normal',
 export function summarize(rows){
  const decided=rows.filter(r=>r.outcome==='win'||r.outcome==='loss'),wins=rows.filter(r=>r.outcome==='win').length,losses=rows.filter(r=>r.outcome==='loss').length,transformed=rows.filter(r=>r.transformed),completed=rows.filter(r=>['win','loss','draw'].includes(r.outcome));
  const average=(rs,key)=>rs.length?rs.reduce((a,r)=>a+r[key],0)/rs.length:null;
- return {games:rows.length,wins,losses,draws:rows.filter(r=>r.outcome==='draw').length,limited:rows.filter(r=>r.outcome==='turn-limit'||r.outcome==='incomplete').length,winRate:decided.length?wins/decided.length*100:null,transformed:transformed.length,survived:completed.filter(r=>r.transformed&&!r.fainted).length,transformedCompleted:completed.filter(r=>r.transformed).length,averageDamage:average(transformed,'damage'),averageTurns:average(rows,'turns'),averageActivations:average(transformed,'activations')};
+ return {games:rows.length,wins,losses,draws:rows.filter(r=>r.outcome==='draw').length,limited:rows.filter(r=>r.outcome==='turn-limit'||r.outcome==='incomplete').length,winRate:decided.length?wins/decided.length*100:null,transformed:transformed.length,survived:completed.filter(r=>r.transformed&&!r.fainted).length,transformedCompleted:completed.filter(r=>r.transformed).length,averageDamage:average(transformed,'damage'),averageTurns:average(rows,'turns'),averageActivations:average(transformed,'activations'),rolePerformance:summarizeRole(rows)};
 }
 export async function runPlaytest(dex,catalog,{focus,opponent=null,count=10,size=6,difficulty='normal',format='singles',signal,onProgress=()=>{}}){
  if(format==='doubles'&&size<2)throw Error('Doubles requires at least two Pokémon per team.');

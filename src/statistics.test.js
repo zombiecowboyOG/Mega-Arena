@@ -35,3 +35,9 @@ test('side two metrics track its own Mega, not its opposing Mega or allied damag
  assert.equal(m.tracked.transformed,true);assert.equal(m.tracked.damage,75);assert.equal(m.tracked.moves,1);assert.equal(m.tracked.activations,1);assert.equal(m.tracked.fainted,false);
  m.event('|faint|p2b: Jolteon');assert.equal(m.tracked.fainted,true);
 });
+
+test('expanded role telemetry excludes historical records from new metric denominators',()=>{
+ let s=recordBattle(emptyStats(),meta,{outcome:'win',transformed:true,damage:100});
+ s=recordBattle(s,meta,{outcome:'loss',transformed:true,roleMetricsVersion:1,roleMetrics:{directKOs:2,attackAttempts:4,damage:200,multiKOBattles:1}});
+ const a=aggregateStats(Object.values(loadStats(JSON.stringify(s)).rows));assert.equal(a.transformed,2);assert.equal(a.rolePerformance.samples,1);assert.equal(a.rolePerformance.averages.directKOs,2);assert.equal(a.rolePerformance.damagePerAttack,50);
+});

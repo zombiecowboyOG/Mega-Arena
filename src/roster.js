@@ -21,7 +21,7 @@ const entries=[
   "Raticate",
   "Raticatite",
   "Normal/Dark",
-  "Adaptability",
+  "Strong Jaw",
   [
    55,
    136,

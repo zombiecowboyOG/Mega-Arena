@@ -8,6 +8,7 @@ import {loadLibrary,teamsFor,getTeam,selectTeam,saveNamedTeam,duplicateTeam,dele
 const effects=createEffectTracker();
 import {validateTeam,requireValidTeam} from './validation.js';
 import {runPlaytest,createMetrics} from './playtest.js';
+import {intendedRole,roleDisplay} from './role-metrics.js';
 import {loadStats,identifyMega,recordBattle,selectStats,aggregateStats,groupStats} from './statistics.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
 import {regions,getRegion,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,mergeCrestRecords,recordFaint,hallRecords,hallSummary,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
@@ -89,6 +90,7 @@ let testController=null,testReport=null;
 function renderReport(summary){
  const el=$('test-results');el.replaceChildren();
  const metrics=[['Battles run',summary.games],['Wins / losses / draws',summary.wins+' / '+summary.losses+' / '+summary.draws],['Turn-limit / incomplete',summary.limited],['Win rate (decided games)',summary.winRate===null?'—':summary.winRate.toFixed(1)+'%'],['Mega transformations',summary.transformed+' / '+summary.games],['Mega survival (completed games)',summary.survived+' / '+summary.transformedCompleted],['Mean direct damage after Mega Evolution',summary.averageDamage===null?'—':summary.averageDamage.toFixed(1)+'% max HP'],['Mean explicit ability activations',summary.averageActivations===null?'—':summary.averageActivations.toFixed(2)],['Mean turns',summary.averageTurns===null?'—':summary.averageTurns.toFixed(1)]];
+ metrics.push(['Intended role',intendedRole($('test-mega').value,$('test-format').value)],...roleDisplay(summary.rolePerformance).map(([label,value])=>[label,typeof value==='number'?value.toFixed(2):value??'—']));
  for(const [key,value] of metrics){const row=element('div');row.className='report-row';row.append(element('span',key),element('strong',value));el.append(row)}
 }
 function initPlaytest(){
@@ -538,7 +540,7 @@ function renderStats(){
  for(const [key,label] of [...options].sort((a,b)=>a[1].localeCompare(b[1]))){const o=element('option',label);o.value=key;opponent.append(o);}
  if([...opponent.options].some(o=>o.value===previous))opponent.value=previous;
  const rows=base.filter(r=>opponent.value==='all'||r.opponentKey===opponent.value),sum=aggregateStats(rows),summary=$('stats-summary');summary.replaceChildren();
- for(const [label,value] of [['Recorded sides',sum.battles],['Win rate',pct(sum.winRate)],['Wins / losses',sum.wins+' / '+sum.losses],['Forfeits / draws',sum.forfeits+' / '+sum.draws],['Mega evolution',pct(sum.activationRate)],['Mega survival',pct(sum.survivalRate)],['Avg. Mega damage',decimal(sum.averageDamage)],['Avg. ability activations',decimal(sum.averageActivations)],['Avg. turns',decimal(sum.averageTurns)],['Unresolved tests',sum.limited]]){
+ for(const [label,value] of [['Recorded sides',sum.battles],['Win rate',pct(sum.winRate)],['Wins / losses',sum.wins+' / '+sum.losses],['Forfeits / draws',sum.forfeits+' / '+sum.draws],['Mega evolution',pct(sum.activationRate)],['Mega survival',pct(sum.survivalRate)],['Avg. Mega damage',decimal(sum.averageDamage)],['Avg. ability activations',decimal(sum.averageActivations)],['Avg. turns',decimal(sum.averageTurns)],['Unresolved tests',sum.limited],...(mega&&mega!=='all'?[['Intended role',format==='all'?'Singles: '+intendedRole(mega,'singles')+' / Doubles: '+intendedRole(mega,'doubles'):intendedRole(mega,format)]]:[]),...roleDisplay(sum.rolePerformance).map(([label,value])=>[label,typeof value==='number'?value.toFixed(2):value??'—'])]){
   const card=element('div');card.className='hall-stat';card.append(element('strong',String(value)),element('small',label));summary.append(card);
  }
  $('stats-status').textContent=statsStorageError?'Browser storage unavailable; export records to retain this session’s results.':rows.length?'Statistics reflect recorded battles since v0.25.':'No recorded battles match these filters.';

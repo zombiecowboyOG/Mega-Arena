@@ -1,0 +1,89 @@
+// Versioned observational telemetry. Counts actual protocol outcomes, not
+// predicted damage, hypothetical saved allies, or inferred competitive value.
+import {id} from './roster.js';
+import {battleIdentity,findFieldSlot} from './field.js';
+import {parseCondition} from './protocol.js';
+export const roleFields=['activeTurns','switchIns','attackAttempts','damagingActions','directKOs','setupKOs','revengeKOs','priorityKOs','physicalTaken','specialTaken','healing','allyHealing','friendlyDamage','selfBoostStages','allyBoostStages','foeDebuffStages','foeStatuses','protectionEvents','pivotExits','hazardsSet','hazardsRemoved','hazardDamage','damage','multiKOBattles'];
+export const blankRole=()=>Object.fromEntries(roleFields.map(k=>[k,0]));
+const roles={
+ venusaurmega:['Bulky attacker / defensive sustain','Bulky attacker / support'],
+ charizardmegax:['Physical setup sweeper','Physical setup sweeper'],
+ charizardmegay:['Special wallbreaker','Weather setter / special wallbreaker'],
+ blastoisemega:['Special wallbreaker','Special attacker / spread pressure'],
+ butterfreemega:['Special setup sweeper','Special setup sweeper'],
+ beedrillmega:['Fast offensive pivot','Fast physical attacker'],
+ pidgeotmega:['Fast special attacker','Fast special attacker'],
+ raticatemega:['Fast physical wallbreaker / revenge killer','Fast physical attacker']
+};
+export const intendedRole=(mega,format)=>roles[mega]?.[format==='doubles'?1:0]||'Not yet assigned';
+const hazardNames=new Set(['stealthrock','spikes','toxicspikes','stickyweb','gmaxsteelsurge']);
+const pivotNames=new Set(['uturn','voltswitch','flipturn','partingshot','batonpass','shedtail','chillyreception','teleport']);
+const identity=x=>{const r=battleIdentity(x?.ident);return r?r.side+':'+r.name:null;};
+const hp=x=>x?.max>0?100*x.hp/x.max:0;
+const amount=(before,condition)=>hp(before)-hp(parseCondition(condition));
+export function createRoleMetrics(dex,side,focus,active){
+ const totals=blankRole();const foe=side==='p1'?'p2':'p1';
+ let action=null,turn=0,boost=0,lastAllyKO=null,revengeTarget=null,pivotPending=false;
+ const directHits=new Set(),hazards=new Set();
+ let focusIdent=null;
+ const ownFocus=x=>!!focus&&battleIdentity(x?.ident)?.side===side&&(focusIdent?identity(x)===focusIdent:[id(focus.set?.species||focus.base),id(focus.label)].includes(id(x.species)));
+ function event(line,prior,transformed){
+  const [,kind,a='',b='',c='',...rest]=line.split('|'),flags=[c,...rest],ref=battleIdentity(a),key=findFieldSlot(active,a),x=key&&active[key],actor=ownFocus(prior)||ownFocus(x);
+  if(kind==='turn'){turn=Number(a)||turn;action=null;directHits.clear();if(transformed&&Object.values(active).some(p=>ownFocus(p)&&p.hp>0&&p.status!=='fnt'))totals.activeTurns++;return;}
+  if(['switch','drag','replace'].includes(kind)){
+   if(kind!=='replace'&&prior&&ownFocus(prior)&&!ownFocus(x)){if(pivotPending&&transformed&&kind==='switch')totals.pivotExits++;boost=0;revengeTarget=null;pivotPending=false;}
+   if(ownFocus(x)){focusIdent=identity(x);if(kind!=='replace'){if(transformed&&turn>0)totals.switchIns++;if(lastAllyKO&&turn-lastAllyKO.turn<=1)revengeTarget=lastAllyKO.enemy;lastAllyKO=null;}}
+   if(!ownFocus(x)&&ref?.side===foe&&prior&&identity(prior)===revengeTarget)revengeTarget=null;
+   action=null;directHits.clear();return;
+  }
+  if(kind==='-mega'||kind==='-primal'||kind==='detailschange'||kind==='-formechange')return;
+  if(kind==='move'){
+   const move=dex?.moves?.get(b);
+   action={own:actor&&transformed,actor:identity(x),side:ref?.side,category:move?.category,priority:move?.priority||0,move:id(b),damaged:false,boosted:boost>0,revenge:revengeTarget};
+   directHits.clear();
+   if(action.own){if(['Physical','Special'].includes(action.category))totals.attackAttempts++;pivotPending=pivotNames.has(action.move);revengeTarget=null;}
+   return;
+  }
+  if(kind==='cant'){action=null;directHits.clear();return;}
+  const direct=!flags.some(f=>f.startsWith('[from]'));
+  if(kind==='-damage'&&prior){
+   const loss=Math.max(0,amount(prior,b));
+   if(action?.own&&ref?.side===foe&&direct&&loss>0){totals.damage+=loss;if(!action.damaged){totals.damagingActions++;action.damaged=true;}if(parseCondition(b).hp===0)directHits.add(identity(prior));}
+   if(action?.own&&ref?.side===side&&!actor&&direct)totals.friendlyDamage+=loss;
+   if(transformed&&actor&&action?.side===foe&&direct){if(action.category==='Physical')totals.physicalTaken+=loss;else if(action.category==='Special')totals.specialTaken+=loss;}
+   const source=flags.find(f=>f.startsWith('[from]'))?.replace(/^\[from\]\s*(?:move:\s*)?/,'');
+   if(ref?.side===foe&&source&&hazards.has(foe+':'+id(source)))totals.hazardDamage+=loss;
+  }
+  if(kind==='faint'){
+   if(ref?.side===foe&&action?.own&&directHits.has(identity(prior||x))){totals.directKOs++;if(totals.directKOs===2)totals.multiKOBattles=1;if(action.boosted)totals.setupKOs++;if(action.priority>0)totals.priorityKOs++;if(action.revenge===identity(prior||x))totals.revengeKOs++;directHits.delete(identity(prior||x));}
+   if(ref?.side===side&&!actor&&action?.side===foe&&action.actor)lastAllyKO={enemy:action.actor,turn};
+   return;
+  }
+  if(kind==='-heal'&&prior&&transformed){const gain=Math.max(0,-amount(prior,b));if(actor)totals.healing+=gain;else if(ref?.side===side&&action?.own)totals.allyHealing+=gain;}
+  if(kind==='-boost'||kind==='-unboost'){
+   const stages=Math.max(0,Number(c)||0);
+   if(actor&&['atk','spa','spe'].includes(b))boost=Math.max(0,boost+(kind==='-boost'?stages:-stages));
+   if(action?.own){if(actor&&kind==='-boost')totals.selfBoostStages+=stages;else if(ref?.side===side&&kind==='-boost')totals.allyBoostStages+=stages;else if(ref?.side===foe&&kind==='-unboost')totals.foeDebuffStages+=stages;}
+  }
+  if(actor&&['-clearboost','-clearallboost','-invertboost','-setboost'].includes(kind)||kind==='-clearallboost')boost=0;
+  if(action?.own&&kind==='-status'&&ref?.side===foe)totals.foeStatuses++;
+  if(kind==='-activate'&&transformed&&(actor||ref?.side===side&&action?.own)&&/^(?:move: )?(protect|detect|wide guard|quick guard|spiky shield|king's shield|baneful bunker|silk trap|obstruct|burning bulwark|mat block)$/i.test(b))totals.protectionEvents++;
+  if(kind==='-sidestart'||kind==='-sideend'){
+   const target=a.slice(0,2),hazard=id(b.replace(/^move:\s*/i,'')),h=target+':'+hazard;
+   if(hazardNames.has(hazard)){
+    if(kind==='-sidestart'){if(action?.own&&target===foe){totals.hazardsSet++;hazards.add(h);}else hazards.delete(h);}
+    else{hazards.delete(h);if(action?.own&&target===side)totals.hazardsRemoved++;}
+   }
+  }
+ }
+ return {totals,event};
+}
+export function summarizeRole(rows){
+ const evolved=rows.filter(r=>r.transformed&&r.roleMetrics&&r.roleMetricsVersion===1),totals=blankRole();
+ for(const r of evolved)for(const k of roleFields)totals[k]+=Number(r.roleMetrics[k])||0;
+ return roleSummary(totals,evolved.length);
+}
+export function roleSummary(totals,samples){
+ return {samples,totals,averages:Object.fromEntries(roleFields.map(k=>[k,samples?totals[k]/samples:null])),damagePerAttack:totals.attackAttempts?totals.damage/totals.attackAttempts:null};
+}
+export const roleDisplay=r=>r?.samples?[['Role-tracked Mega battles',r.samples],['Mean direct KOs',r.averages.directKOs],['Multi-KO battle rate (%)',100*r.averages.multiKOBattles],['Damage per attack attempt (% HP)',r.damagePerAttack],['Mean setup KOs',r.averages.setupKOs],['Mean revenge KOs (observed)',r.averages.revengeKOs],['Mean priority KOs',r.averages.priorityKOs],['Mean active turns',r.averages.activeTurns],['Mean switch-ins after evolution',r.averages.switchIns],['Mean physical damage taken (% HP)',r.averages.physicalTaken],['Mean special damage taken (% HP)',r.averages.specialTaken],['Mean HP restored (% HP)',r.averages.healing],['Mean ally HP restored (% HP)',r.averages.allyHealing],['Mean friendly damage (% HP)',r.averages.friendlyDamage],['Mean self boost stages',r.averages.selfBoostStages],['Mean ally boost stages',r.averages.allyBoostStages],['Mean foe debuff stages',r.averages.foeDebuffStages],['Mean foe statuses',r.averages.foeStatuses],['Mean protection events',r.averages.protectionEvents],['Mean pivot exits',r.averages.pivotExits],['Mean hazards set',r.averages.hazardsSet],['Mean hazards removed',r.averages.hazardsRemoved],['Mean attributable hazard damage (% HP)',r.averages.hazardDamage]]:[['Role-tracked Mega battles',0]];
