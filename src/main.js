@@ -7,7 +7,7 @@ import {validateTeam,requireValidTeam} from './validation.js';
 import {runPlaytest} from './playtest.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
 import {regions,getRegion,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,mergeCrestRecords,recordFaint,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
-import {alivePokemon,activePosition,availableSwitches,megaSuffix,moveTargets,moveChoice,leadChoice} from './doubles.js';
+import {alivePokemon,activePosition,availableSwitches,megaSuffix,requestedTargets,moveChoice,leadChoice} from './doubles.js';
 import {ArenaAI} from './arena-ai.js';
 import {createPlayback} from './playback.js';
 import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
@@ -216,11 +216,11 @@ function doubleRequest(r){
    const grid=element('div');grid.className='double-options';
    for(const [i,m] of (a.moves||[]).entries()){
     const d=dex.moves.get(m.id||m.move),btn=button(m.move,()=>{
-     const useMega=!!mega?.checked,tag=useMega?suffix:'',targets=moveTargets(m.target||d.target,index,own,foes);
-     const chooseTarget=t=>advance(moveChoice(i+1,t?.loc||0,tag),m.move+(t?' → '+displaySpecies(t.p.species||speciesOf(t.p.details)):'')+(useMega?' · Mega':''),0,useMega);
+     const useMega=!!mega?.checked,tag=useMega?suffix:'',targets=requestedTargets(m,index,own,foes);
+     const chooseTarget=t=>advance(moveChoice(i+1,t?.loc||0,tag),m.move+(t?' → '+(t.empty?'Empty position':displaySpecies(t.p?.species||speciesOf(t.p?.details))):'')+(useMega?' · Mega':''),0,useMega);
      if(!targets||targets.length===0){chooseTarget(null);return;}if(targets.length===1){chooseTarget(targets[0]);return;}
      box.replaceChildren(summary,element('h3','Target for '+m.move));const options=element('div');options.className='double-options';
-     for(const t of targets)options.append(button((t.side==='ally'?'Ally · ':'Opponent · ')+displaySpecies(t.p.species||speciesOf(t.p.details)),()=>chooseTarget(t)));
+     for(const t of targets)options.append(button((t.side==='ally'?'Ally · ':'Opponent · ')+(t.empty?'Empty position':displaySpecies(t.p?.species||speciesOf(t.p?.details))),()=>chooseTarget(t)));
      box.append(options,button('Back to moves',render));
     },!!m.disabled);
     btn.classList.add('battle-move');btn.style.setProperty('--type-color',typeColors[d.type]||'#9ea9bd');
