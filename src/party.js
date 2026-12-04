@@ -2,9 +2,9 @@ import {parseCondition,speciesOf} from './protocol.js';
 const nick=ident=>String(ident||'').replace(/^p[12][a-z]?: /,'');
 const sideOf=ident=>String(ident||'').slice(0,2);
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const slot=()=>({species:null,ident:null,hp:null,max:null,status:'',active:false,revealed:false});
+const slot=()=>({species:null,ident:null,hp:null,max:null,status:'',active:false,revealed:false,item:null,ability:null,baseAbility:null});
 export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
- const state={p1:team1.map(s=>spectator?slot():({...slot(),species:s.species,ident:'p1: '+(s.name||s.species),hp:100,max:100,revealed:true})),p2:team2.map(()=>slot())};
+ const state={p1:team1.map(s=>spectator?slot():({...slot(),species:s.species,ident:'p1: '+(s.name||s.species),hp:100,max:100,revealed:true,item:s.item??'',ability:s.ability??null,baseAbility:s.ability??null})),p2:team2.map(()=>slot())};
  const active={};const pos=ident=>/^p[12][ab]: /.test(ident||'')?String(ident).slice(0,3):null;
  function resolve(side,ident,species,preferActive=false){
   const list=state[side],name=nick(ident);
@@ -21,6 +21,11 @@ export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
    const x=state.p1.find(x=>!used.has(x)&&nick(x.ident)===name&&norm(x.species)===norm(species))||state.p1.find(x=>!used.has(x)&&nick(x.ident)===name)||state.p1.find(x=>!used.has(x));
    if(!x)continue;
    used.add(x);Object.assign(x,parseCondition(p.condition),{species,ident:p.ident,revealed:true,active:!!p.active&&!String(p.condition).includes('fnt')});
+   // Private request data is authoritative, including an explicitly empty item.
+   if(typeof p.item==='string')x.item=p.item;
+   if(typeof p.baseAbility==='string')x.baseAbility=p.baseAbility;
+   if(typeof p.ability==='string')x.ability=p.ability;
+   else if(typeof p.baseAbility==='string'&&!x.active)x.ability=p.baseAbility;
 
   }
  }
@@ -34,7 +39,7 @@ export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
    if(kind==='replace'&&x){Object.assign(x,{species,ident:a,revealed:true},parseCondition(c));return true;}
    const next=resolve(side,a,species);
    if(!next)return false;
-   if(x&&x!==next)x.active=false;
+   if(x&&x!==next){x.active=false;if(side==='p1'&&!spectator)x.ability=x.baseAbility;}
    Object.assign(next,{species,ident:a,revealed:true,active:true},parseCondition(c));active[position]=next;return true;
   }
   if(kind==='swap'&&position&&/^[01]$/.test(b)&&x){const target=side+(b==='1'?'b':'a');if(target!==position){[active[position],active[target]]=[active[target],active[position]];for(const key of [position,target])if(active[key])active[key].ident=key+': '+nick(active[key].ident);return true;}}
@@ -43,12 +48,24 @@ export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
   if(['-damage','-heal','-sethp'].includes(kind)){Object.assign(x,parseCondition(b));if(kind==='-sethp'&&/^p[12][ab]: /.test(c||'')){const other=resolve(sideOf(c),c,undefined,true);if(other)Object.assign(other,parseCondition(line.split('|')[5]));}return true;}
   if(kind==='faint'){x.hp=0;x.status='fnt';x.active=false;return true;}
   if(kind==='-status'||kind==='-curestatus'){x.status=kind==='-status'?b:'';return true;}
-  if(kind==='detailschange'||kind==='-formechange'){if(x.status==='fnt'&&!position)return false;x.species=speciesOf(b);return true;}
+  const own=side==='p1'&&!spectator;
+  if(own&&kind==='-item'){x.item=b.replace(/^item:\s*/i,'');return true;}
+  if(own&&kind==='-enditem'){x.item='';return true;}
+  if(own&&kind==='-ability'){x.ability=b.replace(/^ability:\s*/i,'');return true;}
+  function setForm(species){
+   x.species=species;
+   // Mega Evolution changes the permanent ability; subsequent requests confirm it.
+   if(own&&/-mega(?:-[xyz])?$/i.test(species)){
+    const ability=dex.species?.get(species)?.abilities?.[0];
+    if(ability)x.baseAbility=x.ability=ability;
+   }
+  }
+  if(kind==='detailschange'||kind==='-formechange'){if(x.status==='fnt'&&!position)return false;setForm(speciesOf(b));return true;}
   if(kind==='-mega'){
    const item=dex.items.get(c),target=typeof item.megaStone==='string'?item.megaStone:item.megaStone?.[b]||Object.values(item.megaStone||{})[0];
-   if(target){x.species=target;return true;}
+   if(target){setForm(target);return true;}
   }
   return false;
  }
- return {state,event,syncOwn};
+ return {state,event,syncOwn,spectator};
 }

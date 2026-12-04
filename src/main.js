@@ -31,7 +31,7 @@ const button=(label,fn,disabled=false)=>{const b=document.createElement('button'
 function log(s){if(!s)return;const d=document.createElement('div');d.textContent=s;if(/^Turn \d+$/.test(s))d.className='log-turn';else if(/Mega Evolved|Electromorphosis|ability,/.test(s))d.className='log-effect';$('log').append(d);$('log').scrollTop=$('log').scrollHeight;}
 function storageGet(k,f){try{return localStorage.getItem(k)||f}catch{return f}}
 function element(tag,value){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;return el}
-function showReference(kind,name){
+function showReference(kind,name,member=null){
  const data=dex[kind]?.get(name);if(!data?.exists)return;
  $('reference-title').textContent=kind==='species'?displaySpecies(data.name):data.name;
  const body=$('reference-body');body.replaceChildren();
@@ -39,7 +39,19 @@ function showReference(kind,name){
   body.append(element('p',data.types.join(' / ')));
   for(const [stat,value] of Object.entries(data.baseStats||{}))body.append(element('p',stat.toUpperCase()+': '+value));
   body.append(element('p','Base stat total: '+Object.values(data.baseStats||{}).reduce((a,b)=>a+b,0)));
-  for(const ability of new Set(Object.values(data.abilities||{})))body.append(refButton('abilities',ability));
+  if(member){
+   const details=element('div');details.className='set-details';
+   for(const [label,category,value,empty] of [['Current held item','items',member.item,'None'],['Current ability','abilities',member.ability,'None']]){
+    const row=element('div');row.className='set-detail';
+    row.append(element('span',label));
+    const entry=value?dex[category]?.get(value):null;
+    row.append(entry?.exists?refButton(category,entry.name):element('strong',value===null?'Unknown':value||empty));
+    details.append(row);
+   }
+   body.append(details);
+  }else{
+   for(const ability of new Set(Object.values(data.abilities||{})))body.append(refButton('abilities',ability));
+  }
  }else{
   if(kind==='moves')body.append(element('p',data.type+' · '+data.category+' · Power '+(data.basePower||'—')+' · Accuracy '+(data.accuracy===true?'Always hits':data.accuracy+'%')+' · PP '+data.pp+' · Priority '+data.priority));
   body.append(element('p',data.desc||data.shortDesc||'No detailed description is available in the simulator data.'));
@@ -258,7 +270,7 @@ function renderParties(){
    const fill=element('i');fill.style.width=(percent??100)+'%';h.append(fill);
    const info=element('small',p.status==='fnt'?'FNT':(percent===null?'—':percent+'%')+(p.status?' '+p.status.toUpperCase():''));
    row.title=displaySpecies(p.species)+' · '+info.textContent+(p.active?' · Active':'');
-   row.append(img,name,h,info);row.tabIndex=0;row.setAttribute('role','button');row.onclick=()=>showReference('species',p.species);row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showReference('species',p.species)}};list.append(row);
+   row.append(img,name,h,info);row.tabIndex=0;row.setAttribute('role','button');const openDetails=()=>showReference('species',p.species,side==='p1'&&!partyTracker.spectator?p:null);row.onclick=openDetails;row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetails()}};list.append(row);
   }
  }
 }

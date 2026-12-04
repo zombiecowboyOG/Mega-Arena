@@ -30,3 +30,35 @@ test('spectator mode does not leak unrevealed team identities',()=>{
  assert.equal(t.state.p1[0].species,'Jolteon');
  assert.equal(t.state.p2[0].species,null);
 });
+
+test('own party tracks held item and current ability through requests, battle changes and Mega Evolution',()=>{
+ const d={items:{get:()=>({megaStone:'Jolteon-Mega'})},species:{get:()=>({abilities:{0:'Electromorphosis'}})}};
+ const t=createPartyTracker(d,[{species:'Jolteon',item:'Jolteonite',ability:'Volt Absorb'},{species:'Blastoise',item:'Sitrus Berry',ability:'Torrent'}],[{species:'Golem',item:'Leftovers',ability:'Sturdy'}]);
+ const [j,b]=t.state.p1;
+ assert.equal(j.item,'Jolteonite');assert.equal(j.ability,'Volt Absorb');
+ assert.equal(b.item,'Sitrus Berry');assert.equal(t.state.p2[0].item,null);
+ t.event('|switch|p1a: Jolteon|Jolteon|100/100');
+ t.event('|detailschange|p1a: Jolteon|Jolteon-Mega|100/100');
+ assert.equal(j.ability,'Electromorphosis');assert.equal(j.item,'Jolteonite');
+ t.event('|-ability|p1a: Jolteon|Mummy');
+ assert.equal(j.ability,'Mummy');
+ t.event('|switch|p1a: Blastoise|Blastoise|100/100');
+ assert.equal(j.ability,'Electromorphosis');
+ t.event('|-enditem|p1a: Blastoise|Sitrus Berry|[eat]');
+ assert.equal(b.item,'');
+ t.event('|-item|p1a: Blastoise|Leftovers|[from] move: Trick');
+ assert.equal(b.item,'Leftovers');
+ t.syncOwn({side:{pokemon:[{ident:'p1: Blastoise',details:'Blastoise',condition:'90/100',active:true,item:'',baseAbility:'torrent',ability:'waterabsorb'},{ident:'p1: Jolteon',details:'Jolteon-Mega',condition:'100/100',active:false,item:'jolteonite',baseAbility:'electromorphosis',ability:'electromorphosis'}]}});
+ assert.equal(b.item,'');assert.equal(b.ability,'waterabsorb');assert.equal(j.ability,'electromorphosis');
+ t.event('|switch|p2a: Golem|Golem|100/100');
+ t.event('|-item|p2a: Golem|Leftovers');
+ assert.equal(t.state.p2[0].item,null);
+});
+test('spectators do not receive private party item or ability information',()=>{
+ const t=createPartyTracker(dex,[{species:'Jolteon',item:'Jolteonite',ability:'Volt Absorb'}],[],true);
+ assert.equal(t.spectator,true);
+ t.event('|switch|p1a: Jolteon|Jolteon|100/100');
+ t.event('|-ability|p1a: Jolteon|Volt Absorb');
+ t.syncOwn({side:{pokemon:[{ident:'p1: Jolteon',details:'Jolteon',condition:'100/100',item:'jolteonite',ability:'voltabsorb'}]}});
+ assert.equal(t.state.p1[0].item,null);assert.equal(t.state.p1[0].ability,null);
+});
