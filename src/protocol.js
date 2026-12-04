@@ -23,7 +23,7 @@ export function createBattleLog({dex,names={p1:'Player',p2:'Computer'},spectator
  const actor=ident=>{
   const side=sideOf(ident);
   if(!['p1','p2'].includes(side))return readable(ident);
-  const entry=active[side], nickname=readable(ident);
+  const entry=active[ident.slice(0,3)], nickname=readable(ident);
   const label=entry?.ident===ident?entry.name:displaySpecies(nickname);
   return spectator?(names[side]||side)+"'s "+label:(side==='p2'?'The opposing ':'')+label;
  };
@@ -34,7 +34,7 @@ export function createBattleLog({dex,names={p1:'Player',p2:'Computer'},spectator
  };
  const out=(line)=>{
   const p=line.split('|'),kind=p[1],a=p[2]||'',b=p[3]||'',c=p[4]||'';
-  const side=sideOf(a),prev=active[side],who=actor(a),origin=source(p.slice(4)),eff=effectName(b),key=effectKey(b);
+  const side=sideOf(a),position=a.slice(0,3),prev=active[position],who=actor(a),origin=source(p.slice(4)),eff=effectName(b),key=effectKey(b);
   const owner=origin.of?actor(origin.of):who;
   const effectText=origin.from?origin.from.startsWith('ability:')?resolve('abilities',origin.name):origin.from.startsWith('item:')?resolve('items',origin.name):origin.name:'';
   switch(kind){
@@ -42,7 +42,7 @@ export function createBattleLog({dex,names={p1:'Player',p2:'Computer'},spectator
    case 'turn':return 'Turn '+a;
    case 'switch':case 'drag':case 'replace':{
     const name=displaySpecies(b);const nickname=readable(a);
-    active[side]={ident:a,name:nickname===speciesOf(b)||/^(Mega|Primal) /.test(name)?name:nickname,species:name,...parseCondition(c)};
+    active[position]={ident:a,name:nickname===speciesOf(b)||/^(Mega|Primal) /.test(name)?name:nickname,species:name,...parseCondition(c)};
     return spectator?(names[side]||side)+' sent out '+name+'!':side==='p2'?(names.p2==='Computer'?'The opponent':names.p2)+' sent out '+name+'!':'Go! '+name+'!';
    }
    case 'detailschange':case '-formechange':{
