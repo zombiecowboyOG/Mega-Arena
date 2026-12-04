@@ -22,13 +22,13 @@ export function effectiveMoveType(m,form,item,ability){
 }
 export function refinePreset(dex,p,form,pool,format='singles'){
  const s={...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},bs=form.baseStats;
- const ability=p.megaAbility||s.ability,a=id(ability),item=dex.items.get(s.item),held=id(s.item),custom=p.source==='Approved custom Mega build'||p.source.includes('Approved custom Mega build');
+ const ability=p.megaAbility||s.ability,a=id(ability);let item=dex.items.get(s.item),held=id(s.item);const custom=p.source==='Approved custom Mega build'||p.source.includes('Approved custom Mega build');
  const changes=[];
  const setMoves=(moves,reason)=>{if(moves.join('|')!==s.moves.join('|')){s.moves=moves;changes.push(reason);}};
  const ms=()=>s.moves.map(n=>dex.moves.get(n)),has=n=>ms().some(m=>m.id===n);
  const type=m=>effectiveMoveType(m,form,item,ability);
  const strength=k=>k==='atk'&&['hugepower','purepower'].includes(a)?bs[k]*2:bs[k];
- const main=held==='choiceband'?'atk':held==='choicespecs'?'spa':(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
+ let main=held==='choiceband'?'atk':held==='choicespecs'?'spa':(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
  const valid=m=>m.exists&&pool.has(m.id)&&!isOtherGimmickMove(m)&&(!m.isNonstandard||['Past','Unobtainable'].includes(m.isNonstandard));
  const compatible=moves=>coherentMoves(dex,moves,ability,s.item,form.types);
  const candidates=[...pool].map(n=>dex.moves.get(n)).filter(m=>valid(m)&&attack(m)&&!excluded.has(m.id)&&!m.ohko&&!m.flags?.charge&&!m.flags?.recharge&&!utility.has(m.id)&&(m.basePower>=55||['lowkick','grassknot','gyroball','heavyslam','heatcrash','eruption','waterspout'].includes(m.id)));
@@ -51,6 +51,34 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   s.moves=format==='doubles'?['Close Combat','U-turn','Ice Beam','Protect']:['Close Combat','U-turn','Ice Beam','Poison Jab'];
   s.item='Life Orb';s.ability='Beast Boost';s.nature='Naive';s.evs={atk:252,spa:4,spe:252};s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'physical',review:['Mixed attacker with maximum Speed and non-reducing nature']};
+ }
+ // Individual second-pass corrections from the exact audit output.
+ function install(moves,{nature,evs,item:heldItem}={},reason){
+  if(moves.some(n=>!valid(dex.moves.get(n))))return false;
+  const previous=s.item;if(heldItem)s.item=heldItem;
+  if(!dex.items.get(s.item).exists||!compatible(moves)){s.item=previous;return false;}
+  setMoves(moves,reason);if(nature)s.nature=nature;if(evs)s.evs=evs;
+  item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
+  if(!changes.includes(reason))changes.push(reason);return true;
+ }
+ if(p.id==='thundurus'&&held==='choicespecs'){
+  install(['Thunderbolt','Volt Switch','Focus Blast','Grass Knot'],{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Align Choice Specs with special attacks');
+ }
+ if(p.id==='eelektross'&&held==='choicespecs'){
+  install(['Wild Charge','Drain Punch','Knock Off','U-turn'],{item:'Assault Vest',nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Use a physical Assault Vest pivot');
+ }
+ if(p.id==='kyurem'&&held==='choicespecs'&&has('outrage')){
+  supportReplace(ms().findIndex(m=>m.id==='outrage'),['Freeze-Dry','Focus Blast','Flash Cannon'],'Remove redundant unboosted Outrage');
+ }
+ if(p.id==='greninja'&&held==='choicespecs'&&has('gunkshot')){
+  supportReplace(ms().findIndex(m=>m.id==='gunkshot'),['Ice Beam','Grass Knot','Extrasensory'],'Align Choice Specs coverage with Special Attack');
+ }
+ if(p.id==='zygardemega'){
+  const options=format==='doubles'?[['Earth Power','Core Enforcer','Glare','Protect'],['Earth Power','Draco Meteor','Glare','Protect']]:[['Earth Power','Core Enforcer','Glare','Draco Meteor'],['Earth Power','Core Enforcer','Glare','Substitute'],['Earth Power','Draco Meteor','Glare','Protect']];
+  for(const moves of options)if((!form.requiredMove||moves.some(n=>id(n)===id(form.requiredMove)))&&install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Use Mega Zygarde’s dominant Special Attack'))break;
+ }
+ if(has('bodypress')&&has('irondefense')&&(s.evs.atk||0)>=200&&!ms().some(m=>direct(m)&&stat(m)==='atk')){
+  s.evs={hp:252,def:252,spd:4};s.nature='Bold';changes.push('Invest in Defense for Body Press');
  }
  // Rest without a way to function during sleep is a poor default for this Mega.
  if(p.id==='poliwrathmega'&&has('rest')&&!has('sleeptalk')&&!compatible(s.moves)){
@@ -89,7 +117,7 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   // Hazards can be intentional in doubles, but ordinary presets prefer
   // immediately useful partner support unless there is no coherent substitute.
   for(const [i,m] of ms().entries())if(hazards.has(m.id)){
-   supportReplace(i,['Protect','Tailwind','Helping Hand','Wide Guard','Icy Wind','Electroweb','Snarl','Taunt','Encore','Will-O-Wisp','Thunder Wave'],'Replace low-priority doubles hazard: '+m.name);
+   supportReplace(i,['Protect','Tailwind','Helping Hand','Wide Guard','Icy Wind','Electroweb','Snarl','Taunt','Encore','Will-O-Wisp','Thunder Wave','Leech Seed','Shore Up','Acid Spray','Struggle Bug','Knock Off','Gyro Ball','Recover','Toxic'],'Replace low-priority doubles hazard: '+m.name);
   }
  }
  // Preserve approved custom Mega nature/EV choices unless explicitly fixed above.
@@ -114,6 +142,19 @@ export function refinePreset(dex,p,form,pool,format='singles'){
     s.nature=choices[boost]||'Serious';changes.push('Preserve both offensive stats on mixed set');
    }
   }
+  // The generic wall/support role used to choose Bold, Careful or Timid
+  // regardless of the actual attacks. Preserve its defensive/speed boost
+  // while lowering the unused offensive stat instead.
+  const nature=dex.natures.get(s.nature);
+  if(physical.length&&!special.length&&nature.minus==='atk'){
+   const table={def:'Impish',spd:'Careful',spe:'Jolly',spa:'Adamant'};
+   s.nature=table[nature.plus]||'Adamant';changes.push('Correct nature for physical attacks');
+  }else if(special.length&&!physical.length&&nature.minus==='spa'){
+   const table={def:'Bold',spd:'Calm',spe:'Timid',atk:'Modest'};
+   s.nature=table[nature.plus]||'Modest';changes.push('Correct nature for special attacks');
+  }
+  if(held==='choicespecs'&&!physical.length&&special.length&&(s.evs.atk||0)>=200){s.evs={...s.evs,spa:s.evs.atk};delete s.evs.atk;s.nature=(s.evs.spe||0)>=200?'Timid':'Modest';changes.push('Align Choice Specs EVs');}
+  if(held==='choiceband'&&!special.length&&physical.length&&(s.evs.spa||0)>=200){s.evs={...s.evs,atk:s.evs.spa};delete s.evs.spa;s.nature=(s.evs.spe||0)>=200?'Jolly':'Adamant';changes.push('Align Choice Band EVs');}
   if(!ms().some(m=>id(m.name).startsWith('hiddenpower'))){
    s.ivs={...(s.ivs||{hp:31,def:31,spa:31,spd:31,spe:31}),atk:ms().some(m=>m.category==='Physical'&&m.id!=='bodypress'&&m.id!=='foulplay')?31:0};
    if(has('trickroom')&&bs.spe<=65||has('gyroball')||['Brave','Quiet','Relaxed','Sassy'].includes(s.nature))s.ivs.spe=0;
