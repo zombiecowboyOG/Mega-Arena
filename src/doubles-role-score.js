@@ -2,7 +2,7 @@
 // fallback sets preserve defining moves rather than blindly replacing setup.
 import {id} from './roster.js';
 export const protectedDoubles=new Set([
- 'venusaurmega','charizardmegax','charizardmegay','blastoisemega','butterfreemega','beedrillmega','pidgeotmega','raticatemega','fearowmega','arbokmega','sandslashmega','nidoqueenmega','nidokingmega','ninetalesmega','wigglytuffmega','vileplumemega','parasectmega','venomothmega','persianmega','golduckmega','arcaninemega','poliwrathmega','victreebelmega','tentacruelmega','alakazammega','machampmega','pheromosa','zygardemega'
+ 'venusaurmega','charizardmegax','charizardmegay','blastoisemega','butterfreemega','beedrillmega','pidgeotmega','raticatemega','fearowmega','arbokmega','sandslashmega','nidoqueenmega','nidokingmega','ninetalesmega','wigglytuffmega','vileplumemega','parasectmega','venomothmega','persianmega','golduckmega','arcaninemega','poliwrathmega','victreebelmega','tentacruelmega','alakazammega','machampmega','golemmega','pheromosa','zygardemega'
 ]);
 const guard=new Set(['protect','detect','spikyshield','kingsshield','banefulbunker','obstruct','silktrap','burningbulwark']);
 const setup=new Set(['quiverdance','dragondance','swordsdance','nastyplot','calmmind','bulkup','coil','shellsmash','bellydrum','growth','shiftgear','victorydance','takeheart','irondefense','clangoroussoul']);

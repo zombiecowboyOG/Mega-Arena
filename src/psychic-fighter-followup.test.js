@@ -15,3 +15,11 @@ test('Approved Alakazam and Machamp presets remain legal and format specific',()
  const g=customMegas.find(x=>x.base==='Golem');assert.ok(g.addedMoves.includes('Head Smash'));assert.equal(g.ability,'Rock Head');
  for(const catalog of [s,d]){const p=catalog.find(x=>x.id==='golemmega');assert.deepEqual(validateTeam(Dex,dex,[p.set]),[]);assert.equal(p.megaAbility,'Rock Head');console.log('GOLEM_PRESET '+JSON.stringify(p.set));}
 });
+
+test('Golem retains its Singles set and uses legal spread protection in Doubles',()=>{
+ const s=buildCatalog(Dex,dex),d=doublesCatalog(Dex,dex,s),a=s.find(p=>p.id==='golemmega'),b=d.find(p=>p.id==='golemmega');
+ assert.deepEqual(a.set.moves,['Head Smash','Earthquake','Heavy Slam','Stealth Rock']);
+ assert.deepEqual(validateTeam(Dex,dex,[b.set]),[]);
+ assert.ok(['Head Smash|High Horsepower|Wide Guard|Protect','Head Smash|High Horsepower|Heavy Slam|Protect'].includes(b.set.moves.join('|')));
+ console.log('GOLEM_REVISED '+JSON.stringify(b.set));
+});

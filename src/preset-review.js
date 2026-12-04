@@ -61,6 +61,15 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Approved Golem Doubles support revision: use Wide Guard only if legal.
+ if(p.id==='golemmega'&&format==='doubles'){
+  const moves=['Head Smash','High Horsepower','Wide Guard','Protect'];
+  if(!install(moves,{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Approved Golem spread protection')){
+   if(!install(['Head Smash','High Horsepower','Heavy Slam','Protect'],{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Retain legal Golem Doubles preset if Wide Guard unavailable'))throw Error('Illegal Golem Doubles preset');
+  }
+  s.ability='Sturdy';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'bulkyPhysical',review:changes};
+ }
  // League V2 approved Alakazam and Machamp revisions; preserve tested EVs.
  if(p.id==='alakazammega'||p.id==='machampmega'){
   const zam=p.id==='alakazammega',doubles=format==='doubles';
