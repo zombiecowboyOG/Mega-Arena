@@ -1,0 +1,232 @@
+{
+  "benchmark": "league-v2",
+  "format": "doubles",
+  "original": {
+    "set": {
+      "species": "Venomoth",
+      "item": "Venomothite",
+      "ability": "Tinted Lens",
+      "nature": "Timid",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "moves": [
+        "Protect",
+        "Sleep Powder",
+        "Bug Buzz",
+        "Sludge Bomb"
+      ],
+      "level": 100,
+      "ivs": {
+        "hp": 31,
+        "atk": 0,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    },
+    "wins": 33,
+    "losses": 67,
+    "draws": 0,
+    "limited": 0,
+    "transformed": 89,
+    "survived": 11,
+    "transformedCompleted": 89,
+    "winRate": 33,
+    "averageDamage": 84.6200257517546,
+    "rolePerformance": {
+      "samples": 89,
+      "totals": {
+        "activeTurns": 198,
+        "switchIns": 1,
+        "attackAttempts": 172,
+        "damagingActions": 152,
+        "directKOs": 64,
+        "setupKOs": 0,
+        "revengeKOs": 13,
+        "priorityKOs": 0,
+        "physicalTaken": 4796.7971530249115,
+        "specialTaken": 3291.103202846975,
+        "healing": 0,
+        "allyHealing": 24.93811881188119,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 5,
+        "foeStatuses": 33,
+        "protectionEvents": 41,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 7531.18229190616,
+        "multiKOBattles": 10
+      },
+      "averages": {
+        "activeTurns": 2.2247191011235956,
+        "switchIns": 0.011235955056179775,
+        "attackAttempts": 1.9325842696629214,
+        "damagingActions": 1.7078651685393258,
+        "directKOs": 0.7191011235955056,
+        "setupKOs": 0,
+        "revengeKOs": 0.14606741573033707,
+        "priorityKOs": 0,
+        "physicalTaken": 53.896597224999006,
+        "specialTaken": 36.97868767243792,
+        "healing": 0,
+        "allyHealing": 0.2802035821559684,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0.056179775280898875,
+        "foeStatuses": 0.3707865168539326,
+        "protectionEvents": 0.4606741573033708,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 84.6200257517546,
+        "multiKOBattles": 0.11235955056179775
+      },
+      "damagePerAttack": 43.78594355759395
+    },
+    "tintedLensPerformance": {
+      "samples": 89,
+      "totals": {
+        "sleepPowderUses": 39,
+        "sleepPowderSleeps": 29,
+        "quiverDanceUses": 0,
+        "quiverDanceBoosts": 0,
+        "resistedHits": 69,
+        "resistedDamage": 3201.6227634054685,
+        "resistedKOs": 29
+      },
+      "averages": {
+        "sleepPowderUses": 0.43820224719101125,
+        "sleepPowderSleeps": 0.3258426966292135,
+        "quiverDanceUses": 0,
+        "quiverDanceBoosts": 0,
+        "resistedHits": 0.7752808988764045,
+        "resistedDamage": 35.973289476465936,
+        "resistedKOs": 0.3258426966292135
+      }
+    }
+  },
+  "revised": {
+    "set": {
+      "species": "Venomoth",
+      "item": "Venomothite",
+      "ability": "Tinted Lens",
+      "nature": "Timid",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "moves": [
+        "Protect",
+        "Sleep Powder",
+        "Bug Buzz",
+        "Quiver Dance"
+      ],
+      "level": 100,
+      "ivs": {
+        "hp": 31,
+        "atk": 0,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    },
+    "wins": 33,
+    "losses": 67,
+    "draws": 0,
+    "limited": 0,
+    "transformed": 89,
+    "survived": 12,
+    "transformedCompleted": 89,
+    "winRate": 33,
+    "averageDamage": 89.15586470038214,
+    "rolePerformance": {
+      "samples": 89,
+      "totals": {
+        "activeTurns": 230,
+        "switchIns": 2,
+        "attackAttempts": 180,
+        "damagingActions": 161,
+        "directKOs": 65,
+        "setupKOs": 9,
+        "revengeKOs": 13,
+        "priorityKOs": 0,
+        "physicalTaken": 4387.544483985766,
+        "specialTaken": 3514.234875444839,
+        "healing": 0,
+        "allyHealing": 24.93811881188119,
+        "friendlyDamage": 0,
+        "selfBoostStages": 36,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 6,
+        "foeStatuses": 34,
+        "protectionEvents": 53,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 7934.87195833401,
+        "multiKOBattles": 15
+      },
+      "averages": {
+        "activeTurns": 2.5842696629213484,
+        "switchIns": 0.02247191011235955,
+        "attackAttempts": 2.0224719101123596,
+        "damagingActions": 1.8089887640449438,
+        "directKOs": 0.7303370786516854,
+        "setupKOs": 0.10112359550561797,
+        "revengeKOs": 0.14606741573033707,
+        "priorityKOs": 0,
+        "physicalTaken": 49.29825262905356,
+        "specialTaken": 39.48578511735774,
+        "healing": 0,
+        "allyHealing": 0.2802035821559684,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0.4044943820224719,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0.06741573033707865,
+        "foeStatuses": 0.38202247191011235,
+        "protectionEvents": 0.5955056179775281,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 89.15586470038214,
+        "multiKOBattles": 0.16853932584269662
+      },
+      "damagePerAttack": 44.0826219907445
+    },
+    "tintedLensPerformance": {
+      "samples": 89,
+      "totals": {
+        "sleepPowderUses": 46,
+        "sleepPowderSleeps": 34,
+        "quiverDanceUses": 12,
+        "quiverDanceBoosts": 36,
+        "resistedHits": 97,
+        "resistedDamage": 4612.415505981597,
+        "resistedKOs": 41
+      },
+      "averages": {
+        "sleepPowderUses": 0.5168539325842697,
+        "sleepPowderSleeps": 0.38202247191011235,
+        "quiverDanceUses": 0.1348314606741573,
+        "quiverDanceBoosts": 0.4044943820224719,
+        "resistedHits": 1.0898876404494382,
+        "resistedDamage": 51.82489332563592,
+        "resistedKOs": 0.4606741573033708
+      }
+    }
+  }
+}
