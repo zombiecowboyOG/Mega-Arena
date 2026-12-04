@@ -123,7 +123,7 @@ export function trainerPreset(Dex,dex,catalog,species){
  const found=catalog.find(p=>!p.mega&&p.id===base.id);
  if(found)return found;
  if(base.id==='pikachu'){
-  return {id:'pikachu',label:'Pikachu',base:'Pikachu',mega:false,curated:true,source:'Arena curated trainer fallback',set:{species:'Pikachu',item:'Light Ball',ability:'Static',nature:'Jolly',evs:{atk:252,spe:252,spd:4},moves:['Volt Tackle','Iron Tail','Quick Attack','Thunderbolt'],level:100}};
+  return {id:'pikachu',label:'Pikachu',base:'Pikachu',mega:false,curated:true,source:'Arena curated trainer fallback',set:{species:'Pikachu',item:'Light Ball',ability:'Static',nature:'Naive',evs:{atk:252,spe:252,spa:4},moves:['Volt Tackle','Iron Tail','Quick Attack','Thunderbolt'],level:100}};
  }
  const p=createPreset(Dex,dex,base,base);
  if(p&&base.evos?.length&&!p.curated&&dex.items.get('Eviolite').exists)p.set.item='Eviolite';
