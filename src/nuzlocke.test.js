@@ -120,3 +120,24 @@ test('legacy run without stored route preserves original champion and stage',()=
  const p=draft('normal','hoenn',()=>0);delete p.run.route;p.run.stage=9;
  const loaded=loadProgress(JSON.stringify(p));assert.equal(loaded.run.route.at(-1),'hoenn-steven');assert.equal(nextTrainer(loaded.run),getRegion('hoenn').trainers[9]);
 });
+
+test('failed runs reroll Champion and party on starting a fresh draft, not on reload or technical retry',()=>{
+ const options=['a','b','c'];
+ for(const outcome of ['loss','draw','forfeit']){
+  const run=draft('normal','kanto',()=>0);
+  assert.equal(routeFor(run.run).at(-1),'blue');
+  const failed=finishBattle(enterBattle(run),outcome);
+  const rolls=[.8,.9];const restart=beginRun(failed,'kanto','normal',options,()=>rolls.shift());
+  assert.equal(routeFor(restart.run).at(-1),'trace-e');
+  assert.equal(restart.run.stage,0);assert.deepEqual(restart.run.picks,[]);
+  assert.deepEqual(loadProgress(JSON.stringify(restart)),restart);
+ }
+ const old=draft('normal','hoenn',()=>0),failed=finishBattle(enterBattle(old),'loss');
+ const restart=beginRun(failed,'hoenn','normal',options,()=>.99);
+ assert.equal(routeFor(restart.run).at(-1),'hoenn-wallace-champion');
+ assert.ok(routeFor(restart.run).includes('hoenn-juan'));
+ const retry=finishBattle(enterBattle(old),'error');
+ assert.deepEqual(routeFor(retry.run),routeFor(old.run));
+ const sameChampion=beginRun(finishBattle(enterBattle(draft('normal','kanto',()=>0)),'loss'),'kanto','normal',options,()=>0);
+ assert.equal(routeFor(sameChampion.run).at(-1),'blue','A fresh roll may legitimately repeat the same opponent');
+});
