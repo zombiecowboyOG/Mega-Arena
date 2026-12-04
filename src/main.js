@@ -11,7 +11,7 @@ import {runPlaytest,createMetrics} from './playtest.js';
 import {intendedRole,roleDisplay} from './role-metrics.js';
 import {loadStats,identifyMega,recordBattle,selectStats,aggregateStats,groupStats} from './statistics.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
-import {regions,getRegion,regionalMegaReadiness,requireRegionalMegas,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,mergeCrestRecords,recordFaint,hallRecords,hallSummary,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
+import {regions,getRegion,regionalMegaReadiness,requireRegionalMegas,challengeDraftOptions,hasCrestAtDifficulty,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,mergeCrestRecords,recordFaint,hallRecords,hallSummary,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {alivePokemon,activePosition,availableSwitches,megaSuffix,requestedTargets,moveChoice,leadChoice} from './doubles.js';
 import {ArenaAI} from './arena-ai.js';
 import {createPlayback} from './playback.js';
@@ -488,11 +488,13 @@ function renderChallenge(){
   $('challenge-round').textContent=picks.length===6?'Select the team’s Mega':'Round '+(picks.length+1)+' of 6';
   $('challenge-mega-step').hidden=picks.length!==6;
   if(picks.length===6){
-   select.replaceChildren();for(const x of draftMegas(builds,picks)){const o=element('option',displaySpecies(x.preset.label));o.value=x.key;select.append(o);}
+   select.replaceChildren();
+   const available=draftMegas(builds,picks).sort((a,b)=>Number(hasCrestAtDifficulty(challengeProgress,a.preset.id,r))-Number(hasCrestAtDifficulty(challengeProgress,b.preset.id,r)));
+   for(const x of available){const o=element('option',displaySpecies(x.preset.label)+(hasCrestAtDifficulty(challengeProgress,x.preset.id,r)?'':' — New crest'));o.value=x.key;select.append(o);}
   }else for(const key of r.choices){
    const p=builds.find(x=>x.id===key);if(!p)continue;
    choices.append(renderDraftCard(p,()=>{
-    try{const next=[...picks,p];saveChallenge(pickPokemon(challengeProgress,key,draftOptions(dex,builds,next).map(x=>x.id)))}catch(e){$('challenge-status').textContent=e.message}
+    try{const next=[...picks,p];saveChallenge(pickPokemon(challengeProgress,key,challengeDraftOptions(dex,builds,next,challengeProgress).map(x=>x.id)))}catch(e){$('challenge-status').textContent=e.message}
    }));
 
   }
@@ -607,7 +609,7 @@ function initChallenge(){
   const oldPicks=legacy.picks.map(x=>catalog.find(p=>p.id===x)||catalog.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));
   if(oldPicks.some(p=>!p)||new Set(oldPicks.map(p=>p.family)).size!==oldPicks.length){challengeProgress=abandonRun(challengeProgress);challengeProgress.run.reason='Draft contained a removed cosmetic form. Start a new draft; earned crests are retained.';}
   else{const picks=oldPicks.map(p=>p.id);const existing=legacy.choices.map(x=>catalog.find(p=>p.id===x)||catalog.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));const ok=existing.every(Boolean)&&new Set([...oldPicks,...existing].map(p=>p.family)).size===oldPicks.length+existing.length;
-   challengeProgress={...challengeProgress,run:{...legacy,picks,choices:ok?existing.map(p=>p.id):draftOptions(dex,catalog,oldPicks).map(p=>p.id)}};}
+   challengeProgress={...challengeProgress,run:{...legacy,picks,choices:ok?existing.map(p=>p.id):challengeDraftOptions(dex,challengeBuilds(legacy),oldPicks,challengeProgress,legacy).map(p=>p.id)}};}
  }
  // Preserve previously earned cosmetic Mega Magearna crests on the retained form.
  const records=challengeProgress.badges.magearnaoriginalmega;if(records){const current=challengeProgress.badges.magearnamega||{};for(const [region,record] of Object.entries(records))current[region]=mergeCrestRecords(current[region],record);challengeProgress.badges.magearnamega=current;delete challengeProgress.badges.magearnaoriginalmega;}

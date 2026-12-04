@@ -2,6 +2,7 @@
 // team after every victory (including fainted members). A loss/draw/forfeit ends it.
 import {regionalRoutes} from './regional-trainers.js';
 import {getTrainer,trainerAceMega} from './trainers.js';
+import {draftOptions} from './team-modes.js';
 export const regions=[
  {id:'kanto',name:'Kanto',badge:'Kanto League Crest',symbol:'K',trainers:['brock','misty','surge','erika','koga','sabrina','blaine','giovanni','lorelei','bruno','agatha','lance','blue']},
  ...regionalRoutes
@@ -68,6 +69,17 @@ export function mergeCrestRecords(old,next){
  if(!old)return {...next,flawless:next.flawless===true};
  const best=ballRank(next)>ballRank(old)?next:old;
  return {...best,flawless:best.flawless===true,clears:(old.clears||0)+(next.clears||0),earnedAt:[old.earnedAt,next.earnedAt].filter(Boolean).sort()[0]};
+}
+// A crest at a higher difficulty also fulfills lower difficulty targets.
+// Ultra and Master Ball both represent a completed Hard run.
+const difficultyRank={easy:0,normal:1,hard:2};
+export function hasCrestAtDifficulty(progress,megaId,run=progress.run){
+ const key=formatFor(run)==='doubles'?run?.region+':doubles':run?.region;
+ const record=progress.badges?.[megaId]?.[key];
+ return !!record&&(difficultyRank[record.difficulty]??-1)>=(difficultyRank[run?.difficulty]??Infinity);
+}
+export function challengeDraftOptions(dex,catalog,picks,progress,run=progress.run,rng=Math.random){
+ return draftOptions(dex,catalog,picks,rng,{preferredMega:mega=>!hasCrestAtDifficulty(progress,mega.id,run)});
 }
 export const potentialBall=run=>ballTier({difficulty:run?.difficulty,flawless:run?.faintTracking===true&&run?.faints===0});
 // Simulator faint events identify the side, not the sprite's current form.

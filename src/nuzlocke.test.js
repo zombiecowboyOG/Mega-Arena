@@ -6,7 +6,7 @@ import {buildCatalog,doublesCatalog} from './builds.js';
 import {getTrainer,makeTrainerTeam,trainers} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
-import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun as gatedBeginRun,pickPokemon,lockTeam,nextTrainer,enterBattle as gatedEnterBattle,finishBattle,abandonRun,badgesFor,requiredRegionalOpponents,regionalMegaReadiness} from './nuzlocke.js';
+import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun as gatedBeginRun,pickPokemon,lockTeam,nextTrainer,enterBattle as gatedEnterBattle,finishBattle,abandonRun,badgesFor,requiredRegionalOpponents,regionalMegaReadiness,challengeDraftOptions,hasCrestAtDifficulty} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 // Lifecycle tests model a future fully released roster; actual battle teams still use the real catalog.
@@ -259,4 +259,46 @@ test('current regional locks derive from the playable catalog; missing ace canno
  const status=regionalMegaReadiness('kanto',catalog);
  assert.ok(!status.missing.some(t=>['red','red-gsc','red-lgpe'].includes(t.key)));
  for(const region of regions){const readiness=regionalMegaReadiness(region.id,catalog);assert.equal(readiness.unlocked,readiness.missing.length===0);}
+});
+
+test('crest-aware final draft checks region, format, difficulty and distinct Mega forms',()=>{
+ const p=freshProgress(),run={region:'kanto',difficulty:'normal',format:'singles'};
+ p.badges={charizardmegax:{kanto:{difficulty:'hard',flawless:false}},charizardmegay:{'kanto:doubles':{difficulty:'normal'}},venusaurmega:{kanto:{difficulty:'easy'}}};
+ assert.equal(hasCrestAtDifficulty(p,'charizardmegax',run),true);
+ assert.equal(hasCrestAtDifficulty(p,'charizardmegay',run),false);
+ assert.equal(hasCrestAtDifficulty(p,'venusaurmega',run),false);
+ assert.equal(hasCrestAtDifficulty(p,'charizardmegax',{...run,region:'johto'}),false);
+ assert.equal(hasCrestAtDifficulty(p,'charizardmegax',{...run,format:'doubles'}),false);
+ assert.equal(hasCrestAtDifficulty(p,'charizardmegax',{...run,difficulty:'hard'}),true);
+ assert.equal(hasCrestAtDifficulty(p,'venusaurmega',{...run,difficulty:'easy'}),true);
+});
+test('Nuzlocke final three prioritize unearned crests even if an earned Mega was already picked',()=>{
+ const p=freshProgress(),run={region:'kanto',difficulty:'normal',format:'singles'};
+ const regular=catalog.filter(x=>!x.mega&&!occupiesMegaSlot(dex,x.set));
+ const nonMega=regular.filter(x=>!draftMegas(catalog,[x]).length).filter((x,i,arr)=>arr.findIndex(y=>y.family===x.family)===i);
+ const base=regular.find(x=>x.id==='jolteon');
+ const picks=[base,...nonMega.slice(0,4)];
+ p.badges.jolteonmega={kanto:{difficulty:'normal'}};
+ const options=challengeDraftOptions(dex,catalog,picks,p,run,()=>.2);
+ assert.equal(options.length,3);
+ assert.equal(new Set(options.map(x=>x.family)).size,3);
+ assert.ok(options.every(x=>!picks.some(y=>y.family===x.family)));
+ assert.ok(options.every(x=>draftMegas(catalog,[x]).some(y=>!hasCrestAtDifficulty(p,y.preset.id,run))));
+ const noMega=nonMega.slice(0,5);
+ assert.ok(challengeDraftOptions(dex,catalog,noMega,p,run,()=>.2).every(x=>draftMegas(catalog,[x]).some(y=>!hasCrestAtDifficulty(p,y.preset.id,run))));
+ // Already having a new crest candidate leaves the usual final pool unchanged.
+ delete p.badges.jolteonmega;
+ assert.deepEqual(challengeDraftOptions(dex,catalog,picks,p,run,()=>.2),draftOptions(dex,catalog,picks,()=>.2));
+});
+test('crest-aware final choices fall back safely when fewer than three unearned species remain',()=>{
+ const p=freshProgress(),run={region:'kanto',difficulty:'hard',format:'doubles'};
+ const nonMega=catalog.filter(x=>!x.mega&&!occupiesMegaSlot(dex,x.set)&&!draftMegas(catalog,[x]).length).filter((x,i,arr)=>arr.findIndex(y=>y.family===x.family)===i).slice(0,5);
+ for(const x of catalog.filter(x=>x.mega))p.badges[x.id]={'kanto:doubles':{difficulty:'hard'}};
+ delete p.badges.jolteonmega;
+ const options=challengeDraftOptions(dex,catalog,nonMega,p,run,()=>.8);
+ assert.equal(options.length,3);
+ assert.equal(options[0].id,'jolteon');
+ assert.ok(options.every(x=>draftMegas(catalog,[x]).length));
+ p.badges.jolteonmega={'kanto:doubles':{difficulty:'hard'}};
+ assert.deepEqual(challengeDraftOptions(dex,catalog,nonMega,p,run,()=>.8),draftOptions(dex,catalog,nonMega,()=>.8));
 });

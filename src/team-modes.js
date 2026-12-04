@@ -68,15 +68,20 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  return team.map(p=>copy(p.set));
 }
 export const draftMegas=(catalog,picks)=>picks.flatMap((p,index)=>catalog.filter(m=>m.mega&&id(m.set.species)===id(p.set.species)).map(m=>({key:index+':'+m.id,index,preset:m})));
-export function draftOptions(dex,catalog,picks=[],rng=Math.random){
+export function draftOptions(dex,catalog,picks=[],rng=Math.random,{preferredMega}={}){
  if(picks.length>=6)return [];
  let pool=regulars(dex,catalog).filter(p=>!picks.some(x=>family(x)===family(p)));
- // Guarantee at least one Mega-capable member by offering only eligible bases
- // on the sixth round if the first five picks have no available Mega.
- if(picks.length===5&&!draftMegas(catalog,picks).length)pool=pool.filter(p=>draftMegas(catalog,[p]).length);
+ const selected=draftMegas(catalog,picks);
+ // Preserve the original guarantee that every final choice can complete
+ // a legal one-Mega team if the first five picks have no Mega.
+ if(picks.length===5&&!selected.length)pool=pool.filter(p=>draftMegas(catalog,[p]).length);
+ // Nuzlocke only: when no existing pick can earn a new crest, prefer
+ // eligible species with at least one unearned Mega form for all three slots.
+ const prioritize=picks.length===5&&typeof preferredMega==='function'&&!selected.some(x=>preferredMega(x.preset));
  const out=[];
  for(let i=0;i<3&&pool.length;i++){
-  const p=pickSpeciesFirst(pool,rng);out.push(p);
+  const preferred=prioritize?pool.filter(p=>draftMegas(catalog,[p]).some(x=>preferredMega(x.preset))):[];
+  const p=pickSpeciesFirst(preferred.length?preferred:pool,rng);out.push(p);
   pool=pool.filter(q=>family(q)!==family(p));
  }
  return out;
