@@ -97,7 +97,11 @@ function danger(dex,form,foe){
 }
 function formFor(dex,p,megaName){
  const base=dex.species.get(String(p.details||p.ident?.split(': ')[1]||'').split(',')[0]);
- if(megaName&&typeof megaName==='string'){const mega=dex.species.get(megaName);if(mega.exists)return mega;}
+ if(megaName){
+  const item=dex.items.get(p.item||''),stone=item.megaStone;
+  const target=typeof megaName==='string'?megaName:typeof stone==='string'?stone:stone?.[base.name]||stone?.[base.baseSpecies]||(base.id==='rayquaza'?'Rayquaza-Mega':null);
+  if(target){const mega=dex.species.get(target);if(mega.exists)return mega;}
+ }
  return base;
 }
 // Uses only the AI's own request and the publicly observable opposing active species,
