@@ -572,6 +572,77 @@
             },
             "damagePerAttack": 51.647191640299944
           }
+        },
+        {
+          "mega": "fearowmega",
+          "intendedRole": "Fast physical wallbreaker / revenge killer / offensive pivot",
+          "megaStats": {
+            "hp": 65,
+            "atk": 120,
+            "def": 80,
+            "spa": 61,
+            "spd": 71,
+            "spe": 145
+          },
+          "megaAbility": "Spearhead",
+          "winRate": 52,
+          "averageDamage": 113.59579900340157,
+          "rolePerformance": {
+            "samples": 86,
+            "totals": {
+              "activeTurns": 228,
+              "switchIns": 87,
+              "attackAttempts": 253,
+              "damagingActions": 235,
+              "directKOs": 85,
+              "setupKOs": 0,
+              "revengeKOs": 22,
+              "priorityKOs": 7,
+              "physicalTaken": 2679.7047970479707,
+              "specialTaken": 2631.3653136531366,
+              "healing": 0,
+              "allyHealing": 0,
+              "friendlyDamage": 0,
+              "selfBoostStages": 0,
+              "allyBoostStages": 0,
+              "foeDebuffStages": 0,
+              "foeStatuses": 0,
+              "protectionEvents": 0,
+              "pivotExits": 57,
+              "hazardsSet": 0,
+              "hazardsRemoved": 0,
+              "hazardDamage": 0,
+              "damage": 9769.238714292534,
+              "multiKOBattles": 20
+            },
+            "averages": {
+              "activeTurns": 2.6511627906976742,
+              "switchIns": 1.0116279069767442,
+              "attackAttempts": 2.941860465116279,
+              "damagingActions": 2.7325581395348837,
+              "directKOs": 0.9883720930232558,
+              "setupKOs": 0,
+              "revengeKOs": 0.2558139534883721,
+              "priorityKOs": 0.08139534883720931,
+              "physicalTaken": 31.159358105208963,
+              "specialTaken": 30.59727108898996,
+              "healing": 0,
+              "allyHealing": 0,
+              "friendlyDamage": 0,
+              "selfBoostStages": 0,
+              "allyBoostStages": 0,
+              "foeDebuffStages": 0,
+              "foeStatuses": 0,
+              "protectionEvents": 0,
+              "pivotExits": 0.6627906976744186,
+              "hazardsSet": 0,
+              "hazardsRemoved": 0,
+              "hazardDamage": 0,
+              "damage": 113.59579900340157,
+              "multiKOBattles": 0.23255813953488372
+            },
+            "damagePerAttack": 38.61359175609697
+          }
         }
       ]
     },
@@ -1144,6 +1215,77 @@
               "multiKOBattles": 0.17721518987341772
             },
             "damagePerAttack": 55.435957802249774
+          }
+        },
+        {
+          "mega": "fearowmega",
+          "intendedRole": "Fast physical attacker / revenge killer",
+          "megaStats": {
+            "hp": 65,
+            "atk": 120,
+            "def": 80,
+            "spa": 61,
+            "spd": 71,
+            "spe": 145
+          },
+          "megaAbility": "Spearhead",
+          "winRate": 62,
+          "averageDamage": 93.23536817960142,
+          "rolePerformance": {
+            "samples": 88,
+            "totals": {
+              "activeTurns": 145,
+              "switchIns": 33,
+              "attackAttempts": 177,
+              "damagingActions": 153,
+              "directKOs": 89,
+              "setupKOs": 0,
+              "revengeKOs": 18,
+              "priorityKOs": 0,
+              "physicalTaken": 2568.265682656827,
+              "specialTaken": 3935.0553505535063,
+              "healing": 0,
+              "allyHealing": 0,
+              "friendlyDamage": 0,
+              "selfBoostStages": 0,
+              "allyBoostStages": 0,
+              "foeDebuffStages": 0,
+              "foeStatuses": 0,
+              "protectionEvents": 31,
+              "pivotExits": 42,
+              "hazardsSet": 0,
+              "hazardsRemoved": 0,
+              "hazardDamage": 0,
+              "damage": 8204.712399804925,
+              "multiKOBattles": 20
+            },
+            "averages": {
+              "activeTurns": 1.6477272727272727,
+              "switchIns": 0.375,
+              "attackAttempts": 2.0113636363636362,
+              "damagingActions": 1.7386363636363635,
+              "directKOs": 1.0113636363636365,
+              "setupKOs": 0,
+              "revengeKOs": 0.20454545454545456,
+              "priorityKOs": 0,
+              "physicalTaken": 29.184837302918485,
+              "specialTaken": 44.716538074471664,
+              "healing": 0,
+              "allyHealing": 0,
+              "friendlyDamage": 0,
+              "selfBoostStages": 0,
+              "allyBoostStages": 0,
+              "foeDebuffStages": 0,
+              "foeStatuses": 0,
+              "protectionEvents": 0.3522727272727273,
+              "pivotExits": 0.4772727272727273,
+              "hazardsSet": 0,
+              "hazardsRemoved": 0,
+              "hazardDamage": 0,
+              "damage": 93.23536817960142,
+              "multiKOBattles": 0.22727272727272727
+            },
+            "damagePerAttack": 46.35430734353065
           }
         }
       ]
