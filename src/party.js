@@ -5,39 +5,39 @@ const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const slot=()=>({species:null,ident:null,hp:null,max:null,status:'',active:false,revealed:false});
 export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
  const state={p1:team1.map(s=>spectator?slot():({...slot(),species:s.species,ident:'p1: '+(s.name||s.species),hp:100,max:100,revealed:true})),p2:team2.map(()=>slot())};
- const active={p1:null,p2:null};
+ const active={};const pos=ident=>String(ident||'').slice(0,2)+(String(ident||'')[2]==='b'?'b':'a');
  function resolve(side,ident,species,preferActive=false){
   const list=state[side],name=nick(ident);
-  if(preferActive&&active[side]&&nick(active[side].ident)===name)return active[side];
+  if(preferActive&&active[pos(ident)]&&nick(active[pos(ident)].ident)===name)return active[pos(ident)];
   const candidates=list.filter(x=>x.revealed&&nick(x.ident)===name&&x.status!=='fnt');
   return candidates.find(x=>norm(x.species)===norm(species))||candidates[0]||(species?list.find(x=>!x.revealed):null)||null;
  }
  function syncOwn(request){
   if(spectator||!request?.side?.pokemon)return;
-  const used=new Set();
+  const used=new Set();let position=0;delete active.p1a;delete active.p1b;
   for(const p of request.side.pokemon){
    const species=speciesOf(p.details),name=nick(p.ident);
    const x=state.p1.find(x=>!used.has(x)&&nick(x.ident)===name&&norm(x.species)===norm(species))||state.p1.find(x=>!used.has(x)&&nick(x.ident)===name)||state.p1.find(x=>!used.has(x));
    if(!x)continue;
    used.add(x);Object.assign(x,parseCondition(p.condition),{species,ident:p.ident,revealed:true,active:!!p.active});
-   if(p.active)active.p1=x;
+   if(p.active)active['p1'+(position++===0?'a':'b')]=x;
   }
  }
  function event(line){
   const [,kind,a,b,c]=line.split('|'),side=sideOf(a);
   if(!state[side])return false;
-  let x=active[side];
+  const position=pos(a);let x=active[position];
   if(['switch','drag','replace'].includes(kind)){
    const species=speciesOf(b);
    if(kind==='replace'&&x){Object.assign(x,{species,ident:a,revealed:true},parseCondition(c));return true;}
    const next=resolve(side,a,species);
    if(!next)return false;
-   for(const p of state[side])p.active=false;
-   Object.assign(next,{species,ident:a,revealed:true,active:true},parseCondition(c));active[side]=next;return true;
+   if(x&&x!==next)x.active=false;
+   Object.assign(next,{species,ident:a,revealed:true,active:true},parseCondition(c));active[position]=next;return true;
   }
   x=resolve(side,a,undefined,true);
   if(!x?.revealed)return false;
-  if(['-damage','-heal','-sethp'].includes(kind)){Object.assign(x,parseCondition(b));return true;}
+  if(['-damage','-heal','-sethp'].includes(kind)){Object.assign(x,parseCondition(b));if(kind==='-sethp'&&/^p[12][ab]: /.test(c||'')){const other=resolve(sideOf(c),c,undefined,true);if(other)Object.assign(other,parseCondition(line.split('|')[5]));}return true;}
   if(kind==='faint'){x.hp=0;x.status='fnt';x.active=false;return true;}
   if(kind==='-status'||kind==='-curestatus'){x.status=kind==='-status'?b:'';return true;}
   if(kind==='detailschange'||kind==='-formechange'){x.species=speciesOf(b);return true;}
