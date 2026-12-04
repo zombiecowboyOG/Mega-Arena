@@ -45,3 +45,6 @@ Choose Singles or Doubles under Battle Setup. Doubles needs at least two team me
 
 ## v0.16 — Cosmetic form consolidation
 Cosmetic patterns, trims, hats, palettes and equivalent forms are removed from selectable catalogs. Mechanical differences in stats, typing, abilities, required items, and Tatsugiri's Order Up interaction remain. Mega Magearna's redundant Original palette is represented by standard Mega Magearna. Random teams and drafts sample species families before their eligible forms, and complementary teams rank at most one best form per family. Existing saved teams and locked runs remain intact; unfinished drafts map available cosmetic aliases to retained entries or report if a new draft is needed.
+
+## v0.17 — Random regional champions
+Each new run locks a randomly selected route: Kanto Blue/Red/Trace (Trace's two versions split his one-third chance), Hoenn Steven/Wallace (Juan replaces Wallace as Gym Leader if needed), Unova Alder/Iris, Alola Hau/Kukui. Other regions have their existing single champion. Alola's Elite Four remains unchanged. Wallace's Champion roster is his Emerald League party, ace Milotic. Existing runs retain their original routes and existing crests remain valid.
