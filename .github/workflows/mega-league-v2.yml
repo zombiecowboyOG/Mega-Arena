@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Verify baseline Stakeout mechanics and experimental abilities
+      - name: Verify corrected ability fixtures
         run: node --test src/stakeout-metrics.test.js src/dugtrio-ability-variants.test.js
       - name: Run 100 Singles and 100 Doubles battles
         run: |
