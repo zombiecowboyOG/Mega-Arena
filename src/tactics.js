@@ -23,7 +23,7 @@ export function movesFirst(self,foe,ctx={},priority=0){
  return ctx.trickRoom?a<b:a>b;
 }
 const heals=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest','healorder']);
-const setups=new Set(['dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
+const setups=new Set(['bellydrum','dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
 const speedControl=new Set(['tailwind','trickroom','icywind','electroweb','bulldoze','glaciate','scaryface','thunderwave','stringshot','quash']);
 const guards=new Set(['protect','detect','spikyshield','kingsshield','banefulbunker','silktrap','burningbulwark','obstruct']);
 export const guardMove=m=>guards.has(m?.id);
@@ -113,6 +113,20 @@ export function choosePair(left,right,{rng=Math.random,level='hard',foes=[],own=
     else if(Math.max(a.damage,b.damage)>=hp)score-=Math.min(95,Math.min(a.damage,b.damage)*100);
    }
    score+=coordinatedSetupBonus(a,b)+coordinatedSetupBonus(b,a);
+   // Fake Out can buy a free setup turn or prevent the other foe from acting
+   // while the partner attacks. Avoid spending it on a target already KO'd
+   // by the partner, and do not give credit for an immune/blocked target.
+   for(const [f,partner] of [[a,b],[b,a]])if(f.flinch){
+    const hp=foes[f.flinch.target-1]?.hp??1;
+    if(partner.target===f.flinch.target&&partner.damage>=hp)score-=45;
+    else{
+     score+=Math.min(80,f.flinch.threat*140);
+     if(partner.setup)score+=coordinatedSetupBonus(partner,{score:f.score,redirection:{eligible:f.flinch.threat>.12,residual:Math.max(0,(partner.setup.incoming||.4)-f.flinch.threat),redirectable:f.flinch.threat}})*.85;
+    }
+   }
+   if(a.flinch&&b.flinch&&a.flinch.target===b.flinch.target)score-=100;
+   if(a.protect&&b.target>0&&b.damage&&a.threatTarget===b.target)score+=45;
+   if(b.protect&&a.target>0&&a.damage&&b.threatTarget===a.target)score+=45;
    if(a.helping&&b.damage)score+=Math.min(75,b.damage*90);
    if(b.helping&&a.damage)score+=Math.min(75,a.damage*90);
    if(a.supportKey&&a.supportKey===b.supportKey)score-=110;
