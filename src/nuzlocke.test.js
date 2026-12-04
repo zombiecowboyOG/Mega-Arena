@@ -79,20 +79,23 @@ test('all regional routes have valid trainers and award separate crests only on 
  }
 });
 
-test('named champions have equal selection probability, including Trace versions',()=>{
- const expected={kanto:['blue','red','trace-p'],johto:['johto-lance'],hoenn:['hoenn-steven','hoenn-wallace-champion'],sinnoh:['sinnoh-cynthia'],unova:['unova-alder','unova-iris'],kalos:['kalos-diantha'],alola:['alola-hau','alola-kukui'],galar:['galar-leon'],paldea:['paldea-geeta']};
- for(const [region,pool] of Object.entries(expected)){
-  assert.equal(championPools[region].length,pool.length);
-  for(const [i,key] of pool.entries()){
-   const route=createRoute(region,()=> (i+.01)/pool.length);
-   assert.equal(route.at(-1),key==='trace-p'?'trace-e':key);
-   assert.equal(route.length,getRegion(region).trainers.length);
+test('named champions and their party variants are sampled independently with equal odds',()=>{
+ const counts={blue:0,red:0,trace:0};
+ for(let i=0;i<300;i++){const rolls=[(i+.5)/300,.4];const key=createRoute('kanto',()=>rolls.shift()).at(-1);counts[key.split('-')[0]]++;}
+ assert.deepEqual(counts,{blue:100,red:100,trace:100});
+ const expected={kanto:[6,3,2],johto:[2],hoenn:[2,1],sinnoh:[3],unova:[1,2],kalos:[1],alola:[3,3],galar:[3],paldea:[2]};
+ for(const [region,sizes] of Object.entries(expected)){
+  assert.deepEqual(championPools[region].map(p=>p.length),sizes);
+  for(const [i,variants] of championPools[region].entries()){
+   const parties=new Set();
+   for(const [j,key] of variants.entries()){
+    const rolls=[(i+.1)/sizes.length,(j+.1)/variants.length];
+    assert.equal(createRoute(region,()=>rolls.shift()??0).at(-1),key);
+    const t=getTrainer(key);assert.ok(t,key);
+    const fingerprint=[...t.party].sort().join('|');assert.ok(!parties.has(fingerprint),key+' duplicates a party');parties.add(fingerprint);
+   }
   }
  }
- const trace=[.9,.1];assert.equal(createRoute('kanto',()=>trace.shift()).at(-1),'trace-p');
- const counts={blue:0,red:0,trace:0};
- for(let i=0;i<300;i++){const key=createRoute('kanto',()=> (i+.5)/300).at(-1);counts[key.startsWith('trace')?'trace':key]++;}
- assert.deepEqual(counts,{blue:100,red:100,trace:100});
 });
 test('Hoenn substitutes Juan only when Wallace is Champion; Alola Elite Four unchanged',()=>{
  const steven=createRoute('hoenn',()=>0),wallace=createRoute('hoenn',()=>.99);
