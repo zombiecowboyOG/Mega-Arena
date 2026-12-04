@@ -917,5 +917,6 @@ const groups=[
 ];
 // Emerald Champion Wallace is separate from the Gym Leader version.
 const wallaceChampion={key:"hoenn-wallace-champion",name:"Wallace",region:"hoenn",role:"Hoenn Champion",version:"Emerald — Champion",ace:"Milotic",party:["Wailord","Tentacruel","Ludicolo","Whiscash","Gyarados","Milotic"],adapted:false,optional:true};
-export const regionalTrainers=groups.flatMap(([region,name,version,rows])=>rows.map(([slug,trainer,role,ace,party,preferredMega,optional])=>({key:region+'-'+slug,name:trainer,region,role:name+' '+role,version:version+' — Arena competitive adaptation',ace,party:party.split('|'),preferredMega,adapted:true,optional:!!optional}))).concat(wallaceChampion);
+const tateLiza={key:'hoenn-tate-liza',name:'Tate & Liza',region:'hoenn',role:'Hoenn Gym Leader',version:'Emerald / ORAS — joint doubles battle (Arena six-member adaptation)',ace:'Solrock',party:['Solrock','Lunatone','Claydol','Xatu','Gardevoir','Metagross'],adapted:true,optional:true};
+export const regionalTrainers=groups.flatMap(([region,name,version,rows])=>rows.map(([slug,trainer,role,ace,party,preferredMega,optional])=>({key:region+'-'+slug,name:trainer,region,role:name+' '+role,version:version+' — Arena competitive adaptation',ace,party:party.split('|'),preferredMega,adapted:true,optional:!!optional}))).concat(wallaceChampion,tateLiza);
 export const regionalRoutes=groups.map(([id,name])=>({id,name,badge:name+' League Crest',symbol:name.slice(0,2),trainers:regionalTrainers.filter(t=>t.region===id&&!t.optional).map(t=>t.key)}));
