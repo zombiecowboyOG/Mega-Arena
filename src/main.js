@@ -37,8 +37,20 @@ function showReference(kind,name,member=null){
  const body=$('reference-body');body.replaceChildren();
  if(kind==='species'){
   body.append(element('p',data.types.join(' / ')));
-  for(const [stat,value] of Object.entries(data.baseStats||{}))body.append(element('p',stat.toUpperCase()+': '+value));
-  body.append(element('p','Base stat total: '+Object.values(data.baseStats||{}).reduce((a,b)=>a+b,0)));
+  if(member){
+   if(member.level)body.append(element('p','Level '+member.level));
+   const stats=element('div');stats.className='set-details';
+   for(const [key,label] of [['hp','HP'],['atk','Attack'],['def','Defense'],['spa','Sp. Attack'],['spd','Sp. Defense'],['spe','Speed']]){
+    const row=element('div');row.className='set-detail';
+    const value=key==='hp'?member.maxHP:member.stats?.[key];
+    row.append(element('span',label),element('strong',value==null?'—':String(value)));
+    stats.append(row);
+   }
+   body.append(stats,element('small',member.stats?'Individual stats (level, IVs, EVs and nature; before temporary battle modifiers).':'Individual stats update when the simulator sends the next battle request.'));
+  }else{
+   for(const [stat,value] of Object.entries(data.baseStats||{}))body.append(element('p',stat.toUpperCase()+': '+value));
+   body.append(element('p','Base stat total: '+Object.values(data.baseStats||{}).reduce((a,b)=>a+b,0)));
+  }
   if(member){
    const details=element('div');details.className='set-details';
    for(const [label,category,value,empty] of [['Current held item','items',member.item,'None'],['Current ability','abilities',member.ability,'None']]){

@@ -2,7 +2,7 @@ import {parseCondition,speciesOf} from './protocol.js';
 const nick=ident=>String(ident||'').replace(/^p[12][a-z]?: /,'');
 const sideOf=ident=>String(ident||'').slice(0,2);
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const slot=()=>({species:null,ident:null,hp:null,max:null,status:'',active:false,revealed:false,item:null,ability:null,baseAbility:null});
+const slot=()=>({species:null,ident:null,hp:null,max:null,status:'',active:false,revealed:false,item:null,ability:null,baseAbility:null,stats:null,level:null,maxHP:null});
 export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
  const state={p1:team1.map(s=>spectator?slot():({...slot(),species:s.species,ident:'p1: '+(s.name||s.species),hp:100,max:100,revealed:true,item:s.item??'',ability:s.ability??null,baseAbility:s.ability??null})),p2:team2.map(()=>slot())};
  const active={};const pos=ident=>/^p[12][ab]: /.test(ident||'')?String(ident).slice(0,3):null;
@@ -21,6 +21,15 @@ export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
    const x=state.p1.find(x=>!used.has(x)&&nick(x.ident)===name&&norm(x.species)===norm(species))||state.p1.find(x=>!used.has(x)&&nick(x.ident)===name)||state.p1.find(x=>!used.has(x));
    if(!x)continue;
    used.add(x);Object.assign(x,parseCondition(p.condition),{species,ident:p.ident,revealed:true,active:!!p.active&&!String(p.condition).includes('fnt')});
+   // The simulator sends individual, unboosted stats after EVs, IVs, level and nature.
+   const stats=p.stats;
+   if(stats&&['atk','def','spa','spd','spe'].every(k=>Number.isFinite(stats[k]))){
+    x.stats=Object.fromEntries(['atk','def','spa','spd','spe'].map(k=>[k,stats[k]]));
+   }
+   const hpMatch=String(p.condition).match(/^\d+\/(\d+)/);
+   if(hpMatch&&Number(hpMatch[1])>0)x.maxHP=Number(hpMatch[1]);
+   if(x.maxHP&&String(p.condition).includes('fnt'))x.max=x.maxHP;
+   x.level=Number(String(p.details).match(/(?:^|,\s*)L(\d+)(?:,|$)/)?.[1]||100);
    // Private request data is authoritative, including an explicitly empty item.
    if(typeof p.item==='string')x.item=p.item;
    if(typeof p.baseAbility==='string')x.baseAbility=p.baseAbility;
@@ -53,6 +62,7 @@ export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
   if(own&&kind==='-enditem'){x.item='';return true;}
   if(own&&kind==='-ability'){x.ability=b.replace(/^ability:\s*/i,'');return true;}
   function setForm(species){
+   if(own&&norm(x.species)!==norm(species))x.stats=null;
    x.species=species;
    // Mega Evolution changes the permanent ability; subsequent requests confirm it.
    if(own&&/-mega(?:-[xyz])?$/i.test(species)){

@@ -62,3 +62,29 @@ test('spectators do not receive private party item or ability information',()=>{
  t.syncOwn({side:{pokemon:[{ident:'p1: Jolteon',details:'Jolteon',condition:'100/100',item:'jolteonite',ability:'voltabsorb'}]}});
  assert.equal(t.state.p1[0].item,null);assert.equal(t.state.p1[0].ability,null);
 });
+
+test('individual stats use private simulator requests and refresh after Mega Evolution',()=>{
+ const t=createPartyTracker(dex,[{species:'Jolteon'}],[{species:'Golem'}]);
+ const j=t.state.p1[0];
+ const before={atk:149,def:157,spa:319,spd:226,spe:394};
+ const after={atk:179,def:207,spa:379,spd:246,spe:449};
+ const request=(details,condition,stats)=>({side:{pokemon:[{ident:'p1: Jolteon',details,condition,stats,active:true}]}});
+ t.syncOwn(request('Jolteon, L100','271/271',before));
+ assert.deepEqual(j.stats,before);assert.equal(j.maxHP,271);assert.equal(j.level,100);
+ t.event('|switch|p1a: Jolteon|Jolteon, L100|271/271');
+ t.event('|-boost|p1a: Jolteon|spa|2');
+ assert.deepEqual(j.stats,before);
+ t.event('|detailschange|p1a: Jolteon|Jolteon-Mega, L100');
+ assert.equal(j.stats,null);
+ t.syncOwn(request('Jolteon-Mega, L100','200/271',after));
+ assert.deepEqual(j.stats,after);assert.equal(j.maxHP,271);
+ t.event('|-mega|p1a: Jolteon|Jolteon|Jolteonite');
+ assert.deepEqual(j.stats,after);
+ t.event('|faint|p1a: Jolteon');
+ t.syncOwn(request('Jolteon-Mega, L100','0 fnt',after));
+ assert.equal(j.maxHP,271);assert.deepEqual(j.stats,after);
+ assert.equal(t.state.p2[0].stats,null);
+ const watch=createPartyTracker(dex,[{species:'Jolteon'}],[],true);
+ watch.syncOwn(request('Jolteon, L50','140/140',before));
+ assert.equal(watch.state.p1[0].stats,null);
+});
