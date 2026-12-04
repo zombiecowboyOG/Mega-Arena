@@ -1,0 +1,234 @@
+{
+  "benchmark": "league-v2",
+  "format": "doubles",
+  "method": "Exact fresh control teams and seeds; force Butterfree and Amoonguss to lead, replace Clear Smog with Pollen Puff on Amoonguss; all other sets unchanged; no live preset changes.",
+  "control": {
+    "set": {
+      "species": "Butterfree",
+      "item": "Butterfrite",
+      "ability": "Compound Eyes",
+      "nature": "Timid",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "moves": [
+        "Quiver Dance",
+        "Bug Buzz",
+        "Psychic",
+        "Protect"
+      ],
+      "level": 100,
+      "ivs": {
+        "hp": 31,
+        "atk": 0,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    },
+    "wins": 37,
+    "losses": 63,
+    "draws": 0,
+    "limited": 0,
+    "winRate": 37,
+    "transformed": 91,
+    "survived": 13,
+    "averageDamage": 69.9530928736346,
+    "rolePerformance": {
+      "samples": 91,
+      "totals": {
+        "activeTurns": 150,
+        "switchIns": 4,
+        "attackAttempts": 135,
+        "damagingActions": 127,
+        "directKOs": 54,
+        "setupKOs": 10,
+        "revengeKOs": 15,
+        "priorityKOs": 0,
+        "physicalTaken": 4909.195402298851,
+        "specialTaken": 2823.3716475095785,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 45,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 10,
+        "foeStatuses": 0,
+        "protectionEvents": 65,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 6365.731451500748,
+        "multiKOBattles": 12
+      },
+      "averages": {
+        "activeTurns": 1.6483516483516483,
+        "switchIns": 0.04395604395604396,
+        "attackAttempts": 1.4835164835164836,
+        "damagingActions": 1.3956043956043955,
+        "directKOs": 0.5934065934065934,
+        "setupKOs": 0.10989010989010989,
+        "revengeKOs": 0.16483516483516483,
+        "priorityKOs": 0,
+        "physicalTaken": 53.947202223064295,
+        "specialTaken": 31.026062060544817,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0.4945054945054945,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0.10989010989010989,
+        "foeStatuses": 0,
+        "protectionEvents": 0.7142857142857143,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 69.9530928736346,
+        "multiKOBattles": 0.13186813186813187
+      },
+      "damagePerAttack": 47.15356630741295
+    },
+    "butterflyPerformance": {
+      "sleepPowderUses": 0,
+      "sleepInflictions": 0,
+      "tailwindUses": 0,
+      "tailwindStarts": 0,
+      "quiverDanceUses": 15
+    },
+    "focusLed": 2
+  },
+  "pairedLead": {
+    "set": {
+      "species": "Butterfree",
+      "item": "Butterfrite",
+      "ability": "Compound Eyes",
+      "nature": "Timid",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "moves": [
+        "Quiver Dance",
+        "Bug Buzz",
+        "Psychic",
+        "Protect"
+      ],
+      "level": 100,
+      "ivs": {
+        "hp": 31,
+        "atk": 0,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    },
+    "wins": 43,
+    "losses": 57,
+    "draws": 0,
+    "limited": 0,
+    "winRate": 43,
+    "transformed": 100,
+    "survived": 14,
+    "averageDamage": 110.84748375776903,
+    "rolePerformance": {
+      "samples": 100,
+      "totals": {
+        "activeTurns": 252,
+        "switchIns": 24,
+        "attackAttempts": 190,
+        "damagingActions": 167,
+        "directKOs": 79,
+        "setupKOs": 51,
+        "revengeKOs": 3,
+        "priorityKOs": 0,
+        "physicalTaken": 4097.701149425287,
+        "specialTaken": 5310.344827586208,
+        "healing": 45.593869731800766,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 243,
+        "allyBoostStages": 2,
+        "foeDebuffStages": 5,
+        "foeStatuses": 0,
+        "protectionEvents": 31,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 11084.748375776904,
+        "multiKOBattles": 16
+      },
+      "averages": {
+        "activeTurns": 2.52,
+        "switchIns": 0.24,
+        "attackAttempts": 1.9,
+        "damagingActions": 1.67,
+        "directKOs": 0.79,
+        "setupKOs": 0.51,
+        "revengeKOs": 0.03,
+        "priorityKOs": 0,
+        "physicalTaken": 40.97701149425288,
+        "specialTaken": 53.103448275862085,
+        "healing": 0.4559386973180077,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 2.43,
+        "allyBoostStages": 0.02,
+        "foeDebuffStages": 0.05,
+        "foeStatuses": 0,
+        "protectionEvents": 0.31,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 110.84748375776904,
+        "multiKOBattles": 0.16
+      },
+      "damagePerAttack": 58.3407809251416
+    },
+    "butterflyPerformance": {
+      "sleepPowderUses": 0,
+      "sleepInflictions": 0,
+      "tailwindUses": 0,
+      "tailwindStarts": 0,
+      "quiverDanceUses": 81,
+      "ragePowderUses": 89,
+      "pollenPuffUses": 44,
+      "amoongussSporeUses": 60
+    },
+    "focusLed": 100
+  },
+  "partner": {
+    "species": "Amoonguss",
+    "item": "Rocky Helmet",
+    "ability": "Regenerator",
+    "nature": "Calm",
+    "evs": {
+      "hp": 252,
+      "spd": 252,
+      "def": 4
+    },
+    "moves": [
+      "Rage Powder",
+      "Spore",
+      "Pollen Puff",
+      "Protect"
+    ],
+    "level": 100,
+    "ivs": {
+      "hp": 31,
+      "atk": 0,
+      "def": 31,
+      "spa": 31,
+      "spd": 31,
+      "spe": 31
+    }
+  }
+}
