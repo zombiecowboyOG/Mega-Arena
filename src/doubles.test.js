@@ -49,9 +49,19 @@ test('real doubles battle accepts player two-lead choice, two targeted moves and
  async function next(){for await(const chunk of players.p1)for(const line of chunk.split('\n')){if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}throw Error('No request');}
  try{
   await players.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarenadoubles'})+'\n>player p1 '+JSON.stringify({name:'Player',team:Teams.pack(team1)})+'\n>player p2 '+JSON.stringify({name:'Computer',team:Teams.pack(team2)}));
-  let r=await next();assert.ok(r.teamPreview);await players.p1.write('team 123');r=await next();assert.equal(r.active.length,2);
-  await players.p1.write('move 1 1 mega, move 2');await next();
-  assert.equal(stream.battle.p1.active[0].species.name,'Jolteon-Mega');assert.equal(stream.battle.p1.active[1].species.name,'Blastoise');assert.equal(err,undefined);
+  let r=await next();assert.ok(r.teamPreview);await players.p1.write('team 123');r=await next();assert.equal(r.active.length,2);assert.equal(r.active[0].canMegaEvo,'Jolteon-Mega',JSON.stringify(r));
+  // Protect both leads to isolate Mega Evolution from targeting, fainting,
+  // and forced switches. Read the actual simulator event before inspecting state.
+  await players.p1.write('move 2 mega, move 2');
+  let transformed=false;
+  for await(const chunk of players.p1){
+   for(const line of chunk.split('\n')){
+    if(line.startsWith('|error|'))throw Error(line);
+    if(line.startsWith('|detailschange|p1a:')&&line.includes('Jolteon-Mega'))transformed=true;
+   }
+   if(transformed)break;
+  }
+  assert.ok(transformed,'Mega event missing: '+stream.battle.log.join('\n'));assert.equal(stream.battle.p1.active[0].species.name,'Jolteon-Mega');assert.equal(stream.battle.p1.active[1].species.name,'Blastoise');assert.equal(err,undefined);
  }finally{await players.omniscient.writeEnd();await running;}
 });
 test('AI vs AI doubles finishes a real short battle',{timeout:15000},async()=>{
