@@ -11,7 +11,7 @@ const customBattleSpriteKeys = new Map([
  ['raticatemega', 'raticate-mega'],
  ['fearowmega', 'fearow-mega'],
 ]);
-const bundledShinyKeys = new Set(['butterfree-mega', 'fearow-mega']);
+const bundledShinyKeys = new Set(['butterfree-mega', 'fearow-mega', 'raticate-mega']);
 export function spriteURL(species,back=false,{fallback=false,shiny=false}={}){
  const raw=speciesOf(species).toLowerCase().trim();
  const key=raw.replace(/[^a-z0-9-]/g,'');

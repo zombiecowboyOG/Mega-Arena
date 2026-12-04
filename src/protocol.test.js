@@ -68,6 +68,9 @@ function checkPNG(file){
 test('Mega Raticate uses distinct bundled front and rear sprites',()=>{
  assert.equal(spriteURL('Raticate-Mega, L100'),'./sprites/raticate-mega.png');
  assert.equal(spriteURL('raticatemega',true),'./sprites/raticate-mega-back.png');
+ assert.equal(spriteURL('Raticate-Mega',false,{shiny:true}),'./sprites/raticate-mega-shiny.png');
+ assert.equal(spriteURL('Raticate-Mega',true,{shiny:true}),'./sprites/raticate-mega-back-shiny.png');
+ assert.notDeepEqual(checkPNG('raticate-mega-shiny'),checkPNG('raticate-mega-back-shiny'));
  assert.match(spriteURL('Raticate'),/gen5\/raticate\.png$/);
  assert.match(spriteURL('Raticate-Mega',true,{fallback:true}),/gen5-back\/raticate\.png$/);
  assert.equal(spriteNeedsMegaMark('Raticate-Mega',true,{fallback:true}),true);
