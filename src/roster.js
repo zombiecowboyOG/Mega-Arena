@@ -401,15 +401,21 @@ export function isOtherGimmickItem(item){
 export function isOtherGimmickMove(move){
  return !!(move.isZ||move.isMax||/^(?:G-Max |Max )/.test(move.name||''));
 }
+// Champions Regulation M-D (2026-12-02): official data newer than the pinned simulator.
+export const officialAbilityUpdates={heatranmega:'Water Compaction',tatsugiricurlymega:'Special Order',tatsugiridroopymega:'Special Order',tatsugiristretchymega:'Special Order'};
 export function releasedMegas(Dex,dex){
  const custom=customMegas.map(m=>({...m,num:dex.species.get(m.name).num,official:false}));
- const official=officialMegas(Dex).map(s=>({num:s.num,base:megaBase(s),name:s.name,stone:s.requiredItem||s.requiredItems?.[0]||s.requiredMove,types:s.types,ability:s.abilities[0],stats:s.baseStats,addedMoves:[],removedMoves:[],source:'Official Mega Evolution',official:true}));
+ const official=officialMegas(Dex).map(s=>dex.species.get(s.id)).map(s=>({num:s.num,base:megaBase(s),name:s.name,stone:s.requiredItem||s.requiredItems?.[0]||s.requiredMove,types:s.types,ability:s.abilities[0],stats:s.baseStats,addedMoves:[],removedMoves:[],source:'Official Mega Evolution',official:true}));
  return [...custom,...official].sort((a,b)=>a.num-b.num||a.name.localeCompare(b.name));
 }
 export function allowedMega(Dex,s){return customMegas.some(m=>id(m.name)===s.id)||officialMegas(Dex).some(m=>m.id===s.id);}
 export function makeMod(Dex){
  const Pokedex={},Items={},Learnsets={};
  const Abilities=makeCustomAbilities(Dex),Moves=makeCustomMoves(Dex);
+ for(const [key,ability] of Object.entries(officialAbilityUpdates)){
+  if(!Dex.species.get(key).exists)throw Error('Missing official Mega: '+key);
+  Pokedex[key]={inherit:true,abilities:{0:ability}};
+ }
  const stoneUsesMap=typeof Dex.items.get('Charizardite X').megaStone==='object';
  for(const [index,m] of customMegas.entries()){
   const base=Dex.species.get(m.base),key=id(m.name);

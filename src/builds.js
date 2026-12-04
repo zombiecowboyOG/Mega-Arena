@@ -101,7 +101,7 @@ export function buildCatalog(Dex,dex){
  const list=[];
  for(const s of normalSpecies(Dex)){const p=createPreset(Dex,dex,s,s);if(p)list.push(p);}
  for(const m of customMegas){const p=createPreset(Dex,dex,Dex.species.get(m.base),dex.species.get(m.name),m.stone);if(p)list.push(p);}
- for(const s of officialMegas(Dex)){const p=createPreset(Dex,dex,Dex.species.get(megaBase(s)),s,s.requiredItem||s.requiredItems?.[0]||'',true);if(p)list.push(p);}
+ for(const upstream of officialMegas(Dex)){const s=dex.species.get(upstream.id);const p=createPreset(Dex,dex,Dex.species.get(megaBase(s)),s,s.requiredItem||s.requiredItems?.[0]||'',true);if(p)list.push(p);}
  return list.sort((a,b)=>a.num-b.num||Number(a.mega)-Number(b.mega)||a.label.localeCompare(b.label));
 }
 export function randomTeam(catalog,size=6,rng=Math.random,selectedMegaId=null){

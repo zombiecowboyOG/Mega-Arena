@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Dex} from '@pkmn/sim';
-import {makeMod,officialMegas,releasedMegas,customMegas,id} from './roster.js';
+import {makeMod,officialMegas,releasedMegas,customMegas,id,officialAbilityUpdates} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
 const ref=JSON.parse(readFileSync(new URL('./official-mega-reference.json',import.meta.url),'utf8'));
 const keys=['hp','atk','def','spa','spd','spe'];
@@ -14,7 +14,8 @@ test('all released official Mega and Primal stats match the ability-enabled refe
  for(const s of official){
   const r=expected.get(s.id);if(!r){mismatches.push({source:'reference',id:s.id,field:'missing'});continue;}
   compare('installed Dex',s.id,'stats',stats(s.baseStats),r.stats);
-  compare('installed Dex',s.id,'ability',s.abilities[0],r.ability);
+  // The pinned upstream Dex predates the December release; audit explicit overrides against the official reference.
+  compare('installed Dex + confirmed updates',s.id,'ability',officialAbilityUpdates[s.id]||s.abilities[0],r.ability);
   const m=dex.species.get(s.id);
   compare('battle engine',s.id,'stats',stats(m.baseStats),r.stats);
   compare('battle engine',s.id,'ability',m.abilities[0],r.ability);

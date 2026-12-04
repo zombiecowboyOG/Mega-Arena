@@ -14,6 +14,8 @@ const descriptions={
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ // Official Champions ability, added locally until the pinned Dex includes it.
+ ...(Dex.abilities.get('Special Order').exists?{}:{specialorder:{name:'Special Order',num:-108,gen:9,desc:'Raises Special Attack by 1 stage when this Pokémon enters battle.',shortDesc:'Raises Special Attack by 1 stage on entry.',flags:{},onStart(pokemon){this.boost({spa:1},pokemon,pokemon);}}}),
  spearhead:{name:'Spearhead',num:-101,desc:descriptions.spearhead,shortDesc:descriptions.spearhead,flags:{},onModifyMove(move){if(spearheadMoves.has(move.id))move.willCrit=true;}},
  dreadpattern:{name:'Dread Pattern',num:-102,desc:descriptions.dreadpattern,shortDesc:descriptions.dreadpattern,flags:{},onStart(pokemon){this.add('-ability',pokemon,'Dread Pattern');for(const foe of pokemon.adjacentFoes())if(!foe.volatiles.substitute)this.boost({atk:-1},foe,pokemon);},onFoeTryBoost(boost,target){if(boost.atk>0){const cap=Math.max(0,-target.boosts.atk);if(boost.atk>cap){boost.atk=cap;this.add('-activate',this.effectState.target,'ability: Dread Pattern');}}}},
  ironcurl:{name:'Iron Curl',num:-103,desc:descriptions.ironcurl,shortDesc:descriptions.ironcurl,flags:{},onAfterMoveSecondarySelf(pokemon,target,move){if(!move.flags?.contact||move.category==='Status'||this.effectState.lastTurn===this.turn)return;this.effectState.lastTurn=this.turn;this.add('-activate',pokemon,'ability: Iron Curl');this.boost({def:1},pokemon,pokemon);}},

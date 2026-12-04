@@ -898,8 +898,9 @@
         "spd": 141,
         "spe": 67
       },
-      "ability": "Flash Fire",
-      "championsVerified": false
+      "ability": "Water Compaction",
+      "championsVerified": true,
+      "abilityReference": "https://www.serebii.net/pokedex-champions/heatran/"
     },
     {
       "id": "darkraimega",
@@ -1332,8 +1333,9 @@
         "spd": 125,
         "spe": 92
       },
-      "ability": "Commander",
-      "championsVerified": false
+      "ability": "Special Order",
+      "championsVerified": true,
+      "abilityReference": "https://www.serebii.net/pokedex-champions/tatsugiri/"
     },
     {
       "id": "tatsugiridroopymega",
@@ -1346,8 +1348,9 @@
         "spd": 125,
         "spe": 92
       },
-      "ability": "Commander",
-      "championsVerified": false
+      "ability": "Special Order",
+      "championsVerified": true,
+      "abilityReference": "https://www.serebii.net/pokedex-champions/tatsugiri/"
     },
     {
       "id": "tatsugiristretchymega",
@@ -1360,8 +1363,9 @@
         "spd": 125,
         "spe": 92
       },
-      "ability": "Commander",
-      "championsVerified": false
+      "ability": "Special Order",
+      "championsVerified": true,
+      "abilityReference": "https://www.serebii.net/pokedex-champions/tatsugiri/"
     },
     {
       "id": "baxcaliburmega",
