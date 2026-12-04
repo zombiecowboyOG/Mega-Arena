@@ -7,7 +7,7 @@ import {validateTeam} from './validation.js';
 const dex=Dex.mod('megaarena',makeMod(Dex));
 test('Approved Alakazam and Machamp presets remain legal and format specific',()=>{
  const s=buildCatalog(Dex,dex),d=doublesCatalog(Dex,dex,s);
- for(const [catalog,key,moves] of [[s,'alakazammega',['Psychic','Shadow Ball','Focus Blast','Recover']],[d,'alakazammega',['Psychic','Shadow Ball','Focus Blast','Protect']],[s,'machampmega',['Close Combat','Knock Off','Ice Punch','Bullet Punch']],[d,'machampmega',['Drain Punch','Knock Off','Bullet Punch','Protect']]]){
+ for(const [catalog,key,moves] of [[s,'alakazammega',['Psychic','Shadow Ball','Focus Blast','Recover']],[d,'alakazammega',['Psychic','Shadow Ball','Focus Blast','Protect']],[s,'machampmega',['Close Combat','Knock Off','Ice Punch','Bullet Punch']],[d,'machampmega',['Close Combat','Knock Off','Bullet Punch','Protect']]]){
   const p=catalog.find(x=>x.id===key);assert.deepEqual(p.set.moves,moves);assert.deepEqual(validateTeam(Dex,dex,[p.set]),[]);
   assert.deepEqual(p.set.evs,key==='alakazammega'?{spa:252,spe:252,spd:4}:{hp:252,atk:252,spd:4});
   assert.equal(p.megaAbility,key==='alakazammega'?'Trace':'Four-Armed');

@@ -64,7 +64,7 @@ export function refinePreset(dex,p,form,pool,format='singles'){
  // League V2 approved Alakazam and Machamp revisions; preserve tested EVs.
  if(p.id==='alakazammega'||p.id==='machampmega'){
   const zam=p.id==='alakazammega',doubles=format==='doubles';
-  const moves=zam?['Psychic','Shadow Ball','Focus Blast',doubles?'Protect':'Recover']:(doubles?['Drain Punch','Knock Off','Bullet Punch','Protect']:['Close Combat','Knock Off','Ice Punch','Bullet Punch']);
+  const moves=zam?['Psychic','Shadow Ball','Focus Blast',doubles?'Protect':'Recover']:(doubles?['Close Combat','Knock Off','Bullet Punch','Protect']:['Close Combat','Knock Off','Ice Punch','Bullet Punch']);
   const nature=zam?'Timid':'Adamant',evs=zam?{spa:252,spe:252,spd:4}:{hp:252,atk:252,spd:4};
   if(!install(moves,{nature,evs},'Approved League V2 Alakazam and Machamp role presets'))throw Error('Illegal approved role preset: '+p.id+' '+format);
   s.ability=zam?'Magic Guard':'Guts';s.ivs={hp:31,atk:zam?0:31,def:31,spa:31,spd:31,spe:31};

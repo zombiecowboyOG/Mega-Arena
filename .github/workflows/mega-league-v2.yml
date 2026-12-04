@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Verify approved Alakazam and Machamp presets and Golem mechanics
+      - name: Verify legal Machamp priority preset before Golem benchmark
         run: node --test src/psychic-fighter-followup.test.js src/poison-followup.test.js src/poison-metrics.test.js src/custom-abilities.test.js src/official-mega-reference.test.js
       - name: Run 100 Singles and 100 Doubles battles
         run: |
