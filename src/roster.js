@@ -380,7 +380,7 @@ export function canonicalForm(Dex,s){
  if(base.id==='tatsugiri'||['Alola','Galar','Hisui','Paldea'].includes(s.forme))return s;
  if(battleFormKey(s)===battleFormKey(base))return base;
  const key=battleFormKey(s);
- const alternatives=(base.otherFormes||[]).map(n=>Dex.species.get(n)).filter(f=>f.exists&&!isMegaForm(f)&&!isPrimalEquivalent(f)&&!isOtherGimmickForm(f)&&!f.battleOnly&&(!f.isNonstandard||f.isNonstandard==='Past')&&!['Alola','Galar','Hisui','Paldea'].includes(f.forme)&&battleFormKey(f)===key).sort((a,b)=>a.id.localeCompare(b.id));
+ const alternatives=(base.otherFormes||[]).map(n=>Dex.species.get(n)).filter(f=>f.exists&&!isMegaForm(f)&&!isPrimalEquivalent(f)&&!isOtherGimmickForm(f)&&!f.battleOnly&&(!f.isNonstandard||f.isNonstandard==='Past')&&!['Alola','Galar','Hisui','Paldea'].includes(f.forme)&&battleFormKey(f)===key);
  return alternatives[0]||s;
 }
 export const isRedundantForm=(Dex,s)=>canonicalForm(Dex,s)?.id!==s?.id;
