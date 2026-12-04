@@ -9,9 +9,9 @@ import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
 import {regions,getRegion,freshProgress,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
-function draft(difficulty='normal'){
+function draft(difficulty='normal',region='kanto'){
  const picks=[];let choices=draftOptions(dex,catalog,picks,()=>.2);
- let p=beginRun(freshProgress(),'kanto',difficulty,choices.map(x=>x.id));
+ let p=beginRun(freshProgress(),region,difficulty,choices.map(x=>x.id));
  for(let i=0;i<6;i++){const choice=choices[0];picks.push(choice);choices=draftOptions(dex,catalog,picks,()=>.2);p=pickPokemon(p,choice.id,choices.map(x=>x.id));}
  const selected=draftMegas(catalog,picks)[0];
  return lockTeam(p,finishDraft(catalog,picks,selected.key),selected.preset.id);
@@ -58,11 +58,23 @@ test('unfinished draft survives reload with its exact offered options and unavai
  const p=beginRun(freshProgress(),'kanto','hard',options);assert.deepEqual(loadProgress(JSON.stringify(p)),p);
  assert.throws(()=>pickPokemon(p,'not-offered',[]),/offered/);
  assert.throws(()=>beginRun(p,'kanto','hard',options),/active/);
- assert.throws(()=>beginRun(freshProgress(),'hoenn','hard',options),/not available/);
+ assert.throws(()=>beginRun(freshProgress(),'unknown-region','hard',options),/not available/);
 });
 test('playback returns the actual simulator outcome to the challenge handler',async()=>{
  let resolve;const done=new Promise(r=>resolve=r);
  const p=createPlayback({present:()=> 'Finished',request:()=>{},wait:async()=>{},onEnd:(message,line)=>resolve([message,line])});
  p.push('|win|Player');
  assert.deepEqual(await done,['Finished','|win|Player']);
+});
+
+test('all regional routes have valid trainers and award separate crests only on completion',()=>{
+ const expected={kanto:13,johto:13,hoenn:14,sinnoh:13,unova:13,kalos:13,alola:16,galar:12,paldea:13};
+ const champions={kanto:'blue',johto:'johto-lance',hoenn:'hoenn-steven',sinnoh:'sinnoh-cynthia',unova:'unova-iris',kalos:'kalos-diantha',alola:'alola-hau',galar:'galar-leon',paldea:'paldea-geeta'};
+ assert.equal(regions.length,9);
+ for(const region of regions){
+  assert.equal(region.trainers.length,expected[region.id]);assert.equal(region.trainers.at(-1),champions[region.id]);assert.equal(new Set(region.trainers).size,region.trainers.length);
+  let p=draft('normal',region.id);const locked=JSON.stringify(p.run.team);
+  for(const key of region.trainers){assert.equal(nextTrainer(p.run),key);const t=getTrainer(key);assert.ok(t,key);assert.deepEqual(validateTeam(Dex,dex,makeTrainerTeam(Dex,dex,catalog,t)),[],key);p=finishBattle(enterBattle(p),'win');}
+  assert.equal(p.run.status,'complete');assert.equal(JSON.stringify(p.run.team),locked);assert.equal(badgesFor(p,p.run.mega)[0].region.id,region.id);
+ }
 });
