@@ -198,11 +198,13 @@ test('Mega Sandslash retains Singles hazard control and uses natural Gyro Ball i
  for(const move of doubles.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Sandslash')).has(idFor(move)),move);
 });
 
-test('Mega Nidoqueen retains Singles hazards and uses single-target Poison STAB in Doubles',()=>{
+test('Mega Nidoqueen uses approved bulky special Singles offense and defensive Doubles support',()=>{
  const singles=byId.get('nidoqueenmega'),doubles=doublesCatalog(Dex,dex,catalog).find(p=>p.id==='nidoqueenmega');
- assert.deepEqual(singles.set.moves,['Earth Power','Sludge Wave','Stealth Rock','Toxic Spikes']);
+ assert.deepEqual(singles.set.moves,['Earth Power','Sludge Wave','Stealth Rock','Ice Beam']);
  assert.deepEqual(doubles.set.moves,['Earth Power','Sludge Bomb','Protect','Helping Hand']);
- for(const move of doubles.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Nidoqueen')).has(idFor(move)),move);
+ assert.equal(singles.set.nature,'Modest');assert.deepEqual(singles.set.evs,{hp:252,spa:252,spd:4});
+ assert.equal(doubles.set.nature,'Bold');assert.deepEqual(doubles.set.evs,{hp:252,def:252,spd:4});
+ for(const p of [singles,doubles])for(const move of p.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Nidoqueen')).has(idFor(move)),move);
  assert.equal(dex.species.get('Nidoqueen-Mega').abilities[0],'Friend Guard');
 });
 
