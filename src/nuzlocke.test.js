@@ -3,12 +3,16 @@ import assert from 'node:assert/strict';
 import {Dex} from '@pkmn/sim';
 import {makeMod,occupiesMegaSlot} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
-import {getTrainer,makeTrainerTeam} from './trainers.js';
+import {getTrainer,makeTrainerTeam,trainers} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
-import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
+import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun as gatedBeginRun,pickPokemon,lockTeam,nextTrainer,enterBattle as gatedEnterBattle,finishBattle,abandonRun,badgesFor,requiredRegionalOpponents,regionalMegaReadiness} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
+// Lifecycle tests model a future fully released roster; actual battle teams still use the real catalog.
+const completeCatalog=trainers.map(t=>({mega:true,id:'testmega-'+t.ace,base:t.ace}));
+const beginRun=(p,r,d,o,rng,format)=>gatedBeginRun(p,r,d,o,rng,format,completeCatalog);
+const enterBattle=p=>gatedEnterBattle(p,completeCatalog);
 let doublePresets;
 function draft(difficulty='normal',region='kanto',rng=()=>0,format='singles'){
  const builds=format==='doubles'?(doublePresets||(doublePresets=doublesCatalog(Dex,dex,catalog))):catalog;
@@ -230,4 +234,29 @@ test('legacy completion recovery preserves aggregate crests without inventing ol
  const loaded=loadProgress(JSON.stringify(p));assert.equal(loaded.hall.length,1);assert.equal(loaded.hall[0].completedAt,null);assert.equal(loaded.hall[0].faints,null);assert.equal(loaded.hall[0].tier,'ultraball');assert.equal(hallSummary(loaded).legacyUnrecorded,3);
  assert.equal(loadProgress(JSON.stringify(loaded)).hall.length,1);
  for(const outcome of ['loss','draw','forfeit','error'])assert.equal(finishBattle(enterBattle(draft()),outcome).hall.length,0);
+});
+
+test('regional readiness covers all possible routes, not just one randomly selected Champion',()=>{
+ const k=requiredRegionalOpponents('kanto'),h=requiredRegionalOpponents('hoenn');
+ for(const key of ['red','red-gsc','red-lgpe','trace-p','trace-e','blue-rematch-charizard'])assert.ok(k.includes(key),key);
+ for(const key of ['hoenn-tate','hoenn-liza','hoenn-tate-liza','hoenn-juan','hoenn-wallace','hoenn-wallace-champion'])assert.ok(h.includes(key),key);
+ const ready=regionalMegaReadiness('kanto',completeCatalog);assert.equal(ready.unlocked,true);assert.equal(ready.ready,ready.total);
+ const missingPikachu=completeCatalog.filter(p=>p.base!=='Pikachu');
+ const locked=regionalMegaReadiness('kanto',missingPikachu);
+ assert.equal(locked.unlocked,false);assert.ok(locked.missing.some(t=>t.key==='red'&&t.ace==='Pikachu'));
+ assert.throws(()=>gatedBeginRun(freshProgress(),'kanto','normal',['a','b','c'],()=>0,'singles',missingPikachu),/locked/);
+ assert.throws(()=>gatedBeginRun(freshProgress(),'kanto','normal',['a','b','c'],()=>0,'doubles',missingPikachu),/locked/);
+ assert.throws(()=>gatedEnterBattle(draft(),missingPikachu),/locked/);
+ assert.equal(gatedEnterBattle(draft(),completeCatalog).run.status,'battle');
+});
+test('current regional locks derive from the playable catalog; missing ace cannot be replaced by a teammate',()=>{
+ for(const region of regions){
+  const status=regionalMegaReadiness(region.id,catalog);
+  assert.equal(status.total,requiredRegionalOpponents(region.id).length);
+  assert.equal(status.ready+status.missing.length,status.total);
+  console.log('REGION_MEGA_READINESS '+JSON.stringify({region:region.id,...status}));
+ }
+ const status=regionalMegaReadiness('kanto',catalog);
+ assert.ok(status.missing.some(t=>t.key==='red'&&t.ace==='Pikachu'));
+ assert.equal(status.unlocked,false);
 });

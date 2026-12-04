@@ -1,7 +1,7 @@
 // A draft-based regional gauntlet. A fresh engine battle restores the exact locked
 // team after every victory (including fainted members). A loss/draw/forfeit ends it.
 import {regionalRoutes} from './regional-trainers.js';
-import {getTrainer} from './trainers.js';
+import {getTrainer,trainerAceMega} from './trainers.js';
 export const regions=[
  {id:'kanto',name:'Kanto',badge:'Kanto League Crest',symbol:'K',trainers:['brock','misty','surge','erika','koga','sabrina','blaine','giovanni','lorelei','bruno','agatha','lance','blue']},
  ...regionalRoutes
@@ -27,6 +27,30 @@ export function createRoute(region,rng=Math.random,format='singles'){
  let route=[...r.trainers.slice(0,-1),champion];
  if(region==='hoenn'&&format==='doubles')route=route.map(key=>key==='hoenn-tate'?'hoenn-tate-liza':key).filter(key=>key!=='hoenn-liza');
  return champion==='hoenn-wallace-champion'?route.map(key=>key==='hoenn-wallace'?'hoenn-juan':key):route;
+}
+// Check the union of all opponents that can occur in either format, including
+// random Champion parties and conditional route substitutions.
+export function requiredRegionalOpponents(region){
+ const r=getRegion(region);if(!r)return [];
+ const pool=championPools[region]||[[r.trainers.at(-1)]],keys=new Set();
+ for(const format of ['singles','doubles'])for(const [i,variants] of pool.entries())for(const [j] of variants.entries()){
+  const rolls=[(i+.5)/pool.length,(j+.5)/variants.length];
+  for(const key of createRoute(region,()=>rolls.shift()??0,format))keys.add(key);
+ }
+ return [...keys];
+}
+export function regionalMegaReadiness(region,catalog){
+ const keys=requiredRegionalOpponents(region);
+ const missing=keys.flatMap(key=>{
+  const trainer=getTrainer(key);
+  return trainer&&trainerAceMega(trainer,catalog||[])!=='none'?[]:[{key,name:trainer?.name||key,ace:trainer?.ace||'Unknown ace'}];
+ });
+ return {unlocked:keys.length>0&&missing.length===0,total:keys.length,ready:keys.length-missing.length,missing};
+}
+export function requireRegionalMegas(region,catalog){
+ const status=regionalMegaReadiness(region,catalog);
+ if(!status.unlocked)throw Error((getRegion(region)?.name||'Region')+' is locked until every opponent has a Mega ace ('+status.ready+'/'+status.total+' ready).');
+ return status;
 }
 export const formatFor=run=>run?.format==='doubles'?'doubles':'singles';
 // Original paired game titles identify each regional crest, independent of
@@ -95,12 +119,13 @@ export function loadProgress(raw){
   return p;
  }catch{return freshProgress();}
 }
-export function beginRun(progress,region,difficulty,options,rng=Math.random,format='singles'){
+export function beginRun(progress,region,difficulty,options,rng=Math.random,format='singles',catalog){
  const r=getRegion(region);
  if(!r?.trainers.length)throw Error('This regional league is not available yet.');
  if(!['singles','doubles'].includes(format))throw Error('Choose Singles or Doubles.');
  if(!['easy','normal','hard'].includes(difficulty))throw Error('Choose a difficulty.');
  if(progress.run&&['draft','ready','battle'].includes(progress.run.status))throw Error('Finish or abandon your active challenge first.');
+ requireRegionalMegas(region,catalog);
  if(options.length!==3||new Set(options).size!==3)throw Error('Draft requires three different choices.');
  return {...progress,run:{id:runID(),startedAt:new Date().toISOString(),region,difficulty,format,faints:0,faintTracking:true,route:createRoute(region,rng,format),status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
 }
@@ -116,8 +141,9 @@ export function lockTeam(progress,team,megaId){
  return {...progress,run:{...r,team:clone(team),mega:megaId,status:'ready'}};
 }
 export function nextTrainer(run){return routeFor(run)[run?.stage]||null;}
-export function enterBattle(progress){
+export function enterBattle(progress,catalog){
  const r=progress.run;if(r?.status!=='ready'||!nextTrainer(r)||!r.team)throw Error('No challenge battle is ready.');
+ requireRegionalMegas(r.region,catalog);
  return {...progress,run:{...r,status:'battle'}};
 }
 export function finishBattle(progress,outcome){
