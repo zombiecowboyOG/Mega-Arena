@@ -1,6 +1,7 @@
 // A draft-based regional gauntlet. A fresh engine battle restores the exact locked
 // team after every victory (including fainted members). A loss/draw/forfeit ends it.
 import {regionalRoutes} from './regional-trainers.js';
+import {getTrainer} from './trainers.js';
 export const regions=[
  {id:'kanto',name:'Kanto',badge:'Kanto League Crest',symbol:'K',trainers:['brock','misty','surge','erika','koga','sabrina','blaine','giovanni','lorelei','bruno','agatha','lance','blue']},
  ...regionalRoutes
@@ -55,11 +56,29 @@ export function recordFaint(progress,line){
 }
 export function routeFor(run){return run?.route||getRegion(run?.region)?.trainers||[];}
 const clone=x=>JSON.parse(JSON.stringify(x));
-export const freshProgress=()=>({version:1,run:null,badges:{}});
+export const freshProgress=()=>({version:1,run:null,badges:{},hall:[]});
+function runID(){return globalThis.crypto?.randomUUID?.()||'run-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
+function hallEntry(r,completedAt){
+ const champion=routeFor(r).at(-1),t=getTrainer(champion);
+ return {id:r.id,region:r.region,format:formatFor(r),difficulty:r.difficulty,mega:r.mega,
+  team:clone(r.team),champion,championName:t?.name||champion,championVersion:t?.version||'',championParty:t?.party?[...t.party]:[],
+  route:[...routeFor(r)],history:clone(r.history||[]),victories:r.stage,faints:r.faintTracking===true?r.faints:null,
+  flawless:r.faintTracking===true&&r.faints===0,tier:potentialBall(r),startedAt:r.startedAt||null,completedAt:completedAt||null};
+}
+export function hallRecords(progress,{region='all',format='all',tier='all',search=''}={}){
+ const query=String(search).trim().toLowerCase();
+ return (progress.hall||[]).filter(r=>(region==='all'||r.region===region)&&(format==='all'||r.format===format)&&(tier==='all'||r.tier===tier)&&(!query||[r.mega,r.championName,r.championVersion,...r.team.map(s=>s.species)].join(' ').toLowerCase().includes(query))).slice().reverse();
+}
+export function hallSummary(progress){
+ const rows=progress.hall||[];
+ const totalClears=Object.values(progress.badges||{}).reduce((sum,records)=>sum+Object.values(records).reduce((n,r)=>n+(r.clears||0),0),0);
+ return {recorded:rows.length,legacyUnrecorded:Math.max(0,totalClears-rows.length),singles:rows.filter(r=>r.format==='singles').length,doubles:rows.filter(r=>r.format==='doubles').length,master:rows.filter(r=>r.tier==='masterball').length,regions:new Set(rows.map(r=>r.region)).size};
+}
 export function loadProgress(raw){
  try{
   const p=JSON.parse(raw);
   if(p?.version!==1||!p.badges||typeof p.badges!=='object')return freshProgress();
+  if(!Array.isArray(p.hall))p.hall=[];
   const r=p.run;
   if(r&&(!getRegion(r.region)?.trainers.length||!['draft','ready','battle','failed','complete'].includes(r.status)||!Array.isArray(r.picks)||!Array.isArray(r.choices)))p.run=null;
   // Older runs keep their original, pre-randomization route.
@@ -68,6 +87,9 @@ export function loadProgress(raw){
   if(p.run&&typeof p.run.faintTracking!=='boolean'){
    const r=p.run;r.faints=0;r.faintTracking=r.status==='draft'||r.status==='ready'&&r.stage===0&&!r.history?.length&&!r.reason;
   }
+  // The one currently retained older completed run can be recovered exactly,
+  // but older aggregate crest totals cannot reconstruct individual teams.
+  if(p.run){p.run.id=p.run.id||runID();if(p.run.status==='complete'&&Array.isArray(p.run.team)&&p.run.team.length===6&&p.run.mega&&p.run.stage===routeFor(p.run).length&&!p.hall.some(h=>h.id===p.run.id))p.hall.push(hallEntry(p.run,p.run.completedAt||null));}
   // No battle resumption is supported. Refreshing during a battle counts as forfeiting.
   if(p.run?.status==='battle'){p.run.status='failed';p.run.reason='Battle interrupted by reload or closing the page.';}
   return p;
@@ -80,7 +102,7 @@ export function beginRun(progress,region,difficulty,options,rng=Math.random,form
  if(!['easy','normal','hard'].includes(difficulty))throw Error('Choose a difficulty.');
  if(progress.run&&['draft','ready','battle'].includes(progress.run.status))throw Error('Finish or abandon your active challenge first.');
  if(options.length!==3||new Set(options).size!==3)throw Error('Draft requires three different choices.');
- return {...progress,run:{region,difficulty,format,faints:0,faintTracking:true,route:createRoute(region,rng,format),status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
+ return {...progress,run:{id:runID(),startedAt:new Date().toISOString(),region,difficulty,format,faints:0,faintTracking:true,route:createRoute(region,rng,format),status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
 }
 export function pickPokemon(progress,pick,nextOptions){
  const r=progress.run;if(r?.status!=='draft'||r.picks.length>=6||!r.choices.includes(pick)||r.picks.includes(pick))throw Error('Choose one of the offered Pokémon.');
@@ -110,6 +132,8 @@ export function finishBattle(progress,outcome){
   const previous=progress.badges[r.mega]||{},old=previous[key];
   const record={difficulty:r.difficulty,flawless:r.faintTracking===true&&r.faints===0,clears:1,earnedAt:new Date().toISOString()};
   next.badges={...progress.badges,[r.mega]:{...previous,[key]:mergeCrestRecords(old,record)}};
+  next.run.id=next.run.id||runID();next.run.completedAt=record.earnedAt;
+  next.hall=[...(progress.hall||[]),hallEntry(next.run,record.earnedAt)];
  }
  return next;
 }
