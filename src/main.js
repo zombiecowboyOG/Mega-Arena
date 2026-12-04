@@ -2,6 +2,7 @@ import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {customMegas,makeMod,id,releasedMegas,checkReleaseSet} from './roster.js';
 import {trainers,getTrainer,trainerMegaOptions,trainerAceMega,makeTrainerTeam} from './trainers.js';
 import {createPartyTracker} from './party.js';
+import {createFieldTracker} from './field.js';
 import {validateTeam,requireValidTeam} from './validation.js';
 import {runPlaytest} from './playtest.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
@@ -16,7 +17,7 @@ const arenaMessage=s=>{$('arena-message').textContent=s||' ';$('arena-message').
 for(const key of ['difficulty','difficulty1','battle-speed']){const el=$(key),saved=localStorageSafe('mega.'+key);if(saved&&Array.from(el.options).some(o=>o.value===saved))el.value=saved;el.onchange=()=>{try{localStorage.setItem('mega.'+key,el.value)}catch{}};}
 function localStorageSafe(key){try{return localStorage.getItem(key)}catch{return null}}
 const sample1=['Jolteon @ Jolteonite','Ability: Volt Absorb','EVs: 4 Def / 252 SpA / 252 Spe','Timid Nature','- Thunderbolt','- Shadow Ball','- Volt Switch','- Protect','','Blastoise @ Leftovers','Ability: Torrent','EVs: 252 HP / 252 Def / 4 SpD','Bold Nature','- Surf','- Ice Beam','- Rapid Spin','- Protect'].join('\n');
-let partyTracker=null,catalog=[],currentTeam=[],dex,battleLog=createBattleLog(),session=null,serial=0;const active={p1:null,p1b:null,p2:null,p2b:null};let doubleCatalogCache=null;
+let partyTracker=null,catalog=[],currentTeam=[],dex,battleLog=createBattleLog(),session=null,serial=0;const field=createFieldTracker({items:{get:name=>dex.items.get(name)}}),active=field.state;let doubleCatalogCache=null;
 function doubleBuilds(){return doubleCatalogCache||(doubleCatalogCache=doublesCatalog(Dex,dex,catalog))}
 function pickerCatalog(){return $('build-format').value==='doubles'?doubleBuilds():catalog}
 function adaptDoubleTeam(team){const presets=doubleBuilds();return team.map(set=>{const source=catalog.find(p=>id(p.set.species)===id(set.species)&&id(p.set.item)===id(set.item)&&(!p.mega||p.set.moves.every(m=>set.moves.some(n=>id(n)===id(m)))));return source?presets.find(p=>p.id===source.id)?.set||set:set})}
@@ -175,18 +176,8 @@ function renderParties(){
 }
 function paint(side){const a=active[side],box=$(side+'health'),img=$(side+'sprite');if(!a){box.textContent=side.startsWith('p1')?'Your Pokémon':'Opponent';img.hidden=true;return}box.replaceChildren();const name=document.createElement('div');name.append(refButton('species',a.species,displaySpecies(a.species)));const h=document.createElement('div');h.className='hp'+(a.hp/a.max<.25?' low':'');const fill=document.createElement('i');fill.style.width=Math.max(0,Math.min(100,100*a.hp/a.max))+'%';h.append(fill);const condition=document.createElement('div');condition.className='condition';condition.textContent=(side.startsWith('p1')?a.hp+' / '+a.max:Math.round(100*a.hp/a.max)+'%')+(a.status?' · '+a.status:'');box.append(name,h,condition);img.hidden=a.hp===0;const url=spriteURL(a.species,side.startsWith('p1'));if(img.getAttribute('src')!==url){img.onerror=()=>{img.hidden=true};img.src=url;img.alt=a.species+' (static sprite)'}}
 function event(line){
- if(partyTracker?.event(line))renderParties();const parts=line.split('|'),[,kind,a,b,c]=parts,side=sideOf(a);
- if(['p1','p2'].includes(side)){
-  const key=side+(activePosition(a)===1?'b':'');
-  if(['switch','drag','replace'].includes(kind)){active[key]={species:speciesOf(b),...parseCondition(c)};paint(key)}
-  else if(active[key]){
-   if(['-damage','-heal','-sethp'].includes(kind)){Object.assign(active[key],parseCondition(b));paint(key);if(kind==='-sethp'&&/^p[12][ab]: /.test(c||'')){const other=sideOf(c)+(activePosition(c)===1?'b':'');if(active[other]){Object.assign(active[other],parseCondition(parts[5]));paint(other)}}}
-   else if(['detailschange','-formechange'].includes(kind)){active[key].species=speciesOf(b);paint(key)}
-   else if(kind==='-mega'){const item=dex.items.get(c);if(item.megaStone)active[key].species=typeof item.megaStone==='string'?item.megaStone:item.megaStone[b]||Object.values(item.megaStone)[0];paint(key)}
-   else if(kind==='faint'){active[key].hp=0;active[key].status='fnt';paint(key)}
-   else if(kind==='-status'||kind==='-curestatus'){active[key].status=kind==='-status'?b:'';paint(key)}
-  }
- }
+ if(partyTracker?.event(line))renderParties();
+ for(const key of field.event(line))paint(key);
  const message=battleLog.format(line);log(message);return message;
 }
 function clearActions(text){$('double-selection').hidden=true;$('double-selection').replaceChildren();$('prompt').textContent=text;$('actions').replaceChildren();$('mega').replaceChildren();$('switches').replaceChildren()}
@@ -324,7 +315,7 @@ async function start(challenge=false){
   const label1=challenge?'Locked draft team':sourceName(key1,watch?'Computer 1':'Your team'),label2=sourceName(key2,watch?'Computer 2':'Random computer');
   $('matchup').textContent=label1+' vs '+label2+(doubles?' · Doubles':' · Singles');$('matchup').hidden=false;
   const token=++serial;partyTracker=createPartyTracker(dex,side1,side2,watch);$('party-p1-title').textContent=label1;$('party-p2-title').textContent=label2;renderParties();$('log').replaceChildren();battleLog=createBattleLog({dex,names:{p1:name1,p2:name2},spectator:watch});
-  for(const key of Object.keys(active)){active[key]=null;paint(key)}$('battle-arena').classList.toggle('is-doubles',doubles);for(const el of document.querySelectorAll('.double-slot'))el.hidden=!doubles;
+  field.reset();for(const key of Object.keys(active))paint(key);$('battle-arena').classList.toggle('is-doubles',doubles);for(const el of document.querySelectorAll('.double-slot'))el.hidden=!doubles;
   const battleStream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battleStream);
   session={streams,challenge,doubles};if(challenge)saveChallenge(enterBattle(challengeProgress));else renderChallenge();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
   clearActions(watch?'Watching AI battle…':'Preparing battle…');setStatus('Battle in progress');$('matchup').scrollIntoView({block:'start',behavior:'instant'});
