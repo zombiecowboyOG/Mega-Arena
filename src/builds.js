@@ -152,7 +152,9 @@ export function doublesCatalog(Dex,dex,catalog){
   const rand=custom?null:randbatsBuild(dex,base,form,pool,{stone,mega:p.mega,preferred:p.set.moves,doubles:true});
   if(rand){
    const nature={physical:'Jolly',special:'Timid',bulkyPhysical:'Adamant',bulkySpecial:'Modest',physicalwall:'Bold',specialwall:'Careful',fastSupport:'Timid'}[rand.role];
-   const set={...p.set,ability:rand.ability,item:rand.item,moves:rand.moves,nature,evs:{...EV[rand.role]}};
+   // Drought halves Hurricane accuracy; preserve reliable Flying STAB for Mega Charizard Y only.
+   const moves=p.id==='charizardmegay'?rand.moves.map(m=>id(m)==='hurricane'?'Air Slash':m):rand.moves;
+   const set={...p.set,ability:rand.ability,item:rand.item,moves,nature,evs:{...EV[rand.role]}};
    delete set.ivs;if(!set.moves.some(m=>moveId(m)==='hiddenpower'))set.ivs={hp:31,atk:set.moves.some(m=>dex.moves.get(m).category==='Physical')?31:0,def:31,spa:31,spd:31,spe:set.moves.some(m=>id(m)==='trickroom')?0:31};
    return refinePreset(dex,{...p,set,role:rand.role,source:rand.source,sourceRole:rand.sourceRole},form,pool,'doubles');
   }
