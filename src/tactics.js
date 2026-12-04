@@ -1,0 +1,109 @@
+// Tactical estimates, not exact damage rolls. Opponent information must be
+// publicly observable or inferred from species base stats and revealed moves.
+import {id} from './roster.js';
+const stage=n=>n>=0?(2+n)/2:2/(2-n);
+const damaging=m=>m?.category==='Physical'||m?.category==='Special';
+const weatherSpeeds={swiftswim:['raindance','primordialsea'],chlorophyll:['sunnyday','desolateland'],sandrush:['sandstorm'],slushrush:['snow','hail']};
+export function speedEstimate(p,ctx={}){
+ let speed=Math.max(1,p?.speed||((p?.baseStats?.spe||80)*2+85))*stage(p?.boosts?.spe||0);
+ const ability=id(p?.ability||'');
+ if(p?.status==='par'&&ability!=='quickfeet')speed*=.5;
+ if(p?.status&&ability==='quickfeet')speed*=1.5;
+ if(weatherSpeeds[ability]?.includes(ctx.weather))speed*=2;
+ if(ability==='surgesurfer'&&ctx.terrain==='electricterrain')speed*=2;
+ if(p?.tailwind)speed*=2;
+ if(id(p?.item||'')==='choicescarf')speed*=1.5;
+ if(id(p?.item||'')==='ironball')speed*=.5;
+ return speed;
+}
+export function movesFirst(self,foe,ctx={},priority=0){
+ const foePriority=ctx.foePriority||0;
+ if(priority!==foePriority)return priority>foePriority;
+ const a=speedEstimate(self,ctx),b=speedEstimate(foe,ctx);
+ return ctx.trickRoom?a<b:a>b;
+}
+const heals=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest','healorder']);
+const setups=new Set(['dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
+const speedControl=new Set(['tailwind','trickroom','icywind','electroweb','bulldoze','glaciate','scaryface','thunderwave','stringshot','quash']);
+const guards=new Set(['protect','detect','spikyshield','kingsshield','banefulbunker','silktrap','burningbulwark','obstruct']);
+export const guardMove=m=>guards.has(m?.id);
+export const spreadMove=m=>['allAdjacent','allAdjacentFoes','all'].includes(m?.target);
+export const allySpread=m=>['allAdjacent','all'].includes(m?.target);
+export const supportMove=m=>['helpinghand','followme','ragepowder','wideguard','quickguard','tailwind','trickroom','decorate','coaching','healpulse','floralhealing'].includes(m?.id);
+export const estimatedFraction=score=>Math.max(0,Math.min(2.5,score*.0035));
+export function tacticalScore(move,baseScore,self,foe,ctx={}){
+ const hp=self.hp??1,targetHP=foe.hp??1,incoming=ctx.incoming??.25,first=movesFirst(self,foe,ctx,move.priority||0),hard=ctx.difficulty==='hard';
+ if(baseScore<=-500)return baseScore;
+ const threatening=incoming>=hp*.88;
+ let value=baseScore;
+ if(damaging(move)){
+  const damage=estimatedFraction(baseScore/(move.accuracy===true?1:Math.max(.3,(move.accuracy||100)/100)));
+  // Value damage actually needed to finish a target, not excess damage.
+  if(damage>=targetHP){value=Math.min(value,targetHP/.0035+45)+ (first?110:threatening?15:65);}
+  else if(!first&&threatening)value*=.62;
+  if(speedControl.has(move.id)&&targetHP>damage&&ctx.speedDisadvantage)value+=hard?40:22;
+  if(move.id==='fakeout'&&ctx.doubles&&ctx.activeTurns<=1&&!foe.protectedLast)value+=60;
+  if(move.id==='knockoff'&&foe.itemKnown&&foe.item==='')value-=12;
+  if(move.id==='facade'&&self.status)value+=30;
+  if(move.recoil&&hp<.25&&damage<targetHP)value-=45;
+  return value;
+ }
+ if(heals.has(move.id)){
+  if(hp>.85)return -90;
+  if(!first&&threatening)return -100;
+  if(incoming>.55&&move.id!=='strengthsap')return baseScore-60;
+  return baseScore+(incoming<.3&&hp<.65?45:0);
+ }
+ if(setups.has(move.id)){
+  if(threatening||incoming>.48||hp<.48)return -85;
+  if(ctx.bestDamage>=targetHP*.95)return -40;
+  const offensive=Math.max(self.boosts?.atk||0,self.boosts?.spa||0),speed=self.boosts?.spe||0;
+  if(offensive>=4||speed>=4)return -40;
+  if(move.id==='shellsmash'&&incoming>.24)return -60;
+  return baseScore+(incoming<.22?65:20)+(ctx.speedDisadvantage&&['dragondance','quiverdance','agility','rockpolish','shellsmash'].includes(move.id)?40:0);
+ }
+ if(speedControl.has(move.id)){
+  if(move.id==='tailwind'&&self.tailwind||move.id==='trickroom'&&ctx.trickRoom&&!ctx.speedDisadvantage)return -120;
+  if(move.id==='trickroom'&&ctx.trickRoom)return ctx.speedDisadvantage?80:-100;
+  return Math.max(baseScore,ctx.speedDisadvantage?(ctx.doubles?120:80):10);
+ }
+ if(guards.has(move.id)){
+  if(ctx.protectLast)return -120;
+  if(!ctx.doubles)return ctx.residualBenefit?60:baseScore;
+  return threatening?100:incoming>.4?55:5;
+ }
+ if(move.id==='wideguard'||move.id==='quickguard')return ctx.doubles&&ctx.revealedSpread?100:0;
+ if(['followme','ragepowder'].includes(move.id))return ctx.doubles&&hp>.6&&ctx.allyThreatened?115:5;
+ if(move.id==='willowisp'&&foe.baseStats?.atk>foe.baseStats?.spa+15&&!foe.status)return baseScore+45;
+ if(['encore','taunt'].includes(move.id)&&foe.lastMoveCategory==='Status')return baseScore+80;
+ if(move.id==='substitute'&&hp>.55&&incoming<.18)return 95;
+ return value;
+}
+// Jointly rank both actions. The callers provide damage estimates and friendly
+// fire estimates; avoid double switches to the same bench slot, or two Megas.
+export function choosePair(left,right,{rng=Math.random,level='hard',foes=[],own=[]}={}){
+ let best=null;
+ for(const a of left)for(const b of right){
+  if(a.switchIndex&&a.switchIndex===b.switchIndex||a.mega&&b.mega)continue;
+  let score=a.score+b.score;
+  if(level!=='easy'){
+   // Protect can make an otherwise dangerous partner spread attack viable.
+   if(a.friendlyFire&&b.protect)score+=a.friendlyFire;
+   if(b.friendlyFire&&a.protect)score+=b.friendlyFire;
+   if(a.target>0&&a.target===b.target&&a.damage&&b.damage){
+    const hp=foes[a.target-1]?.hp??1,total=a.damage+b.damage;
+    if(total>=hp&&Math.max(a.damage,b.damage)<hp)score+=65;
+    else if(Math.max(a.damage,b.damage)>=hp)score-=Math.min(95,Math.min(a.damage,b.damage)*100);
+   }
+   if(a.helping&&b.damage)score+=Math.min(75,b.damage*90);
+   if(b.helping&&a.damage)score+=Math.min(75,a.damage*90);
+   if(a.supportKey&&a.supportKey===b.supportKey)score-=110;
+   if(a.target===b.target&&a.target>0&&a.status&&b.status)score-=70;
+   if(a.protect&&b.protect)score-=65;
+   if(a.switchIndex&&b.switchIndex)score-=35;
+  }
+  score+=rng()*(level==='normal'?15:4);
+  if(!best||score>best.score)best={a,b,score};
+ }
+ return best?[best.a,best.b]:null;
+}
