@@ -4,6 +4,7 @@ import {trainers,getTrainer,trainerMegaOptions,trainerAceMega,makeTrainerTeam} f
 import {createPartyTracker} from './party.js';
 import {createFieldTracker} from './field.js';
 import {createEffectTracker,activeEffects} from './effects.js';
+import {loadLibrary,teamsFor,getTeam,selectTeam,saveNamedTeam,duplicateTeam,deleteTeam,exportLibrary,importLibrary,teamFormatLabel} from './team-library.js';
 const effects=createEffectTracker();
 import {validateTeam,requireValidTeam} from './validation.js';
 import {runPlaytest} from './playtest.js';
@@ -99,13 +100,17 @@ function renderDraftCard(p,onPick){
  card.append(img,title,typeRow(p.types),button('Choose',onPick),details);return card;
 }
 function spectating(){return $('battle-mode').value==='spectate'}
-function sourceName(key,fallback){return getTrainer(key)?.name||fallback}
+function savedSource(key){return key?.startsWith('saved:')?getTeam(teamLibrary,key.slice(6)):null}
+function sourceName(key,fallback){return savedSource(key)?.name||getTrainer(key)?.name||fallback}
 function sourceSelect(el,first){
- el.replaceChildren();
+ const previous=el.value;el.replaceChildren();
  for(const [v,label] of first?[['current','Current team from Teams'],['random','Random team']]:[['random','Random opponent']]){const o=element('option',label);o.value=v;el.append(o)}
+ if(el.id==='side1-source'||el.id==='side2-source'){const group=element('optgroup');group.label='Saved '+teamFormatLabel($('battle-format').value)+' teams';for(const t of teamsFor(teamLibrary,$('battle-format').value)){const o=element('option',t.name);o.value='saved:'+t.id;group.append(o)}if(group.children.length)el.append(group);}
  for(const region of regions){const group=element('optgroup');group.label=region.name;for(const t of trainers.filter(t=>t.region===region.id)){const o=element('option',t.name+' — '+t.role.replace(region.name+' ',''));o.value=t.key;group.append(o)}el.append(group)}
+ if([...el.options].some(o=>o.value===previous))el.value=previous;
 }
 function sourceInfo(key,ai,megaKey){
+ const saved=savedSource(key);if(saved){let sets=[];try{sets=Teams.import(saved.text)||[]}catch{}return teamFormatLabel(saved.format)+' · '+sets.map(x=>x.species).join(', ');}
  const t=getTrainer(key);if(!t)return key==='random'?'Random final-stage Pokémon; one Mega-equivalent slot.':'Your saved or edited team.';
  const selected=ai?trainerAceMega(t,catalog):megaKey;
  const mega=trainerMegaOptions(t,catalog).find(x=>x.key===selected);
@@ -119,14 +124,17 @@ function updateBattleSetup(){
  if(t&&!watch){for(const x of trainerMegaOptions(t,catalog)){const o=element('option',displaySpecies(x.preset.label)+' (slot '+(x.index+1)+')');o.value=x.key;sel.append(o)}if(Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;}
  $('side1-info').textContent=sourceInfo(key,watch,sel.value);$('side2-info').textContent=sourceInfo($('side2-source').value,true);
 }
+function refreshBattleSources(){if(session)return;sourceSelect($('side1-source'),true);sourceSelect($('side2-source'),false);updateBattleSetup();}
 function initBattleSetup(){
  sourceSelect($('side1-source'),true);sourceSelect($('side2-source'),false);
  for(const k of ['battle-mode','side1-source','side2-source','player-mega'])$(k).onchange=updateBattleSetup;
- $('load-trainer').onclick=()=>{try{const t=getTrainer($('side1-source').value);if(!t)return;currentTeam=makeTrainerTeam(Dex,dex,catalog,t,{ai:false,mega:$('player-mega').value});syncTeam();$('side1-source').value='current';updateBattleSetup();document.querySelector('[data-tab="teams"]').click();$('saveinfo').textContent=t.name+"'s team loaded. Edit or save it here."}catch(e){setStatus(e.message)}};
+ $('battle-format').onchange=refreshBattleSources;
+ $('load-trainer').onclick=()=>{try{const t=getTrainer($('side1-source').value);if(!t||!confirmDiscard())return;const format=$('battle-format').value;const builds=format==='doubles'?doubleBuilds():catalog;beginEditor(format,null,t.name);currentTeam=makeTrainerTeam(Dex,dex,builds,t,{ai:false,mega:$('player-mega').value});syncTeam();$('side1-source').value='current';updateBattleSetup();document.querySelector('[data-tab="teams"]').click();$('saveinfo').textContent=t.name+"'s team loaded. Edit or save it here."}catch(e){setStatus(e.message)}};
  updateBattleSetup();
 }
 function lockSetup(locked){for(const k of ['battle-format','difficulty','difficulty1','battle-mode','side1-source','side2-source','player-mega','load-trainer'])$(k).disabled=locked}
 function battleTeam(key,side,watch,size=6,builds=catalog){
+ const saved=savedSource(key);if(saved){if(saved.format!==$('battle-format').value)throw Error('Saved team format does not match this battle.');return Teams.import(saved.text)||[];}
  const t=getTrainer(key);
  if(t)return makeTrainerTeam(Dex,dex,builds,t,{ai:side==='p2'||watch,mega:$('player-mega').value});
  if(key==='current')return Teams.import($('team1').value)||[];
@@ -136,32 +144,103 @@ function chosen(){return pickerCatalog().find(p=>p.id===$('build-choice').value)
 function updatePreview(){const p=chosen(),box=$('build-preview');box.replaceChildren();$('build-add').disabled=!p||currentTeam.length>=6;$('random-with-mega').disabled=!p?.mega;if(!p)return;box.append(compactPokemon(p),element('small',p.source||'Arena build'),describeSet(p.set,p.megaAbility));if(p.mega){const crests=element('div');crests.dataset.megaCrests=p.id;crests.append(crestList(p.id));box.append(crests)}}
 function updatePicker(){const query=id($('build-search').value),filter=$('build-filter').value,sel=$('build-choice'),prev=sel.value;sel.replaceChildren();for(const p of pickerCatalog()){if(filter==='mega'&&!p.mega||filter==='normal'&&p.mega||query&&!id(displaySpecies(p.label)).includes(query)&&!id(p.base).includes(query))continue;const option=element('option',displaySpecies(p.label));option.value=p.id;sel.append(option)}if(Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;else if(sel.options.length)sel.selectedIndex=0;$('build-count').textContent=sel.options.length+' available build'+(sel.options.length===1?'':'s');updatePreview()}
 function syncTeam(){const box=$('team-slots');box.replaceChildren();$('team-count').textContent='Your team ('+currentTeam.length+'/6)';for(let i=0;i<6;i++){const set=currentTeam[i],row=element('article');row.className='team-slot';if(!set){row.classList.add('empty-slot');row.append(element('span','Empty slot '+(i+1)));box.append(row);continue}const preset=catalog.find(p=>id(p.set.species)===id(set.species)&&id(p.set.item)===id(set.item));const h=element('div');h.className='slot-header';const label=preset?.label||set.species;const heading=element('div');heading.className='slot-identity';heading.append(pokemonImage(label),element('strong',displaySpecies(label)));h.append(heading,button('Remove',()=>{currentTeam.splice(i,1);syncTeam()}));const details=element('details');details.className='team-set-details';details.append(element('summary','Moveset & held item'),describeSet(set,preset?.megaAbility));row.append(h,details);box.append(row)}
- $('team1').value=currentTeam.length?Teams.export(currentTeam):'';updatePreview();
+ $('team1').value=currentTeam.length?Teams.export(currentTeam):'';updatePreview();updateEditorStatus();
 }
-function restoreTeam(){const picks=['jolteonmega','blastoise','nidoking','arcanine','clefable','dugtrio'];currentTeam=picks.map(x=>catalog.find(p=>p.id===x)?.set).filter(Boolean).map(s=>({...s,moves:[...s.moves]}));syncTeam()}
-let draftPicks=[],draftChoices=[];
+function restoreTeam(){const picks=['jolteonmega','blastoise','nidoking','arcanine','clefable','dugtrio'];currentTeam=picks.map(x=>pickerCatalog().find(p=>p.id===x)?.set).filter(Boolean).map(s=>({...s,moves:[...s.moves]}));syncTeam()}
+let draftPicks=[],draftChoices=[],draftFormat='singles';
+function draftBuilds(){return draftFormat==='doubles'?doubleBuilds():catalog}
 function renderDraft(){
  draftProgress('draft-progress',draftPicks.length);
  const picks=$('draft-picked'),choices=$('draft-options'),final=$('draft-final'),select=$('draft-mega');picks.replaceChildren();choices.replaceChildren();
  for(const p of draftPicks){const b=refButton('species',p.label,displaySpecies(p.label));picks.append(b)}
  final.hidden=draftPicks.length!==6;
  if(draftPicks.length===6){
-  select.replaceChildren();for(const x of draftMegas(catalog,draftPicks)){const o=element('option',displaySpecies(x.preset.label));o.value=x.key;select.append(o)}
+  select.replaceChildren();for(const x of draftMegas(draftBuilds(),draftPicks)){const o=element('option',displaySpecies(x.preset.label));o.value=x.key;select.append(o)}
   $('draft-status').textContent='Six Pokémon selected. Choose their Mega form.';return;
  }
  $('draft-status').textContent='Round '+(draftPicks.length+1)+' of 6 — select one Pokémon.';
- for(const p of draftChoices){choices.append(renderDraftCard(p,()=>{draftPicks.push(p);draftChoices=draftOptions(dex,catalog,draftPicks);renderDraft()}))}
+ for(const p of draftChoices){choices.append(renderDraftCard(p,()=>{draftPicks.push(p);draftChoices=draftOptions(dex,draftBuilds(),draftPicks);renderDraft()}))}
 
 }
 function initDraft(){
  draftProgress('draft-progress',0);
- $('start-draft').onclick=()=>{draftPicks=[];draftChoices=draftOptions(dex,catalog);renderDraft()};
- $('finish-draft').onclick=()=>{try{const next=finishDraft(catalog,draftPicks,$('draft-mega').value);requireValidTeam(Dex,dex,next);currentTeam=next;syncTeam();$('draft-status').textContent='Drafted team loaded into your team slots.';$('draft-final').hidden=true}catch(e){$('draft-status').textContent=e.message}};
+ $('start-draft').onclick=()=>{draftFormat=$('build-format').value;draftPicks=[];draftChoices=draftOptions(dex,draftBuilds());renderDraft()};
+ $('finish-draft').onclick=()=>{try{if(!confirmDiscard())return;const next=finishDraft(draftBuilds(),draftPicks,$('draft-mega').value);requireValidTeam(Dex,dex,next);beginEditor(draftFormat,null,'Drafted team');currentTeam=next;syncTeam();$('draft-status').textContent='Drafted team loaded into your team slots.';$('draft-final').hidden=true}catch(e){$('draft-status').textContent=e.message}};
 }
-function initBuilder(){catalog=buildCatalog(Dex,dex);let saved;try{saved=Teams.import(storageGet('mega.team1',''))}catch{}if(saved?.length&&saved.length<=6){currentTeam=saved;syncTeam();const problems=validateTeam(Dex,dex,saved);if(problems.length)$('saveinfo').textContent='Saved team needs updating: '+problems.join(' ')}else restoreTeam();$('build-search').oninput=updatePicker;$('build-filter').onchange=updatePicker;$('build-format').onchange=updatePicker;$('build-choice').onchange=updatePreview;$('build-add').onclick=()=>{const p=chosen();if(!p||currentTeam.length>=6)return;const next=[...currentTeam,{...p.set,moves:[...p.set.moves]}];const problems=validateTeam(Dex,dex,next);if(problems.length){$('saveinfo').textContent=problems.join(' ');return}currentTeam=next;syncTeam()};$('random-with-mega').onclick=()=>{const p=chosen();if(!p?.mega)return;try{currentTeam=complementaryTeam(dex,pickerCatalog(),p.id);syncTeam();$('saveinfo').textContent='Complementary team generated around '+displaySpecies(p.label)+'.'}catch(e){$('saveinfo').textContent=e.message}};$('clear-team').onclick=()=>{currentTeam=[];syncTeam()};$('save').onclick=()=>{try{parseTeam($('team1').value);localStorage.setItem('mega.team1',$('team1').value);$('saveinfo').textContent='Team saved in this browser.'}catch(e){$('saveinfo').textContent=e.message||'Browser storage unavailable.'}};$('reset').onclick=()=>{restoreTeam();$('saveinfo').textContent='Sample team restored.'};$('apply-text').onclick=()=>{try{const raw=$('team1').value;parseTeam(raw);currentTeam=Teams.import(raw);syncTeam();$('saveinfo').textContent='Imported team applied.'}catch(e){$('saveinfo').textContent=e.message}};updatePicker()}
+let teamLibrary=loadLibrary(localStorageSafe('mega.teams.v1'),localStorageSafe('mega.team1')||''),editorId=null,editorFormat='singles',editorBaseline={name:'',text:''};
+function persistLibrary(){
+ try{localStorage.setItem('mega.teams.v1',JSON.stringify(teamLibrary));return true}catch(e){$('saveinfo').textContent='Browser storage is unavailable. Export your team collection to keep a backup.';return false;}
+}
+function updateEditorStatus(){
+ const dirty=$('team-name').value!==editorBaseline.name||$('team1').value.trim()!==editorBaseline.text.trim();
+ $('team-editor-status').textContent=dirty?'Unsaved changes':editorId?'Saved team':'New team';
+ $('duplicate-team').disabled=!editorId;$('delete-team').disabled=!editorId;
+ return dirty;
+}
+function confirmDiscard(){return !updateEditorStatus()||confirm('Discard unsaved changes to this team?');}
+function renderTeamCollection(){
+ const select=$('saved-team');select.replaceChildren();const blank=element('option','New unsaved team');blank.value='';select.append(blank);
+ for(const t of teamsFor(teamLibrary,editorFormat)){let count=0;try{count=(Teams.import(t.text)||[]).length}catch{}const o=element('option',t.name+' ('+count+'/6)');o.value=t.id;select.append(o);}
+ select.value=editorId||'';$('team-collection-count').textContent=teamsFor(teamLibrary,editorFormat).length+' saved '+teamFormatLabel(editorFormat)+' team(s)';
+ updateEditorStatus();
+}
+function beginEditor(format,teamId=null,name='Untitled team'){
+ editorFormat=format;editorId=teamId;teamLibrary=selectTeam(teamLibrary,format,teamId);$('build-format').value=format;
+ const saved=getTeam(teamLibrary,teamId);$('team-name').value=saved?.name||name;
+ currentTeam=[];if(saved)try{currentTeam=Teams.import(saved.text)||[]}catch{}
+ syncTeam();
+ // Keep the original text of a migrated/imported team intact even if it
+ // currently fails validation; it remains available for editing or export.
+ if(saved)$('team1').value=saved.text;
+ editorBaseline={name:$('team-name').value,text:$('team1').value};
+ renderTeamCollection();persistLibrary();updatePicker();
+}
+function validateEditor(){
+ const raw=$('team1').value,sets=Teams.import(raw)||[];
+ requireValidTeam(Dex,dex,sets);
+ if(editorFormat==='doubles'&&sets.length<2)throw Error('Doubles needs at least two Pokémon.');
+ return sets;
+}
+function saveEditor(asNew=false){
+ try{
+  const sets=validateEditor(),name=$('team-name').value;
+  teamLibrary=saveNamedTeam(teamLibrary,{id:asNew?null:editorId,name,format:editorFormat,text:Teams.export(sets)});
+  editorId=teamLibrary.selected[editorFormat];const saved=getTeam(teamLibrary,editorId);
+  currentTeam=sets;$('team-name').value=saved.name;syncTeam();editorBaseline={name:saved.name,text:$('team1').value};
+  renderTeamCollection();const ok=persistLibrary();refreshBattleSources();
+  if(ok)$('saveinfo').textContent=saved.name+' saved in this browser.';
+ }catch(e){$('saveinfo').textContent=e.message}
+}
+function downloadText(name,text,type='text/plain'){
+ const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function initBuilder(){
+ catalog=buildCatalog(Dex,dex);
+ const format=teamLibrary.format,initial=getTeam(teamLibrary,teamLibrary.selected[format]);
+ beginEditor(format,initial?.format===format?initial.id:null);
+ if(!initial&&teamLibrary.teams.length===0){restoreTeam();editorBaseline={name:$('team-name').value,text:$('team1').value};updateEditorStatus();}
+ if(initial){const problems=validateTeam(Dex,dex,currentTeam);if(problems.length)$('saveinfo').textContent='Saved team needs updating: '+problems.join(' ');}
+ $('saved-team').onchange=()=>{const wanted=$('saved-team').value;if(!confirmDiscard()){$('saved-team').value=editorId||'';return;}beginEditor(editorFormat,wanted||null);};
+ $('new-team').onclick=()=>{if(confirmDiscard())beginEditor(editorFormat);};
+ $('team-name').oninput=updateEditorStatus;$('team1').oninput=updateEditorStatus;
+ $('build-format').onchange=()=>{const wanted=$('build-format').value;if(!confirmDiscard()){$('build-format').value=editorFormat;return;}const saved=getTeam(teamLibrary,teamLibrary.selected[wanted]);beginEditor(wanted,saved?.format===wanted?saved.id:null);};
+ $('build-search').oninput=updatePicker;$('build-filter').onchange=updatePicker;$('build-choice').onchange=updatePreview;
+ $('build-add').onclick=()=>{const p=chosen();if(!p||currentTeam.length>=6)return;const next=[...currentTeam,{...p.set,moves:[...p.set.moves]}];const problems=validateTeam(Dex,dex,next);if(problems.length){$('saveinfo').textContent=problems.join(' ');return;}currentTeam=next;syncTeam();};
+ $('random-with-mega').onclick=()=>{const p=chosen();if(!p?.mega)return;try{if(!confirmDiscard())return;beginEditor(editorFormat,null,displaySpecies(p.label)+' team');currentTeam=complementaryTeam(dex,pickerCatalog(),p.id);syncTeam();$('saveinfo').textContent='Complementary team generated. Save it under a name.';}catch(e){$('saveinfo').textContent=e.message}};
+ $('clear-team').onclick=()=>{if(currentTeam.length&&!confirm('Clear the current editor? Saved copies are unchanged until you save.'))return;currentTeam=[];syncTeam();};
+ $('save').onclick=()=>saveEditor(false);$('save-as-team').onclick=()=>saveEditor(true);
+ $('duplicate-team').onclick=()=>{if(!editorId||!confirmDiscard())return;try{teamLibrary=duplicateTeam(teamLibrary,editorId);beginEditor(editorFormat,teamLibrary.selected[editorFormat]);refreshBattleSources();}catch(e){$('saveinfo').textContent=e.message}};
+ $('delete-team').onclick=()=>{if(!editorId||!confirm('Delete this saved team? This also discards its unsaved edits.'))return;teamLibrary=deleteTeam(teamLibrary,editorId);beginEditor(editorFormat);refreshBattleSources();};
+ $('reset').onclick=()=>{if(!confirmDiscard())return;beginEditor(editorFormat,null,'Sample team');restoreTeam();$('saveinfo').textContent='Sample team restored.';};
+ $('apply-text').onclick=()=>{try{currentTeam=validateEditor();syncTeam();$('saveinfo').textContent='Imported team applied. Save it under a name.'}catch(e){$('saveinfo').textContent=e.message}};
+ $('export-team').onclick=()=>{const raw=$('team1').value;if(raw.trim())downloadText(($('team-name').value.trim().replace(/[^a-z0-9_-]+/gi,'-')||'team')+'.txt',raw);};
+ $('export-library').onclick=()=>downloadText('mega-arena-teams.json',exportLibrary(teamLibrary),'application/json');
+ $('import-library').onchange=async()=>{const input=$('import-library'),file=input.files?.[0];if(!file)return;try{teamLibrary=importLibrary(teamLibrary,await file.text());renderTeamCollection();const ok=persistLibrary();refreshBattleSources();if(ok)$('saveinfo').textContent='Team collection merged. Existing teams preserved.';}catch(e){$('saveinfo').textContent=e.message}finally{input.value='';}};
+ updatePicker();
+}
 function openTab(key){for(const tab of document.querySelectorAll('[data-tab]')){const selected=tab.dataset.tab===key;tab.classList.toggle('selected',selected);if(selected)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=!selected}window.scrollTo({top:0,behavior:'instant'})}
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>openTab(b.dataset.tab);
-$('team-to-battle').onclick=()=>{if(!session){$('battle-format').value=$('build-format').value;$('battle-mode').value='human';$('side1-source').value='current';updateBattleSetup()}openTab('battle')};
+$('team-to-battle').onclick=()=>{if(!session){$('battle-format').value=$('build-format').value;$('battle-mode').value='human';refreshBattleSources();$('side1-source').value='current';updateBattleSetup()}openTab('battle')};
 function renderParties(){
  if(!partyTracker)return;
  for(const side of ['p1','p2']){
@@ -376,7 +455,7 @@ function initChallenge(){
  $('challenge-return').onclick=()=>document.querySelector('[data-tab="nuzlocke"]').click();
  saveChallenge(challengeProgress);
 }
-function finish(message,outcome='error'){const challenge=session?.challenge;serial++;session=null;lockSetup(false);arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge()}
+function finish(message,outcome='error'){const challenge=session?.challenge;serial++;session=null;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge()}
 async function start(challenge=false){
  if(session)return;
  try{
