@@ -1,6 +1,6 @@
 import {RandomPlayerAI} from '@pkmn/sim';
 import {id} from './roster.js';
-import {speedEstimate,movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMove,allySpread,supportMove} from './tactics.js';
+import {movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMove,allySpread} from './tactics.js';
 import {alivePokemon,availableSwitches,megaSuffix,moveTargets,moveChoice,switchChoices} from './doubles.js';
 const recovery=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest']);
 const setup=new Set(['dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
@@ -138,7 +138,7 @@ export class ArenaAI extends RandomPlayerAI {
  contextFor(form,p,self,foes,battle,ownSide,foeSide,mega,party,doubles=false){
   const ctx={difficulty:this.difficulty,ability:mega?form.abilities?.[0]:p.ability,status:self?.status||String(p.condition||'').split(' ')[1],charged:!!self?.volatiles?.charge,weather:battle?.field?.weather,terrain:battle?.field?.terrain,trickRoom:!!battle?.field?.pseudoWeather?.trickroom,grounded:!form.types.includes('Flying')&&id(mega?form.abilities?.[0]:p.ability)!=='levitate',hp:hpFraction(p),boosts:self?.boosts||{},activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,hasBench:availableSwitches(party).length>0,foeRemaining:battle?.[foeSide]?.pokemonLeft||1,foeConditions:battle?.[foeSide]?.sideConditions||{},ownConditions:battle?.[ownSide]?.sideConditions||{},doubles};
   const me={baseStats:form.baseStats,speed:mega?undefined:p.stats?.spe,boosts:ctx.boosts,ability:ctx.ability,status:ctx.status,item:p.item,hp:ctx.hp,tailwind:!!ctx.ownConditions.tailwind};
-  ctx.self=me;ctx.speedDisadvantage=foes.some(f=>!movesFirst(me,f,ctx));ctx.revealedSpread=foes.some(f=>f.moves.some(spreadMove));ctx.incoming=foes.reduce((sum,f)=>sum+this.incoming(form,p,f,ctx),0)*(doubles?.65:1);
+  ctx.self=me;ctx.speedDisadvantage=foes.some(f=>!movesFirst(me,f,ctx));ctx.revealedSpread=foes.some(f=>f.moves.some(spreadMove));ctx.incoming=foes.reduce((sum,f)=>sum+this.incoming(form,p,f,ctx),0)*(doubles ? .65 : 1);
   ctx.residualBenefit=foes.some(f=>['tox','brn','psn'].includes(f.status))&&ctx.incoming>.15;
   return ctx;
  }
@@ -147,7 +147,7 @@ export class ArenaAI extends RandomPlayerAI {
   const ctx=this.contextFor(form,p,null,foes,battle,ownSide,foeSide,false,party,foes.length>1);
   const best=Math.max(0,...(p.moves||[]).map(n=>this.arenaDex.moves.get(n)).filter(damageCategory).flatMap(m=>foes.map(f=>offense(this.arenaDex,m,form,f,ctx))));
   const rocks=ctx.ownConditions.stealthrock?effectiveness(this.arenaDex,{type:'Rock'},form.types)*.125:0;
-  const spikes=ctx.ownConditions.spikes&&ctx.grounded?.125:0;
+  const spikes=ctx.ownConditions.spikes&&ctx.grounded ? .125 : 0;
   const entry=id(p.item)==='heavydutyboots'||id(p.ability)==='magicguard'?0:rocks+spikes;
   if(ctx.hp<=entry)return -900;
   return Math.min(240,best)*.45+ctx.hp*65-ctx.incoming*125-entry*150+(ctx.speedDisadvantage?-18:18);
@@ -186,7 +186,7 @@ export class ArenaAI extends RandomPlayerAI {
     }else{
      let value=visible.length?Math.max(...visible.map(score)):0,damage=0,harm=0;
      if(damageCategory(m)&&spreadMove(m)){
-      const factor=visible.length+(ally&&allySpread(m)?1:0)>1?.75:1;
+      const factor=visible.length+(ally&&allySpread(m)?1:0)>1 ? .75 : 1;
       damage=visible.reduce((sum,v)=>sum+estimatedFraction(offense(dex,m,form,v,ctx))*factor,0);
       value=visible.reduce((sum,v)=>sum+Math.max(0,score(v)),0)*factor;
       if(ally&&allySpread(m)){harm=offense(dex,m,form,{types:ally.types,baseStats:ally.baseStats,ability:allyP.ability,hp:hpFraction(allyP)},ctx)*1.35;value-=harm;}
