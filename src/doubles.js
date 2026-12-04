@@ -12,6 +12,18 @@ export function moveTargets(target,position,own,foes){
  if(target==='adjacentAllyOrSelf')return ally;
  return null;
 }
+// The request's target is authoritative. A locked move (Meteor Beam,
+// Fly, Outrage, recharge, etc.) intentionally has no target field.
+// Supplying the ordinary Dex target here creates an invalid choice.
+export function requestedTargets(slot,position,own,foes){
+ const target=slot?.target,targets=moveTargets(target,position,own,foes);
+ if(targets===null||targets.length)return targets;
+ // A required positional target may be empty or fainted. The engine will
+ // decide whether the attack retargets or fails; zero is not a legal choice.
+ const loc=target==='adjacentAlly'?-(position^1)-1:target==='adjacentAllyOrSelf'?-(position+1):1;
+ const side=loc<0?'ally':'foe',index=Math.abs(loc)-1;
+ return [{loc,position:index,side,p:(loc<0?own:foes)[index]||null,empty:true}];
+}
 export function moveChoice(index,target,suffix=''){return 'move '+index+(target?' '+target:'')+suffix;}
 export function leadChoice(picks,partyLength){return 'team '+[...picks,...Array.from({length:partyLength},(_,i)=>i+1).filter(i=>!picks.includes(i))].join('');}
 export function switchChoices(force,party,choose=(xs)=>xs[0]){
