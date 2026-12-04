@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        focus: [venusaurmega, charizardmegax, charizardmegay, blastoisemega]
+        focus: [butterfreemega, beedrillmega, pidgeotmega]
     runs-on: ubuntu-latest
     env:
       MEGA_LEAGUE_FOCUS: ${{ matrix.focus }}
@@ -60,6 +60,25 @@ jobs:
           pattern: league-v2-*
           merge-multiple: true
           path: reports
+      - name: Compare Butterfree with the six tested official Megas
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const official=['venusaurmega','charizardmegax','charizardmegay','blastoisemega','beedrillmega','pidgeotmega'];
+          const load=id=>JSON.parse(readFileSync('reports/league-v2-'+id+'.json','utf8'));
+          const butterfree=load('butterfreemega');
+          const controls=official.map(load);
+          const metrics=r=>({winRate:r.winRate,wins:r.wins,losses:r.losses,draws:r.draws,limited:r.limited,games:r.games,leadRate:r.focusLed/r.games*100,participationRate:r.participated/r.games*100,transformationRate:r.transformed/r.games*100,survivalAfterEvolution:r.transformedCompleted?r.survived/r.transformedCompleted*100:null,averageDamage:r.averageDamage,averageTurns:r.averageTurns});
+          const formats=['singles','doubles'].map(format=>{
+            const custom=metrics(butterfree.results.find(r=>r.format===format));
+            const official=controls.map(c=>({focus:c.focus,...metrics(c.results.find(r=>r.format===format))}));
+            const rates=official.map(r=>r.winRate),mean=rates.reduce((a,b)=>a+b,0)/rates.length,min=Math.min(...rates),max=Math.max(...rates);
+            return {format,custom,official,officialWinRate:{mean,min,max},differenceFromMean:custom.winRate-mean,withinOfficialRange:custom.winRate>=min&&custom.winRate<=max};
+          });
+          const comparison={benchmark:'league-v2',focus:'butterfreemega',scope:'Six official Mega Evolutions benchmarked through National Pokédex #018; not the entire official roster',method:'Same fixed 20-opponent panel, 100 games per format, seeded complementary six-member teams, Hard vs Hard with strategic leads. Observed official ranges are descriptive, not statistical equivalence tests.',formats,withinOfficialRangeBothFormats:formats.every(r=>r.withinOfficialRange)};
+          writeFileSync('reports/league-v2-butterfree-comparison.json',JSON.stringify(comparison,null,2)+'\n');
+          console.log(JSON.stringify(comparison,null,2));
+          JS
       - name: Save versioned reports
         run: |
           git config user.name 'github-actions[bot]'
