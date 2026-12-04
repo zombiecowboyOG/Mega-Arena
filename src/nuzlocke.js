@@ -1,8 +1,9 @@
 // A draft-based regional gauntlet. A fresh engine battle restores the exact locked
 // team after every victory (including fainted members). A loss/draw/forfeit ends it.
+import {regionalRoutes} from './regional-trainers.js';
 export const regions=[
  {id:'kanto',name:'Kanto',badge:'Kanto League Crest',symbol:'K',trainers:['brock','misty','surge','erika','koga','sabrina','blaine','giovanni','lorelei','bruno','agatha','lance','blue']},
- ...[['johto','Johto'],['hoenn','Hoenn'],['sinnoh','Sinnoh'],['unova','Unova'],['kalos','Kalos'],['alola','Alola'],['galar','Galar'],['paldea','Paldea']].map(([id,name])=>({id,name,badge:name+' League Crest',symbol:name.slice(0,2),trainers:[]}))
+ ...regionalRoutes
 ];
 export const getRegion=id=>regions.find(r=>r.id===id);
 const clone=x=>JSON.parse(JSON.stringify(x));
