@@ -84,8 +84,7 @@ const entries=[
   ],
   11,
   [
-   "Body Press",
-   "Iron Head"
+   "Body Press"
   ]
  ],
  [

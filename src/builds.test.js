@@ -190,9 +190,10 @@ test('Mega Arbok retains Dread Pattern and uses legal format-specific Glare pres
  }
 });
 
-test('Mega Sandslash retains Singles hazard control and uses Iron Head in Doubles',()=>{
+test('Mega Sandslash retains Singles hazard control and uses natural Gyro Ball in Doubles',()=>{
  const singles=byId.get('sandslashmega'),doubles=doublesCatalog(Dex,dex,catalog).find(p=>p.id==='sandslashmega');
  assert.deepEqual(singles.set.moves,['Earthquake','Body Press','Rapid Spin','Stealth Rock']);
- assert.deepEqual(doubles.set.moves,['Earthquake','Body Press','Iron Head','Protect']);
+ assert.deepEqual(doubles.set.moves,['Earthquake','Body Press','Gyro Ball','Protect']);
+ assert.equal(singles.set.nature,'Impish');assert.equal(doubles.set.nature,'Relaxed');assert.equal(doubles.set.ivs.spe,0);
  for(const move of doubles.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Sandslash')).has(idFor(move)),move);
 });
