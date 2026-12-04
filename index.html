@@ -21,7 +21,7 @@
 <h1>Mega Arena</h1>
 </div>
 </div>
-<span class="tag">v0.18</span>
+<span class="tag">v0.19</span>
 </header>
 <main>
 <nav aria-label="Main navigation">
@@ -296,6 +296,7 @@
 </div>
 </div>
 <div class="panel playtest-form">
+<label>Battle format<select id="test-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
 <label>Mega to test<select id="test-mega">
 </select>
 </label>
@@ -333,7 +334,7 @@
 <div id="test-results">
 </div>
 </div>
-<p class="builder-help">Keep this page open while testing. Battles stop at 150 turns if unresolved; these are reported separately. Direct damage is measured in opponent maximum-HP percentage points after Mega Evolution. Ability counts reflect explicit activation messages only.</p>
+<p class="builder-help">Keep this page open while testing. Battles stop at 150 turns if unresolved; these are reported separately. Direct damage is measured in opponent maximum-HP percentage points dealt by the tested Mega after transformation; spread damage counts both opposing targets. Ability counts reflect explicit activation messages only.</p>
 </section>
 <section id="nuzlocke" class="page" hidden>
 <div class="page-heading">
@@ -344,6 +345,7 @@
 </div>
 </div>
 <div class="panel challenge-setup">
+<label>Battle format<select id="challenge-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
 <label>Region<select id="challenge-region">
 </select>
 </label>
@@ -389,11 +391,11 @@
 </div>
 <div class="panel">
 <h3>Earned regional crests</h3>
-<p>One distinct crest per region, recorded on the exact Mega form that completed the league. Best difficulty and repeat clears are saved in this browser.</p>
+<p>Separate Singles and Doubles crests for each region, recorded on the exact Mega form that completed the league. Best difficulty and repeat clears are saved in this browser.</p>
 <div id="challenge-badges">
 </div>
 </div>
-<p class="builder-help">All nine regional routes are available. Alola uses trials and kahunas; Galar uses the Champion Cup. Hoenn includes Tate and Liza as separate singles opponents. Kanto, Hoenn, Unova and Alola have randomized Champions; Juan replaces Gym Leader Wallace when Wallace is Champion. Alternate game-version trainers are available in ordinary battles. Progress is saved between battles. Refreshing or closing the page during an unfinished battle counts as a forfeit.</p>
+<p class="builder-help">All nine regional routes are available. Alola uses trials and kahunas; Galar uses the Champion Cup. Hoenn includes Tate and Liza as separate singles opponents and one joint doubles battle. Kanto, Hoenn, Unova and Alola have randomized Champions; Juan replaces Gym Leader Wallace when Wallace is Champion. Alternate game-version trainers are available in ordinary battles. Progress is saved between battles. Refreshing or closing the page during an unfinished battle counts as a forfeit.</p>
 </section>
 </main>
 <dialog id="reference-dialog" aria-labelledby="reference-title">
