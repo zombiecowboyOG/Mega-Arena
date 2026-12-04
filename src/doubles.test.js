@@ -5,7 +5,7 @@ import {makeMod} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
 import {validateTeam} from './validation.js';
 import {ArenaAI} from './arena-ai.js';
-import {moveTargets,moveChoice,leadChoice,switchChoices} from './doubles.js';
+import {moveTargets,requestedTargets,moveChoice,leadChoice,switchChoices} from './doubles.js';
 import {createPartyTracker} from './party.js';
 import {createBattleLog} from './protocol.js';
 const dex=Dex.mod('megaarena',makeMod(Dex));
@@ -73,4 +73,40 @@ test('AI vs AI doubles finishes a real short battle',{timeout:15000},async()=>{
   await players.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarenadoubles'})+'\n>player p1 '+JSON.stringify({name:'One',team:Teams.pack(team1.slice(0,2))})+'\n>player p2 '+JSON.stringify({name:'Two',team:Teams.pack(team2.slice(0,2))}));
   await Promise.race([read,...runs.map(p=>p.then(()=>{if(!outcome)throw Error('AI stream ended early')}))]);assert.ok(outcome);
  }finally{await players.omniscient.writeEnd();await Promise.allSettled(runs);}
+});
+
+test('locked moves use the request target field, not their usual Dex target',()=>{
+ const own=[{condition:'100/100'},{condition:'100/100'}],foes=[{hp:100},{hp:100}];
+ assert.equal(dex.moves.get('Meteor Beam').target,'normal');
+ for(const id of ['meteorbeam','solarbeam','fly','outrage','recharge']){
+  assert.equal(requestedTargets({id,move:id},0,own,foes),null);
+ }
+ assert.deepEqual(requestedTargets({id:'meteorbeam',target:'normal'},0,own,foes).map(t=>t.loc),[1,2,-2]);
+ assert.equal(requestedTargets({id:'helpinghand',target:'adjacentAlly'},0,[own[0],{condition:'0 fnt'}],foes)[0].loc,-2);
+ assert.equal(requestedTargets({id:'curse',target:'self'},0,own,foes),null);
+});
+test('headless doubles resolves both turns of Meteor Beam without choosing a new target',{timeout:15000},async()=>{
+ const stream=new BattleStreams.BattleStream({},dex),players=BattleStreams.getPlayerStreams(stream);
+ const one=[set('Glimmora','Leftovers','Toxic Debris',['Meteor Beam']),set('Shuckle','Leftovers','Sturdy',['Protect'])];
+ const two=[set('Blissey','Leftovers','Natural Cure',['Soft-Boiled']),set('Snorlax','Leftovers','Thick Fat',['Protect'])];
+ const ai=new ArenaAI(players.p1,dex,stream,{difficulty:'hard',rng:()=>.1});
+ let charged=false,executed=false;const choices=[];
+ const original=ai.choose.bind(ai);ai.choose=choice=>{choices.push(choice);return original(choice);};
+ const running=ai.start();
+ const next=async()=>{for await(const chunk of players.p2){
+  for(const line of chunk.split('\n')){
+   if(line.startsWith('|error|'))throw Error(line);
+   if(line.includes('|-prepare|p1a: Glimmora|Meteor Beam'))charged=true;
+   if(charged&&line.startsWith('|move|p1a: Glimmora|Meteor Beam')&&!line.includes('[still]'))executed=true;
+   if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}
+  }
+ }throw Error('No request');};
+ try{
+  await players.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarenadoubles'})+'\n>player p1 '+JSON.stringify({name:'AI',team:Teams.pack(one)})+'\n>player p2 '+JSON.stringify({name:'Player',team:Teams.pack(two)}));
+  await next();await players.p2.write('team 12');await next();
+  await players.p2.write('move 1, move 1');await Promise.race([next(),running.then(()=>{throw Error('AI ended early')})]);
+  assert.ok(charged);
+  await players.p2.write('move 1, move 1');await Promise.race([next(),running.then(()=>{throw Error('AI ended early')})]);
+  assert.ok(executed,'Meteor Beam did not execute');assert.match(choices[1],/^move 1 [12],/);assert.match(choices[2],/^move 1,/);
+ }finally{await players.omniscient.writeEnd();await Promise.allSettled([running]);}
 });
