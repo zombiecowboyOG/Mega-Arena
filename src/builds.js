@@ -151,6 +151,10 @@ export function doublesCatalog(Dex,dex,catalog){
    const indices=set.moves.map((m,i)=>({i,m:dex.moves.get(m)})).filter(x=>id(x.m.name)!==id(form.requiredMove||'')).sort((a,b)=>(priorities.includes(b.m.id)?2:b.m.category==='Status'?1:0)-(priorities.includes(a.m.id)?2:a.m.category==='Status'?1:0)||a.m.basePower-b.m.basePower);
    for(const {i} of indices){const moves=set.moves.map((m,j)=>j===i?'Protect':m);if(moves.some(m=>dex.moves.get(m).category!=='Status')&&coherentMoves(dex,moves,ability,set.item,formTypes)){set.moves=moves;break;}}
   }
+  // Explicit approved doubles sets retain signature utility rather than
+  // letting automatic Protect insertion remove Spore or Fake Out.
+  if(p.id==='parasectmega')set.moves=['Spore','Poltergeist','Strength Sap','Protect'];
+  if(p.id==='persianmega')set.moves=['Double-Edge','Knock Off','Fake Out','Protect'];
   return refinePreset(dex,{...p,set,source:'Arena doubles adaptation · '+p.source},form,pool,'doubles');
  });
 }
