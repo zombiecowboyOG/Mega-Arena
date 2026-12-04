@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {makeMod,customMegas} from './roster.js';
+import {createDreadPatternMetrics} from './dread-pattern-metrics.js';
 const dex=Dex.mod('megaarena',makeMod(Dex));
 const mon=(species,item,ability,moves)=>({species,item,ability,moves,level:100,nature:'Serious'});
 const dummy=(moves=['Splash'],species='Avalugg',ability='Own Tempo')=>mon(species,'',ability,moves);
@@ -10,14 +11,15 @@ async function scenario(base,moves,foe,exercise){
  const own=mon(base,m.stone,original.abilities[0],moves);
  if(base==='Arbok')own.ability='Shed Skin';
  const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
- async function request(s){for await(const chunk of s){for(const line of chunk.split('\n')){if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}}throw Error('No request');}
+ const protocol=[];
+ async function request(s){for await(const chunk of s){for(const line of chunk.split('\n')){if(s===streams.p1&&!line.startsWith('|request|'))protocol.push(line);if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}}throw Error('No request');}
  async function choose(a,b){await Promise.all([streams.p1.write(a),streams.p2.write(b)]);return Promise.all([request(streams.p1),request(streams.p2)]);}
  try{
   await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena',seed:[1,2,3,4]})+'\n>player p1 '+JSON.stringify({name:'Player',team:Teams.pack([own])})+'\n>player p2 '+JSON.stringify({name:'Computer',team:Teams.pack([foe])}));
   let [a,b]=await Promise.all([request(streams.p1),request(streams.p2)]);
   if(a.teamPreview&&b.teamPreview)await choose('team 1','team 1');
   const battle=stream.battle;
-  await exercise({battle,choose,p:()=>battle.p1.active[0],q:()=>battle.p2.active[0],log:()=>battle.log.join('\n')});
+  await exercise({battle,choose,p:()=>battle.p1.active[0],q:()=>battle.p2.active[0],log:()=>battle.log.join('\n'),protocol});
  }finally{await streams.omniscient.writeEnd();}
 }
 test('Spearhead guarantees a critical hit on Drill Peck', {timeout:10000},async()=>{
@@ -30,6 +32,19 @@ test('Dread Pattern lowers Attack on Mega Evolution and caps subsequent boosts a
  await scenario('Arbok',['Splash'],dummy(['Swords Dance'],'Garchomp','Rough Skin'),async({choose,q,p})=>{
   await choose('move 1 mega','move 1');assert.equal(p().ability,'dreadpattern');assert.ok(q().boosts.atk<=0);
   await choose('move 1','move 1');assert.equal(q().boosts.atk,0);
+ });
+});
+test('Dread Pattern independently verifies entry Attack drop, subsequent cap and actual player-stream telemetry',{timeout:10000},async()=>{
+ await scenario('Arbok',['Splash'],dummy(['Splash','Swords Dance'],'Garchomp','Rough Skin'),async({choose,q,p,log,protocol})=>{
+  await choose('move 1 mega','move 1');
+  console.log('DREAD_ENTRY_STAGE',q().boosts.atk,'LOG',log().split('\n').filter(l=>/Dread Pattern|\|-unboost\||\|-boost\|/.test(l)).join(' ; '));
+  console.log('DREAD_PLAYER_PROTOCOL',protocol.filter(l=>/Dread Pattern|\|-unboost\||\|-boost\|/.test(l)).join(' ; '));
+  assert.equal(p().ability,'dreadpattern');
+  assert.equal(q().boosts.atk,-1,'Mega Evolution must lower Attack even without an opposing boost');
+  await choose('move 1','move 2');assert.equal(q().boosts.atk,0,'Swords Dance may restore neutral but not exceed it');
+  await choose('move 1','move 2');assert.equal(q().boosts.atk,0,'Attack boost at neutral must be capped');
+  const m=createDreadPatternMetrics();for(const line of protocol)m.event(line);
+  console.log('DREAD_TRACKED',JSON.stringify(m.totals));assert.equal(m.totals.attackStagesLowered,1);assert.equal(m.totals.boostCaps,2);
  });
 });
 test('Iron Curl boosts Defense after contact, not a noncontact attack',{timeout:10000},async()=>{
