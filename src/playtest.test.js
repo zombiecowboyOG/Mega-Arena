@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,Teams} from '@pkmn/sim';
 import {makeMod} from './roster.js';
-import {buildCatalog,randomTeam} from './builds.js';
+import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
 import {trainers,makeTrainerTeam} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {createMetrics,simulateBattle,summarize,runPlaytest} from './playtest.js';
@@ -36,4 +36,19 @@ test('headless AI battles complete or stop at turn cap',{timeout:15000},async()=
  assert.ok(result.transformed);
  const batch=await runPlaytest(dex,catalog,{focus,count:2,size:1,difficulty:'easy'});
  assert.equal(batch.summary.games,2);
+});
+
+test('doubles metrics attribute spread damage to the tested Mega, not its ally',()=>{
+ const m=createMetrics(focus,dex);
+ for(const line of ['|switch|p1a: Cyclizar|Cyclizar|100/100','|switch|p1b: Jolteon|Jolteon|100/100','|switch|p2a: Blastoise|Blastoise|100/100','|switch|p2b: Golem|Golem|100/100','|turn|1','|detailschange|p1b: Jolteon|Jolteon-Mega','|move|p1b: Jolteon|Discharge|p2a: Blastoise','|-damage|p2a: Blastoise|50/100','|-damage|p1a: Cyclizar|50/100','|-damage|p2b: Golem|75/100','|move|p1a: Cyclizar|Dragon Claw|p2a: Blastoise','|-damage|p2a: Blastoise|25/100','|-damage|p2b: Golem|60/100|[from] psn','|faint|p1a: Cyclizar','|-activate|p1b: Jolteon|ability: Electromorphosis'])m.event(line);
+ assert.equal(m.tracked.transformed,true);assert.equal(m.tracked.damage,75);assert.equal(m.tracked.moves,1);assert.equal(m.tracked.fainted,false);assert.equal(m.tracked.activations,1);
+ m.event('|faint|p1b: Jolteon');assert.equal(m.tracked.fainted,true);
+});
+test('headless doubles playtests support real two-member and full trainer teams',{timeout:15000},async()=>{
+ const builds=doublesCatalog(Dex,dex,catalog),mega=builds.find(p=>p.id===focus.id);
+ const report=await runPlaytest(dex,builds,{focus:mega,count:2,size:2,difficulty:'easy',format:'doubles'});
+ assert.equal(report.format,'doubles');assert.equal(report.summary.games,2);assert.ok(report.rows.every(r=>r.team1.length===2&&r.team2.length===2));
+ const trainer=makeTrainerTeam(Dex,dex,builds,trainers.find(t=>t.key==='blue'));
+ assert.deepEqual(validateTeam(Dex,dex,trainer),[]);
+ await assert.rejects(runPlaytest(dex,builds,{focus:mega,count:1,size:1,format:'doubles'}),/at least two/);
 });
