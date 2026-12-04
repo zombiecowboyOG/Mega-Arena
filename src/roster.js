@@ -355,12 +355,44 @@ export const isMegaForm=s=>!!(s?.isMega||/(?:^|-)Mega(?:-[XYZ])?$/.test(s?.forme
 export const megaBase=s=>typeof s.battleOnly==='string'?s.battleOnly:Array.isArray(s.battleOnly)?s.battleOnly[0]:s.baseSpecies;
 export const rayquazaMegaSet=set=>id(set.species)==='rayquaza'&&(set.moves||[]).some(m=>id(m)==='dragonascent');
 export const occupiesMegaSlot=(dex,set)=>isMegaEquivalentItem(dex.items.get(set.item||''))||rayquazaMegaSet(set);
-export function officialMegas(Dex){return Dex.species.all().filter(s=>s.num>0&&(isMegaForm(s)||isPrimalEquivalent(s))&&(!s.isNonstandard||['Past','Unobtainable','Future'].includes(s.isNonstandard)));}
+export function officialMegas(Dex){return Dex.species.all().filter(s=>s.num>0&&(isMegaForm(s)||isPrimalEquivalent(s))&&s.id!=='magearnaoriginalmega'&&(!s.isNonstandard||['Past','Unobtainable','Future'].includes(s.isNonstandard)));}
 // Persistent regional and other ordinary forms remain valid. Totem and other generational gimmick forms do not.
 export const isTotemForm=species=>!!(species?.isTotem||/(?:^|-)totem(?:-|$)/i.test(species?.name||'')||/(?:^|-)totem(?:-|$)/i.test(species?.forme||'')||/totem$/i.test(species?.id||''));
 export function isOtherGimmickForm(species){
  if(isPrimalEquivalent(species))return false;
  return !!(isTotemForm(species)||species.isPrimal||species.isGigantamax||/(?:-gmax|-gigantamax|-dynamax|-primal|-ultra|-terastal|-stellar|-tera)$/i.test(species.name||''));
+}
+// Canonical display/selection forms. Keep distinct stats, typings, abilities and
+// item-dependent forms, but remove palettes, costumes and patterns. Tatsugiri's
+// appearance determines Order Up's boost while commanding Dondozo.
+const statsKey=s=>['hp','atk','def','spa','spd','spe'].map(k=>s.baseStats?.[k]).join('/');
+const battleFormKey=s=>JSON.stringify([statsKey(s),[...(s.types||[])].sort(),[...new Set(Object.values(s.abilities||{}))].sort(),s.requiredItem||'',(s.requiredItems||[]).slice().sort(),s.requiredMove||'']);
+export function canonicalForm(Dex,s){
+ if(!s?.exists)return s;
+ if(s.id==='magearnaoriginalmega')return Dex.species.get('Magearna-Mega');
+ if(isMegaForm(s)||isPrimalEquivalent(s)||isOtherGimmickForm(s))return s;
+ const base=Dex.species.get(s.baseSpecies||s.name);
+ if(!base.exists||s.id===base.id)return s;
+ if(s.isCosmeticForme||base.cosmeticFormes?.some(n=>id(n)===s.id))return base;
+ // Event hats, costumes and wing patterns are not separate Arena species.
+ // A stat-distinct partner/starter form is not a cosmetic duplicate.
+ if(['pikachu','vivillon'].includes(base.id)&&statsKey(s)===statsKey(base))return base;
+ if(base.id==='tatsugiri'||['Alola','Galar','Hisui','Paldea'].includes(s.forme))return s;
+ if(battleFormKey(s)===battleFormKey(base))return base;
+ const key=battleFormKey(s);
+ const alternatives=(base.otherFormes||[]).map(n=>Dex.species.get(n)).filter(f=>f.exists&&!isMegaForm(f)&&!isPrimalEquivalent(f)&&!isOtherGimmickForm(f)&&!f.battleOnly&&(!f.isNonstandard||f.isNonstandard==='Past')&&!['Alola','Galar','Hisui','Paldea'].includes(f.forme)&&battleFormKey(f)===key).sort((a,b)=>a.id.localeCompare(b.id));
+ return alternatives[0]||s;
+}
+export const isRedundantForm=(Dex,s)=>canonicalForm(Dex,s)?.id!==s?.id;
+// Select a family first, then a distinct eligible form. Multiple forms never
+// give a family extra lottery tickets.
+export const presetFamily=p=>p.family||id(p.base||p.label||p.set?.species);
+export function pickSpeciesFirst(pool,rng=Math.random){
+ const groups=new Map();
+ for(const p of pool){const key=presetFamily(p),list=groups.get(key)||[];list.push(p);groups.set(key,list);}
+ const choices=[...groups.values()];if(!choices.length)return undefined;
+ const pick=xs=>xs[Math.max(0,Math.min(xs.length-1,Math.floor(rng()*xs.length)))];
+ return pick(pick(choices));
 }
 export function isOtherGimmickItem(item){
  if(isMegaEquivalentItem(item))return false;
