@@ -10,7 +10,10 @@ export function createDreadPatternMetrics(side='p1',name='Arbok'){
  const event=line=>{
   const [,kind,a='',b='',c='',...flags]=line.split('|');
   if(['turn','move','cant','switch','drag','replace','faint','-mega','detailschange','-formechange'].includes(kind))entry=false;
-  if(kind==='-ability'){entry=own(a)&&id(b)==='dreadpattern';if(entry)totals.entries++;}
+  // Showdown emits a target-side ability/boost message before each entry drop.
+  // This is attribution, not a new activation by the target.
+  if(kind==='-ability'&&c!=='boost'){entry=own(a)&&id(b)==='dreadpattern';if(entry)totals.entries++;}
+  else if(kind==='-ability'&&c==='boost'&&id(b)!=='dreadpattern')entry=false;
   if(kind==='-activate'&&own(a)&&id(b.replace(/^ability:\s*/i,''))==='dreadpattern')totals.boostCaps++;
   const ref=battleIdentity(a),explicit=flags.some(v=>/^\[from\]\s*ability:\s*Dread Pattern$/i.test(v))&&flags.some(v=>v.startsWith('[of] ')&&own(v.slice(5)));
   if(kind==='-unboost'&&ref&&ref.side!==side&&b==='atk'&&(entry||explicit)){

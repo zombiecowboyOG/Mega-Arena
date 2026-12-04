@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/verify-dread-pattern.yml'
+      - 'src/dread-pattern-metrics.js'
+      - 'src/custom-abilities.test.js'
+      - 'src/dread-pattern-metrics.test.js'
 permissions:
   contents: read
 jobs:

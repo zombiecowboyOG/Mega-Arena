@@ -37,8 +37,6 @@ test('Dread Pattern lowers Attack on Mega Evolution and caps subsequent boosts a
 test('Dread Pattern independently verifies entry Attack drop, subsequent cap and actual player-stream telemetry',{timeout:10000},async()=>{
  await scenario('Arbok',['Splash'],dummy(['Splash','Swords Dance'],'Garchomp','Rough Skin'),async({choose,q,p,log,protocol})=>{
   await choose('move 1 mega','move 1');
-  console.log('DREAD_ENTRY_STAGE',q().boosts.atk,'LOG',log().split('\n').filter(l=>/Dread Pattern|\|-unboost\||\|-boost\|/.test(l)).join(' ; '));
-  console.log('DREAD_PLAYER_PROTOCOL',protocol.filter(l=>/Dread Pattern|\|-unboost\||\|-boost\|/.test(l)).join(' ; '));
   assert.equal(p().ability,'dreadpattern');
   assert.equal(q().boosts.atk,-1,'Mega Evolution must lower Attack even without an opposing boost');
   await choose('move 1','move 2');assert.equal(q().boosts.atk,0,'Swords Dance may restore neutral but not exceed it');
