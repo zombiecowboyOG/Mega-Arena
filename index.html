@@ -21,7 +21,7 @@
 <h1>Mega Arena</h1>
 </div>
 </div>
-<span class="tag">v0.21.1</span>
+<span class="tag">v0.22</span>
 </header>
 <main>
 <nav aria-label="Main navigation">
@@ -125,6 +125,11 @@
 </div>
 <div class="battlegrid">
 <div>
+<div id="battle-effects" class="battle-effects" hidden>
+<div class="field-heading"><strong id="effect-turn">Battle preview</strong><span>Field conditions</span></div>
+<div id="effect-global" class="effect-chips global-effects"></div>
+<div class="side-effect-grid"><div><strong id="effects-p2-title">Opponent field</strong><div id="effects-p2" class="effect-chips"></div></div><div><strong id="effects-p1-title">Your field</strong><div id="effects-p1" class="effect-chips"></div></div></div>
+</div>
 <div class="arena-layout">
 <aside class="party-panel" aria-label="Side one party">
 <h3 id="party-p1-title">Your party</h3>
@@ -154,6 +159,7 @@
 </div>
 </aside>
 </div>
+<details class="panel active-effects-panel"><summary>Active Pokémon effects</summary><div id="active-effects"></div></details>
 <div class="panel">
 <h2 id="prompt">Choose Start battle</h2>
 <div id="double-selection" hidden></div>
