@@ -54,3 +54,6 @@ New runs select a named Champion uniformly, then select one of that Champion's d
 
 ## v0.19 — Doubles challenges and playtesting
 Both modes have a Singles/Doubles selector. Drafts and generated opponents use the selected format's presets, then lock the exact six-member team and randomized champion route. In Hoenn, Tate and Liza share one doubles battle. Regional crests are independent for singles and doubles; old region-keyed records remain singles. Existing locked runs remain unchanged. Headless tests use the real doubles simulator, 2/4/6 member randomized parties (six against trainers), and per-position Mega damage/activation metrics. JSON reports include battle format.
+
+## v0.20 — Tactical AI
+Easy still chooses random legal actions. Normal and Hard estimate speed order, direct damage and incoming threats from visible species, revealed moves/items, HP percentages, boosts and public field effects. Hard considers switching costs, entry hazards, safe setup, recovery and speed control. Doubles jointly ranks paired actions, rewarding coordinated Protect/spread attacks, Helping Hand, useful focus fire, and avoiding overkill, duplicated switches and redundant support. Estimates are heuristic, not exact damage calculations or a guaranteed optimal strategy. Opposing unrevealed moves, items, EVs and actual speed stats are not used.
