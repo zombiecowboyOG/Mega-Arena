@@ -41,7 +41,7 @@ jobs:
             console.log(JSON.stringify({focus:result.focus,format:result.format,wins:result.wins,losses:result.losses,limited:result.limited,draws:result.draws,winRate:result.winRate,focusLed:result.focusLed,participated:result.participated,transformed:result.transformed,survived:result.survived,transformedCompleted:result.transformedCompleted,averageDamage:result.averageDamage,averageTurns:result.averageTurns,set:result.set}));
           }
           mkdirSync('out',{recursive:true});
-          writeFileSync('out/league-v2-'+process.env.MEGA_LEAGUE_FOCUS+'-moveset-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus:process.env.MEGA_LEAGUE_FOCUS,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results},null,2)+'\n');
+          writeFileSync('out/league-v2-'+process.env.MEGA_LEAGUE_FOCUS+'-speed-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus:process.env.MEGA_LEAGUE_FOCUS,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results},null,2)+'\n');
           JS
       - uses: actions/upload-artifact@v4
         with:
@@ -68,7 +68,8 @@ jobs:
           const official=['venusaurmega','charizardmegax','charizardmegay','blastoisemega','beedrillmega','pidgeotmega'];
           const load=id=>JSON.parse(readFileSync('reports/league-v2-'+id+'.json','utf8'));
           const baseline=load('raticatemega');
-          const raticate=load('raticatemega-moveset-retest');
+          const movesetRetest=load('raticatemega-moveset-retest');
+          const raticate=load('raticatemega-speed-retest');
           const controls=official.map(load);
           const metrics=r=>({winRate:r.winRate,wins:r.wins,losses:r.losses,draws:r.draws,limited:r.limited,games:r.games,leadRate:r.focusLed/r.games*100,participationRate:r.participated/r.games*100,transformationRate:r.transformed/r.games*100,survivalAfterEvolution:r.transformedCompleted?r.survived/r.transformedCompleted*100:null,averageDamage:r.averageDamage,averageTurns:r.averageTurns});
           const formats=['singles','doubles'].map(format=>{
@@ -76,10 +77,11 @@ jobs:
             const official=controls.map(c=>({focus:c.focus,...metrics(c.results.find(r=>r.format===format))}));
             const rates=official.map(r=>r.winRate),mean=rates.reduce((a,b)=>a+b,0)/rates.length,min=Math.min(...rates),max=Math.max(...rates);
             const original=metrics(baseline.results.find(r=>r.format===format));
-            return {format,custom,original,changeFromOriginal:custom.winRate-original.winRate,official,officialWinRate:{mean,min,max},differenceFromMean:custom.winRate-mean,withinOfficialRange:custom.winRate>=min&&custom.winRate<=max};
+            const previous=metrics(movesetRetest.results.find(r=>r.format===format));
+            return {format,custom,original,previous,changeFromOriginal:custom.winRate-original.winRate,changeFromMovesetRetest:custom.winRate-previous.winRate,official,officialWinRate:{mean,min,max},differenceFromMean:custom.winRate-mean,withinOfficialRange:custom.winRate>=min&&custom.winRate<=max};
           });
-          const comparison={benchmark:'league-v2',focus:'raticatemega',scope:'Six official Mega Evolutions benchmarked through National Pokédex #018; not the entire official roster',method:'Same fixed 20-opponent panel and original six-member lineups, 100 games per format, same seeds, Hard vs Hard with strategic leads. Singles moveset revised; Doubles unchanged. Observed official ranges are descriptive, not statistical equivalence tests.',formats,withinOfficialRangeBothFormats:formats.every(r=>r.withinOfficialRange)};
-          writeFileSync('reports/league-v2-raticate-moveset-retest-comparison.json',JSON.stringify(comparison,null,2)+'\n');
+          const comparison={benchmark:'league-v2',focus:'raticatemega',scope:'Six official Mega Evolutions benchmarked through National Pokédex #018; not the entire official roster',method:'Same fixed 20-opponent panel and original six-member lineups, 100 games per format, same seeds, Hard vs Hard with strategic leads. Original Singles and Doubles movesets restored; only Mega Raticate base stats redistributed (55/136/75/40/75/132). Observed official ranges are descriptive, not statistical equivalence tests.',formats,withinOfficialRangeBothFormats:formats.every(r=>r.withinOfficialRange)};
+          writeFileSync('reports/league-v2-raticate-speed-retest-comparison.json',JSON.stringify(comparison,null,2)+'\n');
           console.log(JSON.stringify(comparison,null,2));
           JS
       - name: Save versioned reports

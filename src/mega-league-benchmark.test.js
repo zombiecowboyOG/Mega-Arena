@@ -29,8 +29,8 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
   const make=(key,seed)=>requireValidTeam(Dex,dex,complementaryTeam(dex,builds,key,6,rng(seed+offset),format));
   let focusTeams=Array.from({length:10},(_,i)=>make(focusId,714339+i*193));
   let opponents=panel.map((key,i)=>make(key,418927+i*293));
-  // Paired moveset retest: reconstruct the original lineups, changing only
-  // the focus Mega's moves. Regular presets are unchanged by this revision.
+  // Paired Raticate retest: reconstruct original lineups with the current
+  // Mega build. Regular presets are unchanged by this revision.
   if(focusId==='raticatemega'&&process.env.MEGA_LEAGUE_RATICATE_RETEST==='1'){
    const baseline=JSON.parse(readFileSync(new URL('../reports/league-v2-raticatemega.json',import.meta.url),'utf8')).results.find(r=>r.format===format);
    const restore=(names,megaId)=>requireValidTeam(Dex,dex,names.map((name,i)=>{
@@ -61,7 +61,7 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
    }catch(e){errors.push({scenario:i,opponent:panel[index],message:String(e.message||e)});}
   }
   const matchups=panel.map(key=>({mega:key,...summarize(rows.filter(r=>r.opponent===key))}));
-  const result={focus:focusId,format,difficulty:'hard',requested:100,set:p.set,...summarize(rows),focusLed:rows.filter(r=>r.focusLed).length,participated:rows.filter(r=>r.participated).length,errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),rows};
+  const result={focus:focusId,format,difficulty:'hard',requested:100,set:p.set,megaStats:dex.species.get(p.label).baseStats,megaAbility:p.megaAbility,...summarize(rows),focusLed:rows.filter(r=>r.focusLed).length,participated:rows.filter(r=>r.participated).length,errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),rows};
   console.log('LEAGUE_RESULT '+JSON.stringify(result));
   assert.equal(rows.length+errors.length,100);
   assert.equal(errors.length,0,'Benchmark simulator errors');
