@@ -7,12 +7,13 @@ import {id} from './roster.js';
 import {createFieldTracker,findFieldSlot,battleIdentity} from './field.js';
 import {requireValidTeam} from './validation.js';
 // Direct move damage only (not weather, recoil, hazards, poison, etc.).
-export function createMetrics(focus,dex){
+export function createMetrics(focus,dex,side='p1'){
+ const foeSide=side==='p1'?'p2':'p1';
  const tracked={transformed:false,fainted:false,damage:0,activations:0,turns:0,moves:0};
  const field=createFieldTracker(dex||{items:{get:()=>({})}}),active=field.state;let action=false;
- const focusId=id(focus.base),formId=id(focus.label),ability=id(focus.megaAbility||'');
+ const focusId=id(focus?.set?.species||focus?.base||''),formId=id(focus?.label||''),ability=id(focus?.megaAbility||'');
  let identity=null;
- const isFocus=x=>{const ref=battleIdentity(x?.ident);return ref?.side==='p1'&&(identity?ref.name===identity:[focusId,formId].includes(id(x.species)));};
+ const isFocus=x=>{const ref=battleIdentity(x?.ident);return !!focus&&ref?.side===side&&(identity?ref.name===identity:[focusId,formId].includes(id(x.species)));};
  function event(line){
   const [,kind,a='',b='',c='',...rest]=line.split('|'),key=findFieldSlot(active,a),x=key?active[key]:null,focusActor=isFocus(x),prior=x?{...x}:null;
   if(kind==='turn'){tracked.turns=Number(a)||tracked.turns;action=false;return;}
@@ -20,8 +21,9 @@ export function createMetrics(focus,dex){
   if(['switch','drag','replace'].includes(kind)){const slot=findFieldSlot(active,a),p=slot&&active[slot];if(isFocus(p)){identity=battleIdentity(p.ident).name;if(id(p.species)===formId)tracked.transformed=true;}action=false;return;}
   if(kind==='detailschange'||kind==='-formechange'){if(focusActor&&id(active[key]?.species)===formId)tracked.transformed=true;return;}
   if(kind==='-mega'||kind==='-primal'){if(focusActor)tracked.transformed=true;return;}
+  if(kind==='cant'){action=false;return;}
   if(kind==='move'){action=focusActor&&tracked.transformed;if(action)tracked.moves++;return;}
-  if(kind==='-damage'&&prior&&key?.startsWith('p2')&&action&&![c,...rest].some(v=>v.startsWith('[from]'))){const next=parseCondition(b);tracked.damage+=Math.max(0,prior.hp/prior.max-next.hp/next.max)*100;}
+  if(kind==='-damage'&&prior&&key?.startsWith(foeSide)&&action&&![c,...rest].some(v=>v.startsWith('[from]'))){const next=parseCondition(b);tracked.damage+=Math.max(0,prior.hp/prior.max-next.hp/next.max)*100;}
   if(kind==='faint'){if(focusActor)tracked.fainted=true;/* A spread attack may faint one target before damaging another. */}
   if((kind==='-ability'||kind==='-activate')&&focusActor&&tracked.transformed&&id(b.replace(/^ability:\s*/i,''))===ability)tracked.activations++;
  }
