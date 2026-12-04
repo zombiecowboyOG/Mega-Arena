@@ -65,6 +65,15 @@ function checkPNG(file){
  assert.ok(opaque>0&&transparent>0,file+' must be a visible transparent battle sprite');
  return data;
 }
+test('Mega Raticate uses distinct bundled front and rear sprites',()=>{
+ assert.equal(spriteURL('Raticate-Mega, L100'),'./sprites/raticate-mega.png');
+ assert.equal(spriteURL('raticatemega',true),'./sprites/raticate-mega-back.png');
+ assert.match(spriteURL('Raticate'),/gen5\/raticate\.png$/);
+ assert.match(spriteURL('Raticate-Mega',true,{fallback:true}),/gen5-back\/raticate\.png$/);
+ assert.equal(spriteNeedsMegaMark('Raticate-Mega',true,{fallback:true}),true);
+ assert.notDeepEqual(checkPNG('raticate-mega'),checkPNG('raticate-mega-back'));
+});
+
 test('every released Z-A Mega resolves to a valid local front and rear PNG',()=>{
  assert.equal(zaSprites.length,44);
  for(const {key} of zaSprites){
@@ -91,10 +100,10 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
 test('Mega fallback mark distinguishes custom Mega forms from base forms and dedicated sprites',()=>{
  for(const mega of customMegas){
   for(const back of [false,true]){
-   assert.equal(spriteNeedsMegaMark(mega.name,back),mega.base!=='Butterfree',mega.name);
-   assert.equal(spriteNeedsMegaMark(mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),back),mega.base!=='Butterfree',mega.name+' normalized');
+   assert.equal(spriteNeedsMegaMark(mega.name,back),!['Butterfree','Raticate'].includes(mega.base),mega.name);
+   assert.equal(spriteNeedsMegaMark(mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),back),!['Butterfree','Raticate'].includes(mega.base),mega.name+' normalized');
    assert.equal(spriteNeedsMegaMark(mega.base,back),false,mega.base);
-   if(mega.base!=='Butterfree')assert.equal(spriteURL(mega.name,back),spriteURL(mega.base,back));
+   if(!['Butterfree','Raticate'].includes(mega.base))assert.equal(spriteURL(mega.name,back),spriteURL(mega.base,back));
   }
  }
  for(const species of ['Charizard-Mega-X','Beedrill-Mega','Raichu-Mega-X','Venusaur-Mega','Groudon-Primal'])assert.equal(spriteNeedsMegaMark(species),false,species);

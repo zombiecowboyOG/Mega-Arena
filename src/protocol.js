@@ -5,7 +5,10 @@ import {customMegas} from './roster.js';
 import {zaSpriteKeys} from './za-sprites.js';
 const spriteId=species=>speciesOf(species).toLowerCase().replace(/[^a-z0-9]/g,'');
 const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),m.base.toLowerCase()]));
-// All credited released Z-A forms use a locally bundled front and back.
+const customBattleSpriteKeys = new Map([
+ ['butterfreemega', 'butterfree-mega'],
+ ['raticatemega', 'raticate-mega'],
+]);
 export function spriteURL(species,back=false,{fallback=false}={}){
  const raw=speciesOf(species).toLowerCase().trim();
  const key=raw.replace(/[^a-z0-9-]/g,'');
@@ -13,7 +16,7 @@ export function spriteURL(species,back=false,{fallback=false}={}){
  // Accept both simulator names and normalized IDs.
  const aliases={meowsticmalemega:'meowstic-m-mega',meowsticfemalemega:'meowstic-f-mega',meowsticmega:'meowstic-m-mega',floetteeternalmega:'floette-mega',tatsugirimega:'tatsugiri-curly-mega'};
  const sharedMeowsticMega=['meowsticmega','meowsticmmega','meowsticfmega','meowsticmalemega','meowsticfemalemega'].includes(normalized);
- const bundled=normalized==='butterfreemega'?'butterfree-mega':sharedMeowsticMega?'meowstic-m-mega':zaSpriteKeys.get(normalized)||aliases[normalized];
+ const bundled=customBattleSpriteKeys.get(normalized) || (sharedMeowsticMega ? 'meowstic-m-mega' : zaSpriteKeys.get(normalized) || aliases[normalized]);
  if(!fallback&&bundled)return './sprites/'+bundled+(back?'-back':'')+'.png';
  // Showdown uses megax/megay/megaz (without a second hyphen) for named Mega variants.
  const baseAliases={meowsticm:'meowstic',meowsticmale:'meowstic',meowsticf:'meowstic-f',meowsticfemale:'meowstic-f',tatsugiricurly:'tatsugiri',tatsugiridroopy:'tatsugiri-droopy',tatsugiristretchy:'tatsugiri-stretchy'};
