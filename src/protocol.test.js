@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCondition,sideOf,speciesOf,spriteURL,humanLine,createBattleLog,displaySpecies} from './protocol.js';import {customMegas,makeMod,officialMegas,checkReleaseSet} from './roster.js';
 import {Dex} from '@pkmn/sim';
 test('HP and status parsing',()=>{assert.deepEqual(parseCondition('125/271 par'),{hp:125,max:271,status:'par'});assert.equal(parseCondition('0 fnt').hp,0)});
@@ -38,7 +39,7 @@ test('approved Mega Butterfree artwork replaces only its custom Mega sprite',()=
 });
 
 test('lettered Mega variants resolve to Showdown Gen V front and back filenames',()=>{
- for(const [species,file] of [['Charizard-Mega-X','charizard-megax'],['Charizard-Mega-Y','charizard-megay'],['Mewtwo-Mega-X','mewtwo-megax'],['Mewtwo-Mega-Y','mewtwo-megay'],['Absol-Mega-Z','absol-megaz']]){
+ for(const [species,file] of [['Charizard-Mega-X','charizard-megax'],['Charizard-Mega-Y','charizard-megay'],['Mewtwo-Mega-X','mewtwo-megax'],['Mewtwo-Mega-Y','mewtwo-megay']]){
   assert.equal(spriteURL(species),'https://play.pokemonshowdown.com/sprites/gen5/'+file+'.png');
   assert.equal(spriteURL(species,true),'https://play.pokemonshowdown.com/sprites/gen5-back/'+file+'.png');
  }
@@ -47,7 +48,33 @@ test('lettered Mega variants resolve to Showdown Gen V front and back filenames'
 test('Mega Raichu X and Y use dedicated bundled Gen V artwork',()=>{
  for(const [species,file] of [['Raichu-Mega-X','raichu-megax'],['Raichu-Mega-Y','raichu-megay']]){
   assert.equal(spriteURL(species),'./sprites/'+file+'.png');
-  assert.equal(spriteURL(species,true),'./sprites/'+file+'.png');
+  assert.equal(spriteURL(species,true),'./sprites/'+file+'-back.png');
  }
  assert.match(spriteURL('Raichu'),/gen5\/raichu\.png$/);
+});
+
+const bundledPairs=["staraptor-mega","scolipede-mega","scrafty-mega","eelektross-mega","pyroar-mega","malamar-mega","barbaracle-mega","dragalge-mega","falinks-mega"];
+const bundledBackOnly=["raichu-megax","raichu-megay","absol-megaz","garchomp-megaz","lucario-megaz","golisopod-mega","baxcalibur-mega"];
+const speciesKey=file=>file.replace(/-mega([xyz])$/,'-mega-$1');
+function checkPNG(file){
+ const data=readFileSync(new URL('../public/sprites/'+file+'.png',import.meta.url));
+ assert.equal(data.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ return data;
+}
+test('Z-A Megas have dedicated bundled front and rear PNGs',()=>{
+ for(const file of bundledPairs){
+  const species=speciesKey(file);
+  assert.equal(spriteURL(species),'./sprites/'+file+'.png');
+  assert.equal(spriteURL(species,true),'./sprites/'+file+'-back.png');
+  assert.notDeepEqual(checkPNG(file),checkPNG(file+'-back'));
+  assert.equal(spriteURL(species,true,{fallback:true}),'https://play.pokemonshowdown.com/sprites/gen5-back/'+file+'.png');
+ }
+});
+test('Z-A rear-only replacements retain existing front sources',()=>{
+ for(const file of bundledBackOnly){
+  const species=speciesKey(file);
+  assert.equal(spriteURL(species,true),'./sprites/'+file+'-back.png');
+  checkPNG(file+'-back');
+  assert.equal(spriteURL(species),file.startsWith('raichu-')?'./sprites/'+file+'.png':'https://play.pokemonshowdown.com/sprites/gen5/'+file+'.png');
+ }
 });

@@ -3,7 +3,11 @@ export function sideOf(s=''){return s.slice(0,2)}
 export function speciesOf(s=''){return s.split(',')[0]}
 import {customMegas} from './roster.js';
 const customSpriteBases=new Map(customMegas.map(m=>[m.name.toLowerCase(),m.base.toLowerCase()]));
-// Approved custom artwork. A single front sprite is used for both sides until a rear view is supplied.
+// Bundled Gen V-style Z-A artwork (DoveKyle / MyMarshlands, via PokéAPI).
+// RetroNC's previously bundled Raichu fronts are retained.
+const bundledMegaFronts=new Set(["staraptor-mega","scolipede-mega","scrafty-mega","eelektross-mega","pyroar-mega","malamar-mega","barbaracle-mega","dragalge-mega","falinks-mega"]);
+const bundledMegaBacks=new Set(["staraptor-mega","scolipede-mega","scrafty-mega","eelektross-mega","pyroar-mega","malamar-mega","barbaracle-mega","dragalge-mega","falinks-mega","raichu-megax","raichu-megay","absol-megaz","garchomp-megaz","lucario-megaz","golisopod-mega","baxcalibur-mega"]);
+// Approved custom artwork, or front-only artwork when no rear view is supplied.
 const customSpriteURLs=new Map([
  ['raichu-mega-x','./sprites/raichu-megax.png'],
  ['raichu-mega-y','./sprites/raichu-megay.png'],
@@ -11,7 +15,12 @@ const customSpriteURLs=new Map([
 ]);
 export function spriteURL(species,back=false,{fallback=false}={}){
  const key=speciesOf(species).toLowerCase().replace(/[^a-z0-9-]/g,'');
- if(!fallback&&customSpriteURLs.has(key))return customSpriteURLs.get(key);
+ const fileKey=key.replace(/-mega-([xyz])$/,'-mega$1');
+ if(!fallback){
+  if(back&&bundledMegaBacks.has(fileKey))return './sprites/'+fileKey+'-back.png';
+  if(!back&&bundledMegaFronts.has(fileKey))return './sprites/'+fileKey+'.png';
+  if(customSpriteURLs.has(key))return customSpriteURLs.get(key);
+ }
  // Showdown uses megax/megay/megaz (without a second hyphen) for named Mega variants.
  const custom=(customSpriteBases.get(key)||key).replace(/-mega-([xyz])$/,'-mega$1');
  return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+'/'+custom+'.png';
