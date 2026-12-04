@@ -61,6 +61,15 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Approved Arbok Singles bulk; preserve the tested fast Doubles support.
+ if(p.id==='arbokmega'){
+  const doubles=format==='doubles';
+  const moves=['Gunk Shot','Crunch',doubles?'Protect':'Earthquake','Glare'];
+  const nature=doubles?'Jolly':'Adamant',evs=doubles?{atk:252,spe:252,spd:4}:{hp:252,atk:252,spd:4};
+  if(!install(moves,{nature,evs},'Approved Arbok format-specific role'))throw Error('Illegal Arbok role preset');
+  s.ability='Intimidate';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:doubles?'physical':'bulkyPhysical',review:changes};
+ }
  // Approved Nidoqueen Singles offense; retain the previous Doubles support spread.
  if(p.id==='nidoqueenmega'){
   const doubles=format==='doubles';
