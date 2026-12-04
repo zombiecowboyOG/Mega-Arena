@@ -17,11 +17,10 @@
 </svg>
 </span>
 <div>
-<small>MEGA EVOLUTION SANDBOX</small>
+
 <h1>Mega Arena</h1>
 </div>
 </div>
-<span class="tag">v0.26</span>
 </header>
 <main>
 <nav aria-label="Main navigation">
@@ -63,7 +62,7 @@
 <div>
 <span class="eyebrow">BATTLE ARENA</span>
 <h2>Battle</h2>
-<p>Challenge a trainer, fight a random opponent, or watch two AI teams.</p>
+
 </div>
 </div>
 <div class="toolbar battle-toolbar">
@@ -188,13 +187,13 @@
 <div>
 <span class="eyebrow">BUILD YOUR PARTY</span>
 <h2>Team builder</h2>
-<p>Save named Singles and Doubles teams, draft six Pokémon, or build a complementary team.</p>
+
 </div>
 <button id="team-to-battle">Go to battle</button>
 </div>
 <details class="rules-note">
-<summary>Team rules &amp; build sources</summary>
-<p>Official Pokémon use Pokémon Showdown Random Battles role-based presets where available, adapted to Mega Arena’s level 100 rules. Newer Megas without dedicated Randbats data use labeled adaptations. Custom Mega builds remain unchanged. Add up to six. Mega Evolution and Primal Reversion are the only permitted battle gimmicks. Totem forms are excluded. Official Megas with established abilities and both Primals are enabled. Z-A Megas awaiting official ability releases are temporarily disabled; their base Pokémon remain playable. Choose a random opponent or an six-member competitive trainer team on the Battle tab. Random teams have one Mega-equivalent slot; trainer teams use their released ace.</p>
+<summary>Team rules</summary>
+<p>Up to six level 100 Pokémon and one Mega Evolution or Primal Reversion per team. Other battle gimmicks and Totem forms are excluded.</p>
 </details>
 <div class="panel team-library">
 <div class="toolbar"><h2>Saved teams</h2><span id="team-collection-count" class="result-count"></span></div>
@@ -205,7 +204,7 @@
 </div>
 <p id="team-editor-status" role="status"></p>
 <div class="toolbar"><button id="new-team">New team</button><button id="duplicate-team" disabled>Duplicate</button><button id="delete-team" disabled>Delete</button></div>
-<details class="team-backup"><summary>Export or import team collections</summary><div class="toolbar"><button id="export-library">Export all teams</button><label class="import-library-label">Import backup<input id="import-library" type="file" accept=".json,application/json"></label></div><p>Backups include both collections. Importing merges teams without replacing your existing teams. Saved teams are stored in this browser.</p></details>
+<details class="team-backup"><summary>Export or import team collections</summary><div class="toolbar"><button id="export-library">Export all teams</button><label class="import-library-label">Import backup<input id="import-library" type="file" accept=".json,application/json"></label></div><p>Teams are saved in this browser. Importing merges collections without replacing existing teams.</p></details>
 </div>
 <div class="panel starter-draft">
 <div class="toolbar">
@@ -250,7 +249,7 @@
 </div>
 <button id="build-add" disabled>Add to team</button>
 <button id="random-with-mega" class="random-with-mega" disabled>Complementary team with this Mega</button>
-<p class="builder-help">Choose a Mega build above to replace your current team with that Mega and five complementary regular Pokémon selected for coverage, resistances and team roles.</p>
+<p class="builder-help">Replaces your team with the selected Mega and five complementary Pokémon.</p>
 </div>
 <div class="panel">
 <div class="toolbar">
@@ -284,15 +283,12 @@
 <div>
 <span class="eyebrow">NATIONAL POKÉDEX</span>
 <h2>Mega roster</h2>
-<p>Explore official and custom Mega Evolutions, stats, abilities and earned crests.</p>
+
 </div>
 </div>
-<details class="rules-note">
-<summary>Roster availability &amp; sprites</summary>
-<p>Official and custom Mega Evolutions in National Pokédex order. Playable official Megas and Primals (unreleased Z-A abilities deferred); custom playtest batch remains Venusaur through Golem, plus Jolteon. Custom sprites use the base species until artwork is ready.</p>
-</details>
+
 <div class="panel roster-filters">
-<label>Search Megas<input id="roster-search" type="search" placeholder="Name, type, ability, or stone" autocomplete="off">
+<label>Search Megas<input id="roster-search" type="search" placeholder="Name, type, ability, stone or move" autocomplete="off">
 </label>
 <label>Category<select id="roster-filter">
 <option value="all">All Megas &amp; Primals</option>
@@ -312,7 +308,7 @@
 <div>
 <span class="eyebrow">BALANCE LAB</span>
 <h2>Automated playtesting</h2>
-<p>Run AI battles without visual delays. Each game uses the selected Mega on side 1, with randomized teammates. Opponents may be randomized or a trainer team. Results measure the performance of the current AI and builds, not universal competitive strength.</p>
+<p>Test a Mega against random or trainer teams.</p>
 </div>
 </div>
 <div class="panel playtest-form">
@@ -354,14 +350,14 @@
 <div id="test-results">
 </div>
 </div>
-<p class="builder-help">Keep this page open while testing. Battles stop at 150 turns if unresolved; these are reported separately. Direct damage is measured in opponent maximum-HP percentage points dealt by the tested Mega after transformation; spread damage counts both opposing targets. Ability counts reflect explicit activation messages only.</p>
+<details class="rules-note"><summary>How results are measured</summary><p>Keep this page open during testing. Battles stop at 150 turns. Damage is measured as a percentage of opposing HP, including spread damage. Individual metrics cover performance after Mega Evolution; ability activations count observed events.</p></details>
 </section>
 <section id="nuzlocke" class="page" hidden>
 <div class="page-heading">
 <div>
 <span class="eyebrow">LEAGUE CHALLENGE</span>
 <h2>Regional Nuzlocke</h2>
-<p>Draft six Pokémon, select one Mega, and defeat the regional Gym Leaders, Elite Four and Champion consecutively. A Champion and one of their distinct teams are randomly selected when you start; your exact team and route are locked. All six Pokémon, HP, PP, held items and status recover between victories. A loss, draw or forfeit ends the challenge.</p>
+<p>Draft six Pokémon and choose one Mega. Defeat the regional league with your locked team. Your party fully recovers after each victory. A loss, draw or forfeit ends the run.</p>
 </div>
 </div>
 <div class="panel challenge-setup">
@@ -412,15 +408,15 @@
 </div>
 <div class="panel">
 <div class="toolbar"><h3>Earned regional crests</h3><button id="challenge-hall">Hall of Fame</button></div>
-<p>Separate game-title Singles and Doubles crests are recorded on the exact Mega that cleared the league. The highest ball rank is retained, with total clears saved in this browser.</p>
+<p>Earn separate Singles and Doubles crests for each Mega. Your highest rank is retained.</p>
 <div class="ball-legend"><span>Poké Ball · Easy</span><span>Great Ball · Normal</span><span>Ultra Ball · Hard</span><span>Master Ball · Hard, zero faints</span></div>
 <div id="challenge-badges">
 </div>
 </div>
-<p class="builder-help">All nine regional routes are available. Alola uses trials and kahunas; Galar uses the Champion Cup. Hoenn includes Tate and Liza as separate singles opponents and one joint doubles battle. Kanto, Hoenn, Unova and Alola have randomized Champions; Juan replaces Gym Leader Wallace when Wallace is Champion. Alternate game-version trainers are available in ordinary battles. Progress is saved between battles. Refreshing or closing the page during an unfinished battle counts as a forfeit.</p>
+<p class="builder-help">Progress is saved between battles. Leaving an unfinished battle counts as a forfeit.</p>
 </section>
 <section id="hall" class="page" hidden>
-<div class="page-heading"><div><span class="eyebrow">LEAGUE RECORDS</span><h2>Hall of Fame</h2><p>Every recorded regional clear preserves the exact winning team and the ball rank earned in that run.</p></div><button id="hall-export">Export records</button></div>
+<div class="page-heading"><div><span class="eyebrow">LEAGUE RECORDS</span><h2>Hall of Fame</h2><p>Winning teams and earned ranks.</p></div><button id="hall-export">Export records</button></div>
 <div id="hall-summary" class="hall-summary"></div>
 <p id="hall-legacy" class="builder-help" hidden></p>
 <div class="panel hall-filters">
@@ -429,10 +425,10 @@
 <label>Format<select id="hall-format"><option value="all">All formats</option><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
 <label>Ball rank<select id="hall-tier"><option value="all">All ranks</option><option value="pokeball">Poké Ball</option><option value="greatball">Great Ball</option><option value="ultraball">Ultra Ball</option><option value="masterball">Master Ball</option></select></label>
 </div><p id="hall-count" class="result-count"></p><p id="hall-status" role="status"></p><div id="hall-entries"></div>
-<p class="builder-help">Records are saved in this browser. Export records to preserve a copy. Only successful regional Nuzlockes enter the Hall of Fame.</p>
+<p class="builder-help">Records are saved in this browser. Export to keep a backup.</p>
 </section>
 <section id="stats" class="page" hidden>
-<div class="page-heading"><div><span class="eyebrow">PERFORMANCE RECORDS</span><h2>Battle statistics</h2><p>Compare recorded Mega performance by battle format, difficulty and opponent. Personal results, spectator battles and automated playtests are kept separate.</p></div><button id="stats-export">Export statistics</button></div>
+<div class="page-heading"><div><span class="eyebrow">PERFORMANCE RECORDS</span><h2>Battle statistics</h2><p></p></div><button id="stats-export">Export statistics</button></div>
 <div class="panel stats-filters">
 <label>Battle source<select id="stats-mode"><option value="personal">Personal battles (all)</option><option value="human">Ordinary battles</option><option value="challenge">Regional Nuzlockes</option><option value="spectate">AI vs AI (both sides)</option><option value="playtest">Automated playtests</option></select></label>
 <label>Format<select id="stats-format"><option value="all">All formats</option><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
@@ -441,7 +437,7 @@
 <label>Opponent<select id="stats-opponent"><option value="all">All opponents</option></select></label>
 </div><p id="stats-status" role="status"></p><div id="stats-summary" class="stats-summary"></div>
 <div class="stats-breakdowns"><div class="panel"><h3>By Mega</h3><div id="stats-by-mega"></div></div><div class="panel"><h3>By opponent</h3><div id="stats-by-opponent"></div></div><div class="panel"><h3>By format</h3><div id="stats-by-format"></div></div><div class="panel"><h3>By difficulty</h3><div id="stats-by-difficulty"></div></div></div>
-<p class="builder-help">A recorded side is one team's result; spectator matches record both sides. Wins and losses include battles where the selected Mega never transformed. Win rate excludes draws and unresolved tests; forfeits count against win rate. Mega survival means transformed and never fainted in a resolved battle. Damage is direct move damage after transformation, in opponent maximum-HP percentage points. Ability activations are explicit protocol events only. Records are local to this browser and begin with v0.25.</p>
+<details class="rules-note"><summary>How statistics are measured</summary><p>Spectator battles record both teams. Win rate excludes draws and unresolved battles but includes forfeits. Mega survival and direct damage are measured after evolution. Expanded role metrics use only battles with those measurements. Records are saved in this browser.</p></details>
 </section>
 </main>
 <dialog id="reference-dialog" aria-labelledby="reference-title">
@@ -452,7 +448,7 @@
 <div id="reference-body">
 </div>
 </dialog>
-<footer>Unofficial, noncommercial fan prototype. Pokémon belongs to its respective rights holders. Battle engine: Pokémon Showdown / @pkmn/sim (MIT). Static sprites sourced from Pokémon Showdown. Mega Raichu X and Y pixel sprites by <a href="https://www.youtube.com/@RetroNC" target="_blank" rel="noopener noreferrer">RetroNC</a>, via <a href="https://github.com/Lerisia/damage-calc-sprite-pack" target="_blank" rel="noopener noreferrer">damage-calc-sprite-pack</a>. Additional Legends: Z-A Mega front and back pixel sprites by <a href="https://github.com/kyledovey" target="_blank" rel="noopener noreferrer">DoveKyle</a> and <a href="https://www.deviantart.com/mymarshlands" target="_blank" rel="noopener noreferrer">MyMarshlands</a>, via <a href="https://github.com/PokeAPI/sprites/pull/236" target="_blank" rel="noopener noreferrer">PokéAPI's Z-A sprite contribution</a>. Mega Butterfree pixel sprites by Dracoyan, concept by SplittingJaws, artwork by Eysselia, published by Anarlaurendil / Pokémon Sacred Phoenix (<a href="https://www.deviantart.com/anarlaurendil/art/Mega-Butterfree-full-sprite-set-971579821" target="_blank" rel="noopener noreferrer">original sprite sheet</a>; cropped front/back, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>). other custom forms may use base sprites.</footer>
+<footer><details><summary>Credits &amp; licenses</summary><p>Unofficial, noncommercial Pokémon fan project. Pokémon belongs to its respective rights holders. Battle engine: Pokémon Showdown / @pkmn/sim (MIT). Static sprites sourced from Pokémon Showdown. Mega Raichu X and Y pixel sprites by <a href="https://www.youtube.com/@RetroNC" target="_blank" rel="noopener noreferrer">RetroNC</a>, via <a href="https://github.com/Lerisia/damage-calc-sprite-pack" target="_blank" rel="noopener noreferrer">damage-calc-sprite-pack</a>. Additional Legends: Z-A Mega front and back pixel sprites by <a href="https://github.com/kyledovey" target="_blank" rel="noopener noreferrer">DoveKyle</a> and <a href="https://www.deviantart.com/mymarshlands" target="_blank" rel="noopener noreferrer">MyMarshlands</a>, via <a href="https://github.com/PokeAPI/sprites/pull/236" target="_blank" rel="noopener noreferrer">PokéAPI's Z-A sprite contribution</a>. Mega Butterfree pixel sprites by Dracoyan, concept by SplittingJaws, artwork by Eysselia, published by Anarlaurendil / Pokémon Sacred Phoenix (<a href="https://www.deviantart.com/anarlaurendil/art/Mega-Butterfree-full-sprite-set-971579821" target="_blank" rel="noopener noreferrer">original sprite sheet</a>; cropped front/back, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>).</p></details></footer>
 <script type="module" src="./src/main.js">
 </script>
 </body>

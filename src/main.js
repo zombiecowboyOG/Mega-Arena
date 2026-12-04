@@ -50,7 +50,7 @@ function showReference(kind,name,member=null){
     row.append(element('span',label),element('strong',value==null?'—':String(value)));
     stats.append(row);
    }
-   body.append(stats,element('small',member.stats?'Individual stats (level, IVs, EVs and nature; before temporary battle modifiers).':'Individual stats update when the simulator sends the next battle request.'));
+   body.append(stats,element('small',member.stats?'Individual stats before temporary modifiers.':'Individual stats unavailable.'));
   }else{
    for(const [stat,value] of Object.entries(data.baseStats||{}))body.append(element('p',stat.toUpperCase()+': '+value));
    body.append(element('p','Base stat total: '+Object.values(data.baseStats||{}).reduce((a,b)=>a+b,0)));
@@ -74,7 +74,7 @@ function showReference(kind,name,member=null){
      moves.append(row);
     }
     body.append(moves);
-   }else body.append(element('p',member.moves?'No moves available.':'Moves update when the simulator sends the next battle request.'));
+   }else body.append(element('p',member.moves?'No moves available.':'Current moves unavailable.'));
   }else{
    for(const ability of new Set(Object.values(data.abilities||{})))body.append(refButton('abilities',ability));
   }
@@ -183,7 +183,7 @@ function battleTeam(key,side,watch,size=6,builds=catalog){
  return randomTeam(builds,size);
 }
 function chosen(){return pickerCatalog().find(p=>p.id===$('build-choice').value)}
-function updatePreview(){const p=chosen(),box=$('build-preview');box.replaceChildren();$('build-add').disabled=!p||currentTeam.length>=6;$('random-with-mega').disabled=!p?.mega;if(!p)return;box.append(compactPokemon(p),element('small',p.source||'Arena build'),describeSet(p.set,p.megaAbility));if(p.mega){const crests=element('div');crests.dataset.megaCrests=p.id;crests.append(crestList(p.id));box.append(crests)}}
+function updatePreview(){const p=chosen(),box=$('build-preview');box.replaceChildren();$('build-add').disabled=!p||currentTeam.length>=6;$('random-with-mega').disabled=!p?.mega;if(!p)return;box.append(compactPokemon(p),describeSet(p.set,p.megaAbility));if(p.mega){const crests=element('div');crests.dataset.megaCrests=p.id;crests.append(crestList(p.id));box.append(crests)}}
 function updatePicker(){const query=id($('build-search').value),filter=$('build-filter').value,sel=$('build-choice'),prev=sel.value;sel.replaceChildren();for(const p of pickerCatalog()){if(filter==='mega'&&!p.mega||filter==='normal'&&p.mega||query&&!id(displaySpecies(p.label)).includes(query)&&!id(p.base).includes(query))continue;const option=element('option',displaySpecies(p.label));option.value=p.id;sel.append(option)}if(Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;else if(sel.options.length)sel.selectedIndex=0;$('build-count').textContent=sel.options.length+' available build'+(sel.options.length===1?'':'s');updatePreview()}
 function syncTeam(){const box=$('team-slots');box.replaceChildren();$('team-count').textContent='Your team ('+currentTeam.length+'/6)';for(let i=0;i<6;i++){const set=currentTeam[i],row=element('article');row.className='team-slot';if(!set){row.classList.add('empty-slot');row.append(element('span','Empty slot '+(i+1)));box.append(row);continue}const preset=catalog.find(p=>id(p.set.species)===id(set.species)&&id(p.set.item)===id(set.item));const h=element('div');h.className='slot-header';const label=preset?.label||set.species;const heading=element('div');heading.className='slot-identity';heading.append(pokemonImage(label),element('strong',displaySpecies(label)));h.append(heading,button('Remove',()=>{currentTeam.splice(i,1);syncTeam()}));const details=element('details');details.className='team-set-details';details.append(element('summary','Moveset & held item'),describeSet(set,preset?.megaAbility));row.append(h,details);box.append(row)}
  $('team1').value=currentTeam.length?Teams.export(currentTeam):'';updatePreview();updateEditorStatus();
@@ -543,7 +543,7 @@ function renderStats(){
  for(const [label,value] of [['Recorded sides',sum.battles],['Win rate',pct(sum.winRate)],['Wins / losses',sum.wins+' / '+sum.losses],['Forfeits / draws',sum.forfeits+' / '+sum.draws],['Mega evolution',pct(sum.activationRate)],['Mega survival',pct(sum.survivalRate)],['Avg. Mega damage',decimal(sum.averageDamage)],['Avg. ability activations',decimal(sum.averageActivations)],['Avg. turns',decimal(sum.averageTurns)],['Unresolved tests',sum.limited],...(mega&&mega!=='all'?[['Intended role',format==='all'?'Singles: '+intendedRole(mega,'singles')+' / Doubles: '+intendedRole(mega,'doubles'):intendedRole(mega,format)]]:[]),...roleDisplay(sum.rolePerformance).map(([label,value])=>[label,typeof value==='number'?value.toFixed(2):value??'—'])]){
   const card=element('div');card.className='hall-stat';card.append(element('strong',String(value)),element('small',label));summary.append(card);
  }
- $('stats-status').textContent=statsStorageError?'Browser storage unavailable; export records to retain this session’s results.':rows.length?'Statistics reflect recorded battles since v0.25.':'No recorded battles match these filters.';
+ $('stats-status').textContent=statsStorageError?'Browser storage unavailable; export records to retain this session’s results.':rows.length?'':'No recorded battles match these filters.';
  $('stats-export').disabled=!Object.keys(battleStats.rows).length;
  const renderGroup=(target,groups,name)=>{
   const box=$(target);box.replaceChildren();
@@ -655,7 +655,7 @@ function initRoster(){
   details.append(element('p','Evolution: '+(m.stone||'Special requirement')));
   if(m.removedMoves.length)details.append(element('p','Removed moves: '+m.removedMoves.join(', ')));
   for(const [k,v] of Object.entries(m.stats)){const row=element('div');row.className='stat';const bar=element('div');bar.className='bar';const fill=element('i');fill.style.width=Math.min(100,v/180*100)+'%';bar.append(fill);row.append(element('span',k.toUpperCase()),element('strong',v),bar);details.append(row)}
-  details.append(element('small',m.source));card.append(details);
+  card.append(details);
   const p=catalog.find(p=>p.id===id(m.name));
   if(p){const btn=button('View team build',()=>{$('build-filter').value='mega';$('build-search').value='';updatePicker();$('build-choice').value=p.id;updatePreview();openTab('teams');$('build-preview').scrollIntoView({block:'center',behavior:'instant'})});btn.className='roster-build';card.append(btn,button('View statistics',()=>{$('stats-mega').value=p.id;renderStats();openTab('stats')}))}
   $('roster').append(card);
