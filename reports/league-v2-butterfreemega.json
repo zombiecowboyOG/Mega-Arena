@@ -1,0 +1,6626 @@
+{
+  "version": 2,
+  "benchmark": "league-v2",
+  "focus": "butterfreemega",
+  "sourceCommit": "1e93f5d25d1c4cbb5a1694b41cb1027e6a573d3f",
+  "workflowRun": "47264147000",
+  "panel": {
+    "focus": "butterfreemega",
+    "roster": 119,
+    "panel": [
+      "pidgeotmega",
+      "blazikenmega",
+      "garchompmegaz",
+      "manectricmega",
+      "ampharosmega",
+      "gardevoirmega",
+      "charizardmegax",
+      "dragalgemega",
+      "slowbromega",
+      "salamencemega",
+      "greninjamega",
+      "emboarmega",
+      "scraftymega",
+      "venusaurmega",
+      "absolmegaz",
+      "venomothmega",
+      "dugtriomega",
+      "machampmega",
+      "golemmega",
+      "tentacruelmega"
+    ],
+    "method": "15 official and 5 custom opponents; 5 battles per opponent; fixed seeds; Hard vs Hard; six-member complementary teams"
+  },
+  "results": [
+    {
+      "focus": "butterfreemega",
+      "format": "singles",
+      "difficulty": "hard",
+      "requested": 100,
+      "set": {
+        "species": "Butterfree",
+        "item": "Butterfrite",
+        "ability": "Compound Eyes",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Quiver Dance",
+          "Bug Buzz",
+          "Psychic",
+          "Sleep Powder"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 52,
+      "losses": 48,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 52,
+      "transformed": 76,
+      "survived": 23,
+      "transformedCompleted": 76,
+      "averageDamage": 88.96691531442285,
+      "averageTurns": 24.45,
+      "averageActivations": 0,
+      "focusLed": 0,
+      "participated": 80,
+      "errors": [],
+      "matchups": [
+        {
+          "mega": "pidgeotmega",
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 40,
+          "transformed": 3,
+          "survived": 1,
+          "transformedCompleted": 3,
+          "averageDamage": 49.60079840319361,
+          "averageTurns": 18.2,
+          "averageActivations": 0
+        },
+        {
+          "mega": "blazikenmega",
+          "games": 5,
+          "wins": 4,
+          "losses": 1,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 80,
+          "transformed": 3,
+          "survived": 1,
+          "transformedCompleted": 3,
+          "averageDamage": 107.56194155230516,
+          "averageTurns": 21,
+          "averageActivations": 0
+        },
+        {
+          "mega": "garchompmegaz",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 2,
+          "survived": 0,
+          "transformedCompleted": 2,
+          "averageDamage": 45.0440414507772,
+          "averageTurns": 46.2,
+          "averageActivations": 0
+        },
+        {
+          "mega": "manectricmega",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 4,
+          "survived": 2,
+          "transformedCompleted": 4,
+          "averageDamage": 49.44384482580393,
+          "averageTurns": 24.2,
+          "averageActivations": 0
+        },
+        {
+          "mega": "ampharosmega",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 4,
+          "survived": 2,
+          "transformedCompleted": 4,
+          "averageDamage": 63.571801936948134,
+          "averageTurns": 21,
+          "averageActivations": 0
+        },
+        {
+          "mega": "gardevoirmega",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 2,
+          "survived": 0,
+          "transformedCompleted": 2,
+          "averageDamage": 149.5986769573147,
+          "averageTurns": 28.6,
+          "averageActivations": 0
+        },
+        {
+          "mega": "charizardmegax",
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 40,
+          "transformed": 3,
+          "survived": 0,
+          "transformedCompleted": 3,
+          "averageDamage": 54.63049840626346,
+          "averageTurns": 21,
+          "averageActivations": 0
+        },
+        {
+          "mega": "dragalgemega",
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 40,
+          "transformed": 5,
+          "survived": 1,
+          "transformedCompleted": 5,
+          "averageDamage": 122.07800616781978,
+          "averageTurns": 29.4,
+          "averageActivations": 0
+        },
+        {
+          "mega": "slowbromega",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 4,
+          "survived": 2,
+          "transformedCompleted": 4,
+          "averageDamage": 130.77201985831428,
+          "averageTurns": 22,
+          "averageActivations": 0
+        },
+        {
+          "mega": "salamencemega",
+          "games": 5,
+          "wins": 1,
+          "losses": 4,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 20,
+          "transformed": 4,
+          "survived": 0,
+          "transformedCompleted": 4,
+          "averageDamage": 53.460122053872055,
+          "averageTurns": 24,
+          "averageActivations": 0
+        },
+        {
+          "mega": "greninjamega",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 4,
+          "survived": 1,
+          "transformedCompleted": 4,
+          "averageDamage": 141.2875717312401,
+          "averageTurns": 28,
+          "averageActivations": 0
+        },
+        {
+          "mega": "emboarmega",
+          "games": 5,
+          "wins": 4,
+          "losses": 1,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 80,
+          "transformed": 2,
+          "survived": 0,
+          "transformedCompleted": 2,
+          "averageDamage": 93.53916432404804,
+          "averageTurns": 22.4,
+          "averageActivations": 0
+        },
+        {
+          "mega": "scraftymega",
+          "games": 5,
+          "wins": 0,
+          "losses": 5,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 0,
+          "transformed": 5,
+          "survived": 0,
+          "transformedCompleted": 5,
+          "averageDamage": 63.48146017064694,
+          "averageTurns": 25.8,
+          "averageActivations": 0
+        },
+        {
+          "mega": "venusaurmega",
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 40,
+          "transformed": 5,
+          "survived": 1,
+          "transformedCompleted": 5,
+          "averageDamage": 96.91399079860363,
+          "averageTurns": 25.2,
+          "averageActivations": 0
+        },
+        {
+          "mega": "absolmegaz",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 5,
+          "survived": 3,
+          "transformedCompleted": 5,
+          "averageDamage": 72.17592500596606,
+          "averageTurns": 21.8,
+          "averageActivations": 0
+        },
+        {
+          "mega": "venomothmega",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 5,
+          "survived": 3,
+          "transformedCompleted": 5,
+          "averageDamage": 149.38266799270895,
+          "averageTurns": 27.8,
+          "averageActivations": 0
+        },
+        {
+          "mega": "dugtriomega",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 3,
+          "survived": 1,
+          "transformedCompleted": 3,
+          "averageDamage": 63.85433517413213,
+          "averageTurns": 17.6,
+          "averageActivations": 0
+        },
+        {
+          "mega": "machampmega",
+          "games": 5,
+          "wins": 1,
+          "losses": 4,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 20,
+          "transformed": 5,
+          "survived": 0,
+          "transformedCompleted": 5,
+          "averageDamage": 57.42295180067457,
+          "averageTurns": 21.4,
+          "averageActivations": 0
+        },
+        {
+          "mega": "golemmega",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 4,
+          "survived": 2,
+          "transformedCompleted": 4,
+          "averageDamage": 50.92301994503681,
+          "averageTurns": 23.8,
+          "averageActivations": 0
+        },
+        {
+          "mega": "tentacruelmega",
+          "games": 5,
+          "wins": 4,
+          "losses": 1,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 80,
+          "transformed": 4,
+          "survived": 3,
+          "transformedCompleted": 4,
+          "averageDamage": 148.26763668430334,
+          "averageTurns": 19.6,
+          "averageActivations": 0
+        }
+      ],
+      "focusTeams": [
+        [
+          "Butterfree",
+          "Goodra-Hisui",
+          "Swampert",
+          "Enamorus",
+          "Magearna",
+          "Cyclizar"
+        ],
+        [
+          "Butterfree",
+          "Klefki",
+          "Flygon",
+          "Houndoom",
+          "Mantine",
+          "Togedemaru"
+        ],
+        [
+          "Butterfree",
+          "Klefki",
+          "Morpeko",
+          "Salamence",
+          "Aggron",
+          "Azumarill"
+        ],
+        [
+          "Butterfree",
+          "Iron Treads",
+          "Cramorant",
+          "Hydreigon",
+          "Klefki",
+          "Keldeo"
+        ],
+        [
+          "Butterfree",
+          "Tinkaton",
+          "Swampert",
+          "Weezing-Galar",
+          "Iron Jugulis",
+          "Magnezone"
+        ],
+        [
+          "Butterfree",
+          "Tinkaton",
+          "Ting-Lu",
+          "Cramorant",
+          "Heatran",
+          "Hydreigon"
+        ],
+        [
+          "Butterfree",
+          "Excadrill",
+          "Hydreigon",
+          "Primarina",
+          "Klefki",
+          "Moltres"
+        ],
+        [
+          "Butterfree",
+          "Excadrill",
+          "Tapu Fini",
+          "Garchomp",
+          "Magearna",
+          "Zarude"
+        ],
+        [
+          "Butterfree",
+          "Kingambit",
+          "Gastrodon",
+          "Giratina-Origin",
+          "Tinkaton",
+          "Ho-Oh"
+        ],
+        [
+          "Butterfree",
+          "Archaludon",
+          "Swampert",
+          "Thundurus-Therian",
+          "Weezing-Galar",
+          "Houndoom"
+        ]
+      ],
+      "opponentTeams": [
+        [
+          "Pidgeot",
+          "Excadrill",
+          "Qwilfish",
+          "Giratina-Origin",
+          "Ting-Lu",
+          "Magearna"
+        ],
+        [
+          "Blaziken",
+          "Solrock",
+          "Celesteela",
+          "Cyclizar",
+          "Magearna",
+          "Giratina-Origin"
+        ],
+        [
+          "Garchomp",
+          "Heatran",
+          "Fezandipiti",
+          "Starmie",
+          "Corviknight",
+          "Zarude"
+        ],
+        [
+          "Manectric",
+          "Decidueye",
+          "Greninja-Bond",
+          "Forretress",
+          "Enamorus-Therian",
+          "Dialga"
+        ],
+        [
+          "Ampharos",
+          "Durant",
+          "Mantine",
+          "Ferrothorn",
+          "Tapu Fini",
+          "Landorus"
+        ],
+        [
+          "Gardevoir",
+          "Goodra-Hisui",
+          "Weezing-Galar",
+          "Zoroark-Hisui",
+          "Yveltal",
+          "Iron Treads"
+        ],
+        [
+          "Charizard",
+          "Celesteela",
+          "Weezing-Galar",
+          "Stunfisk-Galar",
+          "Starmie",
+          "Meowscarada"
+        ],
+        [
+          "Dragalge",
+          "Orthworm",
+          "Bombirdier",
+          "Victini",
+          "Tapu Bulu",
+          "Gholdengo"
+        ],
+        [
+          "Slowbro",
+          "Meowscarada",
+          "Magearna",
+          "Skeledirge",
+          "Hydreigon",
+          "Silvally-Steel"
+        ],
+        [
+          "Salamence",
+          "Empoleon",
+          "Whimsicott",
+          "Aegislash",
+          "Morpeko",
+          "Charizard"
+        ],
+        [
+          "Greninja",
+          "Roserade",
+          "Ceruledge",
+          "Silvally-Steel",
+          "Salamence",
+          "Klefki"
+        ],
+        [
+          "Emboar",
+          "Latios",
+          "Silvally-Steel",
+          "Tapu Fini",
+          "Ferrothorn",
+          "Thundurus-Therian"
+        ],
+        [
+          "Scrafty",
+          "Emolga",
+          "Gholdengo",
+          "Primarina",
+          "Claydol",
+          "Eternatus"
+        ],
+        [
+          "Venusaur",
+          "Heatran",
+          "Cyclizar",
+          "Weezing-Galar",
+          "Aegislash",
+          "Hydreigon"
+        ],
+        [
+          "Absol",
+          "Weezing-Galar",
+          "Celesteela",
+          "Garchomp",
+          "Centiskorch",
+          "Heliolisk"
+        ],
+        [
+          "Venomoth",
+          "Excadrill",
+          "Seismitoad",
+          "Giratina-Origin",
+          "Greninja",
+          "Ho-Oh"
+        ],
+        [
+          "Dugtrio",
+          "Tentacruel",
+          "Hydreigon",
+          "Silvally-Steel",
+          "Ho-Oh",
+          "Iron Leaves"
+        ],
+        [
+          "Machamp",
+          "Dialga",
+          "Corviknight",
+          "Charizard",
+          "Latias",
+          "Stakataka"
+        ],
+        [
+          "Golem",
+          "Charizard",
+          "Swanna",
+          "Goodra-Hisui",
+          "Pheromosa",
+          "Necrozma-Dusk-Mane"
+        ],
+        [
+          "Tentacruel",
+          "Zarude",
+          "Magearna",
+          "Claydol",
+          "Charizard",
+          "Hydreigon"
+        ]
+      ],
+      "rows": [
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 13,
+          "moves": 1,
+          "scenario": 0,
+          "opponent": "pidgeotmega",
+          "lineup": 0,
+          "seed": [
+            36109,
+            43819,
+            14926,
+            28630
+          ],
+          "leads": [
+            "Magearna"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 20.60301507537688,
+          "activations": 0,
+          "turns": 18,
+          "moves": 1,
+          "scenario": 1,
+          "opponent": "blazikenmega",
+          "lineup": 1,
+          "seed": [
+            64277,
+            16981,
+            37304,
+            31982
+          ],
+          "leads": [
+            "Flygon"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 15,
+          "moves": 0,
+          "scenario": 2,
+          "opponent": "garchompmegaz",
+          "lineup": 2,
+          "seed": [
+            26908,
+            55678,
+            59683,
+            35334
+          ],
+          "leads": [
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 50.177935943060504,
+          "activations": 0,
+          "turns": 25,
+          "moves": 1,
+          "scenario": 3,
+          "opponent": "manectricmega",
+          "lineup": 3,
+          "seed": [
+            55075,
+            28839,
+            16526,
+            38686
+          ],
+          "leads": [
+            "Iron Treads"
+          ],
+          "opponentLeads": [
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 110.0350935828877,
+          "activations": 0,
+          "turns": 27,
+          "moves": 7,
+          "scenario": 4,
+          "opponent": "ampharosmega",
+          "lineup": 4,
+          "seed": [
+            17706,
+            2001,
+            38905,
+            42038
+          ],
+          "leads": [
+            "Swampert"
+          ],
+          "opponentLeads": [
+            "Landorus"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 58,
+          "moves": 0,
+          "scenario": 5,
+          "opponent": "gardevoirmega",
+          "lineup": 5,
+          "seed": [
+            45873,
+            40698,
+            61284,
+            45390
+          ],
+          "leads": [
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Yveltal"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": false,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 26,
+          "moves": 0,
+          "scenario": 6,
+          "opponent": "charizardmegax",
+          "lineup": 6,
+          "seed": [
+            8504,
+            13860,
+            18127,
+            48742
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Charizard"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 30.423280423280424,
+          "activations": 0,
+          "turns": 32,
+          "moves": 2,
+          "scenario": 7,
+          "opponent": "dragalgemega",
+          "lineup": 7,
+          "seed": [
+            36671,
+            52557,
+            40505,
+            52095
+          ],
+          "leads": [
+            "Garchomp"
+          ],
+          "opponentLeads": [
+            "Victini"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 100,
+          "activations": 0,
+          "turns": 24,
+          "moves": 1,
+          "scenario": 8,
+          "opponent": "slowbromega",
+          "lineup": 8,
+          "seed": [
+            64838,
+            25718,
+            62884,
+            55447
+          ],
+          "leads": [
+            "Ho-Oh"
+          ],
+          "opponentLeads": [
+            "Hydreigon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 44,
+          "moves": 4,
+          "scenario": 9,
+          "opponent": "salamencemega",
+          "lineup": 9,
+          "seed": [
+            27469,
+            64416,
+            19727,
+            58799
+          ],
+          "leads": [
+            "Thundurus-Therian"
+          ],
+          "opponentLeads": [
+            "Salamence"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 21,
+          "moves": 0,
+          "scenario": 10,
+          "opponent": "greninjamega",
+          "lineup": 0,
+          "seed": [
+            55636,
+            37577,
+            42106,
+            62151
+          ],
+          "leads": [
+            "Magearna"
+          ],
+          "opponentLeads": [
+            "Ceruledge"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 97.25274725274726,
+          "activations": 0,
+          "turns": 23,
+          "moves": 2,
+          "scenario": 11,
+          "opponent": "emboarmega",
+          "lineup": 1,
+          "seed": [
+            18267,
+            10739,
+            64485,
+            65503
+          ],
+          "leads": [
+            "Flygon"
+          ],
+          "opponentLeads": [
+            "Thundurus-Therian"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 38.18681318681318,
+          "activations": 0,
+          "turns": 21,
+          "moves": 2,
+          "scenario": 12,
+          "opponent": "scraftymega",
+          "lineup": 2,
+          "seed": [
+            46435,
+            49436,
+            21328,
+            3319
+          ],
+          "leads": [
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Eternatus"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 152.57416202078602,
+          "activations": 0,
+          "turns": 16,
+          "moves": 2,
+          "scenario": 13,
+          "opponent": "venusaurmega",
+          "lineup": 3,
+          "seed": [
+            9066,
+            22597,
+            43706,
+            6672
+          ],
+          "leads": [
+            "Iron Treads"
+          ],
+          "opponentLeads": [
+            "Hydreigon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 91.01796407185628,
+          "activations": 0,
+          "turns": 23,
+          "moves": 1,
+          "scenario": 14,
+          "opponent": "absolmegaz",
+          "lineup": 4,
+          "seed": [
+            37233,
+            61295,
+            549,
+            10024
+          ],
+          "leads": [
+            "Swampert"
+          ],
+          "opponentLeads": [
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 183.43588950118425,
+          "activations": 0,
+          "turns": 29,
+          "moves": 9,
+          "scenario": 15,
+          "opponent": "venomothmega",
+          "lineup": 5,
+          "seed": [
+            65400,
+            34456,
+            22928,
+            13376
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Ho-Oh"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 191.5630055223964,
+          "activations": 0,
+          "turns": 15,
+          "moves": 3,
+          "scenario": 16,
+          "opponent": "dugtriomega",
+          "lineup": 6,
+          "seed": [
+            28031,
+            7618,
+            45307,
+            16728
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Ho-Oh"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 16,
+          "moves": 0,
+          "scenario": 17,
+          "opponent": "machampmega",
+          "lineup": 7,
+          "seed": [
+            56198,
+            46315,
+            2150,
+            20080
+          ],
+          "leads": [
+            "Garchomp"
+          ],
+          "opponentLeads": [
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 28,
+          "moves": 0,
+          "scenario": 18,
+          "opponent": "golemmega",
+          "lineup": 8,
+          "seed": [
+            18829,
+            19476,
+            24529,
+            23432
+          ],
+          "leads": [
+            "Giratina-Origin"
+          ],
+          "opponentLeads": [
+            "Golem"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 102.47252747252747,
+          "activations": 0,
+          "turns": 17,
+          "moves": 3,
+          "scenario": 19,
+          "opponent": "tentacruelmega",
+          "lineup": 9,
+          "seed": [
+            46996,
+            58174,
+            46908,
+            26784
+          ],
+          "leads": [
+            "Thundurus-Therian"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": false,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 16,
+          "moves": 0,
+          "scenario": 20,
+          "opponent": "pidgeotmega",
+          "lineup": 3,
+          "seed": [
+            9627,
+            31335,
+            3750,
+            30137
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 88.83109772789489,
+          "activations": 0,
+          "turns": 26,
+          "moves": 2,
+          "scenario": 21,
+          "opponent": "blazikenmega",
+          "lineup": 4,
+          "seed": [
+            37794,
+            4497,
+            26129,
+            33489
+          ],
+          "leads": [
+            "Iron Jugulis"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 42,
+          "moves": 0,
+          "scenario": 22,
+          "opponent": "garchompmegaz",
+          "lineup": 5,
+          "seed": [
+            425,
+            43194,
+            48508,
+            36841
+          ],
+          "leads": [
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 22,
+          "moves": 0,
+          "scenario": 23,
+          "opponent": "manectricmega",
+          "lineup": 6,
+          "seed": [
+            28592,
+            16355,
+            5351,
+            40193
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 18,
+          "moves": 0,
+          "scenario": 24,
+          "opponent": "ampharosmega",
+          "lineup": 7,
+          "seed": [
+            56760,
+            55053,
+            27730,
+            43545
+          ],
+          "leads": [
+            "Garchomp"
+          ],
+          "opponentLeads": [
+            "Landorus"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 16,
+          "moves": 0,
+          "scenario": 25,
+          "opponent": "gardevoirmega",
+          "lineup": 8,
+          "seed": [
+            19391,
+            28214,
+            50109,
+            46897
+          ],
+          "leads": [
+            "Ho-Oh"
+          ],
+          "opponentLeads": [
+            "Iron Treads"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 65.32663316582915,
+          "activations": 0,
+          "turns": 21,
+          "moves": 4,
+          "scenario": 26,
+          "opponent": "charizardmegax",
+          "lineup": 9,
+          "seed": [
+            47558,
+            1376,
+            6951,
+            50250
+          ],
+          "leads": [
+            "Thundurus-Therian"
+          ],
+          "opponentLeads": [
+            "Stunfisk-Galar"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 140.9022529802725,
+          "activations": 0,
+          "turns": 21,
+          "moves": 5,
+          "scenario": 27,
+          "opponent": "dragalgemega",
+          "lineup": 0,
+          "seed": [
+            10189,
+            40073,
+            29330,
+            53602
+          ],
+          "leads": [
+            "Magearna"
+          ],
+          "opponentLeads": [
+            "Victini"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 142.63712976196345,
+          "activations": 0,
+          "turns": 25,
+          "moves": 8,
+          "scenario": 28,
+          "opponent": "slowbromega",
+          "lineup": 1,
+          "seed": [
+            38356,
+            13235,
+            51709,
+            56954
+          ],
+          "leads": [
+            "Flygon"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 17,
+          "moves": 2,
+          "scenario": 29,
+          "opponent": "salamencemega",
+          "lineup": 2,
+          "seed": [
+            987,
+            51932,
+            8552,
+            60306
+          ],
+          "leads": [
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Salamence"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 56.013745704467354,
+          "activations": 0,
+          "turns": 19,
+          "moves": 1,
+          "scenario": 30,
+          "opponent": "greninjamega",
+          "lineup": 3,
+          "seed": [
+            29154,
+            25093,
+            30931,
+            63658
+          ],
+          "leads": [
+            "Iron Treads"
+          ],
+          "opponentLeads": [
+            "Salamence"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 22,
+          "moves": 0,
+          "scenario": 31,
+          "opponent": "emboarmega",
+          "lineup": 4,
+          "seed": [
+            57321,
+            63791,
+            53310,
+            1474
+          ],
+          "leads": [
+            "Iron Jugulis"
+          ],
+          "opponentLeads": [
+            "Thundurus-Therian"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 109.4440748133363,
+          "activations": 0,
+          "turns": 37,
+          "moves": 3,
+          "scenario": 32,
+          "opponent": "scraftymega",
+          "lineup": 5,
+          "seed": [
+            19952,
+            36952,
+            10152,
+            4826
+          ],
+          "leads": [
+            "Ting-Lu"
+          ],
+          "opponentLeads": [
+            "Eternatus"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 96.61538461538461,
+          "activations": 0,
+          "turns": 41,
+          "moves": 1,
+          "scenario": 33,
+          "opponent": "venusaurmega",
+          "lineup": 6,
+          "seed": [
+            48119,
+            10114,
+            32531,
+            8179
+          ],
+          "leads": [
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 20,
+          "moves": 0,
+          "scenario": 34,
+          "opponent": "absolmegaz",
+          "lineup": 7,
+          "seed": [
+            10750,
+            48811,
+            54910,
+            11531
+          ],
+          "leads": [
+            "Garchomp"
+          ],
+          "opponentLeads": [
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 258.8927627381278,
+          "activations": 0,
+          "turns": 24,
+          "moves": 9,
+          "scenario": 35,
+          "opponent": "venomothmega",
+          "lineup": 8,
+          "seed": [
+            38918,
+            21972,
+            11753,
+            14883
+          ],
+          "leads": [
+            "Ho-Oh"
+          ],
+          "opponentLeads": [
+            "Ho-Oh"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 16,
+          "moves": 0,
+          "scenario": 36,
+          "opponent": "dugtriomega",
+          "lineup": 9,
+          "seed": [
+            1549,
+            60670,
+            34132,
+            18235
+          ],
+          "leads": [
+            "Thundurus-Therian"
+          ],
+          "opponentLeads": [
+            "Hydreigon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 144,
+          "activations": 0,
+          "turns": 30,
+          "moves": 4,
+          "scenario": 37,
+          "opponent": "machampmega",
+          "lineup": 0,
+          "seed": [
+            29716,
+            33831,
+            56511,
+            21587
+          ],
+          "leads": [
+            "Magearna"
+          ],
+          "opponentLeads": [
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 103.43613672759402,
+          "activations": 0,
+          "turns": 34,
+          "moves": 4,
+          "scenario": 38,
+          "opponent": "golemmega",
+          "lineup": 1,
+          "seed": [
+            57883,
+            6993,
+            13354,
+            24939
+          ],
+          "leads": [
+            "Flygon"
+          ],
+          "opponentLeads": [
+            "Goodra-Hisui"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 102.54198887532219,
+          "activations": 0,
+          "turns": 24,
+          "moves": 4,
+          "scenario": 39,
+          "opponent": "tentacruelmega",
+          "lineup": 2,
+          "seed": [
+            20514,
+            45690,
+            35732,
+            28292
+          ],
+          "leads": [
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 30,
+          "moves": 0,
+          "scenario": 40,
+          "opponent": "pidgeotmega",
+          "lineup": 6,
+          "seed": [
+            48681,
+            18851,
+            58111,
+            31644
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 14,
+          "moves": 0,
+          "scenario": 41,
+          "opponent": "blazikenmega",
+          "lineup": 7,
+          "seed": [
+            11312,
+            57549,
+            14954,
+            34996
+          ],
+          "leads": [
+            "Garchomp"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 25,
+          "moves": 0,
+          "scenario": 42,
+          "opponent": "garchompmegaz",
+          "lineup": 8,
+          "seed": [
+            39479,
+            30710,
+            37333,
+            38348
+          ],
+          "leads": [
+            "Ho-Oh"
+          ],
+          "opponentLeads": [
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 25,
+          "moves": 0,
+          "scenario": 43,
+          "opponent": "manectricmega",
+          "lineup": 9,
+          "seed": [
+            2110,
+            3872,
+            59712,
+            41700
+          ],
+          "leads": [
+            "Thundurus-Therian"
+          ],
+          "opponentLeads": [
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 22.15909090909091,
+          "activations": 0,
+          "turns": 24,
+          "moves": 1,
+          "scenario": 44,
+          "opponent": "ampharosmega",
+          "lineup": 0,
+          "seed": [
+            30277,
+            42569,
+            16555,
+            45052
+          ],
+          "leads": [
+            "Magearna"
+          ],
+          "opponentLeads": [
+            "Landorus"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 111.91665216024344,
+          "activations": 0,
+          "turns": 35,
+          "moves": 4,
+          "scenario": 45,
+          "opponent": "gardevoirmega",
+          "lineup": 1,
+          "seed": [
+            58444,
+            15730,
+            38933,
+            48404
+          ],
+          "leads": [
+            "Flygon"
+          ],
+          "opponentLeads": [
+            "Iron Treads"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 98.56486205296123,
+          "activations": 0,
+          "turns": 19,
+          "moves": 3,
+          "scenario": 46,
+          "opponent": "charizardmegax",
+          "lineup": 2,
+          "seed": [
+            21075,
+            54428,
+            61312,
+            51757
+          ],
+          "leads": [
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Stunfisk-Galar"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 65.34391534391534,
+          "activations": 0,
+          "turns": 26,
+          "moves": 3,
+          "scenario": 47,
+          "opponent": "dragalgemega",
+          "lineup": 3,
+          "seed": [
+            49243,
+            27589,
+            18155,
+            55109
+          ],
+          "leads": [
+            "Iron Treads"
+          ],
+          "opponentLeads": [
+            "Victini"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 217.76059434134444,
+          "activations": 0,
+          "turns": 21,
+          "moves": 6,
+          "scenario": 48,
+          "opponent": "slowbromega",
+          "lineup": 4,
+          "seed": [
+            11874,
+            751,
+            40534,
+            58461
+          ],
+          "leads": [
+            "Iron Jugulis"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 125.625,
+          "activations": 0,
+          "turns": 33,
+          "moves": 2,
+          "scenario": 49,
+          "opponent": "salamencemega",
+          "lineup": 5,
+          "seed": [
+            40041,
+            39448,
+            62913,
+            61813
+          ],
+          "leads": [
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Salamence"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 303.73282087118565,
+          "activations": 0,
+          "turns": 54,
+          "moves": 21,
+          "scenario": 50,
+          "opponent": "greninjamega",
+          "lineup": 6,
+          "seed": [
+            2672,
+            12609,
+            19756,
+            65165
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Greninja"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 25,
+          "moves": 0,
+          "scenario": 51,
+          "opponent": "emboarmega",
+          "lineup": 7,
+          "seed": [
+            30839,
+            51307,
+            42134,
+            2981
+          ],
+          "leads": [
+            "Magearna"
+          ],
+          "opponentLeads": [
+            "Thundurus-Therian"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 36.227544910179645,
+          "activations": 0,
+          "turns": 32,
+          "moves": 2,
+          "scenario": 52,
+          "opponent": "scraftymega",
+          "lineup": 8,
+          "seed": [
+            59006,
+            24468,
+            64513,
+            6334
+          ],
+          "leads": [
+            "Ho-Oh"
+          ],
+          "opponentLeads": [
+            "Eternatus"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 177.93594306049823,
+          "activations": 0,
+          "turns": 20,
+          "moves": 2,
+          "scenario": 53,
+          "opponent": "venusaurmega",
+          "lineup": 9,
+          "seed": [
+            21637,
+            63166,
+            21356,
+            9686
+          ],
+          "leads": [
+            "Thundurus-Therian"
+          ],
+          "opponentLeads": [
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 100,
+          "activations": 0,
+          "turns": 25,
+          "moves": 1,
+          "scenario": 54,
+          "opponent": "absolmegaz",
+          "lineup": 0,
+          "seed": [
+            49804,
+            36327,
+            43735,
+            13038
+          ],
+          "leads": [
+            "Swampert"
+          ],
+          "opponentLeads": [
+            "Celesteela"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 110.73153899240856,
+          "activations": 0,
+          "turns": 27,
+          "moves": 6,
+          "scenario": 55,
+          "opponent": "venomothmega",
+          "lineup": 1,
+          "seed": [
+            12435,
+            9489,
+            578,
+            16390
+          ],
+          "leads": [
+            "Flygon"
+          ],
+          "opponentLeads": [
+            "Ho-Oh"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": false,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 15,
+          "moves": 0,
+          "scenario": 56,
+          "opponent": "dugtriomega",
+          "lineup": 2,
+          "seed": [
+            40602,
+            48186,
+            22957,
+            19742
+          ],
+          "leads": [
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Ho-Oh"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 56.930693069306926,
+          "activations": 0,
+          "turns": 13,
+          "moves": 2,
+          "scenario": 57,
+          "opponent": "machampmega",
+          "lineup": 3,
+          "seed": [
+            3233,
+            21347,
+            45336,
+            23094
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 41.781366781366785,
+          "activations": 0,
+          "turns": 26,
+          "moves": 2,
+          "scenario": 58,
+          "opponent": "golemmega",
+          "lineup": 4,
+          "seed": [
+            31401,
+            60045,
+            2178,
+            26446
+          ],
+          "leads": [
+            "Swampert"
+          ],
+          "opponentLeads": [
+            "Necrozma-Dusk-Mane"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 168.42165242165242,
+          "activations": 0,
+          "turns": 21,
+          "moves": 4,
+          "scenario": 59,
+          "opponent": "tentacruelmega",
+          "lineup": 5,
+          "seed": [
+            59568,
+            33206,
+            24557,
+            29799
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 48.80239520958084,
+          "activations": 0,
+          "turns": 20,
+          "moves": 1,
+          "scenario": 60,
+          "opponent": "pidgeotmega",
+          "lineup": 9,
+          "seed": [
+            22199,
+            6368,
+            46936,
+            33151
+          ],
+          "leads": [
+            "Thundurus-Therian"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 15,
+          "moves": 0,
+          "scenario": 61,
+          "opponent": "blazikenmega",
+          "lineup": 0,
+          "seed": [
+            50366,
+            45065,
+            3779,
+            36503
+          ],
+          "leads": [
+            "Magearna"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 90.0880829015544,
+          "activations": 0,
+          "turns": 127,
+          "moves": 5,
+          "scenario": 62,
+          "opponent": "garchompmegaz",
+          "lineup": 1,
+          "seed": [
+            12997,
+            18226,
+            26158,
+            39855
+          ],
+          "leads": [
+            "Flygon"
+          ],
+          "opponentLeads": [
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 137.7104377104377,
+          "activations": 0,
+          "turns": 23,
+          "moves": 6,
+          "scenario": 63,
+          "opponent": "manectricmega",
+          "lineup": 2,
+          "seed": [
+            41164,
+            56924,
+            48537,
+            43207
+          ],
+          "leads": [
+            "Azumarill"
+          ],
+          "opponentLeads": [
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 88.66279069767441,
+          "activations": 0,
+          "turns": 16,
+          "moves": 2,
+          "scenario": 64,
+          "opponent": "ampharosmega",
+          "lineup": 3,
+          "seed": [
+            3795,
+            30085,
+            5379,
+            46559
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Tapu Fini"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 12,
+          "moves": 0,
+          "scenario": 65,
+          "opponent": "gardevoirmega",
+          "lineup": 4,
+          "seed": [
+            31962,
+            3247,
+            27758,
+            49912
+          ],
+          "leads": [
+            "Swampert"
+          ],
+          "opponentLeads": [
+            "Iron Treads"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 19,
+          "moves": 0,
+          "scenario": 66,
+          "opponent": "charizardmegax",
+          "lineup": 5,
+          "seed": [
+            60129,
+            41944,
+            50137,
+            53264
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Charizard"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 227.49965185907257,
+          "activations": 0,
+          "turns": 20,
+          "moves": 4,
+          "scenario": 67,
+          "opponent": "dragalgemega",
+          "lineup": 6,
+          "seed": [
+            22760,
+            15105,
+            6980,
+            56616
+          ],
+          "leads": [
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Victini"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 16,
+          "moves": 0,
+          "scenario": 68,
+          "opponent": "slowbromega",
+          "lineup": 7,
+          "seed": [
+            50927,
+            53803,
+            29359,
+            59968
+          ],
+          "leads": [
+            "Garchomp"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 16,
+          "moves": 0,
+          "scenario": 69,
+          "opponent": "salamencemega",
+          "lineup": 8,
+          "seed": [
+            13559,
+            26964,
+            51738,
+            63320
+          ],
+          "leads": [
+            "Ho-Oh"
+          ],
+          "opponentLeads": [
+            "Salamence"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 89.59616021185039,
+          "activations": 0,
+          "turns": 32,
+          "moves": 2,
+          "scenario": 70,
+          "opponent": "greninjamega",
+          "lineup": 9,
+          "seed": [
+            41726,
+            126,
+            8580,
+            1136
+          ],
+          "leads": [
+            "Thundurus-Therian"
+          ],
+          "opponentLeads": [
+            "Salamence"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 26,
+          "moves": 0,
+          "scenario": 71,
+          "opponent": "emboarmega",
+          "lineup": 0,
+          "seed": [
+            4357,
+            38823,
+            30959,
+            4488
+          ],
+          "leads": [
+            "Magearna"
+          ],
+          "opponentLeads": [
+            "Thundurus-Therian"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 61.648041496624586,
+          "activations": 0,
+          "turns": 22,
+          "moves": 3,
+          "scenario": 72,
+          "opponent": "scraftymega",
+          "lineup": 1,
+          "seed": [
+            32524,
+            11984,
+            53338,
+            7841
+          ],
+          "leads": [
+            "Flygon"
+          ],
+          "opponentLeads": [
+            "Eternatus"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 34.4559585492228,
+          "activations": 0,
+          "turns": 24,
+          "moves": 6,
+          "scenario": 73,
+          "opponent": "venusaurmega",
+          "lineup": 2,
+          "seed": [
+            60691,
+            50682,
+            10181,
+            11193
+          ],
+          "leads": [
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 61.83821037170941,
+          "activations": 0,
+          "turns": 23,
+          "moves": 2,
+          "scenario": 74,
+          "opponent": "absolmegaz",
+          "lineup": 3,
+          "seed": [
+            23322,
+            23843,
+            32560,
+            14545
+          ],
+          "leads": [
+            "Iron Treads"
+          ],
+          "opponentLeads": [
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 42.45283018867924,
+          "activations": 0,
+          "turns": 30,
+          "moves": 4,
+          "scenario": 75,
+          "opponent": "venomothmega",
+          "lineup": 4,
+          "seed": [
+            51489,
+            62541,
+            54939,
+            17897
+          ],
+          "leads": [
+            "Iron Jugulis"
+          ],
+          "opponentLeads": [
+            "Ho-Oh"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 19,
+          "moves": 0,
+          "scenario": 76,
+          "opponent": "dugtriomega",
+          "lineup": 5,
+          "seed": [
+            14120,
+            35702,
+            11782,
+            21249
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Ho-Oh"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 65.93406593406593,
+          "activations": 0,
+          "turns": 20,
+          "moves": 1,
+          "scenario": 77,
+          "opponent": "machampmega",
+          "lineup": 6,
+          "seed": [
+            42287,
+            8863,
+            34160,
+            24601
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 58.47457627118644,
+          "activations": 0,
+          "turns": 17,
+          "moves": 1,
+          "scenario": 78,
+          "opponent": "golemmega",
+          "lineup": 7,
+          "seed": [
+            4918,
+            47561,
+            56539,
+            27953
+          ],
+          "leads": [
+            "Garchomp"
+          ],
+          "opponentLeads": [
+            "Pheromosa"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 18,
+          "moves": 0,
+          "scenario": 79,
+          "opponent": "tentacruelmega",
+          "lineup": 8,
+          "seed": [
+            33085,
+            20722,
+            13382,
+            31306
+          ],
+          "leads": [
+            "Ho-Oh"
+          ],
+          "opponentLeads": [
+            "Hydreigon"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 100,
+          "activations": 0,
+          "turns": 12,
+          "moves": 2,
+          "scenario": 80,
+          "opponent": "pidgeotmega",
+          "lineup": 2,
+          "seed": [
+            61252,
+            59420,
+            35761,
+            34658
+          ],
+          "leads": [
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 213.2517118536437,
+          "activations": 0,
+          "turns": 32,
+          "moves": 5,
+          "scenario": 81,
+          "opponent": "blazikenmega",
+          "lineup": 3,
+          "seed": [
+            23884,
+            32581,
+            58140,
+            38010
+          ],
+          "leads": [
+            "Iron Treads"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 22,
+          "moves": 0,
+          "scenario": 82,
+          "opponent": "garchompmegaz",
+          "lineup": 4,
+          "seed": [
+            52051,
+            5742,
+            14983,
+            41362
+          ],
+          "leads": [
+            "Iron Jugulis"
+          ],
+          "opponentLeads": [
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 9.887005649717514,
+          "activations": 0,
+          "turns": 26,
+          "moves": 1,
+          "scenario": 83,
+          "opponent": "manectricmega",
+          "lineup": 5,
+          "seed": [
+            14682,
+            44440,
+            37361,
+            44714
+          ],
+          "leads": [
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 33.43023255813954,
+          "activations": 0,
+          "turns": 20,
+          "moves": 1,
+          "scenario": 84,
+          "opponent": "ampharosmega",
+          "lineup": 6,
+          "seed": [
+            42849,
+            17601,
+            59740,
+            48066
+          ],
+          "leads": [
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Tapu Fini"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 187.28070175438597,
+          "activations": 0,
+          "turns": 22,
+          "moves": 5,
+          "scenario": 85,
+          "opponent": "gardevoirmega",
+          "lineup": 7,
+          "seed": [
+            5480,
+            56299,
+            16583,
+            51419
+          ],
+          "leads": [
+            "Magearna"
+          ],
+          "opponentLeads": [
+            "Iron Treads"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 20,
+          "moves": 0,
+          "scenario": 86,
+          "opponent": "charizardmegax",
+          "lineup": 8,
+          "seed": [
+            33647,
+            29460,
+            38962,
+            54771
+          ],
+          "leads": [
+            "Ho-Oh"
+          ],
+          "opponentLeads": [
+            "Charizard"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 146.22093023255815,
+          "activations": 0,
+          "turns": 48,
+          "moves": 3,
+          "scenario": 87,
+          "opponent": "dragalgemega",
+          "lineup": 9,
+          "seed": [
+            61814,
+            2622,
+            61341,
+            58123
+          ],
+          "leads": [
+            "Thundurus-Therian"
+          ],
+          "opponentLeads": [
+            "Victini"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 62.690355329949234,
+          "activations": 0,
+          "turns": 24,
+          "moves": 3,
+          "scenario": 88,
+          "opponent": "slowbromega",
+          "lineup": 0,
+          "seed": [
+            24445,
+            41319,
+            18184,
+            61475
+          ],
+          "leads": [
+            "Magearna"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 88.21548821548821,
+          "activations": 0,
+          "turns": 10,
+          "moves": 3,
+          "scenario": 89,
+          "opponent": "salamencemega",
+          "lineup": 1,
+          "seed": [
+            52612,
+            14480,
+            40562,
+            64827
+          ],
+          "leads": [
+            "Flygon"
+          ],
+          "opponentLeads": [
+            "Salamence"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 115.80756013745703,
+          "activations": 0,
+          "turns": 14,
+          "moves": 2,
+          "scenario": 90,
+          "opponent": "greninjamega",
+          "lineup": 2,
+          "seed": [
+            15243,
+            53178,
+            62941,
+            2643
+          ],
+          "leads": [
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Salamence"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 89.82558139534882,
+          "activations": 0,
+          "turns": 16,
+          "moves": 2,
+          "scenario": 91,
+          "opponent": "emboarmega",
+          "lineup": 3,
+          "seed": [
+            43410,
+            26339,
+            19784,
+            5995
+          ],
+          "leads": [
+            "Iron Treads"
+          ],
+          "opponentLeads": [
+            "Thundurus-Therian"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 71.900826446281,
+          "activations": 0,
+          "turns": 17,
+          "moves": 1,
+          "scenario": 92,
+          "opponent": "scraftymega",
+          "lineup": 4,
+          "seed": [
+            6042,
+            65037,
+            42163,
+            9348
+          ],
+          "leads": [
+            "Swampert"
+          ],
+          "opponentLeads": [
+            "Eternatus"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 22.988505747126442,
+          "activations": 0,
+          "turns": 25,
+          "moves": 4,
+          "scenario": 93,
+          "opponent": "venusaurmega",
+          "lineup": 5,
+          "seed": [
+            34209,
+            38198,
+            64542,
+            12700
+          ],
+          "leads": [
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Hydreigon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 108.02345058626466,
+          "activations": 0,
+          "turns": 18,
+          "moves": 4,
+          "scenario": 94,
+          "opponent": "absolmegaz",
+          "lineup": 6,
+          "seed": [
+            62376,
+            11359,
+            21385,
+            16052
+          ],
+          "leads": [
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 151.40031854314486,
+          "activations": 0,
+          "turns": 29,
+          "moves": 7,
+          "scenario": 95,
+          "opponent": "venomothmega",
+          "lineup": 7,
+          "seed": [
+            25007,
+            50057,
+            43764,
+            19404
+          ],
+          "leads": [
+            "Garchomp"
+          ],
+          "opponentLeads": [
+            "Ho-Oh"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 23,
+          "moves": 0,
+          "scenario": 96,
+          "opponent": "dugtriomega",
+          "lineup": 8,
+          "seed": [
+            53174,
+            23218,
+            606,
+            22756
+          ],
+          "leads": [
+            "Ho-Oh"
+          ],
+          "opponentLeads": [
+            "Ho-Oh"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 20.25,
+          "activations": 0,
+          "turns": 28,
+          "moves": 2,
+          "scenario": 97,
+          "opponent": "machampmega",
+          "lineup": 9,
+          "seed": [
+            15805,
+            61916,
+            22985,
+            26108
+          ],
+          "leads": [
+            "Thundurus-Therian"
+          ],
+          "opponentLeads": [
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 14,
+          "moves": 2,
+          "scenario": 98,
+          "opponent": "golemmega",
+          "lineup": 0,
+          "seed": [
+            43972,
+            35077,
+            45364,
+            29461
+          ],
+          "leads": [
+            "Swampert"
+          ],
+          "opponentLeads": [
+            "Necrozma-Dusk-Mane"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 219.63437796771132,
+          "activations": 0,
+          "turns": 18,
+          "moves": 4,
+          "scenario": 99,
+          "opponent": "tentacruelmega",
+          "lineup": 1,
+          "seed": [
+            6603,
+            8238,
+            2207,
+            32813
+          ],
+          "leads": [
+            "Flygon"
+          ],
+          "opponentLeads": [
+            "Magearna"
+          ],
+          "focusLed": false,
+          "participated": true
+        }
+      ]
+    },
+    {
+      "focus": "butterfreemega",
+      "format": "doubles",
+      "difficulty": "hard",
+      "requested": 100,
+      "set": {
+        "species": "Butterfree",
+        "item": "Butterfrite",
+        "ability": "Compound Eyes",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Quiver Dance",
+          "Bug Buzz",
+          "Psychic",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 34,
+      "losses": 66,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 34,
+      "transformed": 90,
+      "survived": 10,
+      "transformedCompleted": 90,
+      "averageDamage": 83.59654033921836,
+      "averageTurns": 11.36,
+      "averageActivations": 0,
+      "focusLed": 2,
+      "participated": 91,
+      "errors": [],
+      "matchups": [
+        {
+          "mega": "pidgeotmega",
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 40,
+          "transformed": 4,
+          "survived": 1,
+          "transformedCompleted": 4,
+          "averageDamage": 101.26062125112348,
+          "averageTurns": 11.2,
+          "averageActivations": 0
+        },
+        {
+          "mega": "blazikenmega",
+          "games": 5,
+          "wins": 1,
+          "losses": 4,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 20,
+          "transformed": 4,
+          "survived": 0,
+          "transformedCompleted": 4,
+          "averageDamage": 148.5262512313073,
+          "averageTurns": 10.2,
+          "averageActivations": 0
+        },
+        {
+          "mega": "garchompmegaz",
+          "games": 5,
+          "wins": 1,
+          "losses": 4,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 20,
+          "transformed": 5,
+          "survived": 1,
+          "transformedCompleted": 5,
+          "averageDamage": 44.581092597490375,
+          "averageTurns": 9,
+          "averageActivations": 0
+        },
+        {
+          "mega": "manectricmega",
+          "games": 5,
+          "wins": 0,
+          "losses": 5,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 0,
+          "transformed": 5,
+          "survived": 0,
+          "transformedCompleted": 5,
+          "averageDamage": 52.75019617602671,
+          "averageTurns": 10.8,
+          "averageActivations": 0
+        },
+        {
+          "mega": "ampharosmega",
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 40,
+          "transformed": 5,
+          "survived": 1,
+          "transformedCompleted": 5,
+          "averageDamage": 66.90840123004291,
+          "averageTurns": 13,
+          "averageActivations": 0
+        },
+        {
+          "mega": "gardevoirmega",
+          "games": 5,
+          "wins": 1,
+          "losses": 4,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 20,
+          "transformed": 4,
+          "survived": 0,
+          "transformedCompleted": 4,
+          "averageDamage": 99.05730064274132,
+          "averageTurns": 8.4,
+          "averageActivations": 0
+        },
+        {
+          "mega": "charizardmegax",
+          "games": 5,
+          "wins": 4,
+          "losses": 1,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 80,
+          "transformed": 5,
+          "survived": 1,
+          "transformedCompleted": 5,
+          "averageDamage": 28.891427189498177,
+          "averageTurns": 10.2,
+          "averageActivations": 0
+        },
+        {
+          "mega": "dragalgemega",
+          "games": 5,
+          "wins": 1,
+          "losses": 4,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 20,
+          "transformed": 4,
+          "survived": 0,
+          "transformedCompleted": 4,
+          "averageDamage": 106.74684693795452,
+          "averageTurns": 12,
+          "averageActivations": 0
+        },
+        {
+          "mega": "slowbromega",
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 40,
+          "transformed": 5,
+          "survived": 0,
+          "transformedCompleted": 5,
+          "averageDamage": 105.1027729455594,
+          "averageTurns": 13.8,
+          "averageActivations": 0
+        },
+        {
+          "mega": "salamencemega",
+          "games": 5,
+          "wins": 1,
+          "losses": 4,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 20,
+          "transformed": 5,
+          "survived": 1,
+          "transformedCompleted": 5,
+          "averageDamage": 162.5602094649435,
+          "averageTurns": 13.2,
+          "averageActivations": 0
+        },
+        {
+          "mega": "greninjamega",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 4,
+          "survived": 1,
+          "transformedCompleted": 4,
+          "averageDamage": 48.24698464912281,
+          "averageTurns": 10.6,
+          "averageActivations": 0
+        },
+        {
+          "mega": "emboarmega",
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 40,
+          "transformed": 5,
+          "survived": 1,
+          "transformedCompleted": 5,
+          "averageDamage": 46.049603065973166,
+          "averageTurns": 16.8,
+          "averageActivations": 0
+        },
+        {
+          "mega": "scraftymega",
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 40,
+          "transformed": 4,
+          "survived": 1,
+          "transformedCompleted": 4,
+          "averageDamage": 139.07922741255103,
+          "averageTurns": 11,
+          "averageActivations": 0
+        },
+        {
+          "mega": "venusaurmega",
+          "games": 5,
+          "wins": 3,
+          "losses": 2,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 60,
+          "transformed": 4,
+          "survived": 0,
+          "transformedCompleted": 4,
+          "averageDamage": 64.95016611295682,
+          "averageTurns": 9.8,
+          "averageActivations": 0
+        },
+        {
+          "mega": "absolmegaz",
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 40,
+          "transformed": 4,
+          "survived": 0,
+          "transformedCompleted": 4,
+          "averageDamage": 111.10622208195767,
+          "averageTurns": 11.2,
+          "averageActivations": 0
+        },
+        {
+          "mega": "venomothmega",
+          "games": 5,
+          "wins": 1,
+          "losses": 4,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 20,
+          "transformed": 5,
+          "survived": 0,
+          "transformedCompleted": 5,
+          "averageDamage": 52.16943048338398,
+          "averageTurns": 12.6,
+          "averageActivations": 0
+        },
+        {
+          "mega": "dugtriomega",
+          "games": 5,
+          "wins": 1,
+          "losses": 4,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 20,
+          "transformed": 5,
+          "survived": 1,
+          "transformedCompleted": 5,
+          "averageDamage": 82.91774202190626,
+          "averageTurns": 13.4,
+          "averageActivations": 0
+        },
+        {
+          "mega": "machampmega",
+          "games": 5,
+          "wins": 4,
+          "losses": 1,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 80,
+          "transformed": 4,
+          "survived": 1,
+          "transformedCompleted": 4,
+          "averageDamage": 38.299418604651166,
+          "averageTurns": 9,
+          "averageActivations": 0
+        },
+        {
+          "mega": "golemmega",
+          "games": 5,
+          "wins": 0,
+          "losses": 5,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 0,
+          "transformed": 5,
+          "survived": 0,
+          "transformedCompleted": 5,
+          "averageDamage": 103.81754233070531,
+          "averageTurns": 10,
+          "averageActivations": 0
+        },
+        {
+          "mega": "tentacruelmega",
+          "games": 5,
+          "wins": 1,
+          "losses": 4,
+          "draws": 0,
+          "limited": 0,
+          "winRate": 20,
+          "transformed": 4,
+          "survived": 0,
+          "transformedCompleted": 4,
+          "averageDamage": 91.46359682613458,
+          "averageTurns": 11,
+          "averageActivations": 0
+        }
+      ],
+      "focusTeams": [
+        [
+          "Butterfree",
+          "Amoonguss",
+          "Stakataka",
+          "Hitmontop",
+          "Moltres",
+          "Crawdaunt"
+        ],
+        [
+          "Butterfree",
+          "Amoonguss",
+          "Aggron",
+          "Greninja-Bond",
+          "Noivern",
+          "Heatran"
+        ],
+        [
+          "Butterfree",
+          "Amoonguss",
+          "Aggron",
+          "Primarina",
+          "Hydreigon",
+          "Salazzle"
+        ],
+        [
+          "Butterfree",
+          "Amoonguss",
+          "Incineroar",
+          "Zapdos",
+          "Keldeo",
+          "Dialga"
+        ],
+        [
+          "Butterfree",
+          "Amoonguss",
+          "Tinkaton",
+          "Hydreigon",
+          "Tauros-Paldea-Aqua",
+          "Bastiodon"
+        ],
+        [
+          "Butterfree",
+          "Amoonguss",
+          "Tinkaton",
+          "Salamence",
+          "Empoleon",
+          "Rotom-Heat"
+        ],
+        [
+          "Butterfree",
+          "Amoonguss",
+          "Mawile",
+          "Ho-Oh",
+          "Persian-Alola",
+          "Archaludon"
+        ],
+        [
+          "Butterfree",
+          "Amoonguss",
+          "Mawile",
+          "Flygon",
+          "Heatran",
+          "Incineroar"
+        ],
+        [
+          "Butterfree",
+          "Amoonguss",
+          "Perrserker",
+          "Tauros-Paldea-Aqua",
+          "Moltres",
+          "Roaring Moon"
+        ],
+        [
+          "Butterfree",
+          "Amoonguss",
+          "Arcanine-Hisui",
+          "Samurott-Hisui",
+          "Magearna",
+          "Salamence"
+        ]
+      ],
+      "opponentTeams": [
+        [
+          "Pidgeot",
+          "Mawile",
+          "Hitmontop",
+          "Gastrodon",
+          "Latios",
+          "Togedemaru"
+        ],
+        [
+          "Blaziken",
+          "Kilowattrel",
+          "Tinkaton",
+          "Landorus-Therian",
+          "Empoleon",
+          "Dragapult"
+        ],
+        [
+          "Garchomp",
+          "Heatran",
+          "Ariados",
+          "Hitmontop",
+          "Lumineon",
+          "Celesteela"
+        ],
+        [
+          "Manectric",
+          "Corviknight",
+          "Flygon",
+          "Primarina",
+          "Chandelure",
+          "Perrserker"
+        ],
+        [
+          "Ampharos",
+          "Genesect",
+          "Ludicolo",
+          "Mawile",
+          "Ho-Oh",
+          "Garchomp"
+        ],
+        [
+          "Gardevoir",
+          "Hitmontop",
+          "Arceus-Steel",
+          "Giratina-Origin",
+          "Celesteela",
+          "Pyroar"
+        ],
+        [
+          "Charizard",
+          "Hitmontop",
+          "Arceus-Steel",
+          "Weezing-Galar",
+          "Skarmory",
+          "Emolga"
+        ],
+        [
+          "Dragalge",
+          "Orthworm",
+          "Landorus-Therian",
+          "Whimsicott",
+          "Heatran",
+          "Empoleon"
+        ],
+        [
+          "Slowbro",
+          "Infernape",
+          "Thundurus-Therian",
+          "Dialga",
+          "Krookodile",
+          "Talonflame"
+        ],
+        [
+          "Salamence",
+          "Magnezone",
+          "Hitmontop",
+          "Moltres",
+          "Arceus-Steel",
+          "Giratina-Origin"
+        ],
+        [
+          "Greninja",
+          "Moltres",
+          "Mawile",
+          "Latios",
+          "Perrserker",
+          "Giratina-Origin"
+        ],
+        [
+          "Emboar",
+          "Hydreigon",
+          "Tinkaton",
+          "Masquerain",
+          "Tapu Koko",
+          "Orthworm"
+        ],
+        [
+          "Scrafty",
+          "Ariados",
+          "Farigiraf",
+          "Tapu Koko",
+          "Swanna",
+          "Dialga"
+        ],
+        [
+          "Venusaur",
+          "Salamence",
+          "Klefki",
+          "Tinkaton",
+          "Quaquaval",
+          "Orthworm"
+        ],
+        [
+          "Absol",
+          "Wyrdeer",
+          "Comfey",
+          "Tinkaton",
+          "Rotom-Heat",
+          "Urshifu-Rapid-Strike"
+        ],
+        [
+          "Venomoth",
+          "Perrserker",
+          "Moltres",
+          "Roaring Moon",
+          "Toedscruel",
+          "Empoleon"
+        ],
+        [
+          "Dugtrio",
+          "Arceus-Steel",
+          "Gyarados",
+          "Scovillain",
+          "Dragapult",
+          "Perrserker"
+        ],
+        [
+          "Machamp",
+          "Armarouge",
+          "Altaria",
+          "Orthworm",
+          "Tinkaton",
+          "Zarude"
+        ],
+        [
+          "Golem",
+          "Slowking",
+          "Enamorus",
+          "Dialga",
+          "Infernape",
+          "Overqwil"
+        ],
+        [
+          "Tentacruel",
+          "Krookodile",
+          "Kilowattrel",
+          "Kartana",
+          "Centiskorch",
+          "Latias"
+        ]
+      ],
+      "rows": [
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 74.72527472527473,
+          "activations": 0,
+          "turns": 5,
+          "moves": 1,
+          "scenario": 0,
+          "opponent": "pidgeotmega",
+          "lineup": 0,
+          "seed": [
+            20069,
+            2959,
+            3603,
+            4813
+          ],
+          "leads": [
+            "Butterfree",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Pidgeot",
+            "Latios"
+          ],
+          "focusLed": true,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 279.0292149408337,
+          "activations": 0,
+          "turns": 14,
+          "moves": 11,
+          "scenario": 1,
+          "opponent": "blazikenmega",
+          "lineup": 1,
+          "seed": [
+            48236,
+            41656,
+            25982,
+            8165
+          ],
+          "leads": [
+            "Noivern",
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Kilowattrel",
+            "Dragapult"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 22.613065326633162,
+          "activations": 0,
+          "turns": 9,
+          "moves": 2,
+          "scenario": 2,
+          "opponent": "garchompmegaz",
+          "lineup": 2,
+          "seed": [
+            10867,
+            14817,
+            48361,
+            11517
+          ],
+          "leads": [
+            "Hydreigon",
+            "Salazzle"
+          ],
+          "opponentLeads": [
+            "Garchomp",
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 35.824391237382414,
+          "activations": 0,
+          "turns": 11,
+          "moves": 2,
+          "scenario": 3,
+          "opponent": "manectricmega",
+          "lineup": 3,
+          "seed": [
+            39034,
+            53515,
+            5204,
+            14870
+          ],
+          "leads": [
+            "Zapdos",
+            "Dialga"
+          ],
+          "opponentLeads": [
+            "Manectric",
+            "Flygon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 70.43189368770764,
+          "activations": 0,
+          "turns": 10,
+          "moves": 3,
+          "scenario": 4,
+          "opponent": "ampharosmega",
+          "lineup": 4,
+          "seed": [
+            1665,
+            26676,
+            27583,
+            18222
+          ],
+          "leads": [
+            "Hydreigon",
+            "Tauros-Paldea-Aqua"
+          ],
+          "opponentLeads": [
+            "Ho-Oh",
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 6,
+          "moves": 0,
+          "scenario": 5,
+          "opponent": "gardevoirmega",
+          "lineup": 5,
+          "seed": [
+            29833,
+            65374,
+            49961,
+            21574
+          ],
+          "leads": [
+            "Salamence",
+            "Rotom-Heat"
+          ],
+          "opponentLeads": [
+            "Arceus-Steel",
+            "Giratina-Origin"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 42.35668789808918,
+          "activations": 0,
+          "turns": 12,
+          "moves": 1,
+          "scenario": 6,
+          "opponent": "charizardmegax",
+          "lineup": 6,
+          "seed": [
+            58000,
+            38535,
+            6804,
+            24926
+          ],
+          "leads": [
+            "Ho-Oh",
+            "Archaludon"
+          ],
+          "opponentLeads": [
+            "Charizard",
+            "Arceus-Steel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 252.9987146126595,
+          "activations": 0,
+          "turns": 16,
+          "moves": 5,
+          "scenario": 7,
+          "opponent": "dragalgemega",
+          "lineup": 7,
+          "seed": [
+            20631,
+            11696,
+            29183,
+            28278
+          ],
+          "leads": [
+            "Heatran",
+            "Incineroar"
+          ],
+          "opponentLeads": [
+            "Landorus-Therian",
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 303.77394338201304,
+          "activations": 0,
+          "turns": 13,
+          "moves": 4,
+          "scenario": 8,
+          "opponent": "slowbromega",
+          "lineup": 8,
+          "seed": [
+            48798,
+            50394,
+            51562,
+            31630
+          ],
+          "leads": [
+            "Moltres",
+            "Roaring Moon"
+          ],
+          "opponentLeads": [
+            "Dialga",
+            "Talonflame"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 150.26690391459073,
+          "activations": 0,
+          "turns": 11,
+          "moves": 4,
+          "scenario": 9,
+          "opponent": "salamencemega",
+          "lineup": 9,
+          "seed": [
+            11429,
+            23555,
+            8405,
+            34983
+          ],
+          "leads": [
+            "Arcanine-Hisui",
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Salamence",
+            "Arceus-Steel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 64.56140350877193,
+          "activations": 0,
+          "turns": 10,
+          "moves": 1,
+          "scenario": 10,
+          "opponent": "greninjamega",
+          "lineup": 0,
+          "seed": [
+            39596,
+            62253,
+            30784,
+            38335
+          ],
+          "leads": [
+            "Stakataka",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Latios",
+            "Giratina-Origin"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 10,
+          "moves": 2,
+          "scenario": 11,
+          "opponent": "emboarmega",
+          "lineup": 1,
+          "seed": [
+            2227,
+            35414,
+            53162,
+            41687
+          ],
+          "leads": [
+            "Noivern",
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Emboar",
+            "Hydreigon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 100,
+          "activations": 0,
+          "turns": 8,
+          "moves": 2,
+          "scenario": 12,
+          "opponent": "scraftymega",
+          "lineup": 2,
+          "seed": [
+            30394,
+            8575,
+            10005,
+            45039
+          ],
+          "leads": [
+            "Hydreigon",
+            "Salazzle"
+          ],
+          "opponentLeads": [
+            "Swanna",
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 100,
+          "activations": 0,
+          "turns": 8,
+          "moves": 1,
+          "scenario": 13,
+          "opponent": "venusaurmega",
+          "lineup": 3,
+          "seed": [
+            58561,
+            47273,
+            32384,
+            48391
+          ],
+          "leads": [
+            "Zapdos",
+            "Dialga"
+          ],
+          "opponentLeads": [
+            "Venusaur",
+            "Salamence"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 8,
+          "moves": 1,
+          "scenario": 14,
+          "opponent": "absolmegaz",
+          "lineup": 4,
+          "seed": [
+            21192,
+            20434,
+            54763,
+            51743
+          ],
+          "leads": [
+            "Tinkaton",
+            "Tauros-Paldea-Aqua"
+          ],
+          "opponentLeads": [
+            "Tinkaton",
+            "Rotom-Heat"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 51.64835164835164,
+          "activations": 0,
+          "turns": 8,
+          "moves": 1,
+          "scenario": 15,
+          "opponent": "venomothmega",
+          "lineup": 5,
+          "seed": [
+            49359,
+            59132,
+            11606,
+            55095
+          ],
+          "leads": [
+            "Salamence",
+            "Rotom-Heat"
+          ],
+          "opponentLeads": [
+            "Moltres",
+            "Empoleon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 10,
+          "moves": 0,
+          "scenario": 16,
+          "opponent": "dugtriomega",
+          "lineup": 6,
+          "seed": [
+            11990,
+            32293,
+            33985,
+            58448
+          ],
+          "leads": [
+            "Ho-Oh",
+            "Archaludon"
+          ],
+          "opponentLeads": [
+            "Arceus-Steel",
+            "Gyarados"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 4,
+          "moves": 0,
+          "scenario": 17,
+          "opponent": "machampmega",
+          "lineup": 7,
+          "seed": [
+            40158,
+            5454,
+            56363,
+            61800
+          ],
+          "leads": [
+            "Heatran",
+            "Incineroar"
+          ],
+          "opponentLeads": [
+            "Machamp",
+            "Altaria"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 99.65870307167235,
+          "activations": 0,
+          "turns": 9,
+          "moves": 1,
+          "scenario": 18,
+          "opponent": "golemmega",
+          "lineup": 8,
+          "seed": [
+            2789,
+            44152,
+            13206,
+            65152
+          ],
+          "leads": [
+            "Tauros-Paldea-Aqua",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Enamorus",
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 208.7115301616812,
+          "activations": 0,
+          "turns": 7,
+          "moves": 3,
+          "scenario": 19,
+          "opponent": "tentacruelmega",
+          "lineup": 9,
+          "seed": [
+            30956,
+            17313,
+            35585,
+            2968
+          ],
+          "leads": [
+            "Arcanine-Hisui",
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Tentacruel",
+            "Kilowattrel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 162.82894736842107,
+          "activations": 0,
+          "turns": 11,
+          "moves": 3,
+          "scenario": 20,
+          "opponent": "pidgeotmega",
+          "lineup": 3,
+          "seed": [
+            59123,
+            56011,
+            57964,
+            6320
+          ],
+          "leads": [
+            "Zapdos",
+            "Dialga"
+          ],
+          "opponentLeads": [
+            "Pidgeot",
+            "Latios"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 123.77415595484511,
+          "activations": 0,
+          "turns": 13,
+          "moves": 3,
+          "scenario": 21,
+          "opponent": "blazikenmega",
+          "lineup": 4,
+          "seed": [
+            21754,
+            29172,
+            14807,
+            9672
+          ],
+          "leads": [
+            "Hydreigon",
+            "Tauros-Paldea-Aqua"
+          ],
+          "opponentLeads": [
+            "Kilowattrel",
+            "Tinkaton"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 7,
+          "moves": 0,
+          "scenario": 22,
+          "opponent": "garchompmegaz",
+          "lineup": 5,
+          "seed": [
+            49921,
+            2333,
+            37186,
+            13025
+          ],
+          "leads": [
+            "Salamence",
+            "Rotom-Heat"
+          ],
+          "opponentLeads": [
+            "Garchomp",
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 18.773946360153257,
+          "activations": 0,
+          "turns": 13,
+          "moves": 1,
+          "scenario": 23,
+          "opponent": "manectricmega",
+          "lineup": 6,
+          "seed": [
+            12552,
+            41031,
+            59565,
+            16377
+          ],
+          "leads": [
+            "Ho-Oh",
+            "Archaludon"
+          ],
+          "opponentLeads": [
+            "Manectric",
+            "Chandelure"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 13.701923076923078,
+          "activations": 0,
+          "turns": 14,
+          "moves": 2,
+          "scenario": 24,
+          "opponent": "ampharosmega",
+          "lineup": 7,
+          "seed": [
+            40719,
+            14192,
+            16407,
+            19729
+          ],
+          "leads": [
+            "Heatran",
+            "Incineroar"
+          ],
+          "opponentLeads": [
+            "Ho-Oh",
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 118.75,
+          "activations": 0,
+          "turns": 11,
+          "moves": 3,
+          "scenario": 25,
+          "opponent": "gardevoirmega",
+          "lineup": 8,
+          "seed": [
+            3350,
+            52890,
+            38786,
+            23081
+          ],
+          "leads": [
+            "Tauros-Paldea-Aqua",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Arceus-Steel",
+            "Giratina-Origin"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 9,
+          "moves": 1,
+          "scenario": 26,
+          "opponent": "charizardmegax",
+          "lineup": 9,
+          "seed": [
+            31517,
+            26051,
+            61165,
+            26433
+          ],
+          "leads": [
+            "Arcanine-Hisui",
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Charizard",
+            "Arceus-Steel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 121.6179348235117,
+          "activations": 0,
+          "turns": 14,
+          "moves": 5,
+          "scenario": 27,
+          "opponent": "dragalgemega",
+          "lineup": 0,
+          "seed": [
+            59684,
+            64748,
+            18008,
+            29785
+          ],
+          "leads": [
+            "Hitmontop",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Dragalge",
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 99.65870307167235,
+          "activations": 0,
+          "turns": 7,
+          "moves": 1,
+          "scenario": 28,
+          "opponent": "slowbromega",
+          "lineup": 1,
+          "seed": [
+            22316,
+            37910,
+            40387,
+            33137
+          ],
+          "leads": [
+            "Greninja",
+            "Noivern"
+          ],
+          "opponentLeads": [
+            "Thundurus-Therian",
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 32.740213523131665,
+          "activations": 0,
+          "turns": 12,
+          "moves": 1,
+          "scenario": 29,
+          "opponent": "salamencemega",
+          "lineup": 2,
+          "seed": [
+            50483,
+            11071,
+            62766,
+            36490
+          ],
+          "leads": [
+            "Hydreigon",
+            "Salazzle"
+          ],
+          "opponentLeads": [
+            "Salamence",
+            "Arceus-Steel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 9,
+          "moves": 0,
+          "scenario": 30,
+          "opponent": "greninjamega",
+          "lineup": 3,
+          "seed": [
+            13114,
+            49769,
+            19608,
+            39842
+          ],
+          "leads": [
+            "Zapdos",
+            "Dialga"
+          ],
+          "opponentLeads": [
+            "Moltres",
+            "Latios"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 42,
+          "moves": 2,
+          "scenario": 31,
+          "opponent": "emboarmega",
+          "lineup": 4,
+          "seed": [
+            41281,
+            22930,
+            41987,
+            43194
+          ],
+          "leads": [
+            "Tinkaton",
+            "Tauros-Paldea-Aqua"
+          ],
+          "opponentLeads": [
+            "Emboar",
+            "Tinkaton"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 200.74487327862286,
+          "activations": 0,
+          "turns": 17,
+          "moves": 9,
+          "scenario": 32,
+          "opponent": "scraftymega",
+          "lineup": 5,
+          "seed": [
+            3912,
+            61628,
+            64366,
+            46546
+          ],
+          "leads": [
+            "Tinkaton",
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Swanna",
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 9,
+          "moves": 0,
+          "scenario": 33,
+          "opponent": "venusaurmega",
+          "lineup": 6,
+          "seed": [
+            32079,
+            34789,
+            21209,
+            49898
+          ],
+          "leads": [
+            "Ho-Oh",
+            "Archaludon"
+          ],
+          "opponentLeads": [
+            "Salamence",
+            "Tinkaton"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 94.0959409594096,
+          "activations": 0,
+          "turns": 11,
+          "moves": 1,
+          "scenario": 34,
+          "opponent": "absolmegaz",
+          "lineup": 7,
+          "seed": [
+            60246,
+            7950,
+            43588,
+            53250
+          ],
+          "leads": [
+            "Heatran",
+            "Incineroar"
+          ],
+          "opponentLeads": [
+            "Rotom-Heat",
+            "Urshifu-Rapid-Strike"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 54.83833565228913,
+          "activations": 0,
+          "turns": 11,
+          "moves": 3,
+          "scenario": 35,
+          "opponent": "venomothmega",
+          "lineup": 8,
+          "seed": [
+            22877,
+            46648,
+            431,
+            56603
+          ],
+          "leads": [
+            "Tauros-Paldea-Aqua",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Venomoth",
+            "Moltres"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 308.7978748615982,
+          "activations": 0,
+          "turns": 18,
+          "moves": 6,
+          "scenario": 36,
+          "opponent": "dugtriomega",
+          "lineup": 9,
+          "seed": [
+            51044,
+            19809,
+            22809,
+            59955
+          ],
+          "leads": [
+            "Arcanine-Hisui",
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Arceus-Steel",
+            "Dragapult"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 17,
+          "moves": 0,
+          "scenario": 37,
+          "opponent": "machampmega",
+          "lineup": 0,
+          "seed": [
+            13675,
+            58507,
+            45188,
+            63307
+          ],
+          "leads": [
+            "Stakataka",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Altaria",
+            "Tinkaton"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 99.65870307167235,
+          "activations": 0,
+          "turns": 5,
+          "moves": 1,
+          "scenario": 38,
+          "opponent": "golemmega",
+          "lineup": 1,
+          "seed": [
+            41842,
+            31668,
+            2031,
+            1123
+          ],
+          "leads": [
+            "Greninja",
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Enamorus",
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 122.77992277992277,
+          "activations": 0,
+          "turns": 13,
+          "moves": 2,
+          "scenario": 39,
+          "opponent": "tentacruelmega",
+          "lineup": 2,
+          "seed": [
+            4473,
+            4829,
+            24410,
+            4475
+          ],
+          "leads": [
+            "Hydreigon",
+            "Salazzle"
+          ],
+          "opponentLeads": [
+            "Tentacruel",
+            "Kilowattrel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 42.48826291079813,
+          "activations": 0,
+          "turns": 21,
+          "moves": 3,
+          "scenario": 40,
+          "opponent": "pidgeotmega",
+          "lineup": 6,
+          "seed": [
+            32641,
+            43527,
+            46789,
+            7827
+          ],
+          "leads": [
+            "Ho-Oh",
+            "Archaludon"
+          ],
+          "opponentLeads": [
+            "Pidgeot",
+            "Latios"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 42.34875444839858,
+          "activations": 0,
+          "turns": 10,
+          "moves": 3,
+          "scenario": 41,
+          "opponent": "blazikenmega",
+          "lineup": 7,
+          "seed": [
+            60808,
+            16688,
+            3632,
+            11179
+          ],
+          "leads": [
+            "Flygon",
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Blaziken",
+            "Kilowattrel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 100,
+          "activations": 0,
+          "turns": 10,
+          "moves": 1,
+          "scenario": 42,
+          "opponent": "garchompmegaz",
+          "lineup": 8,
+          "seed": [
+            23439,
+            55386,
+            26011,
+            14532
+          ],
+          "leads": [
+            "Tauros-Paldea-Aqua",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Garchomp",
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 68.96551724137932,
+          "activations": 0,
+          "turns": 7,
+          "moves": 2,
+          "scenario": 43,
+          "opponent": "manectricmega",
+          "lineup": 9,
+          "seed": [
+            51606,
+            28547,
+            48389,
+            17884
+          ],
+          "leads": [
+            "Arcanine-Hisui",
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Manectric",
+            "Corviknight"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 59.31490384615385,
+          "activations": 0,
+          "turns": 10,
+          "moves": 3,
+          "scenario": 44,
+          "opponent": "ampharosmega",
+          "lineup": 0,
+          "seed": [
+            14237,
+            1708,
+            5232,
+            21236
+          ],
+          "leads": [
+            "Hitmontop",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Ho-Oh",
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 120.02480242138894,
+          "activations": 0,
+          "turns": 6,
+          "moves": 3,
+          "scenario": 45,
+          "opponent": "gardevoirmega",
+          "lineup": 1,
+          "seed": [
+            42404,
+            40406,
+            27611,
+            24588
+          ],
+          "leads": [
+            "Noivern",
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Arceus-Steel",
+            "Giratina-Origin"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 71.71052631578947,
+          "activations": 0,
+          "turns": 10,
+          "moves": 2,
+          "scenario": 46,
+          "opponent": "charizardmegax",
+          "lineup": 2,
+          "seed": [
+            5035,
+            13567,
+            49990,
+            27940
+          ],
+          "leads": [
+            "Hydreigon",
+            "Salazzle"
+          ],
+          "opponentLeads": [
+            "Charizard",
+            "Arceus-Steel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 9,
+          "moves": 0,
+          "scenario": 47,
+          "opponent": "dragalgemega",
+          "lineup": 3,
+          "seed": [
+            33202,
+            52265,
+            6833,
+            31292
+          ],
+          "leads": [
+            "Zapdos",
+            "Dialga"
+          ],
+          "opponentLeads": [
+            "Dragalge",
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 100,
+          "activations": 0,
+          "turns": 11,
+          "moves": 1,
+          "scenario": 48,
+          "opponent": "slowbromega",
+          "lineup": 4,
+          "seed": [
+            61369,
+            25426,
+            29212,
+            34645
+          ],
+          "leads": [
+            "Hydreigon",
+            "Tauros-Paldea-Aqua"
+          ],
+          "opponentLeads": [
+            "Infernape",
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 187.4451754385965,
+          "activations": 0,
+          "turns": 12,
+          "moves": 3,
+          "scenario": 49,
+          "opponent": "salamencemega",
+          "lineup": 5,
+          "seed": [
+            24000,
+            64123,
+            51590,
+            37997
+          ],
+          "leads": [
+            "Salamence",
+            "Rotom-Heat"
+          ],
+          "opponentLeads": [
+            "Salamence",
+            "Arceus-Steel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 48.4375,
+          "activations": 0,
+          "turns": 16,
+          "moves": 3,
+          "scenario": 50,
+          "opponent": "greninjamega",
+          "lineup": 6,
+          "seed": [
+            52167,
+            37285,
+            8433,
+            41349
+          ],
+          "leads": [
+            "Ho-Oh",
+            "Archaludon"
+          ],
+          "opponentLeads": [
+            "Moltres",
+            "Giratina-Origin"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 80.3076923076923,
+          "activations": 0,
+          "turns": 6,
+          "moves": 1,
+          "scenario": 51,
+          "opponent": "emboarmega",
+          "lineup": 7,
+          "seed": [
+            14799,
+            10446,
+            30812,
+            44701
+          ],
+          "leads": [
+            "Heatran",
+            "Incineroar"
+          ],
+          "opponentLeads": [
+            "Emboar",
+            "Hydreigon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 125.7040447782795,
+          "activations": 0,
+          "turns": 10,
+          "moves": 3,
+          "scenario": 52,
+          "opponent": "scraftymega",
+          "lineup": 8,
+          "seed": [
+            42966,
+            49144,
+            53191,
+            48053
+          ],
+          "leads": [
+            "Tauros-Paldea-Aqua",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Swanna",
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 95.68106312292359,
+          "activations": 0,
+          "turns": 11,
+          "moves": 1,
+          "scenario": 53,
+          "opponent": "venusaurmega",
+          "lineup": 9,
+          "seed": [
+            5597,
+            22305,
+            10034,
+            51405
+          ],
+          "leads": [
+            "Arcanine-Hisui",
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Salamence",
+            "Tinkaton"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 250.32894736842104,
+          "activations": 0,
+          "turns": 13,
+          "moves": 4,
+          "scenario": 54,
+          "opponent": "absolmegaz",
+          "lineup": 0,
+          "seed": [
+            33764,
+            61002,
+            32413,
+            54757
+          ],
+          "leads": [
+            "Hitmontop",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Absol",
+            "Rotom-Heat"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 87.2093023255814,
+          "activations": 0,
+          "turns": 12,
+          "moves": 3,
+          "scenario": 55,
+          "opponent": "venomothmega",
+          "lineup": 1,
+          "seed": [
+            61931,
+            34164,
+            54791,
+            58110
+          ],
+          "leads": [
+            "Noivern",
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Moltres",
+            "Roaring Moon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 44.71299093655588,
+          "activations": 0,
+          "turns": 14,
+          "moves": 1,
+          "scenario": 56,
+          "opponent": "dugtriomega",
+          "lineup": 2,
+          "seed": [
+            24562,
+            7325,
+            11634,
+            61462
+          ],
+          "leads": [
+            "Hydreigon",
+            "Salazzle"
+          ],
+          "opponentLeads": [
+            "Arceus-Steel",
+            "Dragapult"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 100,
+          "activations": 0,
+          "turns": 7,
+          "moves": 1,
+          "scenario": 57,
+          "opponent": "machampmega",
+          "lineup": 3,
+          "seed": [
+            52729,
+            46023,
+            34013,
+            64814
+          ],
+          "leads": [
+            "Zapdos",
+            "Dialga"
+          ],
+          "opponentLeads": [
+            "Machamp",
+            "Altaria"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0.3412969283276451,
+          "activations": 0,
+          "turns": 11,
+          "moves": 1,
+          "scenario": 58,
+          "opponent": "golemmega",
+          "lineup": 4,
+          "seed": [
+            15360,
+            19184,
+            56392,
+            2630
+          ],
+          "leads": [
+            "Tinkaton",
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Enamorus",
+            "Infernape"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 12,
+          "moves": 0,
+          "scenario": 59,
+          "opponent": "tentacruelmega",
+          "lineup": 5,
+          "seed": [
+            43527,
+            57882,
+            13235,
+            5982
+          ],
+          "leads": [
+            "Salamence",
+            "Rotom-Heat"
+          ],
+          "opponentLeads": [
+            "Tentacruel",
+            "Kilowattrel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 125,
+          "activations": 0,
+          "turns": 9,
+          "moves": 2,
+          "scenario": 60,
+          "opponent": "pidgeotmega",
+          "lineup": 9,
+          "seed": [
+            6158,
+            31043,
+            35614,
+            9334
+          ],
+          "leads": [
+            "Magearna",
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Pidgeot",
+            "Latios"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 148.95287958115182,
+          "activations": 0,
+          "turns": 7,
+          "moves": 3,
+          "scenario": 61,
+          "opponent": "blazikenmega",
+          "lineup": 0,
+          "seed": [
+            34325,
+            4204,
+            57992,
+            12687
+          ],
+          "leads": [
+            "Stakataka",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Kilowattrel",
+            "Dragapult"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 66.66666666666666,
+          "activations": 0,
+          "turns": 9,
+          "moves": 2,
+          "scenario": 62,
+          "opponent": "garchompmegaz",
+          "lineup": 1,
+          "seed": [
+            62492,
+            42902,
+            14835,
+            16039
+          ],
+          "leads": [
+            "Noivern",
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Garchomp",
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 62.98932384341638,
+          "activations": 0,
+          "turns": 9,
+          "moves": 2,
+          "scenario": 63,
+          "opponent": "manectricmega",
+          "lineup": 2,
+          "seed": [
+            25124,
+            16063,
+            37214,
+            19391
+          ],
+          "leads": [
+            "Hydreigon",
+            "Salazzle"
+          ],
+          "opponentLeads": [
+            "Manectric",
+            "Corviknight"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 64.11960132890366,
+          "activations": 0,
+          "turns": 20,
+          "moves": 2,
+          "scenario": 64,
+          "opponent": "ampharosmega",
+          "lineup": 3,
+          "seed": [
+            53291,
+            54761,
+            59593,
+            22743
+          ],
+          "leads": [
+            "Zapdos",
+            "Dialga"
+          ],
+          "opponentLeads": [
+            "Ho-Oh",
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 87.71755804431322,
+          "activations": 0,
+          "turns": 9,
+          "moves": 3,
+          "scenario": 65,
+          "opponent": "gardevoirmega",
+          "lineup": 4,
+          "seed": [
+            15922,
+            27922,
+            16436,
+            26095
+          ],
+          "leads": [
+            "Tinkaton",
+            "Tauros-Paldea-Aqua"
+          ],
+          "opponentLeads": [
+            "Arceus-Steel",
+            "Giratina-Origin"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 10,
+          "moves": 1,
+          "scenario": 66,
+          "opponent": "charizardmegax",
+          "lineup": 5,
+          "seed": [
+            44089,
+            1083,
+            38815,
+            29447
+          ],
+          "leads": [
+            "Salamence",
+            "Rotom-Heat"
+          ],
+          "opponentLeads": [
+            "Charizard",
+            "Arceus-Steel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 23.300970873786408,
+          "activations": 0,
+          "turns": 9,
+          "moves": 2,
+          "scenario": 67,
+          "opponent": "dragalgemega",
+          "lineup": 6,
+          "seed": [
+            6720,
+            39781,
+            61194,
+            32799
+          ],
+          "leads": [
+            "Ho-Oh",
+            "Archaludon"
+          ],
+          "opponentLeads": [
+            "Landorus-Therian",
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 24,
+          "moves": 0,
+          "scenario": 68,
+          "opponent": "slowbromega",
+          "lineup": 7,
+          "seed": [
+            34887,
+            12942,
+            18036,
+            36152
+          ],
+          "leads": [
+            "Flygon",
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Infernape",
+            "Talonflame"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 342.3487544483986,
+          "activations": 0,
+          "turns": 17,
+          "moves": 10,
+          "scenario": 69,
+          "opponent": "salamencemega",
+          "lineup": 8,
+          "seed": [
+            63054,
+            51640,
+            40415,
+            39504
+          ],
+          "leads": [
+            "Moltres",
+            "Roaring Moon"
+          ],
+          "opponentLeads": [
+            "Salamence",
+            "Moltres"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 28.947368421052634,
+          "activations": 0,
+          "turns": 10,
+          "moves": 1,
+          "scenario": 70,
+          "opponent": "greninjamega",
+          "lineup": 9,
+          "seed": [
+            25685,
+            24801,
+            62794,
+            42856
+          ],
+          "leads": [
+            "Samurott-Hisui",
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Moltres",
+            "Giratina-Origin"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 90.15384615384615,
+          "activations": 0,
+          "turns": 11,
+          "moves": 2,
+          "scenario": 71,
+          "opponent": "emboarmega",
+          "lineup": 0,
+          "seed": [
+            53852,
+            63498,
+            19637,
+            46208
+          ],
+          "leads": [
+            "Stakataka",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Emboar",
+            "Hydreigon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 129.86799159330175,
+          "activations": 0,
+          "turns": 5,
+          "moves": 2,
+          "scenario": 72,
+          "opponent": "scraftymega",
+          "lineup": 1,
+          "seed": [
+            16483,
+            36660,
+            42016,
+            49560
+          ],
+          "leads": [
+            "Noivern",
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Swanna",
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 64.11960132890366,
+          "activations": 0,
+          "turns": 7,
+          "moves": 1,
+          "scenario": 73,
+          "opponent": "venusaurmega",
+          "lineup": 2,
+          "seed": [
+            44650,
+            9821,
+            64395,
+            52912
+          ],
+          "leads": [
+            "Butterfree",
+            "Salazzle"
+          ],
+          "opponentLeads": [
+            "Venusaur",
+            "Salamence"
+          ],
+          "focusLed": true,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 11,
+          "moves": 0,
+          "scenario": 74,
+          "opponent": "absolmegaz",
+          "lineup": 3,
+          "seed": [
+            7282,
+            48519,
+            21237,
+            56265
+          ],
+          "leads": [
+            "Zapdos",
+            "Dialga"
+          ],
+          "opponentLeads": [
+            "Absol",
+            "Rotom-Heat"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 35.75581395348837,
+          "activations": 0,
+          "turns": 16,
+          "moves": 2,
+          "scenario": 75,
+          "opponent": "venomothmega",
+          "lineup": 4,
+          "seed": [
+            35449,
+            21680,
+            43616,
+            59617
+          ],
+          "leads": [
+            "Hydreigon",
+            "Tauros-Paldea-Aqua"
+          ],
+          "opponentLeads": [
+            "Venomoth",
+            "Moltres"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 13,
+          "moves": 0,
+          "scenario": 76,
+          "opponent": "dugtriomega",
+          "lineup": 5,
+          "seed": [
+            63616,
+            60377,
+            459,
+            62969
+          ],
+          "leads": [
+            "Salamence",
+            "Rotom-Heat"
+          ],
+          "opponentLeads": [
+            "Arceus-Steel",
+            "Dragapult"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 53.19767441860465,
+          "activations": 0,
+          "turns": 12,
+          "moves": 2,
+          "scenario": 77,
+          "opponent": "machampmega",
+          "lineup": 6,
+          "seed": [
+            26247,
+            33539,
+            22838,
+            785
+          ],
+          "leads": [
+            "Ho-Oh",
+            "Archaludon"
+          ],
+          "opponentLeads": [
+            "Armarouge",
+            "Tinkaton"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 46.97802197802198,
+          "activations": 0,
+          "turns": 10,
+          "moves": 1,
+          "scenario": 78,
+          "opponent": "golemmega",
+          "lineup": 7,
+          "seed": [
+            54414,
+            6700,
+            45217,
+            4137
+          ],
+          "leads": [
+            "Heatran",
+            "Incineroar"
+          ],
+          "opponentLeads": [
+            "Dialga",
+            "Infernape"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 34.36293436293436,
+          "activations": 0,
+          "turns": 13,
+          "moves": 1,
+          "scenario": 79,
+          "opponent": "tentacruelmega",
+          "lineup": 8,
+          "seed": [
+            17045,
+            45398,
+            2060,
+            7489
+          ],
+          "leads": [
+            "Moltres",
+            "Roaring Moon"
+          ],
+          "opponentLeads": [
+            "Kilowattrel",
+            "Latias"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 10,
+          "moves": 0,
+          "scenario": 80,
+          "opponent": "pidgeotmega",
+          "lineup": 2,
+          "seed": [
+            45212,
+            18559,
+            24438,
+            10841
+          ],
+          "leads": [
+            "Hydreigon",
+            "Salazzle"
+          ],
+          "opponentLeads": [
+            "Pidgeot",
+            "Latios"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 7,
+          "moves": 0,
+          "scenario": 81,
+          "opponent": "blazikenmega",
+          "lineup": 3,
+          "seed": [
+            7843,
+            57256,
+            46817,
+            14194
+          ],
+          "leads": [
+            "Zapdos",
+            "Dialga"
+          ],
+          "opponentLeads": [
+            "Kilowattrel",
+            "Dragapult"
+          ],
+          "focusLed": false,
+          "participated": false
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 33.62573099415205,
+          "activations": 0,
+          "turns": 10,
+          "moves": 2,
+          "scenario": 82,
+          "opponent": "garchompmegaz",
+          "lineup": 4,
+          "seed": [
+            36010,
+            30418,
+            3660,
+            17546
+          ],
+          "leads": [
+            "Hydreigon",
+            "Tauros-Paldea-Aqua"
+          ],
+          "opponentLeads": [
+            "Garchomp",
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 77.19780219780219,
+          "activations": 0,
+          "turns": 14,
+          "moves": 3,
+          "scenario": 83,
+          "opponent": "manectricmega",
+          "lineup": 5,
+          "seed": [
+            64177,
+            3579,
+            26039,
+            20898
+          ],
+          "leads": [
+            "Salamence",
+            "Rotom-Heat"
+          ],
+          "opponentLeads": [
+            "Manectric",
+            "Chandelure"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 126.97368421052632,
+          "activations": 0,
+          "turns": 11,
+          "moves": 3,
+          "scenario": 84,
+          "opponent": "ampharosmega",
+          "lineup": 6,
+          "seed": [
+            26808,
+            42277,
+            48418,
+            24250
+          ],
+          "leads": [
+            "Ho-Oh",
+            "Archaludon"
+          ],
+          "opponentLeads": [
+            "Ho-Oh",
+            "Garchomp"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 69.73684210526315,
+          "activations": 0,
+          "turns": 10,
+          "moves": 3,
+          "scenario": 85,
+          "opponent": "gardevoirmega",
+          "lineup": 7,
+          "seed": [
+            54975,
+            15438,
+            5261,
+            27602
+          ],
+          "leads": [
+            "Heatran",
+            "Incineroar"
+          ],
+          "opponentLeads": [
+            "Arceus-Steel",
+            "Pyroar"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 30.389921733612244,
+          "activations": 0,
+          "turns": 10,
+          "moves": 2,
+          "scenario": 86,
+          "opponent": "charizardmegax",
+          "lineup": 8,
+          "seed": [
+            17607,
+            54135,
+            27640,
+            30954
+          ],
+          "leads": [
+            "Tauros-Paldea-Aqua",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Charizard",
+            "Arceus-Steel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 29.069767441860467,
+          "activations": 0,
+          "turns": 12,
+          "moves": 4,
+          "scenario": 87,
+          "opponent": "dragalgemega",
+          "lineup": 9,
+          "seed": [
+            45774,
+            27297,
+            50018,
+            34306
+          ],
+          "leads": [
+            "Arcanine-Hisui",
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Dragalge",
+            "Heatran"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 22.081218274111674,
+          "activations": 0,
+          "turns": 14,
+          "moves": 2,
+          "scenario": 88,
+          "opponent": "slowbromega",
+          "lineup": 0,
+          "seed": [
+            8405,
+            458,
+            6861,
+            37659
+          ],
+          "leads": [
+            "Hitmontop",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Thundurus-Therian",
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 100,
+          "activations": 0,
+          "turns": 14,
+          "moves": 4,
+          "scenario": 89,
+          "opponent": "salamencemega",
+          "lineup": 1,
+          "seed": [
+            36572,
+            39156,
+            29240,
+            41011
+          ],
+          "leads": [
+            "Noivern",
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Salamence",
+            "Arceus-Steel"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 51.04166666666667,
+          "activations": 0,
+          "turns": 8,
+          "moves": 1,
+          "scenario": 90,
+          "opponent": "greninjamega",
+          "lineup": 2,
+          "seed": [
+            64739,
+            12317,
+            51619,
+            44363
+          ],
+          "leads": [
+            "Hydreigon",
+            "Salazzle"
+          ],
+          "opponentLeads": [
+            "Moltres",
+            "Giratina-Origin"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 59.7864768683274,
+          "activations": 0,
+          "turns": 15,
+          "moves": 3,
+          "scenario": 91,
+          "opponent": "emboarmega",
+          "lineup": 3,
+          "seed": [
+            27370,
+            51015,
+            8462,
+            47715
+          ],
+          "leads": [
+            "Zapdos",
+            "Dialga"
+          ],
+          "opponentLeads": [
+            "Emboar",
+            "Hydreigon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": false,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 15,
+          "moves": 0,
+          "scenario": 92,
+          "opponent": "scraftymega",
+          "lineup": 4,
+          "seed": [
+            55537,
+            24176,
+            30841,
+            51067
+          ],
+          "leads": [
+            "Tinkaton",
+            "Hydreigon"
+          ],
+          "opponentLeads": [
+            "Swanna",
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 14,
+          "moves": 0,
+          "scenario": 93,
+          "opponent": "venusaurmega",
+          "lineup": 5,
+          "seed": [
+            18168,
+            62873,
+            53219,
+            54419
+          ],
+          "leads": [
+            "Salamence",
+            "Rotom-Heat"
+          ],
+          "opponentLeads": [
+            "Salamence",
+            "Tinkaton"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 100,
+          "activations": 0,
+          "turns": 13,
+          "moves": 1,
+          "scenario": 94,
+          "opponent": "absolmegaz",
+          "lineup": 6,
+          "seed": [
+            46335,
+            36035,
+            10062,
+            57772
+          ],
+          "leads": [
+            "Ho-Oh",
+            "Archaludon"
+          ],
+          "opponentLeads": [
+            "Tinkaton",
+            "Rotom-Heat"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 31.3953488372093,
+          "activations": 0,
+          "turns": 16,
+          "moves": 1,
+          "scenario": 95,
+          "opponent": "venomothmega",
+          "lineup": 7,
+          "seed": [
+            8966,
+            9196,
+            32441,
+            61124
+          ],
+          "leads": [
+            "Heatran",
+            "Incineroar"
+          ],
+          "opponentLeads": [
+            "Moltres",
+            "Empoleon"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": false,
+          "damage": 61.07784431137725,
+          "activations": 0,
+          "turns": 12,
+          "moves": 2,
+          "scenario": 96,
+          "opponent": "dugtriomega",
+          "lineup": 8,
+          "seed": [
+            37133,
+            47894,
+            54820,
+            64476
+          ],
+          "leads": [
+            "Tauros-Paldea-Aqua",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Arceus-Steel",
+            "Dragapult"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": true,
+          "fainted": true,
+          "damage": 0,
+          "activations": 0,
+          "turns": 5,
+          "moves": 1,
+          "scenario": 97,
+          "opponent": "machampmega",
+          "lineup": 9,
+          "seed": [
+            65301,
+            21055,
+            11663,
+            2292
+          ],
+          "leads": [
+            "Arcanine-Hisui",
+            "Salamence"
+          ],
+          "opponentLeads": [
+            "Machamp",
+            "Tinkaton"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "loss",
+          "transformed": true,
+          "fainted": true,
+          "damage": 272.4509866038322,
+          "activations": 0,
+          "turns": 15,
+          "moves": 9,
+          "scenario": 98,
+          "opponent": "golemmega",
+          "lineup": 0,
+          "seed": [
+            27932,
+            59752,
+            34042,
+            5644
+          ],
+          "leads": [
+            "Hitmontop",
+            "Moltres"
+          ],
+          "opponentLeads": [
+            "Enamorus",
+            "Dialga"
+          ],
+          "focusLed": false,
+          "participated": true
+        },
+        {
+          "outcome": "win",
+          "transformed": false,
+          "fainted": false,
+          "damage": 0,
+          "activations": 0,
+          "turns": 10,
+          "moves": 0,
+          "scenario": 99,
+          "opponent": "tentacruelmega",
+          "lineup": 1,
+          "seed": [
+            56099,
+            32914,
+            56420,
+            8996
+          ],
+          "leads": [
+            "Noivern",
+            "Heatran"
+          ],
+          "opponentLeads": [
+            "Tentacruel",
+            "Kilowattrel"
+          ],
+          "focusLed": false,
+          "participated": false
+        }
+      ]
+    }
+  ]
+}
