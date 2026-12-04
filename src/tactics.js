@@ -34,6 +34,7 @@ export const estimatedFraction=score=>Math.max(0,Math.min(2.5,score*.0035));
 export function tacticalScore(move,baseScore,self,foe,ctx={}){
  const hp=self.hp??1,targetHP=foe.hp??1,incoming=ctx.incoming??.25,first=movesFirst(self,foe,ctx,move.priority||0),hard=ctx.difficulty==='hard';
  if(baseScore<=-500)return baseScore;
+ if(move.id==='thunderwave'&&baseScore<0)return baseScore;
  const threatening=incoming>=hp*.88;
  let value=baseScore;
  if(damaging(move)){
