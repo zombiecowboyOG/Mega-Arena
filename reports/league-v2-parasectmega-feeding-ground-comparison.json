@@ -1,0 +1,524 @@
+{
+  "benchmark": "league-v2",
+  "method": "Identical full teams, seeds, approved sets and stats; change only Mega Parasect ability; no forced leads or live roster changes.",
+  "formats": [
+    {
+      "format": "singles",
+      "control": {
+        "set": {
+          "species": "Parasect",
+          "item": "Parasectite",
+          "ability": "Dry Skin",
+          "nature": "Brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Spore",
+            "Poltergeist",
+            "Leech Life",
+            "Strength Sap"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        "megaAbility": "Dead Host",
+        "wins": 54,
+        "losses": 46,
+        "draws": 0,
+        "limited": 0,
+        "winRate": 54,
+        "transformed": 79,
+        "survived": 27,
+        "averageDamage": 99.03604891191675,
+        "rolePerformance": {
+          "samples": 79,
+          "totals": {
+            "activeTurns": 352,
+            "switchIns": 40,
+            "attackAttempts": 241,
+            "damagingActions": 206,
+            "directKOs": 84,
+            "setupKOs": 0,
+            "revengeKOs": 12,
+            "priorityKOs": 0,
+            "physicalTaken": 3370.679012345679,
+            "specialTaken": 4320.6790123456785,
+            "healing": 2100.6172839506175,
+            "allyHealing": 0,
+            "friendlyDamage": 0,
+            "selfBoostStages": 0,
+            "allyBoostStages": 0,
+            "foeDebuffStages": 24,
+            "foeStatuses": 54,
+            "protectionEvents": 0,
+            "pivotExits": 0,
+            "hazardsSet": 0,
+            "hazardsRemoved": 0,
+            "hazardDamage": 0,
+            "damage": 7823.847864041423,
+            "multiKOBattles": 20
+          },
+          "averages": {
+            "activeTurns": 4.455696202531645,
+            "switchIns": 0.5063291139240507,
+            "attackAttempts": 3.050632911392405,
+            "damagingActions": 2.607594936708861,
+            "directKOs": 1.0632911392405062,
+            "setupKOs": 0,
+            "revengeKOs": 0.1518987341772152,
+            "priorityKOs": 0,
+            "physicalTaken": 42.66682294108455,
+            "specialTaken": 54.69213939678074,
+            "healing": 26.59009220190655,
+            "allyHealing": 0,
+            "friendlyDamage": 0,
+            "selfBoostStages": 0,
+            "allyBoostStages": 0,
+            "foeDebuffStages": 0.3037974683544304,
+            "foeStatuses": 0.6835443037974683,
+            "protectionEvents": 0,
+            "pivotExits": 0,
+            "hazardsSet": 0,
+            "hazardsRemoved": 0,
+            "hazardDamage": 0,
+            "damage": 99.03604891191675,
+            "multiKOBattles": 0.25316455696202533
+          },
+          "damagePerAttack": 32.464099020918766
+        },
+        "deadHostPerformance": {
+          "samples": 79,
+          "totals": {
+            "statusBlocks": 11,
+            "disruptionBlocks": 5,
+            "abilityActivations": 1,
+            "sporeUses": 59,
+            "sporeSleeps": 54,
+            "strengthSapUses": 32,
+            "strengthSapHealing": 1414.506172839506,
+            "strengthSapAttackDrops": 24,
+            "leechLifeHealing": 679.9382716049383,
+            "poltergeistUses": 179,
+            "poltergeistKOs": 63
+          },
+          "averages": {
+            "statusBlocks": 0.13924050632911392,
+            "disruptionBlocks": 0.06329113924050633,
+            "abilityActivations": 0.012658227848101266,
+            "sporeUses": 0.7468354430379747,
+            "sporeSleeps": 0.6835443037974683,
+            "strengthSapUses": 0.4050632911392405,
+            "strengthSapHealing": 17.905141428348177,
+            "strengthSapAttackDrops": 0.3037974683544304,
+            "leechLifeHealing": 8.606813564619472,
+            "poltergeistUses": 2.2658227848101267,
+            "poltergeistKOs": 0.7974683544303798
+          }
+        },
+        "feedingPerformance": {
+          "selfBoostedHits": 0,
+          "allyBoostedHits": 0,
+          "boostedGames": 0
+        },
+        "focusLed": 0
+      },
+      "feedingGround": {
+        "set": {
+          "species": "Parasect",
+          "item": "Parasectite",
+          "ability": "Dry Skin",
+          "nature": "Brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Spore",
+            "Poltergeist",
+            "Leech Life",
+            "Strength Sap"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        "megaAbility": "Feeding Ground",
+        "wins": 54,
+        "losses": 46,
+        "draws": 0,
+        "limited": 0,
+        "winRate": 54,
+        "transformed": 79,
+        "survived": 27,
+        "averageDamage": 97.80845201962974,
+        "rolePerformance": {
+          "samples": 79,
+          "totals": {
+            "activeTurns": 365,
+            "switchIns": 40,
+            "attackAttempts": 220,
+            "damagingActions": 188,
+            "directKOs": 74,
+            "setupKOs": 0,
+            "revengeKOs": 12,
+            "priorityKOs": 0,
+            "physicalTaken": 3309.2592592592596,
+            "specialTaken": 4521.296296296295,
+            "healing": 2667.2839506172836,
+            "allyHealing": 0,
+            "friendlyDamage": 0,
+            "selfBoostStages": 0,
+            "allyBoostStages": 0,
+            "foeDebuffStages": 42,
+            "foeStatuses": 49,
+            "protectionEvents": 0,
+            "pivotExits": 0,
+            "hazardsSet": 0,
+            "hazardsRemoved": 0,
+            "hazardDamage": 0,
+            "damage": 7726.867709550749,
+            "multiKOBattles": 15
+          },
+          "averages": {
+            "activeTurns": 4.620253164556962,
+            "switchIns": 0.5063291139240507,
+            "attackAttempts": 2.7848101265822787,
+            "damagingActions": 2.3797468354430378,
+            "directKOs": 0.9367088607594937,
+            "setupKOs": 0,
+            "revengeKOs": 0.1518987341772152,
+            "priorityKOs": 0,
+            "physicalTaken": 41.88935771214253,
+            "specialTaken": 57.23159868729487,
+            "healing": 33.76308798249726,
+            "allyHealing": 0,
+            "friendlyDamage": 0,
+            "selfBoostStages": 0,
+            "allyBoostStages": 0,
+            "foeDebuffStages": 0.5316455696202531,
+            "foeStatuses": 0.620253164556962,
+            "protectionEvents": 0,
+            "pivotExits": 0,
+            "hazardsSet": 0,
+            "hazardsRemoved": 0,
+            "hazardDamage": 0,
+            "damage": 97.80845201962974,
+            "multiKOBattles": 0.189873417721519
+          },
+          "damagePerAttack": 35.1221259525034
+        },
+        "deadHostPerformance": {
+          "samples": 79,
+          "totals": {
+            "statusBlocks": 0,
+            "disruptionBlocks": 0,
+            "abilityActivations": 0,
+            "sporeUses": 53,
+            "sporeSleeps": 49,
+            "strengthSapUses": 54,
+            "strengthSapHealing": 2075.925925925926,
+            "strengthSapAttackDrops": 42,
+            "leechLifeHealing": 585.1851851851852,
+            "poltergeistUses": 165,
+            "poltergeistKOs": 56
+          },
+          "averages": {
+            "statusBlocks": 0,
+            "disruptionBlocks": 0,
+            "abilityActivations": 0,
+            "sporeUses": 0.6708860759493671,
+            "sporeSleeps": 0.620253164556962,
+            "strengthSapUses": 0.6835443037974683,
+            "strengthSapHealing": 26.27754336615096,
+            "strengthSapAttackDrops": 0.5316455696202531,
+            "leechLifeHealing": 7.407407407407407,
+            "poltergeistUses": 2.088607594936709,
+            "poltergeistKOs": 0.7088607594936709
+          }
+        },
+        "feedingPerformance": {
+          "selfBoostedHits": 42,
+          "allyBoostedHits": 0,
+          "boostedGames": 26
+        },
+        "focusLed": 0
+      }
+    },
+    {
+      "format": "doubles",
+      "control": {
+        "set": {
+          "species": "Parasect",
+          "item": "Parasectite",
+          "ability": "Dry Skin",
+          "nature": "Sassy",
+          "evs": {
+            "hp": 252,
+            "atk": 4,
+            "spd": 252
+          },
+          "moves": [
+            "Spore",
+            "Poltergeist",
+            "Strength Sap",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        "megaAbility": "Dead Host",
+        "wins": 37,
+        "losses": 63,
+        "draws": 0,
+        "limited": 0,
+        "winRate": 37,
+        "transformed": 83,
+        "survived": 17,
+        "averageDamage": 51.08104032754373,
+        "rolePerformance": {
+          "samples": 83,
+          "totals": {
+            "activeTurns": 569,
+            "switchIns": 2,
+            "attackAttempts": 194,
+            "damagingActions": 95,
+            "directKOs": 38,
+            "setupKOs": 0,
+            "revengeKOs": 1,
+            "priorityKOs": 0,
+            "physicalTaken": 4440.123456790124,
+            "specialTaken": 4714.814814814812,
+            "healing": 2281.172839506173,
+            "allyHealing": 6.21468926553672,
+            "friendlyDamage": 0,
+            "selfBoostStages": 0,
+            "allyBoostStages": 1,
+            "foeDebuffStages": 72,
+            "foeStatuses": 130,
+            "protectionEvents": 60,
+            "pivotExits": 0,
+            "hazardsSet": 0,
+            "hazardsRemoved": 0,
+            "hazardDamage": 0,
+            "damage": 4239.72634718613,
+            "multiKOBattles": 4
+          },
+          "averages": {
+            "activeTurns": 6.855421686746988,
+            "switchIns": 0.024096385542168676,
+            "attackAttempts": 2.3373493975903616,
+            "damagingActions": 1.144578313253012,
+            "directKOs": 0.4578313253012048,
+            "setupKOs": 0,
+            "revengeKOs": 0.012048192771084338,
+            "priorityKOs": 0,
+            "physicalTaken": 53.49546333482077,
+            "specialTaken": 56.804997768853156,
+            "healing": 27.484010114532207,
+            "allyHealing": 0.07487577428357493,
+            "friendlyDamage": 0,
+            "selfBoostStages": 0,
+            "allyBoostStages": 0.012048192771084338,
+            "foeDebuffStages": 0.8674698795180723,
+            "foeStatuses": 1.5662650602409638,
+            "protectionEvents": 0.7228915662650602,
+            "pivotExits": 0,
+            "hazardsSet": 0,
+            "hazardsRemoved": 0,
+            "hazardDamage": 0,
+            "damage": 51.08104032754373,
+            "multiKOBattles": 0.04819277108433735
+          },
+          "damagePerAttack": 21.854259521577987
+        },
+        "deadHostPerformance": {
+          "samples": 83,
+          "totals": {
+            "statusBlocks": 4,
+            "disruptionBlocks": 5,
+            "abilityActivations": 0,
+            "sporeUses": 174,
+            "sporeSleeps": 130,
+            "strengthSapUses": 108,
+            "strengthSapHealing": 2281.172839506173,
+            "strengthSapAttackDrops": 72,
+            "leechLifeHealing": 0,
+            "poltergeistUses": 192,
+            "poltergeistKOs": 38
+          },
+          "averages": {
+            "statusBlocks": 0.04819277108433735,
+            "disruptionBlocks": 0.060240963855421686,
+            "abilityActivations": 0,
+            "sporeUses": 2.0963855421686746,
+            "sporeSleeps": 1.5662650602409638,
+            "strengthSapUses": 1.3012048192771084,
+            "strengthSapHealing": 27.484010114532207,
+            "strengthSapAttackDrops": 0.8674698795180723,
+            "leechLifeHealing": 0,
+            "poltergeistUses": 2.3132530120481927,
+            "poltergeistKOs": 0.4578313253012048
+          }
+        },
+        "feedingPerformance": {
+          "selfBoostedHits": 0,
+          "allyBoostedHits": 0,
+          "boostedGames": 0
+        },
+        "focusLed": 0
+      },
+      "feedingGround": {
+        "set": {
+          "species": "Parasect",
+          "item": "Parasectite",
+          "ability": "Dry Skin",
+          "nature": "Sassy",
+          "evs": {
+            "hp": 252,
+            "atk": 4,
+            "spd": 252
+          },
+          "moves": [
+            "Spore",
+            "Poltergeist",
+            "Strength Sap",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        "megaAbility": "Feeding Ground",
+        "wins": 36,
+        "losses": 64,
+        "draws": 0,
+        "limited": 0,
+        "winRate": 36,
+        "transformed": 83,
+        "survived": 16,
+        "averageDamage": 49.94248595098958,
+        "rolePerformance": {
+          "samples": 83,
+          "totals": {
+            "activeTurns": 573,
+            "switchIns": 2,
+            "attackAttempts": 169,
+            "damagingActions": 82,
+            "directKOs": 35,
+            "setupKOs": 0,
+            "revengeKOs": 1,
+            "priorityKOs": 0,
+            "physicalTaken": 4143.827160493827,
+            "specialTaken": 4909.876543209876,
+            "healing": 2085.8024691358023,
+            "allyHealing": 6.21468926553672,
+            "friendlyDamage": 0,
+            "selfBoostStages": 0,
+            "allyBoostStages": 1,
+            "foeDebuffStages": 70,
+            "foeStatuses": 116,
+            "protectionEvents": 59,
+            "pivotExits": 0,
+            "hazardsSet": 0,
+            "hazardsRemoved": 0,
+            "hazardDamage": 0,
+            "damage": 4145.226333932135,
+            "multiKOBattles": 3
+          },
+          "averages": {
+            "activeTurns": 6.903614457831325,
+            "switchIns": 0.024096385542168676,
+            "attackAttempts": 2.036144578313253,
+            "damagingActions": 0.9879518072289156,
+            "directKOs": 0.42168674698795183,
+            "setupKOs": 0,
+            "revengeKOs": 0.012048192771084338,
+            "priorityKOs": 0,
+            "physicalTaken": 49.925628439684665,
+            "specialTaken": 59.15513907481778,
+            "healing": 25.130150230551834,
+            "allyHealing": 0.07487577428357493,
+            "friendlyDamage": 0,
+            "selfBoostStages": 0,
+            "allyBoostStages": 0.012048192771084338,
+            "foeDebuffStages": 0.8433734939759037,
+            "foeStatuses": 1.3975903614457832,
+            "protectionEvents": 0.7108433734939759,
+            "pivotExits": 0,
+            "hazardsSet": 0,
+            "hazardsRemoved": 0,
+            "hazardDamage": 0,
+            "damage": 49.94248595098958,
+            "multiKOBattles": 0.03614457831325301
+          },
+          "damagePerAttack": 24.527966472971215
+        },
+        "deadHostPerformance": {
+          "samples": 83,
+          "totals": {
+            "statusBlocks": 0,
+            "disruptionBlocks": 0,
+            "abilityActivations": 0,
+            "sporeUses": 155,
+            "sporeSleeps": 116,
+            "strengthSapUses": 115,
+            "strengthSapHealing": 2085.8024691358028,
+            "strengthSapAttackDrops": 70,
+            "leechLifeHealing": 0,
+            "poltergeistUses": 168,
+            "poltergeistKOs": 35
+          },
+          "averages": {
+            "statusBlocks": 0,
+            "disruptionBlocks": 0,
+            "abilityActivations": 0,
+            "sporeUses": 1.8674698795180722,
+            "sporeSleeps": 1.3975903614457832,
+            "strengthSapUses": 1.3855421686746987,
+            "strengthSapHealing": 25.13015023055184,
+            "strengthSapAttackDrops": 0.8433734939759037,
+            "leechLifeHealing": 0,
+            "poltergeistUses": 2.0240963855421685,
+            "poltergeistKOs": 0.42168674698795183
+          }
+        },
+        "feedingPerformance": {
+          "selfBoostedHits": 23,
+          "allyBoostedHits": 32,
+          "boostedGames": 30
+        },
+        "focusLed": 0
+      }
+    }
+  ]
+}
