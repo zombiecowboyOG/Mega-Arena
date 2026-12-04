@@ -6,12 +6,12 @@ import {buildCatalog} from './builds.js';
 import {getTrainer,makeTrainerTeam} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
-import {regions,getRegion,freshProgress,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
+import {regions,getRegion,createRoute,routeFor,championPools,freshProgress,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
-function draft(difficulty='normal',region='kanto'){
+function draft(difficulty='normal',region='kanto',rng=()=>0){
  const picks=[];let choices=draftOptions(dex,catalog,picks,()=>.2);
- let p=beginRun(freshProgress(),region,difficulty,choices.map(x=>x.id));
+ let p=beginRun(freshProgress(),region,difficulty,choices.map(x=>x.id),rng);
  for(let i=0;i<6;i++){const choice=choices[0];picks.push(choice);choices=draftOptions(dex,catalog,picks,()=>.2);p=pickPokemon(p,choice.id,choices.map(x=>x.id));}
  const selected=draftMegas(catalog,picks)[0];
  return lockTeam(p,finishDraft(catalog,picks,selected.key),selected.preset.id);
@@ -74,7 +74,46 @@ test('all regional routes have valid trainers and award separate crests only on 
  for(const region of regions){
   assert.equal(region.trainers.length,expected[region.id]);assert.equal(region.trainers.at(-1),champions[region.id]);assert.equal(new Set(region.trainers).size,region.trainers.length);
   let p=draft('normal',region.id);const locked=JSON.stringify(p.run.team);
-  for(const key of region.trainers){assert.equal(nextTrainer(p.run),key);const t=getTrainer(key);assert.ok(t,key);assert.deepEqual(validateTeam(Dex,dex,makeTrainerTeam(Dex,dex,catalog,t)),[],key);p=finishBattle(enterBattle(p),'win');}
+  for(const key of routeFor(p.run)){assert.equal(nextTrainer(p.run),key);const t=getTrainer(key);assert.ok(t,key);assert.deepEqual(validateTeam(Dex,dex,makeTrainerTeam(Dex,dex,catalog,t)),[],key);p=finishBattle(enterBattle(p),'win');}
   assert.equal(p.run.status,'complete');assert.equal(JSON.stringify(p.run.team),locked);assert.equal(badgesFor(p,p.run.mega)[0].region.id,region.id);
  }
+});
+
+test('named champions have equal selection probability, including Trace versions',()=>{
+ const expected={kanto:['blue','red','trace-p'],johto:['johto-lance'],hoenn:['hoenn-steven','hoenn-wallace-champion'],sinnoh:['sinnoh-cynthia'],unova:['unova-alder','unova-iris'],kalos:['kalos-diantha'],alola:['alola-hau','alola-kukui'],galar:['galar-leon'],paldea:['paldea-geeta']};
+ for(const [region,pool] of Object.entries(expected)){
+  assert.equal(championPools[region].length,pool.length);
+  for(const [i,key] of pool.entries()){
+   const route=createRoute(region,()=> (i+.01)/pool.length);
+   assert.equal(route.at(-1),key==='trace-p'?'trace-e':key);
+   assert.equal(route.length,getRegion(region).trainers.length);
+  }
+ }
+ const trace=[.9,.1];assert.equal(createRoute('kanto',()=>trace.shift()).at(-1),'trace-p');
+ const counts={blue:0,red:0,trace:0};
+ for(let i=0;i<300;i++){const key=createRoute('kanto',()=> (i+.5)/300).at(-1);counts[key.startsWith('trace')?'trace':key]++;}
+ assert.deepEqual(counts,{blue:100,red:100,trace:100});
+});
+test('Hoenn substitutes Juan only when Wallace is Champion; Alola Elite Four unchanged',()=>{
+ const steven=createRoute('hoenn',()=>0),wallace=createRoute('hoenn',()=>.99);
+ assert.ok(steven.includes('hoenn-wallace'));assert.ok(!steven.includes('hoenn-juan'));
+ assert.ok(wallace.includes('hoenn-juan'));assert.ok(!wallace.includes('hoenn-wallace'));
+ assert.equal(steven.indexOf('hoenn-wallace'),wallace.indexOf('hoenn-juan'));
+ assert.deepEqual(steven.slice(-5,-1),wallace.slice(-5,-1));
+ assert.deepEqual(createRoute('alola',()=>0).slice(0,-1),createRoute('alola',()=>.99).slice(0,-1));
+});
+test('every randomized route is valid, saved across reloads and awards the regional crest',()=>{
+ for(const [region,pools] of Object.entries(championPools)){
+  for(let i=0;i<pools.length;i++)for(let j=0;j<pools[i].length;j++){
+   const rolls=[(i+.1)/pools.length,(j+.1)/pools[i].length];
+   let p=draft('hard',region,()=>rolls.shift()??0),route=[...routeFor(p.run)];
+   assert.equal(route.at(-1),pools[i][j]);assert.deepEqual(loadProgress(JSON.stringify(p)),p);
+   for(const key of route){assert.equal(nextTrainer(p.run),key);assert.deepEqual(validateTeam(Dex,dex,makeTrainerTeam(Dex,dex,catalog,getTrainer(key))),[],key);p=finishBattle(enterBattle(p),'win');}
+   assert.equal(p.run.status,'complete');assert.equal(p.run.history.at(-1).trainer,pools[i][j]);assert.equal(badgesFor(p,p.run.mega)[0].region.id,region);
+  }
+ }
+});
+test('legacy run without stored route preserves original champion and stage',()=>{
+ const p=draft('normal','hoenn',()=>0);delete p.run.route;p.run.stage=9;
+ const loaded=loadProgress(JSON.stringify(p));assert.equal(loaded.run.route.at(-1),'hoenn-steven');assert.equal(nextTrainer(loaded.run),getRegion('hoenn').trainers[9]);
 });
