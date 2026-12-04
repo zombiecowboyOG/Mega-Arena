@@ -10,7 +10,7 @@ import {buildCatalog,doublesCatalog} from './builds.js';
 import {complementaryTeam} from './team-modes.js';
 import {simulateBattle,summarize} from './playtest.js';
 import {requireValidTeam} from './validation.js';
-const focusId=process.env.MEGA_LEAGUE_FOCUS||'venusaurmega';
+const focusId=process.env.MEGA_LEAGUE_FOCUS||'charizardmegax';
 const reportPath=new URL('../reports/league-v1-'+focusId+'.json',import.meta.url);
 function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};}
 function shuffled(xs,random){const out=[...xs];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
