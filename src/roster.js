@@ -221,7 +221,7 @@ const entries=[
   "Persian",
   "Persianite",
   "Normal",
-  "Pounce",
+  "Ambush",
   [
    65,
    120,

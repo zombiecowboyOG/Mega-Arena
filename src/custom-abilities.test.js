@@ -67,11 +67,11 @@ test('Dead Host rejects poison and Taunt',{timeout:10000},async()=>{
   await choose('move 1','move 2');assert.ok(!p().volatiles.taunt);
  });
 });
-test('Pounce activates on a full-HP target and does not activate again once damaged',{timeout:10000},async()=>{
+test('Ambush activates on a full-HP target and does not activate again once damaged',{timeout:10000},async()=>{
  await scenario('Persian',['Scratch'],dummy(),async({choose,log,q})=>{
   await choose('move 1 mega','move 1');
-  assert.ok(q().hp<q().maxhp);assert.match(log(),/ability: Pounce/);
-  const count=()=>log().split('ability: Pounce').length;
+  assert.ok(q().hp<q().maxhp);assert.match(log(),/ability: Ambush/);
+  const count=()=>log().split('ability: Ambush').length;
   const before=count();await choose('move 1','move 1');assert.equal(count(),before);
  });
 });

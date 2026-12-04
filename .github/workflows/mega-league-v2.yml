@@ -9,6 +9,7 @@ permissions:
   contents: read
 jobs:
   benchmark:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip league]')
     strategy:
       fail-fast: false
       matrix:
@@ -44,7 +45,7 @@ jobs:
             assert.equal(result.rolePerformance.samples,result.transformed);
             assert.ok(result.rows.every(r=>r.roleMetricsVersion===1));
             assert.equal(result.openingPerformance.samples,result.transformed);
-            assert.equal(result.megaAbility,focus==='persianmega'?'Pounce':'Psychic Surge');
+            assert.equal(result.megaAbility,focus==='persianmega'?'Ambush':'Psychic Surge');
             assert.ok(result.rows.every(r=>r.leads.length===(result.format==='doubles'?2:1)));
             assert.ok(result.rows.every(r=>r.opponentLeads.length===r.leads.length));
             console.log(JSON.stringify({focus:result.focus,format:result.format,wins:result.wins,losses:result.losses,limited:result.limited,draws:result.draws,winRate:result.winRate,focusLed:result.focusLed,participated:result.participated,transformed:result.transformed,survived:result.survived,transformedCompleted:result.transformedCompleted,averageDamage:result.averageDamage,averageTurns:result.averageTurns,set:result.set}));

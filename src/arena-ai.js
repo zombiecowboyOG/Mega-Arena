@@ -36,7 +36,7 @@ export function abilityFactor(move,form,foe,context={}){
  if(attack==='toughclaws'&&move.flags?.contact)f*=1.3;
  if(attack==='technician'&&move.basePower>0&&move.basePower<=60)f*=1.5;
  if(attack==='tintedlens'&&context.typeFactor<1)f*=2;
- if(attack==='pounce'&&foe.hp>=.999)f*=1.5;
+ if(attack==='ambush'&&foe.hp>=.999)f*=1.5;
  if(attack==='fourarmed'&&!move.multihit&&!move.flags?.charge&&!move.flags?.noparentalbond)f*=1.25;
  if(attack==='electromorphosis'&&context.charged&&type==='Electric')f*=2;
  if(attack==='rockhead'&&move.recoil)f*=1/.88;

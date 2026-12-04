@@ -10,10 +10,10 @@ test('approved Dugtrio retains starting ability and gains Mold Breaker',()=>{
  assert.equal(p.set.ability,'Arena Trap');assert.equal(p.megaAbility,'Mold Breaker');
  assert.deepEqual(dex.species.get(p.label).baseStats,{hp:35,atk:135,def:65,spa:50,spd:85,spe:155});
 });
-test('Pounce telemetry records boosted hit and KO',()=>{
+test('Ambush telemetry records boosted hit and KO',()=>{
  const m=createOpeningMetrics(dex,'persianmega');
- for(const line of ['|switch|p1a: Persian|Persian|100/100','|switch|p2a: Snorlax|Snorlax|100/100','|detailschange|p1a: Persian|Persian-Mega','|turn|1','|move|p1a: Persian|Double-Edge|p2a: Snorlax','|-activate|p1a: Persian|ability: Pounce','|-damage|p2a: Snorlax|0 fnt'])m.event(line);
- assert.equal(m.totals.pounceActivations,1);assert.equal(m.totals.pounceHits,1);assert.equal(m.totals.pounceDamage,100);assert.equal(m.totals.pounceKOs,1);
+ for(const line of ['|switch|p1a: Persian|Persian|100/100','|switch|p2a: Snorlax|Snorlax|100/100','|detailschange|p1a: Persian|Persian-Mega','|turn|1','|move|p1a: Persian|Double-Edge|p2a: Snorlax','|-activate|p1a: Persian|ability: Ambush','|-damage|p2a: Snorlax|0 fnt'])m.event(line);
+ assert.equal(m.totals.ambushActivations,1);assert.equal(m.totals.ambushHits,1);assert.equal(m.totals.ambushDamage,100);assert.equal(m.totals.ambushKOs,1);
 });
 test('Psychic Terrain telemetry distinguishes terrain-active and ordinary hits',()=>{
  const m=createOpeningMetrics(dex,'golduckmega');

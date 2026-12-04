@@ -123,7 +123,7 @@ export function createBattleLog({dex,names={p1:'Player',p2:'Computer'},spectator
     if(key==='electromorphosis')return possessive(who)+' Electromorphosis activated!';
     if(key==='dreadpattern')return possessive(who)+' Dread Pattern prevented the Attack increase!';
     if(key==='ironcurl')return possessive(who)+' Iron Curl reinforced its armor!';
-    if(key==='pounce')return possessive(who)+' Pounce boosted damage against the full-HP target!';
+    if(key==='ambush')return possessive(who)+' Ambush boosted damage against the full-HP target!';
     if(key==='neurotoxin')return possessive(who)+' Neurotoxin slowed the poisoned target!';
     if(key==='protect'||key==='detect'||key==='kingsshield'||key==='spikyshield'||key==='banefulbunker')return who+' protected itself!';
     if(key==='substitute')return possessive(who)+' substitute took the hit!';
