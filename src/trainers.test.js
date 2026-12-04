@@ -21,6 +21,9 @@ test('trainer teams have six competitive members and only their released ace get
   assert.ok(Teams.pack(team));
  }
  assert.equal(trainerAceMega(getTrainer('brock'),catalog),'5:golemmega');
+ assert.equal(getTrainer('giovanni').ace,'Nidoking');
+ assert.equal(trainerAceMega(getTrainer('giovanni'),catalog),'5:nidokingmega');
+ assert.equal(makeTrainerTeam(Dex,dex,catalog,getTrainer('giovanni'))[5].item,'Nidokinite');
  assert.equal(trainerAceMega(getTrainer('blue'),catalog),'5:blastoisemega');
  assert.equal(trainerAceMega(getTrainer('red'),catalog),'none');
  assert.equal(trainerAceMega(getTrainer('misty'),catalog),catalog.some(p=>p.id==='starmiemega')?'5:starmiemega':'none');
