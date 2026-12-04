@@ -755,8 +755,8 @@ const groups=[
     "raihan",
     "Raihan",
     "Gym Leader",
-    "Duraludon",
-    "Flygon|Goodra|Turtonator|Torkoal|Gigalith|Duraludon"
+    "Archaludon",
+    "Flygon|Goodra|Turtonator|Torkoal|Gigalith|Archaludon"
    ],
    [
     "marnie",
@@ -816,8 +816,8 @@ const groups=[
     "katy",
     "Katy",
     "Gym Leader",
-    "Ursaring",
-    "Lokix|Forretress|Spidops|Heracross|Vivillon|Ursaring"
+    "Ursaluna",
+    "Lokix|Forretress|Spidops|Heracross|Vivillon|Ursaluna"
    ],
    [
     "brassius",

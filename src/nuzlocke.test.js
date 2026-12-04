@@ -241,12 +241,12 @@ test('regional readiness covers all possible routes, not just one randomly selec
  for(const key of ['red','red-gsc','red-lgpe','trace-p','trace-e','blue-rematch-charizard'])assert.ok(k.includes(key),key);
  for(const key of ['hoenn-tate','hoenn-liza','hoenn-tate-liza','hoenn-juan','hoenn-wallace','hoenn-wallace-champion'])assert.ok(h.includes(key),key);
  const ready=regionalMegaReadiness('kanto',completeCatalog);assert.equal(ready.unlocked,true);assert.equal(ready.ready,ready.total);
- const missingPikachu=completeCatalog.filter(p=>p.base!=='Pikachu');
- const locked=regionalMegaReadiness('kanto',missingPikachu);
- assert.equal(locked.unlocked,false);assert.ok(locked.missing.some(t=>t.key==='red'&&t.ace==='Pikachu'));
- assert.throws(()=>gatedBeginRun(freshProgress(),'kanto','normal',['a','b','c'],()=>0,'singles',missingPikachu),/locked/);
- assert.throws(()=>gatedBeginRun(freshProgress(),'kanto','normal',['a','b','c'],()=>0,'doubles',missingPikachu),/locked/);
- assert.throws(()=>gatedEnterBattle(draft(),missingPikachu),/locked/);
+ const missingVenusaur=completeCatalog.filter(p=>p.base!=='Venusaur');
+ const locked=regionalMegaReadiness('kanto',missingVenusaur);
+ assert.equal(locked.unlocked,false);assert.ok(locked.missing.some(t=>t.key==='red'&&t.ace==='Venusaur'));
+ assert.throws(()=>gatedBeginRun(freshProgress(),'kanto','normal',['a','b','c'],()=>0,'singles',missingVenusaur),/locked/);
+ assert.throws(()=>gatedBeginRun(freshProgress(),'kanto','normal',['a','b','c'],()=>0,'doubles',missingVenusaur),/locked/);
+ assert.throws(()=>gatedEnterBattle(draft(),missingVenusaur),/locked/);
  assert.equal(gatedEnterBattle(draft(),completeCatalog).run.status,'battle');
 });
 test('current regional locks derive from the playable catalog; missing ace cannot be replaced by a teammate',()=>{
@@ -257,6 +257,6 @@ test('current regional locks derive from the playable catalog; missing ace canno
   console.log('REGION_MEGA_READINESS '+JSON.stringify({region:region.id,...status}));
  }
  const status=regionalMegaReadiness('kanto',catalog);
- assert.ok(status.missing.some(t=>t.key==='red'&&t.ace==='Pikachu'));
- assert.equal(status.unlocked,false);
+ assert.ok(!status.missing.some(t=>['red','red-gsc','red-lgpe'].includes(t.key)));
+ for(const region of regions){const readiness=regionalMegaReadiness(region.id,catalog);assert.equal(readiness.unlocked,readiness.missing.length===0);}
 });

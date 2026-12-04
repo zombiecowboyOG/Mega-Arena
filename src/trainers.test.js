@@ -25,7 +25,7 @@ test('trainer teams have six competitive members and only their released ace get
  assert.equal(trainerAceMega(getTrainer('giovanni'),catalog),'5:nidokingmega');
  assert.equal(makeTrainerTeam(Dex,dex,catalog,getTrainer('giovanni'))[5].item,'Nidokinite');
  assert.equal(trainerAceMega(getTrainer('blue'),catalog),'5:blastoisemega');
- assert.equal(trainerAceMega(getTrainer('red'),catalog),'none');
+ assert.equal(trainerAceMega(getTrainer('red'),catalog),'3:venusaurmega');
  assert.equal(trainerAceMega(getTrainer('misty'),catalog),catalog.some(p=>p.id==='starmiemega')?'5:starmiemega':'none');
 });
 test('human trainer selection can use any released team member and exactly one stone',()=>{
@@ -48,4 +48,10 @@ test('two AI sides play a complete real battle',{timeout:15000},async()=>{
  try{await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena'})+'\n>player p1 '+JSON.stringify({name:'Trainer A',team:team('Jolteon','Jolteonite','Volt Absorb',['Thunderbolt'])})+'\n>player p2 '+JSON.stringify({name:'Trainer B',team:team('Blastoise','Blastoisinite','Torrent',['Surf'])}));
  await reader;assert.ok(won);assert.ok(battle.battle.ended);
  }finally{await streams.omniscient.writeEnd();await opponent;}
+});
+
+test('every trainer ace is fully evolved, including optional opponents and Champion variants',()=>{
+ for(const t of trainers){const ace=Dex.species.get(t.ace);assert.ok(ace.exists,t.key+' unknown ace '+t.ace);assert.equal((ace.evos||[]).length,0,t.key+' ace '+t.ace+' can still evolve');assert.ok(t.party.includes(t.ace),t.key);}
+ for(const key of ['red','red-gsc','red-lgpe']){const t=getTrainer(key);assert.equal(t.ace,'Venusaur');assert.ok(t.party.includes('Pikachu'));assert.equal(t.preferredMega,'venusaurmega');}
+ assert.equal(getTrainer('galar-raihan').ace,'Archaludon');assert.equal(getTrainer('paldea-katy').ace,'Ursaluna');
 });

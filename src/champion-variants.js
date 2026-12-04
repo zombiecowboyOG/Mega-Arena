@@ -59,8 +59,9 @@ const rows=[
   "kanto",
   "Champion",
   "Gold / Silver / Crystal — Mt. Silver",
-  "Pikachu",
-  "Pikachu|Espeon|Snorlax|Venusaur|Charizard|Blastoise"
+  "Venusaur",
+  "Pikachu|Espeon|Snorlax|Venusaur|Charizard|Blastoise",
+  "venusaurmega"
  ],
  [
   "red-lgpe",
