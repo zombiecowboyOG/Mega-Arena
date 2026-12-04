@@ -61,6 +61,15 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Approved Nidoqueen Singles offense; retain the previous Doubles support spread.
+ if(p.id==='nidoqueenmega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Earth Power','Sludge Bomb','Protect','Helping Hand']:['Earth Power','Sludge Wave','Stealth Rock','Ice Beam'];
+  const nature=doubles?'Bold':'Modest',evs=doubles?{hp:252,def:252,spd:4}:{hp:252,spa:252,spd:4};
+  if(!install(moves,{nature,evs},'Approved Nidoqueen format-specific role'))throw Error('Illegal Nidoqueen role preset');
+  s.ability='Sheer Force';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:doubles?'physicalwall':'bulkySpecial',review:changes};
+ }
  // Approved Golem Doubles support revision: use Wide Guard only if legal.
  if(p.id==='golemmega'&&format==='doubles'){
   const moves=['Head Smash','High Horsepower','Wide Guard','Protect'];
