@@ -16,7 +16,7 @@ import {alivePokemon,activePosition,availableSwitches,megaSuffix,requestedTarget
 import {ArenaAI} from './arena-ai.js';
 import {createPlayback} from './playback.js';
 import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,createBattleLog,displaySpecies} from './protocol.js';
+import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,createBattleLog,displaySpecies} from './protocol.js';
 import {bundledSpriteData} from './bundled-sprite-data.generated.js';
 // Embedded PNGs avoid separate asset requests and stale/missing public paths.
 function spriteURL(species,back=false,options){const url=resolveSpriteURL(species,back,options);return bundledSpriteData[url]||url;}
@@ -124,7 +124,19 @@ function initPlaytest(){
 const typeColors={Normal:'#aaa99a',Fire:'#f28a64',Water:'#76b6fa',Electric:'#f5d16b',Grass:'#8cce8e',Ice:'#92dce4',Fighting:'#ec907f',Poison:'#c89be5',Ground:'#dcb68a',Flying:'#a5b7f5',Psychic:'#f0a4c1',Bug:'#c4d377',Rock:'#d0bd90',Ghost:'#b9a3db',Dragon:'#ad9ef7',Dark:'#acabb8',Steel:'#acbfcd',Fairy:'#f2b7d3'};
 function typeChip(type){const chip=element('span',type);chip.className='type-chip';chip.style.setProperty('--type-color',typeColors[type]||'#9ea9bd');return chip}
 function typeRow(types){const row=element('div');row.className='type-row';for(const t of types||[])row.append(typeChip(t));return row}
-function pokemonImage(species,klass='pokemon-thumb'){const img=element('img');img.className=klass;img.src=spriteURL(species);img.alt='';img.loading='lazy';img.onerror=()=>{const base=dex.species.get(species)?.baseSpecies;if(base&&base!==species&&!img.dataset.fallback){img.dataset.fallback='1';img.src=spriteURL(base)}else img.hidden=true};return img}
+function markMegaSprite(img,species,back=false,fallback=false){
+ const marked=spriteNeedsMegaMark(species,back,{fallback});
+ img.dataset.megaFallback=marked?'true':'false';
+ if(marked)img.parentElement.title='Mega Evolution (base sprite)';
+ else img.parentElement.removeAttribute('title');
+}
+function pokemonImage(species,klass='pokemon-thumb'){
+ const frame=element('span');frame.className='sprite-frame '+klass+'-frame';
+ const img=element('img');img.className=klass;img.alt='';img.loading='lazy';frame.append(img);
+ markMegaSprite(img,species);
+ img.onerror=()=>{const base=dex.species.get(species)?.baseSpecies;if(base&&base!==species&&!img.dataset.fallback&&img.getAttribute('src')!==spriteURL(base)){img.dataset.fallback='1';markMegaSprite(img,species,false,true);img.src=spriteURL(base)}else img.hidden=true};
+ img.src=spriteURL(species);return frame;
+}
 function draftProgress(target,count){const box=$(target);box.replaceChildren();for(let i=0;i<6;i++){const step=element('span',i<count?'✓':String(i+1));step.className=i<count?'draft-step done':i===count?'draft-step current':'draft-step';step.setAttribute('aria-label','Round '+(i+1)+(i<count?' complete':i===count?' current':''));box.append(step)}}
 function describeSet(set,megaAbility){
  const wrap=element('div');wrap.className='build-description';
@@ -337,7 +349,15 @@ function renderEffects(){
 function paint(side){const a=active[side],box=$(side+'health'),img=$(side+'sprite');if(!a){box.textContent=side.startsWith('p1')?'Your Pokémon':'Opponent';img.hidden=true;return}box.replaceChildren();const name=document.createElement('div');name.append(refButton('species',a.species,displaySpecies(a.species)));const h=document.createElement('div');h.className='hp'+(a.hp/a.max<.25?' low':'');const fill=document.createElement('i');fill.style.width=Math.max(0,Math.min(100,100*a.hp/a.max))+'%';h.append(fill);const condition=document.createElement('div');condition.className='condition';condition.textContent=(side.startsWith('p1')?a.hp+' / '+a.max:Math.round(100*a.hp/a.max)+'%')+(a.status?' · '+a.status:'');box.append(name,h,condition);
  const changes=activeEffects(effects.state,side).filter(e=>e.kind==='up'||e.kind==='down');
  if(changes.length){const boosts=element('div');boosts.className='health-boosts';for(const e of changes)boosts.append(effectChip(e));box.append(boosts);}
- img.hidden=a.hp===0;const url=spriteURL(a.species,side.startsWith('p1'));if(img.dataset.spriteURL!==url){img.dataset.spriteURL=url;img.onerror=()=>{const fallback=spriteURL(a.species,side.startsWith('p1'),{fallback:true});if(img.getAttribute('src')!==fallback)img.src=fallback;else img.hidden=true};img.src=url;img.alt=a.species+' (static sprite)'}}
+ const back=side.startsWith('p1'),url=spriteURL(a.species,back),identity=a.species+'|'+back;
+ // Base and custom Mega can share a URL, so use the form identity to update the mark.
+ if(img.dataset.spriteIdentity!==identity){
+  img.dataset.spriteIdentity=identity;img.dataset.spriteMissing='0';markMegaSprite(img,a.species,back);
+  img.onerror=()=>{const fallback=spriteURL(a.species,back,{fallback:true});if(img.getAttribute('src')!==fallback){markMegaSprite(img,a.species,back,true);img.src=fallback}else{img.dataset.spriteMissing='1';img.hidden=true}};
+  img.src=url;img.alt=displaySpecies(a.species)+' (static sprite)';
+ }
+ img.hidden=a.hp===0||img.dataset.spriteMissing==='1';
+}
 function event(line){
  for(const tracked of session?.tracked||[])tracked.metrics.event(line);
  if(session?.challenge){const next=recordFaint(challengeProgress,line);if(next!==challengeProgress){challengeProgress=next;persistChallenge();renderFaintStatus();}}

@@ -1,7 +1,7 @@
 import {PNG} from 'pngjs';
 import {zaSprites} from './za-sprites.js';
 import {readFileSync} from 'node:fs';
-import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCondition,sideOf,speciesOf,spriteURL,humanLine,createBattleLog,displaySpecies} from './protocol.js';import {customMegas,makeMod,officialMegas,checkReleaseSet} from './roster.js';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCondition,sideOf,speciesOf,spriteURL,spriteNeedsMegaMark,humanLine,createBattleLog,displaySpecies} from './protocol.js';import {customMegas,makeMod,officialMegas,checkReleaseSet} from './roster.js';
 import {Dex} from '@pkmn/sim';
 test('HP and status parsing',()=>{assert.deepEqual(parseCondition('125/271 par'),{hp:125,max:271,status:'par'});assert.equal(parseCondition('0 fnt').hp,0)});
 test('Showdown protocol',()=>{assert.equal(sideOf('p1a: Jolteon'),'p1');assert.equal(speciesOf('Charizard-Mega-X, L100'),'Charizard-Mega-X');assert.equal(humanLine('|move|p1a: Jolteon|Thunderbolt|p2a: Charizard'),'Jolteon used Thunderbolt!')});
@@ -86,4 +86,17 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  for(const form of ['Curly','Droopy','Stretchy'])assert.equal(displaySpecies('Tatsugiri-'+form+'-Mega'),'Mega Tatsugiri ('+form+')');
  assert.equal(spriteURL('Meowstic-M-Mega'),spriteURL('Meowstic-F-Mega'));
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
+});
+
+test('Mega fallback mark distinguishes custom Mega forms from base forms and dedicated sprites',()=>{
+ for(const mega of customMegas){
+  for(const back of [false,true]){
+   assert.equal(spriteNeedsMegaMark(mega.name,back),mega.base!=='Butterfree',mega.name);
+   assert.equal(spriteNeedsMegaMark(mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),back),mega.base!=='Butterfree',mega.name+' normalized');
+   assert.equal(spriteNeedsMegaMark(mega.base,back),false,mega.base);
+   if(mega.base!=='Butterfree')assert.equal(spriteURL(mega.name,back),spriteURL(mega.base,back));
+  }
+ }
+ for(const species of ['Charizard-Mega-X','Beedrill-Mega','Raichu-Mega-X','Venusaur-Mega','Groudon-Primal'])assert.equal(spriteNeedsMegaMark(species),false,species);
+ assert.equal(spriteNeedsMegaMark('Butterfree-Mega',false,{fallback:true}),true);
 });

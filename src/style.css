@@ -219,3 +219,25 @@ nav{grid-template-columns:repeat(7,minmax(0,1fr))}
 footer details summary{cursor:pointer}footer details p{margin:8px 0 0;font-size:11px}footer details a{overflow-wrap:anywhere}
 
 .challenge-availability{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:12px;font-size:13px}.challenge-availability>strong{font-size:15px}.challenge-availability>span{color:var(--muted)}.challenge-availability details{margin:0}.challenge-availability ul{margin:8px 0 0;padding-left:20px}.challenge-availability li{margin:4px 0}
+
+/* Custom Megas without dedicated art retain the base sprite with a distinct
+   Mega marker. It is purely visual and does not change the sprite asset. */
+.sprite-frame{position:relative;display:inline-grid;place-items:center;flex-shrink:0;max-width:100%;vertical-align:middle}
+.sprite-frame>img:not([hidden]){display:block}
+.sprite-frame>img[hidden]{display:none}
+.sprite-frame:has(>img[hidden]){display:none}
+.sprite-frame:has(>img[data-mega-fallback="true"]:not([hidden]))::after{
+ content:'M';position:absolute;top:0;right:0;z-index:3;pointer-events:none;
+ width:20px;height:20px;box-sizing:border-box;border:2px solid #fff1d2;
+ border-radius:50%;background:conic-gradient(#a55eea,#f36aa1,#f5b454,#68cfa4,#699ce8,#a55eea);
+ color:#fff;font:bold 13px/16px system-ui,sans-serif;text-align:center;
+ text-shadow:0 1px 2px #181229,1px 0 #181229,-1px 0 #181229;
+ box-shadow:0 0 0 1px #40324d,0 1px 4px #0007;
+}
+.party-member .sprite-frame{grid-row:span 3}
+.party-member .sprite-frame:has(>img[data-mega-fallback="true"]:not([hidden]))::after{width:14px;height:14px;border-width:1px;font-size:9px;line-height:12px;right:-2px;top:-2px}
+.platform .sprite-frame{z-index:1;max-height:100%}
+.platform .sprite-frame:has(>img[data-mega-fallback="true"]:not([hidden]))::after{width:28px;height:28px;font-size:18px;line-height:24px}
+.is-doubles .platform .sprite-frame{width:100%;height:100%;max-width:112px;max-height:112px}
+@media(max-width:600px){.draft-card .draft-sprite-frame{grid-row:span 2}.roster-sprite-frame{align-self:center}}
+@media(max-width:480px){.arena-layout .is-doubles .platform .sprite-frame{max-width:92px;max-height:76px}.platform .sprite-frame:has(>img[data-mega-fallback="true"]:not([hidden]))::after{width:22px;height:22px;font-size:14px;line-height:18px}.draft-card .draft-sprite-frame{grid-row:auto}}
