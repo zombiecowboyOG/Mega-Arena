@@ -20,7 +20,8 @@ const roles={
  nidoqueenmega:['Bulky hazard setter / tank','Partner protection / bulky offensive support'],
  nidokingmega:['Special wallbreaker / coverage attacker','Special attacker / offensive coverage'],
  ninetalesmega:['Fast disruptive attacker / defensive sustain','Priority disruption / special offensive support'],
- wigglytuffmega:['Physical wall / defensive sustain','Bulky spread attacker / defensive sustain']
+ wigglytuffmega:['Physical wall / defensive sustain','Bulky spread attacker / defensive sustain'],
+ vileplumemega:['Bulky priority draining attacker / defensive sustain','Bulky priority attacker / defensive sustain']
 };
 export const intendedRole=(mega,format)=>roles[mega]?.[format==='doubles'?1:0]||'Not yet assigned';
 const hazardNames=new Set(['stealthrock','spikes','toxicspikes','stickyweb','gmaxsteelsurge']);
