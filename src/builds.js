@@ -196,6 +196,7 @@ export function doublesCatalog(Dex,dex,catalog){
   if(p.id==='arbokmega')set.moves=['Gunk Shot','Crunch','Protect','Glare'];
   if(p.id==='raticatemega')set.moves=['Crunch','Psychic Fangs','Protect','Ice Fang'];
   if(p.id==='butterfreemega')set.moves=['Quiver Dance','Bug Buzz','Psychic','Protect'];
+  if(p.id==='vileplumemega')set.moves=['Giga Drain','Sludge Bomb','Strength Sap','Protect'];
   if(p.id==='parasectmega')set.moves=['Spore','Poltergeist','Strength Sap','Protect'];
   if(p.id==='persianmega')set.moves=['Double-Edge','Knock Off','Fake Out','Protect'];
   return refinePreset(dex,{...p,set,source:'Arena doubles adaptation · '+p.source},form,pool,'doubles');
