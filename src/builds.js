@@ -128,3 +128,28 @@ export function trainerPreset(Dex,dex,catalog,species){
  if(p&&base.evos?.length&&!p.curated&&dex.items.get('Eviolite').exists)p.set.item='Eviolite';
  return p;
 }
+
+export function doublesCatalog(Dex,dex,catalog){
+ return catalog.map(p=>{
+  const base=Dex.species.get(p.set.species),form=dex.species.get(p.label),pool=new Set(poolFor(Dex,base));
+  if(base.id==='rayquaza'&&!p.mega)pool.delete('dragonascent');
+  const custom=customMegas.some(m=>id(m.name)===form.id),stone=p.mega?form.requiredItem||form.requiredItems?.[0]||'':'';
+  const rand=custom?null:randbatsBuild(dex,base,form,pool,{stone,mega:p.mega,preferred:p.set.moves,doubles:true});
+  if(rand){
+   const nature={physical:'Jolly',special:'Timid',bulkyPhysical:'Adamant',bulkySpecial:'Modest',physicalwall:'Bold',specialwall:'Careful',fastSupport:'Timid'}[rand.role];
+   const set={...p.set,ability:rand.ability,item:rand.item,moves:rand.moves,nature,evs:{...EV[rand.role]}};
+   delete set.ivs;if(!set.moves.some(m=>moveId(m)==='hiddenpower'))set.ivs={hp:31,atk:set.moves.some(m=>dex.moves.get(m).category==='Physical')?31:0,def:31,spa:31,spd:31,spe:set.moves.some(m=>id(m)==='trickroom')?0:31};
+   return {...p,set,role:rand.role,source:rand.source,sourceRole:rand.sourceRole};
+  }
+  // No official doubles role: preserve the singles build or adapt one move into
+  // Protect, without altering the original build or introducing illegal combos.
+  const set={...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})};
+  const ability=p.megaAbility||set.ability,formTypes=form.types;
+  if(pool.has('protect')&&!set.moves.some(m=>['protect','detect'].includes(id(m)))&&!['Choice Band','Choice Specs','Choice Scarf','Assault Vest'].includes(set.item)&&set.moves.length>=3){
+   const priorities=['stealthrock','spikes','toxicspikes','stickyweb','defog','substitute','toxic','rest','swordsdance','nastyplot','calmmind','dragondance'];
+   const indices=set.moves.map((m,i)=>({i,m:dex.moves.get(m)})).filter(x=>id(x.m.name)!==id(form.requiredMove||'')).sort((a,b)=>(priorities.includes(b.m.id)?2:b.m.category==='Status'?1:0)-(priorities.includes(a.m.id)?2:a.m.category==='Status'?1:0)||a.m.basePower-b.m.basePower);
+   for(const {i} of indices){const moves=set.moves.map((m,j)=>j===i?'Protect':m);if(moves.some(m=>dex.moves.get(m).category!=='Status')&&coherentMoves(dex,moves,ability,set.item,formTypes)){set.moves=moves;break;}}
+  }
+  return {...p,set,source:'Arena doubles adaptation · '+p.source};
+ });
+}
