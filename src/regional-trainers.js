@@ -915,5 +915,7 @@ const groups=[
   ]
  ]
 ];
-export const regionalTrainers=groups.flatMap(([region,name,version,rows])=>rows.map(([slug,trainer,role,ace,party,preferredMega,optional])=>({key:region+'-'+slug,name:trainer,region,role:name+' '+role,version:version+' — Arena competitive adaptation',ace,party:party.split('|'),preferredMega,adapted:true,optional:!!optional})));
+// Emerald Champion Wallace is separate from the Gym Leader version.
+const wallaceChampion={key:"hoenn-wallace-champion",name:"Wallace",region:"hoenn",role:"Hoenn Champion",version:"Emerald — Champion",ace:"Milotic",party:["Wailord","Tentacruel","Ludicolo","Whiscash","Gyarados","Milotic"],adapted:false,optional:true};
+export const regionalTrainers=groups.flatMap(([region,name,version,rows])=>rows.map(([slug,trainer,role,ace,party,preferredMega,optional])=>({key:region+'-'+slug,name:trainer,region,role:name+' '+role,version:version+' — Arena competitive adaptation',ace,party:party.split('|'),preferredMega,adapted:true,optional:!!optional}))).concat(wallaceChampion);
 export const regionalRoutes=groups.map(([id,name])=>({id,name,badge:name+' League Crest',symbol:name.slice(0,2),trainers:regionalTrainers.filter(t=>t.region===id&&!t.optional).map(t=>t.key)}));
