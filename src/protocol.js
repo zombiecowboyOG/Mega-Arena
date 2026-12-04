@@ -8,6 +8,7 @@ const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),m.base.toLo
 const customBattleSpriteKeys = new Map([
  ['butterfreemega', 'butterfree-mega'],
  ['raticatemega', 'raticate-mega'],
+ ['fearowmega', 'fearow-mega'],
 ]);
 export function spriteURL(species,back=false,{fallback=false}={}){
  const raw=speciesOf(species).toLowerCase().trim();

@@ -74,6 +74,15 @@ test('Mega Raticate uses distinct bundled front and rear sprites',()=>{
  assert.notDeepEqual(checkPNG('raticate-mega'),checkPNG('raticate-mega-back'));
 });
 
+test('Mega Fearow uses distinct bundled front and rear sprites',()=>{
+ assert.equal(spriteURL('Fearow-Mega, L100'),'./sprites/fearow-mega.png');
+ assert.equal(spriteURL('fearowmega',true),'./sprites/fearow-mega-back.png');
+ assert.match(spriteURL('Fearow'),/gen5\/fearow\.png$/);
+ assert.match(spriteURL('Fearow-Mega',true,{fallback:true}),/gen5-back\/fearow\.png$/);
+ assert.equal(spriteNeedsMegaMark('Fearow-Mega',true,{fallback:true}),true);
+ assert.notDeepEqual(checkPNG('fearow-mega'),checkPNG('fearow-mega-back'));
+});
+
 test('every released Z-A Mega resolves to a valid local front and rear PNG',()=>{
  assert.equal(zaSprites.length,44);
  for(const {key} of zaSprites){
@@ -100,10 +109,10 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
 test('Mega fallback mark distinguishes custom Mega forms from base forms and dedicated sprites',()=>{
  for(const mega of customMegas){
   for(const back of [false,true]){
-   assert.equal(spriteNeedsMegaMark(mega.name,back),!['Butterfree','Raticate'].includes(mega.base),mega.name);
-   assert.equal(spriteNeedsMegaMark(mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),back),!['Butterfree','Raticate'].includes(mega.base),mega.name+' normalized');
+   assert.equal(spriteNeedsMegaMark(mega.name,back),!['Butterfree','Raticate','Fearow'].includes(mega.base),mega.name);
+   assert.equal(spriteNeedsMegaMark(mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),back),!['Butterfree','Raticate','Fearow'].includes(mega.base),mega.name+' normalized');
    assert.equal(spriteNeedsMegaMark(mega.base,back),false,mega.base);
-   if(!['Butterfree','Raticate'].includes(mega.base))assert.equal(spriteURL(mega.name,back),spriteURL(mega.base,back));
+   if(!['Butterfree','Raticate','Fearow'].includes(mega.base))assert.equal(spriteURL(mega.name,back),spriteURL(mega.base,back));
   }
  }
  for(const species of ['Charizard-Mega-X','Beedrill-Mega','Raichu-Mega-X','Venusaur-Mega','Groudon-Primal'])assert.equal(spriteNeedsMegaMark(species),false,species);
