@@ -70,7 +70,7 @@ test('actual simulator triggers shiny entry hook for lead and switches',{timeout
  }finally{await streams.omniscient.writeEnd();}
 });
 
-test('licensed Mega Butterfree uses its own shiny front and back sprites',()=>{
+test('custom Mega Butterfree uses its own shiny front and back sprites',()=>{
  assert.equal(spriteURL('Butterfree-Mega',false,{shiny:true}),'./sprites/butterfree-mega-shiny.png');
  assert.equal(spriteURL('Butterfree-Mega',true,{shiny:true}),'./sprites/butterfree-mega-back-shiny.png');
  assert.equal(spriteNeedsMegaMark('Butterfree-Mega',true,{shiny:true}),false);

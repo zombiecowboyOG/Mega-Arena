@@ -30,7 +30,7 @@ test('opponent, effects, status and HP are clearly identified',()=>{
  log.reset();assert.equal(log.format('|move|p2a: Charizard|Flare Blitz|p1a: Jolteon'),'The opposing Charizard used Flare Blitz!');
 });
 
-test('licensed Sacred Phoenix Mega Butterfree uses distinct battle sprites',()=>{
+test('custom Mega Butterfree uses distinct battle sprites',()=>{
  const approved='./sprites/butterfree-mega.png';
  assert.equal(spriteURL('Butterfree-Mega'),approved);
  assert.equal(spriteURL('Butterfree-Mega',true),'./sprites/butterfree-mega-back.png');
@@ -120,13 +120,31 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
+const bundledCustomMegas = new Set(['Butterfree','Raticate','Fearow','Arbok','Sandslash','Nidoking','Ninetales','Wigglytuff','Vileplume','Parasect','Venomoth','Dugtrio','Persian','Golduck','Tentacruel','Golem']);
+
+test('approved custom Megas resolve all four transparent battle sprites',()=>{
+ for(const base of bundledCustomMegas){
+  const key=base.toLowerCase()+'-mega';
+  for(const back of [false,true]){
+   const facing=key+(back?'-back':'');
+   for(const shiny of [false,true]){
+    const file=facing+(shiny?'-shiny':'');
+    assert.equal(spriteURL(base+'-Mega',back,{shiny}),'./sprites/'+file+'.png');
+    assert.equal(spriteNeedsMegaMark(base+'-Mega',back,{shiny}),false);
+    assert.equal(spriteURL(base+'-Mega',back,{shiny,fallback:true}),spriteURL(base,back,{shiny}));
+    checkPNG(file);
+   }
+  }
+ }
+});
+
 test('Mega fallback mark distinguishes custom Mega forms from base forms and dedicated sprites',()=>{
  for(const mega of customMegas){
   for(const back of [false,true]){
-   assert.equal(spriteNeedsMegaMark(mega.name,back),!['Butterfree','Raticate','Fearow','Arbok'].includes(mega.base),mega.name);
-   assert.equal(spriteNeedsMegaMark(mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),back),!['Butterfree','Raticate','Fearow','Arbok'].includes(mega.base),mega.name+' normalized');
+   assert.equal(spriteNeedsMegaMark(mega.name,back),!bundledCustomMegas.has(mega.base),mega.name);
+   assert.equal(spriteNeedsMegaMark(mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),back),!bundledCustomMegas.has(mega.base),mega.name+' normalized');
    assert.equal(spriteNeedsMegaMark(mega.base,back),false,mega.base);
-   if(!['Butterfree','Raticate','Fearow','Arbok'].includes(mega.base))assert.equal(spriteURL(mega.name,back),spriteURL(mega.base,back));
+   if(!bundledCustomMegas.has(mega.base))assert.equal(spriteURL(mega.name,back),spriteURL(mega.base,back));
   }
  }
  for(const species of ['Charizard-Mega-X','Beedrill-Mega','Raichu-Mega-X','Venusaur-Mega','Groudon-Primal'])assert.equal(spriteNeedsMegaMark(species),false,species);
