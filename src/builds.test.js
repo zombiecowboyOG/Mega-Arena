@@ -238,8 +238,8 @@ test('unevolved roster is limited to approved item-dependent exceptions in both 
 test('Ursaring has the approved Eviolite defensive setup presets',()=>{
  const singles=byId.get('ursaring'),doubles=doublesCatalog(Dex,dex,catalog).find(p=>p.id==='ursaring');
  for(const p of [singles,doubles]){assert.equal(p.set.item,'Eviolite');assert.equal(p.set.ability,'Guts');assert.equal(p.set.nature,'Careful');assert.deepEqual(p.set.evs,{hp:252,spd:252,atk:4});}
- assert.deepEqual(singles.set.moves,['Bulk Up','Body Slam','Drain Punch','Crunch']);
- assert.deepEqual(doubles.set.moves,['Bulk Up','Body Slam','Drain Punch','Protect']);
+ assert.deepEqual(singles.set.moves,['Bulk Up','Body Slam','Earthquake','Crunch']);
+ assert.deepEqual(doubles.set.moves,['Bulk Up','Body Slam','High Horsepower','Protect']);
 });
 
 test('all Gen 9 Randbats Eviolite species have approved legal Arena presets',async()=>{

@@ -1,0 +1,45 @@
+name: Retrieve Versekr Dark sprite candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/versekr-sprite-audit.yml'
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Retrieve original PNGs for visual review
+        run: |
+          mkdir -p versekr-review
+          node --input-type=module <<'JS'
+          import {PNG} from 'pngjs';
+          import {writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const candidates={raticate:'8X8YRwA',nidoking:'QCtAdbE',sandslash:'lNKQAjV',golem:'vM5DMT3',machamp:'UESmxAJ','machamp-alt':'Na08s3A'};
+          await Promise.all(Object.entries(candidates).map(async ([name,key])=>{
+           try{
+            const url='https://i.imgur.com/'+key+'.png';
+            const res=await fetch(url,{signal:AbortSignal.timeout(18000)});
+            if(!res.ok)throw Error('HTTP '+res.status);
+            const bytes=Buffer.from(await res.arrayBuffer()),png=PNG.sync.read(bytes);
+            if(png.width>1024||png.height>1024||png.width<16||png.height<16)throw Error('Unexpected dimensions');
+            let visible=0,transparent=0;for(let i=3;i<png.data.length;i+=4){if(png.data[i])visible++;else transparent++;}
+            if(!visible)throw Error('Empty image');
+            writeFileSync('versekr-review/'+name+'.png',bytes);
+            console.log('VERSEKR_CANDIDATE '+JSON.stringify({name,width:png.width,height:png.height,visible,transparent,sha256:createHash('sha256').update(bytes).digest('hex'),base64:bytes.toString('base64')}));
+           }catch(e){console.log('VERSEKR_UNAVAILABLE '+JSON.stringify({name,error:e.message}));}
+          }));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: versekr-sprite-review
+          path: versekr-review
+          if-no-files-found: ignore
