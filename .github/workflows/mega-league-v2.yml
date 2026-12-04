@@ -34,7 +34,7 @@ jobs:
       - run: npm install
       - name: Verify approved presets and bruiser telemetry
         run: node --test src/bruiser-metrics.test.js src/custom-abilities.test.js
-      - name: Run 100 paired Doubles battles per condition
+      - name: Run corrected paired Doubles trials
         run: |
           node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
           node --input-type=module <<'JS'
