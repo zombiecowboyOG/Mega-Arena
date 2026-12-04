@@ -17,14 +17,19 @@ export function normalSpecies(Dex){return Dex.species.all().filter(s=>validSpeci
 export const moveId=name=>id(name).startsWith('hiddenpower')?'hiddenpower':id(name);
 const additions=base=>customMegas.find(m=>id(m.base)===base.id)?.addedMoves||[];
 export function poolFor(Dex,base){
+ // Tatsugiri forms share the same learnset; Meowstic genders do not.
+ const family=id(base.baseSpecies||base.name);
+ if(family==='tatsugiri')base=Dex.species.get('Tatsugiri');
  let pool;
- try{pool=Dex.species.getMovePool(base.id,true)}catch{}
+ if(family==='meowstic'&&Dex.data?.Learnsets?.[base.id]?.learnset){
+  pool=new Set([...Object.keys(Dex.data.Learnsets[base.id].learnset),...Object.keys(Dex.data.Learnsets.espurr?.learnset||{})]);
+ }else try{pool=Dex.species.getMovePool(base.id,true)}catch{}
  if(!pool?.size){
   pool=new Set();let s=base;const seen=new Set();
   while(s?.exists&&!seen.has(s.id)){
    seen.add(s.id);const data=Dex.data?.Learnsets?.[s.id]?.learnset||{};
    for(const k of Object.keys(data))pool.add(k);
-   s=s.prevo?Dex.species.get(s.prevo):s.baseSpecies!==s.name?Dex.species.get(s.baseSpecies):null;
+   s=s.prevo?Dex.species.get(s.prevo):s.baseSpecies!==s.name&&family!=='meowstic'?Dex.species.get(s.baseSpecies):null;
   }
  }
  for(const m of additions(base))pool.add(id(m));
@@ -94,6 +99,7 @@ function createPreset(Dex,dex,base,form,stone='',mega=false){
  if(moves.some(m=>moveId(m)==='gyroball')||nature==='Brave'||nature==='Quiet')ivs.spe=0;
  // Hidden Power variants need legal IVs. Omit custom IV line and let the simulator derive them from the move.
  const set={species:base.name,item,ability,nature,evs:{...EV[role]},moves,level:100};
+ if(id(base.baseSpecies||base.name)==='meowstic')set.gender=base.id==='meowsticf'?'F':'M';
  if(!moves.some(m=>moveId(m)==='hiddenpower'))set.ivs=ivs;
  return refinePreset(dex,{id:form.id,num:form.num,label:form.name,base:base.name,family:id(base.baseSpecies||base.name),mega,megaAbility:mega?form.abilities[0]:null,curated:!!row||!!rand,source:custom?'Approved custom Mega build':rand?.source|| (row?'Arena curated fallback':'Arena fallback (no compatible Randbats role)'),sourceRole:rand?.sourceRole||null,role,types:form.types,set},form,pool,'singles');
 }

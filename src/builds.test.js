@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,Teams} from '@pkmn/sim';
 import {makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isTotemForm,isMegaEquivalentItem,occupiesMegaSlot,megaBase,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove} from './roster.js';
-import {normalSpecies,buildCatalog,randomTeam} from './builds.js';
+import {normalSpecies,buildCatalog,randomTeam,poolFor} from './builds.js';
 
 const dex=Dex.mod('megaarena',makeMod(Dex));
 const catalog=buildCatalog(Dex,dex);
@@ -142,4 +142,17 @@ test('unreleased Z-A abilities defer Mega forms only, including team imports',()
  const roster=releasedMegas(Dex,dex);
  for(const name of deferred){const form=dex.species.get(name);assert.ok(form.exists,name);assert.ok(!byId.has(form.id),name);assert.ok(!roster.some(m=>m.name===name),name);const base=dex.species.get(megaBase(form));assert.ok(byId.has(base.id),base.name);const item=form.requiredItem||form.requiredItems?.[0];assert.ok(item,name);assert.throws(()=>checkReleaseSet(Dex,dex,{species:base.name,item,moves:[]}),/temporarily unavailable/);assert.doesNotThrow(()=>checkReleaseSet(Dex,dex,{species:base.name,item:'Leftovers',moves:[]}));}
  for(const key of ['heatranmega','tatsugiricurlymega','tatsugiridroopymega','tatsugiristretchymega','raichumegax','raichumegay','mewtwomegax','mewtwomegay'])assert.ok(byId.has(key),key);
+});
+
+test('Tatsugiri and Meowstic forms share stats but retain legal starting-form builds',()=>{
+ const tats=['tatsugiri','tatsugiridroopy','tatsugiristretchy'];
+ const tatsMega=['tatsugiricurlymega','tatsugiridroopymega','tatsugiristretchymega'];
+ const meow=['meowstic','meowsticf'],meowMega=['meowsticmmega','meowsticfmega'];
+ for(const group of [tats,tatsMega,meow,meowMega])for(const key of group){assert.ok(byId.has(key),key);assert.deepEqual(dex.species.get(key).baseStats,dex.species.get(group[0]).baseStats);}
+ for(const key of tats)assert.deepEqual(poolFor(Dex,Dex.species.get(key)),poolFor(Dex,Dex.species.get('tatsugiri')));
+ const male=Dex.species.get('meowstic'),female=Dex.species.get('meowsticf');
+ assert.equal(male.abilities.H,'Prankster');assert.equal(female.abilities.H,'Competitive');
+ assert.notDeepEqual(poolFor(Dex,male),poolFor(Dex,female));
+ for(const key of [...meow,...meowMega]){const p=byId.get(key),base=Dex.species.get(p.set.species);assert.equal(p.set.gender,base.id==='meowsticf'?'F':'M');assert.ok(p.set.moves.every(m=>poolFor(Dex,base).has(idFor(m))||idFor(m).startsWith('hiddenpower')),key);}
+ for(let i=0;i<tats.length;i++)assert.equal(Dex.species.get(byId.get(tatsMega[i]).set.species).id,tats[i]);
 });

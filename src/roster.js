@@ -375,6 +375,7 @@ export function canonicalForm(Dex,s){
  if(isMegaForm(s)||isPrimalEquivalent(s)||isOtherGimmickForm(s))return s;
  const base=Dex.species.get(s.baseSpecies||s.name);
  if(!base.exists||s.id===base.id)return s;
+ if(['tatsugiri','meowstic'].includes(base.id))return s;
  if(s.isCosmeticForme||base.cosmeticFormes?.some(n=>id(n)===s.id))return base;
  // Event hats, costumes and wing patterns are not separate Arena species.
  // A stat-distinct partner/starter form is not a cosmetic duplicate.

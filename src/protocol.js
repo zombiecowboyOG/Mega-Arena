@@ -11,15 +11,30 @@ export function spriteURL(species,back=false,{fallback=false}={}){
  const normalized=raw.replace(/[^a-z0-9]/g,'');
  // Accept both simulator names and normalized IDs.
  const aliases={meowsticmalemega:'meowstic-m-mega',meowsticfemalemega:'meowstic-f-mega',meowsticmega:'meowstic-m-mega',floetteeternalmega:'floette-mega',tatsugirimega:'tatsugiri-curly-mega'};
- const bundled=normalized==='butterfreemega'?'butterfree-mega':zaSpriteKeys.get(normalized)||aliases[normalized];
+ const sharedMeowsticMega=['meowsticmega','meowsticmmega','meowsticfmega','meowsticmalemega','meowsticfemalemega'].includes(normalized);
+ const bundled=normalized==='butterfreemega'?'butterfree-mega':sharedMeowsticMega?'meowstic-m-mega':zaSpriteKeys.get(normalized)||aliases[normalized];
  if(!fallback&&bundled)return './sprites/'+bundled+(back?'-back':'')+'.png';
  // Showdown uses megax/megay/megaz (without a second hyphen) for named Mega variants.
- const custom=(customSpriteBases.get(key)||key).replace(/-mega-([xyz])$/,'-mega$1');
+ const baseAliases={meowsticm:'meowstic',meowsticmale:'meowstic',meowsticf:'meowstic-f',meowsticfemale:'meowstic-f',tatsugiricurly:'tatsugiri',tatsugiridroopy:'tatsugiri-droopy',tatsugiristretchy:'tatsugiri-stretchy'};
+ const custom=(sharedMeowsticMega?'meowstic-m-mega':baseAliases[normalized]||customSpriteBases.get(key)||key).replace(/-mega-([xyz])$/,'-mega$1');
  return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+'/'+custom+'.png';
 }
 
+// Resolve stone events by the actual starting form. A later -mega event must not overwrite a form already reported by detailschange.
+export function megaEventTarget(dex,stoneName,currentSpecies,eventSpecies){
+ const current=dex?.species?.get(currentSpecies);
+ if(current?.isMega||/-mega(?:-[xyz])?$/i.test(currentSpecies||''))return current?.name||currentSpecies;
+ const stone=dex?.items?.get(stoneName),targets=stone?.megaStone;
+ if(typeof targets==='string')return targets;
+ if(!targets)return null;
+ const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const key=norm(current?.name||currentSpecies||eventSpecies);
+ return Object.entries(targets).find(([base])=>norm(base)===key)?.[1]||Object.values(targets).find(name=>{const target=dex?.species?.get(name),bases=Array.isArray(target?.battleOnly)?target.battleOnly:[target?.battleOnly||target?.baseSpecies];return bases.some(base=>norm(base)===key);})||(Object.keys(targets).length===1?Object.values(targets)[0]:null);
+}
 export function displaySpecies(value=''){
- return speciesOf(value).replace(/^(.*)-Primal$/i,(_,base)=>'Primal '+base).replace(/^(.*)-Mega(?:-([XY]))?$/i,(_,base,variant)=>'Mega '+base+(variant?' '+variant:''));
+ const raw=speciesOf(value);
+ const forms={meowstic:'Meowstic (Male)',meowsticm:'Meowstic (Male)',meowsticmale:'Meowstic (Male)',meowsticf:'Meowstic (Female)',meowsticfemale:'Meowstic (Female)',meowsticmmega:'Mega Meowstic (Male)',meowsticmalemega:'Mega Meowstic (Male)',meowsticfmega:'Mega Meowstic (Female)',meowsticfemalemega:'Mega Meowstic (Female)',tatsugiri:'Tatsugiri (Curly)',tatsugiricurly:'Tatsugiri (Curly)',tatsugiridroopy:'Tatsugiri (Droopy)',tatsugiristretchy:'Tatsugiri (Stretchy)',tatsugiricurlymega:'Mega Tatsugiri (Curly)',tatsugiridroopymega:'Mega Tatsugiri (Droopy)',tatsugiristretchymega:'Mega Tatsugiri (Stretchy)'};
+ return forms[raw.toLowerCase().replace(/[^a-z0-9]/g,'')]||raw.replace(/^(.*)-Primal$/i,(_,base)=>'Primal '+base).replace(/^(.*)-Mega(?:-([XY]))?$/i,(_,base,variant)=>'Mega '+base+(variant?' '+variant:''));
 }
 const statusNames={brn:'burned',par:'paralyzed',psn:'poisoned',tox:'badly poisoned',slp:'asleep',frz:'frozen'};
 const stats={atk:'Attack',def:'Defense',spa:'Special Attack',spd:'Special Defense',spe:'Speed',accuracy:'accuracy',evasion:'evasion'};
@@ -55,21 +70,21 @@ export function createBattleLog({dex,names={p1:'Player',p2:'Computer'},spectator
    case 'turn':return 'Turn '+a;
    case 'switch':case 'drag':case 'replace':{
     const name=displaySpecies(b);const nickname=readable(a);
-    active[position]={ident:a,name:nickname===speciesOf(b)||/^(Mega|Primal) /.test(name)?name:nickname,species:name,...parseCondition(c)};
+    active[position]={ident:a,name:nickname===speciesOf(b)||/^(Mega|Primal) /.test(name)?name:nickname,species:name,rawSpecies:speciesOf(b),...parseCondition(c)};
     return spectator?(names[side]||side)+' sent out '+name+'!':side==='p2'?(names.p2==='Computer'?'The opponent':names.p2)+' sent out '+name+'!':'Go! '+name+'!';
    }
    case 'detailschange':case '-formechange':{
     if(p.includes('[silent]')||!/^p[12][ab]: /.test(a)||prev?.ident!==a)return '';
     const name=displaySpecies(b);
     if(prev?.species===name)return '';
-    if(prev){prev.name=name;prev.species=name}
+    if(prev){prev.name=name;prev.species=name;prev.rawSpecies=speciesOf(b)}
     return name.startsWith('Mega ')?who+' Mega Evolved into '+name+'!':name.startsWith('Primal ')?who+' underwent Primal Reversion into '+name+'!':who+' transformed into '+name+'!';
    }
    case '-mega':{
     if(!/^p[12][ab]: /.test(a)||prev?.ident!==a)return '';
     if(prev?.species?.startsWith('Mega '))return '';
-    const stone=dex?.items?.get(c),target=typeof stone?.megaStone==='string'?stone.megaStone:stone?.megaStone?.[b]||Object.values(stone?.megaStone||{})[0];
-    if(target){const name=displaySpecies(target);if(prev){prev.name=name;prev.species=name}return who+' Mega Evolved into '+name+'!'}
+    const target=megaEventTarget(dex,c,prev.rawSpecies,b);
+    if(target){const name=displaySpecies(target);if(prev){prev.name=name;prev.species=name;prev.rawSpecies=target}return who+' Mega Evolved into '+name+'!'}
     return who+' Mega Evolved!';
    }
    case 'swap':{if(prev&&/^[01]$/.test(b)){const target=side+(b==='1'?'b':'a');if(target!==position){[active[position],active[target]]=[active[target],active[position]];for(const k of [position,target])if(active[k])active[k].ident=k+': '+readable(active[k].ident);}}return who+' changed position!';}

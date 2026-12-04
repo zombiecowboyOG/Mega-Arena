@@ -1,4 +1,4 @@
-import {parseCondition,speciesOf} from './protocol.js';
+import {parseCondition,speciesOf,megaEventTarget} from './protocol.js';
 const nick=ident=>String(ident||'').replace(/^p[12][a-z]?: /,'');
 const sideOf=ident=>String(ident||'').slice(0,2);
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -72,7 +72,7 @@ export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
   }
   if(kind==='detailschange'||kind==='-formechange'){if(x.status==='fnt'&&!position)return false;setForm(speciesOf(b));return true;}
   if(kind==='-mega'){
-   const item=dex.items.get(c),target=typeof item.megaStone==='string'?item.megaStone:item.megaStone?.[b]||Object.values(item.megaStone||{})[0];
+   const target=megaEventTarget(dex,c,x.species,b);
    if(target){setForm(target);return true;}
   }
   return false;

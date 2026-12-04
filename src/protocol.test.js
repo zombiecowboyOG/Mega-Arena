@@ -69,11 +69,21 @@ test('every released Z-A Mega resolves to a valid local front and rear PNG',()=>
  assert.equal(zaSprites.length,44);
  for(const {key} of zaSprites){
   for(const species of [key.replace(/-mega([xyz])$/,'-mega-$1'),key.replace(/-/g,'')]){
-   assert.equal(spriteURL(species),'./sprites/'+key+'.png');
-   assert.equal(spriteURL(species,true),'./sprites/'+key+'-back.png');
+   const shared=key==='meowstic-f-mega'?'meowstic-m-mega':key;
+   assert.equal(spriteURL(species),'./sprites/'+shared+'.png');
+   assert.equal(spriteURL(species,true),'./sprites/'+shared+'-back.png');
   }
   assert.notDeepEqual(checkPNG(key),checkPNG(key+'-back'),key);
  }
  assert.equal(spriteURL('Meowstic-Male-Mega'),'./sprites/meowstic-m-mega.png');
- assert.equal(spriteURL('Meowstic-Female-Mega',true),'./sprites/meowstic-f-mega-back.png');
+ assert.equal(spriteURL('Meowstic-Female-Mega',true),'./sprites/meowstic-m-mega-back.png');
+});
+
+test('Tatsugiri and Meowstic form labels and sprites preserve their identities',()=>{
+ for(const [species,label,file] of [['Tatsugiri','Tatsugiri (Curly)','tatsugiri'],['Tatsugiri-Droopy','Tatsugiri (Droopy)','tatsugiri-droopy'],['Tatsugiri-Stretchy','Tatsugiri (Stretchy)','tatsugiri-stretchy'],['Meowstic','Meowstic (Male)','meowstic'],['Meowstic-F','Meowstic (Female)','meowstic-f']]){
+  assert.equal(displaySpecies(species),label);assert.match(spriteURL(species),new RegExp('/'+file+'\\.png$'));
+ }
+ for(const form of ['Curly','Droopy','Stretchy'])assert.equal(displaySpecies('Tatsugiri-'+form+'-Mega'),'Mega Tatsugiri ('+form+')');
+ assert.equal(spriteURL('Meowstic-M-Mega'),spriteURL('Meowstic-F-Mega'));
+ assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });

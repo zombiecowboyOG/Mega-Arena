@@ -21,6 +21,7 @@ export function validateTeam(Dex,dex,sets){
   }
   if(base.requiredItems?.length&&!base.requiredItems.some(n=>id(n)===id(s.item)))fail('Requires '+base.requiredItems.join(' or ')+'.');
   else if(base.requiredItem&&id(base.requiredItem)!==id(s.item))fail('Requires '+base.requiredItem+'.');
+  if(family==='meowstic'&&s.gender&&s.gender!==(base.id==='meowsticf'?'F':'M'))fail('Gender must match the selected Meowstic form.');
   if(!s.ability||!Object.values(base.abilities||{}).some(a=>id(a)===id(s.ability)))fail('Ability must belong to the starting form: '+Object.values(base.abilities||{}).join(', ')+'.');
   if(s.nature&&!dex.natures.get(s.nature).exists)fail('Unknown nature.');
   if(s.level!==undefined&&(!Number.isInteger(s.level)||s.level<1||s.level>100))fail('Level must be an integer from 1 to 100.');
