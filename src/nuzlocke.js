@@ -18,14 +18,17 @@ export const championPools={
  galar:[['galar-leon','galar-leon-cinderace','galar-leon-rillaboom']],
  paldea:[['paldea-geeta','paldea-geeta-rematch']]
 };
-export function createRoute(region,rng=Math.random){
+export function createRoute(region,rng=Math.random,format='singles'){
  const r=getRegion(region);if(!r)return [];
  const pool=championPools[region]||[[r.trainers.at(-1)]];
  const pick=xs=>xs[Math.max(0,Math.min(xs.length-1,Math.floor(rng()*xs.length)))];
  const variants=pick(pool),champion=variants.length===1?variants[0]:pick(variants);
- const route=[...r.trainers.slice(0,-1),champion];
+ let route=[...r.trainers.slice(0,-1),champion];
+ if(region==='hoenn'&&format==='doubles')route=route.map(key=>key==='hoenn-tate'?'hoenn-tate-liza':key).filter(key=>key!=='hoenn-liza');
  return champion==='hoenn-wallace-champion'?route.map(key=>key==='hoenn-wallace'?'hoenn-juan':key):route;
 }
+export const formatFor=run=>run?.format==='doubles'?'doubles':'singles';
+export const crestName=(region,format='singles')=>region.name+' '+(format==='doubles'?'Doubles':'Singles')+' League Crest';
 export function routeFor(run){return run?.route||getRegion(run?.region)?.trainers||[];}
 const clone=x=>JSON.parse(JSON.stringify(x));
 export const freshProgress=()=>({version:1,run:null,badges:{}});
@@ -42,13 +45,14 @@ export function loadProgress(raw){
   return p;
  }catch{return freshProgress();}
 }
-export function beginRun(progress,region,difficulty,options,rng=Math.random){
+export function beginRun(progress,region,difficulty,options,rng=Math.random,format='singles'){
  const r=getRegion(region);
  if(!r?.trainers.length)throw Error('This regional league is not available yet.');
+ if(!['singles','doubles'].includes(format))throw Error('Choose Singles or Doubles.');
  if(!['easy','normal','hard'].includes(difficulty))throw Error('Choose a difficulty.');
  if(progress.run&&['draft','ready','battle'].includes(progress.run.status))throw Error('Finish or abandon your active challenge first.');
  if(options.length!==3||new Set(options).size!==3)throw Error('Draft requires three different choices.');
- return {...progress,run:{region,difficulty,route:createRoute(region,rng),status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
+ return {...progress,run:{region,difficulty,format,route:createRoute(region,rng,format),status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
 }
 export function pickPokemon(progress,pick,nextOptions){
  const r=progress.run;if(r?.status!=='draft'||r.picks.length>=6||!r.choices.includes(pick)||r.picks.includes(pick))throw Error('Choose one of the offered Pokémon.');
@@ -74,8 +78,9 @@ export function finishBattle(progress,outcome){
  const stage=r.stage+1,complete=stage===routeFor(r).length;
  const next={...progress,run:{...r,stage,status:complete?'complete':'ready',history,reason:''}};
  if(complete){
-  const previous=progress.badges[r.mega]||{},old=previous[r.region],rank={easy:0,normal:1,hard:2};
-  next.badges={...progress.badges,[r.mega]:{...previous,[r.region]:{difficulty:old&&rank[old.difficulty]>rank[r.difficulty]?old.difficulty:r.difficulty,clears:(old?.clears||0)+1,earnedAt:old?.earnedAt||new Date().toISOString()}}};
+  const key=formatFor(r)==='doubles'?r.region+':doubles':r.region;
+  const previous=progress.badges[r.mega]||{},old=previous[key],rank={easy:0,normal:1,hard:2};
+  next.badges={...progress.badges,[r.mega]:{...previous,[key]:{difficulty:old&&rank[old.difficulty]>rank[r.difficulty]?old.difficulty:r.difficulty,clears:(old?.clears||0)+1,earnedAt:old?.earnedAt||new Date().toISOString()}}};
  }
  return next;
 }
@@ -83,4 +88,4 @@ export function abandonRun(progress){
  const r=progress.run;if(!r||!['draft','ready','battle'].includes(r.status))return progress;
  return {...progress,run:{...r,status:'failed',reason:'Challenge abandoned.'}};
 }
-export function badgesFor(progress,megaId){return Object.entries(progress.badges[megaId]||{}).map(([id,record])=>({region:getRegion(id),...record})).filter(x=>x.region);}
+export function badgesFor(progress,megaId){return Object.entries(progress.badges[megaId]||{}).map(([key,record])=>{const [id,mode]=key.split(':');const region=getRegion(id),format=mode==='doubles'?'doubles':'singles';return {...record,region,format,badge:region?crestName(region,format):null};}).filter(x=>x.region);}
