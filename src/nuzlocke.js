@@ -28,7 +28,30 @@ export function createRoute(region,rng=Math.random,format='singles'){
  return champion==='hoenn-wallace-champion'?route.map(key=>key==='hoenn-wallace'?'hoenn-juan':key):route;
 }
 export const formatFor=run=>run?.format==='doubles'?'doubles':'singles';
-export const crestName=(region,format='singles')=>region.name+' '+(format==='doubles'?'Doubles':'Singles')+' League Crest';
+// Original paired game titles identify each regional crest, independent of
+// which game-version trainer party is selected for this particular run.
+export const crestGames={
+ kanto:['Red','Blue'],johto:['Gold','Silver'],hoenn:['Ruby','Sapphire'],
+ sinnoh:['Diamond','Pearl'],unova:['Black','White'],kalos:['X','Y'],
+ alola:['Sun','Moon'],galar:['Sword','Shield'],paldea:['Scarlet','Violet']
+};
+export const crestName=(region,format='singles')=>(crestGames[region.id]||[region.name]).join('/')+' '+(format==='doubles'?'Doubles':'Singles')+' Crest';
+export const ballNames={pokeball:'Poké Ball',greatball:'Great Ball',ultraball:'Ultra Ball',masterball:'Master Ball'};
+export const ballTier=record=>record?.difficulty==='hard'?(record.flawless===true?'masterball':'ultraball'):record?.difficulty==='normal'?'greatball':'pokeball';
+const ballRank=record=>['pokeball','greatball','ultraball','masterball'].indexOf(ballTier(record));
+export function mergeCrestRecords(old,next){
+ if(!old)return {...next,flawless:next.flawless===true};
+ const best=ballRank(next)>ballRank(old)?next:old;
+ return {...best,flawless:best.flawless===true,clears:(old.clears||0)+(next.clears||0),earnedAt:[old.earnedAt,next.earnedAt].filter(Boolean).sort()[0]};
+}
+export const potentialBall=run=>ballTier({difficulty:run?.difficulty,flawless:run?.faintTracking===true&&run?.faints===0});
+// Simulator faint events identify the side, not the sprite's current form.
+// Every actual player faint counts, even if revived later or healed after battle.
+export function recordFaint(progress,line){
+ const r=progress.run;
+ if(r?.status!=='battle'||!/^\\|faint\\|p1[ab]?: .+/.test(String(line)))return progress;
+ return {...progress,run:{...r,faints:(r.faints||0)+1}};
+}
 export function routeFor(run){return run?.route||getRegion(run?.region)?.trainers||[];}
 const clone=x=>JSON.parse(JSON.stringify(x));
 export const freshProgress=()=>({version:1,run:null,badges:{}});
@@ -40,6 +63,10 @@ export function loadProgress(raw){
   if(r&&(!getRegion(r.region)?.trainers.length||!['draft','ready','battle','failed','complete'].includes(r.status)||!Array.isArray(r.picks)||!Array.isArray(r.choices)))p.run=null;
   // Older runs keep their original, pre-randomization route.
   if(p.run&&!Array.isArray(p.run.route))p.run.route=[...getRegion(p.run.region).trainers];
+  // A legacy run with earlier battles has no proof of a flawless clear.
+  if(p.run&&typeof p.run.faintTracking!=='boolean'){
+   const r=p.run;r.faints=0;r.faintTracking=r.status==='draft'||r.status==='ready'&&r.stage===0&&!r.history?.length&&!r.reason;
+  }
   // No battle resumption is supported. Refreshing during a battle counts as forfeiting.
   if(p.run?.status==='battle'){p.run.status='failed';p.run.reason='Battle interrupted by reload or closing the page.';}
   return p;
@@ -52,7 +79,7 @@ export function beginRun(progress,region,difficulty,options,rng=Math.random,form
  if(!['easy','normal','hard'].includes(difficulty))throw Error('Choose a difficulty.');
  if(progress.run&&['draft','ready','battle'].includes(progress.run.status))throw Error('Finish or abandon your active challenge first.');
  if(options.length!==3||new Set(options).size!==3)throw Error('Draft requires three different choices.');
- return {...progress,run:{region,difficulty,format,route:createRoute(region,rng,format),status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
+ return {...progress,run:{region,difficulty,format,faints:0,faintTracking:true,route:createRoute(region,rng,format),status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
 }
 export function pickPokemon(progress,pick,nextOptions){
  const r=progress.run;if(r?.status!=='draft'||r.picks.length>=6||!r.choices.includes(pick)||r.picks.includes(pick))throw Error('Choose one of the offered Pokémon.');
@@ -79,8 +106,9 @@ export function finishBattle(progress,outcome){
  const next={...progress,run:{...r,stage,status:complete?'complete':'ready',history,reason:''}};
  if(complete){
   const key=formatFor(r)==='doubles'?r.region+':doubles':r.region;
-  const previous=progress.badges[r.mega]||{},old=previous[key],rank={easy:0,normal:1,hard:2};
-  next.badges={...progress.badges,[r.mega]:{...previous,[key]:{difficulty:old&&rank[old.difficulty]>rank[r.difficulty]?old.difficulty:r.difficulty,clears:(old?.clears||0)+1,earnedAt:old?.earnedAt||new Date().toISOString()}}};
+  const previous=progress.badges[r.mega]||{},old=previous[key];
+  const record={difficulty:r.difficulty,flawless:r.faintTracking===true&&r.faints===0,clears:1,earnedAt:new Date().toISOString()};
+  next.badges={...progress.badges,[r.mega]:{...previous,[key]:mergeCrestRecords(old,record)}};
  }
  return next;
 }
@@ -88,4 +116,4 @@ export function abandonRun(progress){
  const r=progress.run;if(!r||!['draft','ready','battle'].includes(r.status))return progress;
  return {...progress,run:{...r,status:'failed',reason:'Challenge abandoned.'}};
 }
-export function badgesFor(progress,megaId){return Object.entries(progress.badges[megaId]||{}).map(([key,record])=>{const [id,mode]=key.split(':');const region=getRegion(id),format=mode==='doubles'?'doubles':'singles';return {...record,region,format,badge:region?crestName(region,format):null};}).filter(x=>x.region);}
+export function badgesFor(progress,megaId){return Object.entries(progress.badges[megaId]||{}).map(([key,record])=>{const [id,mode]=key.split(':');const region=getRegion(id),format=mode==='doubles'?'doubles':'singles';return {...record,region,format,tier:ballTier(record),ball:ballNames[ballTier(record)],games:crestGames[id],badge:region?crestName(region,format):null};}).filter(x=>x.region);}
