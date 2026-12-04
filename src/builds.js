@@ -116,6 +116,20 @@ export function randomTeam(catalog,size=6,rng=Math.random,selectedMegaId=null){
  return team.map(s=>({...s,moves:[...s.moves],evs:{...s.evs},...(s.ivs?{ivs:{...s.ivs}}:{})}));
 }
 
+// Focused playtests use the approved setup partnership. Preserve the other
+// random teammates and one-Mega constraint; Amoonguss always starts in slot B.
+export function focusedTestTeam(catalog,size,rng,megaId,format='singles'){
+ const team=randomTeam(catalog,size,rng,megaId);
+ if(format!=='doubles'||megaId!=='butterfreemega')return team;
+ if(size<2)throw Error('Butterfree doubles playtest requires a partner.');
+ const partner=catalog.find(p=>p.id==='amoonguss'&&!p.mega);
+ if(!partner)throw Error('Amoonguss is unavailable.');
+ const support={...partner.set,ability:'Regenerator',item:'Rocky Helmet',nature:'Relaxed',evs:{hp:252,def:156,spd:100},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:0},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100};
+ const rest=team.slice(1),existing=rest.findIndex(s=>id(s.species)==='amoonguss');
+ if(existing>=0)rest.splice(existing,1);else rest.shift();
+ return [team[0],support,...rest];
+}
+
 // Official trainer parties may contain pre-evolutions, even though the general picker is final-stage only.
 export function trainerPreset(Dex,dex,catalog,species){
  const base=Dex.species.get(species);
@@ -153,6 +167,7 @@ export function doublesCatalog(Dex,dex,catalog){
   }
   // Explicit approved doubles sets retain signature utility rather than
   // letting automatic Protect insertion remove Spore or Fake Out.
+  if(p.id==='butterfreemega')set.moves=['Quiver Dance','Bug Buzz','Psychic','Protect'];
   if(p.id==='parasectmega')set.moves=['Spore','Poltergeist','Strength Sap','Protect'];
   if(p.id==='persianmega')set.moves=['Double-Edge','Knock Off','Fake Out','Protect'];
   return refinePreset(dex,{...p,set,source:'Arena doubles adaptation · '+p.source},form,pool,'doubles');
