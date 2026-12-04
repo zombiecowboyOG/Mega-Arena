@@ -6,6 +6,27 @@ export const regions=[
  ...regionalRoutes
 ];
 export const getRegion=id=>regions.find(r=>r.id===id);
+// Each named Champion has equal odds; Trace's two game versions share one slot.
+export const championPools={
+ kanto:[['blue'],['red'],['trace-p','trace-e']],
+ johto:[['johto-lance']],
+ hoenn:[['hoenn-steven'],['hoenn-wallace-champion']],
+ sinnoh:[['sinnoh-cynthia']],
+ unova:[['unova-alder'],['unova-iris']],
+ kalos:[['kalos-diantha']],
+ alola:[['alola-hau'],['alola-kukui']],
+ galar:[['galar-leon']],
+ paldea:[['paldea-geeta']]
+};
+export function createRoute(region,rng=Math.random){
+ const r=getRegion(region);if(!r)return [];
+ const pool=championPools[region]||[[r.trainers.at(-1)]];
+ const pick=xs=>xs[Math.max(0,Math.min(xs.length-1,Math.floor(rng()*xs.length)))];
+ const variants=pick(pool),champion=variants.length===1?variants[0]:pick(variants);
+ const route=[...r.trainers.slice(0,-1),champion];
+ return champion==='hoenn-wallace-champion'?route.map(key=>key==='hoenn-wallace'?'hoenn-juan':key):route;
+}
+export function routeFor(run){return run?.route||getRegion(run?.region)?.trainers||[];}
 const clone=x=>JSON.parse(JSON.stringify(x));
 export const freshProgress=()=>({version:1,run:null,badges:{}});
 export function loadProgress(raw){
@@ -14,18 +35,20 @@ export function loadProgress(raw){
   if(p?.version!==1||!p.badges||typeof p.badges!=='object')return freshProgress();
   const r=p.run;
   if(r&&(!getRegion(r.region)?.trainers.length||!['draft','ready','battle','failed','complete'].includes(r.status)||!Array.isArray(r.picks)||!Array.isArray(r.choices)))p.run=null;
+  // Older runs keep their original, pre-randomization route.
+  if(p.run&&!Array.isArray(p.run.route))p.run.route=[...getRegion(p.run.region).trainers];
   // No battle resumption is supported. Refreshing during a battle counts as forfeiting.
   if(p.run?.status==='battle'){p.run.status='failed';p.run.reason='Battle interrupted by reload or closing the page.';}
   return p;
  }catch{return freshProgress();}
 }
-export function beginRun(progress,region,difficulty,options){
+export function beginRun(progress,region,difficulty,options,rng=Math.random){
  const r=getRegion(region);
  if(!r?.trainers.length)throw Error('This regional league is not available yet.');
  if(!['easy','normal','hard'].includes(difficulty))throw Error('Choose a difficulty.');
  if(progress.run&&['draft','ready','battle'].includes(progress.run.status))throw Error('Finish or abandon your active challenge first.');
  if(options.length!==3||new Set(options).size!==3)throw Error('Draft requires three different choices.');
- return {...progress,run:{region,difficulty,status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
+ return {...progress,run:{region,difficulty,route:createRoute(region,rng),status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
 }
 export function pickPokemon(progress,pick,nextOptions){
  const r=progress.run;if(r?.status!=='draft'||r.picks.length>=6||!r.choices.includes(pick)||r.picks.includes(pick))throw Error('Choose one of the offered Pokémon.');
@@ -38,7 +61,7 @@ export function lockTeam(progress,team,megaId){
  if(r?.status!=='draft'||r.picks.length!==6||team.length!==6||!megaId)throw Error('Complete the draft and select your Mega first.');
  return {...progress,run:{...r,team:clone(team),mega:megaId,status:'ready'}};
 }
-export function nextTrainer(run){return getRegion(run?.region)?.trainers[run.stage]||null;}
+export function nextTrainer(run){return routeFor(run)[run?.stage]||null;}
 export function enterBattle(progress){
  const r=progress.run;if(r?.status!=='ready'||!nextTrainer(r)||!r.team)throw Error('No challenge battle is ready.');
  return {...progress,run:{...r,status:'battle'}};
@@ -48,7 +71,7 @@ export function finishBattle(progress,outcome){
  const history=[...r.history,{trainer:nextTrainer(r),outcome}];
  if(outcome==='error')return {...progress,run:{...r,status:'ready',reason:'Technical battle error; retry the same opponent.'}};
  if(outcome!=='win')return {...progress,run:{...r,status:'failed',history,reason:outcome==='forfeit'?'Battle forfeited.':outcome==='draw'?'Battle ended in a draw.':'Battle lost.'}};
- const stage=r.stage+1,complete=stage===getRegion(r.region).trainers.length;
+ const stage=r.stage+1,complete=stage===routeFor(r).length;
  const next={...progress,run:{...r,stage,status:complete?'complete':'ready',history,reason:''}};
  if(complete){
   const previous=progress.badges[r.mega]||{},old=previous[r.region],rank={easy:0,normal:1,hard:2};
