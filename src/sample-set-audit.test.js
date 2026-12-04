@@ -51,6 +51,7 @@ test('catalog competitive review: both formats and approved customs',()=>{
   console.log('AUDIT_PHEROMOSA '+JSON.stringify({format,preset:pheromosa?.set,role:pheromosa?.role,source:pheromosa?.source,flags:pheromosa?audit(dex,pheromosa,format):[]}));
   const codes=[...new Set(flagged.flatMap(r=>r.flags.map(f=>f.code)))];
   for(const code of codes)console.log('AUDIT_CANDIDATES '+JSON.stringify({format,code,ids:flagged.filter(r=>r.flags.some(f=>f.code===code)).map(r=>r.id)}));
+  for(const row of flagged){const p=rows.find(p=>p.id===row.id),form=dex.species.get(p.label);console.log('AUDIT_REMAINING '+JSON.stringify({format,id:p.id,stats:form.baseStats,role:p.role,set:p.set,flags:row.flags}));}
   for(const p of rows.filter(p=>p.review?.length))console.log('AUDIT_CHANGED '+JSON.stringify({format,id:p.id,changes:p.review,set:p.set}));
   assert.ok(rows.length>400);assert.ok(pheromosa);assert.equal(pheromosa.set.nature,'Naive');assert.equal(pheromosa.set.evs.spe,252);assert.ok(pheromosa.set.moves.includes('Ice Beam'));assert.ok(format!=='doubles'||pheromosa.set.moves.includes('Protect'));assert.equal(invalid,0,'Existing preset legality regression');
   const poliwrath=rows.find(p=>p.id==='poliwrathmega');assert.ok(coherentMoves(dex,poliwrath.set.moves,poliwrath.megaAbility,poliwrath.set.item,poliwrath.types),'Mega Poliwrath needs a coherent moveset');
