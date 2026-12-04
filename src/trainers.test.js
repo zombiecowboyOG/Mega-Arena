@@ -61,3 +61,8 @@ test('Paldea Gym Leaders have fully evolved aces of their actual Gym type',()=>{
  const leaders=trainers.filter(t=>t.region==='paldea'&&t.role.includes('Gym Leader'));assert.equal(leaders.length,expected.length);
  for(const [slug,ace,type] of expected){const t=getTrainer('paldea-'+slug);assert.equal(t.ace,ace,t.key);assert.ok(t.party.includes(ace),t.key);assert.ok(Dex.species.get(ace).types.includes(type),t.key+' ace must match '+type);}
 });
+
+test('Katy uses Eviolite Ursaring while retaining Lokix as her ace',()=>{
+ const katy=getTrainer('paldea-katy');assert.equal(katy.ace,'Lokix');assert.ok(katy.party.includes('Ursaring'));assert.ok(!katy.party.includes('Ursaluna'));
+ const team=makeTrainerTeam(Dex,dex,catalog,katy);assert.equal(team.find(s=>s.species==='Ursaring').item,'Eviolite');
+});

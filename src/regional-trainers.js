@@ -817,7 +817,7 @@ const groups=[
     "Katy",
     "Gym Leader",
     "Lokix",
-    "Lokix|Forretress|Spidops|Heracross|Vivillon|Ursaluna"
+    "Lokix|Forretress|Spidops|Heracross|Vivillon|Ursaring"
    ],
    [
     "brassius",
