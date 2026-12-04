@@ -157,11 +157,11 @@ test('Tatsugiri and Meowstic forms share stats but retain legal starting-form bu
  for(let i=0;i<tats.length;i++)assert.equal(Dex.species.get(byId.get(tatsMega[i]).set.species).id,tats[i]);
 });
 
-test('Mega Raticate Speed redistribution preserves original Singles and Doubles moves',()=>{
+test('Mega Raticate Adaptability retest preserves revised stats and original Doubles moves',()=>{
  const singles=byId.get('raticatemega'),doubles=doublesCatalog(Dex,dex,catalog).find(p=>p.id==='raticatemega');
- assert.deepEqual(singles.set.moves,['Crunch','Psychic Fangs','Fire Fang','Ice Fang']);
+ assert.deepEqual(singles.set.moves,['Double-Edge','Crunch','Sucker Punch','Psychic Fangs']);
  assert.deepEqual(dex.species.get('Raticate-Mega').baseStats,{hp:55,atk:136,def:75,spa:40,spd:75,spe:132});
- assert.equal(dex.species.get('Raticate-Mega').abilities[0],'Strong Jaw');
+ assert.equal(dex.species.get('Raticate-Mega').abilities[0],'Adaptability');
  assert.deepEqual(doubles.set.moves,['Crunch','Psychic Fangs','Protect','Ice Fang']);
  for(const p of [singles,doubles])for(const m of p.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Raticate')).has(idFor(m)),m);
 });
