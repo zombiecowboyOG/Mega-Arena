@@ -13,6 +13,7 @@ import {simulateBattle,summarize} from './playtest.js';
 import {requireValidTeam} from './validation.js';
 import {intendedRole} from './role-metrics.js';
 import {createDreadPatternMetrics,summarizeDreadPattern} from './dread-pattern-metrics.js';
+import {createIronCurlMetrics,summarizeIronCurl} from './iron-curl-metrics.js';
 const focusIds=(process.env.MEGA_LEAGUE_FOCUS||'charizardmegay,blastoisemega').split(',').map(s=>s.trim()).filter(Boolean);
 function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};}
 function shuffled(xs,random){const out=[...xs];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
@@ -55,9 +56,10 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
    try{
     const leads=[],opponentLeads=[];let turn=0,participated=false;
     const dread=focusId==='arbokmega'?createDreadPatternMetrics():null;
+    const iron=focusId==='sandslashmega'?createIronCurlMetrics():null;
     const focusSpecies=id(p.set.species),focusForm=id(p.label);
     const result=await simulateBattle(dex,one,two,p,{difficulty:'hard',format,turnLimit:150,seed,rng1:rng(76129+i*79+offset),rng2:rng(82771+i*97+offset),onEvent:line=>{
-     dread?.event(line);
+     dread?.event(line);iron?.event(line);
      const [,kind,actor,details]=line.split('|');
      if(kind==='turn')turn=Number(actor);
      if(kind==='switch'||kind==='drag'){
@@ -66,11 +68,11 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
       if(isOwn&&[focusSpecies,focusForm].includes(id(species)))participated=true;
      }
     }});
-    rows.push({...result,...(dread?{dreadPattern:dread.totals}:{}),scenario:i,opponent:panel[index],lineup,seed,leads,opponentLeads,focusLed:leads.some(n=>[focusSpecies,focusForm].includes(id(n))),participated});
+    rows.push({...result,...(dread?{dreadPattern:dread.totals}:{}),...(iron?{ironCurl:iron.totals}:{}),scenario:i,opponent:panel[index],lineup,seed,leads,opponentLeads,focusLed:leads.some(n=>[focusSpecies,focusForm].includes(id(n))),participated});
    }catch(e){errors.push({scenario:i,opponent:panel[index],message:String(e.message||e)});}
   }
   const matchups=panel.map(key=>({mega:key,...summarize(rows.filter(r=>r.opponent===key))}));
-  const result={focus:focusId,format,difficulty:'hard',requested:100,set:p.set,megaStats:dex.species.get(p.label).baseStats,megaAbility:p.megaAbility,intendedRole:intendedRole(focusId,format),...summarize(rows),...(focusId==='arbokmega'?{dreadPatternPerformance:summarizeDreadPattern(rows)}:{}),focusLed:rows.filter(r=>r.focusLed).length,participated:rows.filter(r=>r.participated).length,errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),focusTeamSets:focusTeams,opponentTeamSets:opponents,rows};
+  const result={focus:focusId,format,difficulty:'hard',requested:100,set:p.set,megaStats:dex.species.get(p.label).baseStats,megaAbility:p.megaAbility,intendedRole:intendedRole(focusId,format),...summarize(rows),...(focusId==='arbokmega'?{dreadPatternPerformance:summarizeDreadPattern(rows)}:{}),...(focusId==='sandslashmega'?{ironCurlPerformance:summarizeIronCurl(rows)}:{}),focusLed:rows.filter(r=>r.focusLed).length,participated:rows.filter(r=>r.participated).length,errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),focusTeamSets:focusTeams,opponentTeamSets:opponents,rows};
   if(reportDir){writeFileSync(join(reportDir,focusId+'-'+format+'.json'),JSON.stringify(result,null,2)+'\n');console.log('LEAGUE_SUMMARY '+JSON.stringify({focus:focusId,format,games:result.games,wins:result.wins,losses:result.losses,limited:result.limited,winRate:result.winRate,errors:result.errors,rolePerformance:result.rolePerformance}));}
   else console.log('LEAGUE_RESULT '+JSON.stringify(result));
   assert.equal(rows.length+errors.length,100);

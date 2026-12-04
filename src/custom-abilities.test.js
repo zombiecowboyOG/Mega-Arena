@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {makeMod,customMegas} from './roster.js';
 import {createDreadPatternMetrics} from './dread-pattern-metrics.js';
+import {createIronCurlMetrics} from './iron-curl-metrics.js';
 const dex=Dex.mod('megaarena',makeMod(Dex));
 const mon=(species,item,ability,moves)=>({species,item,ability,moves,level:100,nature:'Serious'});
 const dummy=(moves=['Splash'],species='Avalugg',ability='Own Tempo')=>mon(species,'',ability,moves);
@@ -49,6 +50,15 @@ test('Iron Curl boosts Defense after contact, not a noncontact attack',{timeout:
  await scenario('Sandslash',['Iron Head','Earthquake'],dummy(['Splash'],'Avalugg','Own Tempo'),async({choose,p})=>{
   await choose('move 1 mega','move 1');assert.equal(p().boosts.def,1);
   await choose('move 2','move 1');assert.equal(p().boosts.def,1);
+ });
+});
+test('Iron Curl actual protocol records contact Defense gains and boosted Body Press',{timeout:10000},async()=>{
+ await scenario('Sandslash',['Rapid Spin','Body Press','Earthquake'],dummy(['Splash'],'Avalugg','Own Tempo'),async({choose,p,protocol})=>{
+  await choose('move 1 mega','move 1');assert.equal(p().boosts.def,1);
+  await choose('move 2','move 1');assert.equal(p().boosts.def,2);
+  await choose('move 3','move 1');assert.equal(p().boosts.def,2);
+  const m=createIronCurlMetrics();for(const l of protocol)m.event(l);
+  assert.equal(m.totals.defenseStagesGained,2);assert.equal(m.totals.boostedBodyPressUses,1);
  });
 });
 test('Dead Host rejects poison and Taunt',{timeout:10000},async()=>{
