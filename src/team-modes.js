@@ -16,7 +16,7 @@ function defensiveFactor(dex,type,p){
  const a=ability(p),immune={levitate:'Ground',eartheater:'Ground',voltabsorb:'Electric',lightningrod:'Electric',motordrive:'Electric',waterabsorb:'Water',stormdrain:'Water',dryskin:'Water',flashfire:'Fire',wellbakedbody:'Fire',sapsipper:'Grass'};
  return immune[a]===type?0:resist(dex,type,p);
 }
-export function synergyScore(dex,team,candidate){
+export function synergyScore(dex,team,candidate,format='singles') {
  const all=[...team,candidate];let score=0;
  for(const type of types){
   const weaknesses=team.filter(p=>defensiveFactor(dex,type,p)>1).length;
@@ -31,8 +31,20 @@ export function synergyScore(dex,team,candidate){
  if(physical(candidate)&&!team.some(physical))score+=12;
  if(special(candidate)&&!team.some(special))score+=12;
  if(wall(candidate)&&!team.some(wall))score+=10;
- if(moves(candidate).some(m=>hazards.has(m))&&!team.some(p=>moves(p).some(m=>hazards.has(m))))score+=9;
- if(moves(candidate).some(m=>removal.has(m))&&!team.some(p=>moves(p).some(m=>removal.has(m))))score+=10;
+ if(moves(candidate).some(m=>hazards.has(m))&&!team.some(p=>moves(p).some(m=>hazards.has(m))))score+=format==='doubles'?1:9;
+ if(moves(candidate).some(m=>removal.has(m))&&!team.some(p=>moves(p).some(m=>removal.has(m))))score+=format==='doubles'?2:10;
+ if(format==='doubles'){
+  const cm=moves(candidate),tm=team.flatMap(moves),setup=new Set(['quiverdance','dragondance','swordsdance','nastyplot','calmmind','shellsmash','bulkup','coil','bellydrum']);
+  if(cm.some(m=>['ragepowder','followme'].includes(m))&&tm.some(m=>setup.has(m))&&!tm.some(m=>['ragepowder','followme'].includes(m)))score+=22;
+  if(cm.includes('fakeout')&&!tm.includes('fakeout'))score+=13;
+  const slow=team.filter(p=>dex.species.get(p.label).baseStats.spe<=70).length;
+  if(cm.includes('tailwind')&&!tm.includes('tailwind')&&slow<team.length)score+=14;
+  if(cm.includes('trickroom')&&!tm.includes('trickroom')&&slow===team.length)score+=18;
+  if(cm.includes('protect'))score+=3;
+  if(ability(candidate)==='intimidate'&&!team.some(p=>ability(p)==='intimidate'))score+=12;
+  if(cm.includes('wideguard')&&!tm.includes('wideguard'))score+=7;
+  if(cm.includes('helpinghand')&&team.some(p=>physical(p)||special(p)))score+=6;
+ }
  const weather=new Set(all.map(ability));
  if(weather.has('drizzle')||weather.has('primordialsea')){if(['swiftswim','raindish','dryskin'].includes(ability(candidate)))score+=12;if(weather.has('drought')||weather.has('desolateland'))score-=18;}
  if(weather.has('drought')||weather.has('desolateland')){if(['chlorophyll','solarpower'].includes(ability(candidate)))score+=12;}
@@ -42,12 +54,13 @@ export function synergyScore(dex,team,candidate){
  return score;
 }
 const regulars=(dex,catalog)=>catalog.filter(p=>!p.mega&&!occupiesMegaSlot(dex,p.set));
-export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random){
+export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,format='singles'){
  const mega=catalog.find(p=>p.id===megaId&&p.mega);if(!mega)throw Error('Choose an available Mega.');
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
  const team=[mega],pool=regulars(dex,catalog);
+ if(format==='doubles'&&megaId==='butterfreemega'&&size>=2){const p=pool.find(p=>p.id==='amoonguss');if(p)team.push({...p,set:{...p.set,ability:'Regenerator',item:'Rocky Helmet',nature:'Relaxed',evs:{hp:252,def:156,spd:100},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:0},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100}});}
  while(team.length<size){
-  const ranked=pool.filter(p=>!team.some(x=>family(x)===family(p))).map(p=>({p,score:synergyScore(dex,team,p)})).sort((a,b)=>b.score-a.score);
+  const ranked=pool.filter(p=>!team.some(x=>family(x)===family(p))).map(p=>({p,score:synergyScore(dex,team,p,format)})).sort((a,b)=>b.score-a.score);
   if(!ranked.length)throw Error('Not enough eligible teammates.');
   const bestByFamily=new Map();for(const x of ranked)if(!bestByFamily.has(family(x.p)))bestByFamily.set(family(x.p),x.p);
   const shortlist=[...bestByFamily.values()].slice(0,8);team.push(pickSpeciesFirst(shortlist,rng));
