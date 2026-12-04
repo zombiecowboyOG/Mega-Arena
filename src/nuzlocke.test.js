@@ -6,7 +6,7 @@ import {buildCatalog,doublesCatalog} from './builds.js';
 import {getTrainer,makeTrainerTeam} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
-import {regions,getRegion,createRoute,routeFor,formatFor,championPools,freshProgress,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
+import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,freshProgress,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 let doublePresets;
@@ -160,4 +160,53 @@ test('doubles leagues use their own crests and preserve format and route on relo
  let both=q;while(both.run.status==='ready')both=finishBattle(enterBattle(both),'win');
  assert.deepEqual(badgesFor(both,both.run.mega).map(x=>x.format).sort(),['doubles','singles']);
  const old=draft();delete old.run.format;assert.equal(formatFor(loadProgress(JSON.stringify(old)).run),'singles');
+});
+
+test('paired game titles identify all nine regional crests',()=>{
+ assert.deepEqual(Object.values(crestGames),[['Red','Blue'],['Gold','Silver'],['Ruby','Sapphire'],['Diamond','Pearl'],['Black','White'],['X','Y'],['Sun','Moon'],['Sword','Shield'],['Scarlet','Violet']]);
+ assert.equal(crestName(getRegion('kanto'),'singles'),'Red/Blue Singles Crest');
+ assert.equal(crestName(getRegion('kalos'),'doubles'),'X/Y Doubles Crest');
+});
+test('ball tiers require a verified flawless hard clear and do not downgrade',()=>{
+ assert.equal(ballTier({difficulty:'easy',flawless:true}),'pokeball');
+ assert.equal(ballTier({difficulty:'normal',flawless:true}),'greatball');
+ assert.equal(ballTier({difficulty:'hard'}),'ultraball');
+ assert.equal(ballTier({difficulty:'hard',flawless:false}),'ultraball');
+ assert.equal(ballTier({difficulty:'hard',flawless:true}),'masterball');
+ const master={difficulty:'hard',flawless:true,clears:2,earnedAt:'2026-01-01'};
+ const ultra={difficulty:'hard',flawless:false,clears:1,earnedAt:'2026-02-01'};
+ assert.equal(ballTier(mergeCrestRecords(master,ultra)),'masterball');
+ assert.equal(ballTier(mergeCrestRecords(ultra,master)),'masterball');
+ assert.equal(mergeCrestRecords(master,ultra).clears,3);
+});
+test('run-wide faint events persist through healing, retries, and doubles slots',()=>{
+ let p=draft('hard','kanto',()=>0,'doubles');
+ assert.equal(potentialBall(p.run),'masterball');
+ p=enterBattle(p);const same=recordFaint(p,'|faint|p2a: Golem');assert.equal(same,p);
+ p=recordFaint(p,'|faint|p1b: Persian');assert.equal(p.run.faints,1);
+ assert.equal(potentialBall(p.run),'ultraball');
+ p=recordFaint(p,'|-heal|p1b: Persian|100/100');assert.equal(p.run.faints,1);
+ p=finishBattle(p,'win');assert.equal(p.run.faints,1);
+ p=loadProgress(JSON.stringify(p));p=enterBattle(p);p=recordFaint(p,'|faint|p1a: Cyclizar');p=finishBattle(p,'error');
+ assert.equal(p.run.faints,2);
+ while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win');
+ const b=badgesFor(p,p.run.mega)[0];assert.equal(b.tier,'ultraball');assert.equal(b.format,'doubles');
+});
+test('flawless hard clears upgrade an existing crest and preserve separate formats',()=>{
+ let p=draft('hard','kanto');const mega=p.run.mega;
+ p=enterBattle(p);p=recordFaint(p,'|faint|p1a: Jolteon');p=finishBattle(p,'win');
+ while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win');
+ assert.equal(badgesFor(p,mega)[0].tier,'ultraball');
+ let q=draft('hard','kanto');q.badges=p.badges;while(q.run.status==='ready')q=finishBattle(enterBattle(q),'win');
+ assert.equal(badgesFor(q,mega)[0].tier,'masterball');assert.equal(badgesFor(q,mega)[0].clears,2);
+ let later=draft('easy','kanto');later.badges=q.badges;while(later.run.status==='ready')later=finishBattle(enterBattle(later),'win');
+ assert.equal(badgesFor(later,mega)[0].tier,'masterball');assert.equal(badgesFor(later,mega)[0].clears,3);
+});
+test('legacy hard clears remain Ultra Ball and incomplete old runs cannot claim unknown flawless history',()=>{
+ let p=draft('hard','kanto');p=finishBattle(enterBattle(p),'win');delete p.run.faintTracking;delete p.run.faints;
+ p=loadProgress(JSON.stringify(p));assert.equal(p.run.faintTracking,false);
+ while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win');
+ assert.equal(badgesFor(p,p.run.mega)[0].tier,'ultraball');
+ const old={...freshProgress(),badges:{testmega:{kanto:{difficulty:'hard',clears:4,earnedAt:'2026-01-01'}}}};
+ assert.equal(badgesFor(loadProgress(JSON.stringify(old)),'testmega')[0].tier,'ultraball');
 });
