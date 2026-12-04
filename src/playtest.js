@@ -1,6 +1,6 @@
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {ArenaAI} from './arena-ai.js';
-import {randomTeam} from './builds.js';
+import {randomTeam,focusedTestTeam} from './builds.js';
 import {makeTrainerTeam} from './trainers.js';
 import {parseCondition,speciesOf} from './protocol.js';
 import {id} from './roster.js';
@@ -29,7 +29,7 @@ export function createMetrics(focus,dex,side='p1'){
  }
  return {tracked,event};
 }
-export async function simulateBattle(dex,team1,team2,focus,{difficulty='normal',turnLimit=150,signal,format='singles'}={}){
+export async function simulateBattle(dex,team1,team2,focus,{difficulty='normal',turnLimit=150,signal,format='singles',onEvent=()=>{}}={}){
  if(!['singles','doubles'].includes(format))throw Error('Invalid playtest format.');
  if(format==='doubles'&&(team1.length<2||team2.length<2))throw Error('Doubles requires at least two Pokémon per team.');
  const battle=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battle);
@@ -43,7 +43,7 @@ export async function simulateBattle(dex,team1,team2,focus,{difficulty='normal',
     if(signal?.aborted){outcome='cancelled';return;}
     if(line.startsWith('|error|')){ai1.receiveError(new Error(line.slice(7)));continue;}
     if(line.startsWith('|request|')){if(line.length>9)ai1.receiveRequest(JSON.parse(line.slice(9)));continue;}
-    ai1.observe(line);metrics.event(line);
+    ai1.observe(line);metrics.event(line);onEvent(line);
     if(line.startsWith('|win|')){outcome=line.slice(5)==='Test Mega'?'win':'loss';return;}
     if(line.startsWith('|tie|')){outcome='draw';return;}
     if(metrics.tracked.turns>=turnLimit){outcome='turn-limit';return;}
@@ -67,7 +67,7 @@ export async function runPlaytest(dex,catalog,{focus,opponent=null,count=10,size
  const rows=[];
  for(let i=0;i<count;i++){
   if(signal?.aborted)break;
-  const team1=randomTeam(catalog,size,Math.random,focus.id),team2=opponent?makeTrainerTeam(Dex,dex,catalog,opponent):randomTeam(catalog,size);
+  const team1=focusedTestTeam(catalog,size,Math.random,focus.id,format),team2=opponent?makeTrainerTeam(Dex,dex,catalog,opponent):randomTeam(catalog,size);
   requireValidTeam(Dex,dex,team1);requireValidTeam(Dex,dex,team2);
   const result=await simulateBattle(dex,team1,team2,focus,{difficulty,signal,format});
   if(result.outcome==='cancelled')break;
