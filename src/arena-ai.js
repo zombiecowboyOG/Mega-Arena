@@ -1,7 +1,7 @@
 import {RandomPlayerAI} from '@pkmn/sim';
 import {id} from './roster.js';
 import {movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMove,allySpread} from './tactics.js';
-import {alivePokemon,availableSwitches,megaSuffix,moveTargets,moveChoice,switchChoices} from './doubles.js';
+import {alivePokemon,availableSwitches,megaSuffix,requestedTargets,moveChoice,switchChoices} from './doubles.js';
 const recovery=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest']);
 const setup=new Set(['dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
 const hazards=new Set(['stealthrock','spikes','toxicspikes','stickyweb']);
@@ -169,11 +169,12 @@ export class ArenaAI extends RandomPlayerAI {
    const candidates=[];
    for(const [j,slot] of (a.moves||[]).entries()){
     if(slot.disabled)continue;
-    const m=dex.moves.get(slot.id||slot.move),targets=moveTargets(slot.target||m.target,i,own,foes);
+    const m=dex.moves.get(slot.id||slot.move),targets=requestedTargets(slot,i,own,foes);
     const score=v=>{const context={...ctx,danger:danger(dex,form,v)},base=scoreMove(dex,m,form,v,context);return level==='easy'?base:tacticalScore(m,base,ctx.self,v,context);};
     const add=(loc,value,damage=0,friendlyFire=0)=>candidates.push({choice:moveChoice(j+1,loc,suffix),score:value,mega:!!suffix,target:loc,damage,friendlyFire,protect:guardMove(m),helping:m.id==='helpinghand',status:m.category==='Status'&&loc>0,supportKey:['tailwind','trickroom','reflect','lightscreen','auroraveil','wideguard','quickguard'].includes(m.id)?m.id:''});
     if(targets!==null){
      for(const t of targets){
+      if(t.empty){add(t.loc,-950);continue;}
       if(t.side==='ally'){
        const af=formFor(dex,t.p),aid=id(t.p.ability),factor=effectiveness(dex,m,af.types);
        let value=damageCategory(m)?-900:['healpulse','floralhealing'].includes(m.id)?180*(1-hpFraction(t.p)):['helpinghand','decorate','coaching'].includes(m.id)?65:-55;
@@ -198,7 +199,7 @@ export class ArenaAI extends RandomPlayerAI {
     const current=rate(p),bestMove=Math.max(-1000,...candidates.map(c=>c.score));
     for(const sw of availableSwitches(party)){const gain=rate(sw.p)-current;if(gain>35&&(ctx.incoming>=ctx.hp*.7||bestMove<25))candidates.push({choice:'switch '+sw.index,switchIndex:sw.index,score:Math.min(190,45+gain)});}
    }
-   if(!candidates.length)return [{choice:'move 1'+suffix,score:-1000,mega:!!suffix}];
+   if(!candidates.length){const slot=(a.moves||[]).findIndex(m=>!m.disabled),index=Math.max(0,slot),targets=requestedTargets(a.moves?.[index],i,own,foes);return [{choice:moveChoice(index+1,targets?.[0]?.loc||0,suffix),score:-1000,mega:!!suffix}];}
    if(level==='easy')return candidates.map(c=>({...c,score:this.rng()*100}));
    return candidates.sort((a,b)=>b.score-a.score).slice(0,14);
   });
