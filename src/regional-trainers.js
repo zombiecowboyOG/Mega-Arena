@@ -816,28 +816,28 @@ const groups=[
     "katy",
     "Katy",
     "Gym Leader",
-    "Ursaluna",
+    "Lokix",
     "Lokix|Forretress|Spidops|Heracross|Vivillon|Ursaluna"
    ],
    [
     "brassius",
     "Brassius",
     "Gym Leader",
-    "Sudowoodo",
+    "Arboliva",
     "Lilligant|Tsareena|Arboliva|Breloom|Toedscruel|Sudowoodo"
    ],
    [
     "iono",
     "Iono",
     "Gym Leader",
-    "Mismagius",
+    "Bellibolt",
     "Kilowattrel|Bellibolt|Luxray|Electrode|Magnezone|Mismagius"
    ],
    [
     "kofu",
     "Kofu",
     "Gym Leader",
-    "Crabominable",
+    "Veluza",
     "Veluza|Wugtrio|Pelipper|Clawitzer|Dondozo|Crabominable"
    ],
    [
@@ -851,21 +851,21 @@ const groups=[
     "ryme",
     "Ryme",
     "Gym Leader",
-    "Toxtricity",
+    "Houndstone",
     "Mimikyu|Banette|Houndstone|Spiritomb|Skeledirge|Toxtricity"
    ],
    [
     "tulip",
     "Tulip",
     "Gym Leader",
-    "Florges",
+    "Espathra",
     "Farigiraf|Gardevoir|Espathra|Gallade|Hatterene|Florges"
    ],
    [
     "grusha",
     "Grusha",
     "Gym Leader",
-    "Altaria",
+    "Cetitan",
     "Frosmoth|Beartic|Cetitan|Weavile|Baxcalibur|Altaria"
    ],
    [

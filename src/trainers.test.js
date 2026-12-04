@@ -53,5 +53,11 @@ test('two AI sides play a complete real battle',{timeout:15000},async()=>{
 test('every trainer ace is fully evolved, including optional opponents and Champion variants',()=>{
  for(const t of trainers){const ace=Dex.species.get(t.ace);assert.ok(ace.exists,t.key+' unknown ace '+t.ace);assert.equal((ace.evos||[]).length,0,t.key+' ace '+t.ace+' can still evolve');assert.ok(t.party.includes(t.ace),t.key);}
  for(const key of ['red','red-gsc','red-lgpe']){const t=getTrainer(key);assert.equal(t.ace,'Venusaur');assert.ok(t.party.includes('Pikachu'));assert.equal(t.preferredMega,'venusaurmega');}
- assert.equal(getTrainer('galar-raihan').ace,'Archaludon');assert.equal(getTrainer('paldea-katy').ace,'Ursaluna');
+ assert.equal(getTrainer('galar-raihan').ace,'Archaludon');
+});
+
+test('Paldea Gym Leaders have fully evolved aces of their actual Gym type',()=>{
+ const expected=[["katy","Lokix","Bug"],["brassius","Arboliva","Grass"],["iono","Bellibolt","Electric"],["kofu","Veluza","Water"],["larry","Staraptor","Normal"],["ryme","Houndstone","Ghost"],["tulip","Espathra","Psychic"],["grusha","Cetitan","Ice"]];
+ const leaders=trainers.filter(t=>t.region==='paldea'&&t.role.includes('Gym Leader'));assert.equal(leaders.length,expected.length);
+ for(const [slug,ace,type] of expected){const t=getTrainer('paldea-'+slug);assert.equal(t.ace,ace,t.key);assert.ok(t.party.includes(ace),t.key);assert.ok(Dex.species.get(ace).types.includes(type),t.key+' ace must match '+type);}
 });
