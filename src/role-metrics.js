@@ -32,7 +32,8 @@ const roles={
  victreebelmega:['Mixed wallbreaker / retaliatory damage','Bulky offensive attacker / retaliatory damage'],
  tentacruelmega:['Fast special tank / poison disruption / hazard control','Fast special tank / poison-based speed control'],
  alakazammega:['Fast special sweeper / revenge killer','Fast special attacker / revenge killer'],
- machampmega:['Bulky physical wallbreaker / secondary hit pressure','Bulky physical attacker / priority pressure']
+ machampmega:['Bulky physical wallbreaker / secondary hit pressure','Bulky physical attacker / priority pressure'],
+ golemmega:['Physical tank / recoil-free wallbreaker / hazard setter','Physical tank / recoil-free wallbreaker']
 };
 export const intendedRole=(mega,format)=>roles[mega]?.[format==='doubles'?1:0]||'Not yet assigned';
 const hazardNames=new Set(['stealthrock','spikes','toxicspikes','stickyweb','gmaxsteelsurge']);
