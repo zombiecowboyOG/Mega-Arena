@@ -2,7 +2,8 @@ export function parseCondition(c=''){const [value,status='']=c.split(' ');const 
 export function sideOf(s=''){return s.slice(0,2)}
 export function speciesOf(s=''){return s.split(',')[0]}
 import {customMegas} from './roster.js';
-import {zaSpriteKeys} from './za-sprites.js';
+import {zaSpriteKeys,zaSprites,zaSpriteSource} from './za-sprites.js';
+const zaByKey=new Map(zaSprites.map(s=>[s.key,s.id]));
 const spriteId=species=>speciesOf(species).toLowerCase().replace(/[^a-z0-9]/g,'');
 const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),m.base.toLowerCase()]));
 const customBattleSpriteKeys = new Map([
@@ -10,7 +11,7 @@ const customBattleSpriteKeys = new Map([
  ['raticatemega', 'raticate-mega'],
  ['fearowmega', 'fearow-mega'],
 ]);
-export function spriteURL(species,back=false,{fallback=false}={}){
+export function spriteURL(species,back=false,{fallback=false,shiny=false}={}){
  const raw=speciesOf(species).toLowerCase().trim();
  const key=raw.replace(/[^a-z0-9-]/g,'');
  const normalized=raw.replace(/[^a-z0-9]/g,'');
@@ -18,17 +19,18 @@ export function spriteURL(species,back=false,{fallback=false}={}){
  const aliases={meowsticmalemega:'meowstic-m-mega',meowsticfemalemega:'meowstic-f-mega',meowsticmega:'meowstic-m-mega',floetteeternalmega:'floette-mega',tatsugirimega:'tatsugiri-curly-mega'};
  const sharedMeowsticMega=['meowsticmega','meowsticmmega','meowsticfmega','meowsticmalemega','meowsticfemalemega'].includes(normalized);
  const bundled=customBattleSpriteKeys.get(normalized) || (sharedMeowsticMega ? 'meowstic-m-mega' : zaSpriteKeys.get(normalized) || aliases[normalized]);
- if(!fallback&&bundled)return './sprites/'+bundled+(back?'-back':'')+'.png';
+ if(!fallback&&bundled&&!shiny)return './sprites/'+bundled+(back?'-back':'')+'.png';
+ if(!fallback&&shiny&&zaByKey.has(bundled))return 'https://raw.githubusercontent.com/PokeAPI/sprites/'+zaSpriteSource+'/sprites/pokemon/'+(back?'back/':'')+'shiny/'+zaByKey.get(bundled)+'.png';
  // Showdown uses megax/megay/megaz (without a second hyphen) for named Mega variants.
  const baseAliases={meowsticm:'meowstic',meowsticmale:'meowstic',meowsticf:'meowstic-f',meowsticfemale:'meowstic-f',tatsugiricurly:'tatsugiri',tatsugiridroopy:'tatsugiri-droopy',tatsugiristretchy:'tatsugiri-stretchy'};
  const custom=(sharedMeowsticMega?'meowstic-m-mega':baseAliases[normalized]||customSpriteBases.get(normalized)||key).replace(/-mega-([xyz])$/,'-mega$1');
- return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+'/'+custom+'.png';
+ return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+(shiny?'-shiny':'')+'/'+custom+'.png';
 }
 
 // A mark is needed only when a custom Mega is displayed using its regular sprite.
-export function spriteNeedsMegaMark(species,back=false,{fallback=false}={}){
+export function spriteNeedsMegaMark(species,back=false,{fallback=false,shiny=false}={}){
  const normalized=spriteId(species);
- return customSpriteBases.has(normalized)&&!spriteURL(species,back,{fallback}).startsWith('./sprites/');
+ return customSpriteBases.has(normalized)&&!spriteURL(species,back,{fallback,shiny}).startsWith('./sprites/');
 }
 
 // Resolve stone events by the actual starting form. A later -mega event must not overwrite a form already reported by detailschange.

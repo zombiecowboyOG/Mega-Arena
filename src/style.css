@@ -241,3 +241,11 @@ footer details summary{cursor:pointer}footer details p{margin:8px 0 0;font-size:
 .is-doubles .platform .sprite-frame{width:100%;height:100%;max-width:112px;max-height:112px}
 @media(max-width:600px){.draft-card .draft-sprite-frame{grid-row:span 2}.roster-sprite-frame{align-self:center}}
 @media(max-width:480px){.arena-layout .is-doubles .platform .sprite-frame{max-width:92px;max-height:76px}.platform .sprite-frame:has(>img[data-mega-fallback="true"]:not([hidden]))::after{width:22px;height:22px;font-size:14px;line-height:18px}.draft-card .draft-sprite-frame{grid-row:auto}}
+
+/* Shiny appearance unlocks are cosmetic and have no effect on the simulator. */
+.shiny-toggle{align-self:flex-start;font-size:.8rem;margin:.25rem 0;padding:.3rem .65rem;min-height:30px;}
+.shiny-toggle[aria-pressed="true"],.shiny-star{color:#e7b74d;}
+.shiny-toggle:disabled{opacity:.55;}
+.shiny-discovery{animation:shiny-discovery .9s ease-out;}
+@keyframes shiny-discovery{0%,100%{filter:none}20%,55%{filter:brightness(1.7) drop-shadow(0 0 12px #ffd875)}35%,70%{filter:brightness(1.15) drop-shadow(0 0 3px #ffd875)}}
+@media(prefers-reduced-motion:reduce){.shiny-discovery{animation:none}}
