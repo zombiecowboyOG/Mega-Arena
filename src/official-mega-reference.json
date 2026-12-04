@@ -1,0 +1,1381 @@
+{
+  "source": "Pokémon Showdown upstream pkmn/ps sim/data/pokedex.ts",
+  "sourceBlob": "3a20a7b24bc3ccd6af51a063fd90041db2bfcb0d",
+  "championsReference": "otterlyclueless/pokemon-champions-data pokemon/base-stats.json",
+  "championsBlob": "26c15204b339fb7db4a20d59d6e35afc477e25f3",
+  "notes": "Champions-verified rows take precedence; remaining rows use current upstream ability-enabled battle data, not Legends: Z-A raw stats. Includes released Primal forms. Nonofficial CAP and cosmetic Magearna duplicate excluded.",
+  "rows": [
+    {
+      "id": "venusaurmega",
+      "name": "Venusaur-Mega",
+      "stats": {
+        "hp": 80,
+        "atk": 100,
+        "def": 123,
+        "spa": 122,
+        "spd": 120,
+        "spe": 80
+      },
+      "ability": "Thick Fat",
+      "championsVerified": true
+    },
+    {
+      "id": "charizardmegax",
+      "name": "Charizard-Mega-X",
+      "stats": {
+        "hp": 78,
+        "atk": 130,
+        "def": 111,
+        "spa": 130,
+        "spd": 85,
+        "spe": 100
+      },
+      "ability": "Tough Claws",
+      "championsVerified": true
+    },
+    {
+      "id": "charizardmegay",
+      "name": "Charizard-Mega-Y",
+      "stats": {
+        "hp": 78,
+        "atk": 104,
+        "def": 78,
+        "spa": 159,
+        "spd": 115,
+        "spe": 100
+      },
+      "ability": "Drought",
+      "championsVerified": true
+    },
+    {
+      "id": "blastoisemega",
+      "name": "Blastoise-Mega",
+      "stats": {
+        "hp": 79,
+        "atk": 103,
+        "def": 120,
+        "spa": 135,
+        "spd": 115,
+        "spe": 78
+      },
+      "ability": "Mega Launcher",
+      "championsVerified": true
+    },
+    {
+      "id": "beedrillmega",
+      "name": "Beedrill-Mega",
+      "stats": {
+        "hp": 65,
+        "atk": 150,
+        "def": 40,
+        "spa": 15,
+        "spd": 80,
+        "spe": 145
+      },
+      "ability": "Adaptability",
+      "championsVerified": true
+    },
+    {
+      "id": "pidgeotmega",
+      "name": "Pidgeot-Mega",
+      "stats": {
+        "hp": 83,
+        "atk": 80,
+        "def": 80,
+        "spa": 135,
+        "spd": 80,
+        "spe": 121
+      },
+      "ability": "No Guard",
+      "championsVerified": true
+    },
+    {
+      "id": "raichumegax",
+      "name": "Raichu-Mega-X",
+      "stats": {
+        "hp": 60,
+        "atk": 135,
+        "def": 95,
+        "spa": 90,
+        "spd": 95,
+        "spe": 110
+      },
+      "ability": "Electric Surge",
+      "championsVerified": false
+    },
+    {
+      "id": "raichumegay",
+      "name": "Raichu-Mega-Y",
+      "stats": {
+        "hp": 60,
+        "atk": 100,
+        "def": 55,
+        "spa": 160,
+        "spd": 80,
+        "spe": 130
+      },
+      "ability": "No Guard",
+      "championsVerified": false
+    },
+    {
+      "id": "clefablemega",
+      "name": "Clefable-Mega",
+      "stats": {
+        "hp": 95,
+        "atk": 80,
+        "def": 93,
+        "spa": 135,
+        "spd": 110,
+        "spe": 70
+      },
+      "ability": "Magic Bounce",
+      "championsVerified": true
+    },
+    {
+      "id": "alakazammega",
+      "name": "Alakazam-Mega",
+      "stats": {
+        "hp": 55,
+        "atk": 50,
+        "def": 65,
+        "spa": 175,
+        "spd": 105,
+        "spe": 150
+      },
+      "ability": "Trace",
+      "championsVerified": true
+    },
+    {
+      "id": "victreebelmega",
+      "name": "Victreebel-Mega",
+      "stats": {
+        "hp": 80,
+        "atk": 125,
+        "def": 85,
+        "spa": 135,
+        "spd": 95,
+        "spe": 70
+      },
+      "ability": "Innards Out",
+      "championsVerified": true
+    },
+    {
+      "id": "slowbromega",
+      "name": "Slowbro-Mega",
+      "stats": {
+        "hp": 95,
+        "atk": 75,
+        "def": 180,
+        "spa": 130,
+        "spd": 80,
+        "spe": 30
+      },
+      "ability": "Shell Armor",
+      "championsVerified": true
+    },
+    {
+      "id": "gengarmega",
+      "name": "Gengar-Mega",
+      "stats": {
+        "hp": 60,
+        "atk": 65,
+        "def": 80,
+        "spa": 170,
+        "spd": 95,
+        "spe": 130
+      },
+      "ability": "Shadow Tag",
+      "championsVerified": true
+    },
+    {
+      "id": "kangaskhanmega",
+      "name": "Kangaskhan-Mega",
+      "stats": {
+        "hp": 105,
+        "atk": 125,
+        "def": 100,
+        "spa": 60,
+        "spd": 100,
+        "spe": 100
+      },
+      "ability": "Parental Bond",
+      "championsVerified": true
+    },
+    {
+      "id": "starmiemega",
+      "name": "Starmie-Mega",
+      "stats": {
+        "hp": 60,
+        "atk": 100,
+        "def": 105,
+        "spa": 130,
+        "spd": 105,
+        "spe": 120
+      },
+      "ability": "Huge Power",
+      "championsVerified": true
+    },
+    {
+      "id": "pinsirmega",
+      "name": "Pinsir-Mega",
+      "stats": {
+        "hp": 65,
+        "atk": 155,
+        "def": 120,
+        "spa": 65,
+        "spd": 90,
+        "spe": 105
+      },
+      "ability": "Aerilate",
+      "championsVerified": true
+    },
+    {
+      "id": "gyaradosmega",
+      "name": "Gyarados-Mega",
+      "stats": {
+        "hp": 95,
+        "atk": 155,
+        "def": 109,
+        "spa": 70,
+        "spd": 130,
+        "spe": 81
+      },
+      "ability": "Mold Breaker",
+      "championsVerified": true
+    },
+    {
+      "id": "aerodactylmega",
+      "name": "Aerodactyl-Mega",
+      "stats": {
+        "hp": 80,
+        "atk": 135,
+        "def": 85,
+        "spa": 70,
+        "spd": 95,
+        "spe": 150
+      },
+      "ability": "Tough Claws",
+      "championsVerified": true
+    },
+    {
+      "id": "dragonitemega",
+      "name": "Dragonite-Mega",
+      "stats": {
+        "hp": 91,
+        "atk": 124,
+        "def": 115,
+        "spa": 145,
+        "spd": 125,
+        "spe": 100
+      },
+      "ability": "Multiscale",
+      "championsVerified": true
+    },
+    {
+      "id": "mewtwomegax",
+      "name": "Mewtwo-Mega-X",
+      "stats": {
+        "hp": 106,
+        "atk": 190,
+        "def": 100,
+        "spa": 154,
+        "spd": 100,
+        "spe": 130
+      },
+      "ability": "Steadfast",
+      "championsVerified": false
+    },
+    {
+      "id": "mewtwomegay",
+      "name": "Mewtwo-Mega-Y",
+      "stats": {
+        "hp": 106,
+        "atk": 150,
+        "def": 70,
+        "spa": 194,
+        "spd": 120,
+        "spe": 140
+      },
+      "ability": "Insomnia",
+      "championsVerified": false
+    },
+    {
+      "id": "meganiummega",
+      "name": "Meganium-Mega",
+      "stats": {
+        "hp": 80,
+        "atk": 92,
+        "def": 115,
+        "spa": 143,
+        "spd": 115,
+        "spe": 80
+      },
+      "ability": "Mega Sol",
+      "championsVerified": true
+    },
+    {
+      "id": "feraligatrmega",
+      "name": "Feraligatr-Mega",
+      "stats": {
+        "hp": 85,
+        "atk": 160,
+        "def": 125,
+        "spa": 89,
+        "spd": 93,
+        "spe": 78
+      },
+      "ability": "Dragonize",
+      "championsVerified": true
+    },
+    {
+      "id": "ampharosmega",
+      "name": "Ampharos-Mega",
+      "stats": {
+        "hp": 90,
+        "atk": 95,
+        "def": 105,
+        "spa": 165,
+        "spd": 110,
+        "spe": 45
+      },
+      "ability": "Mold Breaker",
+      "championsVerified": true
+    },
+    {
+      "id": "steelixmega",
+      "name": "Steelix-Mega",
+      "stats": {
+        "hp": 75,
+        "atk": 125,
+        "def": 230,
+        "spa": 55,
+        "spd": 95,
+        "spe": 30
+      },
+      "ability": "Sand Force",
+      "championsVerified": true
+    },
+    {
+      "id": "scizormega",
+      "name": "Scizor-Mega",
+      "stats": {
+        "hp": 70,
+        "atk": 150,
+        "def": 140,
+        "spa": 65,
+        "spd": 100,
+        "spe": 75
+      },
+      "ability": "Technician",
+      "championsVerified": true
+    },
+    {
+      "id": "heracrossmega",
+      "name": "Heracross-Mega",
+      "stats": {
+        "hp": 80,
+        "atk": 185,
+        "def": 115,
+        "spa": 40,
+        "spd": 105,
+        "spe": 75
+      },
+      "ability": "Skill Link",
+      "championsVerified": true
+    },
+    {
+      "id": "skarmorymega",
+      "name": "Skarmory-Mega",
+      "stats": {
+        "hp": 65,
+        "atk": 140,
+        "def": 110,
+        "spa": 40,
+        "spd": 100,
+        "spe": 110
+      },
+      "ability": "Stalwart",
+      "championsVerified": true
+    },
+    {
+      "id": "houndoommega",
+      "name": "Houndoom-Mega",
+      "stats": {
+        "hp": 75,
+        "atk": 90,
+        "def": 90,
+        "spa": 140,
+        "spd": 90,
+        "spe": 115
+      },
+      "ability": "Solar Power",
+      "championsVerified": true
+    },
+    {
+      "id": "tyranitarmega",
+      "name": "Tyranitar-Mega",
+      "stats": {
+        "hp": 100,
+        "atk": 164,
+        "def": 150,
+        "spa": 95,
+        "spd": 120,
+        "spe": 71
+      },
+      "ability": "Sand Stream",
+      "championsVerified": true
+    },
+    {
+      "id": "sceptilemega",
+      "name": "Sceptile-Mega",
+      "stats": {
+        "hp": 70,
+        "atk": 110,
+        "def": 75,
+        "spa": 145,
+        "spd": 85,
+        "spe": 145
+      },
+      "ability": "Lightning Rod",
+      "championsVerified": false
+    },
+    {
+      "id": "blazikenmega",
+      "name": "Blaziken-Mega",
+      "stats": {
+        "hp": 80,
+        "atk": 160,
+        "def": 80,
+        "spa": 130,
+        "spd": 80,
+        "spe": 100
+      },
+      "ability": "Speed Boost",
+      "championsVerified": false
+    },
+    {
+      "id": "swampertmega",
+      "name": "Swampert-Mega",
+      "stats": {
+        "hp": 100,
+        "atk": 150,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "ability": "Swift Swim",
+      "championsVerified": false
+    },
+    {
+      "id": "gardevoirmega",
+      "name": "Gardevoir-Mega",
+      "stats": {
+        "hp": 68,
+        "atk": 85,
+        "def": 65,
+        "spa": 165,
+        "spd": 135,
+        "spe": 100
+      },
+      "ability": "Pixilate",
+      "championsVerified": true
+    },
+    {
+      "id": "sableyemega",
+      "name": "Sableye-Mega",
+      "stats": {
+        "hp": 50,
+        "atk": 85,
+        "def": 125,
+        "spa": 85,
+        "spd": 115,
+        "spe": 20
+      },
+      "ability": "Magic Bounce",
+      "championsVerified": true
+    },
+    {
+      "id": "mawilemega",
+      "name": "Mawile-Mega",
+      "stats": {
+        "hp": 50,
+        "atk": 105,
+        "def": 125,
+        "spa": 55,
+        "spd": 95,
+        "spe": 50
+      },
+      "ability": "Huge Power",
+      "championsVerified": false
+    },
+    {
+      "id": "aggronmega",
+      "name": "Aggron-Mega",
+      "stats": {
+        "hp": 70,
+        "atk": 140,
+        "def": 230,
+        "spa": 60,
+        "spd": 80,
+        "spe": 50
+      },
+      "ability": "Filter",
+      "championsVerified": true
+    },
+    {
+      "id": "medichammega",
+      "name": "Medicham-Mega",
+      "stats": {
+        "hp": 60,
+        "atk": 100,
+        "def": 85,
+        "spa": 80,
+        "spd": 85,
+        "spe": 100
+      },
+      "ability": "Pure Power",
+      "championsVerified": true
+    },
+    {
+      "id": "manectricmega",
+      "name": "Manectric-Mega",
+      "stats": {
+        "hp": 70,
+        "atk": 75,
+        "def": 80,
+        "spa": 135,
+        "spd": 80,
+        "spe": 135
+      },
+      "ability": "Intimidate",
+      "championsVerified": true
+    },
+    {
+      "id": "sharpedomega",
+      "name": "Sharpedo-Mega",
+      "stats": {
+        "hp": 70,
+        "atk": 140,
+        "def": 70,
+        "spa": 110,
+        "spd": 65,
+        "spe": 105
+      },
+      "ability": "Strong Jaw",
+      "championsVerified": true
+    },
+    {
+      "id": "cameruptmega",
+      "name": "Camerupt-Mega",
+      "stats": {
+        "hp": 70,
+        "atk": 120,
+        "def": 100,
+        "spa": 145,
+        "spd": 105,
+        "spe": 20
+      },
+      "ability": "Sheer Force",
+      "championsVerified": true
+    },
+    {
+      "id": "altariamega",
+      "name": "Altaria-Mega",
+      "stats": {
+        "hp": 75,
+        "atk": 110,
+        "def": 110,
+        "spa": 110,
+        "spd": 105,
+        "spe": 80
+      },
+      "ability": "Pixilate",
+      "championsVerified": true
+    },
+    {
+      "id": "banettemega",
+      "name": "Banette-Mega",
+      "stats": {
+        "hp": 64,
+        "atk": 165,
+        "def": 75,
+        "spa": 93,
+        "spd": 83,
+        "spe": 75
+      },
+      "ability": "Prankster",
+      "championsVerified": true
+    },
+    {
+      "id": "chimechomega",
+      "name": "Chimecho-Mega",
+      "stats": {
+        "hp": 75,
+        "atk": 50,
+        "def": 110,
+        "spa": 135,
+        "spd": 120,
+        "spe": 65
+      },
+      "ability": "Levitate",
+      "championsVerified": true
+    },
+    {
+      "id": "absolmega",
+      "name": "Absol-Mega",
+      "stats": {
+        "hp": 65,
+        "atk": 150,
+        "def": 60,
+        "spa": 115,
+        "spd": 60,
+        "spe": 115
+      },
+      "ability": "Magic Bounce",
+      "championsVerified": true
+    },
+    {
+      "id": "absolmegaz",
+      "name": "Absol-Mega-Z",
+      "stats": {
+        "hp": 65,
+        "atk": 154,
+        "def": 60,
+        "spa": 75,
+        "spd": 60,
+        "spe": 151
+      },
+      "ability": "Sharpness",
+      "championsVerified": false
+    },
+    {
+      "id": "glaliemega",
+      "name": "Glalie-Mega",
+      "stats": {
+        "hp": 80,
+        "atk": 120,
+        "def": 80,
+        "spa": 120,
+        "spd": 80,
+        "spe": 100
+      },
+      "ability": "Refrigerate",
+      "championsVerified": true
+    },
+    {
+      "id": "salamencemega",
+      "name": "Salamence-Mega",
+      "stats": {
+        "hp": 95,
+        "atk": 145,
+        "def": 130,
+        "spa": 120,
+        "spd": 90,
+        "spe": 120
+      },
+      "ability": "Aerilate",
+      "championsVerified": false
+    },
+    {
+      "id": "metagrossmega",
+      "name": "Metagross-Mega",
+      "stats": {
+        "hp": 80,
+        "atk": 145,
+        "def": 150,
+        "spa": 105,
+        "spd": 110,
+        "spe": 110
+      },
+      "ability": "Tough Claws",
+      "championsVerified": false
+    },
+    {
+      "id": "latiasmega",
+      "name": "Latias-Mega",
+      "stats": {
+        "hp": 80,
+        "atk": 100,
+        "def": 120,
+        "spa": 140,
+        "spd": 150,
+        "spe": 110
+      },
+      "ability": "Levitate",
+      "championsVerified": false
+    },
+    {
+      "id": "latiosmega",
+      "name": "Latios-Mega",
+      "stats": {
+        "hp": 80,
+        "atk": 130,
+        "def": 100,
+        "spa": 160,
+        "spd": 120,
+        "spe": 110
+      },
+      "ability": "Levitate",
+      "championsVerified": false
+    },
+    {
+      "id": "kyogreprimal",
+      "name": "Kyogre-Primal",
+      "stats": {
+        "hp": 100,
+        "atk": 150,
+        "def": 90,
+        "spa": 180,
+        "spd": 160,
+        "spe": 90
+      },
+      "ability": "Primordial Sea",
+      "championsVerified": false
+    },
+    {
+      "id": "groudonprimal",
+      "name": "Groudon-Primal",
+      "stats": {
+        "hp": 100,
+        "atk": 180,
+        "def": 160,
+        "spa": 150,
+        "spd": 90,
+        "spe": 90
+      },
+      "ability": "Desolate Land",
+      "championsVerified": false
+    },
+    {
+      "id": "rayquazamega",
+      "name": "Rayquaza-Mega",
+      "stats": {
+        "hp": 105,
+        "atk": 180,
+        "def": 100,
+        "spa": 180,
+        "spd": 100,
+        "spe": 115
+      },
+      "ability": "Delta Stream",
+      "championsVerified": false
+    },
+    {
+      "id": "staraptormega",
+      "name": "Staraptor-Mega",
+      "stats": {
+        "hp": 85,
+        "atk": 140,
+        "def": 100,
+        "spa": 60,
+        "spd": 90,
+        "spe": 110
+      },
+      "ability": "Contrary",
+      "championsVerified": false
+    },
+    {
+      "id": "lopunnymega",
+      "name": "Lopunny-Mega",
+      "stats": {
+        "hp": 65,
+        "atk": 136,
+        "def": 94,
+        "spa": 54,
+        "spd": 96,
+        "spe": 135
+      },
+      "ability": "Scrappy",
+      "championsVerified": true
+    },
+    {
+      "id": "garchompmega",
+      "name": "Garchomp-Mega",
+      "stats": {
+        "hp": 108,
+        "atk": 170,
+        "def": 115,
+        "spa": 120,
+        "spd": 95,
+        "spe": 92
+      },
+      "ability": "Sand Force",
+      "championsVerified": true
+    },
+    {
+      "id": "garchompmegaz",
+      "name": "Garchomp-Mega-Z",
+      "stats": {
+        "hp": 108,
+        "atk": 130,
+        "def": 85,
+        "spa": 141,
+        "spd": 85,
+        "spe": 151
+      },
+      "ability": "Levitate",
+      "championsVerified": false
+    },
+    {
+      "id": "lucariomega",
+      "name": "Lucario-Mega",
+      "stats": {
+        "hp": 70,
+        "atk": 145,
+        "def": 88,
+        "spa": 140,
+        "spd": 70,
+        "spe": 112
+      },
+      "ability": "Adaptability",
+      "championsVerified": true
+    },
+    {
+      "id": "lucariomegaz",
+      "name": "Lucario-Mega-Z",
+      "stats": {
+        "hp": 70,
+        "atk": 100,
+        "def": 70,
+        "spa": 164,
+        "spd": 70,
+        "spe": 151
+      },
+      "ability": "Aura Guard",
+      "championsVerified": false
+    },
+    {
+      "id": "abomasnowmega",
+      "name": "Abomasnow-Mega",
+      "stats": {
+        "hp": 90,
+        "atk": 132,
+        "def": 105,
+        "spa": 132,
+        "spd": 105,
+        "spe": 30
+      },
+      "ability": "Snow Warning",
+      "championsVerified": true
+    },
+    {
+      "id": "gallademega",
+      "name": "Gallade-Mega",
+      "stats": {
+        "hp": 68,
+        "atk": 165,
+        "def": 95,
+        "spa": 65,
+        "spd": 115,
+        "spe": 110
+      },
+      "ability": "Inner Focus",
+      "championsVerified": true
+    },
+    {
+      "id": "froslassmega",
+      "name": "Froslass-Mega",
+      "stats": {
+        "hp": 70,
+        "atk": 80,
+        "def": 70,
+        "spa": 140,
+        "spd": 100,
+        "spe": 120
+      },
+      "ability": "Snow Warning",
+      "championsVerified": true
+    },
+    {
+      "id": "heatranmega",
+      "name": "Heatran-Mega",
+      "stats": {
+        "hp": 91,
+        "atk": 120,
+        "def": 106,
+        "spa": 175,
+        "spd": 141,
+        "spe": 67
+      },
+      "ability": "Flash Fire",
+      "championsVerified": false
+    },
+    {
+      "id": "darkraimega",
+      "name": "Darkrai-Mega",
+      "stats": {
+        "hp": 70,
+        "atk": 120,
+        "def": 130,
+        "spa": 165,
+        "spd": 130,
+        "spe": 85
+      },
+      "ability": "Bad Dreams",
+      "championsVerified": false
+    },
+    {
+      "id": "emboarmega",
+      "name": "Emboar-Mega",
+      "stats": {
+        "hp": 110,
+        "atk": 148,
+        "def": 75,
+        "spa": 110,
+        "spd": 110,
+        "spe": 75
+      },
+      "ability": "Mold Breaker",
+      "championsVerified": true
+    },
+    {
+      "id": "excadrillmega",
+      "name": "Excadrill-Mega",
+      "stats": {
+        "hp": 110,
+        "atk": 165,
+        "def": 100,
+        "spa": 65,
+        "spd": 65,
+        "spe": 103
+      },
+      "ability": "Piercing Drill",
+      "championsVerified": true
+    },
+    {
+      "id": "audinomega",
+      "name": "Audino-Mega",
+      "stats": {
+        "hp": 103,
+        "atk": 60,
+        "def": 126,
+        "spa": 80,
+        "spd": 126,
+        "spe": 50
+      },
+      "ability": "Healer",
+      "championsVerified": true
+    },
+    {
+      "id": "scolipedemega",
+      "name": "Scolipede-Mega",
+      "stats": {
+        "hp": 60,
+        "atk": 140,
+        "def": 149,
+        "spa": 75,
+        "spd": 99,
+        "spe": 62
+      },
+      "ability": "Shell Armor",
+      "championsVerified": false
+    },
+    {
+      "id": "scraftymega",
+      "name": "Scrafty-Mega",
+      "stats": {
+        "hp": 65,
+        "atk": 130,
+        "def": 135,
+        "spa": 55,
+        "spd": 135,
+        "spe": 68
+      },
+      "ability": "Intimidate",
+      "championsVerified": false
+    },
+    {
+      "id": "eelektrossmega",
+      "name": "Eelektross-Mega",
+      "stats": {
+        "hp": 85,
+        "atk": 145,
+        "def": 80,
+        "spa": 135,
+        "spd": 90,
+        "spe": 80
+      },
+      "ability": "Eelevate",
+      "championsVerified": false
+    },
+    {
+      "id": "chandeluremega",
+      "name": "Chandelure-Mega",
+      "stats": {
+        "hp": 60,
+        "atk": 75,
+        "def": 110,
+        "spa": 175,
+        "spd": 110,
+        "spe": 90
+      },
+      "ability": "Infiltrator",
+      "championsVerified": true
+    },
+    {
+      "id": "golurkmega",
+      "name": "Golurk-Mega",
+      "stats": {
+        "hp": 89,
+        "atk": 159,
+        "def": 105,
+        "spa": 70,
+        "spd": 105,
+        "spe": 55
+      },
+      "ability": "Unseen Fist",
+      "championsVerified": true
+    },
+    {
+      "id": "chesnaughtmega",
+      "name": "Chesnaught-Mega",
+      "stats": {
+        "hp": 88,
+        "atk": 137,
+        "def": 172,
+        "spa": 74,
+        "spd": 115,
+        "spe": 44
+      },
+      "ability": "Bulletproof",
+      "championsVerified": true
+    },
+    {
+      "id": "delphoxmega",
+      "name": "Delphox-Mega",
+      "stats": {
+        "hp": 75,
+        "atk": 69,
+        "def": 72,
+        "spa": 159,
+        "spd": 125,
+        "spe": 134
+      },
+      "ability": "Levitate",
+      "championsVerified": true
+    },
+    {
+      "id": "greninjamega",
+      "name": "Greninja-Mega",
+      "stats": {
+        "hp": 72,
+        "atk": 125,
+        "def": 77,
+        "spa": 133,
+        "spd": 81,
+        "spe": 142
+      },
+      "ability": "Protean",
+      "championsVerified": true
+    },
+    {
+      "id": "pyroarmega",
+      "name": "Pyroar-Mega",
+      "stats": {
+        "hp": 86,
+        "atk": 88,
+        "def": 92,
+        "spa": 129,
+        "spd": 86,
+        "spe": 126
+      },
+      "ability": "Fire Mane",
+      "championsVerified": false
+    },
+    {
+      "id": "floettemega",
+      "name": "Floette-Mega",
+      "stats": {
+        "hp": 74,
+        "atk": 85,
+        "def": 87,
+        "spa": 155,
+        "spd": 148,
+        "spe": 102
+      },
+      "ability": "Fairy Aura",
+      "championsVerified": true
+    },
+    {
+      "id": "meowsticmmega",
+      "name": "Meowstic-M-Mega",
+      "stats": {
+        "hp": 74,
+        "atk": 48,
+        "def": 76,
+        "spa": 143,
+        "spd": 101,
+        "spe": 124
+      },
+      "ability": "Trace",
+      "championsVerified": true
+    },
+    {
+      "id": "meowsticfmega",
+      "name": "Meowstic-F-Mega",
+      "stats": {
+        "hp": 74,
+        "atk": 48,
+        "def": 76,
+        "spa": 143,
+        "spd": 101,
+        "spe": 124
+      },
+      "ability": "Trace",
+      "championsVerified": true
+    },
+    {
+      "id": "malamarmega",
+      "name": "Malamar-Mega",
+      "stats": {
+        "hp": 86,
+        "atk": 102,
+        "def": 88,
+        "spa": 98,
+        "spd": 120,
+        "spe": 88
+      },
+      "ability": "Contrary",
+      "championsVerified": false
+    },
+    {
+      "id": "barbaraclemega",
+      "name": "Barbaracle-Mega",
+      "stats": {
+        "hp": 72,
+        "atk": 140,
+        "def": 130,
+        "spa": 64,
+        "spd": 106,
+        "spe": 88
+      },
+      "ability": "Tough Claws",
+      "championsVerified": false
+    },
+    {
+      "id": "dragalgemega",
+      "name": "Dragalge-Mega",
+      "stats": {
+        "hp": 65,
+        "atk": 85,
+        "def": 105,
+        "spa": 132,
+        "spd": 163,
+        "spe": 44
+      },
+      "ability": "Regenerator",
+      "championsVerified": false
+    },
+    {
+      "id": "hawluchamega",
+      "name": "Hawlucha-Mega",
+      "stats": {
+        "hp": 78,
+        "atk": 137,
+        "def": 100,
+        "spa": 74,
+        "spd": 93,
+        "spe": 118
+      },
+      "ability": "No Guard",
+      "championsVerified": true
+    },
+    {
+      "id": "zygardemega",
+      "name": "Zygarde-Mega",
+      "stats": {
+        "hp": 216,
+        "atk": 70,
+        "def": 91,
+        "spa": 216,
+        "spd": 85,
+        "spe": 100
+      },
+      "ability": "Aura Break",
+      "championsVerified": false
+    },
+    {
+      "id": "dianciemega",
+      "name": "Diancie-Mega",
+      "stats": {
+        "hp": 50,
+        "atk": 160,
+        "def": 110,
+        "spa": 160,
+        "spd": 110,
+        "spe": 110
+      },
+      "ability": "Magic Bounce",
+      "championsVerified": false
+    },
+    {
+      "id": "crabominablemega",
+      "name": "Crabominable-Mega",
+      "stats": {
+        "hp": 97,
+        "atk": 157,
+        "def": 122,
+        "spa": 62,
+        "spd": 107,
+        "spe": 33
+      },
+      "ability": "Iron Fist",
+      "championsVerified": true
+    },
+    {
+      "id": "golisopodmega",
+      "name": "Golisopod-Mega",
+      "stats": {
+        "hp": 75,
+        "atk": 150,
+        "def": 175,
+        "spa": 70,
+        "spd": 120,
+        "spe": 40
+      },
+      "ability": "Tough Claws",
+      "championsVerified": false
+    },
+    {
+      "id": "drampamega",
+      "name": "Drampa-Mega",
+      "stats": {
+        "hp": 78,
+        "atk": 85,
+        "def": 110,
+        "spa": 160,
+        "spd": 116,
+        "spe": 36
+      },
+      "ability": "Berserk",
+      "championsVerified": true
+    },
+    {
+      "id": "magearnamega",
+      "name": "Magearna-Mega",
+      "stats": {
+        "hp": 80,
+        "atk": 125,
+        "def": 115,
+        "spa": 170,
+        "spd": 115,
+        "spe": 95
+      },
+      "ability": "Soul-Heart",
+      "championsVerified": false
+    },
+    {
+      "id": "zeraoramega",
+      "name": "Zeraora-Mega",
+      "stats": {
+        "hp": 88,
+        "atk": 157,
+        "def": 75,
+        "spa": 147,
+        "spd": 80,
+        "spe": 153
+      },
+      "ability": "Volt Absorb",
+      "championsVerified": false
+    },
+    {
+      "id": "falinksmega",
+      "name": "Falinks-Mega",
+      "stats": {
+        "hp": 65,
+        "atk": 135,
+        "def": 135,
+        "spa": 70,
+        "spd": 65,
+        "spe": 100
+      },
+      "ability": "Defiant",
+      "championsVerified": false
+    },
+    {
+      "id": "scovillainmega",
+      "name": "Scovillain-Mega",
+      "stats": {
+        "hp": 65,
+        "atk": 138,
+        "def": 85,
+        "spa": 138,
+        "spd": 85,
+        "spe": 75
+      },
+      "ability": "Spicy Spray",
+      "championsVerified": true
+    },
+    {
+      "id": "glimmoramega",
+      "name": "Glimmora-Mega",
+      "stats": {
+        "hp": 83,
+        "atk": 90,
+        "def": 105,
+        "spa": 150,
+        "spd": 96,
+        "spe": 101
+      },
+      "ability": "Adaptability",
+      "championsVerified": true
+    },
+    {
+      "id": "tatsugiricurlymega",
+      "name": "Tatsugiri-Curly-Mega",
+      "stats": {
+        "hp": 68,
+        "atk": 65,
+        "def": 90,
+        "spa": 135,
+        "spd": 125,
+        "spe": 92
+      },
+      "ability": "Commander",
+      "championsVerified": false
+    },
+    {
+      "id": "tatsugiridroopymega",
+      "name": "Tatsugiri-Droopy-Mega",
+      "stats": {
+        "hp": 68,
+        "atk": 65,
+        "def": 90,
+        "spa": 135,
+        "spd": 125,
+        "spe": 92
+      },
+      "ability": "Commander",
+      "championsVerified": false
+    },
+    {
+      "id": "tatsugiristretchymega",
+      "name": "Tatsugiri-Stretchy-Mega",
+      "stats": {
+        "hp": 68,
+        "atk": 65,
+        "def": 90,
+        "spa": 135,
+        "spd": 125,
+        "spe": 92
+      },
+      "ability": "Commander",
+      "championsVerified": false
+    },
+    {
+      "id": "baxcaliburmega",
+      "name": "Baxcalibur-Mega",
+      "stats": {
+        "hp": 115,
+        "atk": 175,
+        "def": 117,
+        "spa": 105,
+        "spd": 101,
+        "spe": 87
+      },
+      "ability": "Thermal Exchange",
+      "championsVerified": false
+    }
+  ]
+}
