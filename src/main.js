@@ -1,5 +1,5 @@
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
-import {customMegas,makeMod,id,releasedMegas,checkReleaseSet} from './roster.js';
+import {customMegas,makeMod,id,releasedMegas,checkReleaseSet,canonicalForm} from './roster.js';
 import {trainers,getTrainer,trainerMegaOptions,trainerAceMega,makeTrainerTeam} from './trainers.js';
 import {createPartyTracker} from './party.js';
 import {createFieldTracker} from './field.js';
@@ -294,6 +294,14 @@ function renderChallenge(){
  }
 }
 function initChallenge(){
+ const legacy=challengeProgress.run;if(legacy?.status==='draft'){
+  const oldPicks=legacy.picks.map(x=>catalog.find(p=>p.id===x)||catalog.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));
+  if(oldPicks.some(p=>!p)||new Set(oldPicks.map(p=>p.family)).size!==oldPicks.length){challengeProgress=abandonRun(challengeProgress);challengeProgress.run.reason='Draft contained a removed cosmetic form. Start a new draft; earned crests are retained.';}
+  else{const picks=oldPicks.map(p=>p.id);const existing=legacy.choices.map(x=>catalog.find(p=>p.id===x)||catalog.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));const ok=existing.every(Boolean)&&new Set([...oldPicks,...existing].map(p=>p.family)).size===oldPicks.length+existing.length;
+   challengeProgress={...challengeProgress,run:{...legacy,picks,choices:ok?existing.map(p=>p.id):draftOptions(dex,catalog,oldPicks).map(p=>p.id)}};}
+ }
+ // Preserve previously earned cosmetic Mega Magearna crests on the retained form.
+ const records=challengeProgress.badges.magearnaoriginalmega;if(records){const current=challengeProgress.badges.magearnamega||{},rank={easy:0,normal:1,hard:2};for(const [region,record] of Object.entries(records)){const old=current[region];current[region]=old?{...old,difficulty:rank[old.difficulty]>=rank[record.difficulty]?old.difficulty:record.difficulty,clears:(old.clears||0)+(record.clears||0),earnedAt:[old.earnedAt,record.earnedAt].filter(Boolean).sort()[0]}:record;}challengeProgress.badges.magearnamega=current;delete challengeProgress.badges.magearnaoriginalmega;if(challengeProgress.run?.mega==='magearnaoriginalmega')challengeProgress.run.mega='magearnamega';}
  for(const region of regions){const o=element('option',region.name+(region.trainers.length?'':' — coming later'));o.value=region.id;o.disabled=!region.trainers.length;$('challenge-region').append(o)}
  $('challenge-start').onclick=()=>{try{saveChallenge(beginRun(challengeProgress,$('challenge-region').value,$('challenge-difficulty').value,draftOptions(dex,catalog).map(x=>x.id)))}catch(e){$('challenge-status').textContent=e.message}};
  $('challenge-abandon').onclick=()=>{if(!session&&confirm('Abandon this run? Earned crests will be kept.'))saveChallenge(abandonRun(challengeProgress))};
