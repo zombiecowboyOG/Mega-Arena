@@ -38,6 +38,9 @@ function audit(dex,p,format){
 }
 test('catalog competitive review: both formats and approved customs',()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex)),singles=buildCatalog(Dex,dex),doubles=doublesCatalog(Dex,dex,singles);
+ const charizardY=singles.find(p=>p.id==='charizardmegay'),charizardYDoubles=doubles.find(p=>p.id==='charizardmegay');
+ assert.deepEqual(charizardYDoubles.set.moves,['Heat Wave','Air Slash','Protect','Solar Beam'],'Drought doubles preset must avoid Hurricane');
+ assert.deepEqual(charizardY.set.moves,['Dragon Pulse','Fire Blast','Roost','Solar Beam'],'Singles preset remains unchanged');
  for(const [format,rows] of [['singles',singles],['doubles',doubles]]){
   const flagged=[],counts={};let invalid=0,changed=0;
   for(const p of rows){
