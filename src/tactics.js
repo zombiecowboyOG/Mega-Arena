@@ -27,6 +27,8 @@ const setups=new Set(['dragondance','swordsdance','nastyplot','quiverdance','cal
 const speedControl=new Set(['tailwind','trickroom','icywind','electroweb','bulldoze','glaciate','scaryface','thunderwave','stringshot','quash']);
 const guards=new Set(['protect','detect','spikyshield','kingsshield','banefulbunker','silktrap','burningbulwark','obstruct']);
 export const guardMove=m=>guards.has(m?.id);
+export const setupMove=m=>setups.has(m?.id);
+export const redirectMove=m=>['ragepowder','followme'].includes(m?.id);
 export const spreadMove=m=>['allAdjacent','allAdjacentFoes','all'].includes(m?.target);
 export const allySpread=m=>['allAdjacent','all'].includes(m?.target);
 export const supportMove=m=>['helpinghand','followme','ragepowder','wideguard','quickguard','tailwind','trickroom','decorate','coaching','healpulse','floralhealing'].includes(m?.id);
@@ -80,6 +82,20 @@ export function tacticalScore(move,baseScore,self,foe,ctx={}){
  if(move.id==='substitute'&&hp>.55&&incoming<.18)return 95;
  return value;
 }
+// Evaluate the setup turn as a pair, not two isolated moves. Redirection
+// is not a guarantee: spread attacks and powder-immune opponents may bypass it.
+export function coordinatedSetupBonus(setupAction,redirectAction){
+ const q=setupAction.setup,r=redirectAction.redirection;
+ if(!q||!r||!r.eligible||q.hp<.4||q.boost>=3||q.speedBoost>=3||q.immediateKO||q.bestDamage<.12)return 0;
+ if(r.residual>=q.hp*.85||r.residual>.48||r.redirectable<.12)return 0;
+ if(q.move==='shellsmash'&&r.residual>.24)return 0;
+ // Replace the stand-alone "unsafe setup" penalty with its protected
+ // value, then credit the next-turn offensive/speed payoff.
+ const payoff=85+Math.min(105,q.bestDamage*180)+(q.speedGain?45:0);
+ const protectedScore=payoff+(r.residual<.22?45:0)-r.residual*110-q.boost*25;
+ const redirectValue=55+Math.min(85,r.redirectable*95);
+ return Math.max(0,protectedScore-setupAction.score)+Math.max(0,redirectValue-redirectAction.score);
+}
 // Jointly rank both actions. The callers provide damage estimates and friendly
 // fire estimates; avoid double switches to the same bench slot, or two Megas.
 export function choosePair(left,right,{rng=Math.random,level='hard',foes=[],own=[]}={}){
@@ -96,6 +112,7 @@ export function choosePair(left,right,{rng=Math.random,level='hard',foes=[],own=
     if(total>=hp&&Math.max(a.damage,b.damage)<hp)score+=65;
     else if(Math.max(a.damage,b.damage)>=hp)score-=Math.min(95,Math.min(a.damage,b.damage)*100);
    }
+   score+=coordinatedSetupBonus(a,b)+coordinatedSetupBonus(b,a);
    if(a.helping&&b.damage)score+=Math.min(75,b.damage*90);
    if(b.helping&&a.damage)score+=Math.min(75,a.damage*90);
    if(a.supportKey&&a.supportKey===b.supportKey)score-=110;
