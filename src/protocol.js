@@ -46,17 +46,20 @@ export function createBattleLog({dex,names={p1:'Player',p2:'Computer'},spectator
     return spectator?(names[side]||side)+' sent out '+name+'!':side==='p2'?(names.p2==='Computer'?'The opponent':names.p2)+' sent out '+name+'!':'Go! '+name+'!';
    }
    case 'detailschange':case '-formechange':{
+    if(p.includes('[silent]')||!/^p[12][ab]: /.test(a)||prev?.ident!==a)return '';
     const name=displaySpecies(b);
     if(prev?.species===name)return '';
     if(prev){prev.name=name;prev.species=name}
     return name.startsWith('Mega ')?who+' Mega Evolved into '+name+'!':name.startsWith('Primal ')?who+' underwent Primal Reversion into '+name+'!':who+' transformed into '+name+'!';
    }
    case '-mega':{
+    if(!/^p[12][ab]: /.test(a)||prev?.ident!==a)return '';
     if(prev?.species?.startsWith('Mega '))return '';
     const stone=dex?.items?.get(c),target=typeof stone?.megaStone==='string'?stone.megaStone:stone?.megaStone?.[b]||Object.values(stone?.megaStone||{})[0];
     if(target){const name=displaySpecies(target);if(prev){prev.name=name;prev.species=name}return who+' Mega Evolved into '+name+'!'}
     return who+' Mega Evolved!';
    }
+   case 'swap':{if(prev&&/^[01]$/.test(b)){const target=side+(b==='1'?'b':'a');if(target!==position){[active[position],active[target]]=[active[target],active[position]];for(const k of [position,target])if(active[k])active[k].ident=k+': '+readable(active[k].ident);}}return who+' changed position!';}
    case 'move':return who+' used '+resolve('moves',b)+'!';
    case '-damage':case '-heal':case '-sethp':{
     const next=parseCondition(b);const prior=prev?.ident===a?prev:null;
