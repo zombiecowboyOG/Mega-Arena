@@ -61,15 +61,16 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
- // League V2 Poison Mega follow-up. Preserve benchmarked EVs and natures.
+ // League V2 Poison Mega follow-up. Use the approved bulky special Victreebel.
  if(p.id==='victreebelmega'||p.id==='tentacruelmega'){
   const victreebel=p.id==='victreebelmega',doubles=format==='doubles';
-  const moves=victreebel?(doubles?['Power Whip','Sludge Bomb','Sleep Powder','Protect']:['Power Whip','Sludge Bomb','Knock Off','Sleep Powder']):(doubles?['Hydro Pump','Sludge Bomb','Protect','Icy Wind']:['Surf','Sludge Bomb','Rapid Spin','Toxic']);
-  const nature=victreebel?'Hasty':'Timid',evs=victreebel?{atk:252,spe:252,spd:4}:{hp:252,spe:252,def:4};
+  const water=doubles&&pool.has('muddywater')?'Muddy Water':doubles?'Hydro Pump':'Surf';
+  const moves=victreebel?(doubles?['Giga Drain','Sludge Bomb','Strength Sap','Protect']:['Giga Drain','Sludge Bomb','Strength Sap','Sleep Powder']):(doubles?[water,'Sludge Bomb','Protect','Icy Wind']:[water,'Sludge Bomb','Rapid Spin','Toxic']);
+  const nature=victreebel?'Modest':'Timid',evs=victreebel?{hp:252,spa:252,spd:4}:{hp:252,spe:252,def:4};
   if(!install(moves,{nature,evs},'League V2 Poison Mega follow-up: reliable role-specific utility and avoid competing burn status'))throw Error('Illegal Poison Mega role preset: '+p.id+' '+format);
   s.ability=victreebel?'Chlorophyll':'Liquid Ooze';
-  s.ivs={hp:31,atk:victreebel||!doubles?31:0,def:31,spa:31,spd:31,spe:31};
-  return {...p,set:s,role:victreebel?'physical':'fastSupport',review:changes};
+  s.ivs={hp:31,atk:!victreebel&&!doubles?31:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:victreebel?'bulkySpecial':'fastSupport',review:changes};
  }
  // Mega Beedrill's historical random-battle pool can omit its defining pivot move.
  if(p.id==='beedrillmega'){

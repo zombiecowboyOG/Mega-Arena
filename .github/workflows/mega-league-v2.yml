@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Verify locked Poison Mega revisions and official/custom Mega mechanics
+      - name: Verify approved bulky special Victreebel and poison speed-control presets
         run: node --test src/poison-followup.test.js src/poison-metrics.test.js src/custom-abilities.test.js src/official-mega-reference.test.js
       - name: Run 100 Singles and 100 Doubles battles
         run: |
