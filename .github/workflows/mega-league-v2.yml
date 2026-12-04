@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        focus: [nidokingmega]
+        focus: [ninetalesmega]
     runs-on: ubuntu-latest
     env:
       MEGA_LEAGUE_FOCUS: ${{ matrix.focus }}
@@ -24,8 +24,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Verify approved Nidoqueen and Sandslash presets
-        run: node --test --test-name-pattern="Mega Nidoqueen|Mega Sandslash" src/builds.test.js
+      - name: Verify approved Nidoking preset
+        run: node --test --test-name-pattern="Mega Nidoking" src/builds.test.js
       - name: Run 100 Singles and 100 Doubles battles
         run: |
           node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
@@ -73,10 +73,10 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync} from 'node:fs';
-          const ids=['venusaurmega','charizardmegax','charizardmegay','blastoisemega','butterfreemega','beedrillmega','pidgeotmega','raticatemega','fearowmega','arbokmega','sandslashmega','nidoqueenmega','nidokingmega'];
+          const ids=['venusaurmega','charizardmegax','charizardmegay','blastoisemega','butterfreemega','beedrillmega','pidgeotmega','raticatemega','fearowmega','arbokmega','sandslashmega','nidoqueenmega','nidokingmega','ninetalesmega'];
           const reports=ids.map(id=>JSON.parse(readFileSync('reports/league-v2-'+id+(id==='beedrillmega'?'-role-v1-pivot-retest':id==='arbokmega'?'-role-v1-glare-retest':'-role-v1')+'.json','utf8')));
           const formats=['singles','doubles'].map(format=>({format,megas:reports.map(r=>{const f=r.results.find(x=>x.format===format);return {mega:r.focus,intendedRole:f.intendedRole,megaStats:f.megaStats,megaAbility:f.megaAbility,winRate:f.winRate,averageDamage:f.averageDamage,rolePerformance:f.rolePerformance,...(f.dreadPatternPerformance?{dreadPatternPerformance:f.dreadPatternPerformance}:{}),...(f.ironCurlPerformance?{ironCurlPerformance:f.ironCurlPerformance}:{}),...(f.friendGuardPerformance?{friendGuardPerformance:f.friendGuardPerformance}:{})};})}));
-          writeFileSync('reports/league-v2-role-v1-through-nidoking-comparison.json',JSON.stringify({benchmark:'league-v2',roleMetricsVersion:1,formats},null,2)+'\n');
+          writeFileSync('reports/league-v2-role-v1-through-ninetales-comparison.json',JSON.stringify({benchmark:'league-v2',roleMetricsVersion:1,formats},null,2)+'\n');
           JS
       - name: Save versioned reports
         run: |

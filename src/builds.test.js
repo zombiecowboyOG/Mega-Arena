@@ -205,3 +205,11 @@ test('Mega Nidoqueen retains Singles hazards and uses single-target Poison STAB 
  for(const move of doubles.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Nidoqueen')).has(idFor(move)),move);
  assert.equal(dex.species.get('Nidoqueen-Mega').abilities[0],'Friend Guard');
 });
+
+test('Mega Nidoking preserves both STAB types and avoids friendly damage in Doubles',()=>{
+ const singles=byId.get('nidokingmega'),doubles=doublesCatalog(Dex,dex,catalog).find(p=>p.id==='nidokingmega');
+ assert.deepEqual(singles.set.moves,['Earth Power','Sludge Wave','Ice Beam','Flamethrower']);
+ assert.deepEqual(doubles.set.moves,['Earth Power','Sludge Bomb','Ice Beam','Protect']);
+ for(const move of doubles.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Nidoking')).has(idFor(move)),move);
+ assert.equal(dex.species.get('Nidoking-Mega').abilities[0],'Sheer Force');
+});
