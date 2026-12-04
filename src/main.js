@@ -642,14 +642,18 @@ function filterRoster(){
 }
 function initRoster(){
  for(const m of releasedMegas(Dex,dex)){
-  const card=element('article');card.className='roster-card';card.dataset.mega=id(m.name);card.dataset.category=m.official?'official':'custom';card.dataset.search=id([m.name,displaySpecies(m.name),m.base,m.ability,m.stone,...m.types,m.num].join(' '));
+  const card=element('article');card.className='roster-card';card.dataset.mega=id(m.name);card.dataset.category=m.official?'official':'custom';card.dataset.search=id([m.name,displaySpecies(m.name),m.base,m.ability,m.stone,...m.types,...m.addedMoves,m.num].join(' '));
   const heading=element('div');heading.className='roster-heading';const title=element('div');const sub=element('small','#'+String(m.num).padStart(3,'0')+' · '+(m.official?'Official':'Custom'));sub.className='eyebrow';const h=element('h3',displaySpecies(m.name));title.append(sub,h,typeRow(m.types));heading.append(pokemonImage(m.name,'roster-sprite'),title);card.append(heading);
   const info=element('div');info.className='roster-summary';const ability=element('div');ability.append(element('small','Ability'),refButton('abilities',m.ability));const bst=element('div');bst.append(element('small','Base stat total'),element('strong',Object.values(m.stats).reduce((a,b)=>a+b,0)));info.append(ability,bst);card.append(info);
   const crests=element('div');crests.dataset.megaCrests=id(m.name);crests.append(crestList(id(m.name)));card.append(crests);
+  if(m.addedMoves.length){
+   const added=element('div');added.className='roster-added-moves';added.append(element('h4','Added Moves'));
+   const list=element('ul');for(const move of m.addedMoves){const li=element('li');li.append(refButton('moves',move));list.append(li);}added.append(list);card.append(added);
+  }
   const details=element('details');details.className='roster-details';details.append(element('summary','Stats & ability details'));
   const abilityText=element('p',dex.abilities.get(m.ability).desc||dex.abilities.get(m.ability).shortDesc||'');details.append(abilityText);
   details.append(element('p','Evolution: '+(m.stone||'Special requirement')));
-  if(m.addedMoves.length||m.removedMoves.length)details.append(element('p',[m.addedMoves.length?'Added: '+m.addedMoves.join(', '):'',m.removedMoves.length?'Removed: '+m.removedMoves.join(', '):''].filter(Boolean).join(' · ')));
+  if(m.removedMoves.length)details.append(element('p','Removed moves: '+m.removedMoves.join(', ')));
   for(const [k,v] of Object.entries(m.stats)){const row=element('div');row.className='stat';const bar=element('div');bar.className='bar';const fill=element('i');fill.style.width=Math.min(100,v/180*100)+'%';bar.append(fill);row.append(element('span',k.toUpperCase()),element('strong',v),bar);details.append(row)}
   details.append(element('small',m.source));card.append(details);
   const p=catalog.find(p=>p.id===id(m.name));
