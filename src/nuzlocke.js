@@ -8,15 +8,15 @@ export const regions=[
 export const getRegion=id=>regions.find(r=>r.id===id);
 // Each named Champion has equal odds; Trace's two game versions share one slot.
 export const championPools={
- kanto:[['blue'],['red'],['trace-p','trace-e']],
- johto:[['johto-lance']],
- hoenn:[['hoenn-steven'],['hoenn-wallace-champion']],
- sinnoh:[['sinnoh-cynthia']],
- unova:[['unova-alder'],['unova-iris']],
+ kanto:[['blue','blue-venusaur','blue-charizard','blue-rematch-blastoise','blue-rematch-venusaur','blue-rematch-charizard'],['red','red-gsc','red-lgpe'],['trace-p','trace-e']],
+ johto:[['johto-lance','johto-lance-first']],
+ hoenn:[['hoenn-steven','hoenn-steven-rematch'],['hoenn-wallace-champion']],
+ sinnoh:[['sinnoh-cynthia','sinnoh-cynthia-rematch','sinnoh-cynthia-final']],
+ unova:[['unova-alder'],['unova-iris','unova-iris-challenge']],
  kalos:[['kalos-diantha']],
- alola:[['alola-hau'],['alola-kukui']],
- galar:[['galar-leon']],
- paldea:[['paldea-geeta']]
+ alola:[['alola-hau','alola-hau-decidueye','alola-hau-incineroar'],['alola-kukui','alola-kukui-incineroar','alola-kukui-primarina']],
+ galar:[['galar-leon','galar-leon-cinderace','galar-leon-rillaboom']],
+ paldea:[['paldea-geeta','paldea-geeta-rematch']]
 };
 export function createRoute(region,rng=Math.random){
  const r=getRegion(region);if(!r)return [];
