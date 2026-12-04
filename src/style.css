@@ -102,3 +102,38 @@ progress{appearance:none;-webkit-appearance:none;width:100%;height:9px;border:0;
 }
 @media(max-width:355px){#roster{grid-template-columns:1fr}.draft-card .draft-sprite{width:55px;height:55px}.draft-card .draft-name{font-size:11px}.party-name{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Doubles: four independent field slots, each with its own HP panel. */
+.is-doubles .opponent,.is-doubles .player,.is-doubles .double-slot{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:46%;height:40%;left:auto;right:auto;gap:3px;min-width:0}
+.is-doubles .opponent,.is-doubles .double-foe{top:2%;bottom:auto}
+.is-doubles .player,.is-doubles .double-own{top:auto;bottom:17%;flex-direction:column-reverse}
+.is-doubles .opponent,.is-doubles .player{left:2%}
+.is-doubles .double-foe,.is-doubles .double-own{right:2%}
+.is-doubles .health,.arena-layout .is-doubles .health{width:96%;max-width:none;padding:6px 8px;font-size:12px;min-width:0}
+.is-doubles .health .reference-button{font-size:12px}
+.is-doubles .hp{height:5px;margin:4px 0 2px}
+.is-doubles .condition{font-size:10px}
+.is-doubles .platform,.arena-layout .is-doubles .platform{width:100%;height:90px;flex:1;min-height:0}
+.is-doubles .platform:before{width:70%;height:20px}
+.is-doubles .platform img,.arena-layout .is-doubles .platform img{height:100%;max-height:112px;width:100%;max-width:112px;object-fit:contain}
+.is-doubles #arena-message{min-height:60px}
+.double-summary{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0 12px}
+.double-summary>div{font-size:12px;line-height:1.4;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px;overflow-wrap:anywhere}
+#double-selection h3{font-size:15px;margin:12px 0 8px}
+#double-selection>label{display:block;margin:8px 0}
+#double-selection>button{margin:7px 6px 0 0}
+#double-selection>button:first-of-type{border-color:var(--accent)}
+.double-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+.double-options>button{font-size:13px;min-height:44px;overflow-wrap:anywhere}
+.double-options .move-option{min-width:0}
+.double-options .battle-move{min-width:0}
+@media(max-width:480px){
+ .arena-layout .arena.is-doubles{height:356px}
+ .arena-layout .is-doubles .opponent,.arena-layout .is-doubles .double-foe{top:2%;height:36%}
+ .arena-layout .is-doubles .player,.arena-layout .is-doubles .double-own{bottom:21%;height:36%}
+ .arena-layout .is-doubles .health{padding:5px;font-size:11px}
+ .is-doubles .health .reference-button{font-size:11px}
+ .arena-layout .is-doubles .platform img{max-height:78px;max-width:92px}
+ .double-summary>div{font-size:11px;padding:7px}
+ .double-options{gap:5px}
+}
