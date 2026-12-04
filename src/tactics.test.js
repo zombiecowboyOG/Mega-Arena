@@ -58,3 +58,16 @@ test('hard AI completes singles and doubles matches with the tactical scorer',{t
   finally{await players.omniscient.writeEnd();await Promise.allSettled(tasks);}
  }
 });
+
+test('redirection rescues a worthwhile setup that would be unsafe alone, without forcing unsafe pairs',()=>{
+ const setup={choice:'quiver dance',score:-85,setup:{move:'quiverdance',hp:1,boost:0,speedBoost:0,bestDamage:.48,immediateKO:false,speedGain:true}};
+ const attack={choice:'bug buzz',score:150,damage:.48,target:1};
+ const powder={choice:'rage powder',score:5,redirection:{eligible:true,residual:.1,redirectable:.8}};
+ const spore={choice:'spore',score:60,status:true,target:2};
+ const pick=(q,r)=>choosePair([q,attack],[r,spore],{rng:()=>0,foes:[{hp:1},{hp:1}],level:'normal'}).map(p=>p.choice);
+ assert.deepEqual(pick(setup,powder),['quiver dance','rage powder']);
+ assert.notEqual(pick(setup,{...powder,redirection:{eligible:false,residual:.9,redirectable:0}})[0],'quiver dance');
+ assert.notEqual(pick(setup,{...powder,redirection:{eligible:true,residual:.7,redirectable:.3}})[0],'quiver dance');
+ assert.notEqual(pick({...setup,setup:{...setup.setup,boost:3}},powder)[0],'quiver dance');
+ assert.notEqual(pick({...setup,setup:{...setup.setup,immediateKO:true}},powder)[0],'quiver dance');
+});
