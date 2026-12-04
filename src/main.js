@@ -15,7 +15,10 @@ import {alivePokemon,activePosition,availableSwitches,megaSuffix,requestedTarget
 import {ArenaAI} from './arena-ai.js';
 import {createPlayback} from './playback.js';
 import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {parseCondition,sideOf,speciesOf,spriteURL,createBattleLog,displaySpecies} from './protocol.js';
+import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,createBattleLog,displaySpecies} from './protocol.js';
+import {bundledSpriteData} from './bundled-sprite-data.generated.js';
+// Embedded PNGs avoid separate asset requests and stale/missing public paths.
+function spriteURL(species,back=false,options){const url=resolveSpriteURL(species,back,options);return bundledSpriteData[url]||url;}
 let battleStats=loadStats(localStorageSafe('mega.stats.v1')),statsStorageError=false;
 const $=x=>document.getElementById(x);const setStatus=s=>$('status').textContent=s;
 const arenaMessage=s=>{$('arena-message').textContent=s||' ';$('arena-message').classList.toggle('active-message',!!s);};
@@ -121,7 +124,7 @@ function describeSet(set,megaAbility){
 }
 function compactPokemon(p){const row=element('div');row.className='pokemon-heading';const title=element('div');title.append(refButton('species',p.label,displaySpecies(p.label)),typeRow(p.types));row.append(pokemonImage(p.label),title);return row}
 function renderDraftCard(p,onPick){
- const card=element('article');card.className='draft-card';const img=pokemonImage(p.base,'draft-sprite');
+ const card=element('article');card.className='draft-card';const img=pokemonImage(p.label,'draft-sprite');
  const title=refButton('species',p.label,displaySpecies(p.label));title.classList.add('draft-name');
  const details=element('details');details.className='draft-details';details.append(element('summary','View moveset'),describeSet(p.set));
  card.append(img,title,typeRow(p.types),button('Choose',onPick),details);return card;
@@ -275,7 +278,7 @@ function renderParties(){
   for(const [i,p] of partyTracker.state[side].entries()){
    const row=element('div');row.className='party-member'+(p.active?' party-active':'')+(p.status==='fnt'?' party-fainted':'');
    if(!p.revealed){row.classList.add('party-unknown');row.append(element('span','?'));row.title='Unrevealed Pokémon '+(i+1);list.append(row);continue;}
-   const img=element('img');img.src=spriteURL(p.species);img.alt='';img.onerror=()=>{img.hidden=true};
+   const img=pokemonImage(p.species,'party-sprite');
    const name=element('span',displaySpecies(p.species));name.className='party-name';
    const percent=p.max?Math.max(0,Math.min(100,Math.round(100*p.hp/p.max))):null;
    const h=element('div');h.className='party-hp'+(percent<25?' party-low':'');

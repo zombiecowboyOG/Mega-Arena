@@ -1,3 +1,5 @@
+import {PNG} from 'pngjs';
+import {zaSprites} from './za-sprites.js';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCondition,sideOf,speciesOf,spriteURL,humanLine,createBattleLog,displaySpecies} from './protocol.js';import {customMegas,makeMod,officialMegas,checkReleaseSet} from './roster.js';
 import {Dex} from '@pkmn/sim';
@@ -53,28 +55,25 @@ test('Mega Raichu X and Y use dedicated bundled Gen V artwork',()=>{
  assert.match(spriteURL('Raichu'),/gen5\/raichu\.png$/);
 });
 
-const bundledPairs=["staraptor-mega","scolipede-mega","scrafty-mega","eelektross-mega","pyroar-mega","malamar-mega","barbaracle-mega","dragalge-mega","falinks-mega"];
-const bundledBackOnly=["raichu-megax","raichu-megay","absol-megaz","garchomp-megaz","lucario-megaz","golisopod-mega","baxcalibur-mega"];
-const speciesKey=file=>file.replace(/-mega([xyz])$/,'-mega-$1');
+
 function checkPNG(file){
  const data=readFileSync(new URL('../public/sprites/'+file+'.png',import.meta.url));
- assert.equal(data.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ const png=PNG.sync.read(data);
+ assert.equal(png.width,96,file);assert.equal(png.height,96,file);
+ let opaque=0,transparent=0;
+ for(let i=3;i<png.data.length;i+=4){if(png.data[i])opaque++;else transparent++}
+ assert.ok(opaque>0&&transparent>0,file+' must be a visible transparent battle sprite');
  return data;
 }
-test('Z-A Megas have dedicated bundled front and rear PNGs',()=>{
- for(const file of bundledPairs){
-  const species=speciesKey(file);
-  assert.equal(spriteURL(species),'./sprites/'+file+'.png');
-  assert.equal(spriteURL(species,true),'./sprites/'+file+'-back.png');
-  assert.notDeepEqual(checkPNG(file),checkPNG(file+'-back'));
-  assert.equal(spriteURL(species,true,{fallback:true}),'https://play.pokemonshowdown.com/sprites/gen5-back/'+file+'.png');
+test('every released Z-A Mega resolves to a valid local front and rear PNG',()=>{
+ assert.equal(zaSprites.length,44);
+ for(const {key} of zaSprites){
+  for(const species of [key.replace(/-mega([xyz])$/,'-mega-$1'),key.replace(/-/g,'')]){
+   assert.equal(spriteURL(species),'./sprites/'+key+'.png');
+   assert.equal(spriteURL(species,true),'./sprites/'+key+'-back.png');
+  }
+  assert.notDeepEqual(checkPNG(key),checkPNG(key+'-back'),key);
  }
-});
-test('Z-A rear-only replacements retain existing front sources',()=>{
- for(const file of bundledBackOnly){
-  const species=speciesKey(file);
-  assert.equal(spriteURL(species,true),'./sprites/'+file+'-back.png');
-  checkPNG(file+'-back');
-  assert.equal(spriteURL(species),file.startsWith('raichu-')?'./sprites/'+file+'.png':'https://play.pokemonshowdown.com/sprites/gen5/'+file+'.png');
- }
+ assert.equal(spriteURL('Meowstic-Male-Mega'),'./sprites/meowstic-m-mega.png');
+ assert.equal(spriteURL('Meowstic-Female-Mega',true),'./sprites/meowstic-f-mega-back.png');
 });

@@ -2,24 +2,17 @@ export function parseCondition(c=''){const [value,status='']=c.split(' ');const 
 export function sideOf(s=''){return s.slice(0,2)}
 export function speciesOf(s=''){return s.split(',')[0]}
 import {customMegas} from './roster.js';
+import {zaSpriteKeys} from './za-sprites.js';
 const customSpriteBases=new Map(customMegas.map(m=>[m.name.toLowerCase(),m.base.toLowerCase()]));
-// Bundled Gen V-style Z-A artwork (DoveKyle / MyMarshlands, via PokéAPI).
-// RetroNC's previously bundled Raichu fronts are retained.
-const bundledMegaFronts=new Set(["butterfree-mega","staraptor-mega","scolipede-mega","scrafty-mega","eelektross-mega","pyroar-mega","malamar-mega","barbaracle-mega","dragalge-mega","falinks-mega"]);
-const bundledMegaBacks=new Set(["butterfree-mega","staraptor-mega","scolipede-mega","scrafty-mega","eelektross-mega","pyroar-mega","malamar-mega","barbaracle-mega","dragalge-mega","falinks-mega","raichu-megax","raichu-megay","absol-megaz","garchomp-megaz","lucario-megaz","golisopod-mega","baxcalibur-mega"]);
-// Approved custom artwork, or front-only artwork when no rear view is supplied.
-const customSpriteURLs=new Map([
- ['raichu-mega-x','./sprites/raichu-megax.png'],
- ['raichu-mega-y','./sprites/raichu-megay.png']
-]);
+// All credited released Z-A forms use a locally bundled front and back.
 export function spriteURL(species,back=false,{fallback=false}={}){
- const key=speciesOf(species).toLowerCase().replace(/[^a-z0-9-]/g,'');
- const fileKey=key.replace(/-mega-([xyz])$/,'-mega$1');
- if(!fallback){
-  if(back&&bundledMegaBacks.has(fileKey))return './sprites/'+fileKey+'-back.png';
-  if(!back&&bundledMegaFronts.has(fileKey))return './sprites/'+fileKey+'.png';
-  if(customSpriteURLs.has(key))return customSpriteURLs.get(key);
- }
+ const raw=speciesOf(species).toLowerCase().trim();
+ const key=raw.replace(/[^a-z0-9-]/g,'');
+ const normalized=raw.replace(/[^a-z0-9]/g,'');
+ // Accept both simulator names and normalized IDs.
+ const aliases={meowsticmalemega:'meowstic-m-mega',meowsticfemalemega:'meowstic-f-mega',meowsticmega:'meowstic-m-mega',floetteeternalmega:'floette-mega',tatsugirimega:'tatsugiri-curly-mega'};
+ const bundled=normalized==='butterfreemega'?'butterfree-mega':zaSpriteKeys.get(normalized)||aliases[normalized];
+ if(!fallback&&bundled)return './sprites/'+bundled+(back?'-back':'')+'.png';
  // Showdown uses megax/megay/megaz (without a second hyphen) for named Mega variants.
  const custom=(customSpriteBases.get(key)||key).replace(/-mega-([xyz])$/,'-mega$1');
  return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+'/'+custom+'.png';
