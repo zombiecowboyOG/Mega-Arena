@@ -5,6 +5,7 @@ import doubles9 from './randbats-doubles.js';
 import gen8 from './randbats-gen8.js';
 import gen7 from './randbats-gen7.js';
 import {id,isOtherGimmickItem,isMegaEquivalentItem,isOtherGimmickMove} from './roster.js';
+import {doublesRoleBonus} from './doubles-role-score.js';
 const sources=[[9,gen9],[8,gen8],[7,gen7]];
 const sleep=new Set(['spore','sleeppowder','hypnosis','sing','lovelykiss','darkvoid','yawn','grasswhistle']);
 const physicalSetup=new Set(['swordsdance','dragondance','bulkup','coil','bellydrum','howl','shiftgear','victorydance','curse']);
@@ -118,7 +119,7 @@ function roleFor(form,role,ms,ability){
  }
  return category==='Physical'?(bulky?'bulkyPhysical':'physical'):(bulky?'bulkySpecial':'special');
 }
-export function randbatsBuild(dex,base,form,pool,{stone='',mega=false,preferred=[],doubles=false}={}){
+export function randbatsBuild(dex,base,form,pool,{stone='',mega=false,preferred=[],doubles=false,roleAware=false}={}){
  const available=abilityNames(base),preferredIds=new Set(preferred.map(id));
  const legal=name=>{const m=dex.moves.get(name);return m.exists&&pool.has(hpId(name))&&!isOtherGimmickMove(m)&&(!m.isNonstandard||['Past','Unobtainable'].includes(m.isNonstandard))&&!forbidden.has(m.id);};
  for(const source of sourceRows(base,form,mega,doubles)){
@@ -147,7 +148,8 @@ export function randbatsBuild(dex,base,form,pool,{stone='',mega=false,preferred=
      if(mega&&form.requiredMove&&!ms.some(m=>id(m.name)===id(form.requiredMove)))return;
      if(!coherentMoves(dex,ms,effective,item,form.types))return;
      const value=score(ms,form,role,effective,item,preferredIds)+(doubles?ms.reduce((sum,m)=>sum+(['protect','detect','fakeout','followme','ragepowder','tailwind','helpinghand','wideguard','trickroom','icywind','electroweb','snarl'].includes(m.id)?12:0)+(['allAdjacentFoes','allAdjacent'].includes(m.target)&&attack(m)?5:0),0):0);
-     if(!best||value>best.value)best={value,moves:ms.map(m=>m.name),ability:preAbility,item,role:roleFor(form,role,ms,effective),source:source.source,sourceRole:role,adapted:source.adapted};
+     const reviewed=value+(doubles&&roleAware?doublesRoleBonus(ms,form,role,effective,item):0);
+     if(!best||reviewed>best.value)best={value:reviewed,moves:ms.map(m=>m.name),ability:preAbility,item,role:roleFor(form,role,ms,effective),source:source.source,sourceRole:role,adapted:source.adapted};
     });
    }
   }

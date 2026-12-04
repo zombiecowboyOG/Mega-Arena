@@ -1,0 +1,26 @@
+name: Doubles roster role audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/doubles-role-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Audit every playable Doubles set
+        env:
+          DOUBLES_AUDIT_OUTPUT: '1'
+        run: node --test src/doubles-role-review.test.js src/doubles.test.js src/builds.test.js src/sample-set-audit.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doubles-role-review
+          path: reports/doubles-role-review.json
