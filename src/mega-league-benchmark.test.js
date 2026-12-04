@@ -1,0 +1,44 @@
+// One Mega at a time, 100 six-member battles in each format.
+// The fixed opponent panel is drawn reproducibly from the complete released
+// roster; all focus Megas face the same panel, including valid mirror matches.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {Dex} from '@pkmn/sim';
+import {customMegas,id,makeMod} from './roster.js';
+import {buildCatalog,doublesCatalog} from './builds.js';
+import {complementaryTeam} from './team-modes.js';
+import {simulateBattle,summarize} from './playtest.js';
+import {requireValidTeam} from './validation.js';
+const focusId=process.env.MEGA_LEAGUE_FOCUS||'venusaurmega';
+const reportPath=new URL('../reports/league-v1-'+focusId+'.json',import.meta.url);
+function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};}
+function shuffled(xs,random){const out=[...xs];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
+test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{timeout:300000,skip:!process.env.MEGA_LEAGUE_FOCUS&&existsSync(reportPath)},async()=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex)),singles=buildCatalog(Dex,dex),custom=new Set(customMegas.map(m=>id(m.name)));
+ const megas=singles.filter(p=>p.mega);
+ const focus=megas.find(p=>p.id===focusId);assert.ok(focus,'Unknown released Mega');
+ const panel=[...shuffled(megas.filter(p=>!custom.has(p.id)),rng(867701)).slice(0,15),...shuffled(megas.filter(p=>custom.has(p.id)),rng(867702)).slice(0,5)].map(p=>p.id);
+ assert.equal(panel.length,20);
+ console.log('LEAGUE_PANEL '+JSON.stringify({focus:focusId,roster:megas.length,panel,method:'15 official and 5 custom opponents; 5 battles per opponent; fixed seeds; Hard vs Hard; six-member complementary teams'}));
+ for(const [format,builds] of [['singles',singles],['doubles',doublesCatalog(Dex,dex,singles)]]){
+  const p=builds.find(p=>p.id===focusId),offset=format==='doubles'?100000:0;
+  const make=(key,seed)=>requireValidTeam(Dex,dex,complementaryTeam(dex,builds,key,6,rng(seed+offset),format));
+  const focusTeams=Array.from({length:10},(_,i)=>make(focusId,714339+i*193));
+  const opponents=panel.map((key,i)=>make(key,418927+i*293));
+  const rows=[],errors=[];
+  for(let i=0;i<100;i++){
+   const index=i%panel.length,round=Math.floor(i/panel.length),lineup=(index+round*3)%focusTeams.length,one=focusTeams[lineup],two=opponents[index],random=rng(527193+offset+i*1109);
+   const seed=Array.from({length:4},()=>Math.floor(random()*65536));
+   try{
+    const result=await simulateBattle(dex,one,two,p,{difficulty:'hard',format,turnLimit:150,seed,rng1:rng(76129+i*79+offset),rng2:rng(82771+i*97+offset)});
+    rows.push({...result,scenario:i,opponent:panel[index],lineup,seed});
+   }catch(e){errors.push({scenario:i,opponent:panel[index],message:String(e.message||e)});}
+  }
+  const matchups=panel.map(key=>({mega:key,...summarize(rows.filter(r=>r.opponent===key))}));
+  const result={focus:focusId,format,difficulty:'hard',requested:100,set:p.set,...summarize(rows),errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),rows};
+  console.log('LEAGUE_RESULT '+JSON.stringify(result));
+  assert.equal(rows.length+errors.length,100);
+  assert.equal(errors.length,0,'Benchmark simulator errors');
+ }
+});
