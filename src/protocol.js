@@ -10,6 +10,7 @@ const customBattleSpriteKeys = new Map([
  ['butterfreemega', 'butterfree-mega'],
  ['raticatemega', 'raticate-mega'],
  ['fearowmega', 'fearow-mega'],
+ ['arbokmega', 'arbok-mega'],
 ]);
 const bundledShinyKeys = new Set(['butterfree-mega', 'fearow-mega', 'raticate-mega']);
 export function spriteURL(species,back=false,{fallback=false,shiny=false}={}){
