@@ -18,3 +18,11 @@ test('Vileplume keeps Strength Sap in Doubles and its original Singles build',()
  assert.deepEqual(s.find(p=>p.id==='vileplumemega').set.moves,['Giga Drain','Sludge Bomb','Strength Sap','Growth']);
  assert.deepEqual(d.find(p=>p.id==='vileplumemega').set.moves,['Giga Drain','Sludge Bomb','Strength Sap','Protect']);
 });
+
+test('Parasect retains its original Singles set and approved defensive Doubles spread',()=>{
+ const s=buildCatalog(Dex,dex).find(p=>p.id==='parasectmega');
+ const d=doublesCatalog(Dex,dex,[s])[0];
+ assert.equal(s.set.nature,'Brave');assert.deepEqual(s.set.evs,{hp:252,atk:252,spd:4});
+ assert.equal(d.set.nature,'Sassy');assert.deepEqual(d.set.evs,{hp:252,atk:4,spd:252});assert.equal(d.set.ivs.spe,0);
+ assert.deepEqual(d.set.moves,['Spore','Poltergeist','Strength Sap','Protect']);
+});
