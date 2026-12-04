@@ -29,11 +29,11 @@ export function createMetrics(focus,dex,side='p1'){
  }
  return {tracked,event};
 }
-export async function simulateBattle(dex,team1,team2,focus,{difficulty='normal',turnLimit=150,signal,format='singles',onEvent=()=>{}}={}){
+export async function simulateBattle(dex,team1,team2,focus,{difficulty='normal',turnLimit=150,signal,format='singles',onEvent=()=>{},seed,rng1=Math.random,rng2=Math.random}={}){
  if(!['singles','doubles'].includes(format))throw Error('Invalid playtest format.');
  if(format==='doubles'&&(team1.length<2||team2.length<2))throw Error('Doubles requires at least two Pokémon per team.');
  const battle=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battle);
- const ai1=new ArenaAI(streams.p1,dex,battle,{difficulty}),ai2=new ArenaAI(streams.p2,dex,battle,{difficulty});
+ const ai1=new ArenaAI(streams.p1,dex,battle,{difficulty,rng:rng1}),ai2=new ArenaAI(streams.p2,dex,battle,{difficulty,rng:rng2});
  const metrics=createMetrics(focus,dex);let outcome='incomplete',failure=null;
  let rejectFailure;const failed=new Promise((_,reject)=>{rejectFailure=reject});
  const opponent=ai2.start().catch(e=>{failure=e;rejectFailure(e)});
@@ -51,7 +51,7 @@ export async function simulateBattle(dex,team1,team2,focus,{difficulty='normal',
   }
  })();
  try{
-  await streams.omniscient.write('>start '+JSON.stringify({formatid:format==='doubles'?'gen9megaarenadoubles':'gen9megaarena'})+'\n>player p1 '+JSON.stringify({name:'Test Mega',team:Teams.pack(team1)})+'\n>player p2 '+JSON.stringify({name:'Opponent',team:Teams.pack(team2)}));
+  await streams.omniscient.write('>start '+JSON.stringify({formatid:format==='doubles'?'gen9megaarenadoubles':'gen9megaarena',...(seed?{seed}:{})})+'\n>player p1 '+JSON.stringify({name:'Test Mega',team:Teams.pack(team1)})+'\n>player p2 '+JSON.stringify({name:'Opponent',team:Teams.pack(team2)}));
   await Promise.race([reader,failed]);
   if(failure)throw failure;
  }finally{await streams.omniscient.writeEnd();await Promise.allSettled([reader,opponent]);}
