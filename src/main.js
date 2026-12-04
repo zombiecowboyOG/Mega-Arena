@@ -3,6 +3,8 @@ import {customMegas,makeMod,id,releasedMegas,checkReleaseSet,canonicalForm} from
 import {trainers,getTrainer,trainerMegaOptions,trainerAceMega,makeTrainerTeam} from './trainers.js';
 import {createPartyTracker} from './party.js';
 import {createFieldTracker} from './field.js';
+import {createEffectTracker,activeEffects} from './effects.js';
+const effects=createEffectTracker();
 import {validateTeam,requireValidTeam} from './validation.js';
 import {runPlaytest} from './playtest.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
@@ -178,11 +180,49 @@ function renderParties(){
   }
  }
 }
-function paint(side){const a=active[side],box=$(side+'health'),img=$(side+'sprite');if(!a){box.textContent=side.startsWith('p1')?'Your Pokémon':'Opponent';img.hidden=true;return}box.replaceChildren();const name=document.createElement('div');name.append(refButton('species',a.species,displaySpecies(a.species)));const h=document.createElement('div');h.className='hp'+(a.hp/a.max<.25?' low':'');const fill=document.createElement('i');fill.style.width=Math.max(0,Math.min(100,100*a.hp/a.max))+'%';h.append(fill);const condition=document.createElement('div');condition.className='condition';condition.textContent=(side.startsWith('p1')?a.hp+' / '+a.max:Math.round(100*a.hp/a.max)+'%')+(a.status?' · '+a.status:'');box.append(name,h,condition);img.hidden=a.hp===0;const url=spriteURL(a.species,side.startsWith('p1'));if(img.getAttribute('src')!==url){img.onerror=()=>{img.hidden=true};img.src=url;img.alt=a.species+' (static sprite)'}}
+function effectChip(e){
+ const chip=element('span',e.label+(e.layers>1?' ×'+e.layers:''));
+ chip.className='effect-chip effect-'+(e.kind|| (e.hazard?'hazard':'field'));
+ chip.title=e.title||e.label+(e.layers?' · '+e.layers+'/'+e.cap+' layers':'');
+ return chip;
+}
+function renderEffects(){
+ const state=effects.state,box=$('battle-effects');box.hidden=false;
+ $('effect-turn').textContent=state.turn?'Turn '+state.turn:'Battle preview';
+ const global=$('effect-global');global.replaceChildren();
+ if(state.weather)global.append(effectChip({...state.weather,kind:'weather'}));
+ for(const e of Object.values(state.fields))global.append(effectChip(e));
+ if(!global.childElementCount)global.append(element('span','No weather or field effects'));
+ for(const side of ['p1','p2']){
+  const list=$('effects-'+side);list.replaceChildren();
+  $('effects-'+side+'-title').textContent=$('party-'+side+'-title').textContent+' field';
+  for(const e of Object.values(state.sides[side]))list.append(effectChip(e));
+  if(!list.childElementCount)list.append(element('span','Clear'));
+ }
+ const list=$('active-effects');list.replaceChildren();
+ for(const key of ['p2','p2b','p1','p1b']){
+  if(key.endsWith('b')&&!session?.doubles&&!$('battle-arena').classList.contains('is-doubles'))continue;
+  const p=state.positions[key],fieldMon=active[key];if(!p||p.fainted||fieldMon?.status==='fnt')continue;
+  const chips=activeEffects(state,key);
+  const row=element('div');row.className='active-effect-row';
+  const title=element('strong',(key.startsWith('p1')?'Side 1':'Side 2')+( $('battle-arena').classList.contains('is-doubles')?(key.endsWith('b')?' · B':' · A'):'')+' · '+displaySpecies(fieldMon?.species||p.species));
+  const tags=element('div');tags.className='effect-chips';
+  for(const e of chips)tags.append(effectChip(e));
+  if(!chips.length)tags.append(element('span','No stat changes or temporary effects'));
+  row.append(title,tags);list.append(row);
+ }
+ if(!list.childElementCount)list.append(element('p','Active Pokémon effects appear once leads enter.'));
+}
+function paint(side){const a=active[side],box=$(side+'health'),img=$(side+'sprite');if(!a){box.textContent=side.startsWith('p1')?'Your Pokémon':'Opponent';img.hidden=true;return}box.replaceChildren();const name=document.createElement('div');name.append(refButton('species',a.species,displaySpecies(a.species)));const h=document.createElement('div');h.className='hp'+(a.hp/a.max<.25?' low':'');const fill=document.createElement('i');fill.style.width=Math.max(0,Math.min(100,100*a.hp/a.max))+'%';h.append(fill);const condition=document.createElement('div');condition.className='condition';condition.textContent=(side.startsWith('p1')?a.hp+' / '+a.max:Math.round(100*a.hp/a.max)+'%')+(a.status?' · '+a.status:'');box.append(name,h,condition);
+ const changes=activeEffects(effects.state,side).filter(e=>e.kind==='up'||e.kind==='down');
+ if(changes.length){const boosts=element('div');boosts.className='health-boosts';for(const e of changes)boosts.append(effectChip(e));box.append(boosts);}
+ img.hidden=a.hp===0;const url=spriteURL(a.species,side.startsWith('p1'));if(img.getAttribute('src')!==url){img.onerror=()=>{img.hidden=true};img.src=url;img.alt=a.species+' (static sprite)'}}
 function event(line){
  if(session?.challenge){const next=recordFaint(challengeProgress,line);if(next!==challengeProgress){challengeProgress=next;persistChallenge();renderFaintStatus();}}
  if(partyTracker?.event(line))renderParties();
- for(const key of field.event(line))paint(key);
+ const changed=field.event(line),effectChanged=effects.event(line);
+ for(const key of effectChanged?Object.keys(active):changed)paint(key);
+ if(effectChanged||changed.length)renderEffects();
  const message=battleLog.format(line);log(message);return message;
 }
 function clearActions(text){$('double-selection').hidden=true;$('double-selection').replaceChildren();$('prompt').textContent=text;$('actions').replaceChildren();$('mega').replaceChildren();$('switches').replaceChildren()}
@@ -350,7 +390,7 @@ async function start(challenge=false){
   const label1=challenge?'Locked draft team':sourceName(key1,watch?'Computer 1':'Your team'),label2=sourceName(key2,watch?'Computer 2':'Random computer');
   $('matchup').textContent=label1+' vs '+label2+(doubles?' · Doubles':' · Singles');$('matchup').hidden=false;
   const token=++serial;partyTracker=createPartyTracker(dex,side1,side2,watch);$('party-p1-title').textContent=label1;$('party-p2-title').textContent=label2;renderParties();$('log').replaceChildren();battleLog=createBattleLog({dex,names:{p1:name1,p2:name2},spectator:watch});
-  field.reset();for(const key of Object.keys(active))paint(key);$('battle-arena').classList.toggle('is-doubles',doubles);for(const el of document.querySelectorAll('.double-slot'))el.hidden=!doubles;
+  field.reset();effects.reset();for(const key of Object.keys(active))paint(key);$('battle-arena').classList.toggle('is-doubles',doubles);for(const el of document.querySelectorAll('.double-slot'))el.hidden=!doubles;renderEffects();
   const battleStream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battleStream);
   session={streams,challenge,doubles};if(challenge)saveChallenge(enterBattle(challengeProgress));else renderChallenge();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
   clearActions(watch?'Watching AI battle…':'Preparing battle…');setStatus('Battle in progress');$('matchup').scrollIntoView({block:'start',behavior:'instant'});
