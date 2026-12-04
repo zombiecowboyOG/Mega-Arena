@@ -53,12 +53,14 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
   if(process.env.MEGA_LEAGUE_FORMAT&&process.env.MEGA_LEAGUE_FORMAT!==format)continue;
   const original=builds.find(p=>p.id===focusId),offset=format==='doubles'?100000:0;
   const roomTrial=focusId==='poliwrathmega'&&format==='doubles'?process.env.MEGA_LEAGUE_POLIWRATH_VARIANT:null;
+  const parasite=focusId==='parasectmega'&&format==='doubles'?process.env.MEGA_LEAGUE_PARASECT_VARIANT:null;
+  if(parasite)assert.ok(['control','trick-room'].includes(parasite));
   const defensiveParasect=focusId==='parasectmega'&&format==='doubles'&&process.env.MEGA_LEAGUE_PARASECT_DEFENSIVE==='1';
   const setupVenomoth=focusId==='venomothmega'&&format==='doubles'&&process.env.MEGA_LEAGUE_VENOMOTH_SETUP==='1';
   const butterfly=focusId==='butterfreemega'&&format==='doubles'?process.env.MEGA_LEAGUE_BUTTERFREE_VARIANT:null;
   if(butterfly)assert.ok(['control','offensive','support','paired-lead'].includes(butterfly));
-  const p=butterfly?{...original,set:{...original.set,moves:['control','paired-lead'].includes(butterfly)?['Quiver Dance','Bug Buzz','Psychic','Protect']:butterfly==='offensive'?['Sleep Powder','Bug Buzz','Psychic','Protect']:['Sleep Powder','Bug Buzz','Tailwind','Protect'],evs:butterfly==='support'?{hp:252,spe:252,spd:4}:{spa:252,spe:252,spd:4}}}:setupVenomoth?{...original,set:{...original.set,moves:['Protect','Sleep Powder','Bug Buzz','Quiver Dance']}}:defensiveParasect?{...original,set:{...original.set,nature:'Sassy',evs:{hp:252,atk:4,spd:252},ivs:{...original.set.ivs,spe:0}}}:original;
-  if(defensiveParasect||setupVenomoth||butterfly)requireValidTeam(Dex,dex,[p.set]);
+  const p=parasite?{...original,set:{...original.set,nature:'Sassy',evs:{hp:252,atk:4,spd:252},ivs:{...original.set.ivs,spe:0},moves:['Spore','Poltergeist','Strength Sap','Protect']}}:butterfly?{...original,set:{...original.set,moves:['control','paired-lead'].includes(butterfly)?['Quiver Dance','Bug Buzz','Psychic','Protect']:butterfly==='offensive'?['Sleep Powder','Bug Buzz','Psychic','Protect']:['Sleep Powder','Bug Buzz','Tailwind','Protect'],evs:butterfly==='support'?{hp:252,spe:252,spd:4}:{spa:252,spe:252,spd:4}}}:setupVenomoth?{...original,set:{...original.set,moves:['Protect','Sleep Powder','Bug Buzz','Quiver Dance']}}:defensiveParasect?{...original,set:{...original.set,nature:'Sassy',evs:{hp:252,atk:4,spd:252},ivs:{...original.set.ivs,spe:0}}}:original;
+  if(defensiveParasect||setupVenomoth||butterfly||parasite)requireValidTeam(Dex,dex,[p.set]);
   const make=(key,seed)=>requireValidTeam(Dex,dex,complementaryTeam(dex,builds,key,6,rng(seed+offset),format));
   let focusTeams=Array.from({length:10},(_,i)=>make(focusId,714339+i*193));
   let opponents=panel.map((key,i)=>make(key,418927+i*293));
@@ -91,12 +93,17 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
    if(setupVenomoth)assert.ok(focusTeams.every(team=>team[0].moves.join('|')==='Protect|Sleep Powder|Bug Buzz|Quiver Dance'));
    if(variant){assert.deepEqual(focusTeams,baseline.focusTeamSets);assert.deepEqual(p.set,baseline.set);assert.equal(p.megaAbility,variant);assert.deepEqual(dex.species.get(p.label).baseStats,baseline.megaStats);}
   }
-  const reference=variant||roomTrial||butterfly?JSON.parse(readFileSync(baselinePath,'utf8')).results.find(r=>r.format===format):null;
+  const reference=variant||roomTrial||butterfly||parasite?JSON.parse(readFileSync(baselinePath,'utf8')).results.find(r=>r.format===format):null;
   if(roomTrial){
    assert.ok(['revised','trick-room'].includes(roomTrial));assert.deepEqual(opponents,reference.opponentTeamSets);
    assert.deepEqual(focusTeams.map(team=>team.slice(1)),reference.focusTeamSets.map(team=>team.slice(1)));
    assert.ok(focusTeams.every(team=>team[0].moves.join('|')==='Drain Punch|Liquidation|Protect|Encore'));
    if(roomTrial==='trick-room')focusTeams=focusTeams.map(team=>requireValidTeam(Dex,dex,trickRoomPair(team)));
+  }
+  if(parasite){
+   assert.deepEqual(opponents,reference.opponentTeamSets);
+   assert.deepEqual(focusTeams,reference.focusTeamSets);
+   if(parasite==='trick-room')focusTeams=focusTeams.map(team=>requireValidTeam(Dex,dex,trickRoomPair(team)));
   }
   if(butterfly==='paired-lead'){
    assert.deepEqual(opponents,reference.opponentTeamSets);
@@ -125,10 +132,10 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
     const stakeout=focusId==='dugtriomega'?createStakeoutMetrics(dex):null;
     const opening=['persianmega','golduckmega'].includes(focusId)?createOpeningMetrics(dex,focusId):null;
     const bruiser=['arcaninemega','poliwrathmega'].includes(focusId)?createBruiserMetrics(dex,focusId):null;
-    const room=roomTrial?createRoomMetrics(dex):null;
+    const room=roomTrial||parasite?createRoomMetrics(dex,'p1',focusId):null;
     const poison=['victreebelmega','tentacruelmega'].includes(focusId)?createPoisonMetrics(dex,focusId):null;
     const focusSpecies=id(p.set.species),focusForm=id(p.label);
-    const result=await simulateBattle(dex,one,two,p,{difficulty:'hard',format,turnLimit:150,seed,rng1:rng(76129+i*79+offset),rng2:rng(82771+i*97+offset),previewLeads1:roomTrial==='trick-room'||butterfly==='paired-lead'?[1,2]:null,onEvent:line=>{
+    const result=await simulateBattle(dex,one,two,p,{difficulty:'hard',format,turnLimit:150,seed,rng1:rng(76129+i*79+offset),rng2:rng(82771+i*97+offset),previewLeads1:roomTrial==='trick-room'||butterfly==='paired-lead'||parasite==='trick-room'?[1,2]:null,onEvent:line=>{
      dread?.event(line);iron?.event(line);guard?.event(line);fluffy?.event(line);triage?.event(line);deadHost?.event(line);tintedLens?.event(line);stakeout?.event(line);opening?.event(line);bruiser?.event(line);room?.event(line);poison?.event(line);
      const [,kind,actor,details]=line.split('|');
      if(butterfly){
@@ -149,7 +156,7 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
    }catch(e){errors.push({scenario:i,opponent:panel[index],message:String(e.message||e)});}
   }
   const matchups=panel.map(key=>({mega:key,...summarize(rows.filter(r=>r.opponent===key))}));
-  const result={focus:focusId,format,difficulty:'hard',requested:100,set:roomTrial==='trick-room'?focusTeams[0][0]:p.set,megaStats:dex.species.get(p.label).baseStats,megaAbility:p.megaAbility,intendedRole:intendedRole(focusId,format),...summarize(rows),...(focusId==='arbokmega'?{dreadPatternPerformance:summarizeDreadPattern(rows)}:{}),...(focusId==='sandslashmega'?{ironCurlPerformance:summarizeIronCurl(rows)}:{}),...(focusId==='nidoqueenmega'?{friendGuardPerformance:summarizeFriendGuard(rows)}:{}),...(focusId==='wigglytuffmega'?{fluffyPerformance:summarizeFluffy(rows)}:{}),...(focusId==='vileplumemega'?{triagePerformance:summarizeTriage(rows)}:{}),...(focusId==='parasectmega'?{deadHostPerformance:summarizeDeadHost(rows)}:{}),...(focusId==='venomothmega'?{tintedLensPerformance:summarizeTintedLens(rows)}:{}),...(focusId==='dugtriomega'?{stakeoutPerformance:summarizeStakeout(rows),...(variant?{comparisonNote:'Experimental ability applies to both Dugtrio-Mega forms in mirrors; non-mirror subset is the isolated comparison.'}:{})}:{}),...(['persianmega','golduckmega'].includes(focusId)?{openingPerformance:summarizeOpening(rows)}:{}),...(['arcaninemega','poliwrathmega'].includes(focusId)?{bruiserPerformance:summarizeBruiser(rows)}:{}),...(roomTrial?{roomTrial,roomPerformance:summarizeRoom(rows)}:{}),...(['victreebelmega','tentacruelmega'].includes(focusId)?{poisonPerformance:summarizePoison(rows)}:{}),...(butterfly?{butterflyVariant:butterfly,butterflyPerformance:Object.fromEntries(Object.keys(rows[0]?.butterflyMoves||{}).map(k=>[k,rows.reduce((sum,r)=>sum+(r.butterflyMoves?.[k]||0),0)]))}:{}),focusLed:rows.filter(r=>r.focusLed).length,participated:rows.filter(r=>r.participated).length,errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),focusTeamSets:focusTeams,opponentTeamSets:opponents,rows};
+  const result={focus:focusId,format,difficulty:'hard',requested:100,set:roomTrial==='trick-room'?focusTeams[0][0]:p.set,megaStats:dex.species.get(p.label).baseStats,megaAbility:p.megaAbility,intendedRole:intendedRole(focusId,format),...summarize(rows),...(focusId==='arbokmega'?{dreadPatternPerformance:summarizeDreadPattern(rows)}:{}),...(focusId==='sandslashmega'?{ironCurlPerformance:summarizeIronCurl(rows)}:{}),...(focusId==='nidoqueenmega'?{friendGuardPerformance:summarizeFriendGuard(rows)}:{}),...(focusId==='wigglytuffmega'?{fluffyPerformance:summarizeFluffy(rows)}:{}),...(focusId==='vileplumemega'?{triagePerformance:summarizeTriage(rows)}:{}),...(focusId==='parasectmega'?{deadHostPerformance:summarizeDeadHost(rows)}:{}),...(focusId==='venomothmega'?{tintedLensPerformance:summarizeTintedLens(rows)}:{}),...(focusId==='dugtriomega'?{stakeoutPerformance:summarizeStakeout(rows),...(variant?{comparisonNote:'Experimental ability applies to both Dugtrio-Mega forms in mirrors; non-mirror subset is the isolated comparison.'}:{})}:{}),...(['persianmega','golduckmega'].includes(focusId)?{openingPerformance:summarizeOpening(rows)}:{}),...(['arcaninemega','poliwrathmega'].includes(focusId)?{bruiserPerformance:summarizeBruiser(rows)}:{}),...(roomTrial||parasite?{roomTrial:roomTrial||parasite,roomPerformance:summarizeRoom(rows)}:{}),...(['victreebelmega','tentacruelmega'].includes(focusId)?{poisonPerformance:summarizePoison(rows)}:{}),...(butterfly?{butterflyVariant:butterfly,butterflyPerformance:Object.fromEntries(Object.keys(rows[0]?.butterflyMoves||{}).map(k=>[k,rows.reduce((sum,r)=>sum+(r.butterflyMoves?.[k]||0),0)]))}:{}),focusLed:rows.filter(r=>r.focusLed).length,participated:rows.filter(r=>r.participated).length,errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),focusTeamSets:focusTeams,opponentTeamSets:opponents,rows};
   if(reportDir){writeFileSync(join(reportDir,focusId+'-'+format+'.json'),JSON.stringify(result,null,2)+'\n');console.log('LEAGUE_SUMMARY '+JSON.stringify({focus:focusId,format,games:result.games,wins:result.wins,losses:result.losses,limited:result.limited,winRate:result.winRate,errors:result.errors,rolePerformance:result.rolePerformance}));}
   else console.log('LEAGUE_RESULT '+JSON.stringify(result));
   assert.equal(rows.length+errors.length,100);

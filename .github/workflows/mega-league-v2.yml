@@ -13,14 +13,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [paired-lead]
+        variant: [control, trick-room]
     runs-on: ubuntu-latest
     env:
-      MEGA_LEAGUE_FOCUS: butterfreemega
+      MEGA_LEAGUE_FOCUS: parasectmega
       MEGA_LEAGUE_FORMAT: doubles
       MEGA_LEAGUE_ROLE_RETEST: '1'
-      MEGA_LEAGUE_ROLE_BASELINE_SUFFIX: '-role-v1-control-doubles-retest'
-      MEGA_LEAGUE_BUTTERFREE_VARIANT: ${{ matrix.variant }}
+      MEGA_LEAGUE_ROLE_BASELINE_SUFFIX: '-role-v1-defensive-doubles-retest'
+      MEGA_LEAGUE_PARASECT_VARIANT: ${{ matrix.variant }}
       MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
     steps:
       - uses: actions/checkout@v4
@@ -28,37 +28,37 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Verify mechanics and approved presets
-        run: node --test src/psychic-fighter-followup.test.js src/poison-followup.test.js src/custom-abilities.test.js
-      - name: Run 100 paired Doubles battles
+      - name: Verify approved presets and AI strategy
+        run: node --test src/psychic-fighter-followup.test.js src/poison-followup.test.js src/custom-abilities.test.js src/butterfree-partnership.test.js
+      - name: Run 100 paired Parasect Doubles battles
         run: |
           node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
           import assert from 'node:assert/strict';
-          const focus=process.env.MEGA_LEAGUE_FOCUS,variant=process.env.MEGA_LEAGUE_BUTTERFREE_VARIANT;
+          const focus=process.env.MEGA_LEAGUE_FOCUS,variant=process.env.MEGA_LEAGUE_PARASECT_VARIANT;
           const load=name=>JSON.parse(readFileSync(process.env.MEGA_LEAGUE_OUTPUT_DIR+'/'+focus+'-'+name+'.json','utf8'));
           const panel=load('panel'),result=load('doubles');
+          const baseline=JSON.parse(readFileSync('reports/league-v2-parasectmega-role-v1-defensive-doubles-retest.json','utf8')).results[0];
           assert.equal(result.focus,focus);assert.equal(result.games,100);assert.equal(result.errors.length,0);
-          assert.equal(result.megaAbility,'Magic Guard');assert.equal(result.butterflyVariant,variant);
-          assert.equal(result.rolePerformance.samples,result.transformed);
-          assert.ok(result.rows.every(r=>r.roleMetricsVersion===1));
-          const baseline=JSON.parse(readFileSync('reports/league-v2-butterfreemega-role-v1-control-doubles-retest.json','utf8')).results.find(r=>r.format==='doubles');
-          assert.deepEqual(result.opponentTeams,baseline.opponentTeams);
-          assert.deepEqual(result.focusTeams,baseline.focusTeams);
-          assert.deepEqual(result.rows.map(r=>r.seed),baseline.rows.map(r=>r.seed));
+          assert.equal(result.megaAbility,'Dead Host');assert.deepEqual(result.megaStats,baseline.megaStats);
+          assert.deepEqual(result.set,baseline.set);assert.equal(result.roomTrial,variant);
           assert.deepEqual(result.opponentTeamSets,baseline.opponentTeamSets);
-          assert.deepEqual(result.focusTeamSets.map(t=>[t[0],...t.slice(2)]),baseline.focusTeamSets.map(t=>[t[0],...t.slice(2)]));
-          assert.ok(result.focusTeamSets.every(t=>t[1].moves.join('|')==='Rage Powder|Spore|Pollen Puff|Protect'));
-          assert.ok(result.rows.every(r=>r.leads.includes('Butterfree')&&r.leads.includes('Amoonguss')));
-          assert.equal(result.focusLed,100);
-          console.log(JSON.stringify({variant,wins:result.wins,losses:result.losses,winRate:result.winRate,set:result.set,performance:result.butterflyPerformance}));
+          assert.deepEqual(result.rows.map(r=>r.seed),baseline.rows.map(r=>r.seed));
+          assert.equal(result.rolePerformance.samples,result.transformed);
+          if(variant==='control')assert.deepEqual(result.focusTeamSets,baseline.focusTeamSets);
+          else{
+            assert.equal(result.focusLed,100);
+            assert.ok(result.rows.every(r=>r.leads.includes('Parasect')&&r.leads.includes('Cresselia')));
+            assert.ok(result.focusTeamSets.every(t=>t[1].species==='Cresselia'&&t[1].moves.includes('Trick Room')));
+          }
+          console.log(JSON.stringify({variant,wins:result.wins,losses:result.losses,winRate:result.winRate,room:result.roomPerformance}));
           mkdirSync('out',{recursive:true});
-          writeFileSync('out/league-v2-butterfreemega-role-v1-'+variant+'-doubles-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results:[result]},null,2)+'\n');
+          writeFileSync('out/league-v2-parasectmega-role-v1-'+variant+'-partnership-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results:[result]},null,2)+'\n');
           JS
       - uses: actions/upload-artifact@v4
         with:
-          name: league-v2-butterfree-${{ matrix.variant }}
+          name: league-v2-parasect-${{ matrix.variant }}
           path: out/*.json
   save-reports:
     needs: benchmark
@@ -71,26 +71,26 @@ jobs:
           ref: main
       - uses: actions/download-artifact@v4
         with:
-          pattern: league-v2-butterfree-*
+          pattern: league-v2-parasect-*
           merge-multiple: true
           path: reports
       - name: Assemble paired comparison
         run: |
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync} from 'node:fs';
-          const load=variant=>JSON.parse(readFileSync('reports/league-v2-butterfreemega-role-v1'+(variant?'-'+variant+'-doubles-retest':'')+'.json','utf8')).results.find(r=>r.format==='doubles');
-          const control=load('control');
-          const paired=load('paired-lead');
-          if(JSON.stringify(paired.opponentTeamSets)!==JSON.stringify(control.opponentTeamSets))throw Error('Opponents differ');
-          const summary=r=>({set:r.set,wins:r.wins,losses:r.losses,draws:r.draws,limited:r.limited,winRate:r.winRate,transformed:r.transformed,survived:r.survived,averageDamage:r.averageDamage,rolePerformance:r.rolePerformance,butterflyPerformance:r.butterflyPerformance,focusLed:r.focusLed});
-          writeFileSync('reports/league-v2-butterfreemega-paired-lead-comparison.json',JSON.stringify({benchmark:'league-v2',format:'doubles',method:'Exact fresh control teams and seeds; force Butterfree and Amoonguss to lead, replace Clear Smog with Pollen Puff on Amoonguss; all other sets unchanged; no live preset changes.',control:summary(control),pairedLead:summary(paired),partner:paired.focusTeamSets[0][1]},null,2)+'\n');
+          import assert from 'node:assert/strict';
+          const load=variant=>JSON.parse(readFileSync('reports/league-v2-parasectmega-role-v1-'+variant+'-partnership-retest.json','utf8')).results[0];
+          const control=load('control'),trickRoom=load('trick-room');
+          assert.deepEqual(control.opponentTeamSets,trickRoom.opponentTeamSets);
+          const summary=r=>({set:r.set,wins:r.wins,losses:r.losses,draws:r.draws,limited:r.limited,winRate:r.winRate,transformed:r.transformed,survived:r.survived,averageDamage:r.averageDamage,rolePerformance:r.rolePerformance,deadHostPerformance:r.deadHostPerformance,roomPerformance:r.roomPerformance,focusLed:r.focusLed});
+          writeFileSync('reports/league-v2-parasectmega-partnership-comparison.json',JSON.stringify({benchmark:'league-v2',format:'doubles',method:'Exact defensive retest lineups and seeds as control; replace one teammate with Cresselia and force both leads for Trick Room trial; no live Parasect changes.',control:summary(control),trickRoom:summary(trickRoom),partner:trickRoom.focusTeamSets[0][1]},null,2)+'\n');
           JS
       - name: Save versioned reports
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add reports/league-v2-butterfreemega-*.json
+          git add reports/league-v2-parasectmega-*.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Save paired Butterfree doubles retest reports'
+            git commit -m 'Save paired Parasect Trick Room retest reports'
             git push origin main
           fi

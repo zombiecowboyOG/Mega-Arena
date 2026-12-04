@@ -150,7 +150,7 @@ export function focusedTestTeam(catalog,size,rng,megaId,format='singles'){
  if(size<2)throw Error('Butterfree doubles playtest requires a partner.');
  const partner=catalog.find(p=>p.id==='amoonguss'&&!p.mega);
  if(!partner)throw Error('Amoonguss is unavailable.');
- const support={...partner.set,ability:'Regenerator',item:'Rocky Helmet',nature:'Relaxed',evs:{hp:252,def:156,spd:100},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:0},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100};
+ const support={...partner.set,ability:'Regenerator',item:'Rocky Helmet',nature:'Calm',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100};
  const rest=team.slice(1),existing=rest.findIndex(s=>id(s.species)==='amoonguss');
  if(existing>=0)rest.splice(existing,1);else rest.shift();
  return [team[0],support,...rest];

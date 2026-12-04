@@ -9,10 +9,10 @@ export function trickRoomPair(team){
  return [focus,cresseliaSet(),...rest];
 }
 const blank=()=>({roomStarts:0,ownSetterStarts:0,activeTurns:0,attacks:0,damage:0,kos:0,partnerTurns:0});
-export function createRoomMetrics(dex,side='p1'){
+export function createRoomMetrics(dex,side='p1',focus='poliwrathmega'){
  const field=createFieldTracker(dex),totals=blank();let room=false,action=false,lastMove=null;
  const own=x=>x&&battleIdentity(x.ident)?.side===side&&x.hp>0;
- const mega=x=>own(x)&&id(x.species)==='poliwrathmega';
+ const mega=x=>own(x)&&id(x.species)===focus;
  function event(line){
   const [,kind,a='',b='',c='',...rest]=line.split('|'),ref=battleIdentity(a),slot=findFieldSlot(field.state,a),prior=slot&&field.state[slot];
   if(kind==='turn'){

@@ -177,6 +177,13 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
   }
   return {...x,ability,weather,ms,attacks,has,ctx,score};
  });
+ // Approved Butterfree setup partnership: reserve both lead slots when the
+ // AI owns Mega Butterfree and its tested Amoonguss redirection partner.
+ if(doubles){
+  const butterfly=info.find(x=>x.form.id==='butterfreemega'&&x.has('quiverdance'));
+  const mushroom=info.find(x=>x.form.id==='amoonguss'&&x.has('ragepowder'));
+  if(butterfly&&mushroom)return [butterfly.index,mushroom.index];
+ }
  if(!doubles)return [info.sort((a,b)=>b.score-a.score||a.index-b.index)[0].index];
  const pairScore=(a,b)=>{
   let score=a.score+b.score;

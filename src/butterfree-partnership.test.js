@@ -1,0 +1,20 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Dex} from '@pkmn/sim';
+import {makeMod} from './roster.js';
+import {buildCatalog,doublesCatalog} from './builds.js';
+import {complementaryTeam} from './team-modes.js';
+import {chooseLeads} from './arena-ai.js';
+import {validateTeam} from './validation.js';
+const dex=Dex.mod('megaarena',makeMod(Dex));
+test('Butterfree doubles teams use the tested Amoonguss partner and prefer the pair',()=>{
+ const builds=doublesCatalog(Dex,dex,buildCatalog(Dex,dex));
+ const team=complementaryTeam(dex,builds,'butterfreemega',6,()=>0.3,'doubles');
+ assert.deepEqual(validateTeam(Dex,dex,team),[]);
+ assert.equal(team[1].species,'Amoonguss');
+ assert.deepEqual(team[1].moves,['Rage Powder','Spore','Pollen Puff','Protect']);
+ assert.equal(team[1].nature,'Calm');
+ assert.deepEqual(team[1].evs,{hp:252,spd:252,def:4});
+ const party=team.map(s=>({...s,details:s.species+', L100',ident:'p1: '+s.species,condition:'100/100',hp:100,maxhp:100}));
+ assert.deepEqual(chooseLeads(dex,party,['Golem','Salamence','Pidgeot'],{doubles:true,difficulty:'hard'}),[1,2]);
+});
