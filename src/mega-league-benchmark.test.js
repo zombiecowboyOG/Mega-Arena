@@ -3,7 +3,7 @@
 // roster; all focus Megas face the same panel, including valid mirror matches.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {Dex} from '@pkmn/sim';
 import {customMegas,id,makeMod} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
@@ -27,8 +27,20 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
  for(const [format,builds] of [['singles',singles],['doubles',doublesCatalog(Dex,dex,singles)]]){
   const p=builds.find(p=>p.id===focusId),offset=format==='doubles'?100000:0;
   const make=(key,seed)=>requireValidTeam(Dex,dex,complementaryTeam(dex,builds,key,6,rng(seed+offset),format));
-  const focusTeams=Array.from({length:10},(_,i)=>make(focusId,714339+i*193));
-  const opponents=panel.map((key,i)=>make(key,418927+i*293));
+  let focusTeams=Array.from({length:10},(_,i)=>make(focusId,714339+i*193));
+  let opponents=panel.map((key,i)=>make(key,418927+i*293));
+  // Paired moveset retest: reconstruct the original lineups, changing only
+  // the focus Mega's moves. Regular presets are unchanged by this revision.
+  if(focusId==='raticatemega'&&process.env.MEGA_LEAGUE_RATICATE_RETEST==='1'){
+   const baseline=JSON.parse(readFileSync(new URL('../reports/league-v2-raticatemega.json',import.meta.url),'utf8')).results.find(r=>r.format===format);
+   const restore=(names,megaId)=>requireValidTeam(Dex,dex,names.map((name,i)=>{
+    const preset=i===0?builds.find(x=>x.id===megaId):builds.find(x=>!x.mega&&id(x.set.species)===id(name));
+    assert.ok(preset&&id(preset.set.species)===id(name),'Original lineup unavailable: '+name);
+    return {...preset.set,moves:[...preset.set.moves],evs:{...preset.set.evs},...(preset.set.ivs?{ivs:{...preset.set.ivs}}:{})};
+   }));
+   focusTeams=baseline.focusTeams.map(names=>restore(names,focusId));
+   opponents=baseline.opponentTeams.map((names,i)=>restore(names,panel[i]));
+  }
   const rows=[],errors=[];
   for(let i=0;i<100;i++){
    const index=i%panel.length,round=Math.floor(i/panel.length),lineup=(index+round*3)%focusTeams.length,one=focusTeams[lineup],two=opponents[index],random=rng(527193+offset+i*1109);

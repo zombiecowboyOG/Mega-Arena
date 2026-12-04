@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,Teams} from '@pkmn/sim';
 import {makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isTotemForm,isMegaEquivalentItem,occupiesMegaSlot,megaBase,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove} from './roster.js';
-import {normalSpecies,buildCatalog,randomTeam,poolFor} from './builds.js';
+import {normalSpecies,buildCatalog,randomTeam,poolFor,doublesCatalog} from './builds.js';
 
 const dex=Dex.mod('megaarena',makeMod(Dex));
 const catalog=buildCatalog(Dex,dex);
@@ -155,4 +155,11 @@ test('Tatsugiri and Meowstic forms share stats but retain legal starting-form bu
  assert.notDeepEqual(poolFor(Dex,male),poolFor(Dex,female));
  for(const key of [...meow,...meowMega]){const p=byId.get(key),base=Dex.species.get(p.set.species);assert.equal(p.set.gender,base.id==='meowsticf'?'F':'M');assert.ok(p.set.moves.every(m=>poolFor(Dex,base).has(idFor(m))||idFor(m).startsWith('hiddenpower')),key);}
  for(let i=0;i<tats.length;i++)assert.equal(Dex.species.get(byId.get(tatsMega[i]).set.species).id,tats[i]);
+});
+
+test('Mega Raticate uses approved Singles retest moves and retains original Doubles moves',()=>{
+ const singles=byId.get('raticatemega'),doubles=doublesCatalog(Dex,dex,catalog).find(p=>p.id==='raticatemega');
+ assert.deepEqual(singles.set.moves,['Crunch','Psychic Fangs','Super Fang','Sucker Punch']);
+ assert.deepEqual(doubles.set.moves,['Crunch','Psychic Fangs','Protect','Ice Fang']);
+ for(const p of [singles,doubles])for(const m of p.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Raticate')).has(idFor(m)),m);
 });
