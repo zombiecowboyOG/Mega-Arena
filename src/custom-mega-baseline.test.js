@@ -23,7 +23,7 @@ for(const [format,builds] of [['singles',singles],['doubles',doublesCatalog(Dex,
   for(const focus of builds.filter(p=>focusIds.has(p.id))){
    const rows=[],failures=[];let quiverDance=0,ragePowder=0,setupGames=0,redirectGames=0,comboTurns=0;
    if(focus.id==='parasectmega')assert.ok(focus.set.moves.includes('Spore'));
-   if(focus.id==='persianmega')assert.ok(focus.set.moves.includes('Fake Out'));
+   if(focus.id==='persianmega')assert.ok(format==='doubles'?focus.set.moves.includes('Fake Out'):!focus.set.moves.includes('Fake Out'));
    if(format==='doubles'&&['parasectmega','persianmega'].includes(focus.id))assert.ok(focus.set.moves.includes('Protect'));
    for(let i=0;i<count;i++){
     try{

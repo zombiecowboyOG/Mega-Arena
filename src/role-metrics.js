@@ -26,7 +26,9 @@ const roles={
  venomothmega:['Fast special setup sweeper / sleep disruption','Fast special attacker / sleep disruption'],
  dugtriomega:['Fast physical revenge killer / ability bypass','Fast physical attacker / ability bypass'],
  persianmega:['Fast physical opener / offensive pivot','Fast Fake Out pressure / physical attacker'],
- golduckmega:['Psychic Terrain special attacker / setup sweeper','Psychic Terrain special attacker / setup sweeper']
+ golduckmega:['Psychic Terrain special attacker / setup sweeper','Psychic Terrain special attacker / spread pressure'],
+ arcaninemega:['Fast physical bruiser / priority / recovery','Physical bruiser / priority / Intimidate resistance'],
+ poliwrathmega:['Bulky physical tank / draining attacks','Bulky physical tank / offensive support']
 };
 export const intendedRole=(mega,format)=>roles[mega]?.[format==='doubles'?1:0]||'Not yet assigned';
 const hazardNames=new Set(['stealthrock','spikes','toxicspikes','stickyweb','gmaxsteelsurge']);

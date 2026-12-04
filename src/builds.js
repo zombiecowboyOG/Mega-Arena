@@ -80,6 +80,11 @@ function createPreset(Dex,dex,base,form,stone='',mega=false){
  const preferred=(row?.[5]||'').split('|').filter(Boolean).filter(m=>pool.has(moveId(m))&&dex.moves.get(m).exists&&!isOtherGimmickMove(dex.moves.get(m)));
  if(mega&&form.requiredMove&&pool.has(moveId(form.requiredMove))&&!preferred.includes(form.requiredMove))preferred.unshift(form.requiredMove);
  let moves=rand?.moves||generatedMoves(dex,form,pool,category,defensive,preferred);
+ if(form.id==='persianmega'){
+  const coverage=['Play Rough','Aerial Ace','Gunk Shot','Seed Bomb'].find(n=>pool.has(moveId(n))&&dex.moves.get(n).exists);
+  if(!coverage)throw Error('No legal replacement for Mega Persian Fake Out');
+  moves=['Double-Edge','Knock Off','U-turn',coverage];
+ }
  if(!custom&&!rand){
   // Fallback for species with no suitable historical role. Never fill with orphaned combo moves.
   const effective=mega?form.abilities[0]:ability;
@@ -205,6 +210,7 @@ export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
    set.nature='Sassy';set.evs={hp:252,atk:4,spd:252};set.ivs={...set.ivs,spe:0};
   }
   if(p.id==='persianmega')set.moves=['Double-Edge','Knock Off','Fake Out','Protect'];
+  if(p.id==='golduckmega')set.moves=['Muddy Water','Psychic','Ice Beam','Protect'];
   const adapted=refinePreset(dex,{...p,set,source:'Arena doubles adaptation · '+p.source},form,pool,'doubles');
   return roleAware?finalizeDoublesReview(dex,reviewDoublesFallback(dex,adapted,p,form,pool),form,pool):adapted;
  });
