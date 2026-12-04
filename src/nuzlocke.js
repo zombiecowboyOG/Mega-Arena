@@ -49,7 +49,8 @@ export const potentialBall=run=>ballTier({difficulty:run?.difficulty,flawless:ru
 // Every actual player faint counts, even if revived later or healed after battle.
 export function recordFaint(progress,line){
  const r=progress.run;
- if(r?.status!=='battle'||!/^\\|faint\\|p1[ab]?: .+/.test(String(line)))return progress;
+ const [,kind,actor]=String(line).split('|');
+ if(r?.status!=='battle'||kind!=='faint'||!/^p1[ab]?: .+/.test(actor||''))return progress;
  return {...progress,run:{...r,faints:(r.faints||0)+1}};
 }
 export function routeFor(run){return run?.route||getRegion(run?.region)?.trainers||[];}
