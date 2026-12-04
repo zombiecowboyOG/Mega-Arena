@@ -96,7 +96,7 @@ function sourceName(key,fallback){return getTrainer(key)?.name||fallback}
 function sourceSelect(el,first){
  el.replaceChildren();
  for(const [v,label] of first?[['current','Current team from Teams'],['random','Random team']]:[['random','Random opponent']]){const o=element('option',label);o.value=v;el.append(o)}
- for(const t of trainers){const o=element('option',t.name+' — '+t.role);o.value=t.key;el.append(o)}
+ for(const region of regions){const group=element('optgroup');group.label=region.name;for(const t of trainers.filter(t=>t.region===region.id)){const o=element('option',t.name+' — '+t.role.replace(region.name+' ',''));o.value=t.key;group.append(o)}el.append(group)}
 }
 function sourceInfo(key,ai,megaKey){
  const t=getTrainer(key);if(!t)return key==='random'?'Random final-stage Pokémon; one Mega-equivalent slot.':'Your saved or edited team.';
@@ -296,7 +296,7 @@ function renderChallenge(){
   const route=$('challenge-route');route.replaceChildren();
   for(const [i,key] of region.trainers.entries()){
    const t=getTrainer(key),row=element('div');row.className='challenge-stage'+(i<r.stage?' cleared':i===r.stage&&r.status!=='complete'?' current':'');
-   const group=i<8?'Gym '+(i+1):i<12?'Elite Four '+(i-7):'Champion';
+   const role=t?.role||'';const group=role.includes('Gym Leader')?'Gym Leader':role.includes('Trial Captain')?'Trial Captain':role.includes('Island Kahuna')?'Island Kahuna':role.includes('Elite Four')?'Elite Four':role.includes('Cup challenger')?'Champion Cup':role.includes('Final challenger')?'Final challenger':'Champion';
    row.append(element('span',group+' · '+(t?.name||key)),element('strong',i<r.stage?'Cleared':i===r.stage?(r.status==='failed'?'Run ended':r.status==='battle'?'Battling':'Next'):'Locked'));route.append(row);
   }
   $('challenge-next').textContent='Battle '+(getTrainer(nextTrainer(r))?.name||'next trainer');
