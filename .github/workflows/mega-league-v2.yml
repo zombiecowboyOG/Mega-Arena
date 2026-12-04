@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Verify Friend Guard mechanics and Sandslash preset
+      - name: Verify Friend Guard mechanics and corrected Sandslash learnset
         run: node --test --test-name-pattern="Friend Guard|Mega Sandslash" src/friend-guard-metrics.test.js src/builds.test.js
       - name: Run 100 Singles and 100 Doubles battles
         run: |
