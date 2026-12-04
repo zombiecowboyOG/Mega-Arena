@@ -7,7 +7,8 @@ import {createEffectTracker,activeEffects} from './effects.js';
 import {loadLibrary,teamsFor,getTeam,selectTeam,saveNamedTeam,duplicateTeam,deleteTeam,exportLibrary,importLibrary,teamFormatLabel} from './team-library.js';
 const effects=createEffectTracker();
 import {validateTeam,requireValidTeam} from './validation.js';
-import {runPlaytest} from './playtest.js';
+import {runPlaytest,createMetrics} from './playtest.js';
+import {loadStats,identifyMega,recordBattle,selectStats,aggregateStats,groupStats} from './statistics.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
 import {regions,getRegion,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,mergeCrestRecords,recordFaint,hallRecords,hallSummary,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {alivePokemon,activePosition,availableSwitches,megaSuffix,requestedTargets,moveChoice,leadChoice} from './doubles.js';
@@ -15,6 +16,7 @@ import {ArenaAI} from './arena-ai.js';
 import {createPlayback} from './playback.js';
 import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
 import {parseCondition,sideOf,speciesOf,spriteURL,createBattleLog,displaySpecies} from './protocol.js';
+let battleStats=loadStats(localStorageSafe('mega.stats.v1')),statsStorageError=false;
 const $=x=>document.getElementById(x);const setStatus=s=>$('status').textContent=s;
 const arenaMessage=s=>{$('arena-message').textContent=s||' ';$('arena-message').classList.toggle('active-message',!!s);};
 for(const key of ['difficulty','difficulty1','battle-speed']){const el=$(key),saved=localStorageSafe('mega.'+key);if(saved&&Array.from(el.options).some(o=>o.value===saved))el.value=saved;el.onchange=()=>{try{localStorage.setItem('mega.'+key,el.value)}catch{}};}
@@ -63,16 +65,17 @@ function initPlaytest(){
   const format=$('test-format').value,builds=format==='doubles'?doubleBuilds():catalog;
   const focus=builds.find(p=>p.id===mega.value);if(!focus)return;
   const opponent=getTrainer(foe.value),count=Number($('test-count').value),size=opponent?6:Number($('test-size').value),difficulty=$('test-difficulty').value;
-  const controller=new AbortController();testController=controller;testReport=null;
+  const controller=new AbortController();testController=controller;testReport=null;let recorded=0;
+  const meta={mega:focus.id,format,mode:'playtest',difficulty,selfDifficulty:difficulty,opponentKey:opponent?.key||'random',opponent:opponent?.name||'Random',size};
   $('run-test').disabled=true;$('cancel-test').disabled=false;$('export-test').disabled=true;
   for(const k of ['test-format','test-mega','test-opponent','test-count','test-size','test-difficulty'])$(k).disabled=true;
   $('test-results').replaceChildren();$('test-progress').hidden=false;$('test-progress').value=0;$('test-status').textContent='Running 0 / '+count+' battles…';
   try{
-   const report=await runPlaytest(dex,builds,{focus,opponent,count,size,difficulty,format,signal:controller.signal,onProgress:(summary,rows)=>{renderReport(summary);$('test-progress').value=100*summary.games/count;testReport={format,mega:focus.label,opponent:opponent?.name||'Random',difficulty,size,requested:count,summary,rows:[...rows]};$('test-status').textContent='Completed '+summary.games+' / '+count+' battles';}});
+   const report=await runPlaytest(dex,builds,{focus,opponent,count,size,difficulty,format,signal:controller.signal,onProgress:(summary,rows)=>{while(recorded<rows.length)battleStats=recordBattle(battleStats,meta,rows[recorded++]);persistStats();renderReport(summary);$('test-progress').value=100*summary.games/count;testReport={format,mega:focus.label,opponent:opponent?.name||'Random',difficulty,size,requested:count,summary,rows:[...rows]};$('test-status').textContent='Completed '+summary.games+' / '+count+' battles';}});
    testReport={format,mega:focus.label,opponent:opponent?.name||'Random',difficulty,size,requested:count,...report};
    renderReport(report.summary);$('test-status').textContent=controller.signal.aborted?'Stopped after '+report.summary.games+' battles.':'Playtest complete.';
   }catch(e){$('test-status').textContent='Playtest stopped: '+e.message}
-  finally{testController=null;$('run-test').disabled=false;$('cancel-test').disabled=true;$('export-test').disabled=!testReport;
+  finally{renderStats();testController=null;$('run-test').disabled=false;$('cancel-test').disabled=true;$('export-test').disabled=!testReport;
    for(const k of ['test-format','test-mega','test-opponent','test-count','test-size','test-difficulty'])$(k).disabled=false;updateTestSizes();
   }
  };
@@ -297,6 +300,7 @@ function paint(side){const a=active[side],box=$(side+'health'),img=$(side+'sprit
  if(changes.length){const boosts=element('div');boosts.className='health-boosts';for(const e of changes)boosts.append(effectChip(e));box.append(boosts);}
  img.hidden=a.hp===0;const url=spriteURL(a.species,side.startsWith('p1'));if(img.getAttribute('src')!==url){img.onerror=()=>{img.hidden=true};img.src=url;img.alt=a.species+' (static sprite)'}}
 function event(line){
+ for(const tracked of session?.tracked||[])tracked.metrics.event(line);
  if(session?.challenge){const next=recordFaint(challengeProgress,line);if(next!==challengeProgress){challengeProgress=next;persistChallenge();renderFaintStatus();}}
  if(partyTracker?.event(line))renderParties();
  const changed=field.event(line),effectChanged=effects.event(line);
@@ -482,6 +486,46 @@ function renderHall(){
  }
  if(!rows.length)list.append(element('p',summary.recorded?'No clears match these filters.':'Complete a regional Nuzlocke to enter the Hall of Fame.'));
 }
+function persistStats(){
+ try{localStorage.setItem('mega.stats.v1',JSON.stringify(battleStats));statsStorageError=false;}
+ catch{statsStorageError=true;}
+}
+const pct=n=>n===null?'—':n.toFixed(1)+'%';
+const decimal=n=>n===null?'—':n.toFixed(1);
+function statMegaName(key){return key==='none'?'No Mega':displaySpecies(catalog.find(p=>p.id===key)?.label||key)}
+function renderStats(){
+ const mode=$('stats-mode').value,format=$('stats-format').value,difficulty=$('stats-difficulty').value,mega=$('stats-mega').value;
+ const base=selectStats(battleStats,{format,difficulty,mega}).filter(r=>mode==='personal'?['human','challenge'].includes(r.mode):r.mode===mode);
+ const opponent=$('stats-opponent'),previous=opponent.value;opponent.replaceChildren();const all=element('option','All opponents');all.value='all';opponent.append(all);
+ const options=new Map(base.map(r=>[r.opponentKey,r.opponent]));
+ for(const [key,label] of [...options].sort((a,b)=>a[1].localeCompare(b[1]))){const o=element('option',label);o.value=key;opponent.append(o);}
+ if([...opponent.options].some(o=>o.value===previous))opponent.value=previous;
+ const rows=base.filter(r=>opponent.value==='all'||r.opponentKey===opponent.value),sum=aggregateStats(rows),summary=$('stats-summary');summary.replaceChildren();
+ for(const [label,value] of [['Recorded sides',sum.battles],['Win rate',pct(sum.winRate)],['Wins / losses',sum.wins+' / '+sum.losses],['Forfeits / draws',sum.forfeits+' / '+sum.draws],['Mega evolution',pct(sum.activationRate)],['Mega survival',pct(sum.survivalRate)],['Avg. Mega damage',decimal(sum.averageDamage)],['Avg. ability activations',decimal(sum.averageActivations)],['Avg. turns',decimal(sum.averageTurns)],['Unresolved tests',sum.limited]]){
+  const card=element('div');card.className='hall-stat';card.append(element('strong',String(value)),element('small',label));summary.append(card);
+ }
+ $('stats-status').textContent=statsStorageError?'Browser storage unavailable; export records to retain this session’s results.':rows.length?'Statistics reflect recorded battles since v0.25.':'No recorded battles match these filters.';
+ $('stats-export').disabled=!Object.keys(battleStats.rows).length;
+ const renderGroup=(target,groups,name)=>{
+  const box=$(target);box.replaceChildren();
+  for(const g of groups){const row=element('div');row.className='stats-row';
+   const identity=element('div');identity.append(element('strong',name(g.key)),element('small',g.battles+' recorded · '+g.wins+' W / '+g.losses+' L / '+g.forfeits+' F'));
+   const rate=element('div');rate.className='stats-rate';rate.append(element('strong',pct(g.winRate)),element('small','Win rate'));
+   const bar=element('div');bar.className='stats-bar';const fill=element('i');fill.style.width=(g.winRate||0)+'%';bar.append(fill);rate.append(bar);row.append(identity,rate);box.append(row);
+  }
+  if(!groups.length)box.append(element('p','No matching results.'));
+ };
+ renderGroup('stats-by-mega',groupStats(rows,'mega'),statMegaName);
+ renderGroup('stats-by-opponent',groupStats(rows,'opponentKey'),key=>options.get(key)||key);
+ renderGroup('stats-by-format',groupStats(rows,'format'),teamFormatLabel);
+ renderGroup('stats-by-difficulty',groupStats(rows,'difficulty'),key=>key.charAt(0).toUpperCase()+key.slice(1));
+}
+function initStats(){
+ const sel=$('stats-mega');for(const p of catalog.filter(p=>p.mega)){const o=element('option',displaySpecies(p.label));o.value=p.id;sel.append(o);}
+ for(const key of ['stats-mode','stats-format','stats-difficulty','stats-mega','stats-opponent'])$(key).onchange=renderStats;
+ $('stats-export').onclick=()=>downloadText('mega-arena-statistics.json',JSON.stringify(battleStats,null,2),'application/json');
+ renderStats();
+}
 function initHall(){
  for(const region of regions){const o=element('option',region.name);o.value=region.id;$('hall-region').append(o);}
  for(const key of ['hall-region','hall-format','hall-tier'])$(key).onchange=renderHall;
@@ -508,7 +552,9 @@ function initChallenge(){
  $('challenge-return').onclick=()=>document.querySelector('[data-tab="nuzlocke"]').click();
  saveChallenge(challengeProgress);
 }
-function finish(message,outcome='error'){const challenge=session?.challenge;serial++;session=null;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge()}
+function finish(message,outcome='error',winner=null){const challenge=session?.challenge;
+ if(session){for(const tracked of session.tracked||[]){const result=session.watch&&outcome!=='draw'&&outcome!=='forfeit'&&outcome!=='error'?winner===tracked.side?'win':'loss':outcome;battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome:result});}persistStats();renderStats();}
+ serial++;session=null;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge()}
 async function start(challenge=false){
  if(session)return;
  try{
@@ -518,13 +564,17 @@ async function start(challenge=false){
   const side1=challenge?JSON.parse(JSON.stringify(run.team)):battleTeam(key1,'p1',watch,6,builds),side2=battleTeam(key2,'p2',watch,side1.length,builds);
   if(doubles&&(side1.length<2||side2.length<2))throw Error('Doubles requires at least two Pokémon per side.');
   const team1=parseTeam(Teams.export(side1)),team2=parseTeam(Teams.export(side2));
-  const name1=watch?sourceName(key1,'Computer 1'):'Player',name2=sourceName(key2,watch?'Computer 2':'Computer');
+  const name1=watch?'Side 1: '+sourceName(key1,'Computer 1'):'Player',name2=watch?'Side 2: '+sourceName(key2,'Computer 2'):sourceName(key2,'Computer');
   const label1=challenge?'Locked draft team':sourceName(key1,watch?'Computer 1':'Your team'),label2=sourceName(key2,watch?'Computer 2':'Random computer');
   $('matchup').textContent=label1+' vs '+label2+(doubles?' · Doubles':' · Singles');$('matchup').hidden=false;
   const token=++serial;partyTracker=createPartyTracker(dex,side1,side2,watch);$('party-p1-title').textContent=label1;$('party-p2-title').textContent=label2;renderParties();$('log').replaceChildren();battleLog=createBattleLog({dex,names:{p1:name1,p2:name2},spectator:watch});
   field.reset();effects.reset();for(const key of Object.keys(active))paint(key);$('battle-arena').classList.toggle('is-doubles',doubles);for(const el of document.querySelectorAll('.double-slot'))el.hidden=!doubles;renderEffects();
   const battleStream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battleStream);
-  session={streams,challenge,doubles};if(challenge)saveChallenge(enterBattle(challengeProgress));else renderChallenge();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
+  const format=doubles?'doubles':'singles',mode=challenge?'challenge':watch?'spectate':'human',difficulty=challenge?run.difficulty:$('difficulty').value;
+  const tracked=[{side:'p1',sets:side1,opponentSets:side2,opponentKey:key2,opponent:label2,difficulty,selfDifficulty:watch?$('difficulty1').value:''}];
+  if(watch)tracked.push({side:'p2',sets:side2,opponentSets:side1,opponentKey:key1,opponent:label1,difficulty:$('difficulty1').value,selfDifficulty:difficulty});
+  for(const x of tracked){const focus=identifyMega(dex,builds,x.sets);x.metrics=createMetrics(focus,dex,x.side);x.meta={mega:focus?.id||'none',format,mode,difficulty:x.difficulty,selfDifficulty:x.selfDifficulty,opponentKey:x.opponentKey,opponent:x.opponent,size:x.sets.length};}
+  session={streams,challenge,doubles,watch,tracked};if(challenge)saveChallenge(enterBattle(challengeProgress));else renderChallenge();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
   clearActions(watch?'Watching AI battle…':'Preparing battle…');setStatus('Battle in progress');$('matchup').scrollIntoView({block:'start',behavior:'instant'});
   const ai2=new ArenaAI(streams.p2,dex,battleStream,{difficulty:challenge?run.difficulty:$('difficulty').value});
   const ai1=watch?new ArenaAI(streams.p1,dex,battleStream,{difficulty:$('difficulty1').value}):null;
@@ -539,7 +589,7 @@ async function start(challenge=false){
    if(watch){clearActions('Watching AI battle…');ai1.receiveRequest(r);return}
    partyTracker?.syncOwn(r);renderParties();
    if(!r.wait)arenaMessage(r.teamPreview?'Choose your lead':r.forceSwitch?'Choose a replacement':'Choose your move');request(r)
-  },onEnd:(message,line)=>finish(message,line?.startsWith('|tie|')?'draw':line==='|win|Player'?'win':'loss'),onError:failed});
+  },onEnd:(message,line)=>finish(message,line?.startsWith('|tie|')?'draw':line==='|win|'+name1?'win':'loss',line==='|win|'+name1?'p1':'p2'),onError:failed});
   (async()=>{for await(const chunk of streams.p1){if(token!==serial)return;playback.push(chunk)}})().catch(failed);
   await streams.omniscient.write('>start '+JSON.stringify({formatid:doubles?'gen9megaarenadoubles':'gen9megaarena'})+'\n>player p1 '+JSON.stringify({name:name1,team:team1})+'\n>player p2 '+JSON.stringify({name:name2,team:team2}));
  }catch(e){log(String(e));finish('Could not start battle: '+e.message)}
@@ -564,9 +614,9 @@ function initRoster(){
   for(const [k,v] of Object.entries(m.stats)){const row=element('div');row.className='stat';const bar=element('div');bar.className='bar';const fill=element('i');fill.style.width=Math.min(100,v/180*100)+'%';bar.append(fill);row.append(element('span',k.toUpperCase()),element('strong',v),bar);details.append(row)}
   details.append(element('small',m.source));card.append(details);
   const p=catalog.find(p=>p.id===id(m.name));
-  if(p){const btn=button('View team build',()=>{$('build-filter').value='mega';$('build-search').value='';updatePicker();$('build-choice').value=p.id;updatePreview();openTab('teams');$('build-preview').scrollIntoView({block:'center',behavior:'instant'})});btn.className='roster-build';card.append(btn)}
+  if(p){const btn=button('View team build',()=>{$('build-filter').value='mega';$('build-search').value='';updatePicker();$('build-choice').value=p.id;updatePreview();openTab('teams');$('build-preview').scrollIntoView({block:'center',behavior:'instant'})});btn.className='roster-build';card.append(btn,button('View statistics',()=>{$('stats-mega').value=p.id;renderStats();openTab('stats')}))}
   $('roster').append(card);
  }
  $('roster-search').oninput=filterRoster;$('roster-filter').onchange=filterRoster;filterRoster();
 }
-try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initHall();initChallenge();initRoster();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
+try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
