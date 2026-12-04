@@ -230,7 +230,7 @@ test('unevolved roster is limited to approved item-dependent exceptions in both 
   const p=builds.find(p=>p.id===species);assert.ok(p,'Missing exception '+species);assert.equal(p.set.item,item,species);assert.doesNotThrow(()=>checkReleaseSet(Dex,dex,p.set));
   assert.throws(()=>checkReleaseSet(Dex,dex,{...p.set,item:'Leftovers'}),/must hold/);
  }
- for(const species of ['Bulbasaur','Charmander','Squirtle','Onix','Flaaffy','Weepinbell','Sealeo','Girafarig','Primeape','Magneton']){
+ for(const species of ['Bulbasaur','Charmander','Squirtle','Onix','Flaaffy','Weepinbell','Sealeo','Primeape','Magneton']){
   assert.ok(!byId.has(Dex.species.get(species).id),species);assert.throws(()=>checkReleaseSet(Dex,dex,{species,item:'Eviolite',moves:['Protect']}),/not an eligible unevolved/);
  }
 });
@@ -240,4 +240,12 @@ test('Ursaring has the approved Eviolite defensive setup presets',()=>{
  for(const p of [singles,doubles]){assert.equal(p.set.item,'Eviolite');assert.equal(p.set.ability,'Guts');assert.equal(p.set.nature,'Careful');assert.deepEqual(p.set.evs,{hp:252,spd:252,atk:4});}
  assert.deepEqual(singles.set.moves,['Bulk Up','Body Slam','Drain Punch','Crunch']);
  assert.deepEqual(doubles.set.moves,['Bulk Up','Body Slam','Drain Punch','Protect']);
+});
+
+test('all Gen 9 Randbats Eviolite species have approved legal Arena presets',async()=>{
+ const [{default:singles},{default:doubles}]=await Promise.all([import('./randbats-gen9.js'),import('./randbats-doubles.js')]);
+ const eviolite=new Set([...Object.entries(singles),...Object.entries(doubles)].filter(([,rows])=>rows.some(row=>row[3].some(item=>item==='Eviolite'))).map(([species])=>species));
+ for(const species of eviolite){assert.equal(unevolvedItems[species],'Eviolite',species);assert.equal(byId.get(species)?.set.item,'Eviolite',species);}
+ const doubleBuilds=doublesCatalog(Dex,dex,catalog);
+ for(const species of ['electabuzz','magmar'])assert.ok(doubleBuilds.find(p=>p.id===species).set.moves.includes('Follow Me'),species);
 });
