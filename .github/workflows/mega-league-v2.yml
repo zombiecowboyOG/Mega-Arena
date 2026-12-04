@@ -17,6 +17,7 @@ jobs:
     env:
       MEGA_LEAGUE_FOCUS: ${{ matrix.focus }}
       MEGA_LEAGUE_ROLE_RETEST: '1'
+      MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,11 +30,13 @@ jobs:
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
           import assert from 'node:assert/strict';
-          const log=readFileSync('benchmark.log','utf8');
-          const parse=tag=>log.split('\n').filter(line=>line.includes('# '+tag+' ')).map(line=>JSON.parse(line.split('# '+tag+' ')[1]));
-          const [panel]=parse('LEAGUE_PANEL'),results=parse('LEAGUE_RESULT');
+          const focus=process.env.MEGA_LEAGUE_FOCUS;
+          const load=name=>JSON.parse(readFileSync(process.env.MEGA_LEAGUE_OUTPUT_DIR+'/'+focus+'-'+name+'.json','utf8'));
+          const panel=load('panel'),results=['singles','doubles'].map(load);
+          assert.equal(panel.focus,focus);
           assert.equal(results.length,2);
           for(const result of results){
+            assert.equal(result.focus,focus);
             assert.equal(result.games,100);
             assert.equal(result.errors.length,0);
             assert.equal(result.rolePerformance.samples,result.transformed);

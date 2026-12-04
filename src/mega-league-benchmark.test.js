@@ -3,7 +3,8 @@
 // roster; all focus Megas face the same panel, including valid mirror matches.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync} from 'node:fs';
+import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {join} from 'node:path';
 import {Dex} from '@pkmn/sim';
 import {customMegas,id,makeMod} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
@@ -24,7 +25,10 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
  const panel=["pidgeotmega","blazikenmega","garchompmegaz","manectricmega","ampharosmega","gardevoirmega","charizardmegax","dragalgemega","slowbromega","salamencemega","greninjamega","emboarmega","scraftymega","venusaurmega","absolmegaz","venomothmega","dugtriomega","machampmega","golemmega","tentacruelmega"];
  assert.ok(panel.every(key=>megas.some(p=>p.id===key)),'V2 opponent panel must remain playable');
  assert.equal(panel.length,20);
- console.log('LEAGUE_PANEL '+JSON.stringify({focus:focusId,roster:megas.length,panel,method:'15 official and 5 custom opponents; 5 battles per opponent; fixed seeds; Hard vs Hard; six-member complementary teams'}));
+ const panelReport={focus:focusId,roster:megas.length,panel,method:'15 official and 5 custom opponents; 5 battles per opponent; fixed seeds; Hard vs Hard; six-member complementary teams'};
+ const reportDir=process.env.MEGA_LEAGUE_OUTPUT_DIR;
+ if(reportDir){mkdirSync(reportDir,{recursive:true});writeFileSync(join(reportDir,focusId+'-panel.json'),JSON.stringify(panelReport)+'\n');}
+ console.log('LEAGUE_PANEL '+JSON.stringify(panelReport));
  for(const [format,builds] of [['singles',singles],['doubles',doublesCatalog(Dex,dex,singles)]]){
   const p=builds.find(p=>p.id===focusId),offset=format==='doubles'?100000:0;
   const make=(key,seed)=>requireValidTeam(Dex,dex,complementaryTeam(dex,builds,key,6,rng(seed+offset),format));
@@ -63,7 +67,8 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
   }
   const matchups=panel.map(key=>({mega:key,...summarize(rows.filter(r=>r.opponent===key))}));
   const result={focus:focusId,format,difficulty:'hard',requested:100,set:p.set,megaStats:dex.species.get(p.label).baseStats,megaAbility:p.megaAbility,intendedRole:intendedRole(focusId,format),...summarize(rows),focusLed:rows.filter(r=>r.focusLed).length,participated:rows.filter(r=>r.participated).length,errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),rows};
-  console.log('LEAGUE_RESULT '+JSON.stringify(result));
+  if(reportDir){writeFileSync(join(reportDir,focusId+'-'+format+'.json'),JSON.stringify(result,null,2)+'\n');console.log('LEAGUE_SUMMARY '+JSON.stringify({focus:focusId,format,games:result.games,wins:result.wins,losses:result.losses,limited:result.limited,winRate:result.winRate,errors:result.errors,rolePerformance:result.rolePerformance}));}
+  else console.log('LEAGUE_RESULT '+JSON.stringify(result));
   assert.equal(rows.length+errors.length,100);
   assert.equal(errors.length,0,'Benchmark simulator errors');
  }
