@@ -137,3 +137,6 @@ progress{appearance:none;-webkit-appearance:none;width:100%;height:9px;border:0;
  .double-summary>div{font-size:11px;padding:7px}
  .double-options{gap:5px}
 }
+
+/* Format-specific league crests; legacy singles crests retain their gold treatment. */
+.league-crest.crest-doubles{background:#243e52;border-color:#76a6ce;color:#d0e9ff}
