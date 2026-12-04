@@ -10,10 +10,11 @@ import {buildCatalog,doublesCatalog} from './builds.js';
 import {complementaryTeam} from './team-modes.js';
 import {simulateBattle,summarize} from './playtest.js';
 import {requireValidTeam} from './validation.js';
-const focusId=process.env.MEGA_LEAGUE_FOCUS||'charizardmegax';
-const reportPath=new URL('../reports/league-v1-'+focusId+'.json',import.meta.url);
+const focusIds=(process.env.MEGA_LEAGUE_FOCUS||'charizardmegay,blastoisemega').split(',').map(s=>s.trim()).filter(Boolean);
 function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};}
 function shuffled(xs,random){const out=[...xs];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
+for(const focusId of focusIds){
+const reportPath=new URL('../reports/league-v1-'+focusId+'.json',import.meta.url);
 test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{timeout:300000,skip:!process.env.MEGA_LEAGUE_FOCUS&&existsSync(reportPath)},async()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex)),singles=buildCatalog(Dex,dex),custom=new Set(customMegas.map(m=>id(m.name)));
  const megas=singles.filter(p=>p.mega);
@@ -42,3 +43,5 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
   assert.equal(errors.length,0,'Benchmark simulator errors');
  }
 });
+
+}
