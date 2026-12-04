@@ -23,7 +23,7 @@ function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;ret
 function shuffled(xs,random){const out=[...xs];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 for(const focusId of focusIds){
 const reportPath=new URL('../reports/league-v1-'+focusId+'.json',import.meta.url);
-test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{timeout:300000,skip:!process.env.MEGA_LEAGUE_FOCUS&&existsSync(reportPath)},async()=>{
+test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!process.env.MEGA_LEAGUE_FOCUS&&existsSync(reportPath)},async()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex)),singles=buildCatalog(Dex,dex),custom=new Set(customMegas.map(m=>id(m.name)));
  const megas=singles.filter(p=>p.mega);
  const focus=megas.find(p=>p.id===focusId);assert.ok(focus,'Unknown released Mega');
@@ -36,7 +36,11 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
  if(reportDir){mkdirSync(reportDir,{recursive:true});writeFileSync(join(reportDir,focusId+'-panel.json'),JSON.stringify(panelReport)+'\n');}
  console.log('LEAGUE_PANEL '+JSON.stringify(panelReport));
  for(const [format,builds] of [['singles',singles],['doubles',doublesCatalog(Dex,dex,singles)]]){
-  const p=builds.find(p=>p.id===focusId),offset=format==='doubles'?100000:0;
+  if(process.env.MEGA_LEAGUE_FORMAT&&process.env.MEGA_LEAGUE_FORMAT!==format)continue;
+  const original=builds.find(p=>p.id===focusId),offset=format==='doubles'?100000:0;
+  const defensiveParasect=focusId==='parasectmega'&&format==='doubles'&&process.env.MEGA_LEAGUE_PARASECT_DEFENSIVE==='1';
+  const p=defensiveParasect?{...original,set:{...original.set,nature:'Sassy',evs:{hp:252,atk:4,spd:252},ivs:{...original.set.ivs,spe:0}}}:original;
+  if(defensiveParasect)requireValidTeam(Dex,dex,[p.set]);
   const make=(key,seed)=>requireValidTeam(Dex,dex,complementaryTeam(dex,builds,key,6,rng(seed+offset),format));
   let focusTeams=Array.from({length:10},(_,i)=>make(focusId,714339+i*193));
   let opponents=panel.map((key,i)=>make(key,418927+i*293));
@@ -52,6 +56,13 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
    }));
    focusTeams=baseline.focusTeamSets?baseline.focusTeamSets.map(team=>requireValidTeam(Dex,dex,[{...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},...team.slice(1)])):baseline.focusTeams.map(names=>restore(names,focusId));
    opponents=baseline.opponentTeamSets?baseline.opponentTeamSets.map(team=>requireValidTeam(Dex,dex,team)):baseline.opponentTeams.map((names,i)=>restore(names,panel[i]));
+  }
+  if(defensiveParasect){
+   const baseline=JSON.parse(readFileSync(baselinePath,'utf8')).results.find(r=>r.format===format);
+   assert.ok(baseline.focusTeamSets&&baseline.opponentTeamSets,'Exact paired baseline required');
+   assert.deepEqual(opponents,baseline.opponentTeamSets);
+   assert.deepEqual(focusTeams.map(team=>team.slice(1)),baseline.focusTeamSets.map(team=>team.slice(1)));
+   assert.ok(focusTeams.every(team=>team[0].nature==='Sassy'&&team[0].evs.spd===252&&team[0].evs.atk===4));
   }
   const rows=[],errors=[];
   for(let i=0;i<100;i++){
