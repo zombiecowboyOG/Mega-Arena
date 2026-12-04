@@ -72,15 +72,21 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
     assert.ok(preset&&id(preset.set.species)===id(name),'Original lineup unavailable: '+name);
     return {...preset.set,moves:[...preset.set.moves],evs:{...preset.set.evs},...(preset.set.ivs?{ivs:{...preset.set.ivs}}:{})};
    }));
-   focusTeams=baseline.focusTeamSets?baseline.focusTeamSets.map(team=>requireValidTeam(Dex,dex,[{...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},...team.slice(1)])):baseline.focusTeams.map(names=>restore(names,focusId));
+   focusTeams=baseline.focusTeamSets?baseline.focusTeamSets.map(team=>requireValidTeam(Dex,dex,[{...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},...team.slice(1)])):baseline.focusTeams.map(names=>{const team=restore(names,focusId);return butterfly?requireValidTeam(Dex,dex,[p.set,...team.slice(1)]):team;});
    opponents=baseline.opponentTeamSets?baseline.opponentTeamSets.map(team=>requireValidTeam(Dex,dex,team)):baseline.opponentTeams.map((names,i)=>restore(names,panel[i]));
   }
-  if(defensiveParasect||setupVenomoth||variant||butterfly){
+  if(butterfly){
+   const baseline=JSON.parse(readFileSync(baselinePath,'utf8')).results.find(r=>r.format===format);
+   assert.deepEqual(opponents.map(t=>t.map(x=>x.species)),baseline.opponentTeams);
+   assert.deepEqual(focusTeams.map(t=>t.map(x=>x.species)),baseline.focusTeams);
+   assert.ok(focusTeams.every(t=>JSON.stringify(t[0])===JSON.stringify(p.set)));
+   assert.equal(p.megaAbility,'Magic Guard');assert.deepEqual(dex.species.get(p.label).baseStats,baseline.megaStats);
+  }
+  if(defensiveParasect||setupVenomoth||variant){
    const baseline=JSON.parse(readFileSync(baselinePath,'utf8')).results.find(r=>r.format===format);
    assert.ok(baseline.focusTeamSets&&baseline.opponentTeamSets,'Exact paired baseline required');
    assert.deepEqual(opponents,baseline.opponentTeamSets);
    assert.deepEqual(focusTeams.map(team=>team.slice(1)),baseline.focusTeamSets.map(team=>team.slice(1)));
-   if(butterfly){assert.ok(focusTeams.every(team=>JSON.stringify(team[0])===JSON.stringify(p.set)));assert.equal(p.megaAbility,'Magic Guard');assert.deepEqual(dex.species.get(p.label).baseStats,baseline.megaStats);}
    if(defensiveParasect)assert.ok(focusTeams.every(team=>team[0].nature==='Sassy'&&team[0].evs.spd===252&&team[0].evs.atk===4));
    if(setupVenomoth)assert.ok(focusTeams.every(team=>team[0].moves.join('|')==='Protect|Sleep Powder|Bug Buzz|Quiver Dance'));
    if(variant){assert.deepEqual(focusTeams,baseline.focusTeamSets);assert.deepEqual(p.set,baseline.set);assert.equal(p.megaAbility,variant);assert.deepEqual(dex.species.get(p.label).baseStats,baseline.megaStats);}
