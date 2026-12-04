@@ -784,7 +784,7 @@ const groups=[
     "Leon",
     "Champion",
     "Charizard",
-    "Aegislash|Dragapult|Haxorus|Rhyperior|Inteleon|Charizard",
+    "Aegislash|Dragapult|Haxorus|Mr. Rime|Inteleon|Charizard",
     "charizardmegax"
    ],
    [
