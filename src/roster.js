@@ -206,7 +206,7 @@ const entries=[
   "Dugtrio",
   "Dugtrionite",
   "Ground",
-  "Stakeout",
+  "Mold Breaker",
   [
    35,
    135,

@@ -4,7 +4,7 @@ import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {makeMod} from './roster.js';
 const ability=process.env.MEGA_LEAGUE_DUGTRIO_ABILITY;
 test('experimental Dugtrio ability is active in the real battle engine',{timeout:20000,skip:!ability},async()=>{
- const mod=makeMod(Dex);assert.equal(mod.Pokedex.dugtriomega.abilities[0],'Stakeout');
+ const mod=makeMod(Dex);assert.equal(mod.Pokedex.dugtriomega.abilities[0],'Mold Breaker');
  mod.Pokedex.dugtriomega.abilities={0:ability};
  const dex=Dex.mod('megaarena',mod),stream=new BattleStreams.BattleStream({},dex),s=BattleStreams.getPlayerStreams(stream);
  const mon=(species,item,ability,moves)=>({species,item,ability,moves,level:100,nature:'Serious'});

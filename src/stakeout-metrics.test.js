@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {makeMod} from './roster.js';
 import {createStakeoutMetrics} from './stakeout-metrics.js';
-const dex=Dex.mod('megaarena',makeMod(Dex));
+const mod=makeMod(Dex);mod.Pokedex.dugtriomega.abilities={0:'Stakeout'};
+const dex=Dex.mod('megaarena',mod);
 test('Stakeout telemetry distinguishes incoming opponents from opening leads and established opponents',()=>{
  const m=createStakeoutMetrics(dex);
  for(const line of ['|switch|p1a: Dugtrio|Dugtrio|100/100','|switch|p2a: Snorlax|Snorlax|100/100','|detailschange|p1a: Dugtrio|Dugtrio-Mega','|turn|1','|move|p1a: Dugtrio|Earthquake|p2a: Snorlax','|-damage|p2a: Snorlax|80/100','|turn|2','|switch|p2a: Blissey|Blissey|100/100','|move|p1a: Dugtrio|Earthquake|p2a: Blissey','|-damage|p2a: Blissey|0 fnt'])m.event(line);
