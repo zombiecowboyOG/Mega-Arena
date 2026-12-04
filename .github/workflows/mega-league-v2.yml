@@ -13,13 +13,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [control, offensive, support]
+        variant: [paired-lead]
     runs-on: ubuntu-latest
     env:
       MEGA_LEAGUE_FOCUS: butterfreemega
       MEGA_LEAGUE_FORMAT: doubles
       MEGA_LEAGUE_ROLE_RETEST: '1'
-      MEGA_LEAGUE_ROLE_BASELINE_SUFFIX: '-role-v1'
+      MEGA_LEAGUE_ROLE_BASELINE_SUFFIX: '-role-v1-control-doubles-retest'
       MEGA_LEAGUE_BUTTERFREE_VARIANT: ${{ matrix.variant }}
       MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
     steps:
@@ -43,10 +43,15 @@ jobs:
           assert.equal(result.megaAbility,'Magic Guard');assert.equal(result.butterflyVariant,variant);
           assert.equal(result.rolePerformance.samples,result.transformed);
           assert.ok(result.rows.every(r=>r.roleMetricsVersion===1));
-          const baseline=JSON.parse(readFileSync('reports/league-v2-butterfreemega-role-v1.json','utf8')).results.find(r=>r.format==='doubles');
+          const baseline=JSON.parse(readFileSync('reports/league-v2-butterfreemega-role-v1-control-doubles-retest.json','utf8')).results.find(r=>r.format==='doubles');
           assert.deepEqual(result.opponentTeams,baseline.opponentTeams);
           assert.deepEqual(result.focusTeams,baseline.focusTeams);
           assert.deepEqual(result.rows.map(r=>r.seed),baseline.rows.map(r=>r.seed));
+          assert.deepEqual(result.opponentTeamSets,baseline.opponentTeamSets);
+          assert.deepEqual(result.focusTeamSets.map(t=>[t[0],...t.slice(2)]),baseline.focusTeamSets.map(t=>[t[0],...t.slice(2)]));
+          assert.ok(result.focusTeamSets.every(t=>t[1].moves.join('|')==='Rage Powder|Spore|Pollen Puff|Protect'));
+          assert.ok(result.rows.every(r=>r.leads.includes('Butterfree')&&r.leads.includes('Amoonguss')));
+          assert.equal(result.focusLed,100);
           console.log(JSON.stringify({variant,wins:result.wins,losses:result.losses,winRate:result.winRate,set:result.set,performance:result.butterflyPerformance}));
           mkdirSync('out',{recursive:true});
           writeFileSync('out/league-v2-butterfreemega-role-v1-'+variant+'-doubles-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results:[result]},null,2)+'\n');
@@ -75,9 +80,10 @@ jobs:
           import {readFileSync,writeFileSync} from 'node:fs';
           const load=variant=>JSON.parse(readFileSync('reports/league-v2-butterfreemega-role-v1'+(variant?'-'+variant+'-doubles-retest':'')+'.json','utf8')).results.find(r=>r.format==='doubles');
           const control=load('control');
-          for(const name of ['offensive','support']){const r=load(name);if(JSON.stringify(r.opponentTeamSets)!==JSON.stringify(control.opponentTeamSets)||JSON.stringify(r.focusTeamSets.map(t=>t.slice(1)))!==JSON.stringify(control.focusTeamSets.map(t=>t.slice(1))))throw Error('Retest teams differ');}
+          const paired=load('paired-lead');
+          if(JSON.stringify(paired.opponentTeamSets)!==JSON.stringify(control.opponentTeamSets))throw Error('Opponents differ');
           const summary=r=>({set:r.set,wins:r.wins,losses:r.losses,draws:r.draws,limited:r.limited,winRate:r.winRate,transformed:r.transformed,survived:r.survived,averageDamage:r.averageDamage,rolePerformance:r.rolePerformance,butterflyPerformance:r.butterflyPerformance,focusLed:r.focusLed});
-          writeFileSync('reports/league-v2-butterfreemega-doubles-comparison.json',JSON.stringify({benchmark:'league-v2',format:'doubles',method:'Original species lineups and seeds; teammate and opponent sets reconstructed from current catalog because historical report lacks full sets; all new variants share identical complete teams apart from focus set; current control is comparator; no live preset changes.',historical:summary(load('')),control:summary(load('control')),offensive:summary(load('offensive')),support:summary(load('support'))},null,2)+'\n');
+          writeFileSync('reports/league-v2-butterfreemega-paired-lead-comparison.json',JSON.stringify({benchmark:'league-v2',format:'doubles',method:'Exact fresh control teams and seeds; force Butterfree and Amoonguss to lead, replace Clear Smog with Pollen Puff on Amoonguss; all other sets unchanged; no live preset changes.',control:summary(control),pairedLead:summary(paired),partner:paired.focusTeamSets[0][1]},null,2)+'\n');
           JS
       - name: Save versioned reports
         run: |
