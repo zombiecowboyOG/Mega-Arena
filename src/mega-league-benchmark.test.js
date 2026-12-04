@@ -32,12 +32,22 @@ test('100 Singles + 100 Doubles complementary-team league benchmark: '+focusId,{
    const index=i%panel.length,round=Math.floor(i/panel.length),lineup=(index+round*3)%focusTeams.length,one=focusTeams[lineup],two=opponents[index],random=rng(527193+offset+i*1109);
    const seed=Array.from({length:4},()=>Math.floor(random()*65536));
    try{
-    const result=await simulateBattle(dex,one,two,p,{difficulty:'hard',format,turnLimit:150,seed,rng1:rng(76129+i*79+offset),rng2:rng(82771+i*97+offset)});
-    rows.push({...result,scenario:i,opponent:panel[index],lineup,seed});
+    const leads=[],opponentLeads=[];let turn=0,participated=false;
+    const focusSpecies=id(p.set.species),focusForm=id(p.label);
+    const result=await simulateBattle(dex,one,two,p,{difficulty:'hard',format,turnLimit:150,seed,rng1:rng(76129+i*79+offset),rng2:rng(82771+i*97+offset),onEvent:line=>{
+     const [,kind,actor,details]=line.split('|');
+     if(kind==='turn')turn=Number(actor);
+     if(kind==='switch'||kind==='drag'){
+      const species=String(details||'').split(',')[0],isOwn=/^p1[a-z]?: /.test(actor),isFoe=/^p2[a-z]?: /.test(actor);
+      if(!turn&&kind==='switch'){if(isOwn)leads.push(species);if(isFoe)opponentLeads.push(species);}
+      if(isOwn&&[focusSpecies,focusForm].includes(id(species)))participated=true;
+     }
+    }});
+    rows.push({...result,scenario:i,opponent:panel[index],lineup,seed,leads,opponentLeads,focusLed:leads.some(n=>[focusSpecies,focusForm].includes(id(n))),participated});
    }catch(e){errors.push({scenario:i,opponent:panel[index],message:String(e.message||e)});}
   }
   const matchups=panel.map(key=>({mega:key,...summarize(rows.filter(r=>r.opponent===key))}));
-  const result={focus:focusId,format,difficulty:'hard',requested:100,set:p.set,...summarize(rows),errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),rows};
+  const result={focus:focusId,format,difficulty:'hard',requested:100,set:p.set,...summarize(rows),focusLed:rows.filter(r=>r.focusLed).length,participated:rows.filter(r=>r.participated).length,errors,matchups,focusTeams:focusTeams.map(t=>t.map(s=>s.species)),opponentTeams:opponents.map(t=>t.map(s=>s.species)),rows};
   console.log('LEAGUE_RESULT '+JSON.stringify(result));
   assert.equal(rows.length+errors.length,100);
   assert.equal(errors.length,0,'Benchmark simulator errors');
