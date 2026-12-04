@@ -1,0 +1,323 @@
+{
+  "benchmark": "league-v2",
+  "format": "doubles",
+  "method": "Exact defensive retest lineups and seeds as control; replace one teammate with Cresselia and force both leads for Trick Room trial; no live Parasect changes.",
+  "control": {
+    "set": {
+      "species": "Parasect",
+      "item": "Parasectite",
+      "ability": "Dry Skin",
+      "nature": "Sassy",
+      "evs": {
+        "hp": 252,
+        "atk": 4,
+        "spd": 252
+      },
+      "moves": [
+        "Spore",
+        "Poltergeist",
+        "Strength Sap",
+        "Protect"
+      ],
+      "level": 100,
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 0
+      }
+    },
+    "wins": 37,
+    "losses": 63,
+    "draws": 0,
+    "limited": 0,
+    "winRate": 37,
+    "transformed": 83,
+    "survived": 17,
+    "averageDamage": 51.08104032754373,
+    "rolePerformance": {
+      "samples": 83,
+      "totals": {
+        "activeTurns": 569,
+        "switchIns": 2,
+        "attackAttempts": 194,
+        "damagingActions": 95,
+        "directKOs": 38,
+        "setupKOs": 0,
+        "revengeKOs": 1,
+        "priorityKOs": 0,
+        "physicalTaken": 4440.123456790124,
+        "specialTaken": 4714.814814814812,
+        "healing": 2281.172839506173,
+        "allyHealing": 6.21468926553672,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 1,
+        "foeDebuffStages": 72,
+        "foeStatuses": 130,
+        "protectionEvents": 60,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 4239.72634718613,
+        "multiKOBattles": 4
+      },
+      "averages": {
+        "activeTurns": 6.855421686746988,
+        "switchIns": 0.024096385542168676,
+        "attackAttempts": 2.3373493975903616,
+        "damagingActions": 1.144578313253012,
+        "directKOs": 0.4578313253012048,
+        "setupKOs": 0,
+        "revengeKOs": 0.012048192771084338,
+        "priorityKOs": 0,
+        "physicalTaken": 53.49546333482077,
+        "specialTaken": 56.804997768853156,
+        "healing": 27.484010114532207,
+        "allyHealing": 0.07487577428357493,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0.012048192771084338,
+        "foeDebuffStages": 0.8674698795180723,
+        "foeStatuses": 1.5662650602409638,
+        "protectionEvents": 0.7228915662650602,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 51.08104032754373,
+        "multiKOBattles": 0.04819277108433735
+      },
+      "damagePerAttack": 21.854259521577987
+    },
+    "deadHostPerformance": {
+      "samples": 83,
+      "totals": {
+        "statusBlocks": 4,
+        "disruptionBlocks": 5,
+        "abilityActivations": 0,
+        "sporeUses": 174,
+        "sporeSleeps": 130,
+        "strengthSapUses": 108,
+        "strengthSapHealing": 2281.172839506173,
+        "strengthSapAttackDrops": 72,
+        "leechLifeHealing": 0,
+        "poltergeistUses": 192,
+        "poltergeistKOs": 38
+      },
+      "averages": {
+        "statusBlocks": 0.04819277108433735,
+        "disruptionBlocks": 0.060240963855421686,
+        "abilityActivations": 0,
+        "sporeUses": 2.0963855421686746,
+        "sporeSleeps": 1.5662650602409638,
+        "strengthSapUses": 1.3012048192771084,
+        "strengthSapHealing": 27.484010114532207,
+        "strengthSapAttackDrops": 0.8674698795180723,
+        "leechLifeHealing": 0,
+        "poltergeistUses": 2.3132530120481927,
+        "poltergeistKOs": 0.4578313253012048
+      }
+    },
+    "roomPerformance": {
+      "samples": 100,
+      "totals": {
+        "roomStarts": 12,
+        "ownSetterStarts": 5,
+        "activeTurns": 7,
+        "attacks": 6,
+        "damage": 246.9543147208122,
+        "kos": 3,
+        "partnerTurns": 0
+      },
+      "roomGames": 11,
+      "ownSetterGames": 5,
+      "megaRoomGames": 6,
+      "averages": {
+        "roomStarts": 0.12,
+        "ownSetterStarts": 0.05,
+        "activeTurns": 0.07,
+        "attacks": 0.06,
+        "damage": 2.469543147208122,
+        "kos": 0.03,
+        "partnerTurns": 0
+      }
+    },
+    "focusLed": 0
+  },
+  "trickRoom": {
+    "set": {
+      "species": "Parasect",
+      "item": "Parasectite",
+      "ability": "Dry Skin",
+      "nature": "Sassy",
+      "evs": {
+        "hp": 252,
+        "atk": 4,
+        "spd": 252
+      },
+      "moves": [
+        "Spore",
+        "Poltergeist",
+        "Strength Sap",
+        "Protect"
+      ],
+      "level": 100,
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 0
+      }
+    },
+    "wins": 40,
+    "losses": 60,
+    "draws": 0,
+    "limited": 0,
+    "winRate": 40,
+    "transformed": 100,
+    "survived": 13,
+    "averageDamage": 33.676024026290406,
+    "rolePerformance": {
+      "samples": 100,
+      "totals": {
+        "activeTurns": 224,
+        "switchIns": 18,
+        "attackAttempts": 78,
+        "damagingActions": 47,
+        "directKOs": 24,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 5786.419753086419,
+        "specialTaken": 6166.358024691358,
+        "healing": 2779.9382716049377,
+        "allyHealing": 28.53107344632769,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 43,
+        "foeStatuses": 69,
+        "protectionEvents": 38,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 3367.6024026290406,
+        "multiKOBattles": 2
+      },
+      "averages": {
+        "activeTurns": 2.24,
+        "switchIns": 0.18,
+        "attackAttempts": 0.78,
+        "damagingActions": 0.47,
+        "directKOs": 0.24,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 57.864197530864196,
+        "specialTaken": 61.66358024691358,
+        "healing": 27.799382716049376,
+        "allyHealing": 0.28531073446327687,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0.43,
+        "foeStatuses": 0.69,
+        "protectionEvents": 0.38,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 33.676024026290406,
+        "multiKOBattles": 0.02
+      },
+      "damagePerAttack": 43.174389777295396
+    },
+    "deadHostPerformance": {
+      "samples": 100,
+      "totals": {
+        "statusBlocks": 8,
+        "disruptionBlocks": 11,
+        "abilityActivations": 0,
+        "sporeUses": 73,
+        "sporeSleeps": 69,
+        "strengthSapUses": 52,
+        "strengthSapHealing": 2779.9382716049386,
+        "strengthSapAttackDrops": 43,
+        "leechLifeHealing": 0,
+        "poltergeistUses": 78,
+        "poltergeistKOs": 24
+      },
+      "averages": {
+        "statusBlocks": 0.08,
+        "disruptionBlocks": 0.11,
+        "abilityActivations": 0,
+        "sporeUses": 0.73,
+        "sporeSleeps": 0.69,
+        "strengthSapUses": 0.52,
+        "strengthSapHealing": 27.799382716049386,
+        "strengthSapAttackDrops": 0.43,
+        "leechLifeHealing": 0,
+        "poltergeistUses": 0.78,
+        "poltergeistKOs": 0.24
+      }
+    },
+    "roomPerformance": {
+      "samples": 100,
+      "totals": {
+        "roomStarts": 197,
+        "ownSetterStarts": 191,
+        "activeTurns": 158,
+        "attacks": 46,
+        "damage": 1588.6017756627123,
+        "kos": 9,
+        "partnerTurns": 173
+      },
+      "roomGames": 98,
+      "ownSetterGames": 98,
+      "megaRoomGames": 53,
+      "averages": {
+        "roomStarts": 1.97,
+        "ownSetterStarts": 1.91,
+        "activeTurns": 1.58,
+        "attacks": 0.46,
+        "damage": 15.886017756627123,
+        "kos": 0.09,
+        "partnerTurns": 1.73
+      }
+    },
+    "focusLed": 100
+  },
+  "partner": {
+    "species": "Cresselia",
+    "item": "Sitrus Berry",
+    "ability": "Levitate",
+    "nature": "Sassy",
+    "evs": {
+      "hp": 252,
+      "def": 156,
+      "spd": 100
+    },
+    "ivs": {
+      "hp": 31,
+      "atk": 0,
+      "def": 31,
+      "spa": 31,
+      "spd": 31,
+      "spe": 0
+    },
+    "moves": [
+      "Trick Room",
+      "Psychic",
+      "Helping Hand",
+      "Lunar Blessing"
+    ],
+    "level": 100
+  }
+}
