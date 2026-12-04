@@ -21,7 +21,7 @@
 <h1>Mega Arena</h1>
 </div>
 </div>
-<span class="tag">v0.23</span>
+<span class="tag">v0.24</span>
 </header>
 <main>
 <nav aria-label="Main navigation">
@@ -55,6 +55,7 @@
 </svg>
 <span>Playtest</span>
 </button>
+<button data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span>Hall</span></button>
 </nav>
 <section id="battle" class="page">
 <div class="page-heading">
@@ -409,13 +410,25 @@
 <button id="challenge-next" hidden>Battle next trainer</button>
 </div>
 <div class="panel">
-<h3>Earned regional crests</h3>
+<div class="toolbar"><h3>Earned regional crests</h3><button id="challenge-hall">Hall of Fame</button></div>
 <p>Separate game-title Singles and Doubles crests are recorded on the exact Mega that cleared the league. The highest ball rank is retained, with total clears saved in this browser.</p>
 <div class="ball-legend"><span>Poké Ball · Easy</span><span>Great Ball · Normal</span><span>Ultra Ball · Hard</span><span>Master Ball · Hard, zero faints</span></div>
 <div id="challenge-badges">
 </div>
 </div>
 <p class="builder-help">All nine regional routes are available. Alola uses trials and kahunas; Galar uses the Champion Cup. Hoenn includes Tate and Liza as separate singles opponents and one joint doubles battle. Kanto, Hoenn, Unova and Alola have randomized Champions; Juan replaces Gym Leader Wallace when Wallace is Champion. Alternate game-version trainers are available in ordinary battles. Progress is saved between battles. Refreshing or closing the page during an unfinished battle counts as a forfeit.</p>
+</section>
+<section id="hall" class="page" hidden>
+<div class="page-heading"><div><span class="eyebrow">LEAGUE RECORDS</span><h2>Hall of Fame</h2><p>Every recorded regional clear preserves the exact winning team and the ball rank earned in that run.</p></div><button id="hall-export">Export records</button></div>
+<div id="hall-summary" class="hall-summary"></div>
+<p id="hall-legacy" class="builder-help" hidden></p>
+<div class="panel hall-filters">
+<label>Search<input id="hall-search" type="search" placeholder="Mega, Pokémon or Champion"></label>
+<label>Region<select id="hall-region"><option value="all">All regions</option></select></label>
+<label>Format<select id="hall-format"><option value="all">All formats</option><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
+<label>Ball rank<select id="hall-tier"><option value="all">All ranks</option><option value="pokeball">Poké Ball</option><option value="greatball">Great Ball</option><option value="ultraball">Ultra Ball</option><option value="masterball">Master Ball</option></select></label>
+</div><p id="hall-count" class="result-count"></p><p id="hall-status" role="status"></p><div id="hall-entries"></div>
+<p class="builder-help">Records are saved in this browser. Export records to preserve a copy. Only successful regional Nuzlockes enter the Hall of Fame.</p>
 </section>
 </main>
 <dialog id="reference-dialog" aria-labelledby="reference-title">
