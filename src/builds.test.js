@@ -197,3 +197,11 @@ test('Mega Sandslash retains Singles hazard control and uses natural Gyro Ball i
  assert.equal(singles.set.nature,'Impish');assert.equal(doubles.set.nature,'Relaxed');assert.equal(doubles.set.ivs.spe,0);
  for(const move of doubles.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Sandslash')).has(idFor(move)),move);
 });
+
+test('Mega Nidoqueen retains Singles hazards and uses single-target Poison STAB in Doubles',()=>{
+ const singles=byId.get('nidoqueenmega'),doubles=doublesCatalog(Dex,dex,catalog).find(p=>p.id==='nidoqueenmega');
+ assert.deepEqual(singles.set.moves,['Earth Power','Sludge Wave','Stealth Rock','Toxic Spikes']);
+ assert.deepEqual(doubles.set.moves,['Earth Power','Sludge Bomb','Protect','Helping Hand']);
+ for(const move of doubles.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Nidoqueen')).has(idFor(move)),move);
+ assert.equal(dex.species.get('Nidoqueen-Mega').abilities[0],'Friend Guard');
+});

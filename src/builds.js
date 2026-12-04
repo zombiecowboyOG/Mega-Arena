@@ -175,6 +175,7 @@ export function doublesCatalog(Dex,dex,catalog){
   }
   // Explicit approved doubles sets retain signature utility rather than
   // letting automatic Protect insertion remove Spore or Fake Out.
+  if(p.id==='nidoqueenmega')set.moves=['Earth Power','Sludge Bomb','Protect','Helping Hand'];
   if(p.id==='sandslashmega'){
    set.moves=['Earthquake','Body Press','Gyro Ball','Protect'];
    // Minimize Speed to support Gyro Ball while retaining the physical bulk spread.
