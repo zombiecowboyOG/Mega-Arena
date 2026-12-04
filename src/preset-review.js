@@ -61,6 +61,14 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Approved Venomoth: preserve Singles coverage and use the tested Doubles setup set.
+ if(p.id==='venomothmega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Protect','Sleep Powder','Bug Buzz','Quiver Dance']:['Quiver Dance','Sleep Powder','Bug Buzz','Sludge Bomb'];
+  if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Approved Venomoth format-specific setup role'))throw Error('Illegal Venomoth role preset');
+  s.ability='Tinted Lens';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'special',review:changes};
+ }
  // Approved Arbok Singles bulk; preserve the tested fast Doubles support.
  if(p.id==='arbokmega'){
   const doubles=format==='doubles';
