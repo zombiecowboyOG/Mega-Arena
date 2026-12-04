@@ -1,6 +1,6 @@
 import {RandomPlayerAI} from '@pkmn/sim';
 import {id} from './roster.js';
-import {movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMove,allySpread} from './tactics.js';
+import {movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMove,allySpread,setupMove,redirectMove} from './tactics.js';
 import {alivePokemon,availableSwitches,megaSuffix,requestedTargets,moveChoice,switchChoices} from './doubles.js';
 const recovery=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest']);
 const setup=new Set(['dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
@@ -166,20 +166,41 @@ export class ArenaAI extends RandomPlayerAI {
    const allyP=own[i^1],ally=alivePokemon(allyP)?formFor(dex,allyP):null;
    ctx.allyThreatened=ally&&visible.some(v=>danger(dex,ally,v)>=2);
    ctx.bestDamage=Math.max(0,...(a.moves||[]).filter(m=>!m.disabled).flatMap(m=>visible.map(v=>estimatedFraction(offense(dex,dex.moves.get(m.id||m.move),form,v,ctx)))));
+   const allySelf=battle?.[ownSide]?.active?.[i^1],allyReq=r.active[i^1],allyMega=allyReq&&(allyReq.canMegaEvo||allyReq.canMegaEvoX||allyReq.canMegaEvoY);
+   const allyForm=ally&&formFor(dex,allyP,allyMega);
+   const allyCtx=allyForm&&this.contextFor(allyForm,allyP,allySelf,visible,battle,ownSide,foeSide,!!allyMega,party,true);
+   const redirection=m=>{
+    if(!allyCtx||ctx.hp<.18||!redirectMove(m))return null;
+    let redirectable=0,residual=0,partnerDamage=0;const redirected=[];
+    for(const f of visible){
+     if(f.status==='slp'||f.status==='frz')continue;
+     const threat=this.incoming(allyForm,allyP,f,allyCtx)*.65;
+     const bypass=['stalwart','propellertail'].includes(id(f.ability))||(m.id==='ragepowder'&&(f.types.includes('Grass')||id(f.ability)==='overcoat'||id(f.item)==='safetygoggles'));
+     const revealedSpread=f.moves.some(x=>damageCategory(x)&&spreadMove(x));
+     // Publicly revealed spread attacks are not redirectable. Unknown moves
+     // retain a conservative residual risk rather than assuming a safe turn.
+     const fraction=bypass?0:revealedSpread ? .25 : .85;
+     residual+=threat*(1-fraction);redirectable+=threat*fraction;
+     if(fraction>0){partnerDamage+=this.incoming(form,p,f,ctx)*.65;redirected.push(threat*fraction);}
+    }
+    // If the redirector may faint to the first hit, a second hit may get through.
+    if(redirected.length>1&&partnerDamage>ctx.hp)residual+=Math.min(...redirected)*Math.min(1,(partnerDamage-ctx.hp)/Math.max(.1,ctx.hp));
+    return {eligible:redirectable>.12,residual,redirectable};
+   };
    const candidates=[];
    for(const [j,slot] of (a.moves||[]).entries()){
     if(slot.disabled)continue;
     const m=dex.moves.get(slot.id||slot.move),targets=requestedTargets(slot,i,own,foes);
     const score=v=>{const context={...ctx,danger:danger(dex,form,v)},base=scoreMove(dex,m,form,v,context);return level==='easy'?base:tacticalScore(m,base,ctx.self,v,context);};
-    const add=(loc,value,damage=0,friendlyFire=0)=>candidates.push({choice:moveChoice(j+1,loc,suffix),score:value,mega:!!suffix,target:loc,damage,friendlyFire,protect:guardMove(m),helping:m.id==='helpinghand',status:m.category==='Status'&&loc>0,supportKey:['tailwind','trickroom','reflect','lightscreen','auroraveil','wideguard','quickguard'].includes(m.id)?m.id:''});
+    const add=(loc,value,damage=0,friendlyFire=0)=>candidates.push({choice:moveChoice(j+1,loc,suffix),score:value,mega:!!suffix,target:loc,damage,friendlyFire,protect:guardMove(m),helping:m.id==='helpinghand',setup:setupMove(m)?{move:m.id,hp:ctx.hp,boost:Math.max(0,ctx.boosts.atk||0,ctx.boosts.spa||0,ctx.boosts.def||0,ctx.boosts.spd||0),speedBoost:ctx.boosts.spe||0,bestDamage:ctx.bestDamage,immediateKO:visible.some(v=>v.hp<.35&&ctx.bestDamage>=v.hp),speedGain:ctx.speedDisadvantage&&['quiverdance','dragondance','agility','rockpolish','shellsmash'].includes(m.id)}:null,redirection:redirectMove(m)?redirection(m):null,status:m.category==='Status'&&loc>0,supportKey:['tailwind','trickroom','reflect','lightscreen','auroraveil','wideguard','quickguard'].includes(m.id)?m.id:''});
     if(targets!==null){
      for(const t of targets){
       if(t.empty){add(t.loc,-950);continue;}
       if(t.side==='ally'){
        const af=formFor(dex,t.p),aid=id(t.p.ability),factor=effectiveness(dex,m,af.types);
-       let value=damageCategory(m)?-900:['healpulse','floralhealing'].includes(m.id)?180*(1-hpFraction(t.p)):['helpinghand','decorate','coaching'].includes(m.id)?65:-55;
+       let value=m.id==='pollenpuff'?180*(1-hpFraction(t.p))-(hpFraction(t.p)>.85?90:0):damageCategory(m)?-900:['healpulse','floralhealing'].includes(m.id)?180*(1-hpFraction(t.p)):['helpinghand','decorate','coaching'].includes(m.id)?65:-55;
        if(damageCategory(m)&&immunities[aid]?.includes(m.type)&&!['moldbreaker','teravolt','turboblaze'].includes(id(ctx.ability)))value=35;
-       if(damageCategory(m)&&value<0)continue;
+       if(damageCategory(m)&&m.id!=='pollenpuff'&&value<0)continue;
        add(t.loc,value);
       }else{const v=publicFoes[t.position];if(v)add(t.loc,score(v),damageCategory(m)?estimatedFraction(offense(dex,m,form,v,ctx)):0);}
      }
@@ -201,7 +222,7 @@ export class ArenaAI extends RandomPlayerAI {
    }
    if(!candidates.length){const slot=(a.moves||[]).findIndex(m=>!m.disabled),index=Math.max(0,slot),targets=requestedTargets(a.moves?.[index],i,own,foes);return [{choice:moveChoice(index+1,targets?.[0]?.loc||0,suffix),score:-1000,mega:!!suffix}];}
    if(level==='easy')return candidates.map(c=>({...c,score:this.rng()*100}));
-   return candidates.sort((a,b)=>b.score-a.score).slice(0,14);
+   const sorted=candidates.sort((a,b)=>b.score-a.score),top=sorted.slice(0,14);for(const c of sorted)if((c.setup||c.redirection)&&!top.includes(c))top.push(c);return top;
   });
   const pair=choosePair(options[0]||[{choice:'pass',score:0}],options[1]||[{choice:'pass',score:0}],{rng:this.rng,level,foes:publicFoes,own});
   if(!pair){this.choose('default');return;}
