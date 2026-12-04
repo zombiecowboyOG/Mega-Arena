@@ -10,7 +10,8 @@ const customSpriteURLs=new Map([
 export function spriteURL(species,back=false,{fallback=false}={}){
  const key=speciesOf(species).toLowerCase().replace(/[^a-z0-9-]/g,'');
  if(!fallback&&customSpriteURLs.has(key))return customSpriteURLs.get(key);
- const custom=customSpriteBases.get(key)||key;
+ // Showdown uses megax/megay/megaz (without a second hyphen) for named Mega variants.
+ const custom=(customSpriteBases.get(key)||key).replace(/-mega-([xyz])$/,'-mega$1');
  return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+'/'+custom+'.png';
 }
 

@@ -36,3 +36,10 @@ test('approved Mega Butterfree artwork replaces only its custom Mega sprite',()=
  assert.match(spriteURL('Butterfree-Mega',true,{fallback:true}),/gen5-back\/butterfree\.png$/);
  assert.match(spriteURL('Beedrill-Mega'),/gen5\/beedrill-mega\.png$/);
 });
+
+test('lettered Mega variants resolve to Showdown Gen V front and back filenames',()=>{
+ for(const [species,file] of [['Charizard-Mega-X','charizard-megax'],['Charizard-Mega-Y','charizard-megay'],['Mewtwo-Mega-X','mewtwo-megax'],['Mewtwo-Mega-Y','mewtwo-megay'],['Absol-Mega-Z','absol-megaz']]){
+  assert.equal(spriteURL(species),'https://play.pokemonshowdown.com/sprites/gen5/'+file+'.png');
+  assert.equal(spriteURL(species,true),'https://play.pokemonshowdown.com/sprites/gen5-back/'+file+'.png');
+ }
+});
