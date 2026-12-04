@@ -48,3 +48,6 @@ Cosmetic patterns, trims, hats, palettes and equivalent forms are removed from s
 
 ## v0.17 — Random regional champions
 Each new run locks a randomly selected route: Kanto Blue/Red/Trace (Trace's two versions split his one-third chance), Hoenn Steven/Wallace (Juan replaces Wallace as Gym Leader if needed), Unova Alder/Iris, Alola Hau/Kukui. Other regions have their existing single champion. Alola's Elite Four remains unchanged. Wallace's Champion roster is his Emerald League party, ace Milotic. Existing runs retain their original routes and existing crests remain valid.
+
+## v0.18 — Champion team variants
+New runs select a named Champion uniformly, then select one of that Champion's distinct available parties uniformly. Blue (six FRLG initial/rematch teams), Red (three generations), Trace (two versions), Lance (initial species-clause adaptation/rematch), Steven (two ORAS League teams), Cynthia (three BDSP teams), Iris (standard/Challenge Mode rematch), Hau and Kukui (three starter-dependent teams each), Leon (three starter-dependent teams), and Geeta (initial/Indigo Disk) are supported. Wallace, Alder and Diantha retain their existing fixed League parties. Variants are stored as the final route key, preserving the selected opponent across reloads. Juan substitution is unchanged. Mega-only rules and six distinct species remain enforced.
