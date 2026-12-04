@@ -176,3 +176,16 @@ test('Mega Beedrill uses a legal Singles pivot preset and preserves its Doubles 
   for(const m of p.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Beedrill')).has(idFor(m)),m);
  }
 });
+
+test('Mega Arbok retains Dread Pattern and uses legal format-specific Glare presets',()=>{
+ const singles=byId.get('arbokmega'),doubles=doublesCatalog(Dex,dex,catalog).find(p=>p.id==='arbokmega');
+ assert.deepEqual(singles.set.moves,['Gunk Shot','Crunch','Earthquake','Glare']);
+ assert.deepEqual(doubles.set.moves,['Gunk Shot','Crunch','Protect','Glare']);
+ assert.deepEqual(dex.species.get('Arbok-Mega').baseStats,{hp:60,atk:135,def:89,spa:55,spd:99,spe:110});
+ assert.equal(dex.species.get('Arbok-Mega').abilities[0],'Dread Pattern');
+ for(const p of [singles,doubles]){
+  assert.equal(p.set.ability,'Intimidate');assert.equal(p.set.nature,'Jolly');assert.equal(p.set.item,'Arbokite');
+  assert.deepEqual(p.set.evs,{atk:252,spe:252,spd:4});
+  for(const move of p.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Arbok')).has(idFor(move)),move);
+ }
+});
