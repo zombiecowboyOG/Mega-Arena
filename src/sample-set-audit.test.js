@@ -4,6 +4,7 @@ import {Dex} from '@pkmn/sim';
 import {makeMod,id} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
 import {coherentMoves} from './randbats.js';
+import {effectiveMoveType} from './preset-review.js';
 import {validateTeam} from './validation.js';
 
 // Review candidates, not blanket bans. Off-category attacks can be intentional,
@@ -15,7 +16,7 @@ function audit(dex,p,format){
  const direct=attacks.filter(m=>!utilityDamage.has(m.id));
  const relevant=direct.length?direct:attacks;
  const has=m=>ms.some(x=>x.id===m),flag=(code,detail)=>flags.push({code,detail});
- const effectiveType=m=>m.type==='Normal'&&['aerilate','pixilate','refrigerate','galvanize'].includes(a)?({aerilate:'Flying',pixilate:'Fairy',refrigerate:'Ice',galvanize:'Electric'})[a]:m.type;
+ const effectiveType=m=>effectiveMoveType(m,form,dex.items.get(s.item),p.megaAbility||s.ability);
  if(!coherentMoves(dex,s.moves,p.megaAbility||s.ability,s.item,form.types))flag('dependency','Review item, ability or move combination');
  for(const m of direct){
   const stat=m.category==='Physical'?'atk':'spa',other=stat==='atk'?'spa':'atk';
@@ -38,18 +39,20 @@ function audit(dex,p,format){
 test('catalog competitive review: both formats and approved customs',()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex)),singles=buildCatalog(Dex,dex),doubles=doublesCatalog(Dex,dex,singles);
  for(const [format,rows] of [['singles',singles],['doubles',doubles]]){
-  const flagged=[],counts={};let invalid=0;
+  const flagged=[],counts={};let invalid=0,changed=0;
   for(const p of rows){
-   const errors=validateTeam(Dex,dex,[p.set]);if(errors.length)invalid++;
+   const errors=validateTeam(Dex,dex,[p.set]);if(errors.length){invalid++;console.log('AUDIT_INVALID '+JSON.stringify({format,id:p.id,errors}));}if(p.review?.length)changed++;
    const flags=audit(dex,p,format);
    for(const {code} of flags)counts[code]=(counts[code]||0)+1;
    if(flags.length)flagged.push({id:p.id,custom:p.source==='Approved custom Mega build',flags});
   }
   const pheromosa=rows.find(p=>p.id==='pheromosa');
-  console.log('AUDIT_SUMMARY '+JSON.stringify({format,total:rows.length,flagged:flagged.length,invalid,counts}));
+  console.log('AUDIT_SUMMARY '+JSON.stringify({format,total:rows.length,flagged:flagged.length,invalid,changed,counts}));
   console.log('AUDIT_PHEROMOSA '+JSON.stringify({format,preset:pheromosa?.set,role:pheromosa?.role,source:pheromosa?.source,flags:pheromosa?audit(dex,pheromosa,format):[]}));
   const codes=[...new Set(flagged.flatMap(r=>r.flags.map(f=>f.code)))];
   for(const code of codes)console.log('AUDIT_CANDIDATES '+JSON.stringify({format,code,ids:flagged.filter(r=>r.flags.some(f=>f.code===code)).map(r=>r.id)}));
-  assert.ok(rows.length>400);assert.ok(pheromosa);assert.equal(invalid,0,'Existing preset legality regression');
+  for(const p of rows.filter(p=>p.review?.length))console.log('AUDIT_CHANGED '+JSON.stringify({format,id:p.id,changes:p.review,set:p.set}));
+  assert.ok(rows.length>400);assert.ok(pheromosa);assert.equal(pheromosa.set.nature,'Naive');assert.equal(pheromosa.set.evs.spe,252);assert.ok(pheromosa.set.moves.includes('Ice Beam'));assert.ok(format!=='doubles'||pheromosa.set.moves.includes('Protect'));assert.equal(invalid,0,'Existing preset legality regression');
+  const poliwrath=rows.find(p=>p.id==='poliwrathmega');assert.ok(coherentMoves(dex,poliwrath.set.moves,poliwrath.megaAbility,poliwrath.set.item,poliwrath.types),'Mega Poliwrath needs a coherent moveset');
  }
 });
