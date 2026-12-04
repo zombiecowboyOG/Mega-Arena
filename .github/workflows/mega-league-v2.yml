@@ -13,49 +13,50 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        format: [singles, doubles]
-        variant: [dead-host, feeding-ground]
+        variant: [control, coverage, bulky-attacker]
     runs-on: ubuntu-latest
     env:
-      MEGA_LEAGUE_FOCUS: parasectmega
-      MEGA_LEAGUE_FORMAT: ${{ matrix.format }}
+      MEGA_LEAGUE_FOCUS: nidoqueenmega
+      MEGA_LEAGUE_FORMAT: singles
       MEGA_LEAGUE_ROLE_RETEST: '1'
-      MEGA_LEAGUE_ROLE_BASELINE_SUFFIX: ${{ matrix.format == 'singles' && '-role-v1' || '-role-v1-defensive-doubles-retest' }}
-      MEGA_LEAGUE_PARASECT_ABILITY: ${{ matrix.variant == 'dead-host' && 'Dead Host' || 'Feeding Ground' }}
+      MEGA_LEAGUE_ROLE_BASELINE_SUFFIX: '-role-v1'
+      MEGA_LEAGUE_NIDOQUEEN_VARIANT: ${{ matrix.variant }}
       MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
-      TRIAL_VARIANT: ${{ matrix.variant }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install
-      - name: Verify standalone experimental 50 percent damage ability
-        run: node --test src/feeding-ground-trial.test.js src/custom-abilities.test.js
-      - name: Run 100 paired battles
+      - name: Verify approved mechanics
+        run: node --test src/custom-abilities.test.js src/butterfree-partnership.test.js
+      - name: Run 100 paired Singles battles
         run: |
           node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
           import assert from 'node:assert/strict';
-          const focus=process.env.MEGA_LEAGUE_FOCUS,format=process.env.MEGA_LEAGUE_FORMAT,variant=process.env.TRIAL_VARIANT;
+          const focus=process.env.MEGA_LEAGUE_FOCUS,variant=process.env.MEGA_LEAGUE_NIDOQUEEN_VARIANT;
           const load=name=>JSON.parse(readFileSync(process.env.MEGA_LEAGUE_OUTPUT_DIR+'/'+focus+'-'+name+'.json','utf8'));
-          const panel=load('panel'),result=load(format);
-          const baseline=JSON.parse(readFileSync('reports/league-v2-'+focus+process.env.MEGA_LEAGUE_ROLE_BASELINE_SUFFIX+'.json','utf8')).results.find(r=>r.format===format);
+          const panel=load('panel'),result=load('singles');
+          const baseline=JSON.parse(readFileSync('reports/league-v2-nidoqueenmega-role-v1.json','utf8')).results.find(r=>r.format==='singles');
           assert.equal(result.focus,focus);assert.equal(result.games,100);assert.equal(result.errors.length,0);
-          assert.equal(result.megaAbility,process.env.MEGA_LEAGUE_PARASECT_ABILITY);assert.deepEqual(result.megaStats,baseline.megaStats);
-          assert.deepEqual(result.set,baseline.set);assert.deepEqual(result.focusTeamSets,baseline.focusTeamSets);
-          assert.deepEqual(result.opponentTeamSets,baseline.opponentTeamSets);assert.deepEqual(result.rows.map(r=>r.seed),baseline.rows.map(r=>r.seed));
+          assert.equal(result.megaAbility,'Friend Guard');assert.deepEqual(result.megaStats,baseline.megaStats);
+          assert.equal(result.queenTrial,variant);
+          assert.deepEqual(result.opponentTeamSets,baseline.opponentTeamSets);
+          assert.deepEqual(result.focusTeamSets.map(t=>t.slice(1)),baseline.focusTeamSets.map(t=>t.slice(1)));
+          assert.deepEqual(result.rows.map(r=>r.seed),baseline.rows.map(r=>r.seed));
           assert.equal(result.rolePerformance.samples,result.transformed);
-          if(variant==='feeding-ground')assert.ok(result.feedingPerformance.selfBoostedHits+result.feedingPerformance.allyBoostedHits>0,'Feeding Ground must activate in real battles');
-          else assert.equal(result.feedingPerformance.boostedGames,0);
-          console.log(JSON.stringify({format,variant,wins:result.wins,losses:result.losses,winRate:result.winRate,feeding:result.feedingPerformance}));
+          if(variant==='control')assert.deepEqual(result.set,baseline.set);
+          else assert.deepEqual(result.set.moves,['Earth Power','Sludge Wave','Stealth Rock','Ice Beam']);
+          if(variant==='bulky-attacker'){assert.equal(result.set.nature,'Modest');assert.deepEqual(result.set.evs,{hp:252,spa:252,spd:4});}
+          console.log(JSON.stringify({variant,wins:result.wins,losses:result.losses,winRate:result.winRate,set:result.set}));
           mkdirSync('out',{recursive:true});
-          writeFileSync('out/league-v2-parasectmega-'+variant+'-'+format+'-ability-50-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results:[result]},null,2)+'\n');
+          writeFileSync('out/league-v2-nidoqueenmega-'+variant+'-singles-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results:[result]},null,2)+'\n');
           JS
       - uses: actions/upload-artifact@v4
         with:
-          name: league-v2-parasect-${{ matrix.variant }}-${{ matrix.format }}
+          name: league-v2-nidoqueen-${{ matrix.variant }}
           path: out/*.json
   save-reports:
     needs: benchmark
@@ -68,25 +69,26 @@ jobs:
           ref: main
       - uses: actions/download-artifact@v4
         with:
-          pattern: league-v2-parasect-*
+          pattern: league-v2-nidoqueen-*
           merge-multiple: true
           path: reports
-      - name: Assemble ability comparison
+      - name: Assemble paired comparison
         run: |
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync} from 'node:fs';
           import assert from 'node:assert/strict';
-          const load=(variant,format,power=50)=>JSON.parse(readFileSync('reports/league-v2-parasectmega-'+variant+'-'+format+(power===50?'-ability-50-retest':'-ability-retest')+'.json','utf8')).results[0];
-          const summary=r=>({set:r.set,megaAbility:r.megaAbility,wins:r.wins,losses:r.losses,draws:r.draws,limited:r.limited,winRate:r.winRate,transformed:r.transformed,survived:r.survived,averageDamage:r.averageDamage,rolePerformance:r.rolePerformance,deadHostPerformance:r.deadHostPerformance,feedingPerformance:r.feedingPerformance,focusLed:r.focusLed});
-          const formats=['singles','doubles'].map(format=>{const control=load('dead-host',format),feedingGround=load('feeding-ground',format);assert.deepEqual(control.focusTeamSets,feedingGround.focusTeamSets);assert.deepEqual(control.opponentTeamSets,feedingGround.opponentTeamSets);const prior=load('feeding-ground',format,30);assert.deepEqual(prior.focusTeamSets,feedingGround.focusTeamSets);assert.deepEqual(prior.opponentTeamSets,feedingGround.opponentTeamSets);assert.deepEqual(prior.rows.map(r=>r.seed),feedingGround.rows.map(r=>r.seed));return {format,control:summary(control),feedingGround30:summary(prior),feedingGround50:summary(feedingGround)};});
-          writeFileSync('reports/league-v2-parasectmega-feeding-ground-50-comparison.json',JSON.stringify({benchmark:'league-v2',method:'Identical full teams, seeds, approved sets and stats; fresh Dead Host control and 50% Feeding Ground, compared with preserved 30% report; no forced leads or live roster changes.',formats},null,2)+'\n');
+          const load=variant=>JSON.parse(readFileSync('reports/league-v2-nidoqueenmega-'+variant+'-singles-retest.json','utf8')).results[0];
+          const control=load('control'),coverage=load('coverage'),bulkyAttacker=load('bulky-attacker');
+          for(const r of [coverage,bulkyAttacker]){assert.deepEqual(r.opponentTeamSets,control.opponentTeamSets);assert.deepEqual(r.focusTeamSets.map(t=>t.slice(1)),control.focusTeamSets.map(t=>t.slice(1)));assert.deepEqual(r.rows.map(x=>x.seed),control.rows.map(x=>x.seed));}
+          const summary=r=>({set:r.set,megaAbility:r.megaAbility,wins:r.wins,losses:r.losses,draws:r.draws,limited:r.limited,winRate:r.winRate,transformed:r.transformed,survived:r.survived,averageDamage:r.averageDamage,rolePerformance:r.rolePerformance,focusLed:r.focusLed,matchups:r.matchups});
+          writeFileSync('reports/league-v2-nidoqueenmega-singles-comparison.json',JSON.stringify({benchmark:'league-v2',format:'singles',method:'Identical full teams, seeds and stats; vary only focus moves and EVs/nature; retain Friend Guard; no live roster changes.',control:summary(control),coverage:summary(coverage),bulkyAttacker:summary(bulkyAttacker)},null,2)+'\n');
           JS
       - name: Save versioned reports
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add reports/league-v2-parasectmega-*.json
+          git add reports/league-v2-nidoqueenmega-*.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Save Parasect Feeding Ground 50 percent retest'
+            git commit -m 'Save Nidoqueen Singles coverage and bulky attacker retests'
             git push origin main
           fi
