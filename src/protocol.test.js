@@ -43,3 +43,11 @@ test('lettered Mega variants resolve to Showdown Gen V front and back filenames'
   assert.equal(spriteURL(species,true),'https://play.pokemonshowdown.com/sprites/gen5-back/'+file+'.png');
  }
 });
+
+test('Mega Raichu X and Y use dedicated bundled Gen V artwork',()=>{
+ for(const [species,file] of [['Raichu-Mega-X','raichu-megax'],['Raichu-Mega-Y','raichu-megay']]){
+  assert.equal(spriteURL(species),'./sprites/'+file+'.png');
+  assert.equal(spriteURL(species,true),'./sprites/'+file+'.png');
+ }
+ assert.match(spriteURL('Raichu'),/gen5\/raichu\.png$/);
+});

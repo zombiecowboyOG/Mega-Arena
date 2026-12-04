@@ -5,6 +5,8 @@ import {customMegas} from './roster.js';
 const customSpriteBases=new Map(customMegas.map(m=>[m.name.toLowerCase(),m.base.toLowerCase()]));
 // Approved custom artwork. A single front sprite is used for both sides until a rear view is supplied.
 const customSpriteURLs=new Map([
+ ['raichu-mega-x','./sprites/raichu-megax.png'],
+ ['raichu-mega-y','./sprites/raichu-megay.png'],
  ['butterfree-mega','https://cdn.openart.ai/openart-ai/production/2026-12/create-image/WeDEadZNeblaLrL7w4Jh/0217963577667879e89f26b858b9d25ce524a85522bfdafd64fb8_1796357780975_7b546607.png']
 ]);
 export function spriteURL(species,back=false,{fallback=false}={}){
