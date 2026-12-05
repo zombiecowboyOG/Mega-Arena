@@ -1,0 +1,93 @@
+name: Mega Dragalge paired Trick Room retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dragalge-room-retest.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [room-control, room-build, room-partner]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MEGA_LEAGUE_FOCUS: dragalgemega
+      MEGA_LEAGUE_FORMAT: doubles
+      MEGA_LEAGUE_DRAGALGE_VARIANT: ${{ matrix.variant }}
+      MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Run paired Trick Room battles
+        run: |
+          node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {cresseliaSet} from './src/poliwrath-room.js';
+          const v=process.env.MEGA_LEAGUE_DRAGALGE_VARIANT;
+          const r=JSON.parse(readFileSync('benchmark-data/dragalgemega-doubles.json'));
+          const ref=JSON.parse(readFileSync('reports/official-retests/dragalge/dragalge-doubles-pivot.json'));
+          assert.equal(r.games,100);assert.equal(r.errors.length,0);assert.equal(r.dragalgeTrial,v);
+          assert.equal(r.megaAbility,'Regenerator');assert.deepEqual(r.megaStats,ref.megaStats);
+          assert.deepEqual(r.opponentTeamSets,ref.opponentTeamSets);
+          assert.deepEqual(r.rows.map(x=>x.seed),ref.rows.map(x=>x.seed));
+          assert.equal(r.dragalgeRoomPerformance.samples,100);
+          if(v==='room-control'){
+            assert.deepEqual(r.set,ref.set);assert.deepEqual(r.focusTeamSets,ref.focusTeamSets);
+          }else{
+            assert.equal(r.set.nature,'Quiet');assert.equal(r.set.ivs.spe,0);assert.deepEqual(r.set.evs,ref.set.evs);
+            assert.deepEqual(r.set.moves,['Dragon Pulse','Sludge Bomb','Flip Turn','Protect']);
+          }
+          if(v==='room-partner'){
+            assert.ok(r.focusTeamSets.every(t=>JSON.stringify(t[1])===JSON.stringify(cresseliaSet())));
+            assert.ok(r.rows.every(x=>x.leads.includes('Dragalge')&&x.leads.includes('Cresselia')));
+            for(let i=0;i<r.focusTeamSets.length;i++){
+              const original=ref.focusTeamSets[i].slice(1);
+              const existing=original.findIndex(s=>s.species==='Cresselia');
+              original.splice(existing>=0?existing:0,1);
+              assert.deepEqual(r.focusTeamSets[i].slice(2),original);
+            }
+          }else assert.deepEqual(r.focusTeamSets.map(t=>t.slice(1)),ref.focusTeamSets.map(t=>t.slice(1)));
+          mkdirSync('out',{recursive:true});writeFileSync('out/dragalge-'+v+'.json',JSON.stringify(r,null,2)+'\n');
+          console.log(JSON.stringify({v,winRate:r.winRate,wins:r.wins,damage:r.averageDamage,room:r.dragalgeRoomPerformance,set:r.set}));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dragalge-${{ matrix.variant }}
+          path: out/*.json
+  save:
+    needs: benchmark
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dragalge-room-*
+          merge-multiple: true
+          path: reports/official-retests/dragalge-room
+      - name: Compare paired Trick Room results
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const dir='reports/official-retests/dragalge-room';
+          const results=['room-control','room-build','room-partner'].map(variant=>({variant,...JSON.parse(fs.readFileSync(dir+'/dragalge-'+variant+'.json'))}));
+          fs.writeFileSync(dir+'/summary.json',JSON.stringify({workflowRun:process.env.GITHUB_RUN_ID,sourceCommit:process.env.GITHUB_SHA,baselineRun:'47545936150',results:results.map(({variant,set,winRate,wins,losses,limited,transformed,survived,averageDamage,rolePerformance,dragalgeRoomPerformance,focusLed})=>({variant,set,winRate,wins,losses,limited,transformed,survived,averageDamage,rolePerformance,dragalgeRoomPerformance,focusLed}))},null,2)+'\n');
+          JS
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/official-retests/dragalge-room
+          git commit -m 'Save Dragalge paired Trick Room retest' && git pull --rebase origin main && git push origin HEAD:main
