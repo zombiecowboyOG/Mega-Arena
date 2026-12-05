@@ -171,6 +171,10 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='swampertmega'){
+   const set={...p.set,ability:'Torrent',nature:'Jolly',evs:{atk:252,spe:252,spd:4},moves:['Waterfall','High Horsepower','Ice Punch','Protect']};
+   return {...p,set,role:'physical',source:'Approved League V2 Swampert doubles retest'};
+  }
   if(p.id==='blazikenmega'){
    const set={...p.set,moves:['Knock Off','Protect','Flare Blitz','High Jump Kick']};
    return {...p,set,role:'physical',source:'League V2 Blaziken doubles baseline'};
