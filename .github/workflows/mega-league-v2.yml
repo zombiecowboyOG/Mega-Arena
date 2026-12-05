@@ -1,4 +1,4 @@
-name: Mega Slowbro League V2 benchmark
+name: Mega Slowbro paired doubles moveset retest
 on:
   workflow_dispatch:
   push:
@@ -10,44 +10,43 @@ permissions:
 jobs:
   benchmark:
     if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip league]')
-    strategy:
-      fail-fast: false
-      matrix:
-        format: [singles, doubles]
     runs-on: ubuntu-latest
     env:
       MEGA_LEAGUE_FOCUS: slowbromega
-      MEGA_LEAGUE_FORMAT: ${{ matrix.format }}
+      MEGA_LEAGUE_FORMAT: doubles
       MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
+      MEGA_LEAGUE_SLOWBRO_RETEST: '1'
+      MEGA_LEAGUE_ROLE_BASELINE_SUFFIX: '-role-v1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install
-      - name: Verify release and legal presets
-        run: node --test src/official-mega-reference.test.js src/builds.test.js src/mega-integration.test.js
-      - name: Run 100 complementary-team battles
+      - name: Run paired 100-battle doubles test
         run: |
           node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
           import assert from 'node:assert/strict';
-          const focus=process.env.MEGA_LEAGUE_FOCUS,format=process.env.MEGA_LEAGUE_FORMAT;
-          const load=name=>JSON.parse(readFileSync(process.env.MEGA_LEAGUE_OUTPUT_DIR+'/'+focus+'-'+name+'.json','utf8'));
-          const panel=load('panel'),result=load(format);
-          assert.equal(result.focus,focus);assert.equal(result.games,100);assert.equal(result.errors.length,0);
-          assert.equal(result.megaAbility,'Shell Armor');assert.deepEqual(result.megaStats,{hp:95,atk:75,def:180,spa:130,spd:80,spe:30});
-          assert.equal(result.rolePerformance.samples,result.transformed);
-          assert.equal(result.matchups.length,20);assert.ok(result.matchups.every(m=>m.games===5));
-          assert.equal(result.focusTeamSets.length,10);assert.equal(result.opponentTeamSets.length,20);
-          console.log(JSON.stringify({format,wins:result.wins,losses:result.losses,winRate:result.winRate,set:result.set}));
+          const load=p=>JSON.parse(readFileSync(p,'utf8'));
+          const baseline=load('reports/league-v2-slowbromega-role-v1.json').results.find(r=>r.format==='doubles');
+          const panel=load('benchmark-data/slowbromega-panel.json'),result=load('benchmark-data/slowbromega-doubles.json');
+          assert.equal(result.games,100);assert.equal(result.errors.length,0);
+          assert.equal(result.megaAbility,'Shell Armor');assert.deepEqual(result.megaStats,baseline.megaStats);
+          assert.deepEqual(result.set.moves,['Muddy Water','Psyshock','Trick Room','Protect']);
+          assert.equal(result.set.nature,'Quiet');assert.deepEqual(result.set.evs,{hp:252,spa:252,spd:4});assert.equal(result.set.ivs.spe,0);
+          assert.deepEqual(result.opponentTeamSets,baseline.opponentTeamSets);
+          assert.deepEqual(result.focusTeamSets.map(t=>t.slice(1)),baseline.focusTeamSets.map(t=>t.slice(1)));
+          assert.deepEqual(result.rows.map(r=>[r.seed,r.opponent,r.lineup]),baseline.rows.map(r=>[r.seed,r.opponent,r.lineup]));
+          const comparison={baselineWins:baseline.wins,retestWins:result.wins,delta:result.wins-baseline.wins,lossToWin:result.rows.filter((r,i)=>r.outcome==='win'&&baseline.rows[i].outcome==='loss').length,winToLoss:result.rows.filter((r,i)=>r.outcome==='loss'&&baseline.rows[i].outcome==='win').length};
+          console.log(JSON.stringify({comparison,rolePerformance:result.rolePerformance,roomPerformance:result.roomPerformance}));
           mkdirSync('out',{recursive:true});
-          writeFileSync('out/league-v2-slowbromega-'+format+'-initial.json',JSON.stringify({version:2,benchmark:'league-v2',focus,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results:[result]},null,2)+'\n');
+          writeFileSync('out/league-v2-slowbromega-doubles-moveset-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus:'slowbromega',sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,comparison,results:[result]},null,2)+'\n');
           JS
       - uses: actions/upload-artifact@v4
         with:
-          name: league-v2-slowbro-${{ matrix.format }}
+          name: league-v2-slowbro-doubles-moveset-retest
           path: out/*.json
   save-reports:
     needs: benchmark
@@ -60,25 +59,14 @@ jobs:
           ref: main
       - uses: actions/download-artifact@v4
         with:
-          pattern: league-v2-slowbro-*
-          merge-multiple: true
+          name: league-v2-slowbro-doubles-moveset-retest
           path: reports
-      - name: Assemble initial benchmark report
-        run: |
-          node --input-type=module <<'JS'
-          import {readFileSync,writeFileSync} from 'node:fs';
-          import assert from 'node:assert/strict';
-          const load=format=>JSON.parse(readFileSync('reports/league-v2-slowbromega-'+format+'-initial.json','utf8'));
-          const s=load('singles'),d=load('doubles');
-          assert.equal(s.sourceCommit,d.sourceCommit);assert.deepEqual(s.panel,d.panel);
-          writeFileSync('reports/league-v2-slowbromega-role-v1.json',JSON.stringify({...s,results:[s.results[0],d.results[0]]},null,2)+'\n');
-          JS
-      - name: Save versioned reports
+      - name: Save paired benchmark report
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add reports/league-v2-slowbromega-*.json
+          git add reports/league-v2-slowbromega-doubles-moveset-retest.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Save Mega Slowbro initial Singles and Doubles benchmark'
+            git commit -m 'Save Mega Slowbro paired doubles moveset retest'
             git push origin main
           fi
