@@ -1,0 +1,376 @@
+{
+  "workflowRun": "47553314111",
+  "sourceCommit": "9fe588bfd2bdf874db44d6c6cceafb93a67e8583",
+  "baselineRun": "47551415917",
+  "results": [
+    {
+      "format": "doubles",
+      "variant": "storm-control",
+      "set": {
+        "species": "Camerupt",
+        "item": "Cameruptite",
+        "ability": "Solid Rock",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Earth Power",
+          "Heat Wave",
+          "Protect",
+          "Will-O-Wisp"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "winRate": 35,
+      "wins": 35,
+      "losses": 65,
+      "limited": 0,
+      "transformed": 99,
+      "survived": 19,
+      "averageDamage": 96.58947806118304,
+      "rolePerformance": {
+        "samples": 99,
+        "totals": {
+          "activeTurns": 266,
+          "switchIns": 22,
+          "attackAttempts": 168,
+          "damagingActions": 141,
+          "directKOs": 99,
+          "setupKOs": 0,
+          "revengeKOs": 22,
+          "priorityKOs": 0,
+          "physicalTaken": 3661.918604651164,
+          "specialTaken": 4656.104651162791,
+          "healing": 177.03488372093028,
+          "allyHealing": 164.327208973285,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 7,
+          "protectionEvents": 61,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 9562.358328057122,
+          "multiKOBattles": 23
+        },
+        "averages": {
+          "activeTurns": 2.686868686868687,
+          "switchIns": 0.2222222222222222,
+          "attackAttempts": 1.696969696969697,
+          "damagingActions": 1.4242424242424243,
+          "directKOs": 1,
+          "setupKOs": 0,
+          "revengeKOs": 0.2222222222222222,
+          "priorityKOs": 0,
+          "physicalTaken": 36.989076814658226,
+          "specialTaken": 47.031360112755465,
+          "healing": 1.7882311486962654,
+          "allyHealing": 1.6598707977099494,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.0707070707070707,
+          "protectionEvents": 0.6161616161616161,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 96.58947806118304,
+          "multiKOBattles": 0.23232323232323232
+        },
+        "damagePerAttack": 56.91879957176858
+      },
+      "focusLed": 10,
+      "cameruptRoomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 33,
+          "ownSetterStarts": 23,
+          "activeTurns": 43,
+          "attacks": 31,
+          "damage": 1485.0713258190144,
+          "kos": 13,
+          "partnerTurns": 0
+        },
+        "roomGames": 28,
+        "ownSetterGames": 18,
+        "megaRoomGames": 17,
+        "averages": {
+          "roomStarts": 0.33,
+          "ownSetterStarts": 0.23,
+          "activeTurns": 0.43,
+          "attacks": 0.31,
+          "damage": 14.850713258190144,
+          "kos": 0.13,
+          "partnerTurns": 0
+        }
+      },
+      "stormPerformance": {
+        "activations": 0,
+        "boosts": 0,
+        "activationGames": 0
+      }
+    },
+    {
+      "format": "doubles",
+      "variant": "storm-natural",
+      "set": {
+        "species": "Camerupt",
+        "item": "Cameruptite",
+        "ability": "Solid Rock",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Earth Power",
+          "Heat Wave",
+          "Protect",
+          "Will-O-Wisp"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "winRate": 52,
+      "wins": 52,
+      "losses": 48,
+      "limited": 0,
+      "transformed": 92,
+      "survived": 18,
+      "averageDamage": 89.3482519585919,
+      "rolePerformance": {
+        "samples": 92,
+        "totals": {
+          "activeTurns": 285,
+          "switchIns": 20,
+          "attackAttempts": 183,
+          "damagingActions": 136,
+          "directKOs": 80,
+          "setupKOs": 0,
+          "revengeKOs": 17,
+          "priorityKOs": 0,
+          "physicalTaken": 3712.2093023255816,
+          "specialTaken": 4102.616279069766,
+          "healing": 0,
+          "allyHealing": 116.23607934868133,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 16,
+          "protectionEvents": 68,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 8220.039180190455,
+          "multiKOBattles": 19
+        },
+        "averages": {
+          "activeTurns": 3.097826086956522,
+          "switchIns": 0.21739130434782608,
+          "attackAttempts": 1.9891304347826086,
+          "damagingActions": 1.4782608695652173,
+          "directKOs": 0.8695652173913043,
+          "setupKOs": 0,
+          "revengeKOs": 0.18478260869565216,
+          "priorityKOs": 0,
+          "physicalTaken": 40.35010111223458,
+          "specialTaken": 44.593655207280065,
+          "healing": 0,
+          "allyHealing": 1.2634356450943622,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.17391304347826086,
+          "protectionEvents": 0.7391304347826086,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 89.3482519585919,
+          "multiKOBattles": 0.20652173913043478
+        },
+        "damagePerAttack": 44.91824688628664
+      },
+      "focusLed": 16,
+      "cameruptRoomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 26,
+          "ownSetterStarts": 20,
+          "activeTurns": 9,
+          "attacks": 7,
+          "damage": 290.96420790512565,
+          "kos": 3,
+          "partnerTurns": 140
+        },
+        "roomGames": 17,
+        "ownSetterGames": 14,
+        "megaRoomGames": 6,
+        "averages": {
+          "roomStarts": 0.26,
+          "ownSetterStarts": 0.2,
+          "activeTurns": 0.09,
+          "attacks": 0.07,
+          "damage": 2.9096420790512565,
+          "kos": 0.03,
+          "partnerTurns": 1.4
+        }
+      },
+      "stormPerformance": {
+        "activations": 71,
+        "boosts": 0,
+        "activationGames": 27
+      }
+    },
+    {
+      "format": "doubles",
+      "variant": "storm-lead",
+      "set": {
+        "species": "Camerupt",
+        "item": "Cameruptite",
+        "ability": "Solid Rock",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Earth Power",
+          "Heat Wave",
+          "Protect",
+          "Will-O-Wisp"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "winRate": 67,
+      "wins": 67,
+      "losses": 33,
+      "limited": 0,
+      "transformed": 100,
+      "survived": 20,
+      "averageDamage": 62.72403367126514,
+      "rolePerformance": {
+        "samples": 100,
+        "totals": {
+          "activeTurns": 236,
+          "switchIns": 43,
+          "attackAttempts": 98,
+          "damagingActions": 85,
+          "directKOs": 50,
+          "setupKOs": 0,
+          "revengeKOs": 6,
+          "priorityKOs": 0,
+          "physicalTaken": 4831.686046511628,
+          "specialTaken": 4459.593023255812,
+          "healing": 0,
+          "allyHealing": 55.46311524056738,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 21,
+          "protectionEvents": 61,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 6272.403367126514,
+          "multiKOBattles": 10
+        },
+        "averages": {
+          "activeTurns": 2.36,
+          "switchIns": 0.43,
+          "attackAttempts": 0.98,
+          "damagingActions": 0.85,
+          "directKOs": 0.5,
+          "setupKOs": 0,
+          "revengeKOs": 0.06,
+          "priorityKOs": 0,
+          "physicalTaken": 48.31686046511628,
+          "specialTaken": 44.59593023255812,
+          "healing": 0,
+          "allyHealing": 0.5546311524056738,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.21,
+          "protectionEvents": 0.61,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 62.72403367126514,
+          "multiKOBattles": 0.1
+        },
+        "damagePerAttack": 64.00411599108688
+      },
+      "focusLed": 100,
+      "cameruptRoomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 36,
+          "ownSetterStarts": 20,
+          "activeTurns": 8,
+          "attacks": 6,
+          "damage": 432.52659794795886,
+          "kos": 4,
+          "partnerTurns": 132
+        },
+        "roomGames": 27,
+        "ownSetterGames": 15,
+        "megaRoomGames": 5,
+        "averages": {
+          "roomStarts": 0.36,
+          "ownSetterStarts": 0.2,
+          "activeTurns": 0.08,
+          "attacks": 0.06,
+          "damage": 4.325265979479589,
+          "kos": 0.04,
+          "partnerTurns": 1.32
+        }
+      },
+      "stormPerformance": {
+        "activations": 94,
+        "boosts": 0,
+        "activationGames": 40
+      }
+    }
+  ]
+}
