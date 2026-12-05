@@ -168,6 +168,13 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='slowbromega'){
+   // Exact paired retest build approved after 100 battles.
+   return {...p,role:'bulkySpecial',source:'Approved League V2 Slowbro doubles retest',set:{...p.set,ability:'Regenerator',nature:'Quiet',evs:{hp:252,spa:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:0},moves:['Muddy Water','Psyshock','Trick Room','Protect']}};
+  }
+  if(p.id==='farfetchdmega'){
+   return {...p,source:'Approved custom Mega build · initial doubles playtest',set:{...p.set,moves:['Aerial Ace','Sacred Sword','Bitter Blade','Protect']}};
+  }
   const base=Dex.species.get(p.set.species),form=dex.species.get(p.label),pool=new Set(poolFor(Dex,base));
   if(base.id==='rayquaza'&&!p.mega)pool.delete('dragonascent');
   if(!p.mega&&base.evos?.length)return unevolvedPreset(Dex,dex,base,'doubles');

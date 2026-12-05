@@ -88,3 +88,7 @@ The restored Mega Raticate uses Strong Jaw, 55/136/75/40/75/132 base stats and i
 ### Shiny unlocks
 
 In human-controlled singles, doubles and regional challenges, each starting Pokémon form receives one 1/256 cosmetic shiny roll on its first actual entry per battle. A success is saved immediately in browser-local storage, automatically enables its appearance, and remains unlocked after a defeat or a lost Nuzlocke run. Team slot toggles select normal or shiny appearance across teams; distinct starting forms are separate, and Mega forms share their starting form's unlock. Opponents and spectators do not earn unlocks. Shiny sprites use Showdown's Gen V shiny assets and the pinned PokéAPI Z-A shiny artwork (DoveKyle / MyMarshlands); Mega Butterfree uses the original licensed Dracoyan shiny battlers; other custom Mega recolors without approved artwork use shiny base sprites with the Mega marker. Missing assets degrade to available sprites. Unlocks are specific to the browser/profile and can be lost if site data is cleared.
+
+### Mega Farfetch'd release and Mega Slowbro revision
+
+Mega Farfetch'd (Kanto): Normal/Flying, Sharpness, 52/135/65/58/67/100 (477 BST), added moves Sacred Sword, Mighty Cleave, Bitter Blade. Provisional stone name Farfetch'dite. Uses the marked normal/shiny base sprite pending dedicated artwork. Initial role presets prioritize slicing attacks. Mega Slowbro uses the approved Quiet doubles preset (252 HP / 252 SpA / 4 SpD, zero Attack and Speed IVs, Muddy Water / Psyshock / Trick Room / Protect); singles is unchanged.

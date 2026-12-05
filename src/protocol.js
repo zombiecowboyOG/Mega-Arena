@@ -5,7 +5,7 @@ import {customMegas} from './roster.js';
 import {zaSpriteKeys,zaSprites,zaSpriteSource} from './za-sprites.js';
 const zaByKey=new Map(zaSprites.map(s=>[s.key,s.id]));
 const spriteId=species=>speciesOf(species).toLowerCase().replace(/[^a-z0-9]/g,'');
-const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),m.base.toLowerCase()]));
+const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),spriteId(m.base)]));
 const customBattleSpriteKeys = new Map([
  'butterfree', 'raticate', 'fearow', 'arbok', 'sandslash',
  'nidoking', 'ninetales', 'wigglytuff', 'vileplume', 'parasect',
