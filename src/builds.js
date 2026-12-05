@@ -171,6 +171,10 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='sableyemega'){
+   const set={...p.set,ability:'Prankster',nature:'Bold',evs:{hp:252,def:252,spd:4},moves:['Fake Out','Thunder Wave','Foul Play','Will-O-Wisp']};
+   return {...p,set,role:'physicalwall',source:'Approved League V2 Sableye doubles retest'};
+  }
   if(p.id==='gardevoirmega'){
    const set={...p.set,ability:'Trace',nature:'Timid',evs:{spa:252,spe:252,spd:4},moves:['Protect','Focus Blast','Hyper Voice','Psyshock']};
    return {...p,set,role:'special',source:'Approved League V2 Gardevoir doubles retest'};

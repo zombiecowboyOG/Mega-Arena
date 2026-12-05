@@ -61,6 +61,11 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='sableyemega'&&format==='singles'){
+  if(!install(['Foul Play','Knock Off','Recover','Will-O-Wisp'],{nature:'Careful',evs:{hp:252,spd:252,def:4}},'Approved Sableye utility retest'))throw Error('Invalid approved Sableye singles preset');
+  s.ability='Prankster';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'specialwall',review:changes};
+ }
  if(p.id==='blazikenmega'&&format==='singles'){
   if(!install(['Flare Blitz','Close Combat','Knock Off','Swords Dance'],{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Approved Blaziken Close Combat retest'))throw Error('Invalid approved Blaziken singles preset');
   s.ability='Speed Boost';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};

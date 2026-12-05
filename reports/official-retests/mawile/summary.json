@@ -1,0 +1,557 @@
+{
+  "baselineRun": "47543266470",
+  "results": [
+    {
+      "variant": "control",
+      "format": "singles",
+      "games": 100,
+      "wins": 58,
+      "losses": 42,
+      "limited": 0,
+      "winRate": 57.99999999999999,
+      "set": {
+        "species": "Mawile",
+        "item": "Mawilite",
+        "ability": "Intimidate",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Iron Head",
+          "Play Rough",
+          "Sucker Punch",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Huge Power",
+      "megaStats": {
+        "hp": 50,
+        "atk": 105,
+        "def": 125,
+        "spa": 55,
+        "spd": 95,
+        "spe": 50
+      },
+      "rolePerformance": {
+        "samples": 87,
+        "totals": {
+          "activeTurns": 441,
+          "switchIns": 52,
+          "attackAttempts": 331,
+          "damagingActions": 267,
+          "directKOs": 134,
+          "setupKOs": 42,
+          "revengeKOs": 17,
+          "priorityKOs": 46,
+          "physicalTaken": 2086.842105263158,
+          "specialTaken": 3885.197368421052,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 116,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 7,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 13472.508921949266,
+          "multiKOBattles": 33
+        },
+        "averages": {
+          "activeTurns": 5.068965517241379,
+          "switchIns": 0.5977011494252874,
+          "attackAttempts": 3.8045977011494254,
+          "damagingActions": 3.0689655172413794,
+          "directKOs": 1.5402298850574712,
+          "setupKOs": 0.4827586206896552,
+          "revengeKOs": 0.19540229885057472,
+          "priorityKOs": 0.5287356321839081,
+          "physicalTaken": 23.98669086509377,
+          "specialTaken": 44.657441016333934,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 1.3333333333333333,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.08045977011494253,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 154.85642439022143,
+          "multiKOBattles": 0.3793103448275862
+        },
+        "damagePerAttack": 40.702443872958504
+      }
+    },
+    {
+      "variant": "control",
+      "format": "doubles",
+      "games": 100,
+      "wins": 41,
+      "losses": 59,
+      "limited": 0,
+      "winRate": 41,
+      "set": {
+        "species": "Mawile",
+        "item": "Mawilite",
+        "ability": "Intimidate",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Iron Head",
+          "Play Rough",
+          "Sucker Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Huge Power",
+      "megaStats": {
+        "hp": 50,
+        "atk": 105,
+        "def": 125,
+        "spa": 55,
+        "spd": 95,
+        "spe": 50
+      },
+      "rolePerformance": {
+        "samples": 91,
+        "totals": {
+          "activeTurns": 217,
+          "switchIns": 6,
+          "attackAttempts": 215,
+          "damagingActions": 155,
+          "directKOs": 87,
+          "setupKOs": 0,
+          "revengeKOs": 11,
+          "priorityKOs": 23,
+          "physicalTaken": 2707.8947368421063,
+          "specialTaken": 4971.71052631579,
+          "healing": 0,
+          "allyHealing": 49.746192893401016,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 2,
+          "foeStatuses": 0,
+          "protectionEvents": 38,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 8631.878778170818,
+          "multiKOBattles": 25
+        },
+        "averages": {
+          "activeTurns": 2.3846153846153846,
+          "switchIns": 0.06593406593406594,
+          "attackAttempts": 2.3626373626373627,
+          "damagingActions": 1.7032967032967032,
+          "directKOs": 0.9560439560439561,
+          "setupKOs": 0,
+          "revengeKOs": 0.12087912087912088,
+          "priorityKOs": 0.25274725274725274,
+          "physicalTaken": 29.757085020242926,
+          "specialTaken": 54.63418160786583,
+          "healing": 0,
+          "allyHealing": 0.5466614603670441,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.02197802197802198,
+          "foeStatuses": 0,
+          "protectionEvents": 0.4175824175824176,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 94.85581074912987,
+          "multiKOBattles": 0.27472527472527475
+        },
+        "damagePerAttack": 40.14827338684101
+      }
+    },
+    {
+      "variant": "knock-off",
+      "format": "doubles",
+      "games": 100,
+      "wins": 42,
+      "losses": 58,
+      "limited": 0,
+      "winRate": 42,
+      "set": {
+        "species": "Mawile",
+        "item": "Mawilite",
+        "ability": "Intimidate",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Iron Head",
+          "Play Rough",
+          "Knock Off",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Huge Power",
+      "megaStats": {
+        "hp": 50,
+        "atk": 105,
+        "def": 125,
+        "spa": 55,
+        "spd": 95,
+        "spe": 50
+      },
+      "rolePerformance": {
+        "samples": 91,
+        "totals": {
+          "activeTurns": 206,
+          "switchIns": 11,
+          "attackAttempts": 183,
+          "damagingActions": 146,
+          "directKOs": 89,
+          "setupKOs": 0,
+          "revengeKOs": 11,
+          "priorityKOs": 0,
+          "physicalTaken": 2367.105263157895,
+          "specialTaken": 5077.960526315789,
+          "healing": 0,
+          "allyHealing": 12.238023952095809,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 2,
+          "foeStatuses": 0,
+          "protectionEvents": 45,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 8684.755777606222,
+          "multiKOBattles": 26
+        },
+        "averages": {
+          "activeTurns": 2.2637362637362637,
+          "switchIns": 0.12087912087912088,
+          "attackAttempts": 2.010989010989011,
+          "damagingActions": 1.6043956043956045,
+          "directKOs": 0.978021978021978,
+          "setupKOs": 0,
+          "revengeKOs": 0.12087912087912088,
+          "priorityKOs": 0,
+          "physicalTaken": 26.01214574898786,
+          "specialTaken": 55.80176402544823,
+          "healing": 0,
+          "allyHealing": 0.13448377969336053,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.02197802197802198,
+          "foeStatuses": 0,
+          "protectionEvents": 0.4945054945054945,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 95.43687667699145,
+          "multiKOBattles": 0.2857142857142857
+        },
+        "damagePerAttack": 47.457681844842746
+      }
+    },
+    {
+      "variant": "partner-control",
+      "format": "doubles",
+      "games": 100,
+      "wins": 38,
+      "losses": 62,
+      "limited": 0,
+      "winRate": 38,
+      "set": {
+        "species": "Mawile",
+        "item": "Mawilite",
+        "ability": "Intimidate",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Iron Head",
+          "Play Rough",
+          "Sucker Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "megaAbility": "Huge Power",
+      "megaStats": {
+        "hp": 50,
+        "atk": 105,
+        "def": 125,
+        "spa": 55,
+        "spd": 95,
+        "spe": 50
+      },
+      "rolePerformance": {
+        "samples": 93,
+        "totals": {
+          "activeTurns": 191,
+          "switchIns": 3,
+          "attackAttempts": 188,
+          "damagingActions": 152,
+          "directKOs": 95,
+          "setupKOs": 0,
+          "revengeKOs": 13,
+          "priorityKOs": 31,
+          "physicalTaken": 2683.552631578948,
+          "specialTaken": 5313.157894736843,
+          "healing": 0,
+          "allyHealing": 6.161137440758296,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 3,
+          "foeStatuses": 0,
+          "protectionEvents": 28,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 8070.0095713310975,
+          "multiKOBattles": 25
+        },
+        "averages": {
+          "activeTurns": 2.053763440860215,
+          "switchIns": 0.03225806451612903,
+          "attackAttempts": 2.021505376344086,
+          "damagingActions": 1.6344086021505377,
+          "directKOs": 1.021505376344086,
+          "setupKOs": 0,
+          "revengeKOs": 0.13978494623655913,
+          "priorityKOs": 0.3333333333333333,
+          "physicalTaken": 28.85540464063385,
+          "specialTaken": 57.1307300509338,
+          "healing": 0,
+          "allyHealing": 0.06624878968557307,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.03225806451612903,
+          "foeStatuses": 0,
+          "protectionEvents": 0.3010752688172043,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 86.77429646592579,
+          "multiKOBattles": 0.26881720430107525
+        },
+        "damagePerAttack": 42.925582826229245
+      },
+      "partner": {
+        "species": "Cresselia",
+        "item": "Sitrus Berry",
+        "ability": "Levitate",
+        "nature": "Sassy",
+        "evs": {
+          "hp": 252,
+          "def": 156,
+          "spd": 100
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        },
+        "moves": [
+          "Protect",
+          "Psychic",
+          "Helping Hand",
+          "Lunar Blessing"
+        ],
+        "level": 100
+      }
+    },
+    {
+      "variant": "trick-room",
+      "format": "doubles",
+      "games": 100,
+      "wins": 42,
+      "losses": 58,
+      "limited": 0,
+      "winRate": 42,
+      "set": {
+        "species": "Mawile",
+        "item": "Mawilite",
+        "ability": "Intimidate",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Iron Head",
+          "Play Rough",
+          "Sucker Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "megaAbility": "Huge Power",
+      "megaStats": {
+        "hp": 50,
+        "atk": 105,
+        "def": 125,
+        "spa": 55,
+        "spd": 95,
+        "spe": 50
+      },
+      "rolePerformance": {
+        "samples": 92,
+        "totals": {
+          "activeTurns": 229,
+          "switchIns": 5,
+          "attackAttempts": 234,
+          "damagingActions": 186,
+          "directKOs": 112,
+          "setupKOs": 0,
+          "revengeKOs": 16,
+          "priorityKOs": 30,
+          "physicalTaken": 2762.5000000000005,
+          "specialTaken": 5257.894736842104,
+          "healing": 0,
+          "allyHealing": 24.64916139285411,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 8,
+          "foeStatuses": 0,
+          "protectionEvents": 31,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 9947.258544733148,
+          "multiKOBattles": 31
+        },
+        "averages": {
+          "activeTurns": 2.489130434782609,
+          "switchIns": 0.05434782608695652,
+          "attackAttempts": 2.5434782608695654,
+          "damagingActions": 2.0217391304347827,
+          "directKOs": 1.2173913043478262,
+          "setupKOs": 0,
+          "revengeKOs": 0.17391304347826086,
+          "priorityKOs": 0.32608695652173914,
+          "physicalTaken": 30.027173913043484,
+          "specialTaken": 57.15102974828374,
+          "healing": 0,
+          "allyHealing": 0.26792566731363165,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.08695652173913043,
+          "foeStatuses": 0,
+          "protectionEvents": 0.33695652173913043,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 108.12237548622987,
+          "multiKOBattles": 0.33695652173913043
+        },
+        "damagePerAttack": 42.509651900569004
+      },
+      "partner": {
+        "species": "Cresselia",
+        "item": "Sitrus Berry",
+        "ability": "Levitate",
+        "nature": "Sassy",
+        "evs": {
+          "hp": 252,
+          "def": 156,
+          "spd": 100
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        },
+        "moves": [
+          "Trick Room",
+          "Psychic",
+          "Helping Hand",
+          "Lunar Blessing"
+        ],
+        "level": 100
+      }
+    }
+  ]
+}
