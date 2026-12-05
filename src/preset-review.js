@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Approved male Meowstic offensive Singles build; leave the female form unchanged.
+ if(p.id==='meowsticmmega'){
+  const doubles=format==='doubles',moves=doubles?['Psychic','Shadow Ball','Fake Out','Protect']:['Psychic','Shadow Ball','Thunderbolt','Thunder Wave'];
+  if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Approved male Meowstic offensive retest'))throw Error('Invalid approved male Meowstic '+format+' preset');
+  s.ability='Prankster';s.gender='M';s.ivs={hp:31,atk:doubles?31:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'special',review:changes};
+ }
  // Initial Hypno: Unaware and Recover counter opposing setup without requiring setup of its own.
  if(p.id==='hypnomega'){
   const doubles=format==='doubles';

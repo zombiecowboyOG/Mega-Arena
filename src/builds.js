@@ -171,6 +171,9 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='meowsticmmega'){
+   return {...p,role:'special',source:'Approved League V2 male Meowstic doubles retest',set:{...p.set,ability:'Prankster',nature:'Timid',gender:'M',evs:{spa:252,spe:252,spd:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},moves:['Psychic','Shadow Ball','Fake Out','Protect']}};
+  }
   if(p.id==='dragalgemega'){
    // Approved exact Doubles build from the paired Cresselia retest.
    return {...p,role:'bulkySpecial',source:'Approved League V2 Dragalge doubles retest',set:{...p.set,ability:'Adaptability',nature:'Quiet',evs:{hp:252,spa:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:0},moves:['Dragon Pulse','Sludge Bomb','Flip Turn','Protect']}};
