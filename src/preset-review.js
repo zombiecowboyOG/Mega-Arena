@@ -61,6 +61,15 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Initial Rapidash playtest: preserve the canonical learnset and exploit recoil immunity.
+ if(p.id==='rapidashmega'){
+  const doubles=format==='doubles';
+  const fairy=pool.has('playrough')&&valid(dex.moves.get('Play Rough'));
+  const moves=fairy?(doubles?['Flare Blitz','Play Rough','Wild Charge','Protect']:['Flare Blitz','Play Rough','Wild Charge','High Horsepower']):(doubles?['Flare Blitz','High Horsepower','Wild Charge','Protect']:['Flare Blitz','High Horsepower','Wild Charge','Morning Sun']);
+  if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Rapidash initial recoil-free physical offense'))throw Error('Illegal Rapidash role preset');
+  s.ability='Flash Fire';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'physical',review:changes};
+ }
  // Approved Venomoth: preserve Singles coverage and use the tested Doubles setup set.
  if(p.id==='venomothmega'){
   const doubles=format==='doubles';

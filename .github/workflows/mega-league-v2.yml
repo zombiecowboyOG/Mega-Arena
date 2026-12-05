@@ -13,14 +13,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [control, forced-lead, clefairy, incineroar]
+        format: [singles, doubles]
     runs-on: ubuntu-latest
     env:
-      MEGA_LEAGUE_FOCUS: venomothmega
-      MEGA_LEAGUE_FORMAT: doubles
-      MEGA_LEAGUE_ROLE_RETEST: '1'
-      MEGA_LEAGUE_ROLE_BASELINE_SUFFIX: '-role-v1-setup-doubles-retest'
-      MEGA_LEAGUE_VENOMOTH_PARTNER: ${{ matrix.variant }}
+      MEGA_LEAGUE_FOCUS: rapidashmega
+      MEGA_LEAGUE_FORMAT: ${{ matrix.format }}
       MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
     steps:
       - uses: actions/checkout@v4
@@ -28,38 +25,29 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Verify approved presets and partners
-        run: node --test src/builds.test.js src/team-modes.test.js src/butterfree-partnership.test.js src/tinted-lens-metrics.test.js
-      - name: Run 100 paired Doubles battles
+      - name: Verify release and legal presets
+        run: node --test src/rapidash-release.test.js src/builds.test.js src/mega-integration.test.js
+      - name: Run 100 complementary-team battles
         run: |
           node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
           import assert from 'node:assert/strict';
-          const focus=process.env.MEGA_LEAGUE_FOCUS,variant=process.env.MEGA_LEAGUE_VENOMOTH_PARTNER;
+          const focus=process.env.MEGA_LEAGUE_FOCUS,format=process.env.MEGA_LEAGUE_FORMAT;
           const load=name=>JSON.parse(readFileSync(process.env.MEGA_LEAGUE_OUTPUT_DIR+'/'+focus+'-'+name+'.json','utf8'));
-          const panel=load('panel'),result=load('doubles');
-          const baseline=JSON.parse(readFileSync('reports/league-v2-venomothmega-role-v1-setup-doubles-retest.json','utf8')).results.find(r=>r.format==='doubles');
+          const panel=load('panel'),result=load(format);
           assert.equal(result.focus,focus);assert.equal(result.games,100);assert.equal(result.errors.length,0);
-          assert.equal(result.megaAbility,'Tinted Lens');assert.deepEqual(result.megaStats,baseline.megaStats);
-          assert.equal(result.mothTrial,variant);assert.deepEqual(result.set,baseline.set);
-          assert.deepEqual(result.opponentTeamSets,baseline.opponentTeamSets);assert.deepEqual(result.rows.map(r=>r.seed),baseline.rows.map(r=>r.seed));
+          assert.equal(result.megaAbility,'Magic Guard');assert.deepEqual(result.megaStats,{hp:65,atk:130,def:80,spa:100,spd:95,spe:130});
           assert.equal(result.rolePerformance.samples,result.transformed);
-          if(['control','forced-lead'].includes(variant))assert.deepEqual(result.focusTeamSets,baseline.focusTeamSets);
-          else{
-           assert.deepEqual(result.focusTeamSets.map(t=>[t[0],...t.slice(2)]),baseline.focusTeamSets.map(t=>[t[0],...t.slice(2)]));
-           const species=variant==='clefairy'?'Clefairy':'Incineroar';
-           assert.ok(result.focusTeamSets.every(t=>t[1].species===species&&t.filter(x=>x.species===species).length===1));
-           assert.ok(result.rows.every(r=>r.leads.includes(species)));
-          }
-          if(variant!=='control')assert.equal(result.focusLed,100);
-          console.log(JSON.stringify({variant,wins:result.wins,losses:result.losses,winRate:result.winRate,tinted:result.tintedLensPerformance,partner:result.mothPartnerPerformance}));
+          assert.equal(result.matchups.length,20);assert.ok(result.matchups.every(m=>m.games===5));
+          assert.equal(result.focusTeamSets.length,10);assert.equal(result.opponentTeamSets.length,20);
+          console.log(JSON.stringify({format,wins:result.wins,losses:result.losses,winRate:result.winRate,set:result.set}));
           mkdirSync('out',{recursive:true});
-          writeFileSync('out/league-v2-venomothmega-'+variant+'-partner-retest.json',JSON.stringify({version:2,benchmark:'league-v2',focus,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results:[result]},null,2)+'\n');
+          writeFileSync('out/league-v2-rapidashmega-'+format+'-initial.json',JSON.stringify({version:2,benchmark:'league-v2',focus,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results:[result]},null,2)+'\n');
           JS
       - uses: actions/upload-artifact@v4
         with:
-          name: league-v2-venomoth-partner-${{ matrix.variant }}
+          name: league-v2-rapidash-${{ matrix.format }}
           path: out/*.json
   save-reports:
     needs: benchmark
@@ -72,26 +60,25 @@ jobs:
           ref: main
       - uses: actions/download-artifact@v4
         with:
-          pattern: league-v2-venomoth-partner-*
+          pattern: league-v2-rapidash-*
           merge-multiple: true
           path: reports
-      - name: Assemble paired comparison
+      - name: Assemble initial benchmark report
         run: |
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync} from 'node:fs';
           import assert from 'node:assert/strict';
-          const load=variant=>JSON.parse(readFileSync('reports/league-v2-venomothmega-'+variant+'-partner-retest.json','utf8')).results[0];
-          const control=load('control'),forcedLead=load('forced-lead'),clefairy=load('clefairy'),incineroar=load('incineroar');
-          for(const r of [forcedLead,clefairy,incineroar]){assert.deepEqual(r.opponentTeamSets,control.opponentTeamSets);assert.deepEqual(r.rows.map(x=>x.seed),control.rows.map(x=>x.seed));assert.deepEqual(r.focusTeamSets.map(t=>[t[0],...t.slice(2)]),control.focusTeamSets.map(t=>[t[0],...t.slice(2)]));}
-          const summary=r=>({set:r.set,megaAbility:r.megaAbility,wins:r.wins,losses:r.losses,draws:r.draws,limited:r.limited,winRate:r.winRate,transformed:r.transformed,survived:r.survived,averageDamage:r.averageDamage,rolePerformance:r.rolePerformance,tintedLensPerformance:r.tintedLensPerformance,mothPartnerPerformance:r.mothPartnerPerformance,focusLed:r.focusLed,matchups:r.matchups});
-          writeFileSync('reports/league-v2-venomothmega-partner-comparison.json',JSON.stringify({benchmark:'league-v2',format:'doubles',method:'Exact setup retest teams and seeds; control uses strategic leads; forced-lead control uses original first two slots; experimental partners replace slot 2 and force both leads; no live roster changes.',control:summary(control),forcedLead:summary(forcedLead),clefairy:summary(clefairy),incineroar:summary(incineroar),partners:{clefairy:clefairy.focusTeamSets[0][1],incineroar:incineroar.focusTeamSets[0][1]}},null,2)+'\n');
+          const load=format=>JSON.parse(readFileSync('reports/league-v2-rapidashmega-'+format+'-initial.json','utf8'));
+          const s=load('singles'),d=load('doubles');
+          assert.equal(s.sourceCommit,d.sourceCommit);assert.deepEqual(s.panel,d.panel);
+          writeFileSync('reports/league-v2-rapidashmega-role-v1.json',JSON.stringify({...s,results:[s.results[0],d.results[0]]},null,2)+'\n');
           JS
       - name: Save versioned reports
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add reports/league-v2-venomothmega-*-partner-retest.json reports/league-v2-venomothmega-partner-comparison.json
+          git add reports/league-v2-rapidashmega-*.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Save Venomoth Doubles protective partnership retests'
+            git commit -m 'Save Mega Rapidash initial Singles and Doubles benchmark'
             git push origin main
           fi
