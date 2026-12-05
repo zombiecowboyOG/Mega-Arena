@@ -171,6 +171,10 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='scizormega'){
+   const set={...p.set,ability:'Technician',nature:'Adamant',evs:{hp:252,atk:252,spd:4},moves:['Bullet Punch','Tailwind','U-turn','Protect']};
+   return {...p,set,role:'bulkyPhysical',source:'Approved League V2 Scizor doubles retest'};
+  }
   if(p.id==='ampharosmega'){
    const set={...p.set,moves:['Electroweb','Protect','Dragon Pulse','Volt Switch']};
    return {...p,set,role:'bulkySpecial',source:'Approved League V2 Ampharos doubles retest'};
