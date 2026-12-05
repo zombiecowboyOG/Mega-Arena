@@ -1,0 +1,95 @@
+id,name,kind,ability,singles_win_rate,doubles_win_rate,combined_win_rate,singles_games,doubles_games,singles_limited,doubles_limited
+"charizardmegay","Charizard-Mega-Y","Mega","Drought",77,65,71,100,100,0,0
+"kyogreprimal","Kyogre-Primal","Primal","Primordial Sea",55.55555555555556,79,67.27777777777777,100,100,1,0
+"groudonprimal","Groudon-Primal","Primal","Desolate Land",59,75,67,100,100,0,0
+"rayquazamega","Rayquaza-Mega","Mega","Delta Stream",71,60,65.5,100,100,0,0
+"gallademega","Gallade-Mega","Mega","Inner Focus",69,57.99999999999999,63.5,100,100,0,0
+"kangaskhanmega","Kangaskhan-Mega","Mega","Parental Bond",67,60,63.5,100,100,0,0
+"slowbromega","Slowbro-Mega","Mega","Shell Armor",64,62,63,100,100,0,0
+"scraftymega","Scrafty-Mega","Mega","Intimidate",67,56.00000000000001,61.5,100,100,0,0
+"blastoisemega","Blastoise-Mega","Mega","Mega Launcher",59,63,61,100,100,0,0
+"gengarmega","Gengar-Mega","Mega","Shadow Tag",59,63,61,100,100,0,0
+"greninjamega","Greninja-Mega","Mega","Protean",63,57.99999999999999,60.5,100,100,0,0
+"medichammega","Medicham-Mega","Mega","Pure Power",65,55.00000000000001,60,100,100,0,0
+"gardevoirmega","Gardevoir-Mega","Mega","Pixilate",59,60,59.5,100,100,0,0
+"staraptormega","Staraptor-Mega","Mega","Contrary",59.59595959595959,59,59.29797979797979,100,100,1,0
+"mewtwomegax","Mewtwo-Mega-X","Mega","Steadfast",75,43,59,100,100,0,0
+"scizormega","Scizor-Mega","Mega","Technician",72,45,58.5,100,100,0,0
+"heracrossmega","Heracross-Mega","Mega","Skill Link",68.68686868686868,46,57.34343434343434,100,100,1,0
+"tyranitarmega","Tyranitar-Mega","Mega","Sand Stream",65,49,57,100,100,0,0
+"metagrossmega","Metagross-Mega","Mega","Tough Claws",64.28571428571429,49,56.642857142857146,100,100,2,0
+"pidgeotmega","Pidgeot-Mega","Mega","No Guard",64,49,56.5,100,100,0,0
+"raichumegay","Raichu-Mega-Y","Mega","No Guard",61,52,56.5,100,100,0,0
+"chandeluremega","Chandelure-Mega","Mega","Infiltrator",53,59,56,100,100,0,0
+"floettemega","Floette-Mega","Mega","Fairy Aura",57.99999999999999,54,56,100,100,0,0
+"mewtwomegay","Mewtwo-Mega-Y","Mega","Insomnia",61,51,56,100,100,0,0
+"salamencemega","Salamence-Mega","Mega","Aerilate",55.00000000000001,56.99999999999999,56,100,100,0,0
+"scovillainmega","Scovillain-Mega","Mega","Spicy Spray",58.16326530612245,53,55.58163265306122,100,100,2,0
+"sharpedomega","Sharpedo-Mega","Mega","Strong Jaw",57.99999999999999,53,55.5,100,100,0,0
+"clefablemega","Clefable-Mega","Mega","Magic Bounce",62,48,55,100,100,0,0
+"gyaradosmega","Gyarados-Mega","Mega","Mold Breaker",60,50,55,100,100,0,0
+"malamarmega","Malamar-Mega","Mega","Contrary",56.99999999999999,53,55,100,100,0,0
+"venusaurmega","Venusaur-Mega","Mega","Thick Fat",57.99999999999999,52,55,100,100,0,0
+"baxcaliburmega","Baxcalibur-Mega","Mega","Thermal Exchange",65.65656565656566,44,54.82828282828283,100,100,1,0
+"lopunnymega","Lopunny-Mega","Mega","Scrappy",60,49,54.5,100,100,0,0
+"pyroarmega","Pyroar-Mega","Mega","Fire Mane",57.99999999999999,51,54.5,100,100,0,0
+"tatsugiricurlymega","Tatsugiri-Curly-Mega","Mega","Special Order",60,49,54.5,100,100,0,0
+"golisopodmega","Golisopod-Mega","Mega","Tough Claws",53,55.00000000000001,54,100,100,0,0
+"abomasnowmega","Abomasnow-Mega","Mega","Snow Warning",51,55.00000000000001,53,100,100,0,0
+"absolmegaz","Absol-Mega-Z","Mega","Sharpness",60,46,53,100,100,0,0
+"audinomega","Audino-Mega","Mega","Healer",57.99999999999999,47,52.5,100,100,0,0
+"eelektrossmega","Eelektross-Mega","Mega","Eelevate",60,45,52.5,100,100,0,0
+"falinksmega","Falinks-Mega","Mega","Defiant",56.99999999999999,48,52.5,100,100,0,0
+"pinsirmega","Pinsir-Mega","Mega","Aerilate",67,38,52.5,100,100,0,0
+"tatsugiridroopymega","Tatsugiri-Droopy-Mega","Mega","Special Order",60,45,52.5,100,100,0,0
+"tatsugiristretchymega","Tatsugiri-Stretchy-Mega","Mega","Special Order",60,45,52.5,100,100,0,0
+"banettemega","Banette-Mega","Mega","Prankster",53,51,52,100,100,0,0
+"starmiemega","Starmie-Mega","Mega","Huge Power",61,43,52,100,100,0,0
+"crabominablemega","Crabominable-Mega","Mega","Iron Fist",54,49,51.5,100,100,0,0
+"swampertmega","Swampert-Mega","Mega","Swift Swim",59,44,51.5,100,100,0,0
+"hawluchamega","Hawlucha-Mega","Mega","No Guard",58.58585858585859,44,51.292929292929294,100,100,1,0
+"dianciemega","Diancie-Mega","Mega","Magic Bounce",61.61616161616161,40,50.8080808080808,100,100,1,0
+"lucariomega","Lucario-Mega","Mega","Adaptability",51,50,50.5,100,100,0,0
+"skarmorymega","Skarmory-Mega","Mega","Stalwart",54,47,50.5,100,100,0,0
+"feraligatrmega","Feraligatr-Mega","Mega","Dragonize",52.57731958762887,48,50.28865979381443,100,100,3,0
+"scolipedemega","Scolipede-Mega","Mega","Shell Armor",60,40,50,100,100,0,0
+"chesnaughtmega","Chesnaught-Mega","Mega","Bulletproof",54.54545454545454,45,49.772727272727266,100,100,1,0
+"alakazammega","Alakazam-Mega","Mega","Trace",56.00000000000001,43,49.5,100,100,0,0
+"beedrillmega","Beedrill-Mega","Mega","Adaptability",51,48,49.5,100,100,0,0
+"charizardmegax","Charizard-Mega-X","Mega","Tough Claws",59,40,49.5,100,100,0,0
+"lucariomegaz","Lucario-Mega-Z","Mega","Aura Guard",53,46,49.5,100,100,0,0
+"mawilemega","Mawile-Mega","Mega","Huge Power",57.99999999999999,41,49.5,100,100,0,0
+"delphoxmega","Delphox-Mega","Mega","Levitate",55.00000000000001,43,49,100,100,0,0
+"heatranmega","Heatran-Mega","Mega","Water Compaction",51,47,49,100,100,0,0
+"sableyemega","Sableye-Mega","Mega","Magic Bounce",45,53,49,100,100,0,0
+"meowsticfmega","Meowstic-F-Mega","Mega","Trace",55.55555555555556,42,48.77777777777778,100,100,1,0
+"latiosmega","Latios-Mega","Mega","Levitate",49.494949494949495,48,48.74747474747475,100,100,1,0
+"raichumegax","Raichu-Mega-X","Mega","Electric Surge",47.474747474747474,50,48.73737373737374,100,100,1,0
+"manectricmega","Manectric-Mega","Mega","Intimidate",51,46,48.5,100,100,0,0
+"garchompmegaz","Garchomp-Mega-Z","Mega","Levitate",63,33,48,100,100,0,0
+"glimmoramega","Glimmora-Mega","Mega","Adaptability",57.99999999999999,38,48,100,100,0,0
+"barbaraclemega","Barbaracle-Mega","Mega","Tough Claws",50.505050505050505,45,47.75252525252525,100,100,1,0
+"absolmega","Absol-Mega","Mega","Magic Bounce",51,44,47.5,100,100,0,0
+"aerodactylmega","Aerodactyl-Mega","Mega","Tough Claws",55.00000000000001,40,47.5,100,100,0,0
+"ampharosmega","Ampharos-Mega","Mega","Mold Breaker",46,48,47,100,100,0,0
+"chimechomega","Chimecho-Mega","Mega","Levitate",57.99999999999999,36,47,100,100,0,0
+"golurkmega","Golurk-Mega","Mega","Unseen Fist",59.59595959595959,34,46.79797979797979,100,100,1,0
+"garchompmega","Garchomp-Mega","Mega","Sand Force",52.52525252525253,41,46.76262626262627,100,100,1,0
+"glaliemega","Glalie-Mega","Mega","Refrigerate",45,47,46,100,100,0,0
+"blazikenmega","Blaziken-Mega","Mega","Speed Boost",53.535353535353536,38,45.76767676767677,100,100,1,0
+"latiasmega","Latias-Mega","Mega","Levitate",53.535353535353536,37,45.26767676767677,100,100,1,0
+"houndoommega","Houndoom-Mega","Mega","Solar Power",51.515151515151516,38,44.75757575757576,100,100,1,0
+"excadrillmega","Excadrill-Mega","Mega","Piercing Drill",48,41,44.5,100,100,0,0
+"victreebelmega","Victreebel-Mega","Mega","Innards Out",49,40,44.5,100,100,0,0
+"meganiummega","Meganium-Mega","Mega","Mega Sol",52,36,44,100,100,0,0
+"sceptilemega","Sceptile-Mega","Mega","Lightning Rod",56.99999999999999,31,44,100,100,0,0
+"aggronmega","Aggron-Mega","Mega","Filter",54,32,43,100,100,0,0
+"altariamega","Altaria-Mega","Mega","Pixilate",48,38,43,100,100,0,0
+"emboarmega","Emboar-Mega","Mega","Mold Breaker",51,33,42,100,100,0,0
+"froslassmega","Froslass-Mega","Mega","Snow Warning",46,37,41.5,100,100,0,0
+"dragonitemega","Dragonite-Mega","Mega","Multiscale",37.755102040816325,45,41.37755102040816,100,100,2,0
+"drampamega","Drampa-Mega","Mega","Berserk",43,38,40.5,100,100,0,0
+"steelixmega","Steelix-Mega","Mega","Sand Force",54,26,40,100,100,0,0
+"cameruptmega","Camerupt-Mega","Mega","Sheer Force",42,35,38.5,100,100,0,0
+"meowsticmmega","Meowstic-M-Mega","Mega","Trace",45.26315789473684,28.999999999999996,37.13157894736842,100,100,5,0
+"dragalgemega","Dragalge-Mega","Mega","Regenerator",47,27,37,100,100,0,0
