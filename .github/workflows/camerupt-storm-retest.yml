@@ -59,7 +59,7 @@ jobs:
           assert.ok(r.stormPerformance);
           if(f==='doubles')assert.equal(r.cameruptRoomPerformance.samples,100);
           mkdirSync('out',{recursive:true});writeFileSync('out/camerupt-'+f+'-'+v+'.json',JSON.stringify(r,null,2)+'\n');
-          console.log(JSON.stringify({f,v,winRate:r.winRate,wins:r.wins,limited:r.limited,damage:r.averageDamage,set:r.set,room:r.cameruptRoomPerformance,stormPerformance}));
+          console.log(JSON.stringify({f,v,winRate:r.winRate,wins:r.wins,limited:r.limited,damage:r.averageDamage,set:r.set,room:r.cameruptRoomPerformance,stormPerformance:r.stormPerformance}));
           JS
       - uses: actions/upload-artifact@v4
         with:
