@@ -61,6 +61,11 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='glaliemega'&&format==='singles'){
+  if(!install(['Earthquake','Explosion','Freeze-Dry','Double-Edge'],{nature:'Naive',evs:{atk:252,spe:252,spd:4}},'Approved Glalie Double-Edge retest'))throw Error('Invalid approved Glalie singles preset');
+  s.ability='Inner Focus';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'physical',review:changes};
+ }
  if(p.id==='absolmegaz'&&format==='singles'){
   if(!install(['Close Combat','Play Rough','Night Slash','Swords Dance'],{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Approved Absol Z Sharpness retest'))throw Error('Invalid approved Absol Z singles preset');
   s.ability='Justified';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
