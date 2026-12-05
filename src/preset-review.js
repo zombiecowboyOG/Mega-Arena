@@ -61,6 +61,11 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='ampharosmega'&&format==='singles'){
+  if(!install(['Dragon Pulse','Thunderbolt','Focus Blast','Volt Switch'],{nature:'Modest',evs:{hp:252,spa:252,spd:4}},'Approved Ampharos offensive pivot retest'))throw Error('Invalid approved Ampharos singles preset');
+  s.ability='Static';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'bulkySpecial',review:changes};
+ }
  if(p.id==='feraligatrmega'&&format==='singles'){
   if(!install(['Crunch','Dragon Dance','Body Slam','Liquidation'],{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Approved Feraligatr Dragonize retest'))throw Error('Invalid approved Feraligatr singles preset');
   s.ability='Sheer Force';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};

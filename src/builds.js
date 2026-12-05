@@ -171,6 +171,10 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='ampharosmega'){
+   const set={...p.set,moves:['Electroweb','Protect','Dragon Pulse','Volt Switch']};
+   return {...p,set,role:'bulkySpecial',source:'Approved League V2 Ampharos doubles retest'};
+  }
   if(p.id==='feraligatrmega'){
    const set={...p.set,nature:'Jolly',evs:{atk:252,spe:252,spd:4},moves:['Ice Punch','Liquidation','Crunch','Protect']};
    return {...p,set,role:'physical',source:'League V2 Feraligatr approved doubles retest'};
