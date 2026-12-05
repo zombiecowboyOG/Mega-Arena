@@ -193,7 +193,7 @@
 </div>
 <details class="rules-note">
 <summary>Team rules</summary>
-<p>Up to six level 100 Pokémon and one Mega Evolution or Primal Reversion per team. Other battle gimmicks and Totem forms are excluded.</p>
+<p>Up to six Pokémon (level 100 by default) and one Mega Evolution or Primal Reversion per team. Other battle gimmicks and Totem forms are excluded.</p>
 </details>
 <div class="panel team-library">
 <div class="toolbar"><h2>Saved teams</h2><span id="team-collection-count" class="result-count"></span></div>
@@ -256,22 +256,23 @@
 <h2 id="team-count">Your team (0/6)</h2>
 <button id="clear-team">Clear team</button>
 </div>
+<p class="builder-help">Add a sample set, then select Edit on any slot to customize its moves, item, ability, nature, EVs and IVs.</p>
 <div id="team-slots">
 </div>
 <div class="toolbar">
 <button id="save">Save team</button>
 <button id="save-as-team">Save as new</button>
-<button id="export-team">Export team text</button>
+<button id="show-team-text">Import / Export</button>
 <button id="reset">Restore sample team</button>
 </div>
 <p id="saveinfo" role="status">
 </p>
-<details>
-<summary>Advanced: import or edit Showdown text</summary>
+<details id="team-text-panel" class="team-text-panel">
+<summary>Showdown import / export</summary>
+<p>Paste a Showdown set or full team, or edit the current text. Import applies only after Arena validation; saved teams stay unchanged until saved.</p>
 <textarea id="team1" spellcheck="false" aria-label="Your team in Showdown format">
 </textarea>
-<button id="apply-text">Apply edited text</button>
-<button id="validate-team">Validate team</button>
+<div class="toolbar team-text-actions"><button id="apply-text">Import / apply</button><button id="validate-team">Validate</button><button id="copy-team-text">Copy text</button><button id="export-team">Download .txt</button><button id="discard-text">Discard text edits</button><label class="import-library-label">Import .txt<input id="import-team-file" type="file" accept=".txt,text/plain"></label></div>
 <pre id="validation-result" role="status">
 </pre>
 </details>
@@ -452,5 +453,6 @@
 <footer><details><summary>Credits &amp; licenses</summary><p>Unofficial, noncommercial Pokémon fan project. Pokémon belongs to its respective rights holders. Battle engine: Pokémon Showdown / @pkmn/sim (MIT). Static sprites sourced from Pokémon Showdown. Mega Raichu X and Y pixel sprites by <a href="https://www.youtube.com/@RetroNC" target="_blank" rel="noopener noreferrer">RetroNC</a>, via <a href="https://github.com/Lerisia/damage-calc-sprite-pack" target="_blank" rel="noopener noreferrer">damage-calc-sprite-pack</a>. Additional Legends: Z-A Mega front and back pixel sprites by <a href="https://github.com/kyledovey" target="_blank" rel="noopener noreferrer">DoveKyle</a> and <a href="https://www.deviantart.com/mymarshlands" target="_blank" rel="noopener noreferrer">MyMarshlands</a>, via <a href="https://github.com/PokeAPI/sprites/pull/236" target="_blank" rel="noopener noreferrer">PokéAPI's Z-A sprite contribution</a>. Mega Butterfree pixel sprites by Dracoyan, concept by SplittingJaws, artwork by Eysselia, published by Anarlaurendil / Pokémon Sacred Phoenix (<a href="https://www.deviantart.com/anarlaurendil/art/Mega-Butterfree-full-sprite-set-971579821" target="_blank" rel="noopener noreferrer">original sprite sheet</a>; cropped front/back, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>).</p></details></footer>
 <script type="module" src="./src/main.js">
 </script>
+<dialog id="set-editor" aria-labelledby="set-editor-title"><div class="set-editor-head"><h2 id="set-editor-title">Edit Pokémon</h2><button id="set-editor-cancel" type="button">Cancel</button></div><div id="set-editor-body"></div><div class="set-editor-footer"><p id="set-editor-error" role="alert"></p><button id="set-editor-apply" type="button">Apply set</button></div></dialog>
 </body>
 </html>

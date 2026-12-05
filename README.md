@@ -100,3 +100,7 @@ Mega Dodrio: Normal/Flying, Triple Threat (single-target damaging moves hit thre
 ### Mega Dewgong release
 
 Mega Dewgong: Water/Ice, Snow Warning, 90/90/110/100/125/60 (575 BST), added move Aurora Veil. Provisional stone: Dewgongite. Initial Calm special-wall presets use Ice Beam, Surf, Aurora Veil, Encore (Singles) or Blizzard, Hydro Pump, Aurora Veil, Protect (Doubles). Marked normal/shiny base sprites pending dedicated artwork.
+
+### Showdown-style team editor
+
+Sample Singles and Doubles sets remain the default when adding Pokémon. Edit any slot to select a sample or customize the held item, starting ability, nature, four moves, EVs, IVs, nickname, gender, level and happiness; the editor previews calculated base and Mega stats. Save keeps the existing browser-local team collections. Import / Export supports pasted Showdown text, text-file upload/download and clipboard copy. Imports and edits use the existing Arena legality rules (including custom stones, learnset changes, one Mega-equivalent slot and the EV cap). Shiny unlocks remain separate from imported sets. JSON collection backups are unchanged.
