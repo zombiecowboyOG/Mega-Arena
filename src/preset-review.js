@@ -61,6 +61,15 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Initial Kantonian Muk: Stamina supplies physical bulk while attacks sustain pressure.
+ if(p.id==='mukmega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Poison Jab','Knock Off','Drain Punch','Protect']:['Poison Jab','Knock Off','Drain Punch','Shadow Sneak'];
+  const alternatives=doubles?[moves,['Poison Jab','Knock Off','Shadow Sneak','Protect'],['Poison Jab','Shadow Sneak','Brick Break','Protect']]:[moves,['Poison Jab','Knock Off','Shadow Sneak','Brick Break'],['Poison Jab','Shadow Sneak','Brick Break','Curse']];
+  if(!alternatives.some(ms=>install(ms,{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Mega Muk initial Stamina physical tank')))throw Error('No legal Muk '+format+' preset: '+JSON.stringify(alternatives.map(ms=>ms.map(n=>({name:n,legal:valid(dex.moves.get(n))})))));
+  s.ability='Poison Touch';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'bulkyPhysical',review:changes};
+ }
  // Initial Dewgong role: Snow Warning enables Aurora Veil and accurate Blizzard.
  if(p.id==='dewgongmega'){
   const moves=format==='doubles'?['Blizzard','Hydro Pump','Aurora Veil','Protect']:['Ice Beam','Surf','Aurora Veil','Encore'];
