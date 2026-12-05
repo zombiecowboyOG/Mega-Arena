@@ -171,6 +171,10 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='skarmorymega'){
+   const set={...p.set,moves:['Brave Bird','Protect','Roost','Tailwind']};
+   return {...p,set,role:'bulkyPhysical',source:'Approved League V2 Skarmory doubles retest'};
+  }
   if(p.id==='heracrossmega'){
    const set={...p.set,ability:'Guts',nature:'Adamant',evs:{atk:252,spe:252,spd:4},moves:['Close Combat','Protect','Pin Missile','Rock Blast']};
    return {...p,set,role:'physical',source:'Approved League V2 Heracross doubles retest'};

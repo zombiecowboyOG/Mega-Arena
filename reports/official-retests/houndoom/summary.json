@@ -1,0 +1,539 @@
+{
+  "baselineRun": "47543266470",
+  "results": [
+    {
+      "variant": "control",
+      "format": "singles",
+      "games": 100,
+      "wins": 51,
+      "losses": 48,
+      "limited": 1,
+      "winRate": 51.515151515151516,
+      "set": {
+        "species": "Houndoom",
+        "item": "Houndoominite",
+        "ability": "Flash Fire",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Fire Blast",
+          "Nasty Plot",
+          "Sludge Bomb"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Solar Power",
+      "megaStats": {
+        "hp": 75,
+        "atk": 90,
+        "def": 90,
+        "spa": 140,
+        "spd": 90,
+        "spe": 115
+      },
+      "rolePerformance": {
+        "samples": 92,
+        "totals": {
+          "activeTurns": 221,
+          "switchIns": 50,
+          "attackAttempts": 218,
+          "damagingActions": 188,
+          "directKOs": 90,
+          "setupKOs": 22,
+          "revengeKOs": 8,
+          "priorityKOs": 0,
+          "physicalTaken": 3039.862542955326,
+          "specialTaken": 4356.0137457044675,
+          "healing": 12.371134020618559,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 62,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 10,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 10341.45372477829,
+          "multiKOBattles": 21
+        },
+        "averages": {
+          "activeTurns": 2.402173913043478,
+          "switchIns": 0.5434782608695652,
+          "attackAttempts": 2.369565217391304,
+          "damagingActions": 2.0434782608695654,
+          "directKOs": 0.9782608695652174,
+          "setupKOs": 0.2391304347826087,
+          "revengeKOs": 0.08695652173913043,
+          "priorityKOs": 0,
+          "physicalTaken": 33.04198416255789,
+          "specialTaken": 47.34797549678769,
+          "healing": 0.13446884805020173,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.6739130434782609,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.10869565217391304,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 112.40710570411184,
+          "multiKOBattles": 0.22826086956521738
+        },
+        "damagePerAttack": 47.437861122836196
+      }
+    },
+    {
+      "variant": "flamethrower",
+      "format": "singles",
+      "games": 100,
+      "wins": 57,
+      "losses": 42,
+      "limited": 1,
+      "winRate": 57.57575757575758,
+      "set": {
+        "species": "Houndoom",
+        "item": "Houndoominite",
+        "ability": "Flash Fire",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Flamethrower",
+          "Nasty Plot",
+          "Sludge Bomb"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Solar Power",
+      "megaStats": {
+        "hp": 75,
+        "atk": 90,
+        "def": 90,
+        "spa": 140,
+        "spd": 90,
+        "spe": 115
+      },
+      "rolePerformance": {
+        "samples": 92,
+        "totals": {
+          "activeTurns": 254,
+          "switchIns": 58,
+          "attackAttempts": 241,
+          "damagingActions": 231,
+          "directKOs": 106,
+          "setupKOs": 31,
+          "revengeKOs": 10,
+          "priorityKOs": 0,
+          "physicalTaken": 3183.161512027491,
+          "specialTaken": 4161.855670103094,
+          "healing": 37.11340206185567,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 66,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 9,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 12312.70313091084,
+          "multiKOBattles": 26
+        },
+        "averages": {
+          "activeTurns": 2.760869565217391,
+          "switchIns": 0.6304347826086957,
+          "attackAttempts": 2.619565217391304,
+          "damagingActions": 2.510869565217391,
+          "directKOs": 1.1521739130434783,
+          "setupKOs": 0.33695652173913043,
+          "revengeKOs": 0.10869565217391304,
+          "priorityKOs": 0,
+          "physicalTaken": 34.59958165247273,
+          "specialTaken": 45.237561631555366,
+          "healing": 0.4034065441506051,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.717391304347826,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.09782608695652174,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 133.8337296838135,
+          "multiKOBattles": 0.2826086956521739
+        },
+        "damagePerAttack": 51.090054485107224
+      }
+    },
+    {
+      "variant": "control",
+      "format": "doubles",
+      "games": 100,
+      "wins": 38,
+      "losses": 62,
+      "limited": 0,
+      "winRate": 38,
+      "set": {
+        "species": "Houndoom",
+        "item": "Houndoominite",
+        "ability": "Flash Fire",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Heat Wave",
+          "Protect",
+          "Sludge Bomb"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Solar Power",
+      "megaStats": {
+        "hp": 75,
+        "atk": 90,
+        "def": 90,
+        "spa": 140,
+        "spd": 90,
+        "spe": 115
+      },
+      "rolePerformance": {
+        "samples": 98,
+        "totals": {
+          "activeTurns": 160,
+          "switchIns": 7,
+          "attackAttempts": 187,
+          "damagingActions": 175,
+          "directKOs": 51,
+          "setupKOs": 0,
+          "revengeKOs": 4,
+          "priorityKOs": 0,
+          "physicalTaken": 4861.168384879724,
+          "specialTaken": 4337.800687285224,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 2,
+          "foeDebuffStages": 0,
+          "foeStatuses": 14,
+          "protectionEvents": 26,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 10144.94123068068,
+          "multiKOBattles": 11
+        },
+        "averages": {
+          "activeTurns": 1.6326530612244898,
+          "switchIns": 0.07142857142857142,
+          "attackAttempts": 1.9081632653061225,
+          "damagingActions": 1.7857142857142858,
+          "directKOs": 0.5204081632653061,
+          "setupKOs": 0,
+          "revengeKOs": 0.04081632653061224,
+          "priorityKOs": 0,
+          "physicalTaken": 49.60375902938494,
+          "specialTaken": 44.263272319236975,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.02040816326530612,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.14285714285714285,
+          "protectionEvents": 0.2653061224489796,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 103.51980847633348,
+          "multiKOBattles": 0.11224489795918367
+        },
+        "damagePerAttack": 54.25102262396086
+      }
+    },
+    {
+      "variant": "flash-fire",
+      "format": "doubles",
+      "games": 100,
+      "wins": 35,
+      "losses": 65,
+      "limited": 0,
+      "winRate": 35,
+      "set": {
+        "species": "Houndoom",
+        "item": "Houndoominite",
+        "ability": "Flash Fire",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Heat Wave",
+          "Protect",
+          "Sludge Bomb"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Solar Power",
+      "megaStats": {
+        "hp": 75,
+        "atk": 90,
+        "def": 90,
+        "spa": 140,
+        "spd": 90,
+        "spe": 115
+      },
+      "rolePerformance": {
+        "samples": 99,
+        "totals": {
+          "activeTurns": 132,
+          "switchIns": 7,
+          "attackAttempts": 169,
+          "damagingActions": 164,
+          "directKOs": 35,
+          "setupKOs": 0,
+          "revengeKOs": 4,
+          "priorityKOs": 0,
+          "physicalTaken": 5419.243986254294,
+          "specialTaken": 4164.26116838488,
+          "healing": 0,
+          "allyHealing": 6.1302681992337185,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 2,
+          "foeDebuffStages": 0,
+          "foeStatuses": 11,
+          "protectionEvents": 19,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 9293.839709735737,
+          "multiKOBattles": 4
+        },
+        "averages": {
+          "activeTurns": 1.3333333333333333,
+          "switchIns": 0.0707070707070707,
+          "attackAttempts": 1.707070707070707,
+          "damagingActions": 1.6565656565656566,
+          "directKOs": 0.35353535353535354,
+          "setupKOs": 0,
+          "revengeKOs": 0.04040404040404041,
+          "priorityKOs": 0,
+          "physicalTaken": 54.73983824499287,
+          "specialTaken": 42.0632441250998,
+          "healing": 0,
+          "allyHealing": 0.061921901002360794,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.020202020202020204,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.1111111111111111,
+          "protectionEvents": 0.1919191919191919,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 93.87716878520946,
+          "multiKOBattles": 0.04040404040404041
+        },
+        "damagePerAttack": 54.99313437713454
+      },
+      "partner": {
+        "species": "Ninetales",
+        "ability": "Flash Fire",
+        "item": "Sitrus Berry",
+        "nature": "Timid",
+        "evs": {
+          "hp": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Heat Wave",
+          "Will-O-Wisp",
+          "Helping Hand",
+          "Protect"
+        ]
+      }
+    },
+    {
+      "variant": "drought",
+      "format": "doubles",
+      "games": 100,
+      "wins": 44,
+      "losses": 56,
+      "limited": 0,
+      "winRate": 44,
+      "set": {
+        "species": "Houndoom",
+        "item": "Houndoominite",
+        "ability": "Flash Fire",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Heat Wave",
+          "Protect",
+          "Sludge Bomb"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Solar Power",
+      "megaStats": {
+        "hp": 75,
+        "atk": 90,
+        "def": 90,
+        "spa": 140,
+        "spd": 90,
+        "spe": 115
+      },
+      "rolePerformance": {
+        "samples": 99,
+        "totals": {
+          "activeTurns": 107,
+          "switchIns": 6,
+          "attackAttempts": 146,
+          "damagingActions": 142,
+          "directKOs": 76,
+          "setupKOs": 0,
+          "revengeKOs": 7,
+          "priorityKOs": 0,
+          "physicalTaken": 4407.560137457045,
+          "specialTaken": 4126.80412371134,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 8,
+          "protectionEvents": 12,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 12557.530903967714,
+          "multiKOBattles": 20
+        },
+        "averages": {
+          "activeTurns": 1.0808080808080809,
+          "switchIns": 0.06060606060606061,
+          "attackAttempts": 1.4747474747474747,
+          "damagingActions": 1.4343434343434343,
+          "directKOs": 0.7676767676767676,
+          "setupKOs": 0,
+          "revengeKOs": 0.0707070707070707,
+          "priorityKOs": 0,
+          "physicalTaken": 44.520809469263085,
+          "specialTaken": 41.68489013849839,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.08080808080808081,
+          "protectionEvents": 0.12121212121212122,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 126.84374650472438,
+          "multiKOBattles": 0.20202020202020202
+        },
+        "damagePerAttack": 86.01048564361447
+      },
+      "partner": {
+        "species": "Ninetales",
+        "ability": "Drought",
+        "item": "Sitrus Berry",
+        "nature": "Timid",
+        "evs": {
+          "hp": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Heat Wave",
+          "Will-O-Wisp",
+          "Helping Hand",
+          "Protect"
+        ]
+      }
+    }
+  ]
+}
