@@ -172,8 +172,8 @@ export function trainerPreset(Dex,dex,catalog,species){
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
   if(p.id==='feraligatrmega'){
-   const set={...p.set,nature:'Jolly',evs:{atk:252,spe:252,spd:4},moves:['Ice Punch','Liquidation','Crunch','Dragon Dance']};
-   return {...p,set,role:'physical',source:'League V2 Feraligatr doubles baseline'};
+   const set={...p.set,nature:'Jolly',evs:{atk:252,spe:252,spd:4},moves:['Ice Punch','Liquidation','Crunch','Protect']};
+   return {...p,set,role:'physical',source:'League V2 Feraligatr approved doubles retest'};
   }
   if(p.id==='meganiummega'){
    return {...p,role:'bulkySpecial',source:'Approved League V2 Meganium solar support retest',set:{...p.set,ability:'Overgrow',nature:'Modest',evs:{hp:252,spa:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Solar Beam','Weather Ball','Helping Hand','Protect']}};
