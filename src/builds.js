@@ -171,6 +171,10 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='blazikenmega'){
+   const set={...p.set,moves:['Knock Off','Protect','Flare Blitz','High Jump Kick']};
+   return {...p,set,role:'physical',source:'League V2 Blaziken doubles baseline'};
+  }
   if(p.id==='sceptilemega'){
    const set={...p.set,ability:'Overgrow',nature:'Timid',evs:{spa:252,spe:252,spd:4},moves:['Dragon Pulse','Focus Blast','Energy Ball','Protect']};
    return {...p,set,role:'special',source:'Approved League V2 Sceptile doubles retest'};

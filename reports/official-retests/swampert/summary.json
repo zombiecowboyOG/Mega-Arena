@@ -1,0 +1,539 @@
+{
+  "baselineRun": "47543266470",
+  "results": [
+    {
+      "variant": "control",
+      "format": "singles",
+      "games": 100,
+      "wins": 59,
+      "losses": 41,
+      "limited": 0,
+      "winRate": 59,
+      "set": {
+        "species": "Swampert",
+        "item": "Swampertite",
+        "ability": "Damp",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Ice Punch",
+          "Superpower",
+          "Waterfall"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Swift Swim",
+      "megaStats": {
+        "hp": 100,
+        "atk": 150,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "rolePerformance": {
+        "samples": 95,
+        "totals": {
+          "activeTurns": 351,
+          "switchIns": 95,
+          "attackAttempts": 307,
+          "damagingActions": 259,
+          "directKOs": 99,
+          "setupKOs": 0,
+          "revengeKOs": 14,
+          "priorityKOs": 0,
+          "physicalTaken": 2150.1466275659823,
+          "specialTaken": 3840.469208211144,
+          "healing": 73.90029325513197,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 2,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 12709.470078952107,
+          "multiKOBattles": 25
+        },
+        "averages": {
+          "activeTurns": 3.694736842105263,
+          "switchIns": 1,
+          "attackAttempts": 3.231578947368421,
+          "damagingActions": 2.7263157894736842,
+          "directKOs": 1.0421052631578946,
+          "setupKOs": 0,
+          "revengeKOs": 0.14736842105263157,
+          "priorityKOs": 0,
+          "physicalTaken": 22.633122395431393,
+          "specialTaken": 40.425991665380465,
+          "healing": 0.7778978237382312,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.021052631578947368,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 133.78389556791691,
+          "multiKOBattles": 0.2631578947368421
+        },
+        "damagePerAttack": 41.39892533860621
+      }
+    },
+    {
+      "variant": "control",
+      "format": "doubles",
+      "games": 100,
+      "wins": 44,
+      "losses": 56,
+      "limited": 0,
+      "winRate": 44,
+      "set": {
+        "species": "Swampert",
+        "item": "Swampertite",
+        "ability": "Torrent",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flip Turn",
+          "High Horsepower",
+          "Icy Wind",
+          "Superpower"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Swift Swim",
+      "megaStats": {
+        "hp": 100,
+        "atk": 150,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "rolePerformance": {
+        "samples": 100,
+        "totals": {
+          "activeTurns": 456,
+          "switchIns": 74,
+          "attackAttempts": 473,
+          "damagingActions": 383,
+          "directKOs": 148,
+          "setupKOs": 0,
+          "revengeKOs": 11,
+          "priorityKOs": 0,
+          "physicalTaken": 3795.601173020528,
+          "specialTaken": 4405.865102639295,
+          "healing": 0,
+          "allyHealing": 6.25,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 6,
+          "foeDebuffStages": 139,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 66,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 16783.353298111724,
+          "multiKOBattles": 43
+        },
+        "averages": {
+          "activeTurns": 4.56,
+          "switchIns": 0.74,
+          "attackAttempts": 4.73,
+          "damagingActions": 3.83,
+          "directKOs": 1.48,
+          "setupKOs": 0,
+          "revengeKOs": 0.11,
+          "priorityKOs": 0,
+          "physicalTaken": 37.95601173020528,
+          "specialTaken": 44.05865102639295,
+          "healing": 0,
+          "allyHealing": 0.0625,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.06,
+          "foeDebuffStages": 1.39,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0.66,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 167.83353298111723,
+          "multiKOBattles": 0.43
+        },
+        "damagePerAttack": 35.48277652877743
+      }
+    },
+    {
+      "variant": "physical",
+      "format": "doubles",
+      "games": 100,
+      "wins": 56,
+      "losses": 44,
+      "limited": 0,
+      "winRate": 56.00000000000001,
+      "set": {
+        "species": "Swampert",
+        "item": "Swampertite",
+        "ability": "Torrent",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Waterfall",
+          "High Horsepower",
+          "Ice Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Swift Swim",
+      "megaStats": {
+        "hp": 100,
+        "atk": 150,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "rolePerformance": {
+        "samples": 100,
+        "totals": {
+          "activeTurns": 594,
+          "switchIns": 11,
+          "attackAttempts": 534,
+          "damagingActions": 385,
+          "directKOs": 180,
+          "setupKOs": 2,
+          "revengeKOs": 5,
+          "priorityKOs": 0,
+          "physicalTaken": 3711.143695014662,
+          "specialTaken": 4335.777126099708,
+          "healing": 0,
+          "allyHealing": 68.09210526315789,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 8,
+          "foeDebuffStages": 0,
+          "foeStatuses": 5,
+          "protectionEvents": 73,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 20489.632534297423,
+          "multiKOBattles": 51
+        },
+        "averages": {
+          "activeTurns": 5.94,
+          "switchIns": 0.11,
+          "attackAttempts": 5.34,
+          "damagingActions": 3.85,
+          "directKOs": 1.8,
+          "setupKOs": 0.02,
+          "revengeKOs": 0.05,
+          "priorityKOs": 0,
+          "physicalTaken": 37.11143695014662,
+          "specialTaken": 43.357771260997076,
+          "healing": 0,
+          "allyHealing": 0.6809210526315789,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.08,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.05,
+          "protectionEvents": 0.73,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 204.89632534297422,
+          "multiKOBattles": 0.51
+        },
+        "damagePerAttack": 38.37009837883413
+      }
+    },
+    {
+      "variant": "keen-eye",
+      "format": "doubles",
+      "games": 100,
+      "wins": 58,
+      "losses": 42,
+      "limited": 0,
+      "winRate": 57.99999999999999,
+      "set": {
+        "species": "Swampert",
+        "item": "Swampertite",
+        "ability": "Torrent",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Waterfall",
+          "High Horsepower",
+          "Ice Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Swift Swim",
+      "megaStats": {
+        "hp": 100,
+        "atk": 150,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "rolePerformance": {
+        "samples": 100,
+        "totals": {
+          "activeTurns": 601,
+          "switchIns": 4,
+          "attackAttempts": 536,
+          "damagingActions": 419,
+          "directKOs": 169,
+          "setupKOs": 0,
+          "revengeKOs": 9,
+          "priorityKOs": 0,
+          "physicalTaken": 4008.50439882698,
+          "specialTaken": 4630.791788856305,
+          "healing": 0,
+          "allyHealing": 55.446756425948585,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 4,
+          "foeDebuffStages": 0,
+          "foeStatuses": 10,
+          "protectionEvents": 60,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 21908.21988278932,
+          "multiKOBattles": 42
+        },
+        "averages": {
+          "activeTurns": 6.01,
+          "switchIns": 0.04,
+          "attackAttempts": 5.36,
+          "damagingActions": 4.19,
+          "directKOs": 1.69,
+          "setupKOs": 0,
+          "revengeKOs": 0.09,
+          "priorityKOs": 0,
+          "physicalTaken": 40.0850439882698,
+          "specialTaken": 46.307917888563054,
+          "healing": 0,
+          "allyHealing": 0.5544675642594858,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.04,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.1,
+          "protectionEvents": 0.6,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 219.0821988278932,
+          "multiKOBattles": 0.42
+        },
+        "damagePerAttack": 40.873544557442756
+      },
+      "partner": {
+        "species": "Pelipper",
+        "ability": "Keen Eye",
+        "item": "Sitrus Berry",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Scald",
+          "Hurricane",
+          "Tailwind",
+          "Protect"
+        ]
+      }
+    },
+    {
+      "variant": "drizzle",
+      "format": "doubles",
+      "games": 100,
+      "wins": 54,
+      "losses": 46,
+      "limited": 0,
+      "winRate": 54,
+      "set": {
+        "species": "Swampert",
+        "item": "Swampertite",
+        "ability": "Torrent",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Waterfall",
+          "High Horsepower",
+          "Ice Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Swift Swim",
+      "megaStats": {
+        "hp": 100,
+        "atk": 150,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "rolePerformance": {
+        "samples": 100,
+        "totals": {
+          "activeTurns": 567,
+          "switchIns": 5,
+          "attackAttempts": 534,
+          "damagingActions": 410,
+          "directKOs": 188,
+          "setupKOs": 0,
+          "revengeKOs": 10,
+          "priorityKOs": 0,
+          "physicalTaken": 3852.4926686217013,
+          "specialTaken": 4375.366568914957,
+          "healing": 0,
+          "allyHealing": 93.6046511627907,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 7,
+          "foeDebuffStages": 0,
+          "foeStatuses": 1,
+          "protectionEvents": 44,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 22970.76369964779,
+          "multiKOBattles": 51
+        },
+        "averages": {
+          "activeTurns": 5.67,
+          "switchIns": 0.05,
+          "attackAttempts": 5.34,
+          "damagingActions": 4.1,
+          "directKOs": 1.88,
+          "setupKOs": 0,
+          "revengeKOs": 0.1,
+          "priorityKOs": 0,
+          "physicalTaken": 38.524926686217015,
+          "specialTaken": 43.753665689149564,
+          "healing": 0,
+          "allyHealing": 0.936046511627907,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.07,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.01,
+          "protectionEvents": 0.44,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 229.70763699647787,
+          "multiKOBattles": 0.51
+        },
+        "damagePerAttack": 43.016411422561404
+      },
+      "partner": {
+        "species": "Pelipper",
+        "ability": "Drizzle",
+        "item": "Sitrus Berry",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Scald",
+          "Hurricane",
+          "Tailwind",
+          "Protect"
+        ]
+      }
+    }
+  ]
+}
