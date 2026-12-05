@@ -20,7 +20,7 @@ import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeed
 import {bundledSpriteData} from './bundled-sprite-data.generated.js';
 import {SHINY_STORAGE_KEY,loadShinies,shinyKey,hasShiny,shinyEnabled,toggleShiny,createShinyBattle} from './shinies.js';
 // Embedded PNGs avoid separate asset requests and stale/missing public paths.
-function spriteURL(species,back=false,options){const url=resolveSpriteURL(species,back,options);return bundledSpriteData[url]||url;}
+function spriteURL(species,back=false,options){const url=resolveSpriteURL(species,back,{...options,dexSpecies:dex?.species.get(species)});return bundledSpriteData[url]||url;}
 const shinyCollection=loadShinies(localStorageSafe(SHINY_STORAGE_KEY));
 let shinyStorageError=false;
 function persistShinies(){try{localStorage.setItem(SHINY_STORAGE_KEY,JSON.stringify(shinyCollection));shinyStorageError=false}catch{shinyStorageError=true}}

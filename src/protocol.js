@@ -11,7 +11,19 @@ const customBattleSpriteKeys = new Map([
  'nidoking', 'ninetales', 'wigglytuff', 'vileplume', 'parasect',
  'venomoth', 'dugtrio', 'persian', 'golduck', 'tentacruel', 'golem', 'arcanine', 'machamp',
 ].map(key => [key + 'mega', key + '-mega']));
-export function spriteURL(species,back=false,{fallback=false,shiny=false}={}){
+// Showdown sprite IDs omit punctuation in species names, but keep the
+// separator between a base species and a genuine alternate form.
+const punctuationBases=['ho-oh','porygon-z','jangmo-o','hakamo-o','kommo-o','wo-chien','chien-pao','ting-lu','chi-yu'];
+function spriteFileKey(key,dexSpecies){
+ if(dexSpecies?.exists&&dexSpecies.baseSpecies){
+  const base=spriteId(dexSpecies.baseSpecies);
+  const form=spriteId(dexSpecies.forme||'');
+  return base+(form?'-'+form:'');
+ }
+ for(const base of punctuationBases)if(key===base||key.startsWith(base+'-'))return spriteId(base)+key.slice(base.length);
+ return key;
+}
+export function spriteURL(species,back=false,{fallback=false,shiny=false,dexSpecies}={}){
  const raw=speciesOf(species).toLowerCase().trim();
  const key=raw.replace(/[^a-z0-9-]/g,'');
  const normalized=raw.replace(/[^a-z0-9]/g,'');
@@ -25,7 +37,7 @@ export function spriteURL(species,back=false,{fallback=false,shiny=false}={}){
  if(!fallback&&shiny&&zaByKey.has(bundled))return 'https://raw.githubusercontent.com/PokeAPI/sprites/'+zaSpriteSource+'/sprites/pokemon/'+(back?'back/':'')+'shiny/'+zaByKey.get(bundled)+'.png';
  // Showdown uses megax/megay/megaz (without a second hyphen) for named Mega variants.
  const baseAliases={meowsticm:'meowstic',meowsticmale:'meowstic',meowsticf:'meowstic-f',meowsticfemale:'meowstic-f',tatsugiricurly:'tatsugiri',tatsugiridroopy:'tatsugiri-droopy',tatsugiristretchy:'tatsugiri-stretchy'};
- const custom=(sharedMeowsticMega?'meowstic-m-mega':baseAliases[normalized]||customSpriteBases.get(normalized)||key).replace(/-mega-([xyz])$/,'-mega$1');
+ const custom=(sharedMeowsticMega?'meowstic-m-mega':baseAliases[normalized]||customSpriteBases.get(normalized)||spriteFileKey(key,dexSpecies)).replace(/-mega-([xyz])$/,'-mega$1');
  return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+(shiny?'-shiny':'')+'/'+custom+'.png';
 }
 

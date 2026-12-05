@@ -145,3 +145,16 @@ test('Mega fallback mark distinguishes custom Mega forms from base forms and ded
  for(const species of ['Charizard-Mega-X','Beedrill-Mega','Raichu-Mega-X','Venusaur-Mega','Groudon-Primal'])assert.equal(spriteNeedsMegaMark(species),false,species);
  assert.equal(spriteNeedsMegaMark('Butterfree-Mega',false,{fallback:true}),true);
 });
+
+test('punctuation in species names does not break normal or shiny sprite paths',()=>{
+ const pairs=[['Porygon-Z','porygonz'],['Ting-Lu','tinglu'],['Chi-Yu','chiyu'],['Chien-Pao','chienpao'],['Wo-Chien','wochien'],['Ho-Oh','hooh'],['Jangmo-o','jangmoo'],['Hakamo-o','hakamoo'],['Kommo-o','kommoo'],['Mr. Mime','mrmime'],['Type: Null','typenull'],['Farfetch’d','farfetchd'],['Mr. Mime-Galar','mrmime-galar'],['Kommo-o-Totem','kommoo-totem'],['Raichu-Alola','raichu-alola']];
+ for(const [name,file] of pairs)for(const back of [false,true])for(const shiny of [false,true]){
+  assert.equal(spriteURL(name,back,{shiny}), 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+(shiny?'-shiny':'')+'/'+file+'.png',name);
+ }
+});
+test('Dex species metadata normalizes multiword forme suffixes without removing the species-form separator',()=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex));
+ for(const [name,file] of [['Tauros-Paldea-Aqua','tauros-paldeaaqua'],['Porygon-Z','porygonz'],['Ting-Lu','tinglu'],['Urshifu-Rapid-Strike','urshifu-rapidstrike'],['Charizard-Mega-X','charizard-megax'],['Raichu-Alola','raichu-alola']]){
+  assert.equal(spriteURL(name,false,{dexSpecies:dex.species.get(name)}),'https://play.pokemonshowdown.com/sprites/gen5/'+file+'.png',name);
+ }
+});
