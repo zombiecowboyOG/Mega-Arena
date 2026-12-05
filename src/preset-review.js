@@ -61,6 +61,11 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='houndoommega'&&format==='singles'){
+  if(!install(['Dark Pulse','Flamethrower','Nasty Plot','Sludge Bomb'],{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Approved Houndoom Flamethrower retest'))throw Error('Invalid approved Houndoom singles preset');
+  s.ability='Flash Fire';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'special',review:changes};
+ }
  if(p.id==='skarmorymega'&&format==='singles'){
   if(!install(['Iron Head','Brave Bird','Spikes','Roost'],{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Approved Skarmory Spikes retest'))throw Error('Invalid approved Skarmory singles preset');
   s.ability='Sturdy';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
