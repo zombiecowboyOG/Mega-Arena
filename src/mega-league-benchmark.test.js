@@ -76,7 +76,7 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
   if(butterfly)assert.ok(['control','offensive','support','paired-lead'].includes(butterfly));
   const slowbroTrial=focusId==='slowbromega'&&format==='doubles'&&process.env.MEGA_LEAGUE_SLOWBRO_RETEST==='1';
   const chimechoTrial=focusId==='chimechomega'?process.env.MEGA_LEAGUE_CHIMECHO_VARIANT:null;
-  const chimechoMoves={protect:'Protect',gleam:'Dazzling Gleam'};
+  const chimechoMoves={protect:'Protect',gleam:'Dazzling Gleam',terrain:'Dazzling Gleam','terrain-control':'Dazzling Gleam'};
   if(chimechoTrial)assert.ok((format==='singles'?['control']:['control',...Object.keys(chimechoMoves)]).includes(chimechoTrial));
   const chimechoBaseline=chimechoTrial?JSON.parse(readFileSync(new URL('../reports/official-baseline-v2/47543266470/chimechomega.json',import.meta.url),'utf8')).results.find(r=>r.format===format):null;
   const chimechoSet=!chimechoTrial?null:chimechoTrial==='control'?chimechoBaseline.set:{
@@ -300,6 +300,11 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
    opponents=pairedBaseline.opponentTeamSets.map(team=>requireValidTeam(Dex,dex,team));
    assert.deepEqual(opponents,pairedBaseline.opponentTeamSets);
    assert.deepEqual(focusTeams.map(team=>team.slice(1)),pairedBaseline.focusTeamSets.map(team=>team.slice(1)));
+  }
+  if(['terrain','terrain-control'].includes(chimechoTrial)){
+   const partner={species:'Indeedee-F',ability:chimechoTrial==='terrain'?'Psychic Surge':'Own Tempo',
+    item:'Sitrus Berry',nature:'Bold',evs:{hp:252,def:252,spd:4},moves:['Psychic','Follow Me','Helping Hand','Protect']};
+   focusTeams=focusTeams.map(team=>requireValidTeam(Dex,dex,[team[0],partner,...team.slice(2)]));
   }
   if(mawilePartnerTrial){
    const partner=cresseliaSet();

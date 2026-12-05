@@ -1,0 +1,306 @@
+{
+  "baselineRun": "47543266470",
+  "results": [
+    {
+      "chimechoTrial": "gleam",
+      "set": {
+        "species": "Chimecho",
+        "item": "Chimechite",
+        "ability": "Levitate",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Helping Hand",
+          "Icy Wind",
+          "Dazzling Gleam",
+          "Psyshock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 40,
+      "losses": 60,
+      "limited": 0,
+      "rolePerformance": {
+        "samples": 95,
+        "totals": {
+          "activeTurns": 230,
+          "switchIns": 7,
+          "attackAttempts": 232,
+          "damagingActions": 201,
+          "directKOs": 75,
+          "setupKOs": 0,
+          "revengeKOs": 7,
+          "priorityKOs": 0,
+          "physicalTaken": 3142.611683848798,
+          "specialTaken": 5054.639175257733,
+          "healing": 0,
+          "allyHealing": 6.038647342995169,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 3,
+          "foeDebuffStages": 87,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 9035.850149563346,
+          "multiKOBattles": 16
+        },
+        "averages": {
+          "activeTurns": 2.4210526315789473,
+          "switchIns": 0.07368421052631578,
+          "attackAttempts": 2.442105263157895,
+          "damagingActions": 2.1157894736842104,
+          "directKOs": 0.7894736842105263,
+          "setupKOs": 0,
+          "revengeKOs": 0.07368421052631578,
+          "priorityKOs": 0,
+          "physicalTaken": 33.080122987882085,
+          "specialTaken": 53.20672816060772,
+          "healing": 0,
+          "allyHealing": 0.06356470887363336,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.031578947368421054,
+          "foeDebuffStages": 0.9157894736842105,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 95.1142121006668,
+          "multiKOBattles": 0.16842105263157894
+        },
+        "damagePerAttack": 38.94762995501442
+      }
+    },
+    {
+      "chimechoTrial": "terrain-control",
+      "set": {
+        "species": "Chimecho",
+        "item": "Chimechite",
+        "ability": "Levitate",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Helping Hand",
+          "Icy Wind",
+          "Dazzling Gleam",
+          "Psyshock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 36,
+      "losses": 64,
+      "limited": 0,
+      "rolePerformance": {
+        "samples": 93,
+        "totals": {
+          "activeTurns": 252,
+          "switchIns": 11,
+          "attackAttempts": 257,
+          "damagingActions": 239,
+          "directKOs": 88,
+          "setupKOs": 0,
+          "revengeKOs": 9,
+          "priorityKOs": 0,
+          "physicalTaken": 3144.6735395188994,
+          "specialTaken": 5501.3745704467365,
+          "healing": 0,
+          "allyHealing": 55.00137038622338,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 2,
+          "foeDebuffStages": 122,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 11032.934567458415,
+          "multiKOBattles": 25
+        },
+        "averages": {
+          "activeTurns": 2.7096774193548385,
+          "switchIns": 0.11827956989247312,
+          "attackAttempts": 2.763440860215054,
+          "damagingActions": 2.5698924731182795,
+          "directKOs": 0.946236559139785,
+          "setupKOs": 0,
+          "revengeKOs": 0.0967741935483871,
+          "priorityKOs": 0,
+          "physicalTaken": 33.8136939733215,
+          "specialTaken": 59.154565273620825,
+          "healing": 0,
+          "allyHealing": 0.5914125847981009,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.021505376344086023,
+          "foeDebuffStages": 1.3118279569892473,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 118.63370502643457,
+          "multiKOBattles": 0.26881720430107525
+        },
+        "damagePerAttack": 42.92970648816504
+      },
+      "partner": {
+        "species": "Indeedee-F",
+        "ability": "Own Tempo",
+        "item": "Sitrus Berry",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Follow Me",
+          "Helping Hand",
+          "Protect"
+        ]
+      }
+    },
+    {
+      "chimechoTrial": "terrain",
+      "set": {
+        "species": "Chimecho",
+        "item": "Chimechite",
+        "ability": "Levitate",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Helping Hand",
+          "Icy Wind",
+          "Dazzling Gleam",
+          "Psyshock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 42,
+      "losses": 58,
+      "limited": 0,
+      "rolePerformance": {
+        "samples": 93,
+        "totals": {
+          "activeTurns": 246,
+          "switchIns": 10,
+          "attackAttempts": 253,
+          "damagingActions": 233,
+          "directKOs": 90,
+          "setupKOs": 0,
+          "revengeKOs": 9,
+          "priorityKOs": 0,
+          "physicalTaken": 3285.5670103092775,
+          "specialTaken": 5265.292096219933,
+          "healing": 0,
+          "allyHealing": 60.98939433831918,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 2,
+          "foeDebuffStages": 112,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 10727.066652129464,
+          "multiKOBattles": 26
+        },
+        "averages": {
+          "activeTurns": 2.6451612903225805,
+          "switchIns": 0.10752688172043011,
+          "attackAttempts": 2.7204301075268815,
+          "damagingActions": 2.5053763440860215,
+          "directKOs": 0.967741935483871,
+          "setupKOs": 0,
+          "revengeKOs": 0.0967741935483871,
+          "priorityKOs": 0,
+          "physicalTaken": 35.32867753020729,
+          "specialTaken": 56.616044045375624,
+          "healing": 0,
+          "allyHealing": 0.6557999391217116,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.021505376344086023,
+          "foeDebuffStages": 1.2043010752688172,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 115.3448027110695,
+          "multiKOBattles": 0.27956989247311825
+        },
+        "damagePerAttack": 42.39947293331804
+      },
+      "partner": {
+        "species": "Indeedee-F",
+        "ability": "Psychic Surge",
+        "item": "Sitrus Berry",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Follow Me",
+          "Helping Hand",
+          "Protect"
+        ]
+      }
+    }
+  ]
+}
