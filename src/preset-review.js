@@ -61,6 +61,15 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Initial Hypno: Unaware and Recover counter opposing setup without requiring setup of its own.
+ if(p.id==='hypnomega'){
+  const doubles=format==='doubles';
+  const tail=doubles?'Protect':'Thunder Wave';
+  const alternatives=[['Psychic','Dark Pulse','Recover',tail],['Psychic','Foul Play','Recover',tail],['Psychic','Shadow Ball','Recover',tail],['Psyshock','Shadow Ball','Recover',tail]];
+  if(!alternatives.some(ms=>install(ms,{nature:'Calm',evs:{hp:252,spd:252,spa:4}},'Mega Hypno initial Unaware special wall')))throw Error('No legal Hypno '+format+' preset: '+JSON.stringify(alternatives.map(ms=>ms.map(n=>({name:n,legal:valid(dex.moves.get(n))})))));
+  s.ability='Insomnia';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'specialwall',review:changes};
+ }
  // Initial Cloyster: use Skill Link and physical bulk to create Shell Smash openings.
  if(p.id==='cloystermega'){
   const doubles=format==='doubles';
