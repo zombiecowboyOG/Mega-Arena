@@ -1,4 +1,4 @@
-name: Mega Farfetchd League V2 benchmark
+name: Mega Farfetchd League V2 benchmark (corrected preset registration)
 on:
   workflow_dispatch:
   push:
