@@ -76,8 +76,9 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
   if(butterfly)assert.ok(['control','offensive','support','paired-lead'].includes(butterfly));
   const slowbroTrial=focusId==='slowbromega'&&format==='doubles'&&process.env.MEGA_LEAGUE_SLOWBRO_RETEST==='1';
   const meowsticTrial=focusId==='meowsticmmega'?process.env.MEGA_LEAGUE_MEOWSTIC_VARIANT:null;
-  if(meowsticTrial)assert.ok(['control','offense'].includes(meowsticTrial));
-  const meowsticBaseline=meowsticTrial?JSON.parse(readFileSync(new URL('../reports/official-baseline-v2/47543266470/meowsticmmega.json',import.meta.url),'utf8')).results.find(r=>r.format===format):null;
+  if(meowsticTrial)assert.ok(['control','offense','coverage-control','coverage'].includes(meowsticTrial));
+  const meowsticCoverage=!!meowsticTrial&&meowsticTrial.startsWith('coverage');
+  const meowsticBaseline=meowsticCoverage?JSON.parse(readFileSync(new URL('../reports/official-retests/meowstic-m/meowstic-m-'+format+'-offense.json',import.meta.url),'utf8')):meowsticTrial?JSON.parse(readFileSync(new URL('../reports/official-baseline-v2/47543266470/meowsticmmega.json',import.meta.url),'utf8')).results.find(r=>r.format===format):null;
   let meowsticSet=meowsticBaseline?.set;
   if(meowsticTrial==='offense'){
    const pool=poolFor(Dex,Dex.species.get('Meowstic'));
@@ -85,6 +86,11 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
    const moves=candidates.find(ms=>ms.every(n=>pool.has(id(n))));
    assert.ok(moves,'No legal male Meowstic offensive candidate');
    meowsticSet={...meowsticBaseline.set,nature:'Timid',evs:{spa:252,spe:252,spd:4},ivs:{hp:31,atk:format==='doubles'?31:0,def:31,spa:31,spd:31,spe:31},moves};
+   requireValidTeam(Dex,dex,[meowsticSet]);
+  }
+  if(meowsticTrial==='coverage'){
+   const moves=meowsticBaseline.set.moves.map(n=>n===(format==='singles'?'Calm Mind':'Fake Out')?(format==='singles'?'Thunderbolt':'Helping Hand'):n);
+   meowsticSet={...meowsticBaseline.set,moves};
    requireValidTeam(Dex,dex,[meowsticSet]);
   }
   const dragalgeTrial=focusId==='dragalgemega'?process.env.MEGA_LEAGUE_DRAGALGE_VARIANT:null;
