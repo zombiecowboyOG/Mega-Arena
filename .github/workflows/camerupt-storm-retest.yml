@@ -1,0 +1,94 @@
+name: Mega Camerupt paired Storm Drain partner comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/camerupt-storm-retest.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {format: doubles, variant: storm-control}
+          - {format: doubles, variant: storm-natural}
+          - {format: doubles, variant: storm-lead}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MEGA_LEAGUE_FOCUS: cameruptmega
+      MEGA_LEAGUE_FORMAT: ${{ matrix.format }}
+      MEGA_LEAGUE_CAMERUPT_VARIANT: ${{ matrix.variant }}
+      MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/meowstic-m-approved.test.js src/official-mega-reference.test.js
+      - name: Run exact paired battles
+        run: |
+          node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const f=process.env.MEGA_LEAGUE_FORMAT,v=process.env.MEGA_LEAGUE_CAMERUPT_VARIANT;
+          const r=JSON.parse(readFileSync('benchmark-data/cameruptmega-'+f+'.json'));
+          const ref=JSON.parse(readFileSync('reports/official-retests/camerupt/camerupt-doubles-control.json'));
+          assert.equal(r.games,100);assert.equal(r.errors.length,0);assert.equal(r.cameruptTrial,v);
+          assert.equal(r.megaAbility,'Sheer Force');assert.deepEqual(r.megaStats,ref.megaStats);
+          assert.deepEqual(r.opponentTeamSets,ref.opponentTeamSets);
+          assert.deepEqual(r.rows.map(x=>x.seed),ref.rows.map(x=>x.seed));
+          assert.deepEqual(r.set,ref.set);
+          if(v==='storm-control')assert.deepEqual(r.focusTeamSets,ref.focusTeamSets);
+          else{
+            for(let i=0;i<r.focusTeamSets.length;i++){
+              const t=r.focusTeamSets[i],p=t[1],rest=ref.focusTeamSets[i].slice(1);
+              assert.equal(p.species,'Gastrodon');assert.equal(p.ability,'Storm Drain');
+              assert.equal(p.nature,'Relaxed');assert.deepEqual(p.evs,{hp:252,def:252,spd:4});assert.equal(p.ivs.spe,0);
+              assert.deepEqual(p.moves,['Earth Power','Ice Beam','Recover','Protect']);
+              const existing=rest.findIndex(s=>['Gastrodon','Gastrodon-East'].includes(s.species));rest.splice(existing>=0?existing:0,1);
+              assert.deepEqual(t.slice(2),rest);
+            }
+            if(v==='storm-lead')assert.ok(r.rows.every(x=>x.leads.includes('Camerupt')&&x.leads.includes('Gastrodon')));
+          }
+          assert.ok(r.stormPerformance);
+          if(f==='doubles')assert.equal(r.cameruptRoomPerformance.samples,100);
+          mkdirSync('out',{recursive:true});writeFileSync('out/camerupt-'+f+'-'+v+'.json',JSON.stringify(r,null,2)+'\n');
+          console.log(JSON.stringify({f,v,winRate:r.winRate,wins:r.wins,limited:r.limited,damage:r.averageDamage,set:r.set,room:r.cameruptRoomPerformance,stormPerformance}));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: camerupt-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save:
+    needs: benchmark
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: camerupt-*
+          merge-multiple: true
+          path: reports/official-retests/camerupt-storm
+      - name: Assemble paired results
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const dir='reports/official-retests/camerupt-storm';
+          const results=[['doubles','storm-control'],['doubles','storm-natural'],['doubles','storm-lead']].map(([format,variant])=>({format,variant,...JSON.parse(fs.readFileSync(dir+'/camerupt-'+format+'-'+variant+'.json'))}));
+          fs.writeFileSync(dir+'/summary.json',JSON.stringify({workflowRun:process.env.GITHUB_RUN_ID,sourceCommit:process.env.GITHUB_SHA,baselineRun:'47551415917',results:results.map(({format,variant,set,winRate,wins,losses,limited,transformed,survived,averageDamage,rolePerformance,focusLed,cameruptRoomPerformance,stormPerformance})=>({format,variant,set,winRate,wins,losses,limited,transformed,survived,averageDamage,rolePerformance,focusLed,cameruptRoomPerformance,stormPerformance}))},null,2)+'\n');
+          JS
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/official-retests/camerupt-storm
+          git commit -m 'Save Mega Camerupt paired Storm Drain partner comparison' && git pull --rebase origin main && git push origin HEAD:main
