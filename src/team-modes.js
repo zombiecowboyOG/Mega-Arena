@@ -1,4 +1,5 @@
 import {id,occupiesMegaSlot,pickSpeciesFirst} from './roster.js';
+import {cresseliaSet} from './poliwrath-room.js';
 const types=['Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Psychic','Bug','Rock','Ghost','Dragon','Dark','Steel','Fairy'];
 const family=p=>p.family||id(p.base);
 const copy=s=>({...s,moves:[...s.moves],evs:{...s.evs},...(s.ivs?{ivs:{...s.ivs}}:{})});
@@ -59,6 +60,11 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
  const team=[mega],pool=regulars(dex,catalog);
  if(format==='doubles'&&megaId==='butterfreemega'&&size>=2){const p=pool.find(p=>p.id==='amoonguss');if(p)team.push({...p,set:{...p.set,ability:'Regenerator',item:'Rocky Helmet',nature:'Calm',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100}});}
+ // Approved Dragalge Trick Room partnership.
+ if(format==='doubles'&&megaId==='dragalgemega'&&size>=2){
+  const p=pool.find(p=>p.id==='cresselia');
+  if(p)team.push({...p,role:'physicalwall',set:cresseliaSet()});
+ }
  // Approved Singles partnership: a slow defensive pivot for Mega Raticate.
  if(format==='singles'&&megaId==='raticatemega'&&size>=2){
   const p=pool.find(p=>p.id==='corviknight');

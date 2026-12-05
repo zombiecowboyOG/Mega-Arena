@@ -1,0 +1,83 @@
+name: Mega Meowstic male paired offensive retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/meowstic-m-retest.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [singles, doubles]
+        variant: [control, offense]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MEGA_LEAGUE_FOCUS: meowsticmmega
+      MEGA_LEAGUE_FORMAT: ${{ matrix.format }}
+      MEGA_LEAGUE_MEOWSTIC_VARIANT: ${{ matrix.variant }}
+      MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/dragalge-approved.test.js src/official-mega-reference.test.js
+      - name: Run paired battles
+        run: |
+          node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const f=process.env.MEGA_LEAGUE_FORMAT,v=process.env.MEGA_LEAGUE_MEOWSTIC_VARIANT;
+          const r=JSON.parse(readFileSync('benchmark-data/meowsticmmega-'+f+'.json'));
+          const ref=JSON.parse(readFileSync('reports/official-baseline-v2/47543266470/meowsticmmega.json')).results.find(x=>x.format===f);
+          assert.equal(r.games,100);assert.equal(r.errors.length,0);assert.equal(r.meowsticTrial,v);
+          assert.equal(r.megaAbility,'Trace');assert.deepEqual(r.megaStats,ref.megaStats);
+          assert.equal(r.set.gender,'M');assert.deepEqual(r.opponentTeamSets,ref.opponentTeamSets);
+          assert.deepEqual(r.focusTeamSets.map(t=>t.slice(1)),ref.focusTeamSets.map(t=>t.slice(1)));
+          assert.deepEqual(r.rows.map(x=>x.seed),ref.rows.map(x=>x.seed));
+          if(v==='control')assert.deepEqual(r.set,ref.set);else{
+            assert.equal(r.set.nature,'Timid');assert.deepEqual(r.set.evs,{spa:252,spe:252,spd:4});
+            assert.ok(r.set.moves.includes(f==='singles'?'Calm Mind':'Fake Out'));
+            assert.ok(r.set.moves.includes(f==='singles'?'Thunder Wave':'Protect'));
+          }
+          mkdirSync('out',{recursive:true});writeFileSync('out/meowstic-m-'+f+'-'+v+'.json',JSON.stringify(r,null,2)+'\n');
+          console.log(JSON.stringify({f,v,winRate:r.winRate,wins:r.wins,limited:r.limited,damage:r.averageDamage,set:r.set}));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meowstic-m-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save:
+    needs: benchmark
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: meowstic-m-*
+          merge-multiple: true
+          path: reports/official-retests/meowstic-m
+      - name: Assemble paired results
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const dir='reports/official-retests/meowstic-m';
+          const results=['singles','doubles'].flatMap(format=>['control','offense'].map(variant=>({format,variant,...JSON.parse(fs.readFileSync(dir+'/meowstic-m-'+format+'-'+variant+'.json'))})));
+          fs.writeFileSync(dir+'/summary.json',JSON.stringify({workflowRun:process.env.GITHUB_RUN_ID,sourceCommit:process.env.GITHUB_SHA,baselineRun:'47543266470',results:results.map(({format,variant,set,winRate,wins,losses,limited,transformed,survived,averageDamage,rolePerformance,focusLed})=>({format,variant,set,winRate,wins,losses,limited,transformed,survived,averageDamage,rolePerformance,focusLed}))},null,2)+'\n');
+          JS
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/official-retests/meowstic-m
+          git commit -m 'Save male Mega Meowstic offensive retest' && git pull --rebase origin main && git push origin HEAD:main

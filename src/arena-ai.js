@@ -181,6 +181,9 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
  // Approved Butterfree setup partnership: reserve both lead slots when the
  // AI owns Mega Butterfree and its tested Amoonguss redirection partner.
  if(doubles){
+  const dragalge=info.find(x=>x.form.id==='dragalgemega'&&x.has('dragonpulse')&&x.has('sludgebomb')&&x.has('flipturn')&&x.has('protect'));
+  const cresselia=info.find(x=>x.form.id==='cresselia'&&x.has('trickroom')&&x.has('psychic')&&x.has('helpinghand')&&x.has('lunarblessing'));
+  if(dragalge&&cresselia)return [dragalge.index,cresselia.index];
   const butterfly=info.find(x=>x.form.id==='butterfreemega'&&x.has('quiverdance'));
   const mushroom=info.find(x=>x.form.id==='amoonguss'&&x.has('ragepowder'));
   if(butterfly&&mushroom)return [butterfly.index,mushroom.index];
