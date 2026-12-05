@@ -181,6 +181,9 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
  // Approved Butterfree setup partnership: reserve both lead slots when the
  // AI owns Mega Butterfree and its tested Amoonguss redirection partner.
  if(doubles){
+  const steelix=info.find(x=>x.form.id==='steelixmega'&&x.has('heavyslam')&&x.has('highhorsepower')&&x.has('wideguard')&&x.has('protect'));
+  const tyranitar=info.find(x=>x.form.id==='tyranitar'&&x.ability==='sandstream'&&x.has('rockslide')&&x.has('crunch')&&x.has('icepunch')&&x.has('protect'));
+  if(steelix&&tyranitar)return [steelix.index,tyranitar.index];
   const camerupt=info.find(x=>x.form.id==='cameruptmega'&&x.has('earthpower')&&x.has('heatwave')&&x.has('protect')&&x.has('willowisp'));
   const gastrodon=info.find(x=>id(x.form.baseSpecies||x.form.name)==='gastrodon'&&x.ability==='stormdrain'&&x.has('earthpower')&&x.has('icebeam')&&x.has('recover')&&x.has('protect'));
   if(camerupt&&gastrodon)return [camerupt.index,gastrodon.index];

@@ -60,6 +60,11 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
  const team=[mega],pool=regulars(dex,catalog);
  if(format==='doubles'&&megaId==='butterfreemega'&&size>=2){const p=pool.find(p=>p.id==='amoonguss');if(p)team.push({...p,set:{...p.set,ability:'Regenerator',item:'Rocky Helmet',nature:'Calm',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100}});}
+ // Approved Steelix Sand Force partnership.
+ if(format==='doubles'&&megaId==='steelixmega'&&size>=2){
+  const p=pool.find(p=>p.id==='tyranitar');
+  if(p)team.push({...p,role:'bulkyPhysical',set:{species:'Tyranitar',item:'Sitrus Berry',ability:'Sand Stream',nature:'Careful',evs:{hp:252,atk:252,spd:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},moves:['Rock Slide','Crunch','Ice Punch','Protect'],level:100}});
+ }
  // Approved Camerupt Storm Drain partnership.
  if(format==='doubles'&&megaId==='cameruptmega'&&size>=2){
   const p=pool.find(p=>p.id==='gastrodon');

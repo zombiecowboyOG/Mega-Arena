@@ -171,6 +171,9 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='steelixmega'){
+   return {...p,role:'specialwall',source:'Approved League V2 Steelix Sand Force retest',set:{...p.set,ability:'Sturdy',nature:'Sassy',evs:{hp:252,spd:252,atk:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:0},moves:['Heavy Slam','High Horsepower','Wide Guard','Protect']}};
+  }
   if(p.id==='cameruptmega'){
    return {...p,role:'specialwall',source:'Approved League V2 Camerupt Storm Drain retest',set:{...p.set,ability:'Solid Rock',nature:'Calm',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Earth Power','Heat Wave','Protect','Will-O-Wisp']}};
   }
