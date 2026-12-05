@@ -171,6 +171,10 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='heracrossmega'){
+   const set={...p.set,ability:'Guts',nature:'Adamant',evs:{atk:252,spe:252,spd:4},moves:['Close Combat','Protect','Pin Missile','Rock Blast']};
+   return {...p,set,role:'physical',source:'Approved League V2 Heracross doubles retest'};
+  }
   if(p.id==='scizormega'){
    const set={...p.set,ability:'Technician',nature:'Adamant',evs:{hp:252,atk:252,spd:4},moves:['Bullet Punch','Tailwind','U-turn','Protect']};
    return {...p,set,role:'bulkyPhysical',source:'Approved League V2 Scizor doubles retest'};
