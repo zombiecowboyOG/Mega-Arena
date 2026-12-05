@@ -171,6 +171,9 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='altariamega'){
+   return {...p,role:'bulkySpecial',source:'Approved League V2 Altaria Pixilate offense retest',set:{...p.set,ability:'Natural Cure',nature:'Modest',evs:{hp:252,spa:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Hyper Voice','Flamethrower','Tailwind','Protect']}};
+  }
   if(p.id==='aggronmega'){
    return {...p,role:'specialwall',source:'Approved League V2 Aggron Body Press retest',set:{...p.set,ability:'Sturdy',nature:'Careful',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},moves:['Heavy Slam','Protect','High Horsepower','Body Press']}};
   }

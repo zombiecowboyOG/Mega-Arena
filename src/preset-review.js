@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Approved Altaria Pixilate special offense.
+ if(p.id==='altariamega'){
+  const doubles=format==='doubles',moves=doubles?['Hyper Voice','Flamethrower','Tailwind','Protect']:['Hyper Voice','Flamethrower','Dragon Pulse','Roost'];
+  if(!install(moves,{nature:'Modest',evs:{hp:252,spa:252,spd:4}},'Approved Altaria Pixilate offense retest'))throw Error('Invalid approved Altaria '+format+' preset');
+  s.ability='Natural Cure';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'bulkySpecial',review:changes};
+ }
  // Approved Emboar sustained physical offense.
  if(p.id==='emboarmega'){
   const doubles=format==='doubles',moves=doubles?['Drain Punch','Flare Blitz','High Horsepower','Protect']:['Drain Punch','Flare Blitz','Knock Off','Earthquake'];
