@@ -1,0 +1,96 @@
+name: Official Mega League V2 complete baseline
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/official-mega-baseline.yml'
+permissions:
+  contents: read
+concurrency:
+  group: official-mega-baseline
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/official-mega-reference.test.js src/builds.test.js src/mega-integration.test.js
+      - name: Enumerate every released official Mega and Primal
+        id: plan
+        run: node scripts/official-mega-baseline.mjs plan >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-plan
+          path: official-plan.json
+  benchmark:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MEGA_LEAGUE_FOCUS: ${{ matrix.focus }}
+      MEGA_LEAGUE_FORMAT: ${{ matrix.format }}
+      MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Run 100 complementary-team battles
+        run: |
+          node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
+          node scripts/official-mega-baseline.mjs verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-result-${{ matrix.focus }}-${{ matrix.format }}
+          path: out/*.json
+  save-reports:
+    needs: [plan, benchmark]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: official-plan
+          path: official-plan
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: official-result-*
+          merge-multiple: true
+          path: official-results
+      - name: Assemble official baseline, report any missing tests
+        run: node scripts/official-mega-baseline.mjs assemble
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-baseline-summary
+          path: reports/official-baseline-v2/
+      - name: Preserve snapshot and leaderboard
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/official-baseline-v2
+          git commit -m 'Save official Mega League V2 baseline snapshot'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
+      - name: Require complete coverage
+        run: node --input-type=module -e "import fs from 'node:fs'; const s=JSON.parse(fs.readFileSync('reports/official-baseline-v2/latest-summary.json')); if(!s.complete) { console.error(s.missing); process.exit(1) }"
