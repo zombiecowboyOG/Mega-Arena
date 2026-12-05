@@ -1,0 +1,358 @@
+{
+  "workflowRun": "47549669520",
+  "sourceCommit": "e56f8cb41c5f5aa3bda5ba1f4e0d522675b8978f",
+  "baselineRun": "47545936150",
+  "results": [
+    {
+      "variant": "room-control",
+      "set": {
+        "species": "Dragalge",
+        "item": "Dragalgite",
+        "ability": "Adaptability",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Draco Meteor",
+          "Protect",
+          "Sludge Bomb",
+          "Flip Turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "winRate": 32,
+      "wins": 32,
+      "losses": 68,
+      "limited": 0,
+      "transformed": 97,
+      "survived": 13,
+      "averageDamage": 96.24313970689852,
+      "rolePerformance": {
+        "samples": 97,
+        "totals": {
+          "activeTurns": 373,
+          "switchIns": 22,
+          "attackAttempts": 282,
+          "damagingActions": 227,
+          "directKOs": 78,
+          "setupKOs": 0,
+          "revengeKOs": 6,
+          "priorityKOs": 0,
+          "physicalTaken": 3609.281437125748,
+          "specialTaken": 5825.149700598803,
+          "healing": 0,
+          "allyHealing": 86.7037680556793,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 1,
+          "foeDebuffStages": 0,
+          "foeStatuses": 4,
+          "protectionEvents": 86,
+          "pivotExits": 20,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 9335.584551569156,
+          "multiKOBattles": 19
+        },
+        "averages": {
+          "activeTurns": 3.845360824742268,
+          "switchIns": 0.2268041237113402,
+          "attackAttempts": 2.9072164948453607,
+          "damagingActions": 2.3402061855670104,
+          "directKOs": 0.8041237113402062,
+          "setupKOs": 0,
+          "revengeKOs": 0.061855670103092786,
+          "priorityKOs": 0,
+          "physicalTaken": 37.20908698067782,
+          "specialTaken": 60.05308969689488,
+          "healing": 0,
+          "allyHealing": 0.8938532789245289,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.010309278350515464,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.041237113402061855,
+          "protectionEvents": 0.8865979381443299,
+          "pivotExits": 0.20618556701030927,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 96.24313970689852,
+          "multiKOBattles": 0.1958762886597938
+        },
+        "damagePerAttack": 33.10490975733743
+      },
+      "dragalgeRoomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 57,
+          "ownSetterStarts": 37,
+          "activeTurns": 44,
+          "attacks": 34,
+          "damage": 577.5401119808951,
+          "kos": 6,
+          "partnerTurns": 0
+        },
+        "roomGames": 38,
+        "ownSetterGames": 27,
+        "megaRoomGames": 15,
+        "averages": {
+          "roomStarts": 0.57,
+          "ownSetterStarts": 0.37,
+          "activeTurns": 0.44,
+          "attacks": 0.34,
+          "damage": 5.775401119808951,
+          "kos": 0.06,
+          "partnerTurns": 0
+        }
+      },
+      "focusLed": 53
+    },
+    {
+      "variant": "room-build",
+      "set": {
+        "species": "Dragalge",
+        "item": "Dragalgite",
+        "ability": "Adaptability",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dragon Pulse",
+          "Sludge Bomb",
+          "Flip Turn",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "winRate": 35,
+      "wins": 35,
+      "losses": 65,
+      "limited": 0,
+      "transformed": 96,
+      "survived": 19,
+      "averageDamage": 110.83190757836475,
+      "rolePerformance": {
+        "samples": 96,
+        "totals": {
+          "activeTurns": 409,
+          "switchIns": 21,
+          "attackAttempts": 317,
+          "damagingActions": 243,
+          "directKOs": 83,
+          "setupKOs": 0,
+          "revengeKOs": 7,
+          "priorityKOs": 0,
+          "physicalTaken": 3440.4191616766475,
+          "specialTaken": 5163.473053892217,
+          "healing": 0,
+          "allyHealing": 92.83723225169877,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 3,
+          "foeDebuffStages": 0,
+          "foeStatuses": 18,
+          "protectionEvents": 74,
+          "pivotExits": 17,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 10639.863127523016,
+          "multiKOBattles": 24
+        },
+        "averages": {
+          "activeTurns": 4.260416666666667,
+          "switchIns": 0.21875,
+          "attackAttempts": 3.3020833333333335,
+          "damagingActions": 2.53125,
+          "directKOs": 0.8645833333333334,
+          "setupKOs": 0,
+          "revengeKOs": 0.07291666666666667,
+          "priorityKOs": 0,
+          "physicalTaken": 35.83769960079841,
+          "specialTaken": 53.78617764471059,
+          "healing": 0,
+          "allyHealing": 0.9670545026218621,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.03125,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.1875,
+          "protectionEvents": 0.7708333333333334,
+          "pivotExits": 0.17708333333333334,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 110.83190757836475,
+          "multiKOBattles": 0.25
+        },
+        "damagePerAttack": 33.56423699534074
+      },
+      "dragalgeRoomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 47,
+          "ownSetterStarts": 36,
+          "activeTurns": 60,
+          "attacks": 59,
+          "damage": 1780.9781213942442,
+          "kos": 21,
+          "partnerTurns": 0
+        },
+        "roomGames": 39,
+        "ownSetterGames": 28,
+        "megaRoomGames": 21,
+        "averages": {
+          "roomStarts": 0.47,
+          "ownSetterStarts": 0.36,
+          "activeTurns": 0.6,
+          "attacks": 0.59,
+          "damage": 17.809781213942443,
+          "kos": 0.21,
+          "partnerTurns": 0
+        }
+      },
+      "focusLed": 23
+    },
+    {
+      "variant": "room-partner",
+      "set": {
+        "species": "Dragalge",
+        "item": "Dragalgite",
+        "ability": "Adaptability",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dragon Pulse",
+          "Sludge Bomb",
+          "Flip Turn",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "winRate": 43,
+      "wins": 43,
+      "losses": 57,
+      "limited": 0,
+      "transformed": 100,
+      "survived": 9,
+      "averageDamage": 96.5625973438062,
+      "rolePerformance": {
+        "samples": 100,
+        "totals": {
+          "activeTurns": 249,
+          "switchIns": 23,
+          "attackAttempts": 229,
+          "damagingActions": 185,
+          "directKOs": 73,
+          "setupKOs": 0,
+          "revengeKOs": 0,
+          "priorityKOs": 0,
+          "physicalTaken": 3621.25748502994,
+          "specialTaken": 6435.628742514971,
+          "healing": 0,
+          "allyHealing": 36.99446573009792,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 1,
+          "foeDebuffStages": 0,
+          "foeStatuses": 18,
+          "protectionEvents": 24,
+          "pivotExits": 19,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 9656.259734380623,
+          "multiKOBattles": 20
+        },
+        "averages": {
+          "activeTurns": 2.49,
+          "switchIns": 0.23,
+          "attackAttempts": 2.29,
+          "damagingActions": 1.85,
+          "directKOs": 0.73,
+          "setupKOs": 0,
+          "revengeKOs": 0,
+          "priorityKOs": 0,
+          "physicalTaken": 36.212574850299404,
+          "specialTaken": 64.35628742514972,
+          "healing": 0,
+          "allyHealing": 0.3699446573009792,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.01,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.18,
+          "protectionEvents": 0.24,
+          "pivotExits": 0.19,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 96.56259734380623,
+          "multiKOBattles": 0.2
+        },
+        "damagePerAttack": 42.16707307589792
+      },
+      "dragalgeRoomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 176,
+          "ownSetterStarts": 167,
+          "activeTurns": 150,
+          "attacks": 127,
+          "damage": 5228.780455805867,
+          "kos": 43,
+          "partnerTurns": 114
+        },
+        "roomGames": 99,
+        "ownSetterGames": 99,
+        "megaRoomGames": 47,
+        "averages": {
+          "roomStarts": 1.76,
+          "ownSetterStarts": 1.67,
+          "activeTurns": 1.5,
+          "attacks": 1.27,
+          "damage": 52.28780455805867,
+          "kos": 0.43,
+          "partnerTurns": 1.14
+        }
+      },
+      "focusLed": 100
+    }
+  ]
+}
