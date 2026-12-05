@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Initial Dewgong role: Snow Warning enables Aurora Veil and accurate Blizzard.
+ if(p.id==='dewgongmega'){
+  const moves=format==='doubles'?['Blizzard','Hydro Pump','Aurora Veil','Protect']:['Freeze-Dry','Surf','Aurora Veil','Encore'];
+  if(!install(moves,{nature:'Calm',evs:{hp:252,spd:252,spa:4}},'Mega Dewgong initial snow and screen support'))throw Error('Illegal Dewgong role preset');
+  s.ability='Thick Fat';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'specialwall',review:changes};
+ }
  // Initial Dodrio role: reliable flying STAB, strong normal STAB and coverage.
  if(p.id==='dodriomega'){
   const moves=format==='doubles'?['Double-Edge','Drill Peck','Knock Off','Protect']:['Double-Edge','Drill Peck','Knock Off','Jump Kick'];

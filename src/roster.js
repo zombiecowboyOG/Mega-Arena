@@ -368,14 +368,23 @@ const entries=[
   "Triple Threat",
   [60,140,85,70,75,140],
   null
+ ],
+ [
+  "Dewgong",
+  "Dewgongite",
+  "Water/Ice",
+  "Snow Warning",
+  [90,90,110,100,125,60],
+  null,
+  ["Aurora Veil"]
  ]
 ];
-export const customMegas=entries.map(([base,stone,type,ability,stats,page,addedMoves=[],removedMoves=[]])=>({base,name:base+'-Mega',stone,types:type.split('/'),ability,stats:Object.fromEntries(['hp','atk','def','spa','spd','spe'].map((key,i)=>[key,stats[i]])),addedMoves,removedMoves,source:base==='Dodrio'?'Master Megas - Reconciled Designs':base==="Farfetch’d"?'Visual Pokedex - Batch 18 / Master Megas - Artist Notes':base==='Rapidash'?'Master Megas - Reconciled Designs': 'Kanto Layout '+(base==='Jolteon'?'07':'09')+', printed page '+page}));
+export const customMegas=entries.map(([base,stone,type,ability,stats,page,addedMoves=[],removedMoves=[]])=>({base,name:base+'-Mega',stone,types:type.split('/'),ability,stats:Object.fromEntries(['hp','atk','def','spa','spd','spe'].map((key,i)=>[key,stats[i]])),addedMoves,removedMoves,source:base==='Dewgong'?'Mega Evolution Reference Collection':base==='Dodrio'?'Master Megas - Reconciled Designs':base==="Farfetch’d"?'Visual Pokedex - Batch 18 / Master Megas - Artist Notes':base==='Rapidash'?'Master Megas - Reconciled Designs': 'Kanto Layout '+(base==='Jolteon'?'07':'09')+', printed page '+page}));
 export const id=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 // Only these item-dependent unevolved species are eligible in ordinary Arena teams.
 export const unevolvedItems=Object.freeze({"pikachu":"Light Ball","clamperl":"Deep Sea Tooth","chansey":"Eviolite","porygon2":"Eviolite","dusclops":"Eviolite","clefairy":"Eviolite","murkrow":"Eviolite","gligar":"Eviolite","rhydon":"Eviolite","bisharp":"Eviolite","duraludon":"Eviolite","corsolagalar":"Eviolite","tangela":"Eviolite","ferroseed":"Eviolite","gurdurr":"Eviolite","golbat":"Eviolite","scyther":"Eviolite","piloswine":"Eviolite","ursaring":"Eviolite","dipplin":"Eviolite","dunsparce":"Eviolite","girafarig":"Eviolite","misdreavus":"Eviolite","qwilfishhisui":"Eviolite","stantler":"Eviolite","vigoroth":"Eviolite","electabuzz":"Eviolite","magmar":"Eviolite"});
 export const eligibleEvolution=s=>!s?.evos?.length||Object.hasOwn(unevolvedItems,s.id);
-export const inRelease=s=>s?.num>=3&&s.num<=85||s?.id==='jolteonmega';
+export const inRelease=s=>s?.num>=3&&s.num<=87||s?.id==='jolteonmega';
 export function isPrimalEquivalent(s){return ['kyogreprimal','groudonprimal'].includes(s?.id||id(s?.name||''));}
 export const primalTarget=item=>({redorb:'Groudon-Primal',blueorb:'Kyogre-Primal'}[item?.id]||null);
 export const isMegaEquivalentItem=item=>!!(item?.megaStone||primalTarget(item));

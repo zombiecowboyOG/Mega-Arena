@@ -96,3 +96,7 @@ Mega Farfetch'd (Kanto): Normal/Flying, Sharpness, 52/135/65/58/67/100 (477 BST)
 ### Mega Dodrio release
 
 Mega Dodrio: Normal/Flying, Triple Threat (single-target damaging moves hit three times at 40% damage per hit; existing multi-hit and spread moves unchanged), 60/140/85/70/75/140 (570 BST), no added moves. Provisional stone: Dodrionite. Initial Jolly physical presets use Double-Edge, Drill Peck, Knock Off and Jump Kick (Singles) or Protect (Doubles). Uses marked normal/shiny base sprites pending dedicated artwork.
+
+### Mega Dewgong release
+
+Mega Dewgong: Water/Ice, Snow Warning, 90/90/110/100/125/60 (575 BST), added move Aurora Veil. Provisional stone: Dewgongite. Initial Calm special-wall presets use Freeze-Dry, Surf, Aurora Veil, Encore (Singles) or Blizzard, Hydro Pump, Aurora Veil, Protect (Doubles). Marked normal/shiny base sprites pending dedicated artwork.
