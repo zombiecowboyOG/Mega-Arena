@@ -9,7 +9,7 @@ const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),m.base.toLo
 const customBattleSpriteKeys = new Map([
  'butterfree', 'raticate', 'fearow', 'arbok', 'sandslash',
  'nidoking', 'ninetales', 'wigglytuff', 'vileplume', 'parasect',
- 'venomoth', 'dugtrio', 'persian', 'golduck', 'tentacruel', 'golem',
+ 'venomoth', 'dugtrio', 'persian', 'golduck', 'tentacruel', 'golem', 'arcanine',
 ].map(key => [key + 'mega', key + '-mega']));
 export function spriteURL(species,back=false,{fallback=false,shiny=false}={}){
  const raw=speciesOf(species).toLowerCase().trim();
