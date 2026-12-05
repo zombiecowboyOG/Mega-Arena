@@ -501,6 +501,106 @@
         },
         "damagePerAttack": 38.89031686986374
       }
+    },
+    {
+      "variant": "ice-protect",
+      "format": "doubles",
+      "games": 100,
+      "wins": 56,
+      "losses": 44,
+      "limited": 0,
+      "winRate": 56.00000000000001,
+      "set": {
+        "species": "Feraligatr",
+        "item": "Feraligite",
+        "ability": "Sheer Force",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Ice Punch",
+          "Liquidation",
+          "Crunch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaAbility": "Dragonize",
+      "megaStats": {
+        "hp": 85,
+        "atk": 160,
+        "def": 125,
+        "spa": 89,
+        "spd": 93,
+        "spe": 78
+      },
+      "rolePerformance": {
+        "samples": 97,
+        "totals": {
+          "activeTurns": 332,
+          "switchIns": 11,
+          "attackAttempts": 302,
+          "damagingActions": 240,
+          "directKOs": 99,
+          "setupKOs": 0,
+          "revengeKOs": 9,
+          "priorityKOs": 0,
+          "physicalTaken": 2569.7749196141485,
+          "specialTaken": 5319.292604501609,
+          "healing": 0,
+          "allyHealing": 67.90825129402214,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 1,
+          "foeDebuffStages": 22,
+          "foeStatuses": 3,
+          "protectionEvents": 62,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 11332.25437553928,
+          "multiKOBattles": 25
+        },
+        "averages": {
+          "activeTurns": 3.422680412371134,
+          "switchIns": 0.1134020618556701,
+          "attackAttempts": 3.11340206185567,
+          "damagingActions": 2.4742268041237114,
+          "directKOs": 1.0206185567010309,
+          "setupKOs": 0,
+          "revengeKOs": 0.09278350515463918,
+          "priorityKOs": 0,
+          "physicalTaken": 26.492524944475758,
+          "specialTaken": 54.83806808764545,
+          "healing": 0,
+          "allyHealing": 0.7000850648868262,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.010309278350515464,
+          "foeDebuffStages": 0.2268041237113402,
+          "foeStatuses": 0.030927835051546393,
+          "protectionEvents": 0.6391752577319587,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 116.82736469628124,
+          "multiKOBattles": 0.25773195876288657
+        },
+        "damagePerAttack": 37.524021111057216
+      }
     }
   ]
 }

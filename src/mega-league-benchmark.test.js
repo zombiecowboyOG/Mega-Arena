@@ -76,11 +76,11 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
   if(butterfly)assert.ok(['control','offensive','support','paired-lead'].includes(butterfly));
   const slowbroTrial=focusId==='slowbromega'&&format==='doubles'&&process.env.MEGA_LEAGUE_SLOWBRO_RETEST==='1';
   const feraligatrTrial=focusId==='feraligatrmega'?process.env.MEGA_LEAGUE_FERALIGATR_VARIANT:null;
-  if(feraligatrTrial)assert.ok((format==='singles'?['control','dragonize']:['control','dragonize','protect']).includes(feraligatrTrial));
+  if(feraligatrTrial)assert.ok((format==='singles'?['control','dragonize']:['control','dragonize','protect','ice-protect']).includes(feraligatrTrial));
   const feraligatrBaseline=feraligatrTrial?JSON.parse(readFileSync(new URL('../reports/official-baseline-v2/47543266470/feraligatrmega.json',import.meta.url),'utf8')).results.find(r=>r.format===format):null;
   const feraligatrSet=feraligatrTrial?{...feraligatrBaseline.set,moves:feraligatrBaseline.set.moves.map(move=>{
-   if(feraligatrTrial!=='control'&&move==='Ice Punch')return 'Body Slam';
-   if(feraligatrTrial==='protect'&&move==='Dragon Dance')return 'Protect';
+   if(['dragonize','protect'].includes(feraligatrTrial)&&move==='Ice Punch')return 'Body Slam';
+   if(['protect','ice-protect'].includes(feraligatrTrial)&&move==='Dragon Dance')return 'Protect';
    return move;
   })}:null;
   const meganiumTrial=focusId==='meganiummega'?process.env.MEGA_LEAGUE_MEGANIUM_VARIANT:null;

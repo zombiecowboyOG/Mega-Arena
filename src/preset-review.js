@@ -61,6 +61,11 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='feraligatrmega'&&format==='singles'){
+  if(!install(['Crunch','Dragon Dance','Body Slam','Liquidation'],{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Approved Feraligatr Dragonize retest'))throw Error('Invalid approved Feraligatr singles preset');
+  s.ability='Sheer Force';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'bulkyPhysical',review:changes};
+ }
  if(p.id==='meganiummega'){
   const moves=format==='doubles'?['Solar Beam','Weather Ball','Helping Hand','Protect']:['Solar Beam','Weather Ball','Encore','Synthesis'];
   if(!install(moves,{nature:'Modest',evs:{hp:252,spa:252,spd:4}},'Approved Meganium solar retest'))throw Error('Invalid approved Meganium '+format+' preset');
