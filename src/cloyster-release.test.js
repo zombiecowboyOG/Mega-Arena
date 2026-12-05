@@ -36,7 +36,7 @@ test('Mega Cloyster retains Skill Link and hits five times with Icicle Spear',{t
  const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
  const pack=(species,item,ability,moves)=>Teams.pack([{species,item,ability,moves,level:100,nature:'Serious',evs:{hp:252,def:252},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31}}]);
  const logs=[];
- const request=async s=>{for await(const chunk of s){for(const line of chunk.split('\n')){if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|hitcount|'))logs.push(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}}throw Error('No request');};
+ const request=async s=>{for await(const chunk of s){for(const line of chunk.split('\n')){if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|-hitcount|'))logs.push(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}}throw Error('No request');};
  const choose=async(a,b)=>{await Promise.all([streams.p1.write(a),streams.p2.write(b)]);return Promise.all([request(streams.p1),request(streams.p2)]);};
  try{
   await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena',seed:[1,2,3,4]})+'\n>player p1 '+JSON.stringify({name:'Player',team:pack('Cloyster','Cloysterite','Skill Link',['Icicle Spear'])})+'\n>player p2 '+JSON.stringify({name:'Computer',team:pack('Registeel','','Clear Body',['Iron Defense'])}));

@@ -1,4 +1,4 @@
-name: Mega Cloyster League V2 benchmark
+name: Mega Cloyster League V2 benchmark (correct hit-count protocol)
 on:
   workflow_dispatch:
   push:
