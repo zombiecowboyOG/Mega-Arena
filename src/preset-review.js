@@ -61,6 +61,15 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Initial Cloyster: use Skill Link and physical bulk to create Shell Smash openings.
+ if(p.id==='cloystermega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Shell Smash','Icicle Spear','Rock Blast','Protect']:['Shell Smash','Icicle Spear','Rock Blast','Liquidation'];
+  const alternatives=doubles?[moves,['Shell Smash','Icicle Spear','Liquidation','Protect'],['Shell Smash','Icicle Spear','Razor Shell','Protect']]:[moves,['Shell Smash','Icicle Spear','Rock Blast','Razor Shell'],['Shell Smash','Icicle Spear','Liquidation','Ice Shard']];
+  if(!alternatives.some(ms=>install(ms,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Cloyster initial Skill Link setup sweeper')))throw Error('No legal Cloyster '+format+' preset: '+JSON.stringify(alternatives.map(ms=>ms.map(n=>({name:n,legal:valid(dex.moves.get(n))})))));
+  s.ability='Skill Link';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'physical',review:changes};
+ }
  // Initial Kantonian Muk: Stamina supplies physical bulk while attacks sustain pressure.
  if(p.id==='mukmega'){
   const doubles=format==='doubles';
