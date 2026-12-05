@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Approved Drampa sustained offense.
+ if(p.id==='drampamega'){
+  const doubles=format==='doubles',moves=doubles?['Dragon Pulse','Heat Wave','Hyper Voice','Protect']:['Dragon Pulse','Fire Blast','Hyper Voice','Roost'];
+  if(!install(moves,{nature:doubles?'Quiet':'Modest',evs:{hp:252,spa:252,spd:4}},'Approved Drampa sustained offense retest'))throw Error('Invalid approved Drampa '+format+' preset');
+  s.ability='Berserk';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:doubles?0:31};
+  return {...p,set:s,role:'bulkySpecial',review:changes};
+ }
  // Approved male Meowstic offensive Singles build; leave the female form unchanged.
  if(p.id==='meowsticmmega'){
   const doubles=format==='doubles',moves=doubles?['Psychic','Shadow Ball','Fake Out','Protect']:['Psychic','Shadow Ball','Thunderbolt','Thunder Wave'];

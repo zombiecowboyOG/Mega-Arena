@@ -171,6 +171,9 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='drampamega'){
+   return {...p,role:'bulkySpecial',source:'Approved League V2 Drampa spread offense retest',set:{...p.set,ability:'Berserk',nature:'Quiet',evs:{hp:252,spa:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:0},moves:['Dragon Pulse','Heat Wave','Hyper Voice','Protect']}};
+  }
   if(p.id==='steelixmega'){
    return {...p,role:'specialwall',source:'Approved League V2 Steelix Sand Force retest',set:{...p.set,ability:'Sturdy',nature:'Sassy',evs:{hp:252,spd:252,atk:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:0},moves:['Heavy Slam','High Horsepower','Wide Guard','Protect']}};
   }
