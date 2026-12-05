@@ -1,0 +1,6587 @@
+{
+  "sourceCommit": "6e0eadae2218480257266800f2b3723bff6201e6",
+  "baselineRun": "47543266470",
+  "screenBattles": 40,
+  "confirmationBattles": 60,
+  "minimumScreenGain": 3,
+  "minimumOverallGain": 5,
+  "requirePositiveConfirmation": true,
+  "results": [
+    {
+      "id": "latiosmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Latios",
+            "item": "Latiosite",
+            "ability": "Levitate",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Calm Mind",
+              "Draco Meteor",
+              "Psyshock",
+              "Roost"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Latios",
+            "item": "Latiosite",
+            "ability": "Levitate",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Calm Mind",
+              "Dragon Pulse",
+              "Psyshock",
+              "Roost"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 19,
+              "losses": 21,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 34,
+              "directKOs": 32
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 32,
+              "directKOs": 30
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Latios",
+            "item": "Latiosite",
+            "ability": "Levitate",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Tailwind",
+              "Psyshock",
+              "Roost"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Latios",
+            "item": "Latiosite",
+            "ability": "Levitate",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Tailwind",
+              "Psyshock",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 28
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 24
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "kyogreprimal",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Kyogre",
+            "item": "Blue Orb",
+            "ability": "Drizzle",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Calm Mind",
+              "Rest",
+              "Scald",
+              "Sleep Talk"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Kyogre",
+            "item": "Blue Orb",
+            "ability": "Drizzle",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Calm Mind",
+              "Rest",
+              "Origin Pulse",
+              "Sleep Talk"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 24,
+              "losses": 16,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 42
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 18,
+              "draws": 0,
+              "limited": 1,
+              "transformed": 36,
+              "directKOs": 46
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Kyogre",
+            "item": "Blue Orb",
+            "ability": "Drizzle",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Ice Beam",
+              "Origin Pulse",
+              "Water Spout",
+              "Calm Mind"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Kyogre",
+            "item": "Blue Orb",
+            "ability": "Drizzle",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Ice Beam",
+              "Origin Pulse",
+              "Water Spout",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 32,
+              "losses": 8,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 91
+            },
+            "candidate": {
+              "wins": 34,
+              "losses": 6,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 82
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "groudonprimal",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Groudon",
+            "item": "Red Orb",
+            "ability": "Drought",
+            "nature": "Lax",
+            "evs": {
+              "hp": 252,
+              "def": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Lava Plume",
+              "Precipice Blades",
+              "Stealth Rock",
+              "Thunder Wave"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Groudon",
+            "item": "Red Orb",
+            "ability": "Drought",
+            "nature": "Lax",
+            "evs": {
+              "hp": 252,
+              "def": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Lava Plume",
+              "Precipice Blades",
+              "Stealth Rock",
+              "Stone Edge"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 24,
+              "losses": 16,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 31
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 35
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Groudon",
+            "item": "Red Orb",
+            "ability": "Drought",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Heat Crash",
+              "Precipice Blades",
+              "Protect",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Groudon",
+            "item": "Red Orb",
+            "ability": "Drought",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Heat Crash",
+              "Precipice Blades",
+              "Protect",
+              "Rock Slide"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 32,
+              "losses": 8,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 124
+            },
+            "candidate": {
+              "wins": 31,
+              "losses": 9,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 111
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "rayquazamega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Rayquaza",
+            "item": "Life Orb",
+            "ability": "Air Lock",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dragon Ascent",
+              "Earthquake",
+              "Extreme Speed",
+              "V-create"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Rayquaza",
+            "item": "Life Orb",
+            "ability": "Air Lock",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dragon Ascent",
+              "Earthquake",
+              "Extreme Speed",
+              "Dragon Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 30,
+              "losses": 10,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 56
+            },
+            "candidate": {
+              "wins": 28,
+              "losses": 12,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 38
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Rayquaza",
+            "item": "Life Orb",
+            "ability": "Air Lock",
+            "nature": "Naive",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Dragon Ascent",
+              "Protect",
+              "V-create"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Rayquaza",
+            "item": "Life Orb",
+            "ability": "Air Lock",
+            "nature": "Naive",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Extreme Speed",
+              "Dragon Ascent",
+              "Protect",
+              "V-create"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 23,
+              "losses": 17,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 52
+            },
+            "candidate": {
+              "wins": 26,
+              "losses": 14,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 38
+            }
+          },
+          "decision": "retain",
+          "heldOut": {
+            "control": {
+              "wins": 37,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 60,
+              "directKOs": 88
+            },
+            "candidate": {
+              "wins": 31,
+              "losses": 29,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 60,
+              "directKOs": 59
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 60,
+              "losses": 40,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 100,
+              "directKOs": 140
+            },
+            "candidate": {
+              "wins": 57,
+              "losses": 43,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 100,
+              "directKOs": 97
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "staraptormega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Staraptor",
+            "item": "Staraptite",
+            "ability": "Reckless",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Brave Bird",
+              "Close Combat",
+              "Double-Edge",
+              "U-turn"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Staraptor",
+            "item": "Staraptite",
+            "ability": "Reckless",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Brave Bird",
+              "Close Combat",
+              "Quick Attack",
+              "U-turn"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 35,
+              "directKOs": 40
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 35,
+              "directKOs": 41
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Staraptor",
+            "item": "Staraptite",
+            "ability": "Intimidate",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Brave Bird",
+              "Close Combat",
+              "Double-Edge",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Staraptor",
+            "item": "Staraptite",
+            "ability": "Intimidate",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Brave Bird",
+              "Close Combat",
+              "Tailwind",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 24,
+              "losses": 16,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 35
+            },
+            "candidate": {
+              "wins": 25,
+              "losses": 15,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 39
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "lopunnymega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Lopunny",
+            "item": "Lopunnite",
+            "ability": "Limber",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Encore",
+              "Fake Out",
+              "High Jump Kick",
+              "Return"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Lopunny",
+            "item": "Lopunnite",
+            "ability": "Limber",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Encore",
+              "Fake Out",
+              "Close Combat",
+              "Return"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 28,
+              "losses": 12,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 26,
+              "directKOs": 31
+            },
+            "candidate": {
+              "wins": 27,
+              "losses": 13,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 26,
+              "directKOs": 33
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Lopunny",
+            "item": "Lopunnite",
+            "ability": "Limber",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Fake Out",
+              "High Jump Kick",
+              "Return"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Lopunny",
+            "item": "Lopunnite",
+            "ability": "Limber",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Fake Out",
+              "Close Combat",
+              "Return"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 34,
+              "directKOs": 31
+            },
+            "candidate": {
+              "wins": 19,
+              "losses": 21,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 33,
+              "directKOs": 24
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "garchompmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Garchomp",
+            "item": "Garchompite",
+            "ability": "Rough Skin",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earthquake",
+              "Outrage",
+              "Stone Edge",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Garchomp",
+            "item": "Garchompite",
+            "ability": "Rough Skin",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earthquake",
+              "Scale Shot",
+              "Stone Edge",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 17,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 25
+            },
+            "candidate": {
+              "wins": 17,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 35
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Garchomp",
+            "item": "Garchompite",
+            "ability": "Rough Skin",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earthquake",
+              "Protect",
+              "Swords Dance",
+              "Outrage"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Garchomp",
+            "item": "Garchompite",
+            "ability": "Rough Skin",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earthquake",
+              "Protect",
+              "Swords Dance",
+              "Dragon Claw"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 21
+            },
+            "candidate": {
+              "wins": 19,
+              "losses": 21,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 54
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "garchompmegaz",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Garchomp",
+            "item": "Garchompite Z",
+            "ability": "Rough Skin",
+            "nature": "Jolly",
+            "evs": {
+              "hp": 252,
+              "spe": 252,
+              "def": 4
+            },
+            "moves": [
+              "Earthquake",
+              "Outrage",
+              "Spikes",
+              "Stealth Rock"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Garchomp",
+            "item": "Garchompite Z",
+            "ability": "Rough Skin",
+            "nature": "Jolly",
+            "evs": {
+              "hp": 252,
+              "spe": 252,
+              "def": 4
+            },
+            "moves": [
+              "Earthquake",
+              "Dragon Claw",
+              "Spikes",
+              "Stealth Rock"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 25,
+              "losses": 15,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 16
+            },
+            "candidate": {
+              "wins": 24,
+              "losses": 16,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 5
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Garchomp",
+            "item": "Garchompite Z",
+            "ability": "Rough Skin",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earthquake",
+              "Protect",
+              "Swords Dance",
+              "Outrage"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Garchomp",
+            "item": "Garchompite Z",
+            "ability": "Rough Skin",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earthquake",
+              "Protect",
+              "Swords Dance",
+              "Dragon Claw"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 13,
+              "losses": 27,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 18
+            },
+            "candidate": {
+              "wins": 14,
+              "losses": 26,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 37
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "lucariomega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Lucario",
+            "item": "Lucarionite",
+            "ability": "Justified",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "hp": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Extreme Speed",
+              "Meteor Mash",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Lucario",
+            "item": "Lucarionite",
+            "ability": "Justified",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "hp": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Bullet Punch",
+              "Meteor Mash",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 24,
+              "losses": 16,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 53
+            },
+            "candidate": {
+              "wins": 24,
+              "losses": 16,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 52
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Lucario",
+            "item": "Lucarionite",
+            "ability": "Inner Focus",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Extreme Speed",
+              "Protect",
+              "Meteor Mash"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Lucario",
+            "item": "Lucarionite",
+            "ability": "Inner Focus",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Bullet Punch",
+              "Protect",
+              "Meteor Mash"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 35
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 35
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "lucariomegaz",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Lucario",
+            "item": "Lucarionite Z",
+            "ability": "Inner Focus",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Aura Sphere",
+              "Flash Cannon",
+              "Focus Blast",
+              "Nasty Plot"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Lucario",
+            "item": "Lucarionite Z",
+            "ability": "Inner Focus",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Aura Sphere",
+              "Flash Cannon",
+              "Dark Pulse",
+              "Nasty Plot"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 19,
+              "losses": 21,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 49
+            },
+            "candidate": {
+              "wins": 28,
+              "losses": 12,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 71
+            }
+          },
+          "decision": "retain",
+          "heldOut": {
+            "control": {
+              "wins": 34,
+              "losses": 26,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 56,
+              "directKOs": 47
+            },
+            "candidate": {
+              "wins": 33,
+              "losses": 27,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 57,
+              "directKOs": 71
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 53,
+              "losses": 47,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 93,
+              "directKOs": 96
+            },
+            "candidate": {
+              "wins": 61,
+              "losses": 39,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 94,
+              "directKOs": 142
+            }
+          }
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Lucario",
+            "item": "Lucarionite Z",
+            "ability": "Inner Focus",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Flash Cannon",
+              "Protect",
+              "Focus Blast",
+              "Nasty Plot"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Lucario",
+            "item": "Lucarionite Z",
+            "ability": "Inner Focus",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Flash Cannon",
+              "Protect",
+              "Aura Sphere",
+              "Nasty Plot"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 17,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 40
+            },
+            "candidate": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 46
+            }
+          },
+          "decision": "retain",
+          "heldOut": {
+            "control": {
+              "wins": 29,
+              "losses": 31,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 56,
+              "directKOs": 59
+            },
+            "candidate": {
+              "wins": 22,
+              "losses": 38,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 56,
+              "directKOs": 57
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 46,
+              "losses": 54,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 93,
+              "directKOs": 99
+            },
+            "candidate": {
+              "wins": 42,
+              "losses": 58,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 93,
+              "directKOs": 103
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "abomasnowmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Abomasnow",
+            "item": "Abomasite",
+            "ability": "Snow Warning",
+            "nature": "Brave",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Blizzard",
+              "Earthquake",
+              "Giga Drain",
+              "Wood Hammer"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 0
+            }
+          },
+          "candidate": {
+            "species": "Abomasnow",
+            "item": "Abomasite",
+            "ability": "Snow Warning",
+            "nature": "Brave",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Blizzard",
+              "Earth Power",
+              "Giga Drain",
+              "Wood Hammer"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 0
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 25,
+              "losses": 15,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 24
+            },
+            "candidate": {
+              "wins": 25,
+              "losses": 15,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 25
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Abomasnow",
+            "item": "Abomasite",
+            "ability": "Snow Warning",
+            "nature": "Quiet",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Blizzard",
+              "Protect",
+              "Wood Hammer",
+              "Giga Drain"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 0
+            }
+          },
+          "candidate": {
+            "species": "Abomasnow",
+            "item": "Abomasite",
+            "ability": "Snow Warning",
+            "nature": "Quiet",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Blizzard",
+              "Protect",
+              "Aurora Veil",
+              "Giga Drain"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 0
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 23
+            },
+            "candidate": {
+              "wins": 19,
+              "losses": 21,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 27
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "gallademega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Gallade",
+            "item": "Galladite",
+            "ability": "Justified",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Knock Off",
+              "Swords Dance",
+              "Zen Headbutt"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Gallade",
+            "item": "Galladite",
+            "ability": "Justified",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Knock Off",
+              "Swords Dance",
+              "Psycho Cut"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 35,
+              "directKOs": 35
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 35,
+              "directKOs": 37
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Gallade",
+            "item": "Galladite",
+            "ability": "Sharpness",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Close Combat",
+              "Knock Off",
+              "Zen Headbutt"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Gallade",
+            "item": "Galladite",
+            "ability": "Sharpness",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Close Combat",
+              "Knock Off",
+              "Psycho Cut"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 26,
+              "losses": 14,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 34
+            },
+            "candidate": {
+              "wins": 25,
+              "losses": 15,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 33
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "froslassmega",
+      "status": "previously-approved"
+    },
+    {
+      "id": "heatranmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Heatran",
+            "item": "Heatranite",
+            "ability": "Flash Fire",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earth Power",
+              "Flash Cannon",
+              "Lava Plume",
+              "Stealth Rock"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Heatran",
+            "item": "Heatranite",
+            "ability": "Flash Fire",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earth Power",
+              "Magma Storm",
+              "Lava Plume",
+              "Stealth Rock"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 19,
+              "losses": 21,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 19
+            },
+            "candidate": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 20
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Heatran",
+            "item": "Heatranite",
+            "ability": "Flash Fire",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earth Power",
+              "Flash Cannon",
+              "Heat Wave",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Heatran",
+            "item": "Heatranite",
+            "ability": "Flash Fire",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earth Power",
+              "Substitute",
+              "Heat Wave",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 48
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 43
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "darkraimega",
+      "status": "unreleased"
+    },
+    {
+      "id": "emboarmega",
+      "status": "previously-approved"
+    },
+    {
+      "id": "excadrillmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Excadrill",
+            "item": "Excadrite",
+            "ability": "Mold Breaker",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earthquake",
+              "Iron Head",
+              "Rapid Spin",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Excadrill",
+            "item": "Excadrite",
+            "ability": "Mold Breaker",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earthquake",
+              "Iron Head",
+              "Rock Slide",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 17,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 40
+            },
+            "candidate": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 36
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Excadrill",
+            "item": "Excadrite",
+            "ability": "Mold Breaker",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "High Horsepower",
+              "Iron Head",
+              "Protect",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Excadrill",
+            "item": "Excadrite",
+            "ability": "Mold Breaker",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "High Horsepower",
+              "Iron Head",
+              "Protect",
+              "Rock Slide"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 14,
+              "losses": 26,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 31
+            },
+            "candidate": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 26
+            }
+          },
+          "decision": "adopt",
+          "heldOut": {
+            "control": {
+              "wins": 27,
+              "losses": 33,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 57,
+              "directKOs": 48
+            },
+            "candidate": {
+              "wins": 30,
+              "losses": 30,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 58,
+              "directKOs": 41
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 41,
+              "losses": 59,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 94,
+              "directKOs": 79
+            },
+            "candidate": {
+              "wins": 50,
+              "losses": 50,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 97,
+              "directKOs": 67
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "audinomega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Audino",
+            "item": "Audinite",
+            "ability": "Regenerator",
+            "nature": "Bold",
+            "evs": {
+              "hp": 252,
+              "def": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dazzling Gleam",
+              "Protect",
+              "Toxic",
+              "Wish"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Audino",
+            "item": "Audinite",
+            "ability": "Regenerator",
+            "nature": "Bold",
+            "evs": {
+              "hp": 252,
+              "def": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dazzling Gleam",
+              "Protect",
+              "Knock Off",
+              "Wish"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 25,
+              "losses": 15,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 22,
+              "directKOs": 5
+            },
+            "candidate": {
+              "wins": 24,
+              "losses": 16,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 22,
+              "directKOs": 6
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Audino",
+            "item": "Audinite",
+            "ability": "Regenerator",
+            "nature": "Bold",
+            "evs": {
+              "hp": 252,
+              "def": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dazzling Gleam",
+              "Protect",
+              "Wish",
+              "Icy Wind"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Audino",
+            "item": "Audinite",
+            "ability": "Regenerator",
+            "nature": "Bold",
+            "evs": {
+              "hp": 252,
+              "def": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dazzling Gleam",
+              "Protect",
+              "Helping Hand",
+              "Icy Wind"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 30,
+              "directKOs": 15
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 30,
+              "directKOs": 12
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "scolipedemega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Scolipede",
+            "item": "Scolipite",
+            "ability": "Speed Boost",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earthquake",
+              "Megahorn",
+              "Poison Jab",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Scolipede",
+            "item": "Scolipite",
+            "ability": "Speed Boost",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earthquake",
+              "X-Scissor",
+              "Poison Jab",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 23,
+              "losses": 17,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 34,
+              "directKOs": 23
+            },
+            "candidate": {
+              "wins": 25,
+              "losses": 15,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 34,
+              "directKOs": 19
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Scolipede",
+            "item": "Scolipite",
+            "ability": "Speed Boost",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Megahorn",
+              "Poison Jab",
+              "Protect",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Scolipede",
+            "item": "Scolipite",
+            "ability": "Speed Boost",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Megahorn",
+              "Poison Jab",
+              "Protect",
+              "Rock Slide"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 17,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 31
+            },
+            "candidate": {
+              "wins": 17,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 29
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "scraftymega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Scrafty",
+            "item": "Scraftinite",
+            "ability": "Intimidate",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dragon Dance",
+              "Drain Punch",
+              "Knock Off",
+              "Poison Jab"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Scrafty",
+            "item": "Scraftinite",
+            "ability": "Intimidate",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dragon Dance",
+              "Drain Punch",
+              "Knock Off",
+              "Ice Punch"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 27,
+              "losses": 13,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 33,
+              "directKOs": 43
+            },
+            "candidate": {
+              "wins": 26,
+              "losses": 14,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 33,
+              "directKOs": 40
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Scrafty",
+            "item": "Scraftinite",
+            "ability": "Intimidate",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Fake Out",
+              "Snarl",
+              "Dragon Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Scrafty",
+            "item": "Scraftinite",
+            "ability": "Intimidate",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Fake Out",
+              "Snarl",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 24
+            },
+            "candidate": {
+              "wins": 24,
+              "losses": 16,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 14
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "eelektrossmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Eelektross",
+            "item": "Eelektrossite",
+            "ability": "Levitate",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Coil",
+              "Drain Punch",
+              "Knock Off",
+              "Supercell Slam"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Eelektross",
+            "item": "Eelektrossite",
+            "ability": "Levitate",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Coil",
+              "Drain Punch",
+              "Knock Off",
+              "Wild Charge"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 53
+            },
+            "candidate": {
+              "wins": 26,
+              "losses": 14,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 55
+            }
+          },
+          "decision": "retain",
+          "heldOut": {
+            "control": {
+              "wins": 38,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 56,
+              "directKOs": 71
+            },
+            "candidate": {
+              "wins": 38,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 55,
+              "directKOs": 63
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 60,
+              "losses": 40,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 94,
+              "directKOs": 124
+            },
+            "candidate": {
+              "wins": 64,
+              "losses": 36,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 93,
+              "directKOs": 118
+            }
+          }
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Eelektross",
+            "item": "Eelektrossite",
+            "ability": "Levitate",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Electroweb",
+              "Knock Off",
+              "U-turn"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Eelektross",
+            "item": "Eelektrossite",
+            "ability": "Levitate",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Electroweb",
+              "Knock Off",
+              "U-turn"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 29
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 41
+            }
+          },
+          "decision": "retain",
+          "heldOut": {
+            "control": {
+              "wins": 27,
+              "losses": 33,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 55,
+              "directKOs": 31
+            },
+            "candidate": {
+              "wins": 24,
+              "losses": 36,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 53,
+              "directKOs": 40
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 45,
+              "losses": 55,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 93,
+              "directKOs": 60
+            },
+            "candidate": {
+              "wins": 45,
+              "losses": 55,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 91,
+              "directKOs": 81
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chandeluremega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Chandelure",
+            "item": "Chandelurite",
+            "ability": "Flame Body",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Calm Mind",
+              "Energy Ball",
+              "Fire Blast",
+              "Shadow Ball"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Chandelure",
+            "item": "Chandelurite",
+            "ability": "Flame Body",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Calm Mind",
+              "Energy Ball",
+              "Flamethrower",
+              "Shadow Ball"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 48
+            },
+            "candidate": {
+              "wins": 19,
+              "losses": 21,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 44
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Chandelure",
+            "item": "Chandelurite",
+            "ability": "Flash Fire",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Energy Ball",
+              "Heat Wave",
+              "Protect",
+              "Shadow Ball"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Chandelure",
+            "item": "Chandelurite",
+            "ability": "Flash Fire",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Trick Room",
+              "Heat Wave",
+              "Protect",
+              "Shadow Ball"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 28,
+              "losses": 12,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 44
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 42
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "golurkmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Golurk",
+            "item": "Golurkite",
+            "ability": "No Guard",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dynamic Punch",
+              "Earthquake",
+              "Poltergeist",
+              "Stone Edge"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Golurk",
+            "item": "Golurkite",
+            "ability": "No Guard",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dynamic Punch",
+              "Earthquake",
+              "Poltergeist",
+              "Ice Punch"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 27,
+              "losses": 13,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 35,
+              "directKOs": 21
+            },
+            "candidate": {
+              "wins": 28,
+              "losses": 12,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 27
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Golurk",
+            "item": "Golurkite",
+            "ability": "No Guard",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "High Horsepower",
+              "Poltergeist",
+              "Protect",
+              "Stone Edge"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Golurk",
+            "item": "Golurkite",
+            "ability": "No Guard",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "High Horsepower",
+              "Poltergeist",
+              "Protect",
+              "Dynamic Punch"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 40
+            },
+            "candidate": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 31
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "chesnaughtmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Chesnaught",
+            "item": "Chesnaughtite",
+            "ability": "Bulletproof",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Body Press",
+              "Iron Defense",
+              "Synthesis",
+              "Trailblaze"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Chesnaught",
+            "item": "Chesnaughtite",
+            "ability": "Bulletproof",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Body Press",
+              "Iron Defense",
+              "Synthesis",
+              "Seed Bomb"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 33,
+              "directKOs": 27
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 35,
+              "directKOs": 28
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Chesnaught",
+            "item": "Chesnaughtite",
+            "ability": "Bulletproof",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Body Press",
+              "Iron Defense",
+              "Synthesis",
+              "Trailblaze"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Chesnaught",
+            "item": "Chesnaughtite",
+            "ability": "Bulletproof",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Body Press",
+              "Iron Defense",
+              "Synthesis",
+              "Wide Guard"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 28
+            },
+            "candidate": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 29
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "delphoxmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Delphox",
+            "item": "Delphoxite",
+            "ability": "Blaze",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Fire Blast",
+              "Focus Blast",
+              "Grass Knot",
+              "Psyshock"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Delphox",
+            "item": "Delphoxite",
+            "ability": "Blaze",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Flamethrower",
+              "Focus Blast",
+              "Grass Knot",
+              "Psyshock"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 52
+            },
+            "candidate": {
+              "wins": 23,
+              "losses": 17,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 53
+            }
+          },
+          "decision": "retain",
+          "heldOut": {
+            "control": {
+              "wins": 37,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 57,
+              "directKOs": 89
+            },
+            "candidate": {
+              "wins": 37,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 57,
+              "directKOs": 82
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 55,
+              "losses": 45,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 94,
+              "directKOs": 141
+            },
+            "candidate": {
+              "wins": 60,
+              "losses": 40,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 94,
+              "directKOs": 135
+            }
+          }
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Delphox",
+            "item": "Delphoxite",
+            "ability": "Blaze",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Heat Wave",
+              "Nasty Plot",
+              "Protect",
+              "Psyshock"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Delphox",
+            "item": "Delphoxite",
+            "ability": "Blaze",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Heat Wave",
+              "Dazzling Gleam",
+              "Protect",
+              "Psyshock"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 33
+            },
+            "candidate": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 32
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "greninjamega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Greninja",
+            "item": "Greninjite",
+            "ability": "Protean",
+            "nature": "Hasty",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dark Pulse",
+              "Gunk Shot",
+              "Hydro Pump",
+              "U-turn"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Greninja",
+            "item": "Greninjite",
+            "ability": "Protean",
+            "nature": "Hasty",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dark Pulse",
+              "Gunk Shot",
+              "Surf",
+              "U-turn"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 27,
+              "losses": 13,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 46
+            },
+            "candidate": {
+              "wins": 27,
+              "losses": 13,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 44
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Greninja",
+            "item": "Greninjite",
+            "ability": "Protean",
+            "nature": "Hasty",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dark Pulse",
+              "Hydro Pump",
+              "Protect",
+              "U-turn"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Greninja",
+            "item": "Greninjite",
+            "ability": "Protean",
+            "nature": "Hasty",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dark Pulse",
+              "Scald",
+              "Protect",
+              "U-turn"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 34,
+              "directKOs": 23
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 34,
+              "directKOs": 18
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "pyroarmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Pyroar",
+            "item": "Pyroarite",
+            "ability": "Unnerve",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dark Pulse",
+              "Fire Blast",
+              "Hyper Voice",
+              "Work Up"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Pyroar",
+            "item": "Pyroarite",
+            "ability": "Unnerve",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dark Pulse",
+              "Fire Blast",
+              "Hyper Voice",
+              "Will-O-Wisp"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 23,
+              "losses": 17,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 43
+            },
+            "candidate": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 40
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Pyroar",
+            "item": "Pyroarite",
+            "ability": "Unnerve",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Heat Wave",
+              "Hyper Voice",
+              "Protect",
+              "Dark Pulse"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Pyroar",
+            "item": "Pyroarite",
+            "ability": "Unnerve",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Heat Wave",
+              "Hyper Voice",
+              "Protect",
+              "Snarl"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 40
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 34
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "floettemega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Floette-Eternal",
+            "item": "Floettite",
+            "ability": "Flower Veil",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Hidden Power Fire",
+              "Light of Ruin",
+              "Moonblast",
+              "Psychic"
+            ],
+            "level": 100
+          },
+          "candidate": {
+            "species": "Floette-Eternal",
+            "item": "Floettite",
+            "ability": "Flower Veil",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Hidden Power Fire",
+              "Light of Ruin",
+              "Calm Mind",
+              "Psychic"
+            ],
+            "level": 100
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 40
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 37
+            }
+          },
+          "decision": "retain",
+          "heldOut": {
+            "control": {
+              "wins": 40,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 52,
+              "directKOs": 47
+            },
+            "candidate": {
+              "wins": 39,
+              "losses": 21,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 52,
+              "directKOs": 44
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 58,
+              "losses": 42,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 90,
+              "directKOs": 87
+            },
+            "candidate": {
+              "wins": 60,
+              "losses": 40,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 90,
+              "directKOs": 81
+            }
+          }
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Floette-Eternal",
+            "item": "Floettite",
+            "ability": "Flower Veil",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Light of Ruin",
+              "Moonblast",
+              "Psychic"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31,
+              "atk": 0
+            }
+          },
+          "candidate": {
+            "species": "Floette-Eternal",
+            "item": "Floettite",
+            "ability": "Flower Veil",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Light of Ruin",
+              "Helping Hand",
+              "Psychic"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31,
+              "atk": 0
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 24,
+              "losses": 16,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 39
+            },
+            "candidate": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 33
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "meowsticmmega",
+      "status": "previously-approved"
+    },
+    {
+      "id": "meowsticfmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Meowstic-F",
+            "item": "Meowsticite",
+            "ability": "Competitive",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Alluring Voice",
+              "Nasty Plot",
+              "Psychic",
+              "Thunderbolt"
+            ],
+            "level": 100,
+            "gender": "F",
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Meowstic-F",
+            "item": "Meowsticite",
+            "ability": "Competitive",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Alluring Voice",
+              "Nasty Plot",
+              "Psyshock",
+              "Thunderbolt"
+            ],
+            "level": 100,
+            "gender": "F",
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 20,
+              "losses": 19,
+              "draws": 0,
+              "limited": 1,
+              "transformed": 33,
+              "directKOs": 33
+            },
+            "candidate": {
+              "wins": 18,
+              "losses": 21,
+              "draws": 0,
+              "limited": 1,
+              "transformed": 32,
+              "directKOs": 31
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Meowstic-F",
+            "item": "Meowsticite",
+            "ability": "Competitive",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Alluring Voice",
+              "Protect",
+              "Psychic",
+              "Thunderbolt"
+            ],
+            "level": 100,
+            "gender": "F",
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Meowstic-F",
+            "item": "Meowsticite",
+            "ability": "Competitive",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Alluring Voice",
+              "Protect",
+              "Psychic",
+              "Helping Hand"
+            ],
+            "level": 100,
+            "gender": "F",
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 17,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 30
+            },
+            "candidate": {
+              "wins": 13,
+              "losses": 27,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 31
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "malamarmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Malamar",
+            "item": "Malamarite",
+            "ability": "Contrary",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Knock Off",
+              "Rest",
+              "Sleep Talk",
+              "Superpower"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Malamar",
+            "item": "Malamarite",
+            "ability": "Contrary",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Knock Off",
+              "Rest",
+              "Psycho Cut",
+              "Superpower"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 25,
+              "losses": 15,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 26,
+              "directKOs": 32
+            },
+            "candidate": {
+              "wins": 27,
+              "losses": 13,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 28,
+              "directKOs": 41
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Malamar",
+            "item": "Malamarite",
+            "ability": "Contrary",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Knock Off",
+              "Protect",
+              "Psycho Cut",
+              "Trick Room"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 0
+            }
+          },
+          "candidate": {
+            "species": "Malamar",
+            "item": "Malamarite",
+            "ability": "Contrary",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Knock Off",
+              "Protect",
+              "Psycho Cut",
+              "Superpower"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 0
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 35,
+              "directKOs": 25
+            },
+            "candidate": {
+              "wins": 29,
+              "losses": 11,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 58
+            }
+          },
+          "decision": "adopt",
+          "heldOut": {
+            "control": {
+              "wins": 31,
+              "losses": 29,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 53,
+              "directKOs": 45
+            },
+            "candidate": {
+              "wins": 35,
+              "losses": 25,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 53,
+              "directKOs": 70
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 53,
+              "losses": 47,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 88,
+              "directKOs": 70
+            },
+            "candidate": {
+              "wins": 64,
+              "losses": 36,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 89,
+              "directKOs": 128
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbaraclemega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Barbaracle",
+            "item": "Barbaracite",
+            "ability": "Tough Claws",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Cross Chop",
+              "Liquidation",
+              "Shell Smash",
+              "Stone Edge"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Barbaracle",
+            "item": "Barbaracite",
+            "ability": "Tough Claws",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Cross Chop",
+              "Liquidation",
+              "Shell Smash",
+              "Rock Slide"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 19,
+              "losses": 21,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 29
+            },
+            "candidate": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 35,
+              "directKOs": 28
+            }
+          },
+          "decision": "retain",
+          "heldOut": {
+            "control": {
+              "wins": 31,
+              "losses": 28,
+              "draws": 0,
+              "limited": 1,
+              "transformed": 53,
+              "directKOs": 33
+            },
+            "candidate": {
+              "wins": 28,
+              "losses": 32,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 54,
+              "directKOs": 25
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 50,
+              "losses": 49,
+              "draws": 0,
+              "limited": 1,
+              "transformed": 89,
+              "directKOs": 62
+            },
+            "candidate": {
+              "wins": 50,
+              "losses": 50,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 89,
+              "directKOs": 53
+            }
+          }
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Barbaracle",
+            "item": "Barbaracite",
+            "ability": "Tough Claws",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Cross Chop",
+              "Liquidation",
+              "Stone Edge",
+              "Shell Smash"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Barbaracle",
+            "item": "Barbaracite",
+            "ability": "Tough Claws",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Cross Chop",
+              "Liquidation",
+              "Stone Edge",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 15,
+              "losses": 25,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 36
+            },
+            "candidate": {
+              "wins": 15,
+              "losses": 25,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 29
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "dragalgemega",
+      "status": "previously-approved"
+    },
+    {
+      "id": "hawluchamega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Hawlucha",
+            "item": "Hawluchanite",
+            "ability": "Unburden",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Brave Bird",
+              "Close Combat",
+              "Stone Edge",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Hawlucha",
+            "item": "Hawluchanite",
+            "ability": "Unburden",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Brave Bird",
+              "Close Combat",
+              "Encore",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 34
+            },
+            "candidate": {
+              "wins": 24,
+              "losses": 16,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 36
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Hawlucha",
+            "item": "Hawluchanite",
+            "ability": "Unburden",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Brave Bird",
+              "Close Combat",
+              "Protect",
+              "Swords Dance"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Hawlucha",
+            "item": "Hawluchanite",
+            "ability": "Unburden",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Brave Bird",
+              "Close Combat",
+              "Protect",
+              "Tailwind"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 24
+            },
+            "candidate": {
+              "wins": 16,
+              "losses": 24,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 12
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "zygardemega",
+      "status": "unreleased"
+    },
+    {
+      "id": "dianciemega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Diancie",
+            "item": "Diancite",
+            "ability": "Clear Body",
+            "nature": "Naive",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Calm Mind",
+              "Diamond Storm",
+              "Earth Power",
+              "Moonblast"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Diancie",
+            "item": "Diancite",
+            "ability": "Clear Body",
+            "nature": "Naive",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Diamond Storm",
+              "Earth Power",
+              "Moonblast"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 23,
+              "losses": 16,
+              "draws": 0,
+              "limited": 1,
+              "transformed": 39,
+              "directKOs": 36
+            },
+            "candidate": {
+              "wins": 23,
+              "losses": 16,
+              "draws": 0,
+              "limited": 1,
+              "transformed": 39,
+              "directKOs": 36
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Diancie",
+            "item": "Diancite",
+            "ability": "Clear Body",
+            "nature": "Rash",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Diamond Storm",
+              "Protect",
+              "Earth Power",
+              "Moonblast"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Diancie",
+            "item": "Diancite",
+            "ability": "Clear Body",
+            "nature": "Rash",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Diamond Storm",
+              "Protect",
+              "Trick Room",
+              "Moonblast"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 35
+            },
+            "candidate": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 34,
+              "directKOs": 27
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "crabominablemega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Crabominable",
+            "item": "Crabominite",
+            "ability": "Iron Fist",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Earthquake",
+              "Gunk Shot",
+              "Ice Hammer"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Crabominable",
+            "item": "Crabominite",
+            "ability": "Iron Fist",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Drain Punch",
+              "Earthquake",
+              "Gunk Shot",
+              "Ice Hammer"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 33,
+              "directKOs": 28
+            },
+            "candidate": {
+              "wins": 23,
+              "losses": 17,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 33,
+              "directKOs": 31
+            }
+          },
+          "decision": "adopt",
+          "heldOut": {
+            "control": {
+              "wins": 34,
+              "losses": 26,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 46,
+              "directKOs": 32
+            },
+            "candidate": {
+              "wins": 37,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 46,
+              "directKOs": 42
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 54,
+              "losses": 46,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 79,
+              "directKOs": 60
+            },
+            "candidate": {
+              "wins": 60,
+              "losses": 40,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 79,
+              "directKOs": 73
+            }
+          }
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Crabominable",
+            "item": "Crabominite",
+            "ability": "Iron Fist",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Ice Hammer",
+              "Protect",
+              "Close Combat",
+              "Gunk Shot"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Crabominable",
+            "item": "Crabominite",
+            "ability": "Iron Fist",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Ice Hammer",
+              "Protect",
+              "Drain Punch",
+              "Gunk Shot"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 19
+            },
+            "candidate": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 26
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "golisopodmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Golisopod",
+            "item": "Golisopite",
+            "ability": "Emergency Exit",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "First Impression",
+              "Knock Off",
+              "Leech Life",
+              "Liquidation"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Golisopod",
+            "item": "Golisopite",
+            "ability": "Emergency Exit",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "First Impression",
+              "Knock Off",
+              "Leech Life",
+              "Aqua Jet"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 47
+            },
+            "candidate": {
+              "wins": 24,
+              "losses": 16,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 46
+            }
+          },
+          "decision": "adopt",
+          "heldOut": {
+            "control": {
+              "wins": 32,
+              "losses": 28,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 49,
+              "directKOs": 43
+            },
+            "candidate": {
+              "wins": 40,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 48,
+              "directKOs": 62
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 53,
+              "losses": 47,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 85,
+              "directKOs": 90
+            },
+            "candidate": {
+              "wins": 64,
+              "losses": 36,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 84,
+              "directKOs": 108
+            }
+          }
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Golisopod",
+            "item": "Golisopite",
+            "ability": "Emergency Exit",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "First Impression",
+              "Protect",
+              "Leech Life",
+              "Liquidation"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Golisopod",
+            "item": "Golisopite",
+            "ability": "Emergency Exit",
+            "nature": "Adamant",
+            "evs": {
+              "hp": 252,
+              "atk": 252,
+              "spd": 4
+            },
+            "moves": [
+              "First Impression",
+              "Protect",
+              "Leech Life",
+              "Aqua Jet"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 28
+            },
+            "candidate": {
+              "wins": 25,
+              "losses": 15,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 40,
+              "directKOs": 37
+            }
+          },
+          "decision": "retain",
+          "heldOut": {
+            "control": {
+              "wins": 34,
+              "losses": 26,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 57,
+              "directKOs": 49
+            },
+            "candidate": {
+              "wins": 26,
+              "losses": 34,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 55,
+              "directKOs": 39
+            }
+          },
+          "full": {
+            "control": {
+              "wins": 55,
+              "losses": 45,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 96,
+              "directKOs": 77
+            },
+            "candidate": {
+              "wins": 51,
+              "losses": 49,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 95,
+              "directKOs": 76
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "drampamega",
+      "status": "previously-approved"
+    },
+    {
+      "id": "magearnamega",
+      "status": "unreleased"
+    },
+    {
+      "id": "zeraoramega",
+      "status": "unreleased"
+    },
+    {
+      "id": "falinksmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Falinks",
+            "item": "Falinksite",
+            "ability": "Defiant",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Iron Head",
+              "Knock Off",
+              "No Retreat"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Falinks",
+            "item": "Falinksite",
+            "ability": "Defiant",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "Poison Jab",
+              "Knock Off",
+              "No Retreat"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 17,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 34,
+              "directKOs": 31
+            },
+            "candidate": {
+              "wins": 17,
+              "losses": 23,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 33,
+              "directKOs": 30
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Falinks",
+            "item": "Falinksite",
+            "ability": "Defiant",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "No Retreat",
+              "Protect",
+              "Rock Slide"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Falinks",
+            "item": "Falinksite",
+            "ability": "Defiant",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Close Combat",
+              "No Retreat",
+              "Protect",
+              "Knock Off"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 19,
+              "losses": 21,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 36
+            },
+            "candidate": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 32
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "scovillainmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Scovillain",
+            "item": "Scovillainite",
+            "ability": "Chlorophyll",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Energy Ball",
+              "Flamethrower",
+              "Leaf Storm",
+              "Overheat"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Scovillain",
+            "item": "Scovillainite",
+            "ability": "Chlorophyll",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Energy Ball",
+              "Flamethrower",
+              "Giga Drain",
+              "Overheat"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 28
+            },
+            "candidate": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 31
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Scovillain",
+            "item": "Scovillainite",
+            "ability": "Chlorophyll",
+            "nature": "Bold",
+            "evs": {
+              "hp": 252,
+              "def": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Rage Powder",
+              "Will-O-Wisp",
+              "Leaf Storm"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Scovillain",
+            "item": "Scovillainite",
+            "ability": "Chlorophyll",
+            "nature": "Bold",
+            "evs": {
+              "hp": 252,
+              "def": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Rage Powder",
+              "Will-O-Wisp",
+              "Flamethrower"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 19
+            },
+            "candidate": {
+              "wins": 14,
+              "losses": 26,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 21
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "glimmoramega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Glimmora",
+            "item": "Glimmoranite",
+            "ability": "Toxic Debris",
+            "nature": "Timid",
+            "evs": {
+              "hp": 252,
+              "spe": 252,
+              "def": 4
+            },
+            "moves": [
+              "Power Gem",
+              "Sludge Wave",
+              "Spikes",
+              "Stealth Rock"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Glimmora",
+            "item": "Glimmoranite",
+            "ability": "Toxic Debris",
+            "nature": "Timid",
+            "evs": {
+              "hp": 252,
+              "spe": 252,
+              "def": 4
+            },
+            "moves": [
+              "Power Gem",
+              "Sludge Wave",
+              "Earth Power",
+              "Stealth Rock"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 34,
+              "directKOs": 31
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 25
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Glimmora",
+            "item": "Glimmoranite",
+            "ability": "Toxic Debris",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earth Power",
+              "Mortal Spin",
+              "Power Gem",
+              "Spiky Shield"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Glimmora",
+            "item": "Glimmoranite",
+            "ability": "Toxic Debris",
+            "nature": "Modest",
+            "evs": {
+              "hp": 252,
+              "spa": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Earth Power",
+              "Sludge Bomb",
+              "Power Gem",
+              "Spiky Shield"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 16,
+              "losses": 24,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 26
+            },
+            "candidate": {
+              "wins": 16,
+              "losses": 24,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 29
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "tatsugiricurlymega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Tatsugiri",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Hydro Pump",
+              "Nasty Plot",
+              "Surf"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Tatsugiri",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Dragon Pulse",
+              "Nasty Plot",
+              "Surf"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 40
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 39
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Tatsugiri",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Muddy Water",
+              "Nasty Plot",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Tatsugiri",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Muddy Water",
+              "Icy Wind",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 23,
+              "losses": 17,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 22
+            },
+            "candidate": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 23
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "tatsugiridroopymega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Tatsugiri-Droopy",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Hydro Pump",
+              "Nasty Plot",
+              "Surf"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Tatsugiri-Droopy",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Dragon Pulse",
+              "Nasty Plot",
+              "Surf"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 40
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 39
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Tatsugiri-Droopy",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Hydro Pump",
+              "Icy Wind",
+              "Taunt"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Tatsugiri-Droopy",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Hydro Pump",
+              "Icy Wind",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 35,
+              "directKOs": 28
+            },
+            "candidate": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 28
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "tatsugiristretchymega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Tatsugiri-Stretchy",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Hydro Pump",
+              "Nasty Plot",
+              "Surf"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Tatsugiri-Stretchy",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Dragon Pulse",
+              "Nasty Plot",
+              "Surf"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 22,
+              "losses": 18,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 40
+            },
+            "candidate": {
+              "wins": 21,
+              "losses": 19,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 37,
+              "directKOs": 39
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Tatsugiri-Stretchy",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Hydro Pump",
+              "Icy Wind",
+              "Taunt"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Tatsugiri-Stretchy",
+            "item": "Tatsugirinite",
+            "ability": "Storm Drain",
+            "nature": "Timid",
+            "evs": {
+              "spa": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Draco Meteor",
+              "Hydro Pump",
+              "Icy Wind",
+              "Protect"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 20,
+              "losses": 20,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 35,
+              "directKOs": 28
+            },
+            "candidate": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 36,
+              "directKOs": 28
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    },
+    {
+      "id": "baxcaliburmega",
+      "status": "reviewed",
+      "formats": [
+        {
+          "format": "singles",
+          "set": {
+            "species": "Baxcalibur",
+            "item": "Baxcalibrite",
+            "ability": "Thermal Exchange",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dragon Dance",
+              "Earthquake",
+              "Glaive Rush",
+              "Icicle Crash"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Baxcalibur",
+            "item": "Baxcalibrite",
+            "ability": "Thermal Exchange",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Dragon Dance",
+              "Earthquake",
+              "Glaive Rush",
+              "Icicle Spear"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 27,
+              "losses": 12,
+              "draws": 0,
+              "limited": 1,
+              "transformed": 39,
+              "directKOs": 29
+            },
+            "candidate": {
+              "wins": 27,
+              "losses": 13,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 39,
+              "directKOs": 27
+            }
+          },
+          "decision": "retain"
+        },
+        {
+          "format": "doubles",
+          "set": {
+            "species": "Baxcalibur",
+            "item": "Baxcalibrite",
+            "ability": "Thermal Exchange",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Dragon Dance",
+              "Glaive Rush",
+              "Icicle Crash"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "candidate": {
+            "species": "Baxcalibur",
+            "item": "Baxcalibrite",
+            "ability": "Thermal Exchange",
+            "nature": "Jolly",
+            "evs": {
+              "atk": 252,
+              "spe": 252,
+              "spd": 4
+            },
+            "moves": [
+              "Protect",
+              "Ice Shard",
+              "Glaive Rush",
+              "Icicle Crash"
+            ],
+            "level": 100,
+            "ivs": {
+              "hp": 31,
+              "atk": 31,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 31
+            }
+          },
+          "archivedControl": true,
+          "screen": {
+            "control": {
+              "wins": 16,
+              "losses": 24,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 20
+            },
+            "candidate": {
+              "wins": 18,
+              "losses": 22,
+              "draws": 0,
+              "limited": 0,
+              "transformed": 38,
+              "directKOs": 20
+            }
+          },
+          "decision": "retain"
+        }
+      ]
+    }
+  ]
+}
