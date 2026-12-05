@@ -60,6 +60,11 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
  const team=[mega],pool=regulars(dex,catalog);
  if(format==='doubles'&&megaId==='butterfreemega'&&size>=2){const p=pool.find(p=>p.id==='amoonguss');if(p)team.push({...p,set:{...p.set,ability:'Regenerator',item:'Rocky Helmet',nature:'Calm',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100}});}
+ // Approved Camerupt Storm Drain partnership.
+ if(format==='doubles'&&megaId==='cameruptmega'&&size>=2){
+  const p=pool.find(p=>p.id==='gastrodon');
+  if(p)team.push({...p,role:'physicalwall',set:{species:'Gastrodon',item:'Leftovers',ability:'Storm Drain',nature:'Relaxed',evs:{hp:252,def:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:0},moves:['Earth Power','Ice Beam','Recover','Protect'],level:100}});
+ }
  // Approved Dragalge Trick Room partnership.
  if(format==='doubles'&&megaId==='dragalgemega'&&size>=2){
   const p=pool.find(p=>p.id==='cresselia');
