@@ -1,4 +1,4 @@
-name: Mega Dewgong League V2 benchmark (legal singles preset)
+name: Mega Dewgong League V2 benchmark (canonical snow weather ID)
 on:
   workflow_dispatch:
   push:

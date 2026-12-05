@@ -3,7 +3,7 @@
 import {id} from './roster.js';
 const stage=n=>n>=0?(2+n)/2:2/(2-n);
 const damaging=m=>m?.category==='Physical'||m?.category==='Special';
-const weatherSpeeds={swiftswim:['raindance','primordialsea'],chlorophyll:['sunnyday','desolateland'],sandrush:['sandstorm'],slushrush:['snow','hail']};
+const weatherSpeeds={swiftswim:['raindance','primordialsea'],chlorophyll:['sunnyday','desolateland'],sandrush:['sandstorm'],slushrush:['snow','snowscape','hail']};
 export function speedEstimate(p,ctx={}){
  let speed=Math.max(1,p?.speed||((p?.baseStats?.spe||80)*2+85))*stage(p?.boosts?.spe||0);
  const ability=id(p?.ability||'');

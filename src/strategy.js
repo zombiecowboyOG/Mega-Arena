@@ -13,8 +13,8 @@ const screens=new Set(['reflect','lightscreen','auroraveil']);
 const hazards=new Set(['stealthrock','spikes','toxicspikes','stickyweb']);
 const healMoves=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest','wish']);
 const phaze=new Set(['roar','whirlwind','dragontail','circlethrow']);
-const weatherMoves={raindance:'raindance',sunnyday:'sunnyday',sandstorm:'sandstorm',snowscape:'snow',hail:'hail'};
-const weatherAbilities={raindance:['swiftswim','raindish','hydration','dryskin'],sunnyday:['chlorophyll','solarpower','harvest','flowergift'],sandstorm:['sandrush','sandforce','sandveil'],snow:['slushrush','icebody','snowcloak'],hail:['slushrush','icebody','snowcloak']};
+const weatherMoves={raindance:'raindance',sunnyday:'sunnyday',sandstorm:'sandstorm',snowscape:'snowscape',hail:'hail'};
+const weatherAbilities={raindance:['swiftswim','raindish','hydration','dryskin'],sunnyday:['chlorophyll','solarpower','harvest','flowergift'],sandstorm:['sandrush','sandforce','sandveil'],snow:['slushrush','icebody','snowcloak'],snowscape:['slushrush','icebody','snowcloak'],hail:['slushrush','icebody','snowcloak']};
 export function hazardCost(dex,p,conditions={}){
  const a=id(p.ability||''),item=id(p.item||'');
  if(item==='heavydutyboots'||a==='magicguard')return 0;
@@ -75,7 +75,7 @@ export function strategicMoveScore(move,score,self,foe,ctx={}){
   return value+(hard?10:0)-(inc>=hp&&!before?75:0);
  }
  if(screens.has(m)){
-  if(ctx.ownConditions?.[m]||m==='auroraveil'&&!['snow','hail'].includes(ctx.weather))return -150;
+  if(ctx.ownConditions?.[m]||m==='auroraveil'&&!['snow','snowscape','hail'].includes(ctx.weather))return -150;
   if(m==='reflect'&&ctx.ownConditions?.auroraveil||m==='lightscreen'&&ctx.ownConditions?.auroraveil)return -100;
   const likelyPhysical=(foe.baseStats?.atk||0)>=(foe.baseStats?.spa||0),relevant=m==='auroraveil'||m==='reflect'&&likelyPhysical||m==='lightscreen'&&!likelyPhysical;
   return 35+(ctx.doubles?45:25)+(relevant?40:0)+(id(ctx.item||'')==='lightclay'?20:0)-(inc>=hp&&!before?65:0);
@@ -90,7 +90,7 @@ export function strategicMoveScore(move,score,self,foe,ctx={}){
   return edge>.25?120+edge*45:edge<-.2?-100:15;
  }
  if(weatherMoves[m]){
-  const w=weatherMoves[m];if(ctx.weather===w)return -100;
+  const w=weatherMoves[m];if(ctx.weather===w||w==='snowscape'&&ctx.weather==='snow')return -100;
   const benefit=(ctx.teamAbilities||[]).filter(x=>weatherAbilities[w]?.includes(id(x))).length;
   return benefit?65+benefit*35:20;
  }

@@ -41,7 +41,7 @@ test('Snow Warning on evolution permits Aurora Veil on the same turn',{timeout:1
   const p=a.active[0];assert.ok(p.canMegaEvo||p.canMegaEvoX||p.canMegaEvoY);
   await choose('move 1 '+(p.canMegaEvo?'mega':p.canMegaEvoX?'megax':'megay'),'move 1');
   assert.equal(stream.battle.p1.active[0].ability,'snowwarning');
-  assert.equal(stream.battle.field.weather,'snow');
+  assert.equal(stream.battle.field.weather,'snowscape');
   assert.ok(stream.battle.p1.sideConditions.auroraveil);
  }finally{await streams.omniscient.writeEnd();}
 });
