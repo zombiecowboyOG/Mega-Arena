@@ -171,6 +171,9 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='aggronmega'){
+   return {...p,role:'specialwall',source:'Approved League V2 Aggron Body Press retest',set:{...p.set,ability:'Sturdy',nature:'Careful',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},moves:['Heavy Slam','Protect','High Horsepower','Body Press']}};
+  }
   if(p.id==='emboarmega'){
    return {...p,role:'bulkyPhysical',source:'Approved League V2 Emboar sustain retest',set:{...p.set,ability:'Reckless',nature:'Adamant',evs:{hp:252,atk:252,spd:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},moves:['Drain Punch','Flare Blitz','High Horsepower','Protect']}};
   }
