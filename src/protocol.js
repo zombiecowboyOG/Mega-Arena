@@ -19,8 +19,9 @@ export function spriteURL(species,back=false,{fallback=false,shiny=false}={}){
  const aliases={meowsticmalemega:'meowstic-m-mega',meowsticfemalemega:'meowstic-f-mega',meowsticmega:'meowstic-m-mega',floetteeternalmega:'floette-mega',tatsugirimega:'tatsugiri-curly-mega'};
  const sharedMeowsticMega=['meowsticmega','meowsticmmega','meowsticfmega','meowsticmalemega','meowsticfemalemega'].includes(normalized);
  const customBattle=customBattleSpriteKeys.get(normalized);
+ const bundledBack=back&&(!customBattle||normalized==='butterfreemega');
  const bundled=customBattle || (sharedMeowsticMega ? 'meowstic-m-mega' : zaSpriteKeys.get(normalized) || aliases[normalized]);
- if(!fallback&&bundled&&(!shiny||customBattle))return './sprites/'+bundled+(back?'-back':'')+(shiny?'-shiny':'')+'.png';
+ if(!fallback&&bundled&&(!shiny||customBattle))return './sprites/'+bundled+(bundledBack?'-back':'')+(shiny?'-shiny':'')+'.png';
  if(!fallback&&shiny&&zaByKey.has(bundled))return 'https://raw.githubusercontent.com/PokeAPI/sprites/'+zaSpriteSource+'/sprites/pokemon/'+(back?'back/':'')+'shiny/'+zaByKey.get(bundled)+'.png';
  // Showdown uses megax/megay/megaz (without a second hyphen) for named Mega variants.
  const baseAliases={meowsticm:'meowstic',meowsticmale:'meowstic',meowsticf:'meowstic-f',meowsticfemale:'meowstic-f',tatsugiricurly:'tatsugiri',tatsugiridroopy:'tatsugiri-droopy',tatsugiristretchy:'tatsugiri-stretchy'};

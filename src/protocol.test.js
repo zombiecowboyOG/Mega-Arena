@@ -65,36 +65,31 @@ function checkPNG(file){
  assert.ok(opaque>0&&transparent>0,file+' must be a visible transparent battle sprite');
  return data;
 }
-test('Mega Raticate uses distinct bundled front and rear sprites',()=>{
+test('Mega Raticate uses the bundled front sprite from both sides',()=>{
  assert.equal(spriteURL('Raticate-Mega, L100'),'./sprites/raticate-mega.png');
- assert.equal(spriteURL('raticatemega',true),'./sprites/raticate-mega-back.png');
+ assert.equal(spriteURL('raticatemega',true),'./sprites/raticate-mega.png');
  assert.equal(spriteURL('Raticate-Mega',false,{shiny:true}),'./sprites/raticate-mega-shiny.png');
- assert.equal(spriteURL('Raticate-Mega',true,{shiny:true}),'./sprites/raticate-mega-back-shiny.png');
- assert.notDeepEqual(checkPNG('raticate-mega-shiny'),checkPNG('raticate-mega-back-shiny'));
+ assert.equal(spriteURL('Raticate-Mega',true,{shiny:true}),'./sprites/raticate-mega-shiny.png');
  assert.match(spriteURL('Raticate'),/gen5\/raticate\.png$/);
  assert.match(spriteURL('Raticate-Mega',true,{fallback:true}),/gen5-back\/raticate\.png$/);
  assert.equal(spriteNeedsMegaMark('Raticate-Mega',true,{fallback:true}),true);
- assert.notDeepEqual(checkPNG('raticate-mega'),checkPNG('raticate-mega-back'));
 });
 
-test('Mega Fearow uses distinct bundled front and rear sprites',()=>{
+test('Mega Fearow uses the bundled front sprite from both sides',()=>{
  assert.equal(spriteURL('Fearow-Mega, L100'),'./sprites/fearow-mega.png');
- assert.equal(spriteURL('fearowmega',true),'./sprites/fearow-mega-back.png');
+ assert.equal(spriteURL('fearowmega',true),'./sprites/fearow-mega.png');
  assert.equal(spriteURL('Fearow-Mega',false,{shiny:true}),'./sprites/fearow-mega-shiny.png');
- assert.equal(spriteURL('Fearow-Mega',true,{shiny:true}),'./sprites/fearow-mega-back-shiny.png');
+ assert.equal(spriteURL('Fearow-Mega',true,{shiny:true}),'./sprites/fearow-mega-shiny.png');
  assert.equal(spriteNeedsMegaMark('Fearow-Mega',true,{shiny:true}),false);
- assert.notDeepEqual(checkPNG('fearow-mega-shiny'),checkPNG('fearow-mega-back-shiny'));
  assert.match(spriteURL('Fearow'),/gen5\/fearow\.png$/);
  assert.match(spriteURL('Fearow-Mega',true,{fallback:true}),/gen5-back\/fearow\.png$/);
  assert.equal(spriteNeedsMegaMark('Fearow-Mega',true,{fallback:true}),true);
- assert.notDeepEqual(checkPNG('fearow-mega'),checkPNG('fearow-mega-back'));
 });
 
-test('Mega Arbok uses the bundled front and back battle sprites',()=>{
+test('Mega Arbok uses the bundled front sprite from both sides',()=>{
  assert.equal(spriteURL('Arbok-Mega, L100'),'./sprites/arbok-mega.png');
- assert.equal(spriteURL('arbokmega',true),'./sprites/arbok-mega-back.png');
+ assert.equal(spriteURL('arbokmega',true),'./sprites/arbok-mega.png');
  assert.equal(spriteURL('Arbok-Mega',true,{fallback:true}),spriteURL('Arbok',true));
- assert.notDeepEqual(checkPNG('arbok-mega'),checkPNG('arbok-mega-back'));
 });
 
 test('every released Z-A Mega resolves to a valid local front and rear PNG',()=>{
@@ -122,11 +117,11 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
 
 const bundledCustomMegas = new Set(['Butterfree','Raticate','Fearow','Arbok','Sandslash','Nidoking','Ninetales','Wigglytuff','Vileplume','Parasect','Venomoth','Dugtrio','Persian','Golduck','Tentacruel','Golem','Arcanine','Machamp']);
 
-test('approved custom Megas resolve all four transparent battle sprites',()=>{
+test('approved custom Megas resolve front sprites from both sides, with separate rear art for Butterfree',()=>{
  for(const base of bundledCustomMegas){
   const key=base.toLowerCase()+'-mega';
   for(const back of [false,true]){
-   const facing=key+(back?'-back':'');
+   const facing=key+(back&&base==='Butterfree'?'-back':'');
    for(const shiny of [false,true]){
     const file=facing+(shiny?'-shiny':'');
     assert.equal(spriteURL(base+'-Mega',back,{shiny}),'./sprites/'+file+'.png');
