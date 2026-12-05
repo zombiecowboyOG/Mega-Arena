@@ -1,4 +1,4 @@
-name: Mega Dewgong League V2 benchmark
+name: Mega Dewgong League V2 benchmark (legal singles preset)
 on:
   workflow_dispatch:
   push:

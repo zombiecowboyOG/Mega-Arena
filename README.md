@@ -99,4 +99,4 @@ Mega Dodrio: Normal/Flying, Triple Threat (single-target damaging moves hit thre
 
 ### Mega Dewgong release
 
-Mega Dewgong: Water/Ice, Snow Warning, 90/90/110/100/125/60 (575 BST), added move Aurora Veil. Provisional stone: Dewgongite. Initial Calm special-wall presets use Freeze-Dry, Surf, Aurora Veil, Encore (Singles) or Blizzard, Hydro Pump, Aurora Veil, Protect (Doubles). Marked normal/shiny base sprites pending dedicated artwork.
+Mega Dewgong: Water/Ice, Snow Warning, 90/90/110/100/125/60 (575 BST), added move Aurora Veil. Provisional stone: Dewgongite. Initial Calm special-wall presets use Ice Beam, Surf, Aurora Veil, Encore (Singles) or Blizzard, Hydro Pump, Aurora Veil, Protect (Doubles). Marked normal/shiny base sprites pending dedicated artwork.

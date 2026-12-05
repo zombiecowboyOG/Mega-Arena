@@ -6,7 +6,10 @@ import {buildCatalog,doublesCatalog,poolFor} from './builds.js';
 import {validateTeam} from './validation.js';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 import {complementaryTeam} from './team-modes.js';
-const dex=Dex.mod('megaarena',makeMod(Dex)),singles=buildCatalog(Dex,dex),doubles=doublesCatalog(Dex,dex,singles);
+const dex=Dex.mod('megaarena',makeMod(Dex));
+const pool=poolFor(Dex,Dex.species.get('dewgong'));
+for(const name of ['icebeam','surf','auroraveil','encore','blizzard','hydropump','protect'])assert.ok(pool.has(name),'Dewgong learnset lacks '+name);
+const singles=buildCatalog(Dex,dex),doubles=doublesCatalog(Dex,dex,singles);
 test('Mega Dewgong release matches the approved design',()=>{
  const m=customMegas.find(x=>x.base==='Dewgong');assert.ok(m);
  assert.deepEqual(m.types,['Water','Ice']);assert.equal(m.ability,'Snow Warning');
@@ -18,7 +21,7 @@ test('Mega Dewgong release matches the approved design',()=>{
  for(const [format,catalog] of [['singles',singles],['doubles',doubles]]){
   const p=catalog.find(x=>x.id==='dewgongmega');assert.ok(p?.curated);assert.equal(p.set.species,form.battleOnly);assert.equal(p.megaAbility,'Snow Warning');
   assert.equal(p.set.item,m.stone);assert.equal(p.set.ability,'Thick Fat');assert.equal(p.set.nature,'Calm');assert.deepEqual(p.set.evs,{hp:252,spd:252,spa:4});
-  assert.deepEqual(p.set.moves,format==='doubles'?['Blizzard','Hydro Pump','Aurora Veil','Protect']:['Freeze-Dry','Surf','Aurora Veil','Encore']);
+  assert.deepEqual(p.set.moves,format==='doubles'?['Blizzard','Hydro Pump','Aurora Veil','Protect']:['Ice Beam','Surf','Aurora Veil','Encore']);
   checkReleaseSet(Dex,dex,p.set);assert.deepEqual(validateTeam(Dex,dex,[p.set]),[]);
   assert.deepEqual(validateTeam(Dex,dex,complementaryTeam(dex,catalog,p.id,6,()=>.3,format)),[]);
  }

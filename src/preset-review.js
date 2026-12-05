@@ -63,8 +63,8 @@ export function refinePreset(dex,p,form,pool,format='singles'){
  }
  // Initial Dewgong role: Snow Warning enables Aurora Veil and accurate Blizzard.
  if(p.id==='dewgongmega'){
-  const moves=format==='doubles'?['Blizzard','Hydro Pump','Aurora Veil','Protect']:['Freeze-Dry','Surf','Aurora Veil','Encore'];
-  if(!install(moves,{nature:'Calm',evs:{hp:252,spd:252,spa:4}},'Mega Dewgong initial snow and screen support'))throw Error('Illegal Dewgong role preset');
+  const moves=format==='doubles'?['Blizzard','Hydro Pump','Aurora Veil','Protect']:['Ice Beam','Surf','Aurora Veil','Encore'];
+  if(!install(moves,{nature:'Calm',evs:{hp:252,spd:252,spa:4}},'Mega Dewgong initial snow and screen support'))throw Error('Illegal Dewgong '+format+' role preset: '+JSON.stringify({moves:moves.map(n=>({name:n,legal:valid(dex.moves.get(n))})),coherent:compatible(moves)}));
   s.ability='Thick Fat';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'specialwall',review:changes};
  }
