@@ -171,6 +171,9 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='emboarmega'){
+   return {...p,role:'bulkyPhysical',source:'Approved League V2 Emboar sustain retest',set:{...p.set,ability:'Reckless',nature:'Adamant',evs:{hp:252,atk:252,spd:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},moves:['Drain Punch','Flare Blitz','High Horsepower','Protect']}};
+  }
   if(p.id==='froslassmega'){
    return {...p,role:'special',source:'Approved League V2 Froslass snow offense retest',set:{...p.set,ability:'Cursed Body',nature:'Timid',evs:{spa:252,spe:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Blizzard','Shadow Ball','Icy Wind','Protect']}};
   }

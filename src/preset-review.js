@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Approved Emboar sustained physical offense.
+ if(p.id==='emboarmega'){
+  const doubles=format==='doubles',moves=doubles?['Drain Punch','Flare Blitz','High Horsepower','Protect']:['Drain Punch','Flare Blitz','Knock Off','Earthquake'];
+  if(!install(moves,{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Approved Emboar sustain retest'))throw Error('Invalid approved Emboar '+format+' preset');
+  s.ability='Reckless';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'bulkyPhysical',review:changes};
+ }
  // Approved Froslass snow offense and screens.
  if(p.id==='froslassmega'){
   const doubles=format==='doubles',moves=doubles?['Blizzard','Shadow Ball','Icy Wind','Protect']:['Blizzard','Shadow Ball','Aurora Veil','Spikes'];
