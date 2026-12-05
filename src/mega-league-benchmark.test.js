@@ -76,9 +76,9 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
   if(butterfly)assert.ok(['control','offensive','support','paired-lead'].includes(butterfly));
   const slowbroTrial=focusId==='slowbromega'&&format==='doubles'&&process.env.MEGA_LEAGUE_SLOWBRO_RETEST==='1';
   const meganiumTrial=focusId==='meganiummega'?process.env.MEGA_LEAGUE_MEGANIUM_VARIANT:null;
-  if(meganiumTrial)assert.ok((format==='singles'?['control','solar']:['control','solar','support']).includes(meganiumTrial));
+  if(meganiumTrial)assert.ok((format==='singles'?['control','solar','energy']:['control','solar','support','support-lead']).includes(meganiumTrial));
   const meganiumBaseline=meganiumTrial?JSON.parse(readFileSync(new URL('../reports/official-baseline-v2/47543266470/meganiummega.json',import.meta.url),'utf8')).results.find(r=>r.format===format):null;
-  const meganiumSet=meganiumTrial?(meganiumTrial==='control'?meganiumBaseline.set:{...meganiumBaseline.set,ivs:{...meganiumBaseline.set.ivs,atk:0},moves:format==='singles'?['Solar Beam','Weather Ball','Encore','Synthesis']:['Solar Beam','Weather Ball',meganiumTrial==='support'?'Helping Hand':'Encore','Protect']}):null;
+  const meganiumSet=meganiumTrial?(meganiumTrial==='control'?meganiumBaseline.set:{...meganiumBaseline.set,ivs:{...meganiumBaseline.set.ivs,atk:0},moves:format==='singles'?[meganiumTrial==='energy'?'Energy Ball':'Solar Beam','Weather Ball','Encore','Synthesis']:['Solar Beam','Weather Ball',['support','support-lead'].includes(meganiumTrial)?'Helping Hand':'Encore','Protect']}):null;
   const altariaTrial=focusId==='altariamega'?process.env.MEGA_LEAGUE_ALTARIA_VARIANT:null;
   if(altariaTrial)assert.ok((format==='singles'?['control','physical','special']:['control','special','support']).includes(altariaTrial));
   const altariaBaseline=altariaTrial?JSON.parse(readFileSync(new URL('../reports/official-baseline-v2/47543266470/altariamega.json',import.meta.url),'utf8')).results.find(r=>r.format===format):null;
@@ -416,7 +416,7 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
     let dewgongMove=false;
     const poison=['victreebelmega','tentacruelmega'].includes(focusId)?createPoisonMetrics(dex,focusId):null;
     const focusSpecies=id(p.set.species),focusForm=id(p.label);
-    const result=await simulateBattle(dex,one,two,p,{difficulty:'hard',format,turnLimit:150,seed,rng1:rng(76129+i*79+offset),rng2:rng(82771+i*97+offset),previewLeads1:drampaTrial==='room-partner'||steelixTrial==='sand-lead'||cameruptTrial==='storm-lead'||cameruptPartnerTrial||cameruptTrial==='room-partner'||dragalgeTrial==='room-partner'||roomTrial==='trick-room'||butterfly==='paired-lead'||parasite==='trick-room'||mothTrial&&mothTrial!=='control'?[1,2]:null,onEvent:line=>{
+    const result=await simulateBattle(dex,one,two,p,{difficulty:'hard',format,turnLimit:150,seed,rng1:rng(76129+i*79+offset),rng2:rng(82771+i*97+offset),previewLeads1:meganiumTrial==='support-lead'||drampaTrial==='room-partner'||steelixTrial==='sand-lead'||cameruptTrial==='storm-lead'||cameruptPartnerTrial||cameruptTrial==='room-partner'||dragalgeTrial==='room-partner'||roomTrial==='trick-room'||butterfly==='paired-lead'||parasite==='trick-room'||mothTrial&&mothTrial!=='control'?[1,2]:null,onEvent:line=>{
       if(snowSupport){const [,kind,a='',b='',...rest]=line.split('|');const ownDewgong=a.startsWith('p1')&&/Dewgong/i.test(a);if(kind==='move'){dewgongMove=ownDewgong&&b==='Aurora Veil';if(dewgongMove)snowSupport.veilAttempts++;if(ownDewgong&&b==='Blizzard')snowSupport.blizzardUses++;}if(kind==='-weather'&&['snow','snowscape'].includes(id(a))&&[b,...rest].some(x=>/\[of\] p1[a-z]?: Dewgong/i.test(x)))snowSupport.snowStarts++;if(kind==='-sidestart'&&a.startsWith('p1')&&id(b.replace(/^move: /i,''))==='auroraveil'&&dewgongMove)snowSupport.veilStarts++;}
      dread?.event(line);iron?.event(line);guard?.event(line);fluffy?.event(line);triage?.event(line);deadHost?.event(line);tintedLens?.event(line);stakeout?.event(line);opening?.event(line);bruiser?.event(line);room?.event(line);poison?.event(line);
      const [,kind,actor,details]=line.split('|');
