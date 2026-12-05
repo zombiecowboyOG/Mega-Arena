@@ -171,6 +171,10 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='tyranitarmega'){
+   const set={...p.set,ability:'Sand Stream',nature:'Adamant',evs:{hp:252,atk:252,spd:4},moves:['High Horsepower','Protect','Rock Slide','Crunch']};
+   return {...p,set,role:'bulkyPhysical',source:'Approved League V2 Tyranitar doubles retest'};
+  }
   if(p.id==='skarmorymega'){
    const set={...p.set,moves:['Brave Bird','Protect','Roost','Tailwind']};
    return {...p,set,role:'bulkyPhysical',source:'Approved League V2 Skarmory doubles retest'};
