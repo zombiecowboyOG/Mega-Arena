@@ -78,7 +78,7 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
   const meganiumTrial=focusId==='meganiummega'?process.env.MEGA_LEAGUE_MEGANIUM_VARIANT:null;
   if(meganiumTrial)assert.ok((format==='singles'?['control','solar']:['control','solar','support']).includes(meganiumTrial));
   const meganiumBaseline=meganiumTrial?JSON.parse(readFileSync(new URL('../reports/official-baseline-v2/47543266470/meganiummega.json',import.meta.url),'utf8')).results.find(r=>r.format===format):null;
-  const meganiumSet=meganiumTrial?(meganiumTrial==='control'?meganiumBaseline.set:{...meganiumBaseline.set,ivs:{...meganiumBaseline.set.ivs,atk:0},moves:format==='singles'?['Solar Beam','Weather Ball','Dazzling Gleam','Synthesis']:['Solar Beam','Weather Ball',meganiumTrial==='support'?'Helping Hand':'Dazzling Gleam','Protect']}):null;
+  const meganiumSet=meganiumTrial?(meganiumTrial==='control'?meganiumBaseline.set:{...meganiumBaseline.set,ivs:{...meganiumBaseline.set.ivs,atk:0},moves:format==='singles'?['Solar Beam','Weather Ball','Encore','Synthesis']:['Solar Beam','Weather Ball',meganiumTrial==='support'?'Helping Hand':'Encore','Protect']}):null;
   const altariaTrial=focusId==='altariamega'?process.env.MEGA_LEAGUE_ALTARIA_VARIANT:null;
   if(altariaTrial)assert.ok((format==='singles'?['control','physical','special']:['control','special','support']).includes(altariaTrial));
   const altariaBaseline=altariaTrial?JSON.parse(readFileSync(new URL('../reports/official-baseline-v2/47543266470/altariamega.json',import.meta.url),'utf8')).results.find(r=>r.format===format):null;
