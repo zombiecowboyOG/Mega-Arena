@@ -76,8 +76,9 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
   if(butterfly)assert.ok(['control','offensive','support','paired-lead'].includes(butterfly));
   const slowbroTrial=focusId==='slowbromega'&&format==='doubles'&&process.env.MEGA_LEAGUE_SLOWBRO_RETEST==='1';
   const cameruptTrial=focusId==='cameruptmega'?process.env.MEGA_LEAGUE_CAMERUPT_VARIANT:null;
-  if(cameruptTrial)assert.ok((format==='singles'?['control','yawn']:['control','room-build','room-partner']).includes(cameruptTrial));
-  const cameruptBaseline=cameruptTrial?JSON.parse(readFileSync(new URL('../reports/official-baseline-v2/47543266470/cameruptmega.json',import.meta.url),'utf8')).results.find(r=>r.format===format):null;
+  if(cameruptTrial)assert.ok((format==='singles'?['control','yawn']:['control','room-build','room-partner','partner-control','jellicent','cresselia']).includes(cameruptTrial));
+  const cameruptPartnerTrial=['partner-control','jellicent','cresselia'].includes(cameruptTrial);
+  const cameruptBaseline=cameruptPartnerTrial?JSON.parse(readFileSync(new URL('../reports/official-retests/camerupt/camerupt-doubles-room-partner.json',import.meta.url),'utf8')):cameruptTrial?JSON.parse(readFileSync(new URL('../reports/official-baseline-v2/47543266470/cameruptmega.json',import.meta.url),'utf8')).results.find(r=>r.format===format):null;
   let cameruptSet=cameruptBaseline?.set;
   if(cameruptTrial==='yawn'){
    cameruptSet={...cameruptSet,moves:cameruptSet.moves.map(n=>n==='Stealth Rock'?'Yawn':n)};
@@ -134,7 +135,12 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
    opponents=cameruptBaseline.opponentTeamSets.map(t=>requireValidTeam(Dex,dex,t));
    assert.deepEqual(focusTeams.map(t=>t.slice(1)),cameruptBaseline.focusTeamSets.map(t=>t.slice(1)));
    assert.deepEqual(opponents,cameruptBaseline.opponentTeamSets);
-   if(cameruptTrial==='room-partner'){
+   if(cameruptPartnerTrial){
+    const partner=cameruptTrial==='partner-control'?cameruptBaseline.focusTeamSets[0][1]:cameruptTrial==='cresselia'?cresseliaSet():{species:'Jellicent',item:'Sitrus Berry',ability:'Water Absorb',nature:'Relaxed',evs:{hp:252,def:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:0},moves:['Trick Room','Scald','Recover','Strength Sap'],level:100};
+    requireValidTeam(Dex,dex,[partner]);
+    focusTeams=focusTeams.map(t=>requireValidTeam(Dex,dex,[t[0],partner,...t.slice(2)]));
+    assert.deepEqual(focusTeams.map(t=>t.slice(2)),cameruptBaseline.focusTeamSets.map(t=>t.slice(2)));
+   }else if(cameruptTrial==='room-partner'){
     const partner=cameruptBaseline.focusTeamSets[0][1];assert.equal(partner.species,'Exeggutor-Alola');assert.ok(partner.moves.includes('Trick Room'));
     focusTeams=focusTeams.map(t=>{
      const rest=t.slice(1),existing=rest.findIndex(x=>id(x.species)==='exeggutoralola'||id(x.species)==='exeggutor');
@@ -283,12 +289,12 @@ test('Complementary-team league benchmark: '+focusId,{timeout:300000,skip:!proce
     const stakeout=focusId==='dugtriomega'?createStakeoutMetrics(dex):null;
     const opening=['persianmega','golduckmega'].includes(focusId)?createOpeningMetrics(dex,focusId):null;
     const bruiser=['arcaninemega','poliwrathmega'].includes(focusId)?createBruiserMetrics(dex,focusId):null;
-    const room=cameruptTrial&&format==='doubles'||dragalgeRoom||slowbroTrial||roomTrial||parasite?createRoomMetrics(dex,'p1',focusId):null;
+    const room=cameruptTrial&&format==='doubles'||dragalgeRoom||slowbroTrial||roomTrial||parasite?createRoomMetrics(dex,'p1',focusId,cameruptPartnerTrial?id(focusTeams[0][1].species):'cresselia'):null;
     const snowSupport=focusId==='dewgongmega'?{snowStarts:0,veilAttempts:0,veilStarts:0,blizzardUses:0}:null;
     let dewgongMove=false;
     const poison=['victreebelmega','tentacruelmega'].includes(focusId)?createPoisonMetrics(dex,focusId):null;
     const focusSpecies=id(p.set.species),focusForm=id(p.label);
-    const result=await simulateBattle(dex,one,two,p,{difficulty:'hard',format,turnLimit:150,seed,rng1:rng(76129+i*79+offset),rng2:rng(82771+i*97+offset),previewLeads1:cameruptTrial==='room-partner'||dragalgeTrial==='room-partner'||roomTrial==='trick-room'||butterfly==='paired-lead'||parasite==='trick-room'||mothTrial&&mothTrial!=='control'?[1,2]:null,onEvent:line=>{
+    const result=await simulateBattle(dex,one,two,p,{difficulty:'hard',format,turnLimit:150,seed,rng1:rng(76129+i*79+offset),rng2:rng(82771+i*97+offset),previewLeads1:cameruptPartnerTrial||cameruptTrial==='room-partner'||dragalgeTrial==='room-partner'||roomTrial==='trick-room'||butterfly==='paired-lead'||parasite==='trick-room'||mothTrial&&mothTrial!=='control'?[1,2]:null,onEvent:line=>{
       if(snowSupport){const [,kind,a='',b='',...rest]=line.split('|');const ownDewgong=a.startsWith('p1')&&/Dewgong/i.test(a);if(kind==='move'){dewgongMove=ownDewgong&&b==='Aurora Veil';if(dewgongMove)snowSupport.veilAttempts++;if(ownDewgong&&b==='Blizzard')snowSupport.blizzardUses++;}if(kind==='-weather'&&['snow','snowscape'].includes(id(a))&&[b,...rest].some(x=>/\[of\] p1[a-z]?: Dewgong/i.test(x)))snowSupport.snowStarts++;if(kind==='-sidestart'&&a.startsWith('p1')&&id(b.replace(/^move: /i,''))==='auroraveil'&&dewgongMove)snowSupport.veilStarts++;}
      dread?.event(line);iron?.event(line);guard?.event(line);fluffy?.event(line);triage?.event(line);deadHost?.event(line);tintedLens?.event(line);stakeout?.event(line);opening?.event(line);bruiser?.event(line);room?.event(line);poison?.event(line);
      const [,kind,actor,details]=line.split('|');

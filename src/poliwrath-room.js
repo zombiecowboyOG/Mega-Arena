@@ -9,7 +9,7 @@ export function trickRoomPair(team){
  return [focus,cresseliaSet(),...rest];
 }
 const blank=()=>({roomStarts:0,ownSetterStarts:0,activeTurns:0,attacks:0,damage:0,kos:0,partnerTurns:0});
-export function createRoomMetrics(dex,side='p1',focus='poliwrathmega'){
+export function createRoomMetrics(dex,side='p1',focus='poliwrathmega',partner='cresselia'){
  const field=createFieldTracker(dex),totals=blank();let room=false,action=false,lastMove=null;
  const own=x=>x&&battleIdentity(x.ident)?.side===side&&x.hp>0;
  const mega=x=>own(x)&&id(x.species)===focus;
@@ -18,7 +18,7 @@ export function createRoomMetrics(dex,side='p1',focus='poliwrathmega'){
   if(kind==='turn'){
    action=false;lastMove=null;
    if(room&&Object.values(field.state).some(mega))totals.activeTurns++;
-   if(Object.values(field.state).some(mega)&&Object.values(field.state).some(x=>own(x)&&id(x.species)==='cresselia'))totals.partnerTurns++;
+   if(Object.values(field.state).some(mega)&&Object.values(field.state).some(x=>own(x)&&id(x.species)===partner))totals.partnerTurns++;
   }
   if(['switch','drag','replace','cant','move'].includes(kind))action=false;
   if(kind==='move'){
