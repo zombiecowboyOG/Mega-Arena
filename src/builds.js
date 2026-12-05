@@ -171,6 +171,10 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='medichammega'){
+   const set={...p.set,ability:'Pure Power',nature:'Jolly',evs:{atk:252,spe:252,spd:4},moves:['Protect','Zen Headbutt','Fake Out','Close Combat']};
+   return {...p,set,role:'physical',source:'Approved League V2 Medicham doubles retest'};
+  }
   if(p.id==='sableyemega'){
    const set={...p.set,ability:'Prankster',nature:'Bold',evs:{hp:252,def:252,spd:4},moves:['Fake Out','Thunder Wave','Foul Play','Will-O-Wisp']};
    return {...p,set,role:'physicalwall',source:'Approved League V2 Sableye doubles retest'};
