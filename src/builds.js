@@ -171,6 +171,10 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='absolmega'){
+   const set={...p.set,ability:'Justified',nature:'Jolly',evs:{atk:252,spe:252,spd:4},moves:['Sucker Punch','Superpower','Protect','Knock Off']};
+   return {...p,set,role:'physical',source:'Approved League V2 Absol doubles retest'};
+  }
   if(p.id==='chimechomega'){
    const set={...p.set,ability:'Levitate',nature:'Timid',evs:{spa:252,spe:252,spd:4},moves:['Helping Hand','Icy Wind','Dazzling Gleam','Psyshock']};
    return {...p,set,role:'special',source:'Approved League V2 Chimecho doubles retest'};
