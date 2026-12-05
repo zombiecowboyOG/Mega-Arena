@@ -171,6 +171,10 @@ export function trainerPreset(Dex,dex,catalog,species){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(p.id==='banettemega'){
+   const set={...p.set,ability:'Frisk',nature:'Jolly',evs:{atk:252,spe:252,spd:4},moves:['Gunk Shot','Poltergeist','Protect','Will-O-Wisp']};
+   return {...p,set,role:'physical',source:'Approved League V2 Banette doubles retest'};
+  }
   if(p.id==='medichammega'){
    const set={...p.set,ability:'Pure Power',nature:'Jolly',evs:{atk:252,spe:252,spd:4},moves:['Protect','Zen Headbutt','Fake Out','Close Combat']};
    return {...p,set,role:'physical',source:'Approved League V2 Medicham doubles retest'};
