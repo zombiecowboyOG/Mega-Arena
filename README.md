@@ -92,3 +92,7 @@ In human-controlled singles, doubles and regional challenges, each starting Pok√
 ### Mega Farfetch'd release and Mega Slowbro revision
 
 Mega Farfetch'd (Kanto): Normal/Flying, Sharpness, 52/135/65/58/67/100 (477 BST), added moves Sacred Sword, Mighty Cleave, Bitter Blade. Provisional stone name Farfetch'dite. Uses the marked normal/shiny base sprite pending dedicated artwork. Initial role presets prioritize slicing attacks. Mega Slowbro uses the approved Quiet doubles preset (252 HP / 252 SpA / 4 SpD, zero Attack and Speed IVs, Muddy Water / Psyshock / Trick Room / Protect); singles is unchanged.
+
+### Mega Dodrio release
+
+Mega Dodrio: Normal/Flying, Triple Threat (single-target damaging moves hit three times at 40% damage per hit; existing multi-hit and spread moves unchanged), 60/140/85/70/75/140 (570 BST), no added moves. Provisional stone: Dodrionite. Initial Jolly physical presets use Double-Edge, Drill Peck, Knock Off and Jump Kick (Singles) or Protect (Doubles). Uses marked normal/shiny base sprites pending dedicated artwork.

@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ // Initial Dodrio role: reliable flying STAB, strong normal STAB and coverage.
+ if(p.id==='dodriomega'){
+  const moves=format==='doubles'?['Double-Edge','Drill Peck','Knock Off','Protect']:['Double-Edge','Drill Peck','Knock Off','Jump Kick'];
+  if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Dodrio initial Triple Threat physical attacker'))throw Error('Illegal Dodrio role preset');
+  s.ability='Early Bird';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'physical',review:changes};
+ }
  // Initial Farfetch'd playtest: all attacks are boosted by Sharpness.
  if(p.id==='farfetchdmega'){
   const moves=format==='doubles'?['Aerial Ace','Sacred Sword','Bitter Blade','Protect']:['Slash','Aerial Ace','Sacred Sword','Bitter Blade'];

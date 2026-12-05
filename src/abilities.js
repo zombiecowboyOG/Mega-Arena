@@ -2,7 +2,11 @@
 // Spearhead's exact move list is provisional pending playtest approval.
 export const spearheadMoves=new Set(['peck','drillpeck','pluck','beakblast','drillrun','horndrill','furyattack','furycutter','aerialace','powertrip','smartstrike'].filter(m=>!['furycutter','aerialace','powertrip','smartstrike'].includes(m)));
 const disruption=new Set(['flinch','confusion','attract','taunt','encore','torment','disable','healblock','throatchop','yawn']);
+// Single-target moves only, independent of the number of occupied opposing slots.
+const tripleTargets=new Set(['normal','adjacentFoe','any','randomNormal']);
+export const tripleThreatEligible=move=>!!move&&move.category!=='Status'&&tripleTargets.has(move.target)&&!move.multihit&&!move.ohko;
 const descriptions={
+ triplethreat:'Single-target damaging moves strike three times, each hit dealing 40% of normal damage. Existing multihit moves are unaffected.',
  spearhead:'Beak- and drill-based moves always land critical hits.',
  dreadpattern:'Lowers opposing Attack on entry; opposing Attack cannot be raised above neutral.',
  ironcurl:'Using a contact move raises Defense by one stage after the attack, once per turn.',
@@ -21,6 +25,22 @@ export function makeCustomAbilities(Dex){
  ironcurl:{name:'Iron Curl',num:-103,desc:descriptions.ironcurl,shortDesc:descriptions.ironcurl,flags:{},onAfterMoveSecondarySelf(pokemon,target,move){if(!move.flags?.contact||move.category==='Status'||this.effectState.lastTurn===this.turn)return;this.effectState.lastTurn=this.turn;this.add('-activate',pokemon,'ability: Iron Curl');this.boost({def:1},pokemon,pokemon);}},
  deadhost:{name:'Dead Host',num:-104,desc:descriptions.deadhost,shortDesc:descriptions.deadhost,flags:{breakable:1},onSetStatus(status,target){if(status.id){this.add('-immune',target,'[from] ability: Dead Host');return false;}},onTryAddVolatile(status,target){if(disruption.has(status.id)){this.add('-block',target,'ability: Dead Host');return null;}},onUpdate(pokemon){if(pokemon.status){this.add('-activate',pokemon,'ability: Dead Host');pokemon.cureStatus();}for(const v of disruption)if(pokemon.volatiles[v])pokemon.removeVolatile(v);}},
  ambush:{name:'Ambush',num:-105,desc:descriptions.ambush,shortDesc:descriptions.ambush,flags:{},onModifyDamage(damage,source,target,move){if(target.hp===target.maxhp){this.add('-activate',source,'ability: Ambush');return this.chainModify(1.5);}}},
+ triplethreat:{name:'Triple Threat',num:-109,desc:descriptions.triplethreat,shortDesc:descriptions.triplethreat,flags:{},
+  onModifyMovePriority:-1,
+  onModifyMove(move,pokemon){
+   if(!tripleThreatEligible(move))return;
+   move.multihit=3;
+   move.tripleThreat=true;
+   // Fixed-damage attacks bypass the ordinary final damage modifier.
+   if(move.damageCallback){
+    const original=move.damageCallback;
+    move.damageCallback=function(...args){const value=original.apply(this,args);return typeof value==='number'&&value>0?Math.max(1,Math.floor(value*.4)):value;};
+   }else if(typeof move.damage==='number')move.damage=Math.max(1,Math.floor(move.damage*.4));
+   else if(move.damage==='level'){delete move.damage;move.damageCallback=p=>Math.max(1,Math.floor(p.level*.4));}
+   this.add('-activate',pokemon,'ability: Triple Threat');
+  },
+  onModifyDamage(damage,source,target,move){if(move.tripleThreat)return this.chainModify([1638,4096]);}
+ },
  fourarmed:{...parental,name:'Four-Armed',num:-106,desc:descriptions.fourarmed,shortDesc:descriptions.fourarmed},
  neurotoxin:{name:'Neurotoxin',num:-107,desc:descriptions.neurotoxin,shortDesc:descriptions.neurotoxin,flags:{},onSourceAfterSetStatus(status,target,source){if(source&&target!==source&&!target.isAlly(source)&&['psn','tox'].includes(status.id)){this.add('-activate',source,'ability: Neurotoxin');this.boost({spe:-2},target,source);}}}
  };

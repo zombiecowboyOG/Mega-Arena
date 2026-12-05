@@ -91,3 +91,27 @@ test('Electromorphosis charges when hit and consumes charge on Electric attack',
   await choose('move 2','move 2');assert.ok(!p().volatiles.charge);
  });
 });
+
+test('Triple Threat applies three 40% hits to ordinary single-target damage',{timeout:15000},async()=>{
+ let control=0,enhanced=0;
+ for(const trial of [false,true]){
+  await scenario('Dodrio',['Protect','Peck'],dummy(['Splash'],'Cloyster','Shell Armor'),async({choose,p,q,log})=>{
+   await choose('move 1 mega','move 1');
+   assert.equal(p().ability,'triplethreat');
+   if(!trial)p().setAbility('Early Bird');
+   const before=q().hp;await choose('move 2','move 1');const loss=before-q().hp;
+   if(trial){enhanced=loss;assert.match(log(),/\|-hitcount\|p2a:[^|]+\|3/);assert.match(log(),/ability: Triple Threat/);}
+   else{control=loss;assert.doesNotMatch(log(),/\|-hitcount\|p2a:/);}
+  });
+ }
+ assert.ok(control>0&&enhanced/control>=1.0&&enhanced/control<=1.4,'Three hits must total approximately 120% of the normal move, not 300%: '+JSON.stringify({control,enhanced}));
+});
+test('Triple Threat does not modify existing multi-hit attacks, status or spread moves',{timeout:10000},async()=>{
+ await scenario('Dodrio',['Double Hit','Protect','Hyper Voice'],dummy(['Splash'],'Cloyster','Shell Armor'),async({choose,p,log})=>{
+  await choose('move 1 mega','move 1');
+  assert.equal(p().ability,'triplethreat');assert.match(log(),/\|-hitcount\|p2a:[^|]+\|2/);
+  const count=()=>log().split('ability: Triple Threat').length;
+  const before=count();await choose('move 2','move 1');await choose('move 3','move 1');
+  assert.equal(count(),before);assert.doesNotMatch(log(),/\|-hitcount\|p2a:[^|]+\|3/);
+ });
+});
