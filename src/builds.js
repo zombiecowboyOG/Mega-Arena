@@ -34,6 +34,7 @@ rows.push(['Snorlax-Mega','Thick Fat','','Careful','bulkyPhysical','Body Slam|Hi
 rows.push(['Articuno-Mega','Pressure','','Timid','special','Freeze-Dry|Air Slash|Roost|U-turn']);
 rows.push(['Zapdos-Mega','Static','','Timid','special','Thunderbolt|Hurricane|Heat Wave|Roost']);
 rows.push(['Moltres-Mega','Flame Body','','Timid','special','Flamethrower|Hurricane|Scorching Sands|Roost']);
+rows.push(['Mew-Mega','Synchronize','','Jolly','physical','U-turn|Knock Off|Close Combat|Ice Spinner']);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

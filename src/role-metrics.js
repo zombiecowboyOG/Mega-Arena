@@ -6,6 +6,7 @@ import {parseCondition} from './protocol.js';
 export const roleFields=['activeTurns','switchIns','attackAttempts','damagingActions','directKOs','setupKOs','revengeKOs','priorityKOs','physicalTaken','specialTaken','healing','allyHealing','friendlyDamage','selfBoostStages','allyBoostStages','foeDebuffStages','foeStatuses','protectionEvents','pivotExits','hazardsSet','hazardsRemoved','hazardDamage','damage','multiKOBattles'];
 export const blankRole=()=>Object.fromEntries(roleFields.map(k=>[k,0]));
 const roles={
+ mewmega:['Protean physical attacker / U-turn','Protean special attacker / spread coverage'],
  moltresmega:['Flame Body special attacker / Roost','Flame Body special attacker / Heat Wave'],
  zapdosmega:['Wind Power special attacker / Hurricane and Roost','Wind Power special attacker / Tailwind'],
  articunomega:['Magic Guard special attacker / Roost and U-turn','Magic Guard special attacker / Tailwind'],
