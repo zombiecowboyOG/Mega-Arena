@@ -19,6 +19,7 @@ const descriptions={
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ heavyweight:{name:'Heavyweight',num:-111,gen:9,desc:'Increases the power of punching moves by 50%.',shortDesc:'Punching moves have 1.5× power.',flags:{},onBasePowerPriority:23,onBasePower(basePower,pokemon,target,move){if(move.flags?.punch)return this.chainModify(1.5);}},
  bonemastery:{name:'Bone Mastery',num:-110,gen:9,desc:'Doubles the power of bone-based moves.',shortDesc:'Doubles the power of bone-based moves.',flags:{},onBasePower(basePower,pokemon,target,move){if(boneMoves.has(move.id))return this.chainModify(2);}},
  // Official Champions ability, added locally until the pinned Dex includes it.
  ...(Dex.abilities.get('Special Order').exists?{}:{specialorder:{name:'Special Order',num:-108,gen:9,desc:'Raises Special Attack by 1 stage when this Pokémon enters battle.',shortDesc:'Raises Special Attack by 1 stage on entry.',flags:{},onStart(pokemon){this.boost({spa:1},pokemon,pokemon);}}}),

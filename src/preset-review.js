@@ -61,6 +61,12 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='hitmonchanmega'){
+  const moves=format==='doubles'?['Drain Punch','Ice Punch','Bullet Punch','Protect']:['Drain Punch','Mach Punch','Ice Punch','Thunder Punch'];
+  if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Hitmonchan Heavyweight attacker'))throw Error('Invalid Mega Hitmonchan '+format+' preset');
+  s.ability='Iron Fist';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'physical',review:changes};
+ }
  if(p.id==='hitmonleemega'){
   const moves=format==='doubles'?['High Jump Kick','Knock Off','Fake Out','Protect']:['High Jump Kick','Knock Off','Stone Edge','Mach Punch'];
   if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Hitmonlee Reckless attacker'))throw Error('Invalid Mega Hitmonlee '+format+' preset');

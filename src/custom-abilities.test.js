@@ -135,3 +135,14 @@ test('Mega Marowak boosts Gravebone and Bonemerang with Bone Mastery',{timeout:1
   else assert.ok(damage[1]>damage[0]*1.8&&damage[1]<=damage[0]*2,move);
  }
 });
+test('Mega Hitmonchan Heavyweight boosts punching moves by 50%', {timeout:10000},async()=>{
+ const ability=dex.abilities.get('Heavyweight');
+ const context={chainModify:value=>value};
+ assert.equal(ability.onBasePower.call(context,75,null,null,dex.moves.get('Drain Punch')),1.5);
+ assert.equal(ability.onBasePower.call(context,120,null,null,dex.moves.get('Close Combat')),undefined);
+ await scenario('Hitmonchan',['Thunder Punch'],dummy(),async({choose,p,q})=>{
+  await choose('move 1 mega','move 1');
+  assert.equal(p().ability,'heavyweight');
+  assert.ok(q().hp<q().maxhp);
+ });
+});
