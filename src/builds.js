@@ -17,6 +17,7 @@ rows.push(['Kingler-Mega','Hyper Cutter','','Adamant','bulkyPhysical','Liquidati
 rows.push(['Electrode-Mega','Static','','Modest','special','Thunderbolt|Volt Switch|Signal Beam|Taunt']);
 rows.push(['Exeggutor-Mega','Chlorophyll','','Modest','bulkySpecial','Giga Drain|Psychic|Sludge Bomb|Sleep Powder']);
 rows.push(['Marowak-Mega','Battle Armor','','Adamant','bulkyPhysical','Bonemerang|Gravebone|Fire Punch|Swords Dance']);
+rows.push(['Hitmonlee-Mega','Reckless','','Jolly','physical','High Jump Kick|Knock Off|Stone Edge|Mach Punch']);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
