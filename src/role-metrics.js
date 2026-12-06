@@ -6,7 +6,8 @@ import {parseCondition} from './protocol.js';
 export const roleFields=['activeTurns','switchIns','attackAttempts','damagingActions','directKOs','setupKOs','revengeKOs','priorityKOs','physicalTaken','specialTaken','healing','allyHealing','friendlyDamage','selfBoostStages','allyBoostStages','foeDebuffStages','foeStatuses','protectionEvents','pivotExits','hazardsSet','hazardsRemoved','hazardDamage','damage','multiKOBattles'];
 export const blankRole=()=>Object.fromEntries(roleFields.map(k=>[k,0]));
 const roles={
- mrmimemega:['Fast Magic Bounce special attacker / Recover','Fast Magic Bounce special attacker / Fake Out'],
+ jynxmega:['Fast special attacker / Lovely Kiss','Fast special attacker / priority protection and Fake Out'],
+ mrmimemega:['Fast Magic Bounce special attacker / Recover','Fast Magic Bounce special attacker / Icy Wind and Fake Out'],
  seakingmega:['Motor Drive physical attacker / Swords Dance','Motor Drive bulky physical attacker / Knock Off'],
  weezingmega:['Bulky special attacker / burn and Pain Split','Bulky special attacker / Heat Wave and burn'],
  hitmonchanmega:['Heavyweight punch attacker / sustain and priority','Heavyweight punch attacker / sustain and Steel priority'],

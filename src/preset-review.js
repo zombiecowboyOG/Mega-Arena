@@ -61,9 +61,16 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='jynxmega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Ice Beam','Psychic','Fake Out','Protect']:['Ice Beam','Psyshock','Focus Blast','Lovely Kiss'];
+  if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Mega Jynx Queenly Majesty attacker'))throw Error('Invalid Mega Jynx '+format+' preset');
+  s.ability='Dry Skin';s.ivs={hp:31,atk:doubles?31:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'special',review:changes};
+ }
  if(p.id==='mrmimemega'){
   const doubles=format==='doubles';
-  const moves=doubles?['Psychic','Dazzling Gleam','Fake Out','Protect']:['Psyshock','Dazzling Gleam','Shadow Ball','Recover'];
+  const moves=doubles?['Icy Wind','Dazzling Gleam','Fake Out','Protect']:['Psyshock','Dazzling Gleam','Shadow Ball','Recover'];
   if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,hp:4}},'Mega Mr. Mime Magic Bounce attacker'))throw Error('Invalid Mega Mr. Mime '+format+' preset');
   s.ability='Filter';s.ivs={hp:31,atk:doubles?31:0,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'special',review:changes};
