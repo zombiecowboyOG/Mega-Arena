@@ -14,6 +14,7 @@ rows.push(["Dodrio-Mega","Early Bird","","Jolly","physical","Double-Edge|Drill P
 rows.push(["Dewgong-Mega","Thick Fat","","Calm","specialwall","Ice Beam|Surf|Aurora Veil|Encore"]);
 rows.push(['Kingler-Mega','Hyper Cutter','','Adamant','bulkyPhysical','Liquidation|Knock Off|High Horsepower|Swords Dance']);
 rows.push(['Electrode-Mega','Static','','Modest','special','Thunderbolt|Volt Switch|Signal Beam|Taunt']);
+rows.push(['Exeggutor-Mega','Chlorophyll','','Modest','bulkySpecial','Giga Drain|Psychic|Sludge Bomb|Sleep Powder']);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
@@ -182,6 +183,10 @@ function applyReviewedSet(preset,reviewed){
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
   if(reviewedDoubles[p.id])return applyReviewedSet(p,reviewedDoubles);
+  if(p.id==='electrodemega'){
+   const set={...p.set,moves:['Thunderbolt','Volt Switch','Explosion','Protect']};
+   return {...p,set,source:'Approved League V2 Electrode doubles retest'};
+  }
   if(p.id==='absolmegaz'){
    const set={...p.set,moves:['Close Combat','Protect','Sucker Punch','Night Slash']};
    return {...p,set,role:'physical',source:'Approved League V2 Absol Z doubles retest'};

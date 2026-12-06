@@ -61,9 +61,16 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
- if(p.id==='electrodemega'){
-  const moves=format==='doubles'?['Swift','Volt Switch','Eerie Impulse','Protect']:['Thunderbolt','Volt Switch','Signal Beam','Taunt'];
-  if(!install(moves,{nature:'Modest',evs:{spa:252,spe:252,spd:4}},'Mega Electrode fast special preset'))throw Error('Invalid Mega Electrode '+format+' preset');
+ if(p.id==='exeggutormega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Giga Drain','Psychic','Trick Room','Protect']:['Giga Drain','Psychic','Sludge Bomb','Sleep Powder'];
+  if(!install(moves,{nature:doubles?'Quiet':'Modest',evs:{hp:252,spa:252,spd:4}},'Mega Exeggutor Grassy Surge attacker'))throw Error('Invalid Mega Exeggutor '+format+' preset');
+  s.ability='Chlorophyll';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:doubles?0:31};
+  return {...p,set:s,role:'bulkySpecial',review:changes};
+ }
+ if(p.id==='electrodemega'&&format==='singles'){
+  const moves=['Thunderbolt','Volt Switch','Signal Beam','Taunt'];
+  if(!install(moves,{nature:'Modest',evs:{spa:252,spe:252,spd:4}},'Mega Electrode fast special preset'))throw Error('Invalid Mega Electrode singles preset');
   s.ability='Static';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'special',review:changes};
  }
