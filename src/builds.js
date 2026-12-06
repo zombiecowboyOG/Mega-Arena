@@ -24,6 +24,7 @@ rows.push(['Seaking-Mega','Lightning Rod','','Jolly','physical','Waterfall|Knock
 rows.push(['Mr. Mime-Mega','Filter','','Timid','special','Psyshock|Dazzling Gleam|Shadow Ball|Recover']);
 rows.push(['Jynx-Mega','Dry Skin','','Timid','special','Ice Beam|Psyshock|Focus Blast|Lovely Kiss']);
 rows.push(['Tauros-Mega','Intimidate','','Jolly','physical','Double-Edge|Close Combat|Head Smash|Earthquake']);
+rows.push(['Lapras-Mega','Water Absorb','','Modest','bulkySpecial','Surf|Freeze-Dry|Thunderbolt|Body Press']);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
