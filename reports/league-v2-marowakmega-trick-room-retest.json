@@ -1,0 +1,526 @@
+{
+  "focus": "marowakmega",
+  "format": "doubles",
+  "benchmark": "league-v2",
+  "method": "Same opponents, seeds and Hard AI as launch. Cresselia variants replace the same partner slot. All use normal AI lead selection.",
+  "results": [
+    {
+      "variant": "control",
+      "set": {
+        "species": "Marowak",
+        "item": "Marowakite",
+        "ability": "Lightning Rod",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bonemerang",
+          "Gravebone",
+          "Fire Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "partner": null,
+      "games": 100,
+      "wins": 43,
+      "losses": 57,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 43,
+      "transformed": 92,
+      "rolePerformance": {
+        "samples": 92,
+        "totals": {
+          "activeTurns": 202,
+          "switchIns": 6,
+          "attackAttempts": 166,
+          "damagingActions": 123,
+          "directKOs": 95,
+          "setupKOs": 3,
+          "revengeKOs": 15,
+          "priorityKOs": 0,
+          "physicalTaken": 1986.111111111111,
+          "specialTaken": 5362.962962962961,
+          "healing": 0,
+          "allyHealing": 25,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 3,
+          "foeDebuffStages": 0,
+          "foeStatuses": 2,
+          "protectionEvents": 49,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 8108.019443031096,
+          "multiKOBattles": 22
+        },
+        "averages": {
+          "activeTurns": 2.1956521739130435,
+          "switchIns": 0.06521739130434782,
+          "attackAttempts": 1.8043478260869565,
+          "damagingActions": 1.3369565217391304,
+          "directKOs": 1.0326086956521738,
+          "setupKOs": 0.03260869565217391,
+          "revengeKOs": 0.16304347826086957,
+          "priorityKOs": 0,
+          "physicalTaken": 21.58816425120773,
+          "specialTaken": 58.29307568438001,
+          "healing": 0,
+          "allyHealing": 0.2717391304347826,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.03260869565217391,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.021739130434782608,
+          "protectionEvents": 0.532608695652174,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 88.13064611990322,
+          "multiKOBattles": 0.2391304347826087
+        },
+        "damagePerAttack": 48.84349062066925
+      },
+      "roomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 26,
+          "ownSetterStarts": 6,
+          "activeTurns": 18,
+          "attacks": 17,
+          "damage": 1079.6365314716236,
+          "kos": 11,
+          "partnerTurns": 0
+        },
+        "roomGames": 20,
+        "ownSetterGames": 6,
+        "megaRoomGames": 10,
+        "averages": {
+          "roomStarts": 0.26,
+          "ownSetterStarts": 0.06,
+          "activeTurns": 0.18,
+          "attacks": 0.17,
+          "damage": 10.796365314716235,
+          "kos": 0.11,
+          "partnerTurns": 0
+        }
+      }
+    },
+    {
+      "variant": "slow",
+      "set": {
+        "species": "Marowak",
+        "item": "Marowakite",
+        "ability": "Lightning Rod",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bonemerang",
+          "Gravebone",
+          "Fire Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "partner": null,
+      "games": 100,
+      "wins": 43,
+      "losses": 57,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 43,
+      "transformed": 90,
+      "rolePerformance": {
+        "samples": 90,
+        "totals": {
+          "activeTurns": 174,
+          "switchIns": 7,
+          "attackAttempts": 141,
+          "damagingActions": 101,
+          "directKOs": 85,
+          "setupKOs": 3,
+          "revengeKOs": 12,
+          "priorityKOs": 0,
+          "physicalTaken": 1659.2592592592594,
+          "specialTaken": 5537.962962962963,
+          "healing": 0,
+          "allyHealing": 12.5,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 2,
+          "foeDebuffStages": 0,
+          "foeStatuses": 3,
+          "protectionEvents": 45,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 6525.462387831156,
+          "multiKOBattles": 17
+        },
+        "averages": {
+          "activeTurns": 1.9333333333333333,
+          "switchIns": 0.07777777777777778,
+          "attackAttempts": 1.5666666666666667,
+          "damagingActions": 1.1222222222222222,
+          "directKOs": 0.9444444444444444,
+          "setupKOs": 0.03333333333333333,
+          "revengeKOs": 0.13333333333333333,
+          "priorityKOs": 0,
+          "physicalTaken": 18.43621399176955,
+          "specialTaken": 61.532921810699584,
+          "healing": 0,
+          "allyHealing": 0.1388888888888889,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.022222222222222223,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.03333333333333333,
+          "protectionEvents": 0.5,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 72.5051376425684,
+          "multiKOBattles": 0.18888888888888888
+        },
+        "damagePerAttack": 46.2798750910011
+      },
+      "roomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 22,
+          "ownSetterStarts": 6,
+          "activeTurns": 19,
+          "attacks": 20,
+          "damage": 977.7849034898054,
+          "kos": 12,
+          "partnerTurns": 0
+        },
+        "roomGames": 19,
+        "ownSetterGames": 6,
+        "megaRoomGames": 11,
+        "averages": {
+          "roomStarts": 0.22,
+          "ownSetterStarts": 0.06,
+          "activeTurns": 0.19,
+          "attacks": 0.2,
+          "damage": 9.777849034898054,
+          "kos": 0.12,
+          "partnerTurns": 0
+        }
+      }
+    },
+    {
+      "variant": "cresselia-protect",
+      "set": {
+        "species": "Marowak",
+        "item": "Marowakite",
+        "ability": "Lightning Rod",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bonemerang",
+          "Gravebone",
+          "Fire Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "partner": {
+        "species": "Cresselia",
+        "item": "Sitrus Berry",
+        "ability": "Levitate",
+        "nature": "Sassy",
+        "evs": {
+          "hp": 252,
+          "def": 156,
+          "spd": 100
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        },
+        "moves": [
+          "Protect",
+          "Psychic",
+          "Helping Hand",
+          "Lunar Blessing"
+        ],
+        "level": 100
+      },
+      "games": 100,
+      "wins": 26,
+      "losses": 74,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 26,
+      "transformed": 93,
+      "rolePerformance": {
+        "samples": 93,
+        "totals": {
+          "activeTurns": 158,
+          "switchIns": 8,
+          "attackAttempts": 121,
+          "damagingActions": 86,
+          "directKOs": 68,
+          "setupKOs": 0,
+          "revengeKOs": 18,
+          "priorityKOs": 0,
+          "physicalTaken": 2207.0987654320984,
+          "specialTaken": 5705.864197530864,
+          "healing": 0,
+          "allyHealing": 18.75,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 2,
+          "foeDebuffStages": 0,
+          "foeStatuses": 2,
+          "protectionEvents": 49,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 5710.291308803306,
+          "multiKOBattles": 13
+        },
+        "averages": {
+          "activeTurns": 1.6989247311827957,
+          "switchIns": 0.08602150537634409,
+          "attackAttempts": 1.3010752688172043,
+          "damagingActions": 0.9247311827956989,
+          "directKOs": 0.7311827956989247,
+          "setupKOs": 0,
+          "revengeKOs": 0.1935483870967742,
+          "priorityKOs": 0,
+          "physicalTaken": 23.732244789592457,
+          "specialTaken": 61.35337846807381,
+          "healing": 0,
+          "allyHealing": 0.20161290322580644,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.021505376344086023,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.021505376344086023,
+          "protectionEvents": 0.5268817204301075,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 61.40098181508931,
+          "multiKOBattles": 0.13978494623655913
+        },
+        "damagePerAttack": 47.19249015539922
+      },
+      "roomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 31,
+          "ownSetterStarts": 1,
+          "activeTurns": 11,
+          "attacks": 16,
+          "damage": 874.7692727399806,
+          "kos": 11,
+          "partnerTurns": 76
+        },
+        "roomGames": 21,
+        "ownSetterGames": 1,
+        "megaRoomGames": 7,
+        "averages": {
+          "roomStarts": 0.31,
+          "ownSetterStarts": 0.01,
+          "activeTurns": 0.11,
+          "attacks": 0.16,
+          "damage": 8.747692727399805,
+          "kos": 0.11,
+          "partnerTurns": 0.76
+        }
+      }
+    },
+    {
+      "variant": "cresselia-room",
+      "set": {
+        "species": "Marowak",
+        "item": "Marowakite",
+        "ability": "Lightning Rod",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bonemerang",
+          "Gravebone",
+          "Fire Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "partner": {
+        "species": "Cresselia",
+        "item": "Sitrus Berry",
+        "ability": "Levitate",
+        "nature": "Sassy",
+        "evs": {
+          "hp": 252,
+          "def": 156,
+          "spd": 100
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        },
+        "moves": [
+          "Trick Room",
+          "Psychic",
+          "Helping Hand",
+          "Lunar Blessing"
+        ],
+        "level": 100
+      },
+      "games": 100,
+      "wins": 34,
+      "losses": 66,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 34,
+      "transformed": 95,
+      "rolePerformance": {
+        "samples": 95,
+        "totals": {
+          "activeTurns": 165,
+          "switchIns": 8,
+          "attackAttempts": 152,
+          "damagingActions": 114,
+          "directKOs": 95,
+          "setupKOs": 0,
+          "revengeKOs": 17,
+          "priorityKOs": 0,
+          "physicalTaken": 2598.4567901234564,
+          "specialTaken": 5589.506172839506,
+          "healing": 0,
+          "allyHealing": 6.25,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 3,
+          "foeDebuffStages": 0,
+          "foeStatuses": 3,
+          "protectionEvents": 43,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 8053.332501748037,
+          "multiKOBattles": 22
+        },
+        "averages": {
+          "activeTurns": 1.736842105263158,
+          "switchIns": 0.08421052631578947,
+          "attackAttempts": 1.6,
+          "damagingActions": 1.2,
+          "directKOs": 1,
+          "setupKOs": 0,
+          "revengeKOs": 0.17894736842105263,
+          "priorityKOs": 0,
+          "physicalTaken": 27.352176738141647,
+          "specialTaken": 58.836907082521115,
+          "healing": 0,
+          "allyHealing": 0.06578947368421052,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.031578947368421054,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.031578947368421054,
+          "protectionEvents": 0.45263157894736844,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 84.77192107103197,
+          "multiKOBattles": 0.23157894736842105
+        },
+        "damagePerAttack": 52.982450669394986
+      },
+      "roomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 165,
+          "ownSetterStarts": 138,
+          "activeTurns": 59,
+          "attacks": 65,
+          "damage": 3979.9416407493977,
+          "kos": 48,
+          "partnerTurns": 85
+        },
+        "roomGames": 88,
+        "ownSetterGames": 80,
+        "megaRoomGames": 32,
+        "averages": {
+          "roomStarts": 1.65,
+          "ownSetterStarts": 1.38,
+          "activeTurns": 0.59,
+          "attacks": 0.65,
+          "damage": 39.79941640749398,
+          "kos": 0.48,
+          "partnerTurns": 0.85
+        }
+      }
+    }
+  ]
+}
