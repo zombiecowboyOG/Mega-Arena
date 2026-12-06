@@ -25,7 +25,7 @@ test('Mega Dodrio release preserves canonical stats, ability and original move a
   assert.deepEqual(validateTeam(Dex,dex,complementaryTeam(dex,catalog,p.id,6,()=>.3,format)),[]);
  }
  for(const back of [false,true])for(const shiny of [false,true]){
-  assert.equal(spriteURL(m.name,back,{shiny}),spriteURL(m.base,back,{shiny}));assert.ok(spriteNeedsMegaMark(m.name,back,{shiny}));
+  assert.equal(spriteURL(m.name,back,{shiny,fallback:true}),spriteURL(m.base,back,{shiny}));assert.ok(spriteNeedsMegaMark(m.name,back,{shiny,fallback:true}));
  }
 });
 test('Triple Threat targets only eligible damaging moves',()=>{
