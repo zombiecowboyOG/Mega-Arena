@@ -1,0 +1,761 @@
+{
+  "focus": "marowakmega",
+  "format": "doubles",
+  "benchmark": "league-v2",
+  "method": "Same opponents, seeds and Hard AI as launch. Each variant uses the full dedicated slow roster. The fixed lead is Farigiraf and Incineroar. Reflect provides the matched control for Farigiraf’s Trick Room slot.",
+  "results": [
+    {
+      "variant": "reflect-lead",
+      "team": [
+        {
+          "species": "Marowak",
+          "item": "Marowakite",
+          "ability": "Lightning Rod",
+          "nature": "Brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Bonemerang",
+            "Gravebone",
+            "Fire Punch",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Farigiraf",
+          "ability": "Armor Tail",
+          "item": "Sitrus Berry",
+          "nature": "Sassy",
+          "evs": {
+            "hp": 252,
+            "def": 156,
+            "spd": 100
+          },
+          "moves": [
+            "Reflect",
+            "Psychic",
+            "Hyper Voice",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Incineroar",
+          "ability": "Intimidate",
+          "item": "Safety Goggles",
+          "nature": "Careful",
+          "evs": {
+            "hp": 252,
+            "spd": 252,
+            "atk": 4
+          },
+          "moves": [
+            "Fake Out",
+            "Flare Blitz",
+            "Knock Off",
+            "Parting Shot"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Amoonguss",
+          "ability": "Regenerator",
+          "item": "Rocky Helmet",
+          "nature": "Relaxed",
+          "evs": {
+            "hp": 252,
+            "def": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Rage Powder",
+            "Spore",
+            "Pollen Puff",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Primarina",
+          "ability": "Liquid Voice",
+          "item": "Throat Spray",
+          "nature": "Quiet",
+          "evs": {
+            "hp": 252,
+            "spa": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Hyper Voice",
+            "Moonblast",
+            "Ice Beam",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Iron Hands",
+          "ability": "Quark Drive",
+          "item": "Sitrus Berry",
+          "nature": "Brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Fake Out",
+            "Drain Punch",
+            "Wild Charge",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        }
+      ],
+      "leadPreference": [
+        2,
+        3
+      ],
+      "games": 100,
+      "wins": 51,
+      "losses": 49,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 51,
+      "transformed": 95,
+      "rolePerformance": {
+        "samples": 95,
+        "totals": {
+          "activeTurns": 199,
+          "switchIns": 7,
+          "attackAttempts": 149,
+          "damagingActions": 106,
+          "directKOs": 94,
+          "setupKOs": 6,
+          "revengeKOs": 24,
+          "priorityKOs": 0,
+          "physicalTaken": 3062.345679012346,
+          "specialTaken": 3991.666666666667,
+          "healing": 0,
+          "allyHealing": 25,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 1,
+          "protectionEvents": 80,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 6532.666607784261,
+          "multiKOBattles": 22
+        },
+        "averages": {
+          "activeTurns": 2.094736842105263,
+          "switchIns": 0.07368421052631578,
+          "attackAttempts": 1.568421052631579,
+          "damagingActions": 1.1157894736842104,
+          "directKOs": 0.9894736842105263,
+          "setupKOs": 0.06315789473684211,
+          "revengeKOs": 0.25263157894736843,
+          "priorityKOs": 0,
+          "physicalTaken": 32.23521767381417,
+          "specialTaken": 42.01754385964912,
+          "healing": 0,
+          "allyHealing": 0.2631578947368421,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.010526315789473684,
+          "protectionEvents": 0.8421052631578947,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 68.76491166088695,
+          "multiKOBattles": 0.23157894736842105
+        },
+        "damagePerAttack": 43.84340005224336
+      },
+      "roomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 9,
+          "ownSetterStarts": 0,
+          "activeTurns": 2,
+          "attacks": 3,
+          "damage": 102.90230350110589,
+          "kos": 2,
+          "partnerTurns": 36
+        },
+        "roomGames": 7,
+        "ownSetterGames": 0,
+        "megaRoomGames": 1,
+        "averages": {
+          "roomStarts": 0.09,
+          "ownSetterStarts": 0,
+          "activeTurns": 0.02,
+          "attacks": 0.03,
+          "damage": 1.029023035011059,
+          "kos": 0.02,
+          "partnerTurns": 0.36
+        }
+      }
+    },
+    {
+      "variant": "room-lead",
+      "team": [
+        {
+          "species": "Marowak",
+          "item": "Marowakite",
+          "ability": "Lightning Rod",
+          "nature": "Brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Bonemerang",
+            "Gravebone",
+            "Fire Punch",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Farigiraf",
+          "ability": "Armor Tail",
+          "item": "Sitrus Berry",
+          "nature": "Sassy",
+          "evs": {
+            "hp": 252,
+            "def": 156,
+            "spd": 100
+          },
+          "moves": [
+            "Trick Room",
+            "Psychic",
+            "Hyper Voice",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Incineroar",
+          "ability": "Intimidate",
+          "item": "Safety Goggles",
+          "nature": "Careful",
+          "evs": {
+            "hp": 252,
+            "spd": 252,
+            "atk": 4
+          },
+          "moves": [
+            "Fake Out",
+            "Flare Blitz",
+            "Knock Off",
+            "Parting Shot"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Amoonguss",
+          "ability": "Regenerator",
+          "item": "Rocky Helmet",
+          "nature": "Relaxed",
+          "evs": {
+            "hp": 252,
+            "def": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Rage Powder",
+            "Spore",
+            "Pollen Puff",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Primarina",
+          "ability": "Liquid Voice",
+          "item": "Throat Spray",
+          "nature": "Quiet",
+          "evs": {
+            "hp": 252,
+            "spa": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Hyper Voice",
+            "Moonblast",
+            "Ice Beam",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Iron Hands",
+          "ability": "Quark Drive",
+          "item": "Sitrus Berry",
+          "nature": "Brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Fake Out",
+            "Drain Punch",
+            "Wild Charge",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        }
+      ],
+      "leadPreference": [
+        2,
+        3
+      ],
+      "games": 100,
+      "wins": 68,
+      "losses": 32,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 68,
+      "transformed": 87,
+      "rolePerformance": {
+        "samples": 87,
+        "totals": {
+          "activeTurns": 186,
+          "switchIns": 4,
+          "attackAttempts": 155,
+          "damagingActions": 87,
+          "directKOs": 73,
+          "setupKOs": 7,
+          "revengeKOs": 13,
+          "priorityKOs": 0,
+          "physicalTaken": 1870.0617283950617,
+          "specialTaken": 4009.876543209876,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 55,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 5374.899131482539,
+          "multiKOBattles": 14
+        },
+        "averages": {
+          "activeTurns": 2.1379310344827585,
+          "switchIns": 0.04597701149425287,
+          "attackAttempts": 1.7816091954022988,
+          "damagingActions": 1,
+          "directKOs": 0.8390804597701149,
+          "setupKOs": 0.08045977011494253,
+          "revengeKOs": 0.14942528735632185,
+          "priorityKOs": 0,
+          "physicalTaken": 21.494962395345535,
+          "specialTaken": 46.090534979423865,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0.632183908045977,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 61.78044978715562,
+          "multiKOBattles": 0.16091954022988506
+        },
+        "damagePerAttack": 34.67676859020993
+      },
+      "roomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 146,
+          "ownSetterStarts": 118,
+          "activeTurns": 16,
+          "attacks": 22,
+          "damage": 1180.9659559119907,
+          "kos": 14,
+          "partnerTurns": 14
+        },
+        "roomGames": 91,
+        "ownSetterGames": 86,
+        "megaRoomGames": 11,
+        "averages": {
+          "roomStarts": 1.46,
+          "ownSetterStarts": 1.18,
+          "activeTurns": 0.16,
+          "attacks": 0.22,
+          "damage": 11.809659559119908,
+          "kos": 0.14,
+          "partnerTurns": 0.14
+        }
+      }
+    },
+    {
+      "variant": "room-natural",
+      "team": [
+        {
+          "species": "Marowak",
+          "item": "Marowakite",
+          "ability": "Lightning Rod",
+          "nature": "Brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Bonemerang",
+            "Gravebone",
+            "Fire Punch",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Farigiraf",
+          "ability": "Armor Tail",
+          "item": "Sitrus Berry",
+          "nature": "Sassy",
+          "evs": {
+            "hp": 252,
+            "def": 156,
+            "spd": 100
+          },
+          "moves": [
+            "Trick Room",
+            "Psychic",
+            "Hyper Voice",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Incineroar",
+          "ability": "Intimidate",
+          "item": "Safety Goggles",
+          "nature": "Careful",
+          "evs": {
+            "hp": 252,
+            "spd": 252,
+            "atk": 4
+          },
+          "moves": [
+            "Fake Out",
+            "Flare Blitz",
+            "Knock Off",
+            "Parting Shot"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Amoonguss",
+          "ability": "Regenerator",
+          "item": "Rocky Helmet",
+          "nature": "Relaxed",
+          "evs": {
+            "hp": 252,
+            "def": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Rage Powder",
+            "Spore",
+            "Pollen Puff",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Primarina",
+          "ability": "Liquid Voice",
+          "item": "Throat Spray",
+          "nature": "Quiet",
+          "evs": {
+            "hp": 252,
+            "spa": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Hyper Voice",
+            "Moonblast",
+            "Ice Beam",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        },
+        {
+          "species": "Iron Hands",
+          "ability": "Quark Drive",
+          "item": "Sitrus Berry",
+          "nature": "Brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "spd": 4
+          },
+          "moves": [
+            "Fake Out",
+            "Drain Punch",
+            "Wild Charge",
+            "Protect"
+          ],
+          "level": 100,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 0
+          }
+        }
+      ],
+      "leadPreference": null,
+      "games": 100,
+      "wins": 51,
+      "losses": 49,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 51,
+      "transformed": 97,
+      "rolePerformance": {
+        "samples": 97,
+        "totals": {
+          "activeTurns": 221,
+          "switchIns": 5,
+          "attackAttempts": 210,
+          "damagingActions": 150,
+          "directKOs": 127,
+          "setupKOs": 8,
+          "revengeKOs": 15,
+          "priorityKOs": 0,
+          "physicalTaken": 2689.506172839506,
+          "specialTaken": 4919.444444444444,
+          "healing": 0,
+          "allyHealing": 25,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 45,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 9971.890753143982,
+          "multiKOBattles": 33
+        },
+        "averages": {
+          "activeTurns": 2.2783505154639174,
+          "switchIns": 0.05154639175257732,
+          "attackAttempts": 2.1649484536082473,
+          "damagingActions": 1.5463917525773196,
+          "directKOs": 1.309278350515464,
+          "setupKOs": 0.08247422680412371,
+          "revengeKOs": 0.15463917525773196,
+          "priorityKOs": 0,
+          "physicalTaken": 27.72686776123202,
+          "specialTaken": 50.715922107674686,
+          "healing": 0,
+          "allyHealing": 0.25773195876288657,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0.4639175257731959,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 102.8029974550926,
+          "multiKOBattles": 0.3402061855670103
+        },
+        "damagePerAttack": 47.48519406259039
+      },
+      "roomPerformance": {
+        "samples": 100,
+        "totals": {
+          "roomStarts": 122,
+          "ownSetterStarts": 110,
+          "activeTurns": 65,
+          "attacks": 85,
+          "damage": 4888.773011359569,
+          "kos": 64,
+          "partnerTurns": 75
+        },
+        "roomGames": 74,
+        "ownSetterGames": 71,
+        "megaRoomGames": 39,
+        "averages": {
+          "roomStarts": 1.22,
+          "ownSetterStarts": 1.1,
+          "activeTurns": 0.65,
+          "attacks": 0.85,
+          "damage": 48.88773011359569,
+          "kos": 0.64,
+          "partnerTurns": 0.75
+        }
+      }
+    }
+  ]
+}
