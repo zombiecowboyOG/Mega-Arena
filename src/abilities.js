@@ -1,6 +1,7 @@
 // Source: Kanto Layout 09 and approved ability clarifications.
 // Spearhead's exact move list is provisional pending playtest approval.
 export const spearheadMoves=new Set(['peck','drillpeck','pluck','beakblast','drillrun','horndrill','furyattack','furycutter','aerialace','powertrip','smartstrike'].filter(m=>!['furycutter','aerialace','powertrip','smartstrike'].includes(m)));
+const boneMoves=new Set(['boneclub','bonemerang','bonerush','shadowbone','gravebone']);
 const disruption=new Set(['flinch','confusion','attract','taunt','encore','torment','disable','healblock','throatchop','yawn']);
 // Single-target moves only, independent of the number of occupied opposing slots.
 const tripleTargets=new Set(['normal','adjacentFoe','any','randomNormal']);
@@ -18,6 +19,7 @@ const descriptions={
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ bonemastery:{name:'Bone Mastery',num:-110,gen:9,desc:'Doubles the power of bone-based moves.',shortDesc:'Doubles the power of bone-based moves.',flags:{},onBasePower(basePower,pokemon,target,move){if(boneMoves.has(move.id))return this.chainModify(2);}},
  // Official Champions ability, added locally until the pinned Dex includes it.
  ...(Dex.abilities.get('Special Order').exists?{}:{specialorder:{name:'Special Order',num:-108,gen:9,desc:'Raises Special Attack by 1 stage when this Pokémon enters battle.',shortDesc:'Raises Special Attack by 1 stage on entry.',flags:{},onStart(pokemon){this.boost({spa:1},pokemon,pokemon);}}}),
  spearhead:{name:'Spearhead',num:-101,desc:descriptions.spearhead,shortDesc:descriptions.spearhead,flags:{},onModifyMove(move){if(spearheadMoves.has(move.id))move.willCrit=true;}},
@@ -48,5 +50,7 @@ export function makeCustomAbilities(Dex){
 export function makeCustomMoves(Dex){
  const raw=Dex.data.Moves.imprison;
  const original=raw.condition;
- return {imprison:{inherit:true,condition:{...original,onFoeDisableMove(pokemon){if(pokemon.hasAbility('deadhost'))return;return original.onFoeDisableMove.call(this,pokemon);},onFoeBeforeMove(attacker,defender,move){if(attacker.hasAbility('deadhost'))return;return original.onFoeBeforeMove.call(this,attacker,defender,move);}}}};
+ return {
+ gravebone:{name:'Gravebone',num:-201,gen:9,type:'Ghost',category:'Physical',basePower:80,accuracy:100,pp:10,priority:0,flags:{protect:1,mirror:1,metronome:1},target:'normal',desc:'Deals damage with no secondary effect.',shortDesc:'No additional effect.'},
+ imprison:{inherit:true,condition:{...original,onFoeDisableMove(pokemon){if(pokemon.hasAbility('deadhost'))return;return original.onFoeDisableMove.call(this,pokemon);},onFoeBeforeMove(attacker,defender,move){if(attacker.hasAbility('deadhost'))return;return original.onFoeBeforeMove.call(this,attacker,defender,move);}}}};
 }

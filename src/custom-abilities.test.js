@@ -115,3 +115,23 @@ test('Triple Threat does not modify existing multi-hit attacks, status or spread
   assert.equal(count(),before);assert.doesNotMatch(log(),/\|-hitcount\|p2a:[^|]+\|3/);
  });
 });
+test('Mega Marowak boosts Gravebone and Bonemerang with Bone Mastery',{timeout:10000},async()=>{
+ const gravebone=dex.moves.get('Gravebone');
+ assert.deepEqual([gravebone.type,gravebone.category,gravebone.basePower,gravebone.accuracy,gravebone.pp],['Ghost','Physical',80,100,10]);
+ for(const move of ['Gravebone','Bonemerang','Fire Punch']){
+  const damage=[];
+  for(const boneMastery of [false,true]){
+   await scenario('Marowak',['Protect',move],dummy(),async({choose,p,q})=>{
+    await choose('move 1 mega','move 1');
+    assert.equal(p().ability,'bonemastery');
+    if(!boneMastery)p().setAbility('battlearmor');
+    const before=q().hp;
+    await choose('move 2','move 1');
+    damage.push(before-q().hp);
+   });
+  }
+  assert.ok(damage[0]>0,move);
+  if(move==='Fire Punch')assert.equal(damage[1],damage[0]);
+  else assert.ok(damage[1]>damage[0]*1.8&&damage[1]<=damage[0]*2,move);
+ }
+});

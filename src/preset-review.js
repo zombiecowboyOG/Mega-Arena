@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='marowakmega'){
+  const doubles=format==='doubles';
+  const moves=['Bonemerang','Gravebone','Fire Punch',doubles?'Protect':'Swords Dance'];
+  if(!install(moves,{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Mega Marowak Bone Mastery wallbreaker'))throw Error('Invalid Mega Marowak '+format+' preset');
+  s.ability=doubles?'Lightning Rod':'Battle Armor';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'bulkyPhysical',review:changes};
+ }
  if(p.id==='exeggutormega'){
   const doubles=format==='doubles';
   const moves=doubles?['Giga Drain','Psychic','Trick Room','Protect']:['Giga Drain','Psychic','Sludge Bomb','Sleep Powder'];
@@ -69,8 +76,8 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   return {...p,set:s,role:'bulkySpecial',review:changes};
  }
  if(p.id==='electrodemega'&&format==='singles'){
-  const moves=['Thunderbolt','Volt Switch','Signal Beam','Taunt'];
-  if(!install(moves,{nature:'Modest',evs:{spa:252,spe:252,spd:4}},'Mega Electrode fast special preset'))throw Error('Invalid Mega Electrode singles preset');
+  const moves=['Thunderbolt','Volt Switch','Signal Beam','Explosion'];
+  if(!install(moves,{nature:'Modest',evs:{spa:252,spe:252,spd:4}},'Approved League V2 Electrode singles Explosion retest'))throw Error('Invalid Mega Electrode singles preset');
   s.ability='Static';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'special',review:changes};
  }
