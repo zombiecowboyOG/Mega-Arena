@@ -61,6 +61,14 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='snorlaxmega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Body Slam','High Horsepower','Heavy Slam','Protect']:['Body Slam','High Horsepower','Darkest Lariat','Curse'];
+  const evs=doubles?{hp:252,atk:252,spd:4}:{hp:252,spd:252,atk:4};
+  if(!install(moves,{nature:doubles?'Brave':'Careful',evs},'Mega Snorlax Comatose tank'))throw Error('Invalid Mega Snorlax '+format+' preset');
+  s.ability='Thick Fat';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:doubles?0:31};
+  return {...p,set:s,role:'bulkyPhysical',review:changes};
+ }
  if(p.id==='kabutopsmega'){
   const moves=format==='doubles'?['Liquidation','Stone Axe','Aqua Jet','Protect']:['Liquidation','Stone Axe','X-Scissor','Swords Dance'];
   if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Kabutops Sharpness attacker'))throw Error('Invalid Mega Kabutops '+format+' preset');

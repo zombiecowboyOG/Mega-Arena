@@ -30,6 +30,7 @@ rows.push(['Vaporeon-Mega','Water Absorb','','Modest','bulkySpecial','Scald|Ice 
 rows.push(['Flareon-Mega','Flash Fire','','Jolly','physical','Flare Blitz|Superpower|Trailblaze|Wish']);
 rows.push(['Omastar-Mega','Shell Armor','','Timid','special','Surf|Ice Beam|Earth Power|Shell Smash']);
 rows.push(['Kabutops-Mega','Battle Armor','','Jolly','physical','Liquidation|Stone Axe|X-Scissor|Swords Dance']);
+rows.push(['Snorlax-Mega','Thick Fat','','Careful','bulkyPhysical','Body Slam|High Horsepower|Darkest Lariat|Curse']);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
