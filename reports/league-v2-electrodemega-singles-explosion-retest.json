@@ -1,0 +1,480 @@
+{
+  "focus": "electrodemega",
+  "format": "singles",
+  "benchmark": "league-v2",
+  "method": "Replayed the launch control and two challengers on the same teammates, opponent teams, seeds and Hard AI. Thunderbolt and Volt Switch were held constant.",
+  "results": [
+    {
+      "variant": "Control",
+      "set": {
+        "species": "Electrode",
+        "item": "Electrodite",
+        "ability": "Static",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Volt Switch",
+          "Signal Beam",
+          "Taunt"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 51,
+      "losses": 49,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 51,
+      "transformed": 96,
+      "rolePerformance": {
+        "samples": 96,
+        "totals": {
+          "activeTurns": 226,
+          "switchIns": 117,
+          "attackAttempts": 259,
+          "damagingActions": 251,
+          "directKOs": 80,
+          "setupKOs": 0,
+          "revengeKOs": 19,
+          "priorityKOs": 0,
+          "physicalTaken": 2839.846743295019,
+          "specialTaken": 3901.91570881226,
+          "healing": 18.390804597701166,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 6,
+          "protectionEvents": 0,
+          "pivotExits": 96,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 11639.684192011944,
+          "multiKOBattles": 20
+        },
+        "averages": {
+          "activeTurns": 2.3541666666666665,
+          "switchIns": 1.21875,
+          "attackAttempts": 2.6979166666666665,
+          "damagingActions": 2.6145833333333335,
+          "directKOs": 0.8333333333333334,
+          "setupKOs": 0,
+          "revengeKOs": 0.19791666666666666,
+          "priorityKOs": 0,
+          "physicalTaken": 29.581736909323116,
+          "specialTaken": 40.64495530012771,
+          "healing": 0.1915708812260538,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.0625,
+          "protectionEvents": 0,
+          "pivotExits": 1,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 121.24671033345776,
+          "multiKOBattles": 0.20833333333333334
+        },
+        "damagePerAttack": 44.940865606223724
+      },
+      "explosions": [],
+      "pairedOutcomes": {
+        "win → win": 51,
+        "loss → loss": 49
+      }
+    },
+    {
+      "variant": "Taunt",
+      "set": {
+        "species": "Electrode",
+        "item": "Electrodite",
+        "ability": "Static",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Volt Switch",
+          "Signal Beam",
+          "Explosion"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 55,
+      "losses": 45,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 55.00000000000001,
+      "transformed": 97,
+      "rolePerformance": {
+        "samples": 97,
+        "totals": {
+          "activeTurns": 240,
+          "switchIns": 129,
+          "attackAttempts": 299,
+          "damagingActions": 292,
+          "directKOs": 97,
+          "setupKOs": 0,
+          "revengeKOs": 24,
+          "priorityKOs": 0,
+          "physicalTaken": 3207.2796934865896,
+          "specialTaken": 3548.6590038314175,
+          "healing": 6.130268199233711,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 5,
+          "protectionEvents": 0,
+          "pivotExits": 121,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 12699.919157008037,
+          "multiKOBattles": 26
+        },
+        "averages": {
+          "activeTurns": 2.4742268041237114,
+          "switchIns": 1.3298969072164948,
+          "attackAttempts": 3.082474226804124,
+          "damagingActions": 3.0103092783505154,
+          "directKOs": 1,
+          "setupKOs": 0,
+          "revengeKOs": 0.24742268041237114,
+          "priorityKOs": 0,
+          "physicalTaken": 33.06473910810917,
+          "specialTaken": 36.58411344156101,
+          "healing": 0.06319864122921352,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.05154639175257732,
+          "protectionEvents": 0,
+          "pivotExits": 1.2474226804123711,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 130.92700161863957,
+          "multiKOBattles": 0.26804123711340205
+        },
+        "damagePerAttack": 42.474646010060326
+      },
+      "explosions": [
+        {
+          "battle": 8,
+          "hp": 0.10344827586206896,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 10,
+          "hp": 0.19157088122605365,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 0
+        },
+        {
+          "battle": 19,
+          "hp": 0.08045977011494253,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 25,
+          "hp": 0.019157088122605363,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 0
+        },
+        {
+          "battle": 45,
+          "hp": 0.2260536398467433,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 50,
+          "hp": 0.28735632183908044,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 63,
+          "hp": 0.04980842911877394,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 0
+        },
+        {
+          "battle": 64,
+          "hp": 0.08045977011494253,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 66,
+          "hp": 0.007662835249042145,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 67,
+          "hp": 0.2567049808429119,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 0
+        },
+        {
+          "battle": 80,
+          "hp": 0.03065134099616858,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 89,
+          "hp": 0.05363984674329502,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 0
+        }
+      ],
+      "pairedOutcomes": {
+        "win → win": 45,
+        "loss → loss": 39,
+        "loss → win": 10,
+        "win → loss": 6
+      }
+    },
+    {
+      "variant": "Signal Beam",
+      "set": {
+        "species": "Electrode",
+        "item": "Electrodite",
+        "ability": "Static",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Volt Switch",
+          "Explosion",
+          "Taunt"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 55,
+      "losses": 45,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 55.00000000000001,
+      "transformed": 97,
+      "rolePerformance": {
+        "samples": 97,
+        "totals": {
+          "activeTurns": 238,
+          "switchIns": 138,
+          "attackAttempts": 270,
+          "damagingActions": 264,
+          "directKOs": 80,
+          "setupKOs": 0,
+          "revengeKOs": 25,
+          "priorityKOs": 0,
+          "physicalTaken": 2927.5862068965516,
+          "specialTaken": 3616.475095785441,
+          "healing": 12.26053639846743,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 4,
+          "protectionEvents": 0,
+          "pivotExits": 132,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 10716.320421397808,
+          "multiKOBattles": 19
+        },
+        "averages": {
+          "activeTurns": 2.4536082474226806,
+          "switchIns": 1.422680412371134,
+          "attackAttempts": 2.783505154639175,
+          "damagingActions": 2.7216494845360826,
+          "directKOs": 0.8247422680412371,
+          "setupKOs": 0,
+          "revengeKOs": 0.25773195876288657,
+          "priorityKOs": 0,
+          "physicalTaken": 30.181301102026307,
+          "specialTaken": 37.28324841015919,
+          "healing": 0.1263972824584271,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.041237113402061855,
+          "protectionEvents": 0,
+          "pivotExits": 1.3608247422680413,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 110.47753011750318,
+          "multiKOBattles": 0.1958762886597938
+        },
+        "damagePerAttack": 39.690075634806696
+      },
+      "explosions": [
+        {
+          "battle": 8,
+          "hp": 0.10344827586206896,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 16,
+          "hp": 0.04980842911877394,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 19,
+          "hp": 1,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 25,
+          "hp": 0.019157088122605363,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 0
+        },
+        {
+          "battle": 28,
+          "hp": 0.19923371647509577,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 0
+        },
+        {
+          "battle": 45,
+          "hp": 0.2260536398467433,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 50,
+          "hp": 0.28735632183908044,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 62,
+          "hp": 0.29118773946360155,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 0
+        },
+        {
+          "battle": 66,
+          "hp": 0.007662835249042145,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 67,
+          "hp": 0.2567049808429119,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 0
+        },
+        {
+          "battle": 80,
+          "hp": 0.03065134099616858,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 1
+        },
+        {
+          "battle": 87,
+          "hp": 0.05747126436781609,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 0
+        },
+        {
+          "battle": 94,
+          "hp": 0.1417624521072797,
+          "mega": true,
+          "foesHit": 1,
+          "foesKOed": 0
+        }
+      ],
+      "pairedOutcomes": {
+        "win → win": 44,
+        "loss → win": 11,
+        "loss → loss": 38,
+        "win → loss": 7
+      }
+    }
+  ]
+}
