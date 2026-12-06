@@ -61,6 +61,14 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='flareonmega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Flare Blitz','Superpower','Heat Wave','Protect']:['Flare Blitz','Superpower','Trailblaze','Wish'];
+  const evs=doubles?{hp:252,atk:252,spd:4}:{atk:252,spe:252,spd:4};
+  if(!install(moves,{nature:doubles?'Adamant':'Jolly',evs},'Mega Flareon Fur Coat attacker'))throw Error('Invalid Mega Flareon '+format+' preset');
+  s.ability='Flash Fire';
+  return {...p,set:s,role:doubles?'bulkyPhysical':'physical',review:changes};
+ }
  if(p.id==='vaporeonmega'){
   const moves=format==='doubles'?['Muddy Water','Icy Wind','Flip Turn','Protect']:['Scald','Ice Beam','Flip Turn','Wish'];
   if(!install(moves,{nature:'Modest',evs:{hp:252,spa:252,def:4}},'Mega Vaporeon Regenerator pivot'))throw Error('Invalid Mega Vaporeon '+format+' preset');
