@@ -3,6 +3,7 @@
 import {customMegas,officialMegas,id,isMegaForm,megaBase,rayquazaMegaSet,isPrimalEquivalent,isMegaEquivalentItem,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove,isRedundantForm,pickSpeciesFirst,eligibleEvolution,unevolvedItems} from './roster.js';
 import {randbatsBuild,coherentMoves} from './randbats.js';
 import {refinePreset} from './preset-review.js';
+import {marowakRoomTeam} from './marowak-room.js';
 import {reviewedSingles,reviewedDoubles} from './league-reviewed-presets.js';
 import {protectedDoubles} from './doubles-role-score.js';
 import {reviewDoublesFallback,finalizeDoublesReview} from './doubles-review.js';
@@ -153,6 +154,11 @@ export function randomTeam(catalog,size=6,rng=Math.random,selectedMegaId=null){
 // Focused playtests use the approved setup partnership. Preserve the other
 // random teammates and one-Mega constraint; Amoonguss always starts in slot B.
 export function focusedTestTeam(catalog,size,rng,megaId,format='singles'){
+ if(format==='doubles'&&megaId==='marowakmega'&&size===6){
+  const focus=catalog.find(p=>p.mega&&p.id===megaId);
+  if(!focus)throw Error('Choose an available Mega Evolution.');
+  return marowakRoomTeam(focus.set);
+ }
  const team=randomTeam(catalog,size,rng,megaId);
  if(format!=='doubles'||megaId!=='butterfreemega')return team;
  if(size<2)throw Error('Butterfree doubles playtest requires a partner.');

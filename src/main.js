@@ -11,6 +11,7 @@ import {runPlaytest,createMetrics} from './playtest.js';
 import {intendedRole,roleDisplay} from './role-metrics.js';
 import {loadStats,identifyMega,recordBattle,selectStats,aggregateStats,groupStats} from './statistics.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
+import {marowakRoomTeam} from './marowak-room.js';
 import {regions,getRegion,regionalMegaReadiness,requireRegionalMegas,challengeDraftOptions,hasCrestAtDifficulty,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,mergeCrestRecords,recordFaint,hallRecords,hallSummary,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {alivePokemon,activePosition,availableSwitches,megaSuffix,requestedTargets,moveChoice,leadChoice} from './doubles.js';
 import {ArenaAI} from './arena-ai.js';
@@ -331,7 +332,17 @@ function initBuilder(){
  $('build-format').onchange=()=>{const wanted=$('build-format').value;if(!confirmDiscard()){$('build-format').value=editorFormat;return;}const saved=getTeam(teamLibrary,teamLibrary.selected[wanted]);beginEditor(wanted,saved?.format===wanted?saved.id:null);};
  $('build-search').oninput=updatePicker;$('build-filter').onchange=updatePicker;$('build-choice').onchange=updatePreview;
  $('build-add').onclick=()=>{const p=chosen();if(!p||currentTeam.length>=6||!visualReady())return;const next=[...currentTeam,cloneSet(p.set)];const problems=validateTeam(Dex,dex,next);if(problems.length){$('saveinfo').textContent=problems.join(' ');return;}currentTeam=next;syncTeam();};
- $('random-with-mega').onclick=()=>{const p=chosen();if(!p?.mega)return;try{if(!confirmDiscard())return;beginEditor(editorFormat,null,displaySpecies(p.label)+' team');currentTeam=complementaryTeam(dex,pickerCatalog(),p.id);syncTeam();$('saveinfo').textContent='Complementary team generated. Save it under a name.';}catch(e){$('saveinfo').textContent=e.message}};
+ $('random-with-mega').onclick=()=>{
+  const p=chosen();if(!p?.mega)return;
+  try{
+   if(!confirmDiscard())return;
+   const room=editorFormat==='doubles'&&p.id==='marowakmega';
+   beginEditor(editorFormat,null,displaySpecies(p.label)+(room?' Trick Room':' team'));
+   currentTeam=room?marowakRoomTeam(p.set):complementaryTeam(dex,pickerCatalog(),p.id);
+   syncTeam();
+   $('saveinfo').textContent=room?'Marowak Trick Room team loaded. Save it under a name.':'Complementary team generated. Save it under a name.';
+  }catch(e){$('saveinfo').textContent=e.message}
+ };
  $('clear-team').onclick=()=>{if(!visualReady())return;if(currentTeam.length&&!confirm('Clear the current editor? Saved copies are unchanged until you save.'))return;currentTeam=[];syncTeam();};
  $('save').onclick=()=>saveEditor(false);$('save-as-team').onclick=()=>saveEditor(true);
  $('duplicate-team').onclick=()=>{if(!editorId||!confirmDiscard())return;try{teamLibrary=duplicateTeam(teamLibrary,editorId);beginEditor(editorFormat,teamLibrary.selected[editorFormat]);refreshBattleSources();}catch(e){$('saveinfo').textContent=e.message}};
