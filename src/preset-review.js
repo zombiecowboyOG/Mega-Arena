@@ -61,6 +61,12 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='kabutopsmega'){
+  const moves=format==='doubles'?['Liquidation','Stone Axe','Aqua Jet','Protect']:['Liquidation','Stone Axe','X-Scissor','Swords Dance'];
+  if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Kabutops Sharpness attacker'))throw Error('Invalid Mega Kabutops '+format+' preset');
+  s.ability='Battle Armor';
+  return {...p,set:s,role:'physical',review:changes};
+ }
  if(p.id==='omastarmega'){
   const doubles=format==='doubles';
   const moves=doubles?['Muddy Water','Ice Beam','Earth Power','Protect']:['Surf','Ice Beam','Earth Power','Shell Smash'];
