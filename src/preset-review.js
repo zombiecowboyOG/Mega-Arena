@@ -61,6 +61,14 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='seakingmega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Waterfall','Knock Off','Drill Run','Protect']:['Waterfall','Knock Off','Megahorn','Swords Dance'];
+  const evs=doubles?{hp:252,atk:252,spe:4}:{atk:252,spe:252,spd:4};
+  if(!install(moves,{nature:doubles?'Adamant':'Jolly',evs},'Mega Seaking Motor Drive attacker'))throw Error('Invalid Mega Seaking '+format+' preset');
+  s.ability='Lightning Rod';
+  return {...p,set:s,role:doubles?'bulkyPhysical':'physical',review:changes};
+ }
  if(p.id==='weezingmega'){
   const moves=format==='doubles'?['Sludge Bomb','Heat Wave','Will-O-Wisp','Protect']:['Sludge Bomb','Flamethrower','Will-O-Wisp','Pain Split'];
   if(!install(moves,{nature:'Modest',evs:{hp:252,spa:252,spd:4}},'Mega Weezing bulky special attacker'))throw Error('Invalid Mega Weezing '+format+' preset');
