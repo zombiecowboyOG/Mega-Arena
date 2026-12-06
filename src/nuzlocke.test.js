@@ -10,7 +10,7 @@ import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGame
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 // Lifecycle tests model a future fully released roster; actual battle teams still use the real catalog.
-const completeCatalog=trainers.map(t=>({mega:true,id:'testmega-'+t.ace,base:t.ace}));
+const completeCatalog=trainers.map(t=>({mega:true,id:t.preferredMega||'testmega-'+t.ace,base:t.ace}));
 const beginRun=(p,r,d,o,rng,format)=>gatedBeginRun(p,r,d,o,rng,format,completeCatalog);
 const enterBattle=p=>gatedEnterBattle(p,completeCatalog);
 let doublePresets;
@@ -243,7 +243,7 @@ test('regional readiness covers all possible routes, not just one randomly selec
  const ready=regionalMegaReadiness('kanto',completeCatalog);assert.equal(ready.unlocked,true);assert.equal(ready.ready,ready.total);
  const missingVenusaur=completeCatalog.filter(p=>p.base!=='Venusaur');
  const locked=regionalMegaReadiness('kanto',missingVenusaur);
- assert.equal(locked.unlocked,false);assert.ok(locked.missing.some(t=>t.key==='red'&&t.ace==='Venusaur'));
+ assert.equal(locked.unlocked,false);assert.ok(locked.missing.some(t=>t.key==='red-lgpe'&&t.ace==='Venusaur'));
  assert.throws(()=>gatedBeginRun(freshProgress(),'kanto','normal',['a','b','c'],()=>0,'singles',missingVenusaur),/locked/);
  assert.throws(()=>gatedBeginRun(freshProgress(),'kanto','normal',['a','b','c'],()=>0,'doubles',missingVenusaur),/locked/);
  assert.throws(()=>gatedEnterBattle(draft(),missingVenusaur),/locked/);

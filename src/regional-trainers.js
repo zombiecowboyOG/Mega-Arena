@@ -39,8 +39,9 @@ const groups=[
     "morty",
     "Morty",
     "Gym Leader",
-    "Gengar",
-    "Drifblim|Dusknoir|Sableye|Mismagius|Banette|Gengar"
+    "Banette",
+    "Drifblim|Dusknoir|Sableye|Mismagius|Banette|Gengar",
+    null
    ],
    [
     "chuck",
@@ -214,7 +215,7 @@ const groups=[
     "juan",
     "Juan",
     "Gym Leader",
-    "Kingdra",
+    "Crawdaunt",
     "Luvdisc|Whiscash|Walrein|Crawdaunt|Ludicolo|Kingdra",
     null,
     true
@@ -245,7 +246,8 @@ const groups=[
     "Maylene",
     "Gym Leader",
     "Lucario",
-    "Hitmontop|Breloom|Medicham|Heracross|Infernape|Lucario"
+    "Hitmontop|Breloom|Medicham|Heracross|Infernape|Lucario",
+    "lucariomegaz"
    ],
    [
     "wake",
@@ -370,8 +372,9 @@ const groups=[
     "drayden",
     "Drayden",
     "Gym Leader",
-    "Haxorus",
-    "Druddigon|Flygon|Altaria|Hydreigon|Salamence|Haxorus"
+    "Druddigon",
+    "Druddigon|Flygon|Altaria|Hydreigon|Salamence|Haxorus",
+    null
    ],
    [
     "marlon",
@@ -391,8 +394,9 @@ const groups=[
     "grimsley",
     "Grimsley",
     "Elite Four",
-    "Kingambit",
-    "Liepard|Scrafty|Krookodile|Absol|Honchkrow|Kingambit"
+    "Krookodile",
+    "Liepard|Scrafty|Krookodile|Absol|Honchkrow|Kingambit",
+    null
    ],
    [
     "caitlin",
@@ -495,7 +499,8 @@ const groups=[
     "Korrina",
     "Gym Leader",
     "Lucario",
-    "Mienshao|Hawlucha|Machamp|Pangoro|Medicham|Lucario"
+    "Mienshao|Hawlucha|Machamp|Pangoro|Medicham|Lucario",
+    "lucariomega"
    ],
    [
     "ramos",
@@ -690,7 +695,7 @@ const groups=[
     "kukui",
     "Professor Kukui",
     "Final challenger",
-    "Decidueye",
+    "Ninetales-Alola",
     "Lycanroc|Ninetales-Alola|Braviary|Magnezone|Snorlax|Decidueye",
     null,
     true
@@ -727,8 +732,9 @@ const groups=[
     "bea",
     "Bea",
     "Gym Leader",
-    "Machamp",
-    "Hawlucha|Falinks|Sirfetch'd|Grapploct|Pangoro|Machamp"
+    "Falinks",
+    "Hawlucha|Falinks|Sirfetch'd|Grapploct|Pangoro|Machamp",
+    "falinksmega"
    ],
    [
     "opal",
@@ -785,13 +791,13 @@ const groups=[
     "Champion",
     "Charizard",
     "Aegislash|Dragapult|Haxorus|Mr. Rime|Inteleon|Charizard",
-    "charizardmegax"
+    "charizardmegay"
    ],
    [
     "allister",
     "Allister",
     "Gym Leader",
-    "Gengar",
+    "Polteageist",
     "Mimikyu|Cursola|Chandelure|Polteageist|Runerigus|Gengar",
     null,
     true
@@ -800,7 +806,7 @@ const groups=[
     "melony",
     "Melony",
     "Gym Leader",
-    "Lapras",
+    "Frosmoth",
     "Frosmoth|Darmanitan-Galar|Eiscue|Mr. Rime|Weavile|Lapras",
     null,
     true

@@ -1,0 +1,1290 @@
+{
+  "method": "Global national species exclusivity by named trainer; different official Mega forms allowed only with explicit assignments. Same-person alternate parties/rematches and Tate & Liza joint encounter may reuse their own ace. Party members preserved; region-native replacements preferred.",
+  "totalTrainerEntries": 156,
+  "changedEntries": 21,
+  "changed": [
+    {
+      "key": "red",
+      "name": "Red",
+      "region": "kanto",
+      "previousAce": "Venusaur",
+      "previousMega": "venusaurmega",
+      "ace": "Charizard",
+      "preferredMega": "charizardmegax"
+    },
+    {
+      "key": "johto-morty",
+      "name": "Morty",
+      "region": "johto",
+      "previousAce": "Gengar",
+      "previousMega": null,
+      "ace": "Banette",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-juan",
+      "name": "Juan",
+      "region": "hoenn",
+      "previousAce": "Kingdra",
+      "previousMega": null,
+      "ace": "Crawdaunt",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-maylene",
+      "name": "Maylene",
+      "region": "sinnoh",
+      "previousAce": "Lucario",
+      "previousMega": null,
+      "ace": "Lucario",
+      "preferredMega": "lucariomegaz"
+    },
+    {
+      "key": "unova-drayden",
+      "name": "Drayden",
+      "region": "unova",
+      "previousAce": "Haxorus",
+      "previousMega": null,
+      "ace": "Druddigon",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-grimsley",
+      "name": "Grimsley",
+      "region": "unova",
+      "previousAce": "Kingambit",
+      "previousMega": null,
+      "ace": "Krookodile",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-korrina",
+      "name": "Korrina",
+      "region": "kalos",
+      "previousAce": "Lucario",
+      "previousMega": null,
+      "ace": "Lucario",
+      "preferredMega": "lucariomega"
+    },
+    {
+      "key": "alola-kukui",
+      "name": "Professor Kukui",
+      "region": "alola",
+      "previousAce": "Decidueye",
+      "previousMega": null,
+      "ace": "Ninetales-Alola",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-bea",
+      "name": "Bea",
+      "region": "galar",
+      "previousAce": "Machamp",
+      "previousMega": null,
+      "ace": "Falinks",
+      "preferredMega": "falinksmega"
+    },
+    {
+      "key": "galar-leon",
+      "name": "Leon",
+      "region": "galar",
+      "previousAce": "Charizard",
+      "previousMega": "charizardmegax",
+      "ace": "Charizard",
+      "preferredMega": "charizardmegay"
+    },
+    {
+      "key": "galar-allister",
+      "name": "Allister",
+      "region": "galar",
+      "previousAce": "Gengar",
+      "previousMega": null,
+      "ace": "Polteageist",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-melony",
+      "name": "Melony",
+      "region": "galar",
+      "previousAce": "Lapras",
+      "previousMega": null,
+      "ace": "Frosmoth",
+      "preferredMega": null
+    },
+    {
+      "key": "blue-venusaur",
+      "name": "Blue",
+      "region": "kanto",
+      "previousAce": "Venusaur",
+      "previousMega": "venusaurmega",
+      "ace": "Gyarados",
+      "preferredMega": "gyaradosmega"
+    },
+    {
+      "key": "blue-charizard",
+      "name": "Blue",
+      "region": "kanto",
+      "previousAce": "Charizard",
+      "previousMega": "charizardmegay",
+      "ace": "Gyarados",
+      "preferredMega": "gyaradosmega"
+    },
+    {
+      "key": "blue-rematch-venusaur",
+      "name": "Blue",
+      "region": "kanto",
+      "previousAce": "Venusaur",
+      "previousMega": "venusaurmega",
+      "ace": "Gyarados",
+      "preferredMega": "gyaradosmega"
+    },
+    {
+      "key": "blue-rematch-charizard",
+      "name": "Blue",
+      "region": "kanto",
+      "previousAce": "Charizard",
+      "previousMega": "charizardmegay",
+      "ace": "Gyarados",
+      "preferredMega": "gyaradosmega"
+    },
+    {
+      "key": "red-gsc",
+      "name": "Red",
+      "region": "kanto",
+      "previousAce": "Venusaur",
+      "previousMega": "venusaurmega",
+      "ace": "Charizard",
+      "preferredMega": "charizardmegax"
+    },
+    {
+      "key": "alola-kukui-incineroar",
+      "name": "Professor Kukui",
+      "region": "alola",
+      "previousAce": "Incineroar",
+      "previousMega": null,
+      "ace": "Ninetales-Alola",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-kukui-primarina",
+      "name": "Professor Kukui",
+      "region": "alola",
+      "previousAce": "Primarina",
+      "previousMega": null,
+      "ace": "Ninetales-Alola",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-leon-cinderace",
+      "name": "Leon",
+      "region": "galar",
+      "previousAce": "Charizard",
+      "previousMega": "charizardmegax",
+      "ace": "Charizard",
+      "preferredMega": "charizardmegay"
+    },
+    {
+      "key": "galar-leon-rillaboom",
+      "name": "Leon",
+      "region": "galar",
+      "previousAce": "Charizard",
+      "previousMega": "charizardmegax",
+      "ace": "Charizard",
+      "preferredMega": "charizardmegay"
+    }
+  ],
+  "assignments": [
+    {
+      "key": "brock",
+      "name": "Brock",
+      "region": "kanto",
+      "ace": "Golem",
+      "preferredMega": null
+    },
+    {
+      "key": "misty",
+      "name": "Misty",
+      "region": "kanto",
+      "ace": "Starmie",
+      "preferredMega": null
+    },
+    {
+      "key": "surge",
+      "name": "Lt. Surge",
+      "region": "kanto",
+      "ace": "Raichu",
+      "preferredMega": "raichumegax"
+    },
+    {
+      "key": "erika",
+      "name": "Erika",
+      "region": "kanto",
+      "ace": "Vileplume",
+      "preferredMega": null
+    },
+    {
+      "key": "koga",
+      "name": "Koga",
+      "region": "kanto",
+      "ace": "Muk",
+      "preferredMega": null
+    },
+    {
+      "key": "janine",
+      "name": "Janine",
+      "region": "kanto",
+      "ace": "Venomoth",
+      "preferredMega": null
+    },
+    {
+      "key": "sabrina",
+      "name": "Sabrina",
+      "region": "kanto",
+      "ace": "Alakazam",
+      "preferredMega": null
+    },
+    {
+      "key": "blaine",
+      "name": "Blaine",
+      "region": "kanto",
+      "ace": "Arcanine",
+      "preferredMega": null
+    },
+    {
+      "key": "giovanni",
+      "name": "Giovanni",
+      "region": "kanto",
+      "ace": "Nidoking",
+      "preferredMega": "nidokingmega"
+    },
+    {
+      "key": "blue",
+      "name": "Blue",
+      "region": "kanto",
+      "ace": "Blastoise",
+      "preferredMega": "blastoisemega"
+    },
+    {
+      "key": "lorelei",
+      "name": "Lorelei",
+      "region": "kanto",
+      "ace": "Lapras",
+      "preferredMega": null
+    },
+    {
+      "key": "bruno",
+      "name": "Bruno",
+      "region": "kanto",
+      "ace": "Machamp",
+      "preferredMega": null
+    },
+    {
+      "key": "agatha",
+      "name": "Agatha",
+      "region": "kanto",
+      "ace": "Gengar",
+      "preferredMega": null
+    },
+    {
+      "key": "lance",
+      "name": "Lance",
+      "region": "kanto",
+      "ace": "Dragonite",
+      "preferredMega": null
+    },
+    {
+      "key": "trace-p",
+      "name": "Trace (Pikachu version)",
+      "region": "kanto",
+      "ace": "Jolteon",
+      "preferredMega": null
+    },
+    {
+      "key": "trace-e",
+      "name": "Trace (Eevee version)",
+      "region": "kanto",
+      "ace": "Raichu",
+      "preferredMega": "raichumegay"
+    },
+    {
+      "key": "red",
+      "name": "Red",
+      "region": "kanto",
+      "ace": "Charizard",
+      "preferredMega": "charizardmegax"
+    },
+    {
+      "key": "johto-falkner",
+      "name": "Falkner",
+      "region": "johto",
+      "ace": "Pidgeot",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-bugsy",
+      "name": "Bugsy",
+      "region": "johto",
+      "ace": "Scizor",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-whitney",
+      "name": "Whitney",
+      "region": "johto",
+      "ace": "Miltank",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-morty",
+      "name": "Morty",
+      "region": "johto",
+      "ace": "Banette",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-chuck",
+      "name": "Chuck",
+      "region": "johto",
+      "ace": "Poliwrath",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-jasmine",
+      "name": "Jasmine",
+      "region": "johto",
+      "ace": "Steelix",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-pryce",
+      "name": "Pryce",
+      "region": "johto",
+      "ace": "Mamoswine",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-clair",
+      "name": "Clair",
+      "region": "johto",
+      "ace": "Kingdra",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-will",
+      "name": "Will",
+      "region": "johto",
+      "ace": "Xatu",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-koga",
+      "name": "Koga",
+      "region": "johto",
+      "ace": "Crobat",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-bruno",
+      "name": "Bruno",
+      "region": "johto",
+      "ace": "Machamp",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-karen",
+      "name": "Karen",
+      "region": "johto",
+      "ace": "Houndoom",
+      "preferredMega": null
+    },
+    {
+      "key": "johto-lance",
+      "name": "Lance",
+      "region": "johto",
+      "ace": "Dragonite",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-roxanne",
+      "name": "Roxanne",
+      "region": "hoenn",
+      "ace": "Probopass",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-brawly",
+      "name": "Brawly",
+      "region": "hoenn",
+      "ace": "Hariyama",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-wattson",
+      "name": "Wattson",
+      "region": "hoenn",
+      "ace": "Manectric",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-flannery",
+      "name": "Flannery",
+      "region": "hoenn",
+      "ace": "Torkoal",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-norman",
+      "name": "Norman",
+      "region": "hoenn",
+      "ace": "Slaking",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-winona",
+      "name": "Winona",
+      "region": "hoenn",
+      "ace": "Altaria",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-tate",
+      "name": "Tate",
+      "region": "hoenn",
+      "ace": "Solrock",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-liza",
+      "name": "Liza",
+      "region": "hoenn",
+      "ace": "Lunatone",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-wallace",
+      "name": "Wallace",
+      "region": "hoenn",
+      "ace": "Milotic",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-sidney",
+      "name": "Sidney",
+      "region": "hoenn",
+      "ace": "Absol",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-phoebe",
+      "name": "Phoebe",
+      "region": "hoenn",
+      "ace": "Sableye",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-glacia",
+      "name": "Glacia",
+      "region": "hoenn",
+      "ace": "Glalie",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-drake",
+      "name": "Drake",
+      "region": "hoenn",
+      "ace": "Salamence",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-steven",
+      "name": "Steven Stone",
+      "region": "hoenn",
+      "ace": "Metagross",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-juan",
+      "name": "Juan",
+      "region": "hoenn",
+      "ace": "Crawdaunt",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-roark",
+      "name": "Roark",
+      "region": "sinnoh",
+      "ace": "Rampardos",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-gardenia",
+      "name": "Gardenia",
+      "region": "sinnoh",
+      "ace": "Roserade",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-maylene",
+      "name": "Maylene",
+      "region": "sinnoh",
+      "ace": "Lucario",
+      "preferredMega": "lucariomegaz"
+    },
+    {
+      "key": "sinnoh-wake",
+      "name": "Crasher Wake",
+      "region": "sinnoh",
+      "ace": "Floatzel",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-fantina",
+      "name": "Fantina",
+      "region": "sinnoh",
+      "ace": "Mismagius",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-byron",
+      "name": "Byron",
+      "region": "sinnoh",
+      "ace": "Bastiodon",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-candice",
+      "name": "Candice",
+      "region": "sinnoh",
+      "ace": "Abomasnow",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-volkner",
+      "name": "Volkner",
+      "region": "sinnoh",
+      "ace": "Luxray",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-aaron",
+      "name": "Aaron",
+      "region": "sinnoh",
+      "ace": "Drapion",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-bertha",
+      "name": "Bertha",
+      "region": "sinnoh",
+      "ace": "Hippowdon",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-flint",
+      "name": "Flint",
+      "region": "sinnoh",
+      "ace": "Infernape",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-lucian",
+      "name": "Lucian",
+      "region": "sinnoh",
+      "ace": "Bronzong",
+      "preferredMega": null
+    },
+    {
+      "key": "sinnoh-cynthia",
+      "name": "Cynthia",
+      "region": "sinnoh",
+      "ace": "Garchomp",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-cheren",
+      "name": "Cheren",
+      "region": "unova",
+      "ace": "Stoutland",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-roxie",
+      "name": "Roxie",
+      "region": "unova",
+      "ace": "Scolipede",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-burgh",
+      "name": "Burgh",
+      "region": "unova",
+      "ace": "Leavanny",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-elesa",
+      "name": "Elesa",
+      "region": "unova",
+      "ace": "Zebstrika",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-clay",
+      "name": "Clay",
+      "region": "unova",
+      "ace": "Excadrill",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-skyla",
+      "name": "Skyla",
+      "region": "unova",
+      "ace": "Swanna",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-drayden",
+      "name": "Drayden",
+      "region": "unova",
+      "ace": "Druddigon",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-marlon",
+      "name": "Marlon",
+      "region": "unova",
+      "ace": "Jellicent",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-shauntal",
+      "name": "Shauntal",
+      "region": "unova",
+      "ace": "Chandelure",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-grimsley",
+      "name": "Grimsley",
+      "region": "unova",
+      "ace": "Krookodile",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-caitlin",
+      "name": "Caitlin",
+      "region": "unova",
+      "ace": "Gothitelle",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-marshall",
+      "name": "Marshall",
+      "region": "unova",
+      "ace": "Conkeldurr",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-iris",
+      "name": "Iris",
+      "region": "unova",
+      "ace": "Haxorus",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-lenora",
+      "name": "Lenora",
+      "region": "unova",
+      "ace": "Watchog",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-cilan",
+      "name": "Cilan",
+      "region": "unova",
+      "ace": "Simisage",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-chili",
+      "name": "Chili",
+      "region": "unova",
+      "ace": "Simisear",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-cress",
+      "name": "Cress",
+      "region": "unova",
+      "ace": "Simipour",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-brycen",
+      "name": "Brycen",
+      "region": "unova",
+      "ace": "Beartic",
+      "preferredMega": null
+    },
+    {
+      "key": "unova-alder",
+      "name": "Alder",
+      "region": "unova",
+      "ace": "Volcarona",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-viola",
+      "name": "Viola",
+      "region": "kalos",
+      "ace": "Vivillon",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-grant",
+      "name": "Grant",
+      "region": "kalos",
+      "ace": "Tyrantrum",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-korrina",
+      "name": "Korrina",
+      "region": "kalos",
+      "ace": "Lucario",
+      "preferredMega": "lucariomega"
+    },
+    {
+      "key": "kalos-ramos",
+      "name": "Ramos",
+      "region": "kalos",
+      "ace": "Gogoat",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-clemont",
+      "name": "Clemont",
+      "region": "kalos",
+      "ace": "Heliolisk",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-valerie",
+      "name": "Valerie",
+      "region": "kalos",
+      "ace": "Sylveon",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-olympia",
+      "name": "Olympia",
+      "region": "kalos",
+      "ace": "Meowstic",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-wulfric",
+      "name": "Wulfric",
+      "region": "kalos",
+      "ace": "Avalugg",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-malva",
+      "name": "Malva",
+      "region": "kalos",
+      "ace": "Talonflame",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-wikstrom",
+      "name": "Wikstrom",
+      "region": "kalos",
+      "ace": "Aegislash",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-drasna",
+      "name": "Drasna",
+      "region": "kalos",
+      "ace": "Noivern",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-siebold",
+      "name": "Siebold",
+      "region": "kalos",
+      "ace": "Barbaracle",
+      "preferredMega": null
+    },
+    {
+      "key": "kalos-diantha",
+      "name": "Diantha",
+      "region": "kalos",
+      "ace": "Gardevoir",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-ilima",
+      "name": "Ilima",
+      "region": "alola",
+      "ace": "Smeargle",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-hala",
+      "name": "Hala",
+      "region": "alola",
+      "ace": "Crabominable",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-lana",
+      "name": "Lana",
+      "region": "alola",
+      "ace": "Araquanid",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-kiawe",
+      "name": "Kiawe",
+      "region": "alola",
+      "ace": "Marowak-Alola",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-mallow",
+      "name": "Mallow",
+      "region": "alola",
+      "ace": "Tsareena",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-olivia",
+      "name": "Olivia",
+      "region": "alola",
+      "ace": "Lycanroc",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-sophocles",
+      "name": "Sophocles",
+      "region": "alola",
+      "ace": "Togedemaru",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-acerola",
+      "name": "Acerola",
+      "region": "alola",
+      "ace": "Palossand",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-nanu",
+      "name": "Nanu",
+      "region": "alola",
+      "ace": "Persian-Alola",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-mina",
+      "name": "Mina",
+      "region": "alola",
+      "ace": "Ribombee",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-hapu",
+      "name": "Hapu",
+      "region": "alola",
+      "ace": "Mudsdale",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-molayne",
+      "name": "Molayne",
+      "region": "alola",
+      "ace": "Dugtrio-Alola",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-olivia-elite",
+      "name": "Olivia",
+      "region": "alola",
+      "ace": "Lycanroc",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-acerola-elite",
+      "name": "Acerola",
+      "region": "alola",
+      "ace": "Palossand",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-kahili",
+      "name": "Kahili",
+      "region": "alola",
+      "ace": "Toucannon",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-hau",
+      "name": "Hau",
+      "region": "alola",
+      "ace": "Primarina",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-kukui",
+      "name": "Professor Kukui",
+      "region": "alola",
+      "ace": "Ninetales-Alola",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-milo",
+      "name": "Milo",
+      "region": "galar",
+      "ace": "Eldegoss",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-nessa",
+      "name": "Nessa",
+      "region": "galar",
+      "ace": "Drednaw",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-kabu",
+      "name": "Kabu",
+      "region": "galar",
+      "ace": "Centiskorch",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-bea",
+      "name": "Bea",
+      "region": "galar",
+      "ace": "Falinks",
+      "preferredMega": "falinksmega"
+    },
+    {
+      "key": "galar-opal",
+      "name": "Opal",
+      "region": "galar",
+      "ace": "Alcremie",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-gordie",
+      "name": "Gordie",
+      "region": "galar",
+      "ace": "Coalossal",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-piers",
+      "name": "Piers",
+      "region": "galar",
+      "ace": "Obstagoon",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-raihan",
+      "name": "Raihan",
+      "region": "galar",
+      "ace": "Archaludon",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-marnie",
+      "name": "Marnie",
+      "region": "galar",
+      "ace": "Grimmsnarl",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-hop",
+      "name": "Hop",
+      "region": "galar",
+      "ace": "Rillaboom",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-bede",
+      "name": "Bede",
+      "region": "galar",
+      "ace": "Hatterene",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-leon",
+      "name": "Leon",
+      "region": "galar",
+      "ace": "Charizard",
+      "preferredMega": "charizardmegay"
+    },
+    {
+      "key": "galar-allister",
+      "name": "Allister",
+      "region": "galar",
+      "ace": "Polteageist",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-melony",
+      "name": "Melony",
+      "region": "galar",
+      "ace": "Frosmoth",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-katy",
+      "name": "Katy",
+      "region": "paldea",
+      "ace": "Lokix",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-brassius",
+      "name": "Brassius",
+      "region": "paldea",
+      "ace": "Arboliva",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-iono",
+      "name": "Iono",
+      "region": "paldea",
+      "ace": "Bellibolt",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-kofu",
+      "name": "Kofu",
+      "region": "paldea",
+      "ace": "Veluza",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-larry",
+      "name": "Larry",
+      "region": "paldea",
+      "ace": "Staraptor",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-ryme",
+      "name": "Ryme",
+      "region": "paldea",
+      "ace": "Houndstone",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-tulip",
+      "name": "Tulip",
+      "region": "paldea",
+      "ace": "Espathra",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-grusha",
+      "name": "Grusha",
+      "region": "paldea",
+      "ace": "Cetitan",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-rika",
+      "name": "Rika",
+      "region": "paldea",
+      "ace": "Clodsire",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-poppy",
+      "name": "Poppy",
+      "region": "paldea",
+      "ace": "Tinkaton",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-larry-elite",
+      "name": "Larry",
+      "region": "paldea",
+      "ace": "Flamigo",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-hassel",
+      "name": "Hassel",
+      "region": "paldea",
+      "ace": "Baxcalibur",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-geeta",
+      "name": "Geeta",
+      "region": "paldea",
+      "ace": "Glimmora",
+      "preferredMega": null
+    },
+    {
+      "key": "paldea-nemona",
+      "name": "Nemona",
+      "region": "paldea",
+      "ace": "Pawmot",
+      "preferredMega": null
+    },
+    {
+      "key": "blue-venusaur",
+      "name": "Blue",
+      "region": "kanto",
+      "ace": "Gyarados",
+      "preferredMega": "gyaradosmega"
+    },
+    {
+      "key": "blue-charizard",
+      "name": "Blue",
+      "region": "kanto",
+      "ace": "Gyarados",
+      "preferredMega": "gyaradosmega"
+    },
+    {
+      "key": "blue-rematch-blastoise",
+      "name": "Blue",
+      "region": "kanto",
+      "ace": "Blastoise",
+      "preferredMega": "blastoisemega"
+    },
+    {
+      "key": "blue-rematch-venusaur",
+      "name": "Blue",
+      "region": "kanto",
+      "ace": "Gyarados",
+      "preferredMega": "gyaradosmega"
+    },
+    {
+      "key": "blue-rematch-charizard",
+      "name": "Blue",
+      "region": "kanto",
+      "ace": "Gyarados",
+      "preferredMega": "gyaradosmega"
+    },
+    {
+      "key": "red-gsc",
+      "name": "Red",
+      "region": "kanto",
+      "ace": "Charizard",
+      "preferredMega": "charizardmegax"
+    },
+    {
+      "key": "red-lgpe",
+      "name": "Red",
+      "region": "kanto",
+      "ace": "Venusaur",
+      "preferredMega": "venusaurmega"
+    },
+    {
+      "key": "johto-lance-first",
+      "name": "Lance",
+      "region": "johto",
+      "ace": "Dragonite",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-steven-rematch",
+      "name": "Steven Stone",
+      "region": "hoenn",
+      "ace": "Metagross",
+      "preferredMega": "metagrossmega"
+    },
+    {
+      "key": "sinnoh-cynthia-rematch",
+      "name": "Cynthia",
+      "region": "sinnoh",
+      "ace": "Garchomp",
+      "preferredMega": "garchompmega"
+    },
+    {
+      "key": "sinnoh-cynthia-final",
+      "name": "Cynthia",
+      "region": "sinnoh",
+      "ace": "Garchomp",
+      "preferredMega": "garchompmega"
+    },
+    {
+      "key": "unova-iris-challenge",
+      "name": "Iris",
+      "region": "unova",
+      "ace": "Haxorus",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-hau-decidueye",
+      "name": "Hau",
+      "region": "alola",
+      "ace": "Decidueye",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-hau-incineroar",
+      "name": "Hau",
+      "region": "alola",
+      "ace": "Incineroar",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-kukui-incineroar",
+      "name": "Professor Kukui",
+      "region": "alola",
+      "ace": "Ninetales-Alola",
+      "preferredMega": null
+    },
+    {
+      "key": "alola-kukui-primarina",
+      "name": "Professor Kukui",
+      "region": "alola",
+      "ace": "Ninetales-Alola",
+      "preferredMega": null
+    },
+    {
+      "key": "galar-leon-cinderace",
+      "name": "Leon",
+      "region": "galar",
+      "ace": "Charizard",
+      "preferredMega": "charizardmegay"
+    },
+    {
+      "key": "galar-leon-rillaboom",
+      "name": "Leon",
+      "region": "galar",
+      "ace": "Charizard",
+      "preferredMega": "charizardmegay"
+    },
+    {
+      "key": "paldea-geeta-rematch",
+      "name": "Geeta",
+      "region": "paldea",
+      "ace": "Kingambit",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-wallace-champion",
+      "name": "Wallace",
+      "region": "hoenn",
+      "ace": "Milotic",
+      "preferredMega": null
+    },
+    {
+      "key": "hoenn-tate-liza",
+      "name": "Tate & Liza",
+      "region": "hoenn",
+      "ace": "Solrock",
+      "preferredMega": null
+    }
+  ]
+}

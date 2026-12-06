@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
-import {makeMod,id,checkReleaseSet,isMegaEquivalentItem} from './roster.js';
+import {makeMod,id,checkReleaseSet,isMegaEquivalentItem,officialMegas,megaBase} from './roster.js';
 import {buildCatalog,trainerPreset} from './builds.js';
 import {trainers,getTrainer,trainerMegaOptions,trainerAceMega,makeTrainerTeam} from './trainers.js';
 import {validateTeam} from './validation.js';
@@ -25,7 +25,7 @@ test('trainer teams have six competitive members and only their released ace get
  assert.equal(trainerAceMega(getTrainer('giovanni'),catalog),'5:nidokingmega');
  assert.equal(makeTrainerTeam(Dex,dex,catalog,getTrainer('giovanni'))[5].item,'Nidokinite');
  assert.equal(trainerAceMega(getTrainer('blue'),catalog),'5:blastoisemega');
- assert.equal(trainerAceMega(getTrainer('red'),catalog),'3:venusaurmega');
+ assert.equal(trainerAceMega(getTrainer('red'),catalog),'4:charizardmegax');
  assert.equal(trainerAceMega(getTrainer('misty'),catalog),catalog.some(p=>p.id==='starmiemega')?'5:starmiemega':'none');
 });
 test('human trainer selection can use any released team member and exactly one stone',()=>{
@@ -52,7 +52,7 @@ test('two AI sides play a complete real battle',{timeout:15000},async()=>{
 
 test('every trainer ace is fully evolved, including optional opponents and Champion variants',()=>{
  for(const t of trainers){const ace=Dex.species.get(t.ace);assert.ok(ace.exists,t.key+' unknown ace '+t.ace);assert.equal((ace.evos||[]).length,0,t.key+' ace '+t.ace+' can still evolve');assert.ok(t.party.includes(t.ace),t.key);}
- for(const key of ['red','red-gsc','red-lgpe']){const t=getTrainer(key);assert.equal(t.ace,'Venusaur');assert.ok(t.party.includes('Pikachu'));assert.equal(t.preferredMega,'venusaurmega');}
+ for(const key of ['red','red-gsc','red-lgpe']){const t=getTrainer(key);assert.equal(t.ace,key==='red-lgpe'?'Venusaur':'Charizard');assert.ok(t.party.includes('Pikachu'));assert.equal(t.preferredMega,key==='red-lgpe'?'venusaurmega':'charizardmegax');}
  assert.equal(getTrainer('galar-raihan').ace,'Archaludon');
 });
 
@@ -65,4 +65,20 @@ test('Paldea Gym Leaders have fully evolved aces of their actual Gym type',()=>{
 test('Katy uses Eviolite Ursaring while retaining Lokix as her ace',()=>{
  const katy=getTrainer('paldea-katy');assert.equal(katy.ace,'Lokix');assert.ok(katy.party.includes('Ursaring'));assert.ok(!katy.party.includes('Ursaluna'));
  const team=makeTrainerTeam(Dex,dex,catalog,katy);assert.equal(team.find(s=>s.species==='Ursaring').item,'Eviolite');
+});
+
+// Aces are exclusive to a named character, not a version of the same trainer.
+// The Tate & Liza joint encounter replaces Tate's individual challenge.
+test('all trainer aces are globally exclusive except independently assigned official Mega forms',()=>{
+ const owner=t=>t.name.startsWith('Trace (')?'Trace':t.name==='Tate & Liza'?'Tate':t.name;
+ const groups=new Map();for(const t of trainers){const n=Dex.species.get(t.ace).num;if(!groups.has(n))groups.set(n,[]);groups.get(n).push(t);}
+ const allMegas=officialMegas(Dex,{includeDeferred:true});
+ for(const [num,rows] of groups){if(new Set(rows.map(owner)).size<2)continue;
+  const available=allMegas.filter(m=>Dex.species.get(megaBase(m)).num===num);assert.ok(available.length>=2,'Repeated species without multiple Mega forms: '+rows.map(t=>t.key).join(', '));
+  const taken=new Map();for(const t of rows){assert.ok(available.some(m=>m.id===t.preferredMega&&id(megaBase(m))===id(t.ace)),t.key+' requires an explicit Mega form');assert.ok(!taken.has(t.preferredMega)||taken.get(t.preferredMega)===owner(t),t.key+' shares '+t.preferredMega);taken.set(t.preferredMega,owner(t));}
+ }
+ for(const t of trainers){if(!t.preferredMega)continue;const selected=trainerAceMega(t,catalog);if(catalog.some(p=>p.id===t.preferredMega))assert.ok(selected.endsWith(':'+t.preferredMega),t.key);else assert.equal(selected,'none',t.key);}
+ for(const key of ['galar-leon','galar-leon-cinderace','galar-leon-rillaboom'])assert.equal(getTrainer(key).preferredMega,'charizardmegay');
+ assert.equal(getTrainer('sinnoh-maylene').preferredMega,'lucariomegaz');assert.equal(getTrainer('kalos-korrina').preferredMega,'lucariomega');
+ assert.equal(trainerAceMega(getTrainer('red'),catalog.filter(p=>p.id!=='charizardmegax')),'none');
 });

@@ -9,9 +9,9 @@ const rows=[
   "kanto",
   "Champion",
   "FireRed / LeafGreen — Venusaur",
-  "Venusaur",
+  "Gyarados",
   "Pidgeot|Alakazam|Rhydon|Gyarados|Arcanine|Venusaur",
-  "venusaurmega"
+  "gyaradosmega"
  ],
  [
   "blue-charizard",
@@ -19,9 +19,9 @@ const rows=[
   "kanto",
   "Champion",
   "FireRed / LeafGreen — Charizard",
-  "Charizard",
+  "Gyarados",
   "Pidgeot|Alakazam|Rhydon|Exeggutor|Gyarados|Charizard",
-  "charizardmegay"
+  "gyaradosmega"
  ],
  [
   "blue-rematch-blastoise",
@@ -39,9 +39,9 @@ const rows=[
   "kanto",
   "Champion",
   "FireRed / LeafGreen — rematch, Venusaur",
-  "Venusaur",
+  "Gyarados",
   "Heracross|Alakazam|Tyranitar|Gyarados|Arcanine|Venusaur",
-  "venusaurmega"
+  "gyaradosmega"
  ],
  [
   "blue-rematch-charizard",
@@ -49,9 +49,9 @@ const rows=[
   "kanto",
   "Champion",
   "FireRed / LeafGreen — rematch, Charizard",
-  "Charizard",
+  "Gyarados",
   "Heracross|Alakazam|Tyranitar|Exeggutor|Gyarados|Charizard",
-  "charizardmegay"
+  "gyaradosmega"
  ],
  [
   "red-gsc",
@@ -59,9 +59,9 @@ const rows=[
   "kanto",
   "Champion",
   "Gold / Silver / Crystal — Mt. Silver",
-  "Venusaur",
+  "Charizard",
   "Pikachu|Espeon|Snorlax|Venusaur|Charizard|Blastoise",
-  "venusaurmega"
+  "charizardmegax"
  ],
  [
   "red-lgpe",
@@ -147,8 +147,9 @@ const rows=[
   "alola",
   "Final challenger",
   "Sun / Moon — Incineroar",
-  "Incineroar",
-  "Lycanroc|Ninetales-Alola|Braviary|Magnezone|Snorlax|Incineroar"
+  "Ninetales-Alola",
+  "Lycanroc|Ninetales-Alola|Braviary|Magnezone|Snorlax|Incineroar",
+  null
  ],
  [
   "alola-kukui-primarina",
@@ -156,8 +157,9 @@ const rows=[
   "alola",
   "Final challenger",
   "Sun / Moon — Primarina",
-  "Primarina",
-  "Lycanroc|Ninetales-Alola|Braviary|Magnezone|Snorlax|Primarina"
+  "Ninetales-Alola",
+  "Lycanroc|Ninetales-Alola|Braviary|Magnezone|Snorlax|Primarina",
+  null
  ],
  [
   "galar-leon-cinderace",
@@ -167,7 +169,7 @@ const rows=[
   "Sword / Shield — Cinderace",
   "Charizard",
   "Aegislash|Dragapult|Haxorus|Seismitoad|Cinderace|Charizard",
-  "charizardmegax"
+  "charizardmegay"
  ],
  [
   "galar-leon-rillaboom",
@@ -177,7 +179,7 @@ const rows=[
   "Sword / Shield — Rillaboom",
   "Charizard",
   "Aegislash|Dragapult|Haxorus|Rhyperior|Rillaboom|Charizard",
-  "charizardmegax"
+  "charizardmegay"
  ],
  [
   "paldea-geeta-rematch",

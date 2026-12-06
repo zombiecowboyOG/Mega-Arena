@@ -104,3 +104,7 @@ Mega Dewgong: Water/Ice, Snow Warning, 90/90/110/100/125/60 (575 BST), added mov
 ### Showdown-style team editor
 
 Sample Singles and Doubles sets remain the default when adding Pokémon. Edit any slot to select a sample or customize the held item, starting ability, nature, four moves, EVs, IVs, nickname, gender, level and happiness; the editor previews calculated base and Mega stats. Save keeps the existing browser-local team collections. Import / Export supports pasted Showdown text, text-file upload/download and clipboard copy. Imports and edits use the existing Arena legality rules (including custom stones, learnset changes, one Mega-equivalent slot and the EV cap). Shiny unlocks remain separate from imported sets. JSON collection backups are unchanged.
+
+### Unique trainer aces
+
+Every named trainer owns exclusive ace species across all regions, including optional opponents and Champion variants. Distinct official Mega forms can be assigned to different trainers (Red: Charizard X; Leon: Charizard Y; Lt. Surge: Raichu X; Trace: Raichu Y; Maylene: Lucario Z; Korrina: ordinary Mega Lucario). Rematches and alternate parties of the same person may reuse their own ace; the joint Tate & Liza battle may retain Tate's Solrock. Replacements come from existing party members, favoring the trainer's region. An assigned Mega form cannot silently fall back to another form. Regional readiness still requires the designated ace's Mega to be released. The audit is saved in reports/trainer-ace-audit.json.
