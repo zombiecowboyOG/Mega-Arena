@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='articunomega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Freeze-Dry','Air Slash','Tailwind','Protect']:['Freeze-Dry','Air Slash','Roost','U-turn'];
+  if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Mega Articuno Magic Guard attacker'))throw Error('Invalid Mega Articuno '+format+' preset');
+  s.ability='Pressure';s.ivs={hp:31,atk:doubles?0:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'special',review:changes};
+ }
  if(p.id==='snorlaxmega'){
   const doubles=format==='doubles';
   const moves=doubles?['Body Slam','High Horsepower','Heavy Slam','Protect']:['Body Slam','High Horsepower','Darkest Lariat','Curse'];
