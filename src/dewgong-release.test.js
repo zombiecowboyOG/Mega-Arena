@@ -26,7 +26,7 @@ test('Mega Dewgong release matches the approved design',()=>{
   assert.deepEqual(validateTeam(Dex,dex,complementaryTeam(dex,catalog,p.id,6,()=>.3,format)),[]);
  }
  for(const back of [false,true])for(const shiny of [false,true]){
-  assert.equal(spriteURL(m.name,back,{shiny}),spriteURL(m.base,back,{shiny}));assert.ok(spriteNeedsMegaMark(m.name,back,{shiny}));
+  assert.equal(spriteURL(m.name,back,{shiny,fallback:true}),spriteURL(m.base,back,{shiny}));assert.ok(spriteNeedsMegaMark(m.name,back,{shiny,fallback:true}));
  }
 });
 test('Snow Warning on evolution permits Aurora Veil on the same turn',{timeout:15000},async()=>{

@@ -115,7 +115,7 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
-const bundledCustomMegas = new Set(['Butterfree','Raticate','Fearow','Arbok','Sandslash','Nidoking','Ninetales','Wigglytuff','Vileplume','Parasect','Venomoth','Dugtrio','Persian','Golduck','Tentacruel','Golem','Arcanine','Machamp','Nidoqueen','Poliwrath','Rapidash','Dodrio']);
+const bundledCustomMegas = new Set(['Butterfree','Raticate','Fearow','Arbok','Sandslash','Nidoking','Ninetales','Wigglytuff','Vileplume','Parasect','Venomoth','Dugtrio','Persian','Golduck','Tentacruel','Golem','Arcanine','Machamp','Nidoqueen','Poliwrath','Rapidash','Dodrio','Dewgong']);
 
 test('approved custom Megas resolve front sprites from both sides, with separate rear art for Butterfree',()=>{
  for(const base of bundledCustomMegas){
