@@ -61,6 +61,12 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='electrodemega'){
+  const moves=format==='doubles'?['Swift','Volt Switch','Eerie Impulse','Protect']:['Thunderbolt','Volt Switch','Signal Beam','Taunt'];
+  if(!install(moves,{nature:'Modest',evs:{spa:252,spe:252,spd:4}},'Mega Electrode fast special preset'))throw Error('Invalid Mega Electrode '+format+' preset');
+  s.ability='Static';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'special',review:changes};
+ }
  if(p.id==='kinglermega'){
   const moves=['Liquidation','Knock Off','High Horsepower',format==='doubles'?'Protect':'Swords Dance'];
   if(!install(moves,{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Mega Kingler Tough Claws attacker'))throw Error('Invalid Mega Kingler '+format+' preset');

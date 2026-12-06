@@ -13,6 +13,7 @@ rows.push(["Farfetch’d-Mega","Defiant","","Jolly","physical","Slash|Aerial Ace
 rows.push(["Dodrio-Mega","Early Bird","","Jolly","physical","Double-Edge|Drill Peck|Knock Off|Jump Kick"]);
 rows.push(["Dewgong-Mega","Thick Fat","","Calm","specialwall","Ice Beam|Surf|Aurora Veil|Encore"]);
 rows.push(['Kingler-Mega','Hyper Cutter','','Adamant','bulkyPhysical','Liquidation|Knock Off|High Horsepower|Swords Dance']);
+rows.push(['Electrode-Mega','Static','','Modest','special','Thunderbolt|Volt Switch|Signal Beam|Taunt']);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
