@@ -61,6 +61,14 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='omastarmega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Muddy Water','Ice Beam','Earth Power','Protect']:['Surf','Ice Beam','Earth Power','Shell Smash'];
+  const evs=doubles?{hp:252,spa:252,spd:4}:{spa:252,spe:252,spd:4};
+  if(!install(moves,{nature:doubles?'Modest':'Timid',evs},'Mega Omastar Filter attacker'))throw Error('Invalid Mega Omastar '+format+' preset');
+  s.ability='Shell Armor';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:doubles?'bulkySpecial':'special',review:changes};
+ }
  if(p.id==='flareonmega'){
   const doubles=format==='doubles';
   const moves=doubles?['Flare Blitz','Superpower','Heat Wave','Protect']:['Flare Blitz','Superpower','Trailblaze','Wish'];

@@ -28,6 +28,7 @@ rows.push(['Lapras-Mega','Water Absorb','','Modest','bulkySpecial','Surf|Freeze-
 rows.push(['Ditto-Mega','Imposter','','Bold','physicalwall','Transform']);
 rows.push(['Vaporeon-Mega','Water Absorb','','Modest','bulkySpecial','Scald|Ice Beam|Flip Turn|Wish']);
 rows.push(['Flareon-Mega','Flash Fire','','Jolly','physical','Flare Blitz|Superpower|Trailblaze|Wish']);
+rows.push(['Omastar-Mega','Shell Armor','','Timid','special','Surf|Ice Beam|Earth Power|Shell Smash']);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
