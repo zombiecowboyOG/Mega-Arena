@@ -1,0 +1,207 @@
+{
+  "focus": "electrodemega",
+  "format": "doubles",
+  "benchmark": "league-v2",
+  "method": "Compared with the archived launch control using the same teammates, opponents, seeds and Hard AI. Electroweb replaced Eerie Impulse.",
+  "megaAbility": "Galvanize",
+  "megaStats": {
+    "hp": 60,
+    "atk": 60,
+    "def": 80,
+    "spa": 120,
+    "spd": 90,
+    "spe": 180
+  },
+  "pairedOutcomes": {
+    "loss → loss": 61,
+    "win → win": 35,
+    "win → loss": 3,
+    "loss → win": 1
+  },
+  "results": [
+    {
+      "variant": "eerie-impulse",
+      "set": {
+        "species": "Electrode",
+        "item": "Electrodite",
+        "ability": "Static",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Swift",
+          "Volt Switch",
+          "Eerie Impulse",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 38,
+      "losses": 62,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 38,
+      "transformed": 96,
+      "rolePerformance": {
+        "samples": 96,
+        "totals": {
+          "activeTurns": 328,
+          "switchIns": 119,
+          "attackAttempts": 318,
+          "damagingActions": 291,
+          "directKOs": 80,
+          "setupKOs": 0,
+          "revengeKOs": 12,
+          "priorityKOs": 0,
+          "physicalTaken": 2695.7854406130273,
+          "specialTaken": 5140.996168582376,
+          "healing": 0,
+          "allyHealing": 22.98694695242044,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 14,
+          "foeStatuses": 0,
+          "protectionEvents": 68,
+          "pivotExits": 130,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 12393.623981183373,
+          "multiKOBattles": 20
+        },
+        "averages": {
+          "activeTurns": 3.4166666666666665,
+          "switchIns": 1.2395833333333333,
+          "attackAttempts": 3.3125,
+          "damagingActions": 3.03125,
+          "directKOs": 0.8333333333333334,
+          "setupKOs": 0,
+          "revengeKOs": 0.125,
+          "priorityKOs": 0,
+          "physicalTaken": 28.081098339719034,
+          "specialTaken": 53.552043422733085,
+          "healing": 0,
+          "allyHealing": 0.23944736408771292,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.14583333333333334,
+          "foeStatuses": 0,
+          "protectionEvents": 0.7083333333333334,
+          "pivotExits": 1.3541666666666667,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 129.10024980399348,
+          "multiKOBattles": 0.20833333333333334
+        },
+        "damagePerAttack": 38.97366031818671
+      }
+    },
+    {
+      "variant": "electroweb",
+      "set": {
+        "species": "Electrode",
+        "item": "Electrodite",
+        "ability": "Static",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Swift",
+          "Volt Switch",
+          "Electroweb",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 36,
+      "losses": 64,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 36,
+      "transformed": 96,
+      "rolePerformance": {
+        "samples": 96,
+        "totals": {
+          "activeTurns": 316,
+          "switchIns": 116,
+          "attackAttempts": 318,
+          "damagingActions": 287,
+          "directKOs": 66,
+          "setupKOs": 0,
+          "revengeKOs": 12,
+          "priorityKOs": 0,
+          "physicalTaken": 2862.452107279694,
+          "specialTaken": 5070.114942528736,
+          "healing": 0,
+          "allyHealing": 16.81410744624759,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 40,
+          "foeStatuses": 0,
+          "protectionEvents": 79,
+          "pivotExits": 127,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 11830.980135578318,
+          "multiKOBattles": 14
+        },
+        "averages": {
+          "activeTurns": 3.2916666666666665,
+          "switchIns": 1.2083333333333333,
+          "attackAttempts": 3.3125,
+          "damagingActions": 2.9895833333333335,
+          "directKOs": 0.6875,
+          "setupKOs": 0,
+          "revengeKOs": 0.125,
+          "priorityKOs": 0,
+          "physicalTaken": 29.817209450830145,
+          "specialTaken": 52.81369731800766,
+          "healing": 0,
+          "allyHealing": 0.17514695256507906,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.4166666666666667,
+          "foeStatuses": 0,
+          "protectionEvents": 0.8229166666666666,
+          "pivotExits": 1.3229166666666667,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 123.23937641227415,
+          "multiKOBattles": 0.14583333333333334
+        },
+        "damagePerAttack": 37.20434004898842
+      }
+    }
+  ]
+}
