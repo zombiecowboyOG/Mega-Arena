@@ -21,6 +21,7 @@ rows.push(['Hitmonlee-Mega','Reckless','','Jolly','physical','High Jump Kick|Kno
 rows.push(['Hitmonchan-Mega','Iron Fist','','Jolly','physical','Drain Punch|Mach Punch|Ice Punch|Thunder Punch']);
 rows.push(['Weezing-Mega','Levitate','','Modest','bulkySpecial','Sludge Bomb|Flamethrower|Will-O-Wisp|Pain Split']);
 rows.push(['Seaking-Mega','Lightning Rod','','Jolly','physical','Waterfall|Knock Off|Megahorn|Swords Dance']);
+rows.push(['Mr. Mime-Mega','Filter','','Timid','special','Psyshock|Dazzling Gleam|Shadow Ball|Recover']);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
