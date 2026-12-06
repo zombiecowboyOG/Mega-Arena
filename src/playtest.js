@@ -28,6 +28,7 @@ export function createMetrics(focus,dex,side='p1'){
   if(kind==='-damage'&&prior&&key?.startsWith(foeSide)&&action&&![c,...rest].some(v=>v.startsWith('[from]'))){const next=parseCondition(b);tracked.damage+=Math.max(0,prior.hp/prior.max-next.hp/next.max)*100;}
   if(kind==='faint'){if(focusActor)tracked.fainted=true;/* A spread attack may faint one target before damaging another. */}
   if((kind==='-ability'||kind==='-activate')&&focusActor&&tracked.transformed&&id(b.replace(/^ability:\s*/i,''))===ability)tracked.activations++;
+ if(kind==='-transform'&&focusActor&&tracked.transformed&&id(c.replace(/^\[from\] ability:\s*/i,''))===ability)tracked.activations++;
  }
  function event(line){
   const [,kind,a]=line.split('|'),ref=battleIdentity(a);const key=['switch','drag','replace'].includes(kind)&&ref?.position?ref.side+(ref.position==='b'?'b':''):findFieldSlot(active,a);

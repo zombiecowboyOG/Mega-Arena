@@ -6,6 +6,7 @@ import {parseCondition} from './protocol.js';
 export const roleFields=['activeTurns','switchIns','attackAttempts','damagingActions','directKOs','setupKOs','revengeKOs','priorityKOs','physicalTaken','specialTaken','healing','allyHealing','friendlyDamage','selfBoostStages','allyBoostStages','foeDebuffStages','foeStatuses','protectionEvents','pivotExits','hazardsSet','hazardsRemoved','hazardDamage','damage','multiKOBattles'];
 export const blankRole=()=>Object.fromEntries(roleFields.map(k=>[k,0]));
 const roles={
+ dittomega:['Facsimile copy attacker','Facsimile copy attacker'],
  laprasmega:['Ice Scales bulky special attacker / Body Press coverage','Ice Scales bulky special attacker / Icy Wind'],
  taurosmega:['Fast Rock Head physical attacker / recoil-free coverage','Fast Rock Head physical attacker / Intimidate before Mega Evolution'],
  jynxmega:['Fast special attacker / Lovely Kiss','Fast special attacker / priority protection and Fake Out'],

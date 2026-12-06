@@ -44,7 +44,10 @@ export function createFieldTracker(dex){
    Object.assign(x,parseCondition(b));changed.add(key);
    if(kind==='-sethp'){const other=findFieldSlot(state,c);if(other){Object.assign(state[other],parseCondition(d));changed.add(other);}}
   }else if(['detailschange','-formechange'].includes(kind)){x.species=speciesOf(b);changed.add(key);}
-  else if(kind==='-mega'){
+  else if(kind==='-transform'){
+   const target=findFieldSlot(state,b);
+   if(target){x.species=state[target].species;changed.add(key);}
+  }else if(kind==='-mega'){
    const item=dex.items.get(c),target=typeof item.megaStone==='string'?item.megaStone:item.megaStone?.[b]||Object.values(item.megaStone||{})[0];
    if(target){x.species=target;changed.add(key);}
   }else if(kind==='faint'){x.hp=0;x.status='fnt';changed.add(key);}

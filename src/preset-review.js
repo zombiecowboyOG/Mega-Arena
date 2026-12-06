@@ -61,6 +61,11 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='dittomega'){
+  s.moves=['Transform'];s.ability='Imposter';s.nature='Bold';s.evs={hp:252,def:252,spd:4};
+  s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'physicalwall',review:['Mega Ditto Facsimile copy set']};
+ }
  if(p.id==='laprasmega'){
   const moves=format==='doubles'?['Hydro Pump','Freeze-Dry','Icy Wind','Protect']:['Surf','Freeze-Dry','Thunderbolt','Body Press'];
   if(!install(moves,{nature:'Modest',evs:{hp:252,spa:252,def:4}},'Mega Lapras Ice Scales attacker'))throw Error('Invalid Mega Lapras '+format+' preset');

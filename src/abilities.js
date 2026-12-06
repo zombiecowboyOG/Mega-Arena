@@ -19,6 +19,30 @@ const descriptions={
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ facsimile:{
+  name:'Facsimile',num:-112,gen:9,
+  desc:'On entry or Mega Evolution, transforms into an opposing Pokémon with 20 extra base points in each non-HP stat.',
+  shortDesc:'Transforms into a foe with +20 to each non-HP base stat.',
+  flags:{failroleplay:1,noreceiver:1,noentrain:1,notrace:1,failskillswap:1},
+  onStart(pokemon){
+   // Mega Evolution has already restored Ditto's species. Drop the stale
+   // Transform state if it entered with Imposter before Mega Evolving.
+   if(pokemon.transformed&&pokemon.species.id==='dittomega'){
+    pokemon.transformed=false;
+    pokemon.moveSlots=pokemon.baseMoveSlots.slice();
+   }
+   const foes=pokemon.side.foe.active;
+   const opposite=foes[foes.length-1-pokemon.position];
+   const target=opposite?.hp?opposite:foes.find(foe=>foe?.hp);
+   if(!target||!pokemon.transformInto(target,this.dex.abilities.get('Facsimile')))return;
+   const baseStats=target.species.baseStats;
+   for(const stat of Object.keys(pokemon.storedStats)){
+    const raised={...baseStats,[stat]:baseStats[stat]+20};
+    pokemon.storedStats[stat]+=this.statModify(raised,target.set,stat)-this.statModify(baseStats,target.set,stat);
+   }
+   pokemon.updateSpeed();
+  },
+ },
  heavyweight:{name:'Heavyweight',num:-111,gen:9,desc:'Increases the power of punching moves by 50%.',shortDesc:'Punching moves have 1.5× power.',flags:{},onBasePowerPriority:23,onBasePower(basePower,pokemon,target,move){if(move.flags?.punch)return this.chainModify(1.5);}},
  bonemastery:{name:'Bone Mastery',num:-110,gen:9,desc:'Doubles the power of bone-based moves.',shortDesc:'Doubles the power of bone-based moves.',flags:{},onBasePower(basePower,pokemon,target,move){if(boneMoves.has(move.id))return this.chainModify(2);}},
  // Official Champions ability, added locally until the pinned Dex includes it.

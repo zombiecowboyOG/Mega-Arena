@@ -116,6 +116,11 @@ export function createBattleLog({dex,names={p1:'Player',p2:'Computer'},spectator
    }
    case 'swap':{if(prev&&/^[01]$/.test(b)){const target=side+(b==='1'?'b':'a');if(target!==position){[active[position],active[target]]=[active[target],active[position]];for(const k of [position,target])if(active[k])active[k].ident=k+': '+readable(active[k].ident);}}return who+' changed position!';}
    case 'move':return who+' used '+resolve('moves',b)+'!';
+   case '-transform':{
+    const target=active[b.slice(0,3)];
+    const form=target?.ident===b?target.species:displaySpecies(readable(b));
+    return who+' transformed into '+form+'!'+(origin.key==='facsimile'?' Facsimile enhanced its copied stats.':'');
+   }
    case '-damage':case '-heal':case '-sethp':{
     const next=parseCondition(b);const prior=prev?.ident===a?prev:null;
     const exactDelta=prior?Math.abs(next.hp/next.max-prior.hp/prior.max)*100:null;

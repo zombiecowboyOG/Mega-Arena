@@ -7,18 +7,19 @@ import {createIronCurlMetrics} from './iron-curl-metrics.js';
 const dex=Dex.mod('megaarena',makeMod(Dex));
 const mon=(species,item,ability,moves)=>({species,item,ability,moves,level:100,nature:'Serious'});
 const dummy=(moves=['Splash'],species='Avalugg',ability='Own Tempo')=>mon(species,'',ability,moves);
-async function scenario(base,moves,foe,exercise){
+async function scenario(base,moves,foe,exercise,{ability,bench}={}){
  const m=customMegas.find(x=>x.base===base),original=Dex.species.get(base);
  const own=mon(base,m.stone,original.abilities[0],moves);
  if(base==='Arbok')own.ability='Shed Skin';
+ if(ability)own.ability=ability;
  const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
  const protocol=[];
  async function request(s){for await(const chunk of s){for(const line of chunk.split('\n')){if(s===streams.p1&&!line.startsWith('|request|'))protocol.push(line);if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}}throw Error('No request');}
  async function choose(a,b){await Promise.all([streams.p1.write(a),streams.p2.write(b)]);return Promise.all([request(streams.p1),request(streams.p2)]);}
  try{
-  await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena',seed:[1,2,3,4]})+'\n>player p1 '+JSON.stringify({name:'Player',team:Teams.pack([own])})+'\n>player p2 '+JSON.stringify({name:'Computer',team:Teams.pack([foe])}));
+  await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena',seed:[1,2,3,4]})+'\n>player p1 '+JSON.stringify({name:'Player',team:Teams.pack(bench?[own,bench]:[own])})+'\n>player p2 '+JSON.stringify({name:'Computer',team:Teams.pack([foe])}));
   let [a,b]=await Promise.all([request(streams.p1),request(streams.p2)]);
-  if(a.teamPreview&&b.teamPreview)await choose('team 1','team 1');
+  if(a.teamPreview&&b.teamPreview)await choose(bench?'team 12':'team 1','team 1');
   const battle=stream.battle;
   await exercise({battle,choose,p:()=>battle.p1.active[0],q:()=>battle.p2.active[0],log:()=>battle.log.join('\n'),protocol});
  }finally{await streams.omniscient.writeEnd();}
@@ -145,4 +146,38 @@ test('Mega Hitmonchan Heavyweight boosts punching moves by 50%', {timeout:10000}
   assert.equal(p().ability,'heavyweight');
   assert.ok(q().hp<q().maxhp);
  });
+});
+
+test('Mega Ditto copies +20 base points per non-HP stat and keeps its own HP', {timeout:10000},async()=>{
+ const foe={...dummy(['Splash','Swords Dance'],'Garchomp','Rough Skin'),nature:'Jolly'};
+ await scenario('Ditto',['Transform'],foe,async({battle,choose,p,q,log})=>{
+  const hp=p().maxhp;
+  await choose('move 1 mega','move 1');
+  assert.equal(p().baseSpecies.id,'dittomega');
+  assert.equal(p().species.id,'garchomp');
+  assert.equal(p().baseAbility,'facsimile');
+  assert.equal(p().ability,'roughskin');
+  assert.equal(p().maxhp,hp);
+  assert.deepEqual(p().moveSlots.map(slot=>slot.id),['splash','swordsdance']);
+  for(const stat of Object.keys(q().storedStats)){
+   const expected=battle.statModify({...q().species.baseStats,[stat]:q().species.baseStats[stat]+20},q().set,stat);
+   assert.equal(p().storedStats[stat],expected,stat);
+  }
+  assert.match(log(),/\|-transform\|p1a: Ditto\|p2a: Garchomp\|\[from\] ability: Facsimile/);
+ });
+});
+
+test('Facsimile refreshes on re-entry and works after an Imposter start', {timeout:10000},async()=>{
+ const foe=dummy(['Splash'],'Garchomp','Rough Skin');
+ await scenario('Ditto',['Transform'],foe,async({choose,p,q})=>{
+  assert.equal(p().species.id,'garchomp','Imposter copied before Mega Evolution');
+  await choose('move 1 mega','move 1');
+  assert.equal(p().baseSpecies.id,'dittomega');
+  const copied={...p().storedStats};
+  assert.equal(copied.atk,q().storedStats.atk+40);
+  await choose('switch 2','move 1');
+  await choose('switch 2','move 1');
+  assert.equal(p().species.id,'garchomp');
+  assert.deepEqual(p().storedStats,copied,'re-entry does not stack the bonuses');
+ },{ability:'Imposter',bench:dummy()});
 });
