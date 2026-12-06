@@ -61,6 +61,12 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='taurosmega'){
+  const moves=['Double-Edge','Close Combat','Head Smash',format==='doubles'?'Protect':'Earthquake'];
+  if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Tauros Rock Head attacker'))throw Error('Invalid Mega Tauros '+format+' preset');
+  s.ability='Intimidate';
+  return {...p,set:s,role:'physical',review:changes};
+ }
  if(p.id==='jynxmega'){
   const doubles=format==='doubles';
   const moves=doubles?['Ice Beam','Psychic','Fake Out','Protect']:['Ice Beam','Psyshock','Focus Blast','Lovely Kiss'];
