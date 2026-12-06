@@ -9,7 +9,7 @@ const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),spriteId(m.
 const customBattleSpriteKeys = new Map([
  'butterfree', 'raticate', 'fearow', 'arbok', 'sandslash',
  'nidoking', 'ninetales', 'wigglytuff', 'vileplume', 'parasect',
- 'venomoth', 'dugtrio', 'persian', 'golduck', 'tentacruel', 'golem', 'arcanine', 'machamp', 'nidoqueen', 'poliwrath',
+ 'venomoth', 'dugtrio', 'persian', 'golduck', 'tentacruel', 'golem', 'arcanine', 'machamp', 'nidoqueen', 'poliwrath', 'rapidash', 'dodrio',
 ].map(key => [key + 'mega', key + '-mega']));
 // Showdown sprite IDs omit punctuation in species names, but keep the
 // separator between a base species and a genuine alternate form.
