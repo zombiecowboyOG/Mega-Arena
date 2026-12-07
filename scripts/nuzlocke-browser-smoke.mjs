@@ -232,7 +232,25 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')).run.status),'failed');
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'frontier');
-  assert.deepEqual(errors,[]);console.log('Browser regional draft, practice isolation, full save restore, collection claims and Frontier factory passed:',format);
+  // Advance a test-only rental fixture to each boss threshold. Preview,
+  // actual battle and replay must identify the same fixed named opponent.
+  for(const [wins,name,rank] of [[6,'Noland','Silver'],[13,'Thorton','Gold']]){
+   await page.evaluate(({wins,rental})=>{const p=JSON.parse(localStorage.getItem('mega.frontier.v1'));p.run={...rental,wins,status:'ready'};if(wins===13)p.records['factory:'+rental.format]={best:7,silver:{date:new Date().toISOString(),team:rental.team.map(s=>s.species.toLowerCase().replace(/[^a-z0-9]/g,'')),mega:rental.mega}};localStorage.setItem('mega.frontier.v1',JSON.stringify(p));},{wins,rental});
+   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+   assert.ok((await page.locator('#frontier-status').textContent()).includes(name));
+   await page.locator('#frontier-next').click();
+   assert.ok((await page.locator('#p2health').textContent()).includes(name));
+   assert.ok((await page.locator('#p2health').textContent()).includes(rank));
+   await page.locator('#start').click();
+   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+   assert.ok((await page.locator('#matchup').textContent()).includes(name));
+   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0]);
+   assert.equal(saved.mode,'frontier');assert.equal(saved.p2,name);
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')).run.status),'failed');
+   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  }
+  assert.deepEqual(errors,[]);console.log('Browser regional draft, practice isolation, full save restore, collection claims, Frontier factory and Brain encounters passed:',format);
   await context.close();
  }
 }finally{await browser.close();await new Promise(r=>server.close(r));}
