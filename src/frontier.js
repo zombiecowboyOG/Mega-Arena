@@ -20,23 +20,24 @@ export const frontierSize=f=>f==='doubles'?4:3;
 export const SILVER_WINS=7,GOLD_WINS=14;
 export const DOME_ROUNDS=4,DOME_SILVER_WINS=8,DOME_GOLD_WINS=16;
 export const frontierThresholds=facility=>facility==='dome'?{silver:DOME_SILVER_WINS,gold:DOME_GOLD_WINS}:{silver:SILVER_WINS,gold:GOLD_WINS};
-// Arena adaptations: each Brain has a unique, released Mega ace, distinct
-// from all regional trainer ace species, including alternate Champion parties.
+// Each Brain has a unique assigned ace, distinct from all regional trainer
+// ace species. Pending Mega aces battle in base form until their approved
+// Mega appears in the released catalog.
 export const frontierBrains=Object.freeze([
  {key:'frontier-anabel',name:'Anabel',role:'Salon Maiden',facility:'tower',rank:'silver',battle:SILVER_WINS,ace:'Snorlax',preferredMega:'snorlaxmega',party:['Alakazam','Entei','Snorlax'],doublesExtra:'Amoonguss'},
- {key:'frontier-palmer',name:'Palmer',role:'Tower Tycoon',facility:'tower',rank:'gold',battle:GOLD_WINS,ace:'Tyranitar',preferredMega:'tyranitarmega',party:['Cresselia','Excadrill','Tyranitar'],doublesExtra:'Rotom-Wash'},
+ {key:'frontier-palmer',name:'Palmer',role:'Tower Tycoon',facility:'tower',rank:'gold',battle:GOLD_WINS,ace:'Rhyperior',preferredMega:'rhyperiormega',pendingMega:true,party:['Cresselia','Excadrill','Rhyperior'],doublesExtra:'Rotom-Wash'},
  {key:'frontier-noland',name:'Noland',role:'Factory Head',facility:'factory',rank:'silver',battle:SILVER_WINS,ace:'Articuno',preferredMega:'articunomega',party:['Infernape','Swampert','Articuno'],doublesExtra:'Hitmontop'},
- {key:'frontier-thorton',name:'Thorton',role:'Factory Head',facility:'factory',rank:'gold',battle:GOLD_WINS,ace:'Aggron',preferredMega:'aggronmega',party:['Rotom-Wash','Hydreigon','Aggron'],doublesExtra:'Togekiss'},
+ {key:'frontier-thorton',name:'Thorton',role:'Factory Head',facility:'factory',rank:'gold',battle:GOLD_WINS,ace:'Magnezone',preferredMega:'magnezonemega',pendingMega:true,party:['Rotom-Wash','Hydreigon','Magnezone'],doublesExtra:'Togekiss'},
  {key:'frontier-tucker',name:'Tucker',role:'Dome Ace',facility:'dome',rank:'silver',battle:DOME_SILVER_WINS,ace:'Swampert',preferredMega:'swampertmega',party:['Charizard','Salamence','Swampert'],doublesExtra:'Pelipper'},
  {key:'frontier-tucker',name:'Tucker',role:'Dome Ace',facility:'dome',rank:'gold',battle:DOME_GOLD_WINS,ace:'Swampert',preferredMega:'swampertmega',party:['Latias','Metagross','Swampert'],doublesExtra:'Pelipper'},
- {key:'frontier-lucy',name:'Lucy',role:'Pike Queen',facility:'pike',rank:'silver',battle:SILVER_WINS,ace:'Arbok',preferredMega:'arbokmega',party:['Seviper','Milotic','Arbok'],doublesExtra:'Shuckle'},
- {key:'frontier-lucy',name:'Lucy',role:'Pike Queen',facility:'pike',rank:'gold',battle:GOLD_WINS,ace:'Arbok',preferredMega:'arbokmega',party:['Steelix','Gyarados','Arbok'],doublesExtra:'Seviper'},
- {key:'frontier-brandon',name:'Brandon',role:'Pyramid King',facility:'pyramid',rank:'silver',battle:SILVER_WINS,ace:'Aerodactyl',preferredMega:'aerodactylmega',party:['Regirock','Regice','Aerodactyl'],doublesExtra:'Registeel'},
- {key:'frontier-brandon',name:'Brandon',role:'Pyramid King',facility:'pyramid',rank:'gold',battle:GOLD_WINS,ace:'Aerodactyl',preferredMega:'aerodactylmega',party:['Registeel','Regigigas','Aerodactyl'],doublesExtra:'Regirock'},
+ {key:'frontier-lucy',name:'Lucy',role:'Pike Queen',facility:'pike',rank:'silver',battle:SILVER_WINS,ace:'Seviper',preferredMega:'sevipermega',pendingMega:true,party:['Arbok','Milotic','Seviper'],doublesExtra:'Shuckle'},
+ {key:'frontier-lucy',name:'Lucy',role:'Pike Queen',facility:'pike',rank:'gold',battle:GOLD_WINS,ace:'Seviper',preferredMega:'sevipermega',pendingMega:true,party:['Steelix','Gyarados','Seviper'],doublesExtra:'Arbok'},
+ {key:'frontier-brandon',name:'Brandon',role:'Pyramid King',facility:'pyramid',rank:'silver',battle:SILVER_WINS,ace:'Regirock',preferredMega:'regirockmega',pendingMega:true,party:['Registeel','Regice','Regirock'],doublesExtra:'Aerodactyl'},
+ {key:'frontier-brandon',name:'Brandon',role:'Pyramid King',facility:'pyramid',rank:'gold',battle:GOLD_WINS,ace:'Regirock',preferredMega:'regirockmega',pendingMega:true,party:['Registeel','Regigigas','Regirock'],doublesExtra:'Regice'},
  {key:'frontier-greta',name:'Greta',role:'Arena Tycoon',facility:'arena',rank:'silver',battle:SILVER_WINS,ace:'Heracross',preferredMega:'heracrossmega',party:['Umbreon','Shedinja','Heracross'],doublesExtra:'Breloom'},
  {key:'frontier-greta',name:'Greta',role:'Arena Tycoon',facility:'arena',rank:'gold',battle:GOLD_WINS,ace:'Heracross',preferredMega:'heracrossmega',party:['Umbreon','Gengar','Heracross'],doublesExtra:'Breloom'},
- {key:'frontier-spenser',name:'Spenser',role:'Palace Maven',facility:'palace',rank:'silver',battle:SILVER_WINS,ace:'Sceptile',preferredMega:'sceptilemega',party:['Crobat','Lapras','Sceptile'],doublesExtra:'Slaking'},
- {key:'frontier-spenser',name:'Spenser',role:'Palace Maven',facility:'palace',rank:'gold',battle:GOLD_WINS,ace:'Sceptile',preferredMega:'sceptilemega',party:['Arcanine','Suicune','Sceptile'],doublesExtra:'Slaking'}
+ {key:'frontier-spenser',name:'Spenser',role:'Palace Maven',facility:'palace',rank:'silver',battle:SILVER_WINS,ace:'Suicune',preferredMega:'suicunemega',pendingMega:true,party:['Crobat','Lapras','Suicune'],doublesExtra:'Slaking'},
+ {key:'frontier-spenser',name:'Spenser',role:'Palace Maven',facility:'palace',rank:'gold',battle:GOLD_WINS,ace:'Suicune',preferredMega:'suicunemega',pendingMega:true,party:['Arcanine','Sceptile','Suicune'],doublesExtra:'Slaking'}
 ]);
 export function frontierBrain(run){
  const brain=frontierBrains.find(b=>b.facility===run?.facility&&b.battle===run.wins+1);
@@ -163,8 +164,11 @@ export function frontierOpponentName(run){
 export function frontierOpponentTeam(Dex,dex,catalog,run,rng=Math.random){
  const brain=frontierBrain(run);
  if(!brain)return randomTeam(catalog,frontierSize(run.format),run.facility==='dome'?domeRng((run.domeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='pike'?domeRng((run.pikeSeed^Math.imul(run.wins+1,0x85ebca6b)^Math.imul((run.pikeDoor??0)+1,0x9e3779b9))>>>0):run.facility==='pyramid'?domeRng((run.pyramidSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):rng,null,{rarityWeighted:true});
- if(trainerAceMega(brain,catalog)==='none')throw Error(brain.name+"'s assigned Mega is unavailable.");
- return normalizeTeam(dex,makeTrainerTeam(Dex,dex,catalog,brain),run.format);
+ const missing=trainerAceMega(brain,catalog)==='none';
+ if(missing&&!brain.pendingMega)throw Error(brain.name+"'s assigned Mega is unavailable.");
+ // Only a specifically reserved, unreleased Brain ace may use zero Mega slots.
+ // The assigned Mega is selected automatically as soon as its build is released.
+ return normalizeTeam(dex,makeTrainerTeam(Dex,dex,catalog,brain),run.format,missing&&brain.pendingMega);
 }
 export const frontierFacility=k=>facilities.find(f=>f.id===k);
 export const frontierRecordKey=(facility,format)=>facility+':'+format;
@@ -218,9 +222,10 @@ export function loadFrontier(raw){
   return p;
  }}catch{}return freshFrontier();
 }
-function normalizeTeam(dex,team,format){
+function normalizeTeam(dex,team,format,allowNoMega=false){
  if(!validTeam(team,format))throw Error('Choose exactly '+frontierSize(format)+' distinct Pokémon.');
- if(team.filter(s=>occupiesMegaSlot(dex,s)).length!==1)throw Error('Frontier teams require exactly one Mega or Primal slot.');
+ const megaCount=team.filter(s=>occupiesMegaSlot(dex,s)).length;
+ if(megaCount!==1&&!(allowNoMega&&megaCount===0))throw Error('Frontier teams require exactly one Mega or Primal slot.');
  return clone(team).map(s=>({...s,level:100}));
 }
 const runID=()=>globalThis.crypto?.randomUUID?.()||'frontier-'+Date.now()+'-'+Math.random().toString(36).slice(2);
