@@ -65,33 +65,6 @@ function checkPNG(file){
  assert.ok(opaque>0&&transparent>0,file+' must be a visible transparent battle sprite');
  return data;
 }
-test('Mega Raticate uses the bundled front sprite from both sides',()=>{
- assert.equal(spriteURL('Raticate-Mega, L100'),'./sprites/raticate-mega.png');
- assert.equal(spriteURL('raticatemega',true),'./sprites/raticate-mega.png');
- assert.equal(spriteURL('Raticate-Mega',false,{shiny:true}),'./sprites/raticate-mega-shiny.png');
- assert.equal(spriteURL('Raticate-Mega',true,{shiny:true}),'./sprites/raticate-mega-shiny.png');
- assert.match(spriteURL('Raticate'),/gen5\/raticate\.png$/);
- assert.match(spriteURL('Raticate-Mega',true,{fallback:true}),/gen5-back\/raticate\.png$/);
- assert.equal(spriteNeedsMegaMark('Raticate-Mega',true,{fallback:true}),true);
-});
-
-test('Mega Fearow uses the bundled front sprite from both sides',()=>{
- assert.equal(spriteURL('Fearow-Mega, L100'),'./sprites/fearow-mega.png');
- assert.equal(spriteURL('fearowmega',true),'./sprites/fearow-mega.png');
- assert.equal(spriteURL('Fearow-Mega',false,{shiny:true}),'./sprites/fearow-mega-shiny.png');
- assert.equal(spriteURL('Fearow-Mega',true,{shiny:true}),'./sprites/fearow-mega-shiny.png');
- assert.equal(spriteNeedsMegaMark('Fearow-Mega',true,{shiny:true}),false);
- assert.match(spriteURL('Fearow'),/gen5\/fearow\.png$/);
- assert.match(spriteURL('Fearow-Mega',true,{fallback:true}),/gen5-back\/fearow\.png$/);
- assert.equal(spriteNeedsMegaMark('Fearow-Mega',true,{fallback:true}),true);
-});
-
-test('Mega Arbok uses the bundled front sprite from both sides',()=>{
- assert.equal(spriteURL('Arbok-Mega, L100'),'./sprites/arbok-mega.png');
- assert.equal(spriteURL('arbokmega',true),'./sprites/arbok-mega.png');
- assert.equal(spriteURL('Arbok-Mega',true,{fallback:true}),spriteURL('Arbok',true));
-});
-
 test('every released Z-A Mega resolves to a valid local front and rear PNG',()=>{
  assert.equal(zaSprites.length,44);
  for(const {key} of zaSprites){
@@ -115,35 +88,27 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
-const bundledCustomMegas = new Set(['Butterfree','Raticate','Fearow','Arbok','Sandslash','Nidoking','Ninetales','Wigglytuff','Vileplume','Parasect','Venomoth','Dugtrio','Persian','Golduck','Tentacruel','Golem','Arcanine','Machamp','Nidoqueen','Poliwrath','Rapidash','Dodrio','Dewgong']);
-
-test('approved custom Megas resolve front sprites from both sides, with separate rear art for Butterfree',()=>{
- for(const base of bundledCustomMegas){
-  const key=base.toLowerCase()+'-mega';
-  for(const back of [false,true]){
-   const facing=key+(back&&base==='Butterfree'?'-back':'');
-   for(const shiny of [false,true]){
-    const file=facing+(shiny?'-shiny':'');
-    assert.equal(spriteURL(base+'-Mega',back,{shiny}),'./sprites/'+file+'.png');
-    assert.equal(spriteNeedsMegaMark(base+'-Mega',back,{shiny}),false);
-    assert.equal(spriteURL(base+'-Mega',back,{shiny,fallback:true}),spriteURL(base,back,{shiny}));
+test('custom Megas use marked base sprites in both palettes and views, with dedicated Butterfree art',()=>{
+ for(const mega of customMegas){
+  const dedicated=mega.base==='Butterfree';
+  const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
+  for(const back of [false,true])for(const shiny of [false,true]){
+   const options={shiny};
+   const base=spriteURL(mega.base,back,options);
+   const file='butterfree-mega'+(back?'-back':'')+(shiny?'-shiny':'');
+   for(const form of forms){
+    assert.equal(spriteURL(form,back,options),dedicated?'./sprites/'+file+'.png':base,form);
+    assert.equal(spriteNeedsMegaMark(form,back,options),!dedicated,form);
+   }
+   assert.equal(spriteNeedsMegaMark(mega.base,back,options),false,mega.base);
+   if(dedicated){
     checkPNG(file);
+    assert.equal(spriteURL(mega.name,back,{shiny,fallback:true}),base);
+    assert.equal(spriteNeedsMegaMark(mega.name,back,{shiny,fallback:true}),true);
    }
   }
  }
-});
-
-test('Mega fallback mark distinguishes custom Mega forms from base forms and dedicated sprites',()=>{
- for(const mega of customMegas){
-  for(const back of [false,true]){
-   assert.equal(spriteNeedsMegaMark(mega.name,back),!bundledCustomMegas.has(mega.base),mega.name);
-   assert.equal(spriteNeedsMegaMark(mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),back),!bundledCustomMegas.has(mega.base),mega.name+' normalized');
-   assert.equal(spriteNeedsMegaMark(mega.base,back),false,mega.base);
-   if(!bundledCustomMegas.has(mega.base))assert.equal(spriteURL(mega.name,back),spriteURL(mega.base,back));
-  }
- }
  for(const species of ['Charizard-Mega-X','Beedrill-Mega','Raichu-Mega-X','Venusaur-Mega','Groudon-Primal'])assert.equal(spriteNeedsMegaMark(species),false,species);
- assert.equal(spriteNeedsMegaMark('Butterfree-Mega',false,{fallback:true}),true);
 });
 
 test('punctuation in species names does not break normal or shiny sprite paths',()=>{
