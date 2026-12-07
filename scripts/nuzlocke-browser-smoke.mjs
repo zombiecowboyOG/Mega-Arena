@@ -90,6 +90,8 @@ try{
   const recorded=await page.evaluate(()=>localStorage.getItem('mega.stats.v1'));
   assert.ok(Object.values(JSON.parse(recorded).rows).some(row=>row.mode==='challenge'&&row.forfeits===1));
   // A normal Battle-tab match is practice, even if the player forfeits.
+  // Starting a battle intentionally collapses the settings panel; reopen it as a player would.
+  if(!await page.locator('#match-settings').evaluate(el=>el.open))await page.locator('#match-settings > summary').click();
   await page.selectOption('#battle-mode','human');await page.selectOption('#battle-format',format);await page.selectOption('#side1-source','random');await page.selectOption('#side2-source','random');
   await page.locator('#start').click();await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
   await page.locator('#stop').click();assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
@@ -97,8 +99,14 @@ try{
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
   // Download an actual complete save, reject a malformed file, restore after a deliberate stats change.
   await page.locator('[data-tab="teams"]').click();await page.locator('#full-backup summary').click();
-  const downloaded=page.waitForEvent('download');await page.locator('#full-backup-export').click();
-  const backupFile=await downloaded,backupBytes=await readFile(await backupFile.path()),backup=JSON.parse(backupBytes);
+  console.log('Regional statistics and practice isolation verified:',format);
+  const downloaded=page.waitForEvent('download',{timeout:15000});
+  // Attach a rejection handler immediately, including when the export button reports a validation error.
+  const downloadResult=downloaded.catch(e=>e);
+  await page.locator('#full-backup-export').click();
+  const backupFile=await downloadResult;
+  if(backupFile instanceof Error)throw Error('Full save export failed: '+await page.locator('#full-backup-status').textContent()+'; '+backupFile.message);
+  const backupBytes=await readFile(await backupFile.path()),backup=JSON.parse(backupBytes);
   assert.equal(backup.format,'mega-arena-save');assert.equal(backup.data.nuzlocke.run.id,locked.id);assert.deepEqual(backup.data.stats,JSON.parse(recorded));
   await page.locator('#full-backup-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});
   await page.waitForFunction(()=>document.getElementById('full-backup-status').textContent.includes('Invalid backup'));
@@ -106,7 +114,9 @@ try{
   await page.evaluate(()=>localStorage.setItem('mega.stats.v1',JSON.stringify({version:1,rows:{}})));
   await page.locator('#full-backup-file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:backupBytes});
   await page.locator('#full-backup-review').waitFor({state:'visible'});
-  page.once('dialog',d=>d.accept());await page.locator('#full-backup-restore').click();
+  page.once('dialog',d=>d.accept());
+  await Promise.all([page.waitForEvent('framenavigated',{predicate:frame=>frame===page.mainFrame(),timeout:15000}),page.locator('#full-backup-restore').click()]);
+  await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows&&Object.keys(JSON.parse(localStorage.getItem('mega.stats.v1')).rows).length>0);
   await page.locator('[data-tab="nuzlocke"]').click();
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run),backup.data.nuzlocke.run);
