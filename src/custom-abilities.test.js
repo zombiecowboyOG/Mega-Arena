@@ -181,3 +181,22 @@ test('Facsimile refreshes on re-entry and works after an Imposter start', {timeo
   assert.deepEqual(p().storedStats,copied,'re-entry does not stack the bonuses');
  },{ability:'Imposter',bench:dummy()});
 });
+
+test('Premonition halves one damaging hit, ignores status and immunity, and resets on switch-in',{timeout:10000},async()=>{
+ const foe=dummy(['Splash','Earthquake','Night Shade'],'Dusknoir','Pressure');
+ await scenario('Xatu',['Splash'],foe,async({choose,p,log})=>{
+  const fullHP=p().hp;
+  await choose('move 1 mega','move 1');
+  await choose('move 1','move 2');
+  assert.equal(p().hp,fullHP);
+  assert.doesNotMatch(log(),/\|-activate\|p1a: Xatu\|ability: Premonition/);
+  await choose('move 1','move 3');
+  assert.equal(p().hp,fullHP-50);
+  await choose('move 1','move 3');
+  assert.equal(p().hp,fullHP-150);
+  await choose('switch 2','move 1');
+  await choose('switch 2','move 3');
+  assert.equal(p().hp,fullHP-200);
+  assert.equal([...log().matchAll(/\|-activate\|p1a: Xatu\|ability: Premonition/g)].length,2);
+ },{ability:'Magic Bounce',bench:dummy()});
+});

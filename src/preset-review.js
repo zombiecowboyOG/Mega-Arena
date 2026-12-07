@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='xatumega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Psychic','Heat Wave','Tailwind','Protect']:['Psychic','Heat Wave','U-turn','Roost'];
+  if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Mega Xatu Premonition attacker'))throw Error('Invalid Mega Xatu '+format+' preset');
+  s.ability='Magic Bounce';s.ivs={hp:31,atk:doubles?0:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'special',review:changes};
+ }
  if(p.id==='lanturnmega'){
   const moves=format==='doubles'?['Muddy Water','Electroweb','Volt Switch','Protect']:['Scald','Thunderbolt','Ice Beam','Volt Switch'];
   if(!install(moves,{nature:'Modest',evs:{hp:252,spa:252,def:4}},'Mega Lanturn Regenerator pivot'))throw Error('Invalid Mega Lanturn '+format+' preset');

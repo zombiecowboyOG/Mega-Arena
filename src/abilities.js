@@ -19,6 +19,18 @@ const descriptions={
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ premonition:{
+  name:'Premonition',num:-113,gen:9,
+  desc:'Halves damage from the first damaging hit after entering battle or Mega Evolving, regardless of HP.',
+  shortDesc:'Halves the first damaging hit each time it enters battle.',
+  flags:{breakable:1},
+  onDamage(damage,target,source,effect){
+   if(this.effectState.used||damage<=0||!source||source===target||effect.effectType!=='Move'||effect.category==='Status')return;
+   this.effectState.used=true;
+   this.add('-activate',target,'ability: Premonition');
+   return this.modify(damage,0.5);
+  },
+ },
  facsimile:{
   name:'Facsimile',num:-112,gen:9,
   desc:'On entry or Mega Evolution, transforms into an opposing Pokémon with 20 extra base points in each non-HP stat.',
