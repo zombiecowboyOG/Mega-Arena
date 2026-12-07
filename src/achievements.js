@@ -45,7 +45,7 @@ export function achievements(progress,stats,shinies,feats=emptyFeats(),frontier=
  for(const [target,name] of [[5,'Mega Specialist'],[10,'Mega Connoisseur']])add('megas-'+target,'League',name,'Complete leagues with '+target+' distinct Mega or Primal forms.',p.megas,target);
  for(const [target,name] of [[10,'Crest Collector'],[25,'Crest Master']])add('crests-'+target,'League',name,'Earn '+target+' distinct Mega, region and format crests.',p.crests,target);
  add('hard-clear','League','Elite Challenger','Complete a regional Nuzlocke on Hard difficulty.',p.hard,1);
- add('master-clear','League','Flawless Champion','Earn a Master Ball crest: clear a Hard league without any Pokémon fainting.',p.master,1);
+ add('master-clear','League','Nuzlocke Champion','Earn a Master Ball crest: clear a Hard league with permanent fainting enabled (previously earned Master Balls also count).',p.master,1);
  add('dual-format','League','Double Champion','Clear the same region in both Singles and Doubles.',p.bothFormats,1);
  add('all-regions','League','World Champion','Clear every region in at least one format.',p.completedRegions,regions.length);
  for(const r of regions)for(const f of formats){
