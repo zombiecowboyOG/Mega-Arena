@@ -1,3 +1,4 @@
+import {applyCarriedStatuses,captureCarriedStatuses,carriedStatusLabel} from './carried-status.js';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {customMegas,makeMod,id,releasedMegas,checkReleaseSet,canonicalForm} from './roster.js';
 import {trainers,getTrainer,trainerMegaOptions,trainerAceMega,makeTrainerTeam} from './trainers.js';
@@ -745,7 +746,7 @@ function renderChallenge(){
  $('challenge-battle').hidden=!session?.challenge&&!(r&&['ready','complete','failed'].includes(r.status)&&r.team);
  $('challenge-battle-label').textContent=r?.team?(region?.name+' '+mode+' challenge · '+r.stage+'/'+routeKeys.length+' defeated'+(r.status==='battle'?' · '+(getTrainer(nextTrainer(r))?.name||''):'')+(r.status==='complete'?' · Crest earned':r.status==='failed'?' · Run ended':'')):'';
  const complete=r?.status==='complete'?'League cleared! '+crestName(region,format)+' · '+ballNames[potentialBall(r)]+' awarded to '+displaySpecies(catalog.find(p=>p.id===r.mega)?.label||r.mega||'')+'.':'';
- $('challenge-status').textContent=(r?({draft:mode+' draft in progress.',ready:(r.permanentFainting?'Surviving team healed. Next opponent: ':'Team healed. Next opponent: ')+(getTrainer(nextTrainer(r))?.name||''),battle:'Challenge battle in progress.',failed:r.reason||'Challenge ended.',complete}[r.status]||''):'Choose a region and start a new draft.')+(challengeStorageError?' Browser storage is unavailable; progress may be lost when you close the page.':'');
+ $('challenge-status').textContent=(r?({draft:mode+' draft in progress.',ready:(r.permanentFainting?'Survivors restored to full HP; status carries over. Next opponent: ':'Team healed. Next opponent: ')+(getTrainer(nextTrainer(r))?.name||''),battle:'Challenge battle in progress.',failed:r.reason||'Challenge ended.',complete}[r.status]||''):'Choose a region and start a new draft.')+(challengeStorageError?' Browser storage is unavailable; progress may be lost when you close the page.':'');
  if(paused)$('challenge-status').textContent='Challenge paused until every opponent has a Mega ace. Your saved progress is retained.';
  renderFaintStatus();
  const badges=$('challenge-badges');badges.replaceChildren();
@@ -777,7 +778,7 @@ function renderChallenge(){
  if(r?.team){
   $('challenge-heading').textContent=region.name+' '+mode+' · '+r.stage+' / '+routeKeys.length+' victories';$('challenge-progress').max=routeKeys.length;$('challenge-progress').value=r.stage;const upcoming=$('challenge-upcoming');upcoming.replaceChildren();if(r.status==='ready'){const t=getTrainer(nextTrainer(r));const portrait=element('img');portrait.className='upcoming-trainer-sprite';const asset=setTrainerPortrait(portrait,t);const info=element('div');info.append(element('small','NEXT OPPONENT'),element('strong',t?.name||'Next trainer'));if(asset?.artist)info.append(element('small','Sprite: '+asset.artist));upcoming.append(portrait,info);upcoming.className='upcoming trainer-upcoming'}else upcoming.className='';
   const party=$('challenge-team');party.replaceChildren();
-  for(const [i,set] of r.team.entries()){const mega=catalog.find(p=>p.id===r.mega&&id(p.set.species)===id(set.species));const mon=refButton('species',mega?.label||set.species,displaySpecies(mega?.label||set.species)+(r.permanentFainting&&r.faintedSlots?.includes(i)?' · Fainted':''));
+  for(const [i,set] of r.team.entries()){const mega=catalog.find(p=>p.id===r.mega&&id(p.set.species)===id(set.species));const mon=refButton('species',mega?.label||set.species,displaySpecies(mega?.label||set.species)+(r.permanentFainting&&r.faintedSlots?.includes(i)?' · Fainted':r.permanentFainting&&r.conditions?.[i]?' · '+carriedStatusLabel(r.conditions[i]):''));
   if(r.permanentFainting&&r.faintedSlots?.includes(i))mon.classList.add('party-fainted');party.append(mon);}
   const route=$('challenge-route');route.replaceChildren();
   for(const [i,key] of routeKeys.entries()){
@@ -1133,7 +1134,7 @@ function renderPikeRooms(){
 function renderPyramid(){
  const run=frontierProgress.run,box=$('pyramid-explore');box.replaceChildren();box.hidden=run?.facility!=='pyramid'||$('frontier-facility').value!=='pyramid';if(box.hidden)return;
  const q=run.pyramid,tiles=pyramidFloor(run),neighbors=pyramidNeighbors(run);
- box.append(element('h3','Floor '+Math.min(14,run.wins+1)+' of 14'),element('p',q.notice),element('p','Healing supplies: '+q.supplies+' / 4 · HP carries over; fainted Pokémon require a healing supply to revive.'));
+ box.append(element('h3','Floor '+Math.min(14,run.wins+1)+' of 14'),element('p',q.notice),element('p','Healing supplies: '+q.supplies+' / 4 · HP and status carry over; supplies heal HP and cure status.'));
  const grid=element('div');grid.className='pyramid-grid';
  const names={start:'Entrance',exit:'Stairs',clear:'Passage',cache:'Supply cache',trap:'Trap'};
  for(let i=0;i<tiles.length;i++){
@@ -1143,7 +1144,7 @@ function renderPyramid(){
  box.append(grid);
  const health=element('div');health.className='pyramid-health';
  for(const [i,set] of run.team.entries()){
-  const row=element('div');row.className='frontier-record';row.append(element('strong',displaySpecies(set.species)),element('small',q.hp[i]===0?'Fainted':q.hp[i]+'% HP'),button(q.hp[i]===0?'Revive to 50%':'Heal +50%',()=>{try{if(session)throw Error('Finish the current battle.');saveFrontier(usePyramidSupply(frontierProgress,i));}catch(e){$('frontier-status').textContent=e.message;}},!!session||!['explore','ready'].includes(run.status)||!q.supplies||q.hp[i]>=100));health.append(row);
+  const row=element('div');row.className='frontier-record';row.append(element('strong',displaySpecies(set.species)),element('small',q.hp[i]===0?'Fainted':q.hp[i]+'% HP'+(q.conditions?.[i]?' · '+carriedStatusLabel(q.conditions[i]):'')),button(q.hp[i]===0?'Revive to 50%':q.hp[i]===100?'Cure status':'Heal +50%',()=>{try{if(session)throw Error('Finish the current battle.');saveFrontier(usePyramidSupply(frontierProgress,i));}catch(e){$('frontier-status').textContent=e.message;}},!!session||!['explore','ready'].includes(run.status)||!q.supplies||q.hp[i]>=100&&!q.conditions?.[i]));health.append(row);
  }
  box.append(health);
 }
@@ -1164,12 +1165,12 @@ function renderCastle(){
  const run=frontierProgress.run,box=$('castle-services');box.replaceChildren();
  box.hidden=run?.facility!=='castle'||$('frontier-facility').value!=='castle';if(box.hidden)return;
  const q=run.castle,available=!session&&run.status==='ready';
- box.append(element('h3','Castle services'),element('strong',q.cp+' CP available'),element('p',(q.lastEarned?'Last victory: +'+q.lastEarned+' CP. ':'')+'HP carries over. PP, status and held items reset between battles.'));
+ box.append(element('h3','Castle services'),element('strong',q.cp+' CP available'),element('p',(q.lastEarned?'Last victory: +'+q.lastEarned+' CP. ':'')+'HP and status carry over. Healing cures status. PP and held items reset between battles.'));
  const purchase=(service,index)=>{try{if(session)throw Error('Finish the current battle.');saveFrontier(castlePurchase(frontierProgress,service,index));}catch(e){$('frontier-status').textContent=e.message;}};
  const health=element('div');health.className='pyramid-health';
  for(const [i,set] of run.team.entries()){
   const hp=q.hp[i],service=hp===0?'revive':'heal',row=element('div');row.className='frontier-record';
-  row.append(element('strong',displaySpecies(set.species)),element('small',hp===0?'Fainted':hp+'% HP'),button(hp===0?'Revive to 50% · 10 CP':'Heal +50% · 5 CP',()=>purchase(service,i),!available||hp===100||q.cp<CASTLE_COSTS[service]));health.append(row);
+  row.append(element('strong',displaySpecies(set.species)),element('small',hp===0?'Fainted':hp+'% HP'+(q.conditions?.[i]?' · '+carriedStatusLabel(q.conditions[i]):'')),button(hp===0?'Revive to 50% · 10 CP':hp===100?'Cure status · 5 CP':'Heal +50% · 5 CP',()=>purchase(service,i),!available||hp===100&&!q.conditions?.[i]||q.cp<CASTLE_COSTS[service]));health.append(row);
  }
  box.append(health);
  if(available||run.status==='battle'){
@@ -1303,10 +1304,12 @@ function initChallenge(){
  saveChallenge(challengeProgress);
 }
 function finish(message,outcome='error',winner=null){const challenge=session?.challenge,frontier=session?.frontier,defeatedTeam=session?.factoryOpponent,pyramidHP=session?.pyramidParty?pyramidHealthSnapshot(session.pyramidParty,frontierProgress.run):session?.castleParty?castleHealthSnapshot(session.castleParty,frontierProgress.run):null,casualties=session?.challengeCasualties?[...session.challengeCasualties]:[];
+ const persistentParty=session?.pyramidParty||session?.castleParty||session?.challengeParty;
+ const conditions=outcome==='win'&&persistentParty?captureCarriedStatuses(persistentParty,session.carriedSlots,session.carriedSize):undefined;
  announceShinies();
  storeFinishedReplay(outcome,message);
  if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
- serial++;session=null;calcRequest=null;$('arena-judging').hidden=true;$('arcade-modifier').hidden=true;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome,casualties));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam,pyramidHP));if(frontierProgress.run?.status==='exchange'||['dome','pike','pyramid','arcade','castle'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();}
+ serial++;session=null;calcRequest=null;$('arena-judging').hidden=true;$('arcade-modifier').hidden=true;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome,casualties,conditions));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam,pyramidHP,conditions));if(frontierProgress.run?.status==='exchange'||['dome','pike','pyramid','arcade','castle'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();}
 async function start(challenge=false,frontier=false){
  if(session)return;
  try{
@@ -1353,6 +1356,7 @@ async function start(challenge=false,frontier=false){
   (async()=>{for await(const chunk of streams.p1){if(token!==serial)return;playback.push(chunk)}})().catch(failed);
   await streams.omniscient.write('>start '+JSON.stringify({formatid:doubles?'gen9megaarenadoubles':'gen9megaarena'}));
    const shinyBattle=session.shinies;
+   if(slots&&(challenge&&run.permanentFainting||frontier&&['pyramid','castle'].includes(run.facility))){session.carriedSlots=[...slots];session.carriedSize=run.team.length;}
    if(loneDoubles)battleStream.battle.megaArenaLoneSetup=initLoneDoubles;
    if(frontier&&run.facility==='arena'){
     $('arena-judging').hidden=false;$('arena-judging').textContent='Mind · Skill · Body — judging after three turns';
@@ -1367,7 +1371,7 @@ async function start(challenge=false,frontier=false){
    if(frontier&&run.facility==='pyramid')battleStream.battle.megaArenaPyramidSetup=battle=>{session.pyramidParty=applyPyramidHealth(battle,run);};
    if(challenge&&run.permanentFainting){
     session.challengeCasualties=new Set();let originals=[];
-    battleStream.battle.megaArenaChallengeSetup=battle=>{originals=battle.p1.pokemon.filter(mon=>!mon.fainted);};
+    battleStream.battle.megaArenaChallengeSetup=battle=>{originals=battle.p1.pokemon.filter(mon=>!mon.fainted);session.challengeParty=applyCarriedStatuses(battle,originals,slots,run.conditions,run.team.length);};
     battleStream.battle.megaArenaChallengeFaint=mon=>{const i=originals.indexOf(mon);if(i>=0)session?.challengeCasualties?.add(slots[i]);};
    }
    battleStream.battle.megaArenaShinyEntry=pokemon=>{
