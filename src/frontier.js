@@ -62,8 +62,16 @@ export function choosePikeDoor(p,index){
 export function applyPikeHazard(battle,run){
  const room=pikeRoom(run);
  if(!room?.hazard)return false;
+ // onBegin runs before either side has an active Pokémon. The ordinary
+ // move-time addSideCondition path dispatches events that assume active
+ // Pokémon. Seed the real side-condition state directly for this room.
  const target=battle[room.side],source=battle[room.side==='p1'?'p2':'p1'].pokemon[0];
- return target.addSideCondition(room.hazard,source);
+ if(target.sideConditions[room.hazard])return false;
+ const state={id:room.hazard,target,source,sourceSlot:source.getSlot(),layers:1};
+ target.sideConditions[room.hazard]=battle.initEffectState(state);
+ const label={spikes:'Spikes',stealthrock:'move: Stealth Rock',toxicspikes:'move: Toxic Spikes'}[room.hazard];
+ battle.add('-sidestart',target,label);
+ return true;
 }
 export const domeRoundNames=['Round of 16','Quarterfinal','Semifinal','Final'];
 export const domeEntrantName=n=>n===0?'Player':n===16?'Dome Ace Tucker':'Dome Trainer '+String(n).padStart(2,'0');
