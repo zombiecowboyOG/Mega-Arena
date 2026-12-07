@@ -61,6 +61,12 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='typhlosionmega'){
+  const moves=format==='doubles'?['Eruption','Heat Wave','Scorching Sands','Protect']:['Eruption','Flamethrower','Scorching Sands','Focus Blast'];
+  if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Mega Typhlosion White Smoke attacker'))throw Error('Invalid Mega Typhlosion '+format+' preset');
+  s.ability='Flash Fire';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'special',review:changes};
+ }
  if(p.id==='mewmega'){
   const doubles=format==='doubles';
   const moves=doubles?['Heat Wave','Dazzling Gleam','Earth Power','Protect']:['U-turn','Knock Off','Close Combat','Ice Spinner'];
