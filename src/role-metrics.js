@@ -6,6 +6,7 @@ import {parseCondition} from './protocol.js';
 export const roleFields=['activeTurns','switchIns','attackAttempts','damagingActions','directKOs','setupKOs','revengeKOs','priorityKOs','physicalTaken','specialTaken','healing','allyHealing','friendlyDamage','selfBoostStages','allyBoostStages','foeDebuffStages','foeStatuses','protectionEvents','pivotExits','hazardsSet','hazardsRemoved','hazardDamage','damage','multiKOBattles'];
 export const blankRole=()=>Object.fromEntries(roleFields.map(k=>[k,0]));
 const roles={
+ crobatmega:['Infiltrator physical pivot / U-turn and Roost','Infiltrator physical attacker / Tailwind'],
  ariadosmega:['Arena Trap physical attacker / First Impression and Leech Life','Arena Trap physical attacker / Leech Life under Trick Room'],
  ledianmega:['Huge Power physical pivot / U-turn and Bullet Punch','Huge Power physical attacker / priority and Ice coverage'],
  noctowlmega:['Tinted Lens special attacker / Boomburst and Nasty Plot','Tinted Lens spread attacker / Hyper Voice and Tailwind'],
