@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex} from '@pkmn/sim';
-import {makeMod,occupiesMegaSlot,officialMegas,pickSpeciesFirst} from './roster.js';
+import {makeMod,occupiesMegaSlot,officialMegas,pickSpeciesFirst,pickWeighted,bstAppearanceWeight} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
 import {cresseliaSet} from './poliwrath-room.js';
 import {validateTeam} from './validation.js';
@@ -72,4 +72,32 @@ test('Mega Ariados doubles generates its approved Leech Life and Cresselia pairi
  const singles=complementaryTeam(dex,catalog,'ariadosmega',2,()=>.3,'singles');
  assert.deepEqual(singles[0].moves,['First Impression','Leech Life','Poison Jab','Sucker Punch']);
  assert.notDeepEqual(singles[1],cresseliaSet());
+});
+
+test('601+ BST rarity is one quarter of ordinary form weight, including the exact 600 boundary',()=>{
+ const ordinary={id:'ordinary',family:'ordinary',bst:600},rare={id:'rare',family:'rare',bst:601};
+ assert.equal(bstAppearanceWeight(ordinary),4);assert.equal(bstAppearanceWeight(rare),1);
+ const counts={ordinary:0,rare:0};
+ for(let i=0;i<500;i++){const roll=(i+.5)/500;counts[pickWeighted([ordinary,rare],()=>roll).id]++;}
+ assert.deepEqual(counts,{ordinary:400,rare:100});
+ assert.equal(pickWeighted([rare],()=>.5),rare);
+});
+test('weighted species-first sampling does not multiply chances for families with multiple forms',()=>{
+ const pool=[{id:'a1',family:'a',bst:600},{id:'a2',family:'a',bst:550},{id:'a3',family:'a',bst:599},{id:'b',family:'b',bst:601}];
+ const counts={a:0,b:0};
+ for(let i=0;i<500;i++){const values=[(i+.5)/500,.5];counts[pickSpeciesFirst(pool,()=>values.shift(),bstAppearanceWeight).family]++;}
+ assert.deepEqual(counts,{a:400,b:100});
+});
+test('catalogue rarity uses each actual form BST, including Mega forms',()=>{
+ for(const k of ['dragonite','groudon','groudonprimal','jolteonmega']){
+  const p=catalog.find(p=>p.id===k);assert.ok(p,k);assert.equal(p.bst,Object.values(dex.species.get(p.label).baseStats).reduce((a,b)=>a+b,0));
+ }
+ assert.equal(bstAppearanceWeight(catalog.find(p=>p.id==='dragonite')),4);
+ assert.equal(bstAppearanceWeight(catalog.find(p=>p.id==='groudon')),1);
+ assert.equal(bstAppearanceWeight(catalog.find(p=>p.id==='groudonprimal')),1);
+});
+test('draft choices honor rarity while still filling distinct slots when only rare Pokémon remain',()=>{
+ const a={...catalog.find(p=>p.id==='dragonite')},b={...catalog.find(p=>p.id==='groudon')},c={...catalog.find(p=>p.id==='kyogre')};
+ assert.equal(draftOptions(dex,[a,b,c],[],()=>.5)[0].id,'dragonite');
+ assert.equal(draftOptions(dex,[a,b,c],[],()=>.99).length,3);
 });

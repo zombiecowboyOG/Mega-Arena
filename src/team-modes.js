@@ -1,4 +1,4 @@
-import {id,occupiesMegaSlot,pickSpeciesFirst} from './roster.js';
+import {id,occupiesMegaSlot,pickSpeciesFirst,bstAppearanceWeight} from './roster.js';
 import {cresseliaSet} from './poliwrath-room.js';
 const types=['Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Psychic','Bug','Rock','Ghost','Dragon','Dark','Steel','Fairy'];
 const family=p=>p.family||id(p.base);
@@ -115,7 +115,7 @@ export function draftOptions(dex,catalog,picks=[],rng=Math.random,{preferredMega
  const out=[];
  for(let i=0;i<3&&pool.length;i++){
   const preferred=prioritize?pool.filter(p=>draftMegas(catalog,[p]).some(x=>preferredMega(x.preset))):[];
-  const p=pickSpeciesFirst(preferred.length?preferred:pool,rng);out.push(p);
+  const p=pickSpeciesFirst(preferred.length?preferred:pool,rng,bstAppearanceWeight);out.push(p);
   pool=pool.filter(q=>family(q)!==family(p));
  }
  return out;

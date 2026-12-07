@@ -488,10 +488,23 @@ export const isRedundantForm=(Dex,s)=>canonicalForm(Dex,s)?.id!==s?.id;
 // Select a family first, then a distinct eligible form. Multiple forms never
 // give a family extra lottery tickets.
 export const presetFamily=p=>p.family||id(p.base||p.label||p.set?.species);
-export function pickSpeciesFirst(pool,rng=Math.random){
+// Player-facing encounter rarity. Use the selected form's actual BST,
+// never its calculated level/EV stats. Exactly 600 remains ordinary.
+export const bstAppearanceWeight=p=>Number(p?.bst)>=601?1:4;
+export function pickWeighted(pool,rng=Math.random,weight=bstAppearanceWeight){
+ if(!pool.length)return undefined;
+ const weights=pool.map(p=>weight(p)),total=weights.reduce((a,b)=>a+b,0);
+ let roll=Math.max(0,Math.min(1-Number.EPSILON,rng()))*total;
+ for(let i=0;i<pool.length;i++){roll-=weights[i];if(roll<0)return pool[i];}
+ return pool[pool.length-1];
+}
+export function pickSpeciesFirst(pool,rng=Math.random,weight=null){
  const groups=new Map();
  for(const p of pool){const key=presetFamily(p),list=groups.get(key)||[];list.push(p);groups.set(key,list);}
  const choices=[...groups.values()];if(!choices.length)return undefined;
+ // Average form weight, not its sum, so alternate forms cannot multiply
+ // a family's encounter tickets. Conditional selection uses form weights.
+ if(weight){const family=pickWeighted(choices,rng,forms=>forms.reduce((sum,p)=>sum+weight(p),0)/forms.length);return pickWeighted(family,rng,weight);}
  const pick=xs=>xs[Math.max(0,Math.min(xs.length-1,Math.floor(rng()*xs.length)))];
  return pick(pick(choices));
 }

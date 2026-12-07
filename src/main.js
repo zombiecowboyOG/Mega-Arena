@@ -291,7 +291,7 @@ function battleTeam(key,side,watch,size=6,builds=catalog){
  const t=getTrainer(key);
  if(t)return makeTrainerTeam(Dex,dex,builds,t,{ai:side==='p2'||watch,mega:$('player-mega').value});
  if(key==='current')return Teams.import($('team1').value)||[];
- const player=side==='p1'&&!watch,team=randomTeam(player?ownedCatalog(pokemonCollection,builds):builds,size);return player?applyPlayerDefaults(Dex,dex,builds,personalPresets,$('battle-format').value,team):team;
+ const player=side==='p1'&&!watch,team=randomTeam(player?ownedCatalog(pokemonCollection,builds):builds,size,Math.random,null,{rarityWeighted:true});return player?applyPlayerDefaults(Dex,dex,builds,personalPresets,$('battle-format').value,team):team;
 }
 function chosen(){return pickerCatalog().find(p=>p.id===$('build-choice').value)}
 function updatePreview(){const p=chosen(),box=$('build-preview');box.replaceChildren();$('build-add').disabled=!p||currentTeam.length>=6;$('random-with-mega').disabled=!p?.mega;if(!p)return;box.append(compactPokemon(p),describeSet(p.set,p.megaAbility));if(p.personal)box.append(element('small','Personal default · '+teamFormatLabel($('build-format').value)));if(p.mega){const crests=element('div');crests.dataset.megaCrests=p.id;crests.append(crestList(p.id));box.append(crests)}}

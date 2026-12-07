@@ -1,6 +1,6 @@
 // Official species use Randbats role-based builds first. Custom Mega builds remain curated.
 // Uncovered forms are clearly labeled Arena adaptations or fallback builds.
-import {customMegas,officialMegas,id,isMegaForm,megaBase,rayquazaMegaSet,isPrimalEquivalent,isMegaEquivalentItem,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove,isRedundantForm,pickSpeciesFirst,eligibleEvolution,unevolvedItems} from './roster.js';
+import {customMegas,officialMegas,id,isMegaForm,megaBase,rayquazaMegaSet,isPrimalEquivalent,isMegaEquivalentItem,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove,isRedundantForm,pickSpeciesFirst,bstAppearanceWeight,eligibleEvolution,unevolvedItems} from './roster.js';
 import {randbatsBuild,coherentMoves} from './randbats.js';
 import {refinePreset} from './preset-review.js';
 import {marowakRoomTeam} from './marowak-room.js';
@@ -168,10 +168,10 @@ export function buildCatalog(Dex,dex){
  for(const s of normalSpecies(Dex)){const p=s.evos?.length?unevolvedPreset(Dex,dex,s):createPreset(Dex,dex,s,s);if(p)list.push(p);}
  for(const m of customMegas){const p=createPreset(Dex,dex,Dex.species.get(m.base),dex.species.get(m.name),m.stone);if(p)list.push(p);}
  for(const upstream of officialMegas(Dex)){const s=dex.species.get(upstream.id);const p=createPreset(Dex,dex,Dex.species.get(megaBase(s)),s,s.requiredItem||s.requiredItems?.[0]||'',true);if(p)list.push(p);}
- return list.map(p=>applyReviewedSet(p,reviewedSingles)).sort((a,b)=>a.num-b.num||Number(a.mega)-Number(b.mega)||a.label.localeCompare(b.label));
+ return list.map(p=>({...applyReviewedSet(p,reviewedSingles),bst:Object.values(dex.species.get(p.label).baseStats).reduce((sum,n)=>sum+n,0)})).sort((a,b)=>a.num-b.num||Number(a.mega)-Number(b.mega)||a.label.localeCompare(b.label));
 }
-export function randomTeam(catalog,size=6,rng=Math.random,selectedMegaId=null){
- const pick=xs=>pickSpeciesFirst(xs,rng);
+export function randomTeam(catalog,size=6,rng=Math.random,selectedMegaId=null,{rarityWeighted=false}={}){
+ const pick=xs=>pickSpeciesFirst(xs,rng,rarityWeighted?bstAppearanceWeight:null);
  const megas=catalog.filter(p=>p.mega),mega=selectedMegaId===null?pick(megas):megas.find(p=>p.id===selectedMegaId);
  if(!mega)throw Error('Choose an available Mega Evolution.');
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');

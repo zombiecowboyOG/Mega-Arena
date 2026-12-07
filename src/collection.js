@@ -1,6 +1,6 @@
 // Collection ownership is separate from temporary challenge rentals, shiny
 // cosmetics, and engine legality. Rewards derive from completed league records.
-import {id,occupiesMegaSlot,rayquazaMegaSet,primalTarget} from './roster.js';
+import {id,occupiesMegaSlot,rayquazaMegaSet,primalTarget,pickWeighted} from './roster.js';
 export const COLLECTION_KEY='mega.collection.v1';
 export const STARTER_POKEMON=Object.freeze('butterfree blastoise nidoking arcanine clefable dugtrio jolteon heracross pinsir ampharos skarmory umbreon miltank pelipper ludicolo torkoal flygon mawile plusle minun hariyama froslass gastrodon roserade rotomwash mamoswine bronzong krookodile chandelure gigalith amoonguss talonflame sylveon mudsdale corviknight clodsire'.split(' '));
 export const STARTER_MEGAS=Object.freeze('butterfreemega blastoisemega arcaninemega jolteonmega ampharosmega mawilemega'.split(' '));
@@ -60,7 +60,7 @@ export function redeemReward(catalog,collection,progress,source,kind,choice='ran
  const reward=pendingRewards(collection,progress).find(r=>r.key===source);
  if(!reward||!['pokemon','megas'].includes(kind)||reward[kind]<1)throw Error('No unclaimed reward of this type.');
  const choices=rewardChoices(catalog,collection,reward,kind);
- const selected=choice==='random'?choices.random[Math.min(choices.random.length-1,Math.max(0,Math.floor(rng()*choices.random.length)))]:choices.drafted.find(p=>p.id===choice);
+ const selected=choice==='random'?pickWeighted(choices.random,rng):choices.drafted.find(p=>p.id===choice);
  if(!selected)throw Error(choice==='random'?'All available forms of this type are already unlocked.':'Choose a locked Pokémon or Mega from this completed draft.');
  const next={...collection,pokemon:[...collection.pokemon],megas:[...collection.megas],claimed:{...collection.claimed}};
  next[kind]=[...new Set([...next[kind],selected.id])].sort();
