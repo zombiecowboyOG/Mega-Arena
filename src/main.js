@@ -255,6 +255,19 @@ function clearTrainerPreview(){
  const frame=$('opponent-trainer-frame'),img=$('opponent-trainer-sprite');
  frame.hidden=true;delete frame.dataset.trainer;img.hidden=true;img.removeAttribute('src');img.alt='';
 }
+function trainerIntroduction(trainer){
+ if(!trainer)return '';
+ const region=regions.find(r=>r.id===trainer.region)?.name;
+ const title=trainer.role.replace(/^Indigo /,'').replace(region?new RegExp('^'+region+' '):/^$/,'');
+ const joint=trainer.key==='hoenn-tate-liza';
+ return (joint?'Gym Leaders':title)+' '+trainer.name+(joint?' want to battle':' wants to battle');
+}
+function showLeadTrainer(trainer){
+ const frame=$('opponent-trainer-frame'),asset=setTrainerPortrait($('opponent-trainer-sprite'),trainer);
+ frame.hidden=!asset;frame.dataset.trainer=trainer.key;
+ const health=$('p2health');health.replaceChildren(element('strong',trainer.name),element('div',trainer.role));
+ if(asset){const credit=element('small',asset.artist?'Sprite: '+asset.artist:'Game sprite · Pokémon Showdown');credit.className='trainer-sprite-credit';health.append(credit);}
+}
 function pendingTrainer(){
  const run=challengeProgress.run;
  return pendingChallenge&&run?.status==='ready'&&run.id===pendingChallenge.id&&run.stage===pendingChallenge.stage?getTrainer(nextTrainer(run)):null;
@@ -560,7 +573,7 @@ function event(line){
 }
 let calcRequest=null;
 function clearActions(text){$('double-selection').hidden=true;$('double-selection').replaceChildren();$('prompt').textContent=text;$('actions').replaceChildren();$('mega').replaceChildren();$('switches').replaceChildren()}
-function send(choice){if(!session)return;calcRequest=null;renderDamageCalculator();clearActions('Resolving turn…');session.streams.p1.write(choice)}
+function send(choice){if(!session)return;if(calcRequest?.teamPreview){clearTrainerPreview();if(!active.p2)$('p2health').textContent='Opponent';}calcRequest=null;renderDamageCalculator();clearActions('Resolving turn…');session.streams.p1.write(choice)}
 function doubleRequest(r){
  clearActions(r.teamPreview?'Choose two leads':r.forceSwitch?'Choose replacements':'Choose actions for both Pokémon');
  const box=$('double-selection');box.hidden=false;const party=r.side?.pokemon||[],chosenLeads=[];
@@ -1165,14 +1178,14 @@ function finish(message,outcome='error',winner=null){const challenge=session?.ch
  announceShinies();
  storeFinishedReplay(outcome,message);
  if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
- serial++;session=null;calcRequest=null;renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge();if(frontier)saveFrontier(finishFrontier(frontierProgress,outcome));else renderFrontier();}
+ serial++;session=null;calcRequest=null;clearTrainerPreview();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge();if(frontier)saveFrontier(finishFrontier(frontierProgress,outcome));else renderFrontier();}
 async function start(challenge=false,frontier=false){
  if(session)return;
  try{
   const run=challenge?challengeProgress.run:frontier?frontierProgress.run:null;const doubles=challenge?formatFor(run)==='doubles':frontier?run?.format==='doubles':$('battle-format').value==='doubles';if(frontier&&(run?.status!=='ready'||pendingFrontier?.id!==run.id||pendingFrontier.wins!==run.wins))throw Error('No Frontier battle is ready.');if(challenge&&run?.status!=='ready')throw Error('No challenge battle is ready.');if(challenge)requireRegionalMegas(run.region,catalog);
   const watch=challenge||frontier?false:spectating(),key1=challenge||frontier?'current':$('side1-source').value,key2=challenge?nextTrainer(run):frontier?'random':$('side2-source').value;
   if(!challenge&&!frontier)for(const key of [key1,key2]){const trainer=getTrainer(key);if(trainer&&!practiceTrainerUnlocked(challengeProgress,key))throw Error('Defeat '+trainer.name+' in a regional Nuzlocke to unlock this practice team.');}
-  const builds=doubles?doubleBuilds():catalog,brain=frontier?frontierBrain(run):null;
+  const builds=doubles?doubleBuilds():catalog,brain=frontier?frontierBrain(run):null,opponentTrainer=watch?null:frontier?brain:getTrainer(key2);
   const side1=challenge||frontier?JSON.parse(JSON.stringify(run.team)):battleTeam(key1,'p1',watch,6,builds),side2=frontier?frontierOpponentTeam(Dex,dex,builds,run):battleTeam(key2,'p2',watch,side1.length,builds);
   if(brain)requireValidTeam(Dex,dex,side2);
   if(!challenge&&(!frontier||run.facility==='tower')&&!watch)requireOwned(side1,doubles?'doubles':'singles');
@@ -1197,11 +1210,14 @@ async function start(challenge=false,frontier=false){
   const playback=createPlayback({alive:()=>token===serial,getSpeed:()=>$('battle-speed').value,present:line=>{
    if(ai1)ai1.observe(line);
    if(ai1&&line.startsWith('|error|')){ai1.receiveError(new Error(line.slice(7)));return ''}
-   const message=event(line);if(message)arenaMessage(message);return message;
+   const message=event(line);if(message&&!(calcRequest?.teamPreview&&opponentTrainer))arenaMessage(message);return message;
   },request:r=>{
    if(watch){clearActions('Watching AI battle…');ai1.receiveRequest(r);return}
    partyTracker?.syncOwn(r);renderParties();announceShinies();
-   if(!r.wait)arenaMessage(r.teamPreview?'Choose your lead':r.forceSwitch?'Choose a replacement':'Choose your move');request(r)
+   if(!r.wait){
+     if(r.teamPreview&&opponentTrainer){showLeadTrainer(opponentTrainer);arenaMessage(trainerIntroduction(opponentTrainer));}
+     else arenaMessage(r.teamPreview?(doubles?'Choose two leads':'Choose your lead'):r.forceSwitch?'Choose a replacement':doubles?'Choose actions for both Pokémon':'Choose your move');
+    }request(r)
   },onEnd:(message,line)=>finish(message,line?.startsWith('|tie|')?'draw':line==='|win|'+name1?'win':'loss',line==='|win|'+name1?'p1':'p2'),onError:failed});
   (async()=>{for await(const chunk of streams.p1){if(token!==serial)return;playback.push(chunk)}})().catch(failed);
   await streams.omniscient.write('>start '+JSON.stringify({formatid:doubles?'gen9megaarenadoubles':'gen9megaarena'}));
