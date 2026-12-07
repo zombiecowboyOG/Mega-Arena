@@ -22,9 +22,11 @@ function searchable(label,values,current,onChange){
  search.oninput=render;list.onchange=()=>{selected=list.value;onChange(selected);};render();
  box.append(title,search,list);return box;
 }
-export function openSetEditor({Dex,dex,catalog,set,index,onApply,fixedSample=null,allowItem=()=>true}){
+export function openSetEditor({Dex,dex,catalog,set,index,onApply,fixedSample=null,allowItem=()=>true,defaultLabel='',onClearDefault=null,hasDefault=()=>false}){
  const dialog=document.getElementById('set-editor'),body=document.getElementById('set-editor-body'),error=document.getElementById('set-editor-error');
  let draft=cloneSet(set);
+ const defaultBox=document.getElementById('set-editor-default'),defaultCheck=document.getElementById('set-editor-save-default'),defaultText=document.getElementById('set-editor-default-label');
+ defaultBox.hidden=!defaultLabel;defaultCheck.checked=false;defaultText.textContent='Save as '+defaultLabel+' default';
  const redraw=()=>{
   body.replaceChildren();error.textContent='';
   const base=dex.species.get(draft.species),sample=sampleForSet(catalog,draft);
@@ -53,6 +55,7 @@ export function openSetEditor({Dex,dex,catalog,set,index,onApply,fixedSample=nul
   const genders=base.gender?[{value:base.gender,label:base.gender==='M'?'Male':base.gender==='F'?'Female':'Genderless'}]:[{value:'',label:'Automatic'},{value:'M',label:'Male'},{value:'F',label:'Female'}];
   fields.append(field('Gender',selectField(genders,draft.gender||base.gender||'',v=>{if(v)draft.gender=v;else delete draft.gender})));
   fields.append(field('Happiness',numberInput(draft.happiness??255,0,255,v=>draft.happiness=v)));
+  if(onClearDefault){const clear=btn('Restore original default',()=>{try{if(!confirm('Remove this Pokémon’s saved '+defaultLabel+' default for future drafts and teams?'))return;const removed=onClearDefault(draft);error.textContent=removed?'Original sample restored as the default for future teams. Current set is unchanged.':'No personal default saved for this form.';}catch(e){error.textContent=e.message;}});section.append(clear);}
   section.append(fields);
   const items=legalItems(Dex,dex,catalog,draft).filter(allowItem).map(x=>({value:x.value??x.name,label:x.name}));
   section.append(searchable('Held item',items,draft.item||'',v=>{draft.item=v;refreshStats()}));
@@ -95,7 +98,7 @@ export function openSetEditor({Dex,dex,catalog,set,index,onApply,fixedSample=nul
  document.getElementById('set-editor-cancel').onclick=()=>dialog.close();
  document.getElementById('set-editor-apply').onclick=()=>{try{
   if(draft.happiness!==undefined&&(!Number.isInteger(draft.happiness)||draft.happiness<0||draft.happiness>255))throw Error('Happiness must be an integer from 0 to 255.');
-  onApply(cloneSet(draft));dialog.close();
+  onApply(cloneSet(draft),!!defaultLabel&&defaultCheck.checked);dialog.close();
  }catch(e){error.textContent=e.message;error.scrollIntoView({block:'nearest'});}};
  redraw();dialog.showModal();
 }

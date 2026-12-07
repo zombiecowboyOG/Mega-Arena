@@ -1,0 +1,30 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Dex} from '@pkmn/sim';
+import {makeMod} from './roster.js';
+import {buildCatalog,doublesCatalog} from './builds.js';
+import {emptyPersonalPresets,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
+import {selectDraftLoadout} from './challenge-loadout.js';
+const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),doubles=doublesCatalog(Dex,dex,catalog);
+const p=(key,builds=catalog)=>builds.find(p=>p.id===key);
+test('personal defaults persist independently of format, Mega form and original AI samples',()=>{
+ const original=p('charizardmegax').set,custom={...original,nature:'Serious',name:'Custom X'};
+ const store=savePersonalPreset(Dex,dex,catalog,emptyPersonalPresets(),'singles',custom);
+ const restored=loadPersonalPresets(JSON.stringify(store));
+ const player=playerCatalog(Dex,dex,catalog,restored,'singles');
+ assert.equal(p('charizardmegax',player).set.name,'Custom X');assert.equal(p('charizardmegax',player).set.nature,'Serious');assert.notEqual(original.name,'Custom X');
+ assert.equal(p('charizardmegay',player),p('charizardmegay'));assert.equal(p('charizard',player),p('charizard'));
+ assert.equal(playerCatalog(Dex,dex,doubles,restored,'doubles'),doubles);
+ assert.equal(applyPlayerDefaults(Dex,dex,catalog,restored,'singles',[original])[0].name,'Custom X');
+ const cleared=clearPersonalPreset(restored,'singles','charizardmegax');assert.equal(playerCatalog(Dex,dex,catalog,cleared,'singles'),catalog);
+ assert.throws(()=>savePersonalPreset(Dex,dex,catalog,store,'singles',{...custom,evs:{hp:252,atk:252,spe:252}}),/510/);
+ assert.throws(()=>savePersonalPreset(Dex,dex,catalog,store,'singles',{...custom,item:'Charizardite Y'},'charizardmegax'),/form/);
+});
+test('draft loadouts use saved base and Mega sets without changing picks or opponents',()=>{
+ const base={...p('dewgong').set,name:'Regular'},mega={...p('jolteonmega').set,name:'Mega'};
+ let store=savePersonalPreset(Dex,dex,catalog,emptyPersonalPresets(),'singles',base);
+ store=savePersonalPreset(Dex,dex,catalog,store,'singles',mega);
+ const run={status:'draft',picks:['jolteon','charizard','dewgong','blastoise','arcanine','clefable']};
+ const loadout=selectDraftLoadout(Dex,dex,catalog,run,'0:jolteonmega',playerCatalog(Dex,dex,catalog,store,'singles'));
+ assert.equal(loadout.team[0].name,'Mega');assert.equal(loadout.team[2].name,'Regular');assert.equal(loadout.team[0].item,mega.item);assert.notEqual(p('dewgong').set.name,'Regular');
+});

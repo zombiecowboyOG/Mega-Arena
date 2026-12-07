@@ -257,3 +257,5 @@ footer details summary{cursor:pointer}footer details p{margin:8px 0 0;font-size:
 #challenge-draft{scroll-margin-top:16px}
 
 #challenge-loadout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}#challenge-loadout .team-slot{margin:0}#challenge-loadout .slot-identity strong{overflow-wrap:anywhere}@media(max-width:650px){#challenge-loadout{grid-template-columns:1fr}}
+
+#set-editor-default{display:flex;align-items:center;gap:8px;font-size:13px;flex:0 1 auto}#set-editor #set-editor-save-default{width:auto;min-width:18px;height:18px;margin:0;padding:0;accent-color:var(--accent)}

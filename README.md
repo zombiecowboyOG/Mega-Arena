@@ -111,3 +111,6 @@ Every named trainer owns exclusive ace species across all regions, including opt
 
 ### Editable regional drafts
 After six draft picks, choose your Mega and edit each set using the visual team editor. Sample sets remain the baseline; drafted species/forms and the single chosen Mega are enforced. Edits persist with browser-local draft progress and are validated again before locking. Changing the Mega resets only the affected slots to their respective samples. No edits are allowed after locking, and general team presets and opponent builds remain unchanged.
+
+### Personal defaults
+In either team or regional draft set editor, check Save as Singles/Doubles default before applying. Personal defaults are stored locally by format and exact base/Mega form. Future player additions, drafts and generated teams use valid saved defaults; original samples, AI and benchmark catalogs are untouched. Restore original default removes the override without changing existing teams or locked runs. Invalid or obsolete defaults fall back to the original sample.

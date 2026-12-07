@@ -28,9 +28,9 @@ export function validateDraftLoadout(Dex,dex,catalog,run,loadout){
  requireValidTeam(Dex,dex,team);
  return selected;
 }
-export function selectDraftLoadout(Dex,dex,catalog,run,key){
+export function selectDraftLoadout(Dex,dex,catalog,run,key,baselineCatalog=catalog){
  const {picks,selected}=draftContext(catalog,run,key);
- const baseline=finishDraft(catalog,picks,key);
+ const baseline=finishDraft(baselineCatalog,picks.map(p=>baselineCatalog.find(x=>x.id===p.id)),key);
  const previous=run.draftLoadout;
  // Only the former and new Mega slots revert to their corresponding samples.
  // Preserve every other customized slot when changing the Mega.

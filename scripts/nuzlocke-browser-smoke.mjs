@@ -46,11 +46,14 @@ try{
   assert.equal(await page.locator('#set-editor [aria-label="Pokémon or Mega form"]').count(),0);
   await page.getByLabel('Nickname (optional)').fill(nickname);
   await page.getByLabel('Nature',{exact:true}).selectOption('Serious');
+  await page.locator('#set-editor-save-default').check();
   await page.locator('#set-editor-apply').click();
   await page.locator('#set-editor').waitFor({state:'hidden'});
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
   await page.locator('#challenge-loadout .team-slot').first().waitFor({state:'visible'});
   const edited=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.draftLoadout);
+  const defaults=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.personal-presets.v1')));
+  assert.equal(Object.keys(defaults[format]).length,1);assert.equal(Object.values(defaults[format])[0].name,nickname);assert.equal(Object.keys(defaults[format==='singles'?'doubles':'singles']).length,0);
   assert.equal(edited.team[0].name,nickname);assert.equal(edited.team[0].nature,'Serious');assert.deepEqual(edited.team.map(s=>s.species),preview.team.map(s=>s.species));assert.equal(edited.key,preview.key);
   page.once('dialog',d=>d.accept());
   await page.locator('#challenge-lock').click();await page.locator('#challenge-next').waitFor({state:'visible'});
