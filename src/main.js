@@ -23,6 +23,7 @@ import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersona
 import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
 import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,createBattleLog,displaySpecies} from './protocol.js';
 import {bundledSpriteData} from './bundled-sprite-data.generated.js';
+import {trainerSpriteData} from './trainer-sprite-data.generated.js';
 import {SHINY_STORAGE_KEY,loadShinies,shinyKey,hasShiny,shinyEnabled,toggleShiny,createShinyBattle} from './shinies.js';
 // Embedded PNGs avoid separate asset requests and stale/missing public paths.
 function spriteURL(species,back=false,options){const url=resolveSpriteURL(species,back,{...options,dexSpecies:dex?.species.get(species)});return bundledSpriteData[url]||url;}
@@ -228,13 +229,41 @@ function sourceInfo(key,ai,megaKey){
  const mega=trainerMegaOptions(t,catalog).find(x=>x.key===selected);
  return t.version+(t.adapted?' · Expanded Arena lineup':' · Arena builds')+' · '+t.party.join(', ')+' · Ace: '+t.ace+' · '+(mega?'Mega: '+displaySpecies(mega.preset.label):ai?'Ace Mega unavailable — no Mega Stone':'No Mega selected');
 }
+let pendingChallenge=null;
+function setTrainerPortrait(img,trainer){
+ const asset=trainer&&trainerSpriteData[trainer.key];
+ img.hidden=!asset;
+ if(asset){img.src=asset.src;img.alt=trainer.name+' trainer sprite';img.title=asset.artist?'Sprite by '+asset.artist:'Trainer sprite from Pokémon Showdown';}
+ else{img.removeAttribute('src');img.alt='';img.removeAttribute('title');}
+ return asset;
+}
+function clearTrainerPreview(){
+ const frame=$('opponent-trainer-frame'),img=$('opponent-trainer-sprite');
+ frame.hidden=true;img.hidden=true;img.removeAttribute('src');img.alt='';
+}
+function pendingTrainer(){
+ const run=challengeProgress.run;
+ return pendingChallenge&&run?.status==='ready'&&run.id===pendingChallenge.id&&run.stage===pendingChallenge.stage?getTrainer(nextTrainer(run)):null;
+}
+function showOpponentPreview(){
+ if(session)return;
+ const pending=pendingTrainer(),trainer=pending||getTrainer($('side2-source').value);
+ const frame=$('opponent-trainer-frame'),img=$('opponent-trainer-sprite');
+ if(!trainer){if(!frame.hidden){clearTrainerPreview();$('p2health').textContent='Opponent';}return;}
+ const asset=setTrainerPortrait(img,trainer);frame.hidden=!asset;
+ for(const side of ['p1','p2','p1b','p2b'])$(side+'sprite').hidden=true;
+ $('battle-arena').classList.remove('is-doubles');for(const el of document.querySelectorAll('.double-slot'))el.hidden=true;
+ $('p1health').textContent='Your Pokémon';
+ const health=$('p2health');health.replaceChildren(element('strong',trainer.name),element('div',trainer.role));
+ if(asset){const credit=element('small',asset.artist?'Sprite: '+asset.artist:'Game sprite · Pokémon Showdown');credit.className='trainer-sprite-credit';health.append(credit);}
+}
 function updateBattleSetup(){
  const watch=spectating(),key=$('side1-source').value,t=getTrainer(key),sel=$('player-mega'),prev=sel.value;
  $('side1-label').childNodes[0].textContent=watch?'Side 1 team':'Your team source';
  $('difficulty1-label').hidden=!watch;$('player-mega-label').hidden=watch||!t;$('load-trainer').hidden=watch||!t;
  sel.replaceChildren();const none=element('option','No Mega Stone');none.value='none';sel.append(none);
  if(t&&!watch){for(const x of trainerMegaOptions(t,catalog)){const o=element('option',displaySpecies(x.preset.label)+' (slot '+(x.index+1)+')');o.value=x.key;sel.append(o)}if(Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;}
- $('side1-info').textContent=sourceInfo(key,watch,sel.value);$('side2-info').textContent=sourceInfo($('side2-source').value,true);
+ $('side1-info').textContent=sourceInfo(key,watch,sel.value);$('side2-info').textContent=sourceInfo($('side2-source').value,true);showOpponentPreview();
 }
 function refreshBattleSources(){if(session)return;sourceSelect($('side1-source'),true);sourceSelect($('side2-source'),false);updateBattleSetup();}
 function initBattleSetup(){
@@ -366,7 +395,7 @@ function initBuilder(){
  $('import-library').onchange=async()=>{const input=$('import-library'),file=input.files?.[0];if(!file)return;try{teamLibrary=importLibrary(teamLibrary,await file.text());renderTeamCollection();const ok=persistLibrary();refreshBattleSources();if(ok)$('saveinfo').textContent='Team collection merged. Existing teams preserved.';}catch(e){$('saveinfo').textContent=e.message}finally{input.value='';}};
  updatePicker();
 }
-function openTab(key){for(const tab of document.querySelectorAll('[data-tab]')){const selected=tab.dataset.tab===key;tab.classList.toggle('selected',selected);if(selected)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=!selected}window.scrollTo({top:0,behavior:'instant'})}
+function openTab(key){if(key!=='battle'&&pendingChallenge&&!session){pendingChallenge=null;$('match-settings').hidden=false;$('start').textContent='Start battle';}for(const tab of document.querySelectorAll('[data-tab]')){const selected=tab.dataset.tab===key;tab.classList.toggle('selected',selected);if(selected)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=!selected}if(key==='battle'&&!session)showOpponentPreview();window.scrollTo({top:0,behavior:'instant'})}
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>openTab(b.dataset.tab);
 $('team-to-battle').onclick=()=>{if(!session){$('battle-format').value=$('build-format').value;$('battle-mode').value='human';refreshBattleSources();$('side1-source').value='current';updateBattleSetup()}openTab('battle')};
 function renderParties(){
@@ -645,7 +674,7 @@ function renderChallenge(){
   }
  }
  if(r?.team){
-  $('challenge-heading').textContent=region.name+' '+mode+' · '+r.stage+' / '+routeKeys.length+' victories';$('challenge-progress').max=routeKeys.length;$('challenge-progress').value=r.stage;const upcoming=$('challenge-upcoming');upcoming.replaceChildren();if(r.status==='ready'){const t=getTrainer(nextTrainer(r));upcoming.append(element('small','NEXT OPPONENT'),element('strong',t?.name||'Next trainer'));upcoming.className='upcoming'}else upcoming.className='';
+  $('challenge-heading').textContent=region.name+' '+mode+' · '+r.stage+' / '+routeKeys.length+' victories';$('challenge-progress').max=routeKeys.length;$('challenge-progress').value=r.stage;const upcoming=$('challenge-upcoming');upcoming.replaceChildren();if(r.status==='ready'){const t=getTrainer(nextTrainer(r));const portrait=element('img');portrait.className='upcoming-trainer-sprite';const asset=setTrainerPortrait(portrait,t);const info=element('div');info.append(element('small','NEXT OPPONENT'),element('strong',t?.name||'Next trainer'));if(asset?.artist)info.append(element('small','Sprite: '+asset.artist));upcoming.append(portrait,info);upcoming.className='upcoming trainer-upcoming'}else upcoming.className='';
   const party=$('challenge-team');party.replaceChildren();
   for(const set of r.team){const mega=catalog.find(p=>p.id===r.mega&&id(p.set.species)===id(set.species));party.append(refButton('species',mega?.label||set.species,displaySpecies(mega?.label||set.species)));}
   const route=$('challenge-route');route.replaceChildren();
@@ -788,14 +817,14 @@ function initChallenge(){
   if(!confirm('Lock these six Pokémon and their current sets for the entire league?'))return;
   saveChallenge(lockTeam(challengeProgress,r.draftLoadout.team,mega.preset.id));
  }catch(e){$('challenge-status').textContent=e.message}};
- $('challenge-next').onclick=()=>{if(session)return;document.querySelector('[data-tab="battle"]').click();void start(true)};
+ $('challenge-next').onclick=()=>{const r=challengeProgress.run;if(session||r?.status!=='ready')return;try{requireRegionalMegas(r.region,catalog);pendingChallenge={id:r.id,stage:r.stage};$('match-settings').hidden=true;$('start').textContent='Start battle';$('start').disabled=false;$('stop').disabled=true;setStatus('Ready to challenge '+(getTrainer(nextTrainer(r))?.name||'next trainer'));arenaMessage('Ready for battle');clearActions('Choose Start battle');document.querySelector('[data-tab="battle"]').click();}catch(e){$('challenge-status').textContent=e.message;}};
  $('challenge-return').onclick=()=>document.querySelector('[data-tab="nuzlocke"]').click();
  saveChallenge(challengeProgress);
 }
 function finish(message,outcome='error',winner=null){const challenge=session?.challenge;
  announceShinies();
  if(session){for(const tracked of session.tracked||[]){const result=session.watch&&outcome!=='draw'&&outcome!=='forfeit'&&outcome!=='error'?winner===tracked.side?'win':'loss':outcome;battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome:result});}persistStats();renderStats();}
- serial++;session=null;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge()}
+ serial++;session=null;pendingChallenge=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge()}
 async function start(challenge=false){
  if(session)return;
  try{
@@ -809,7 +838,7 @@ async function start(challenge=false){
   const label1=challenge?'Locked draft team':sourceName(key1,watch?'Computer 1':'Your team'),label2=sourceName(key2,watch?'Computer 2':'Random computer');
   $('matchup').textContent=label1+' vs '+label2+(doubles?' · Doubles':' · Singles');$('matchup').hidden=false;
   const token=++serial;partyTracker=createPartyTracker(dex,side1,side2,watch);$('party-p1-title').textContent=label1;$('party-p2-title').textContent=label2;renderParties();$('log').replaceChildren();battleLog=createBattleLog({dex,names:{p1:name1,p2:name2},spectator:watch});
-  field.reset();effects.reset();for(const key of Object.keys(active))paint(key);$('battle-arena').classList.toggle('is-doubles',doubles);for(const el of document.querySelectorAll('.double-slot'))el.hidden=!doubles;renderEffects();
+  clearTrainerPreview();pendingChallenge=null;field.reset();effects.reset();for(const key of Object.keys(active))paint(key);$('battle-arena').classList.toggle('is-doubles',doubles);for(const el of document.querySelectorAll('.double-slot'))el.hidden=!doubles;renderEffects();
   const battleStream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battleStream);
   const format=doubles?'doubles':'singles',mode=challenge?'challenge':watch?'spectate':'human',difficulty=challenge?run.difficulty:$('difficulty').value;
   const tracked=[{side:'p1',sets:side1,opponentSets:side2,opponentKey:key2,opponent:label2,difficulty,selfDifficulty:watch?$('difficulty1').value:''}];
@@ -842,7 +871,7 @@ async function start(challenge=false){
    await streams.omniscient.write('>player p1 '+JSON.stringify({name:name1,team:team1})+'\n>player p2 '+JSON.stringify({name:name2,team:team2}));
  }catch(e){log(String(e));finish('Could not start battle: '+e.message)}
 }
-$('start').onclick=()=>start(false);$('stop').onclick=()=>{const old=session;if(old?.challenge&&!confirm('Forfeit this battle and end the regional challenge?'))return;finish('Battle ended','forfeit');try{old?.streams.omniscient.write('>forcewin p2')}catch{}};
+$('start').onclick=()=>start(!!pendingTrainer());$('stop').onclick=()=>{const old=session;if(old?.challenge&&!confirm('Forfeit this battle and end the regional challenge?'))return;finish('Battle ended','forfeit');try{old?.streams.omniscient.write('>forcewin p2')}catch{}};
 $('exportlog').onclick=()=>{const url=URL.createObjectURL(new Blob([$('log').innerText],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='mega-arena-battle.txt';a.click();URL.revokeObjectURL(url)};
 function filterRoster(){
  const search=id($('roster-search').value),filter=$('roster-filter').value;let n=0,total=0;

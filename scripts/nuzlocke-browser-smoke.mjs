@@ -62,7 +62,19 @@ try{
   const locked=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run);
   assert.deepEqual(locked.team,edited.team);assert.equal(locked.draftLoadout,undefined);assert.ok(await page.locator('#challenge-draft').isHidden());
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'ready');
-  assert.deepEqual(errors,[]);console.log('Browser Nuzlocke draft, reload and lock passed:',format);
+  await page.locator('#challenge-next').click();
+  await page.locator('#battle').waitFor({state:'visible'});
+  assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Brock trainer sprite');
+  assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
+  assert.ok(await page.locator('#p2sprite').isHidden());
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'ready');
+  await page.locator('#challenge-return').click();
+  await page.locator('[data-tab="battle"]').click();
+  await page.selectOption('#side2-source','sinnoh-cynthia');
+  assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Cynthia trainer sprite');
+  await page.selectOption('#side2-source','random');
+  assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
+  assert.deepEqual(errors,[]);console.log('Browser Nuzlocke draft, reload, lock and trainer preview passed:',format);
   await context.close();
  }
 }finally{await browser.close();await new Promise(r=>server.close(r));}

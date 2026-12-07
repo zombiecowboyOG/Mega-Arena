@@ -114,3 +114,6 @@ After six draft picks, choose your Mega and edit each set using the visual team 
 
 ### Personal defaults
 Only in the regular teambuilder, check Save as Singles/Doubles default before applying. Regional draft edits are local to that run and cannot save or clear personal defaults. Personal defaults are stored locally by format and exact base/Mega form. Future player additions, drafts and generated teams use valid saved defaults; original samples, AI and benchmark catalogs are untouched. Restore original default removes the override without changing existing teams or locked runs. Invalid or obsolete defaults fall back to the original sample.
+
+### Pre-battle trainer portraits
+The opponent platform displays the selected named trainer before battle, and the regional challenge opens a pre-battle preview when choosing the next opponent. Portraits are sourced unchanged from Pokémon Showdown (https://play.pokemonshowdown.com/sprites/trainers/); artists are credited next to their sprite and in the generated trainer-sprites/credits.json file. Missing assets retain a named opponent without substituting an unrelated trainer. Pokémon sprites replace the portrait when battle starts.
