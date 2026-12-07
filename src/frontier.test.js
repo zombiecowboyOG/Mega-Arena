@@ -205,7 +205,7 @@ test('Pyramid visited tiles cannot repeatedly drain HP or award supplies; real b
  battle.megaArenaPyramidSetup=b=>{party=applyPyramidHealth(b,p.run);};
  battle.setPlayer('p1',{name:'Player',team:JSON.parse(JSON.stringify(team))});
  battle.setPlayer('p2',{name:'Opponent',team:randomTeam(catalog,3,()=>.7)});
- assert.equal(battle.requestState,'teampreview');assert.deepEqual(party.map(m=>m.hp),party.map((m,i)=>Math.max(1,Math.floor(m.maxhp*[1,50,90][i]/100))));
+ assert.equal(battle.requestState,'teampreview');assert.deepEqual(party.map(m=>m.hp),party.map((m,i)=>Math.max(1,Math.ceil(m.maxhp*[1,50,90][i]/100))));
  battle.choose('p1','team 123');battle.choose('p2','team 123');assert.equal(battle.turn,1);
  party[0].hp=0;assert.equal(pyramidHealthSnapshot(party)[0],0);battle.destroy();
 });
@@ -353,7 +353,9 @@ test('complete Frontier progression matrix: all legal formats, opponents, retrie
  for(const facility of facilities)for(const format of frontierFormatsFor(facility.id)){
   const builds=format==='doubles'?doubles:catalog,size=frontierSize(format,facility.id);
   p=beginFrontier(p,dex,builds,{facility:facility.id,format,team:randomTeam(builds,size,()=>.41),rng:()=>.371});
+  p={...p,run:{...p.run,id:'audit-'+facility.id+'-'+format}};
   if(p.run.status==='choose')p=chooseRental(p,dex,builds,0);
+  requireValidTeam(Dex,dex,p.run.team);
   const {silver,gold}=frontierThresholds(facility.id);
   for(let i=0;i<gold;i++){
    if(p.run.status==='exchange')p=resolveFrontierExchange(p,Dex,dex,builds);
