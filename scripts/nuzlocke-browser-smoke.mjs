@@ -327,7 +327,13 @@ try{
   catch(e){throw Error('Pike hazard setup failed: '+await page.locator('#status').textContent()+' | '+await page.locator('#log').textContent()+' | '+errors.join(' | '),{cause:e});}
   const hazardName={spikes:'Spikes',stealthrock:'Stealth Rock',toxicspikes:'Toxic Spikes'}[hazard.hazard];
   assert.ok((await page.locator('#effects-'+hazard.side).textContent()).includes(hazardName));
+  const hazardGraphic=page.locator('#hazards-'+hazard.side+' svg[data-hazard="'+hazard.hazard+'"][data-layer="1"]');
+  assert.equal(await hazardGraphic.count(),1);assert.ok(await hazardGraphic.isVisible());
+  const bounds=await hazardGraphic.boundingBox();assert.ok(bounds.width>0&&bounds.height>0);
+  assert.equal(await page.locator('#hazards-'+(hazard.side==='p1'?'p2':'p1')+' svg').count(),0);
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  assert.equal(await page.locator('.battlefield-hazards svg').count(),0);
+  assert.ok(!(await page.locator('#effects-'+hazard.side).textContent()).includes(hazardName));
   const lucy={...pike,run:{...pike.run,status:'ready',wins:6},records:{['pike:'+format]:{best:6}}};
   await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),lucy);
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
