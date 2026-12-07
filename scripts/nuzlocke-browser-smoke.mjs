@@ -37,7 +37,10 @@ try{
   await page.selectOption('#challenge-region','kanto');await page.selectOption('#challenge-format',format);
   assert.deepEqual(await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('mega.stats.v1')).rows)),['legacyChallenge']);
   assert.ok(await page.locator('#challenge-start').isEnabled(),await page.locator('#challenge-status').textContent());
+  await page.locator('#challenge-permanent-fainting').check();
   await page.locator('#challenge-start').click();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.permanentFainting),true);
+  assert.ok(await page.locator('#challenge-permanent-fainting').isDisabled());
   await page.locator('#challenge-draft').waitFor({state:'visible'});
   assert.equal(await page.locator('#challenge-choices .draft-card').count(),3,await page.locator('#challenge-status').textContent());
   await page.locator('#challenge-choices .draft-card').first().getByRole('button',{name:'Choose',exact:true}).click();
@@ -345,7 +348,7 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Lucy');
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
   let pyramid=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'pyramid',format,team:dome.run.team,rng:()=>.47});
-  pyramid={...pyramid,run:{...pyramid.run,pyramid:{...pyramid.run.pyramid,hp:pyramid.run.team.map(()=>50)}}};
+  pyramid={...pyramid,run:{...pyramid.run,pyramid:{...pyramid.run.pyramid,hp:pyramid.run.team.map((_,i)=>i===0?0:50)}}};
   await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),pyramid);
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
   assert.equal(await page.locator('#pyramid-explore [data-pyramid-tile]').count(),9);assert.ok(await page.locator('#frontier-next').isHidden());
@@ -353,7 +356,7 @@ try{
   const explored=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')));assert.deepEqual(explored,pyramid);
   assert.ok(await page.locator('#frontier-next').isVisible());assert.ok(await page.locator('#pyramid-explore').getByText('Healing supplies:',{exact:false}).isVisible());
   const supply=page.locator('#pyramid-explore .pyramid-health button').first();assert.ok(await supply.isEnabled());await supply.click();
-  const healed=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')));assert.equal(healed.run.pyramid.supplies,explored.run.pyramid.supplies-1);assert.equal(healed.run.pyramid.hp[0],Math.min(100,explored.run.pyramid.hp[0]+50));
+  const healed=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')));assert.equal(healed.run.pyramid.supplies,explored.run.pyramid.supplies-1);assert.equal(healed.run.pyramid.hp[0],50);
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1'))),healed);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
