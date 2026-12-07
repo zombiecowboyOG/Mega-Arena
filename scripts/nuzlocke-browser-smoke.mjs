@@ -422,7 +422,7 @@ try{
   assert.equal(await page.locator('.battle-move').count(),0);
   await act.click();
   if(format==='doubles'){await act.click();await page.getByRole('button',{name:'Confirm both actions',exact:true}).click();}
-  await act.waitFor({state:'visible'});
+  await page.waitForFunction(()=>/Your Pokémon choose|Choose a replacement|Choose replacements/.test(document.getElementById('prompt').textContent));
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Spenser');
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
