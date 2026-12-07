@@ -1,0 +1,52 @@
+name: Mega Jumpluff paired singles retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mega-jumpluff-retest.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [control, tailwind, u-turn]
+    runs-on: ubuntu-latest
+    env:
+      JUMPLUFF_RETEST: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/jumpluff-retest.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jumpluff-retest-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jumpluff-retest-*
+          merge-multiple: true
+          path: reports/jumpluff-retests
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/jumpluff-retests
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save paired Mega Jumpluff singles retest results'
+            git push origin main
+          fi
