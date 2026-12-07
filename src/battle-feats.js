@@ -36,7 +36,7 @@ const tactics=[
  ['hat-trick','Hat Trick','Score three direct knockouts with the same Pokémon in one battle.'],
  ['mega-vs-mega','Mega Showdown','Knock out an opposing Mega Evolution using your own Mega Evolution.']
 ];
-export const battleFeats=[...rivalries,...partnerships,...tactics].map(([id,name,description])=>({id:'feat-'+id,name,description}));
+export const battleFeats=[...rivalries,...partnerships,...tactics].map(([id,name,description,left,right])=>({id:'feat-'+id,name,description,pokemon:left&&right?[left,right]:[]}));
 const validIDs=new Set(battleFeats.map(x=>x.id));
 export const emptyFeats=()=>({version:1,earned:[]});
 export function validFeats(x){return !!x&&x.version===1&&Array.isArray(x.earned)&&x.earned.length<=validIDs.size&&new Set(x.earned).size===x.earned.length&&x.earned.every(k=>validIDs.has(k));}

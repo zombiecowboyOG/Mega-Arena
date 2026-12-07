@@ -1,5 +1,5 @@
 // Collection ownership is separate from temporary challenge rentals, shiny
-// cosmetics, and engine legality. Rewards derive from completed league records.
+// cosmetics, and engine legality. Rewards derive from durable progression.
 import {id,occupiesMegaSlot,rayquazaMegaSet,primalTarget,pickWeighted} from './roster.js';
 export const COLLECTION_KEY='mega.collection.v1';
 export const STARTER_POKEMON=Object.freeze('butterfree blastoise nidoking arcanine clefable dugtrio jolteon heracross pinsir ampharos skarmory umbreon miltank pelipper ludicolo torkoal flygon mawile plusle minun hariyama froslass gastrodon roserade rotomwash mamoswine bronzong krookodile chandelure gigalith amoonguss talonflame sylveon mudsdale corviknight clodsire'.split(' '));
@@ -9,7 +9,7 @@ const count=n=>Number.isSafeInteger(n)&&n>=0;
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 export const freshCollection=()=>({version:1,pokemon:[...STARTER_POKEMON].sort(),megas:[...STARTER_MEGAS].sort(),claimed:{}});
 export function validCollection(x){
- return obj(x)&&x.version===1&&['pokemon','megas'].every(k=>Array.isArray(x[k])&&x[k].length<=4000&&x[k].every(validId)&&new Set(x[k]).size===x[k].length)&&obj(x.claimed)&&Object.entries(x.claimed).every(([k,v])=>/^(hall|legacy|frontier):[a-zA-Z0-9:_-]{1,150}$/.test(k)&&obj(v)&&count(v.pokemon)&&count(v.megas));
+ return obj(x)&&x.version===1&&['pokemon','megas'].every(k=>Array.isArray(x[k])&&x[k].length<=4000&&x[k].every(validId)&&new Set(x[k]).size===x[k].length)&&obj(x.claimed)&&Object.entries(x.claimed).every(([k,v])=>/^(hall|legacy|frontier|achievement):[a-zA-Z0-9:_-]{1,150}$/.test(k)&&obj(v)&&count(v.pokemon)&&count(v.megas));
 }
 export function loadCollection(raw){
  try{const x=JSON.parse(raw);if(validCollection(x))return {...x,pokemon:[...new Set([...STARTER_POKEMON,...x.pokemon])].sort(),megas:[...new Set([...STARTER_MEGAS,...x.megas])].sort()};}catch{}
@@ -27,13 +27,14 @@ export function requiredBuild(dex,catalog,set){
  return catalog.find(p=>p.mega&&id(p.set.species)===base&&targets.some(t=>id(t)===p.id))||null;
 }
 export function requireOwnedTeam(dex,catalog,collection,team){
- for(const set of team){const p=requiredBuild(dex,catalog,set);if(!p||!ownedBuild(collection,p)||p.mega&&!collection.pokemon.includes(id(p.set.species)))throw Error((p?.label||set.species)+' is locked. Earn Pokémon and Mega unlocks through regional Nuzlocke clears.');}
+ for(const set of team){const p=requiredBuild(dex,catalog,set);if(!p||!ownedBuild(collection,p)||p.mega&&!collection.pokemon.includes(id(p.set.species)))throw Error((p?.label||set.species)+' is locked. Earn Pokémon and Mega unlocks through Nuzlockes, Frontier Symbols or achievements.');}
  return team;
 }
 export const clearReward=tier=>({pokeball:{pokemon:1,megas:1},greatball:{pokemon:2,megas:1},ultraball:{pokemon:3,megas:2},masterball:{pokemon:4,megas:3}}[tier]||{pokemon:1,megas:1});
 const recordKey=(mega,region,format)=>mega+':'+region+(format==='doubles'?':doubles':'');
 import {frontierRewardSources} from './frontier.js';
-export function rewardSources(progress,frontier=null){
+import {achievementRewardSources} from './achievement-rewards.js';
+export function rewardSources(progress,frontier=null,achievementRows=[]){
  const out=[],seen=new Set(),represented=new Map();
  for(const entry of progress?.hall||[]){
   if(!entry?.id||seen.has(entry.id)||!entry.mega||!Array.isArray(entry.team)||entry.team.length!==6)continue;
@@ -47,22 +48,22 @@ export function rewardSources(progress,frontier=null){
   const key=mega+':'+region,missing=Math.max(0,(count(r?.clears)?r.clears:0)-(represented.get(key)||0));
   if(missing)out.push({key:'legacy:'+key,label:'Earlier '+region.replace(':doubles',' doubles')+' clears ('+missing+')',team:[],mega:null,pokemon:missing,megas:missing});
  }
- return [...out.reverse(),...frontierRewardSources(frontier)];
+ return [...out.reverse(),...frontierRewardSources(frontier),...achievementRewardSources(achievementRows)];
 }
-export function pendingRewards(collection,progress,frontier=null){
- return rewardSources(progress,frontier).map(r=>({...r,pokemon:Math.max(0,r.pokemon-(collection.claimed[r.key]?.pokemon||0)),megas:Math.max(0,r.megas-(collection.claimed[r.key]?.megas||0))})).filter(r=>r.pokemon||r.megas);
+export function pendingRewards(collection,progress,frontier=null,achievementRows=[]){
+ return rewardSources(progress,frontier,achievementRows).map(r=>({...r,pokemon:Math.max(0,r.pokemon-(collection.claimed[r.key]?.pokemon||0)),megas:Math.max(0,r.megas-(collection.claimed[r.key]?.megas||0))})).filter(r=>r.pokemon||r.megas);
 }
 export function rewardChoices(catalog,collection,reward,kind){
  if(!['pokemon','megas'].includes(kind))throw Error('Invalid reward type.');
  const pool=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p));
  return {random:pool,drafted:pool.filter(p=>kind==='megas'?p.id===reward.mega:reward.team.includes(p.id))};
 }
-export function redeemReward(catalog,collection,progress,source,kind,choice='random',rng=Math.random,frontier=null){
- const reward=pendingRewards(collection,progress,frontier).find(r=>r.key===source);
+export function redeemReward(catalog,collection,progress,source,kind,choice='random',rng=Math.random,frontier=null,achievementRows=[]){
+ const reward=pendingRewards(collection,progress,frontier,achievementRows).find(r=>r.key===source);
  if(!reward||!['pokemon','megas'].includes(kind)||reward[kind]<1)throw Error('No unclaimed reward of this type.');
  const choices=rewardChoices(catalog,collection,reward,kind);
  const selected=choice==='random'?pickWeighted(choices.random,rng):choices.drafted.find(p=>p.id===choice);
- if(!selected)throw Error(choice==='random'?'All available forms of this type are already unlocked.':'Choose a locked Pokémon or Mega from this completed draft.');
+ if(!selected)throw Error(choice==='random'?'All available forms of this type are already unlocked.':'Choose a locked Pokémon or Mega eligible for this reward.');
  const next={...collection,pokemon:[...collection.pokemon],megas:[...collection.megas],claimed:{...collection.claimed}};
  next[kind]=[...new Set([...next[kind],selected.id])].sort();
  if(selected.mega)next.pokemon=[...new Set([...next.pokemon,id(selected.set.species)])].sort();

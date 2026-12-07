@@ -30,3 +30,18 @@ test('legacy clears count only once, incomplete runs grant no rewards, and locke
  requireOwnedTeam(dex,catalog,unlock,[catalog.find(p=>p.id==='charizardmegax').set]);
  assert.throws(()=>requireOwnedTeam(dex,catalog,unlock,[catalog.find(p=>p.id==='charizardmegay').set]),/locked/);
 });
+
+test('achievement reward claims support specific Pokémon, random weighted unlocks and no double claims',()=>{
+ const rows=[{id:'feat-eternal-feud',name:'Eternal Feud',earned:true},{id:'feat-mega-vs-mega',name:'Mega Showdown',earned:true},{id:'feat-horn-to-horn',name:'Horn to Horn',earned:false},{id:'clears-1',name:'League Champion',earned:true}];
+ const p={hall:[],badges:{}},c=freshCollection(),sources=pendingRewards(c,p,null,rows);
+ assert.equal(sources.length,2);
+ const source=sources.find(r=>r.key==='achievement:feat-eternal-feud');
+ assert.deepEqual(rewardChoices(catalog,c,source,'pokemon').drafted.map(p=>p.id).sort(),['seviper','zangoose']);
+ assert.throws(()=>redeemReward(catalog,c,p,source.key,'pokemon','charizard',Math.random,null,rows),/eligible/);
+ const a=redeemReward(catalog,c,p,source.key,'pokemon','zangoose',Math.random,null,rows).collection;
+ assert.ok(a.pokemon.includes('zangoose'));assert.ok(validCollection(a));assert.deepEqual(loadCollection(JSON.stringify(a)),a);
+ assert.throws(()=>redeemReward(catalog,a,p,source.key,'pokemon','random',Math.random,null,rows),/No unclaimed/);
+ assert.throws(()=>redeemReward(catalog,c,p,'achievement:feat-horn-to-horn','pokemon','random',Math.random,null,rows),/No unclaimed/);
+ const b=redeemReward(catalog,a,p,'achievement:feat-mega-vs-mega','megas','random',()=>0,null,rows);
+ assert.ok(b.collection.megas.includes(b.selected.id));assert.ok(b.collection.pokemon.includes(b.selected.set.species.toLowerCase().replace(/[^a-z0-9]/g,'')));assert.equal(pendingRewards(b.collection,p,null,rows).length,0);
+});

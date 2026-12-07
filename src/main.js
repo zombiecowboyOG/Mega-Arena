@@ -21,6 +21,7 @@ import {cloneSet,parseTeamText,replaceTeamSlot,sampleForSet,megaFormForSet,calcu
 import {openSetEditor} from './set-editor.js';
 import {estimateDamage} from './damage-calculator.js';
 import {achievements} from './achievements.js';
+import {achievementReward,achievementRewardLabel} from './achievement-rewards.js';
 import {FRONTIER_KEY,facilities,frontierFormats,frontierSize,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,loadFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
 import {COLLECTION_KEY,loadCollection,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward} from './collection.js';
 import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
@@ -959,6 +960,13 @@ function renderAchievements(){
  for(const a of filtered){
   const card=element('article');card.className='achievement-card'+(a.earned?' achievement-earned':'');card.dataset.achievement=a.id;card.dataset.earned=String(a.earned);
   const head=element('div');head.className='achievement-head';head.append(element('strong',a.name),element('small',a.earned?'Earned':'Locked'));card.append(head,element('small',a.category),element('p',a.description));
+  const reward=achievementReward(a.id);
+  if(reward){
+   const claimed=pokemonCollection.claimed['achievement:'+a.id]||{pokemon:0,megas:0},remaining={pokemon:Math.max(0,reward.pokemon-claimed.pokemon),megas:Math.max(0,reward.megas-claimed.megas)};
+   const available=remaining.pokemon||remaining.megas;
+   const summary=element('small',achievementRewardLabel(reward)+' · '+reward.tier+(a.earned?(available?' · Available: '+achievementRewardLabel(remaining):' · Claimed'):''));summary.className='achievement-reward';card.append(summary);
+   if(a.earned&&available){const b=button('Claim reward',()=>{openTab('teams');$('collection-panel').open=true;renderCollection();$('collection-source').value='achievement:'+a.id;$('collection-kind').value=remaining.pokemon?'pokemon':'megas';renderCollection();$('collection-panel').scrollIntoView({block:'start'});},!!session);card.append(b);}
+  }else card.append(element('small','Reward included in the related clear or Symbol.'));
   const progress=element('progress');progress.max=a.target;progress.value=a.current;progress.setAttribute('aria-label',a.name+' progress');const line=element('div');line.className='achievement-progress';line.append(progress,element('small',a.current+' / '+a.target));card.append(line);list.append(card);
  }
  if(!filtered.length)list.append(element('p','No achievements match these filters.'));
@@ -971,8 +979,8 @@ function refreshAchievements(){
   const old=new Set(achievementRows.filter(a=>a.earned).map(a=>a.id));
   achievementRows=achievements(challengeProgress,battleStats,shinyCollection,battleFeatProgress,frontierProgress);
   const unlocked=achievementRows.filter(a=>a.earned&&!old.has(a.id));
-  if(unlocked.length){$('achievement-notice').hidden=false;$('achievement-message').textContent='Achievement unlocked: '+unlocked.map(a=>a.name).join(', ');}
-  renderAchievements();
+  if(unlocked.length){$('achievement-notice').hidden=false;$('achievement-message').textContent='Achievement unlocked: '+unlocked.map(a=>a.name).join(', ')+(unlocked.some(a=>achievementReward(a.id))?' · Collection rewards available.':'');}
+  renderAchievements();renderCollection();
  }catch(e){console.error('Achievements:',e);}
 }
 function initAchievements(){
@@ -986,7 +994,7 @@ function renderCollection(){
  const box=$('collection-panel');if(!box)return;
  const regular=catalog.filter(p=>!p.mega),megas=catalog.filter(p=>p.mega),owned=ownedCatalog(pokemonCollection,catalog);
  $('collection-count').textContent=owned.filter(p=>!p.mega).length+' / '+regular.length+' Pokémon · '+owned.filter(p=>p.mega).length+' / '+megas.length+' Megas';
- const pending=pendingRewards(pokemonCollection,challengeProgress,frontierProgress),select=$('collection-source'),old=select.value;
+ const pending=pendingRewards(pokemonCollection,challengeProgress,frontierProgress,achievementRows||[]),select=$('collection-source'),old=select.value;
  select.replaceChildren();
  for(const r of pending){const o=element('option',r.label+' · '+r.pokemon+' Pokémon / '+r.megas+' Mega rewards');o.value=r.key;select.append(o);}
  if([...select.options].some(o=>o.value===old))select.value=old;
@@ -998,10 +1006,10 @@ function renderCollection(){
  if(r){
   const options=rewardChoices(catalog,pokemonCollection,r,kind);
   const rand=element('option','Random locked '+(kind==='megas'?'Mega / Primal':'Pokémon')+' ('+options.random.length+' remaining)');rand.value='random';choice.append(rand);
-  for(const p of options.drafted){const o=element('option',displaySpecies(p.label)+' — drafted');o.value=p.id;choice.append(o);}
+  for(const p of options.drafted){const o=element('option',displaySpecies(p.label)+(r.key.startsWith('achievement:')?' — achievement Pokémon':' — team member'));o.value=p.id;choice.append(o);}
   if([...choice.options].some(o=>o.value===previous))choice.value=previous;
   $('collection-claim').disabled=!r[kind]||!options.random.length;
-  $('collection-reward-note').textContent=r[kind]?options.drafted.length?'Choose a member of this winning draft, or a random locked form.':'No locked drafted form for this reward; random unlock available.':'No rewards of this type remain for this clear.';
+  $('collection-reward-note').textContent=r[kind]?options.drafted.length?'Choose an eligible Pokémon from this reward, or a random locked form.':'No eligible specific form for this reward; random unlock available.':'No rewards of this type remain for this source.';
  }
  const filter=$('collection-filter').value,form=$('collection-form').value,query=id($('collection-search').value),list=$('collection-list');
  const shown=catalog.filter(p=>(form==='all'||(form==='mega')===p.mega)&&(filter==='all'||(filter==='owned')===ownedBuild(pokemonCollection,p))&&(!query||id(displaySpecies(p.label)).includes(query)));
@@ -1016,11 +1024,11 @@ function initCollection(){
  $('collection-claim').onclick=()=>{try{
   if(session)throw Error('Finish the current battle before claiming rewards.');
   const key=$('collection-source').value,kind=$('collection-kind').value,choice=$('collection-choice').value;
-  const result=redeemReward(catalog,pokemonCollection,challengeProgress,key,kind,choice,Math.random,frontierProgress);
+  const result=redeemReward(catalog,pokemonCollection,challengeProgress,key,kind,choice,Math.random,frontierProgress,achievementRows||[]);
   try{localStorage.setItem(COLLECTION_KEY,JSON.stringify(result.collection));}catch{throw Error('Browser storage unavailable; reward not spent.');}
   pokemonCollection=result.collection;
   $('collection-status').textContent=displaySpecies(result.selected.label)+' unlocked!'+(result.selected.mega?' Its regular form is also unlocked.':'');
-  updatePicker();renderTeamSlots();refreshBattleSources();renderCollection();
+  updatePicker();renderTeamSlots();refreshBattleSources();renderCollection();renderAchievements();
  }catch(e){$('collection-status').textContent=e.message;}};
  $('collection-from-hall').onclick=()=>{openTab('teams');$('collection-panel').open=true;renderCollection();$('collection-panel').scrollIntoView({block:'start'});};
  renderCollection();
@@ -1029,7 +1037,7 @@ function frontierBuilds(format){return format==='doubles'?doubleBuilds():catalog
 function saveFrontier(next){
  frontierProgress=next;
  try{localStorage.setItem(FRONTIER_KEY,JSON.stringify(next));frontierStorageError=false;}catch{frontierStorageError=true;}
- try{renderFrontier();renderCollection();refreshAchievements();}catch(e){console.error('Frontier secondary view:',e);}
+ try{renderFrontier();refreshAchievements();renderCollection();}catch(e){console.error('Frontier secondary view:',e);}
 }
 function renderFrontier(){
  const run=frontierProgress.run,live=frontierActive(frontierProgress),busy=!!session;
