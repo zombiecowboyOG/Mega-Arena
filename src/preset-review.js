@@ -61,6 +61,12 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='ledianmega'){
+  const moves=format==='doubles'?['Drain Punch','Bullet Punch','Ice Punch','Protect']:['Drain Punch','U-turn','Knock Off','Bullet Punch'];
+  if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Ledian Huge Power attacker'))throw Error('Invalid Mega Ledian '+format+' preset');
+  s.ability='Iron Fist';
+  return {...p,set:s,role:'physical',review:changes};
+ }
  if(p.id==='noctowlmega'){
   const moves=format==='doubles'?['Hyper Voice','Air Slash','Tailwind','Protect']:['Boomburst','Shadow Ball','Roost','Nasty Plot'];
   if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Mega Noctowl Tinted Lens attacker'))throw Error('Invalid Mega Noctowl '+format+' preset');
