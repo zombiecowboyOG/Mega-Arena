@@ -97,7 +97,8 @@ try{
   await page.locator('#start').click();
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status==='battle');
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
-  assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
+  assert.equal(await page.locator('#arena-message').textContent(),'Gym Leader Brock wants to battle');
+  assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'failed');
   const recorded=await page.evaluate(()=>localStorage.getItem('mega.stats.v1'));
@@ -105,11 +106,15 @@ try{
   // A normal Battle-tab match is practice, even if the player forfeits.
   // Starting a battle intentionally collapses the settings panel; reopen it as a player would.
   if(!await page.locator('#match-settings').evaluate(el=>el.open))await page.locator('#match-settings > summary').click();
-  await page.selectOption('#battle-mode','human');await page.selectOption('#battle-format',format);await page.selectOption('#side1-source','random');await page.selectOption('#side2-source','random');
+  await page.selectOption('#battle-mode','human');await page.selectOption('#battle-format',format);await page.selectOption('#side1-source','random');await page.selectOption('#side2-source','brock');
   await page.locator('#start').click();await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+  assert.equal(await page.locator('#arena-message').textContent(),'Gym Leader Brock wants to battle');
+  assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
   assert.equal(await page.locator('#damage-calculator').evaluate(el=>el.open),false);
-  if(format==='singles'){await page.locator('#actions button').first().click();}else{await page.locator('#double-selection .double-options button').first().click();await page.locator('#double-selection .double-options button').first().click();}
+  if(format==='singles'){await page.locator('#actions button').first().click();}else{await page.locator('#double-selection .double-options button').first().click();assert.equal(await page.locator('#arena-message').textContent(),'Gym Leader Brock wants to battle');assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());await page.locator('#double-selection .double-options button').first().click();}
   await page.waitForFunction(()=>/Choose (your move|actions for both Pokémon)/.test(document.getElementById('prompt').textContent));
+  assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
+  assert.ok(!(await page.locator('#arena-message').textContent()).includes('wants to battle'));
   await page.locator('#damage-calculator > summary').click();
   await page.locator('#damage-calc-controls').waitFor({state:'visible'});
   assert.ok(await page.locator('#damage-calc-attacker option').count()>0);
@@ -241,9 +246,13 @@ try{
    await page.locator('#frontier-next').click();
    assert.ok((await page.locator('#p2health').textContent()).includes(name));
    assert.ok((await page.locator('#p2health').textContent()).includes(rank));
+   assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),name+' trainer sprite');
+   assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
    await page.locator('#start').click();
    await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
    assert.ok((await page.locator('#matchup').textContent()).includes(name));
+   assert.equal(await page.locator('#arena-message').textContent(),'Factory Head '+name+' wants to battle');
+   assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();
    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0]);
    assert.equal(saved.mode,'frontier');assert.equal(saved.p2,name);
