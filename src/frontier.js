@@ -7,18 +7,23 @@ import {requireValidTeam} from './validation.js';
 export const FRONTIER_KEY='mega.frontier.v1';
 export const facilities=Object.freeze([
  {id:'tower',name:'Battle Tower',description:'Bring an owned team and keep it for the entire streak.'},
- {id:'factory',name:'Battle Factory',description:'Choose one of three rental teams. After each win before Gold, optionally exchange one Pokémon with the defeated opponent.'}
+ {id:'factory',name:'Battle Factory',description:'Choose one of three rental teams. After each win before Gold, optionally exchange one Pokémon with the defeated opponent.'},
+ {id:'dome',name:'Battle Dome',description:'Bring an owned team into four-round, 16-entrant knockout tournaments. Inspect the bracket and your next opponent.'}
 ]);
 export const frontierFormats=['singles','doubles'];
 export const frontierSize=f=>f==='doubles'?4:3;
 export const SILVER_WINS=7,GOLD_WINS=14;
+export const DOME_ROUNDS=4,DOME_SILVER_WINS=8,DOME_GOLD_WINS=16;
+export const frontierThresholds=facility=>facility==='dome'?{silver:DOME_SILVER_WINS,gold:DOME_GOLD_WINS}:{silver:SILVER_WINS,gold:GOLD_WINS};
 // Arena adaptations: each Brain has a unique, released Mega ace, distinct
 // from all regional trainer ace species, including alternate Champion parties.
 export const frontierBrains=Object.freeze([
  {key:'frontier-anabel',name:'Anabel',role:'Salon Maiden',facility:'tower',rank:'silver',battle:SILVER_WINS,ace:'Snorlax',preferredMega:'snorlaxmega',party:['Alakazam','Entei','Snorlax'],doublesExtra:'Amoonguss'},
  {key:'frontier-palmer',name:'Palmer',role:'Tower Tycoon',facility:'tower',rank:'gold',battle:GOLD_WINS,ace:'Tyranitar',preferredMega:'tyranitarmega',party:['Cresselia','Excadrill','Tyranitar'],doublesExtra:'Rotom-Wash'},
  {key:'frontier-noland',name:'Noland',role:'Factory Head',facility:'factory',rank:'silver',battle:SILVER_WINS,ace:'Articuno',preferredMega:'articunomega',party:['Infernape','Swampert','Articuno'],doublesExtra:'Hitmontop'},
- {key:'frontier-thorton',name:'Thorton',role:'Factory Head',facility:'factory',rank:'gold',battle:GOLD_WINS,ace:'Aggron',preferredMega:'aggronmega',party:['Rotom-Wash','Hydreigon','Aggron'],doublesExtra:'Togekiss'}
+ {key:'frontier-thorton',name:'Thorton',role:'Factory Head',facility:'factory',rank:'gold',battle:GOLD_WINS,ace:'Aggron',preferredMega:'aggronmega',party:['Rotom-Wash','Hydreigon','Aggron'],doublesExtra:'Togekiss'},
+ {key:'frontier-tucker',name:'Tucker',role:'Dome Ace',facility:'dome',rank:'silver',battle:DOME_SILVER_WINS,ace:'Swampert',preferredMega:'swampertmega',party:['Charizard','Salamence','Swampert'],doublesExtra:'Pelipper'},
+ {key:'frontier-tucker',name:'Tucker',role:'Dome Ace',facility:'dome',rank:'gold',battle:DOME_GOLD_WINS,ace:'Swampert',preferredMega:'swampertmega',party:['Latias','Metagross','Swampert'],doublesExtra:'Pelipper'}
 ]);
 export function frontierBrain(run){
  const brain=frontierBrains.find(b=>b.facility===run?.facility&&b.battle===run.wins+1);
@@ -26,9 +31,46 @@ export function frontierBrain(run){
  const party=run.format==='doubles'?[...brain.party.slice(0,-1),brain.doublesExtra,brain.ace]:[...brain.party];
  return {...brain,party};
 }
+function domeRng(seed){
+ let n=seed>>>0;
+ return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};
+}
+export const domeRoundNames=['Round of 16','Quarterfinal','Semifinal','Final'];
+export const domeEntrantName=n=>n===0?'Player':n===16?'Dome Ace Tucker':'Dome Trainer '+String(n).padStart(2,'0');
+export function domeBracket(run){
+ if(run?.facility!=='dome')return null;
+ const complete=run.status==='complete',tournament=Math.min(3,Math.floor(run.wins/DOME_ROUNDS)),played=complete?DOME_ROUNDS:run.wins%DOME_ROUNDS;
+ const rng=domeRng((run.domeSeed^Math.imul(tournament+1,0x9e3779b9))>>>0);
+ const boss=tournament===1||tournament===3;
+ const ids=Array.from({length:15},(_,i)=>i+1);
+ if(boss)ids[14]=16;
+ // Player and Tucker start in opposite halves. Shuffle all other entrants.
+ const others=boss?ids.slice(0,-1):ids;
+ for(let i=others.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[others[i],others[j]]=[others[j],others[i]];}
+ let entries=[0,...others,...(boss?[16]:[])],rounds=[],opponent=null;
+ for(let r=0;r<DOME_ROUNDS;r++){
+  if(r>played){rounds.push({name:domeRoundNames[r],matches:[]});continue;}
+  const matches=[],next=[];
+  for(let i=0;i<entries.length;i+=2){
+   const a=entries[i],b=entries[i+1],player=a===0||b===0;
+   let winner=null;
+   if(r<played)winner=player?0:a===16||b===16?16:rng()<.5?a:b;
+   else if(player){opponent=a===0?b:a;if(run.status==='failed')winner=opponent;}
+   matches.push({a,b,winner});next.push(winner);
+  }
+  rounds.push({name:domeRoundNames[r],matches});
+  if(r===played)continue;
+  entries=next;
+ }
+ return {tournament:tournament+1,round:Math.min(played+1,DOME_ROUNDS),rounds,opponent,champion:complete?0:null};
+}
+export function frontierOpponentName(run){
+ const brain=frontierBrain(run);if(brain)return brain.name;
+ return run.facility==='dome'?domeEntrantName(domeBracket(run).opponent):frontierFacility(run.facility).name+' opponent '+(run.wins+1);
+}
 export function frontierOpponentTeam(Dex,dex,catalog,run,rng=Math.random){
  const brain=frontierBrain(run);
- if(!brain)return randomTeam(catalog,frontierSize(run.format),rng,null,{rarityWeighted:true});
+ if(!brain)return randomTeam(catalog,frontierSize(run.format),run.facility==='dome'?domeRng((run.domeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):rng,null,{rarityWeighted:true});
  if(trainerAceMega(brain,catalog)==='none')throw Error(brain.name+"'s assigned Mega is unavailable.");
  return normalizeTeam(dex,makeTrainerTeam(Dex,dex,catalog,brain),run.format);
 }
@@ -46,23 +88,24 @@ const recordKeys=facilities.flatMap(f=>frontierFormats.map(format=>frontierRecor
 export const frontierActive=p=>['choose','ready','exchange','battle'].includes(p?.run?.status);
 export function validFrontier(p,{allowBattle=false}={}){
  if(!obj(p)||p.version!==1||!obj(p.records)||!Object.entries(p.records).every(([k,r])=>{
-  if(!recordKeys.includes(k)||!obj(r)||!int(r.best,0,GOLD_WINS))return false;
+  if(!recordKeys.includes(k)||!obj(r)||!int(r.best,0,frontierThresholds(k.split(':')[0]).gold))return false;
   const format=k.split(':')[1];
-  for(const [rank,threshold] of [['silver',SILVER_WINS],['gold',GOLD_WINS]]){
+  for(const [rank,threshold] of Object.entries(frontierThresholds(k.split(':')[0]))){
    const entry=r[rank];if(entry==null){if(r.best>=threshold)return false;continue;}
    if(r.best<threshold||!obj(entry)||!str(entry.date)||!Number.isFinite(Date.parse(entry.date))||!Array.isArray(entry.team)||entry.team.length!==frontierSize(format)||!entry.team.every(safeId)||new Set(entry.team).size!==entry.team.length||!(entry.mega===null||safeId(entry.mega)))return false;
   }
   return true;
  }))return false;
  if(p.run===null)return true;
- const r=p.run;if(!obj(r)||!str(r.id)||!frontierFacility(r.facility)||!frontierFormats.includes(r.format)||!int(r.wins,0,GOLD_WINS)||!['choose','ready','exchange','failed','complete',...(allowBattle?['battle']:[])].includes(r.status)||!Array.isArray(r.offers)||!(r.mega===null||safeId(r.mega)))return false;
+ const r=p.run;if(!obj(r)||!str(r.id)||!frontierFacility(r.facility)||!frontierFormats.includes(r.format)||!int(r.wins,0,frontierThresholds(r.facility).gold)||!['choose','ready','exchange','failed','complete',...(allowBattle?['battle']:[])].includes(r.status)||!Array.isArray(r.offers)||!(r.mega===null||safeId(r.mega)))return false;
+ if(r.facility==='dome'?!int(r.domeSeed,0,0xffffffff):r.domeSeed!==undefined)return false;
  if(r.status==='exchange'){
   if(r.facility!=='factory'||!int(r.wins,1,GOLD_WINS-1)||!validTeam(r.exchange?.opponent,r.format))return false;
  }else if(r.exchange!==undefined)return false;
  if(r.status==='choose')return r.facility==='factory'&&r.wins===0&&r.team===null&&r.mega===null&&r.offers.length===3&&r.offers.every(t=>validTeam(t,r.format));
  if(r.offers.length!==0)return false;
  if(r.team===null)return r.status==='failed'&&r.wins===0&&r.mega===null;
- return validTeam(r.team,r.format)&&(r.status==='complete'?r.wins===GOLD_WINS:r.wins<GOLD_WINS);
+ return validTeam(r.team,r.format)&&(r.status==='complete'?r.wins===frontierThresholds(r.facility).gold:r.wins<frontierThresholds(r.facility).gold);
 }
 export function loadFrontier(raw){
  try{const p=JSON.parse(raw);if(validFrontier(p,{allowBattle:true})){
@@ -80,9 +123,9 @@ export function beginFrontier(p,dex,catalog,{facility,format,team=null,rng=Math.
  if(frontierActive(p))throw Error('Finish or abandon the current Frontier streak first.');
  if(!frontierFacility(facility)||!frontierFormats.includes(format))throw Error('Choose a valid Frontier facility and format.');
  const base={id:runID(),facility,format,wins:0,mega:null,reason:'',offers:[],team:null};
- if(facility==='tower'){
+ if(facility!=='factory'){
   const locked=normalizeTeam(dex,team,format);
-  return {...p,run:{...base,status:'ready',team:locked,mega:megaID(dex,catalog,locked)}};
+  return {...p,run:{...base,status:'ready',team:locked,mega:megaID(dex,catalog,locked),...(facility==='dome'?{domeSeed:Math.floor(Math.max(0,Math.min(1-Number.EPSILON,rng()))*4294967296)}:{})}};
  }
  const offers=Array.from({length:3},()=>normalizeTeam(dex,randomTeam(catalog,frontierSize(format),rng,null,{rarityWeighted:true}),format));
  return {...p,run:{...base,status:'choose',offers}};
@@ -124,18 +167,18 @@ export function enterFrontier(p){
  if(p.run?.status!=='ready')throw Error('No Frontier battle is ready.');
  return {...p,run:{...p.run,status:'battle'}};
 }
-export const frontierDifficulty=r=>r.wins>=SILVER_WINS-1?'hard':'normal';
+export const frontierDifficulty=r=>r.wins>=frontierThresholds(r.facility).silver-1?'hard':'normal';
 export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=null){
  const r=p.run;if(r?.status!=='battle')return p;
  if(outcome==='error')return {...p,run:{...r,status:'ready',reason:'Technical error; retry this battle.'}};
  if(outcome!=='win')return {...p,run:{...r,status:'failed',reason:outcome==='forfeit'?'Streak forfeited.':outcome==='draw'?'Draw ended the streak.':'Streak ended in defeat.'}};
  const wins=r.wins+1,key=frontierRecordKey(r.facility,r.format),record={best:0,...p.records[key]},next={...record,best:Math.max(record.best,wins)};
- const snapshot=()=>({date,team:r.team.map(s=>id(s.species)),mega:r.mega});
- if(wins===SILVER_WINS&&!next.silver)next.silver=snapshot();
- if(wins===GOLD_WINS&&!next.gold)next.gold=snapshot();
+ const {silver,gold}=frontierThresholds(r.facility),snapshot=()=>({date,team:r.team.map(s=>id(s.species)),mega:r.mega});
+ if(wins===silver&&!next.silver)next.silver=snapshot();
+ if(wins===gold&&!next.gold)next.gold=snapshot();
  // Snapshot the team that actually earned the Symbol before any exchange.
  const exchange=r.facility==='factory'&&wins<GOLD_WINS&&validTeam(opponent,r.format)?{opponent:clone(opponent)}:null;
- return {...p,records:{...p.records,[key]:next},run:{...r,wins,status:wins===GOLD_WINS?'complete':exchange?'exchange':'ready',reason:'',...(exchange?{exchange}:{})}};
+ return {...p,records:{...p.records,[key]:next},run:{...r,wins,status:wins===gold?'complete':exchange?'exchange':'ready',reason:'',...(exchange?{exchange}:{})}};
 }
 export function abandonFrontier(p){
  if(!frontierActive(p)||p.run.status==='battle')throw Error('No idle Frontier streak to abandon.');
