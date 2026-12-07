@@ -1,6 +1,8 @@
 // Run against the production bundle, not just draft engine functions.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import {trainerSpriteData} from '../src/trainer-sprite-data.generated.js';
+for(const key of ['frontier-anabel','frontier-palmer','frontier-noland','frontier-thorton'])assert.match(trainerSpriteData[key]?.src||'',/^data:image\/png;base64,/,key+' portrait must be bundled');
 import {createServer} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
