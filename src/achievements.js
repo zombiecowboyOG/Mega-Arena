@@ -2,7 +2,7 @@
 // store. Older saves and restored backups receive credit automatically.
 import {regions,getRegion,ballTier,defeatedTrainerCount} from './nuzlocke.js';
 import {battleFeats,emptyFeats} from './battle-feats.js';
-import {facilities,frontierFormats,frontierRecordKey} from './frontier.js';
+import {facilities,frontierFormatsFor,frontierRecordKey} from './frontier.js';
 const positive=v=>Number.isFinite(Number(v))&&Number(v)>0;
 const count=v=>Math.max(0,Math.floor(Number(v)||0));
 const formats=['singles','doubles'];
@@ -55,6 +55,6 @@ export function achievements(progress,stats,shinies,feats=emptyFeats(),frontier=
  for(const [target,name] of [[1,'A Rare Discovery'],[5,'Shiny Hunter'],[10,'Shiny Collector'],[25,'Shiny Enthusiast']])add('shinies-'+target,'Shinies',name,'Unlock '+target+' distinct shiny Pokémon form'+(target===1?'':'s')+'.',p.shinies,target);
  const earned=new Set(feats.earned);
  for(const f of battleFeats)add(f.id,'Battle Feats',f.name,f.description,earned.has(f.id)?1:0,1);
- for(const f of facilities)for(const mode of frontierFormats)for(const rank of ['silver','gold']){const label=mode==='doubles'?'Doubles':'Singles',symbol=rank==='silver'?'Silver':'Gold';add('frontier-'+f.id+'-'+mode+'-'+rank,'Frontier',f.name+' '+label+' '+symbol,'Earn the '+symbol+' Symbol in '+f.name+' '+label+'.',frontier?.records?.[frontierRecordKey(f.id,mode)]?.[rank]?1:0,1);}
+ for(const f of facilities)for(const mode of frontierFormatsFor(f.id))for(const rank of ['silver','gold']){const label=mode==='doubles'?'Doubles':'Singles',symbol=rank==='silver'?'Silver':'Gold';add('frontier-'+f.id+'-'+mode+'-'+rank,'Frontier',f.name+' '+label+' '+symbol,'Earn the '+symbol+' Symbol in '+f.name+' '+label+'.',frontier?.records?.[frontierRecordKey(f.id,mode)]?.[rank]?1:0,1);}
  return rows;
 }
