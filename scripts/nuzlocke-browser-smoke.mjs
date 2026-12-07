@@ -1,0 +1,46 @@
+// Run against the production bundle, not just draft engine functions.
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import {createServer} from 'node:http';
+import {readFile,stat} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+const root=resolve('dist'),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
+const server=createServer(async(req,res)=>{
+ try{let file=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(file!==root&&!file.startsWith(root+sep))throw Error('Invalid path');if((await stat(file)).isDirectory())file=resolve(file,'index.html');res.setHeader('Content-Type',types[extname(file)]||'application/octet-stream');res.end(await readFile(file));}catch{res.statusCode=404;res.end('Not found');}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({headless:true});
+try{
+ for(const format of ['singles','doubles']){
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const url='http://127.0.0.1:'+server.address().port+'/';
+  await page.goto(url,{waitUntil:'domcontentloaded'});
+  await page.locator('[data-tab="nuzlocke"]').click();
+  await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
+  await page.selectOption('#challenge-region','kanto');await page.selectOption('#challenge-format',format);
+  assert.ok(await page.locator('#challenge-start').isEnabled(),await page.locator('#challenge-status').textContent());
+  await page.locator('#challenge-start').click();
+  await page.locator('#challenge-draft').waitFor({state:'visible'});
+  assert.equal(await page.locator('#challenge-choices .draft-card').count(),3,await page.locator('#challenge-status').textContent());
+  await page.locator('#challenge-choices .draft-card').first().getByRole('button',{name:'Choose',exact:true}).click();
+  assert.match(await page.locator('#challenge-round').textContent(),/Round 2/);
+  const snapshot=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')));
+  assert.equal(snapshot.run.picks.length,1);
+  // Simulate an old/incomplete saved draft; reopening should regenerate only offers.
+  await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.run.choices=[];localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));});
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
+  await page.locator('#challenge-draft').waitFor({state:'visible'});
+  assert.equal(await page.locator('#challenge-choices .draft-card').count(),3,await page.locator('#challenge-status').textContent());
+  await page.locator('#challenge-resume-draft').click();
+  const recovered=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')));
+  assert.deepEqual(recovered.run.picks,snapshot.run.picks);assert.deepEqual(recovered.run.route,snapshot.run.route);assert.deepEqual(recovered.badges,snapshot.badges);
+  for(let i=1;i<6;i++)await page.locator('#challenge-choices .draft-card').first().getByRole('button',{name:'Choose',exact:true}).click();
+  await page.locator('#challenge-mega-step').waitFor({state:'visible'});
+  assert.ok(await page.locator('#challenge-mega option').count()>0);
+  await page.locator('#challenge-lock').click();await page.locator('#challenge-next').waitFor({state:'visible'});
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'ready');
+  assert.deepEqual(errors,[]);console.log('Browser Nuzlocke draft, reload and lock passed:',format);
+  await context.close();
+ }
+}finally{await browser.close();await new Promise(r=>server.close(r));}

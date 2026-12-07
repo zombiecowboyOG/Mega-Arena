@@ -12,7 +12,7 @@ import {intendedRole,roleDisplay} from './role-metrics.js';
 import {loadStats,identifyMega,recordBattle,selectStats,aggregateStats,groupStats} from './statistics.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
 import {marowakRoomTeam} from './marowak-room.js';
-import {regions,getRegion,regionalMegaReadiness,requireRegionalMegas,challengeDraftOptions,hasCrestAtDifficulty,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,mergeCrestRecords,recordFaint,hallRecords,hallSummary,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
+import {regions,getRegion,regionalMegaReadiness,requireRegionalMegas,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,mergeCrestRecords,recordFaint,hallRecords,hallSummary,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {alivePokemon,activePosition,availableSwitches,megaSuffix,requestedTargets,moveChoice,leadChoice} from './doubles.js';
 import {ArenaAI} from './arena-ai.js';
 import {createPlayback} from './playback.js';
@@ -503,7 +503,23 @@ function parseTeam(raw){const sets=Teams.import(raw);return Teams.pack(requireVa
 $('validate-team').onclick=()=>{try{validateEditor();$('validation-result').textContent='Team passed Arena validation.'}catch(e){$('validation-result').textContent=e.message}};
 let challengeProgress=loadProgress(localStorageSafe('mega.nuzlocke.v1')),challengeStorageError=false;
 function persistChallenge(){try{localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(challengeProgress));challengeStorageError=false}catch{challengeStorageError=true}}
-function saveChallenge(next){challengeProgress=next;persistChallenge();renderChallenge();refreshCrests();renderHall();}
+function saveChallenge(next){
+ // Build/validate offers before writing the new run. Render it before
+ // persisting so a failed render cannot strand an empty, locked draft.
+ if(next.run?.status==='draft'){
+  const choices=recoverDraftOffers(dex,challengeBuilds(next.run),next);
+  next={...next,run:{...next.run,choices}};
+ }
+ const previous=challengeProgress;challengeProgress=next;
+ try{renderChallenge();}catch(e){challengeProgress=previous;try{renderChallenge()}catch{}throw e;}
+ persistChallenge();
+ // Crest and Hall views are secondary and must not interrupt the draft.
+ try{refreshCrests();renderHall();}catch(e){console.error('Challenge secondary view:',e);}
+}
+function revealChallengeDraft(){
+ const draft=$('challenge-draft');
+ if(!draft.hidden){draft.scrollIntoView({block:'start',behavior:'auto'});}
+}
 function ballIcon(tier){
  const ball=element('span');ball.className='rank-ball ball-'+tier;ball.setAttribute('role','img');ball.setAttribute('aria-label',ballNames[tier]);ball.title=ballNames[tier];
  const cap=element('i');cap.className='ball-cap';ball.append(cap);
@@ -551,6 +567,7 @@ function renderChallenge(){
  const readiness=renderRegionReadiness($('challenge-region').value),paused=!!live&&!readiness.unlocked;
  $('challenge-start').disabled=!!live||!!session||!readiness.unlocked;$('challenge-region').disabled=!!live||!!session;$('challenge-difficulty').disabled=!!live||!!session;$('challenge-format').disabled=!!live||!!session;
  $('challenge-abandon').hidden=!live;$('challenge-abandon').disabled=!!session;
+ $('challenge-resume-draft').hidden=!draft||paused;$('challenge-resume-draft').disabled=!!session;
  $('challenge-draft').hidden=!draft||paused;$('challenge-run').hidden=!r?.team;
  $('challenge-next').hidden=r?.status!=='ready';$('challenge-next').disabled=!!session||paused;
  $('challenge-battle').hidden=!session?.challenge&&!(r&&['ready','complete','failed'].includes(r.status)&&r.team);
@@ -690,7 +707,7 @@ function initChallenge(){
  const legacy=challengeProgress.run;if(legacy?.status==='draft'){
   const oldPicks=legacy.picks.map(x=>catalog.find(p=>p.id===x)||catalog.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));
   if(oldPicks.some(p=>!p)||new Set(oldPicks.map(p=>p.family)).size!==oldPicks.length){challengeProgress=abandonRun(challengeProgress);challengeProgress.run.reason='Draft contained a removed cosmetic form. Start a new draft; earned crests are retained.';}
-  else{const picks=oldPicks.map(p=>p.id);const existing=legacy.choices.map(x=>catalog.find(p=>p.id===x)||catalog.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));const ok=existing.every(Boolean)&&new Set([...oldPicks,...existing].map(p=>p.family)).size===oldPicks.length+existing.length;
+  else{const picks=oldPicks.map(p=>p.id);const existing=legacy.choices.map(x=>catalog.find(p=>p.id===x)||catalog.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));const ok=existing.length===(oldPicks.length===6?0:3)&&existing.every(Boolean)&&new Set([...oldPicks,...existing].map(p=>p.family)).size===oldPicks.length+existing.length;
    challengeProgress={...challengeProgress,run:{...legacy,picks,choices:ok?existing.map(p=>p.id):challengeDraftOptions(dex,challengeBuilds(legacy),oldPicks,challengeProgress,legacy).map(p=>p.id)}};}
  }
  // Preserve previously earned cosmetic Mega Magearna crests on the retained form.
@@ -698,7 +715,17 @@ function initChallenge(){
  if(challengeProgress.run?.mega==='magearnaoriginalmega')challengeProgress.run.mega='magearnamega';
  for(const region of regions){const status=regionalMegaReadiness(region.id,catalog),o=element('option',region.name+(status.unlocked?'':' — Locked ('+status.ready+'/'+status.total+')'));o.value=region.id;$('challenge-region').append(o)}
  $('challenge-region').onchange=renderChallenge;
- $('challenge-start').onclick=()=>{try{const format=$('challenge-format').value,builds=format==='doubles'?doubleBuilds():catalog;saveChallenge(beginRun(challengeProgress,$('challenge-region').value,$('challenge-difficulty').value,draftOptions(dex,builds).map(x=>x.id),Math.random,format,catalog))}catch(e){$('challenge-status').textContent=e.message}};
+ $('challenge-format').onchange=renderChallenge;
+ $('challenge-start').onclick=()=>{
+  try{
+   const format=$('challenge-format').value,builds=format==='doubles'?doubleBuilds():catalog;
+   const region=$('challenge-region').value,difficulty=$('challenge-difficulty').value;
+   const choices=challengeDraftOptions(dex,builds,[],challengeProgress,{region,difficulty,format}).map(x=>x.id);
+   saveChallenge(beginRun(challengeProgress,region,difficulty,choices,Math.random,format,catalog));
+   revealChallengeDraft();
+  }catch(e){$('challenge-status').textContent='Unable to start draft: '+e.message;console.error('Start regional draft:',e);}
+ };
+ $('challenge-resume-draft').onclick=()=>{try{saveChallenge(challengeProgress);revealChallengeDraft();}catch(e){$('challenge-status').textContent='Unable to resume draft: '+e.message;}};
  $('challenge-abandon').onclick=()=>{if(!session&&confirm('Abandon this run? Earned crests will be kept.'))saveChallenge(abandonRun(challengeProgress))};
  $('challenge-lock').onclick=()=>{try{requireRegionalMegas(challengeProgress.run?.region,catalog);const builds=challengeBuilds(),picks=challengeProgress.run.picks.map(x=>builds.find(p=>p.id===x)),key=$('challenge-mega').value,team=finishDraft(builds,picks,key),mega=draftMegas(builds,picks).find(x=>x.key===key);requireValidTeam(Dex,dex,team);saveChallenge(lockTeam(challengeProgress,team,mega.preset.id))}catch(e){$('challenge-status').textContent=e.message}};
  $('challenge-next').onclick=()=>{if(session)return;document.querySelector('[data-tab="battle"]').click();void start(true)};

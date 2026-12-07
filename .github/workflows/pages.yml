@@ -21,6 +21,12 @@ jobs:
       - run: npm install
       - run: npm test
       - run: npm run build
+      - name: Install browser smoke-test tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Verify regional draft in production browser bundle
+        run: node scripts/nuzlocke-browser-smoke.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

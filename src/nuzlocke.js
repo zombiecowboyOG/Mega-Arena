@@ -2,7 +2,8 @@
 // team after every victory (including fainted members). A loss/draw/forfeit ends it.
 import {regionalRoutes} from './regional-trainers.js';
 import {getTrainer,trainerAceMega} from './trainers.js';
-import {draftOptions} from './team-modes.js';
+import {draftOptions,draftMegas} from './team-modes.js';
+import {occupiesMegaSlot,id} from './roster.js';
 export const regions=[
  {id:'kanto',name:'Kanto',badge:'Kanto League Crest',symbol:'K',trainers:['brock','misty','surge','erika','koga','sabrina','blaine','giovanni','lorelei','bruno','agatha','lance','blue']},
  ...regionalRoutes
@@ -80,6 +81,22 @@ export function hasCrestAtDifficulty(progress,megaId,run=progress.run){
 }
 export function challengeDraftOptions(dex,catalog,picks,progress,run=progress.run,rng=Math.random){
  return draftOptions(dex,catalog,picks,rng,{preferredMega:mega=>!hasCrestAtDifficulty(progress,mega.id,run)});
+}
+// Recover incomplete/obsolete offer lists without changing the route, selected
+// Pokémon, earned crests or other saved progress. A valid list stays intact.
+export function recoverDraftOffers(dex,catalog,progress,run=progress.run,rng=Math.random){
+ if(run?.status!=='draft')return run?.choices||[];
+ if(run.picks.length===6)return [];
+ const byId=new Map(catalog.map(p=>[p.id,p])),picks=run.picks.map(key=>byId.get(key));
+ if(picks.some(p=>!p||p.mega||occupiesMegaSlot(dex,p.set)))throw Error('A previously selected Pokémon is unavailable. The saved draft was not changed.');
+ const family=p=>p.family||id(p.base);
+ const choices=(run.choices||[]).map(key=>byId.get(key));
+ const finalNeedsMega=picks.length===5&&!draftMegas(catalog,picks).length;
+ const valid=choices.length===3&&choices.every(p=>p&&!p.mega&&!occupiesMegaSlot(dex,p.set)&&(!finalNeedsMega||draftMegas(catalog,[p]).length))&&new Set([...picks,...choices].map(family)).size===picks.length+3;
+ if(valid)return run.choices;
+ const next=challengeDraftOptions(dex,catalog,picks,progress,run,rng).map(p=>p.id);
+ if(next.length!==3)throw Error('Unable to generate three legal draft choices.');
+ return next;
 }
 export const potentialBall=run=>ballTier({difficulty:run?.difficulty,flawless:run?.faintTracking===true&&run?.faints===0});
 // Simulator faint events identify the side, not the sprite's current form.
