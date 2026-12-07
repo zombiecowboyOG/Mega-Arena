@@ -39,7 +39,10 @@ function battleShiny(species,side,ident){
  const original=session.shinyTeam.find(set=>(set.name||set.species)===name);
  return session.shinies.isShiny(shinyKey(dex,original?.species||species));
 }
-let battleStats=loadStats(localStorageSafe('mega.stats.v1')),statsStorageError=false;
+const rawBattleStats=localStorageSafe('mega.stats.v1');
+let battleStats=loadStats(rawBattleStats),statsStorageError=false;
+// Migrate legacy statistics once without touching any other save keys.
+try{const old=JSON.parse(rawBattleStats);if(old?.version===1&&old.rows&&typeof old.rows==='object'&&!Array.isArray(old.rows)&&Object.keys(old.rows).length!==Object.keys(battleStats.rows).length)persistStats();}catch{}
 const $=x=>document.getElementById(x);const setStatus=s=>$('status').textContent=s;
 const arenaMessage=s=>{$('arena-message').textContent=s||' ';$('arena-message').classList.toggle('active-message',!!s);};
 for(const key of ['difficulty','difficulty1','battle-speed']){const el=$(key),saved=localStorageSafe('mega.'+key);if(saved&&Array.from(el.options).some(o=>o.value===saved))el.value=saved;el.onchange=()=>{try{localStorage.setItem('mega.'+key,el.value)}catch{}};}

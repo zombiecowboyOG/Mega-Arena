@@ -13,12 +13,14 @@ const browser=await chromium.launch({headless:true});
 try{
  for(const format of ['singles','doubles']){
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+  await context.addInitScript(()=>{if(!localStorage.getItem('smoke.legacy-seeded')){localStorage.setItem('smoke.legacy-seeded','1');localStorage.setItem('mega.stats.v1',JSON.stringify({version:1,rows:{legacyPractice:{mode:'human',battles:3},legacySpectator:{mode:'spectate',battles:4},legacyPlaytest:{mode:'playtest',battles:100},legacyChallenge:{mode:'challenge',mega:'none',format:'singles',difficulty:'normal',opponentKey:'brock',opponent:'Brock',battles:2,wins:2}}}));}});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('Browser exception:',e.message)});page.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource'))console.error('Browser console:',m.text())});
   const url='http://127.0.0.1:'+server.address().port+'/';
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.locator('[data-tab="nuzlocke"]').click();
   await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
   await page.selectOption('#challenge-region','kanto');await page.selectOption('#challenge-format',format);
+  assert.deepEqual(await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('mega.stats.v1')).rows)),['legacyChallenge']);
   assert.ok(await page.locator('#challenge-start').isEnabled(),await page.locator('#challenge-status').textContent());
   await page.locator('#challenge-start').click();
   await page.locator('#challenge-draft').waitFor({state:'visible'});

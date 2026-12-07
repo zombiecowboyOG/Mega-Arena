@@ -43,13 +43,13 @@ test('expanded role telemetry excludes historical records from new metric denomi
 });
 
 test('practice, spectator and automated playtests never alter Nuzlocke records',()=>{
- const legacy={version:1,rows:{oldHuman:{...meta,mode:'human',battles:5,wins:4},oldAI:{...meta,mode:'spectate',battles:8,wins:2},oldTest:{...meta,mode:'playtest',battles:100,wins:60}}};
- let s=loadStats(JSON.stringify(legacy));const snapshot=JSON.stringify(s);
+ const legacy={version:1,rows:{oldHuman:{...meta,mode:'human',battles:5,wins:4},oldAI:{...meta,mode:'spectate',battles:8,wins:2},oldTest:{...meta,mode:'playtest',battles:100,wins:60},oldChallenge:{...meta,battles:3,wins:2,losses:1}}};
+ let s=loadStats(JSON.stringify(legacy));assert.deepEqual(s.rows,{oldChallenge:legacy.rows.oldChallenge});const snapshot=JSON.stringify(s);
  for(const mode of ['human','spectate','practice','playtest'])for(const outcome of ['win','loss','draw','forfeit','error','turn-limit','incomplete'])assert.equal(recordBattle(s,{...meta,mode},{outcome,transformed:true,damage:500}),s);
  assert.equal(JSON.stringify(s),snapshot);
- assert.equal(aggregateStats(selectStats(competitiveStats(s))).battles,0);
+ assert.equal(aggregateStats(selectStats(competitiveStats(s))).battles,3);
  s=recordBattle(s,meta,{outcome:'win',transformed:true,damage:100});
  s=recordBattle(s,{...meta,mode:'playtest'},{outcome:'loss'});
- const active=competitiveStats(s);assert.equal(aggregateStats(selectStats(active)).battles,1);
- assert.deepEqual(s.rows.oldHuman,legacy.rows.oldHuman);assert.deepEqual(s.rows.oldAI,legacy.rows.oldAI);assert.deepEqual(s.rows.oldTest,legacy.rows.oldTest);
+ const active=competitiveStats(s);assert.equal(aggregateStats(selectStats(active)).battles,4);
+ assert.equal(s.rows.oldHuman,undefined);assert.equal(s.rows.oldAI,undefined);assert.equal(s.rows.oldTest,undefined);assert.deepEqual(s.rows.oldChallenge,legacy.rows.oldChallenge);assert.deepEqual(loadStats(JSON.stringify(s)),s);
 });

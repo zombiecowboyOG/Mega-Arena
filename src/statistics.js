@@ -4,7 +4,7 @@ import {id,primalTarget,rayquazaMegaSet} from './roster.js';
 import {blankRole,roleFields,roleSummary} from './role-metrics.js';
 export const emptyStats=()=>({version:1,rows:{}});
 export function loadStats(raw){
- try{const s=JSON.parse(raw);if(s?.version===1&&s.rows&&typeof s.rows==='object'&&!Array.isArray(s.rows))return s;}catch{}
+ try{const s=JSON.parse(raw);if(s?.version===1&&s.rows&&typeof s.rows==='object'&&!Array.isArray(s.rows))return competitiveStats(s);}catch{}
  return emptyStats();
 }
 export function identifyMega(dex,catalog,sets){
@@ -19,8 +19,8 @@ export function identifyMega(dex,catalog,sets){
 const numbers=['battles','wins','losses','draws','forfeits','limited','transformed','transformedCompleted','survived','damage','activations','moves','turns'];
 const blank=()=>Object.fromEntries(numbers.map(k=>[k,0]));
 export const isRecordedMode=mode=>mode==='challenge';
-// Historical practice and playtest rows remain in local storage, but never contribute to active records or exports.
-export function competitiveStats(stats){return {...stats,rows:Object.fromEntries(Object.entries(stats.rows).filter(([,row])=>isRecordedMode(row.mode)))};}
+// Only Nuzlocke rows are retained. Legacy practice and playtest rows are removed on load.
+export function competitiveStats(stats){return {...stats,rows:Object.fromEntries(Object.entries(stats.rows).filter(([,row])=>isRecordedMode(row?.mode)))};}
 export function recordBattle(stats,meta,result){
  if(!isRecordedMode(meta.mode))return stats;
  const outcome=result.outcome;
