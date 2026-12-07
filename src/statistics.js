@@ -18,11 +18,14 @@ export function identifyMega(dex,catalog,sets){
 }
 const numbers=['battles','wins','losses','draws','forfeits','limited','transformed','transformedCompleted','survived','damage','activations','moves','turns'];
 const blank=()=>Object.fromEntries(numbers.map(k=>[k,0]));
+export const isRecordedMode=mode=>mode==='challenge'||mode==='playtest';
+// Historical practice rows remain in local storage, but never contribute to active records or exports.
+export function competitiveStats(stats){return {...stats,rows:Object.fromEntries(Object.entries(stats.rows).filter(([,row])=>isRecordedMode(row.mode)))};}
 export function recordBattle(stats,meta,result){
+ if(!isRecordedMode(meta.mode))return stats;
  const outcome=result.outcome;
  if(!['win','loss','draw','forfeit','turn-limit','incomplete'].includes(outcome))return stats;
  if(['turn-limit','incomplete'].includes(outcome)&&meta.mode!=='playtest')return stats;
- if(outcome==='forfeit'&&meta.mode==='spectate')return stats;
  const key=JSON.stringify([meta.mega||'none',meta.format,meta.mode,meta.difficulty,meta.opponentKey||'random',meta.size||0,meta.selfDifficulty||'']);
  const row={...blank(),...stats.rows[key],...meta,updatedAt:new Date().toISOString()};
  row.battles++;row.turns+=Number(result.turns)||0;

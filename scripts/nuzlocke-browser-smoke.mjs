@@ -85,6 +85,13 @@ try{
   assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'failed');
+  const recorded=await page.evaluate(()=>localStorage.getItem('mega.stats.v1'));
+  assert.ok(Object.values(JSON.parse(recorded).rows).some(row=>row.mode==='challenge'&&row.forfeits===1));
+  // A normal Battle-tab match is practice, even if the player forfeits.
+  await page.selectOption('#battle-mode','human');await page.selectOption('#battle-format',format);await page.selectOption('#side1-source','random');await page.selectOption('#side2-source','random');
+  await page.locator('#start').click();await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+  await page.locator('#stop').click();assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
+  await page.locator('[data-tab="stats"]').click();assert.deepEqual(await page.locator('#stats-mode option').evaluateAll(els=>els.map(e=>e.value)),['challenge','playtest','all']);
   assert.deepEqual(errors,[]);console.log('Browser Nuzlocke draft, reload, lock and trainer preview passed:',format);
   await context.close();
  }

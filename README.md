@@ -117,3 +117,6 @@ Only in the regular teambuilder, check Save as Singles/Doubles default before ap
 
 ### Pre-battle trainer portraits
 The opponent platform displays the selected named trainer before battle, and the regional challenge opens a pre-battle preview when choosing the next opponent. Portraits are sourced unchanged from Pokémon Showdown (https://play.pokemonshowdown.com/sprites/trainers/); artists are credited next to their sprite and in the generated trainer-sprites/credits.json file. Missing assets retain a named opponent without substituting an unrelated trainer. Pokémon sprites replace the portrait when battle starts.
+
+### Practice battles are unrecorded
+The main Battle page is for practice, including Player vs AI and AI vs AI. No result from this mode updates battle statistics. Regional Nuzlocke battles and automated playtests remain recorded. Historical practice rows are retained in local storage but excluded from statistics views and exports. Existing shiny unlock behavior is unchanged.
