@@ -9,7 +9,8 @@ export const facilities=Object.freeze([
  {id:'tower',name:'Battle Tower',description:'Bring an owned team and keep it for the entire streak.'},
  {id:'factory',name:'Battle Factory',description:'Choose one of three rental teams. After each win before Gold, optionally exchange one Pokémon with the defeated opponent.'},
  {id:'dome',name:'Battle Dome',description:'Bring an owned team into four-round, 16-entrant knockout tournaments. Inspect the bracket and your next opponent.'},
- {id:'pike',name:'Battle Pike',description:'Choose among three mysterious doors before each ordinary battle. Hints suggest possible dangers; each room changes the upcoming encounter.'}
+ {id:'pike',name:'Battle Pike',description:'Choose among three mysterious doors before each ordinary battle. Hints suggest possible dangers; each room changes the upcoming encounter.'},
+ {id:'pyramid',name:'Battle Pyramid',description:'Explore dark floors, collect limited healing supplies and preserve your team’s HP across battles.'}
 ]);
 export const frontierFormats=['singles','doubles'];
 export const frontierSize=f=>f==='doubles'?4:3;
@@ -26,7 +27,9 @@ export const frontierBrains=Object.freeze([
  {key:'frontier-tucker',name:'Tucker',role:'Dome Ace',facility:'dome',rank:'silver',battle:DOME_SILVER_WINS,ace:'Swampert',preferredMega:'swampertmega',party:['Charizard','Salamence','Swampert'],doublesExtra:'Pelipper'},
  {key:'frontier-tucker',name:'Tucker',role:'Dome Ace',facility:'dome',rank:'gold',battle:DOME_GOLD_WINS,ace:'Swampert',preferredMega:'swampertmega',party:['Latias','Metagross','Swampert'],doublesExtra:'Pelipper'},
  {key:'frontier-lucy',name:'Lucy',role:'Pike Queen',facility:'pike',rank:'silver',battle:SILVER_WINS,ace:'Arbok',preferredMega:'arbokmega',party:['Seviper','Milotic','Arbok'],doublesExtra:'Shuckle'},
- {key:'frontier-lucy',name:'Lucy',role:'Pike Queen',facility:'pike',rank:'gold',battle:GOLD_WINS,ace:'Arbok',preferredMega:'arbokmega',party:['Steelix','Gyarados','Arbok'],doublesExtra:'Seviper'}
+ {key:'frontier-lucy',name:'Lucy',role:'Pike Queen',facility:'pike',rank:'gold',battle:GOLD_WINS,ace:'Arbok',preferredMega:'arbokmega',party:['Steelix','Gyarados','Arbok'],doublesExtra:'Seviper'},
+ {key:'frontier-brandon',name:'Brandon',role:'Pyramid King',facility:'pyramid',rank:'silver',battle:SILVER_WINS,ace:'Aerodactyl',preferredMega:'aerodactylmega',party:['Regirock','Regice','Aerodactyl'],doublesExtra:'Registeel'},
+ {key:'frontier-brandon',name:'Brandon',role:'Pyramid King',facility:'pyramid',rank:'gold',battle:GOLD_WINS,ace:'Aerodactyl',preferredMega:'aerodactylmega',party:['Registeel','Regigigas','Aerodactyl'],doublesExtra:'Regirock'}
 ]);
 export function frontierBrain(run){
  const brain=frontierBrains.find(b=>b.facility===run?.facility&&b.battle===run.wins+1);
@@ -73,6 +76,47 @@ export function applyPikeHazard(battle,run){
  battle.add('-sidestart',target,label);
  return true;
 }
+// Compact expedition: one persistent 3x3 map per floor. A tile can reward
+// supplies or inflict attrition only on its first visit.
+export const PYRAMID_WIDTH=3,PYRAMID_EXIT=8,PYRAMID_MAX_SUPPLIES=4;
+export function pyramidFloor(run){
+ if(run?.facility!=='pyramid')return [];
+ const rng=domeRng((run.pyramidSeed^Math.imul(run.wins+1,0x27d4eb2d))>>>0),middle=['cache','trap','trap','trap','clear','clear','clear'];
+ for(let i=middle.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[middle[i],middle[j]]=[middle[j],middle[i]];}
+ return ['start',...middle,'exit'];
+}
+const adjacent=(a,b)=>Math.abs(a%3-b%3)+Math.abs(Math.floor(a/3)-Math.floor(b/3))===1;
+export function pyramidNeighbors(run){
+ if(run?.status!=='explore'||run.facility!=='pyramid')return [];
+ return Array.from({length:9},(_,i)=>i).filter(i=>adjacent(run.pyramid.position,i));
+}
+export function movePyramid(p,index){
+ const r=p.run;
+ if(!int(index,0,8)||!pyramidNeighbors(r).includes(index))throw Error('Choose an adjacent Pyramid tile.');
+ const q=r.pyramid,seen=q.visited.includes(index),tile=pyramidFloor(r)[index];
+ const next={...q,position:index,visited:seen?[...q.visited]:[...q.visited,index],hp:[...q.hp],notice:seen?'Returned to a cleared tile.':'Explored a quiet passage.'};
+ if(!seen&&tile==='cache'){next.supplies=Math.min(PYRAMID_MAX_SUPPLIES,q.supplies+1);next.notice=next.supplies===q.supplies?'Supply bag already full.':'Found one healing supply.';}
+ if(!seen&&tile==='trap'){next.hp=next.hp.map(h=>Math.max(1,h-15));next.notice='A trap drains 15% of every team member’s maximum HP.';}
+ if(tile==='exit')next.notice=frontierBrain(r)?'Reached the summit chamber. Pyramid King Brandon awaits.':'Found the staircase. Defeat its guardian to ascend.';
+ return {...p,run:{...r,pyramid:next,status:tile==='exit'?'ready':'explore'}};
+}
+export function usePyramidSupply(p,index){
+ const r=p.run,q=r?.pyramid;
+ if(r?.facility!=='pyramid'||!['explore','ready'].includes(r.status)||!int(index,0,r.team.length-1)||!q.supplies||q.hp[index]>=100)throw Error('No healing supply can be used on that Pokémon.');
+ return {...p,run:{...r,pyramid:{...q,supplies:q.supplies-1,hp:q.hp.map((h,i)=>i===index?Math.min(100,h+50):h),notice:'Restored up to 50% maximum HP to '+r.team[index].species+'.'}}};
+}
+// Store references to the original simulator party, not its reordered active
+// slots, so Mega Evolution, switching and Transform cannot misattribute HP.
+export function applyPyramidHealth(battle,run){
+ if(run?.facility!=='pyramid')return [];
+ const party=[...battle.p1.pokemon];
+ if(party.length!==run.pyramid.hp.length)throw Error('Pyramid party size changed.');
+ party.forEach((mon,i)=>{mon.hp=Math.max(1,Math.floor(mon.maxhp*run.pyramid.hp[i]/100));});
+ return party;
+}
+export function pyramidHealthSnapshot(party){
+ return party.map(mon=>Math.max(1,Math.min(100,Math.floor(100*mon.hp/mon.maxhp))));
+}
 export const domeRoundNames=['Round of 16','Quarterfinal','Semifinal','Final'];
 export const domeEntrantName=n=>n===0?'Player':n===16?'Dome Ace Tucker':'Dome Trainer '+String(n).padStart(2,'0');
 export function domeBracket(run){
@@ -108,7 +152,7 @@ export function frontierOpponentName(run){
 }
 export function frontierOpponentTeam(Dex,dex,catalog,run,rng=Math.random){
  const brain=frontierBrain(run);
- if(!brain)return randomTeam(catalog,frontierSize(run.format),run.facility==='dome'?domeRng((run.domeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='pike'?domeRng((run.pikeSeed^Math.imul(run.wins+1,0x85ebca6b)^Math.imul((run.pikeDoor??0)+1,0x9e3779b9))>>>0):rng,null,{rarityWeighted:true});
+ if(!brain)return randomTeam(catalog,frontierSize(run.format),run.facility==='dome'?domeRng((run.domeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='pike'?domeRng((run.pikeSeed^Math.imul(run.wins+1,0x85ebca6b)^Math.imul((run.pikeDoor??0)+1,0x9e3779b9))>>>0):run.facility==='pyramid'?domeRng((run.pyramidSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):rng,null,{rarityWeighted:true});
  if(trainerAceMega(brain,catalog)==='none')throw Error(brain.name+"'s assigned Mega is unavailable.");
  return normalizeTeam(dex,makeTrainerTeam(Dex,dex,catalog,brain),run.format);
 }
@@ -123,7 +167,7 @@ const validSet=s=>obj(s)&&str(s.species)&&Array.isArray(s.moves)&&s.moves.length
 const validTeam=(team,format)=>Array.isArray(team)&&team.length===frontierSize(format)&&team.every(validSet)&&new Set(team.map(s=>id(s.species))).size===team.length;
 export const freshFrontier=()=>({version:1,run:null,records:{}});
 const recordKeys=facilities.flatMap(f=>frontierFormats.map(format=>frontierRecordKey(f.id,format)));
-export const frontierActive=p=>['choose','ready','exchange','room','battle'].includes(p?.run?.status);
+export const frontierActive=p=>['choose','ready','exchange','room','explore','battle'].includes(p?.run?.status);
 export function validFrontier(p,{allowBattle=false}={}){
  if(!obj(p)||p.version!==1||!obj(p.records)||!Object.entries(p.records).every(([k,r])=>{
   if(!recordKeys.includes(k)||!obj(r)||!int(r.best,0,frontierThresholds(k.split(':')[0]).gold))return false;
@@ -135,7 +179,7 @@ export function validFrontier(p,{allowBattle=false}={}){
   return true;
  }))return false;
  if(p.run===null)return true;
- const r=p.run;if(!obj(r)||!str(r.id)||!frontierFacility(r.facility)||!frontierFormats.includes(r.format)||!int(r.wins,0,frontierThresholds(r.facility).gold)||!['choose','ready','exchange','room','failed','complete',...(allowBattle?['battle']:[])].includes(r.status)||!Array.isArray(r.offers)||!(r.mega===null||safeId(r.mega)))return false;
+ const r=p.run;if(!obj(r)||!str(r.id)||!frontierFacility(r.facility)||!frontierFormats.includes(r.format)||!int(r.wins,0,frontierThresholds(r.facility).gold)||!['choose','ready','exchange','room','explore','failed','complete',...(allowBattle?['battle']:[])].includes(r.status)||!Array.isArray(r.offers)||!(r.mega===null||safeId(r.mega)))return false;
  if(r.facility==='dome'?!int(r.domeSeed,0,0xffffffff):r.domeSeed!==undefined)return false;
  if(r.facility==='pike'){
   if(!int(r.pikeSeed,0,0xffffffff)||r.pikeDoor!==undefined&&!int(r.pikeDoor,0,2))return false;
@@ -143,6 +187,13 @@ export function validFrontier(p,{allowBattle=false}={}){
   if(['ready','battle'].includes(r.status)&&(frontierBrain(r)?r.pikeDoor!==undefined:!int(r.pikeDoor,0,2)))return false;
   if(r.status==='complete'&&r.pikeDoor!==undefined)return false;
  }else if(r.pikeSeed!==undefined||r.pikeDoor!==undefined||r.status==='room')return false;
+ if(r.facility==='pyramid'){
+  const q=r.pyramid;
+  if(!int(r.pyramidSeed,0,0xffffffff)||!obj(q)||!int(q.position,0,8)||!int(q.supplies,0,PYRAMID_MAX_SUPPLIES)||!Array.isArray(q.hp)||q.hp.length!==frontierSize(r.format)||!q.hp.every(h=>int(h,1,100))||!Array.isArray(q.visited)||!q.visited.includes(0)||!q.visited.includes(q.position)||new Set(q.visited).size!==q.visited.length||!q.visited.every(i=>int(i,0,8))||!str(q.notice))return false;
+  if(r.status==='explore'&&q.visited.includes(PYRAMID_EXIT))return false;
+  if(['ready','battle','complete'].includes(r.status)&&q.position!==PYRAMID_EXIT)return false;
+  if(!['explore','ready','battle','complete','failed'].includes(r.status))return false;
+ }else if(r.pyramid!==undefined||r.pyramidSeed!==undefined||r.status==='explore')return false;
  if(r.status==='exchange'){
   if(r.facility!=='factory'||!int(r.wins,1,GOLD_WINS-1)||!validTeam(r.exchange?.opponent,r.format))return false;
  }else if(r.exchange!==undefined)return false;
@@ -169,7 +220,7 @@ export function beginFrontier(p,dex,catalog,{facility,format,team=null,rng=Math.
  const base={id:runID(),facility,format,wins:0,mega:null,reason:'',offers:[],team:null};
  if(facility!=='factory'){
   const locked=normalizeTeam(dex,team,format);
-  return {...p,run:{...base,status:facility==='pike'?'room':'ready',team:locked,mega:megaID(dex,catalog,locked),...(['dome','pike'].includes(facility)?{[facility+'Seed']:Math.floor(Math.max(0,Math.min(1-Number.EPSILON,rng()))*4294967296)}:{})}};
+  return {...p,run:{...base,status:facility==='pike'?'room':facility==='pyramid'?'explore':'ready',team:locked,mega:megaID(dex,catalog,locked),...(facility==='pyramid'?{pyramid:{position:0,visited:[0],hp:locked.map(()=>100),supplies:2,notice:'Entered the Pyramid.'}}:{}),...(['dome','pike','pyramid'].includes(facility)?{[facility+'Seed']:Math.floor(Math.max(0,Math.min(1-Number.EPSILON,rng()))*4294967296)}:{})}};
  }
  const offers=Array.from({length:3},()=>normalizeTeam(dex,randomTeam(catalog,frontierSize(format),rng,null,{rarityWeighted:true}),format));
  return {...p,run:{...base,status:'choose',offers}};
@@ -212,7 +263,7 @@ export function enterFrontier(p){
  return {...p,run:{...p.run,status:'battle'}};
 }
 export const frontierDifficulty=r=>r.wins>=frontierThresholds(r.facility).silver-1||pikeRoom(r)?.id==='ambush'?'hard':'normal';
-export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=null){
+export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=null,pyramidHP=null){
  const r=p.run;if(r?.status!=='battle')return p;
  if(outcome==='error')return {...p,run:{...r,status:'ready',reason:'Technical error; retry this battle.'}};
  if(outcome!=='win')return {...p,run:{...r,status:'failed',reason:outcome==='forfeit'?'Streak forfeited.':outcome==='draw'?'Draw ended the streak.':'Streak ended in defeat.'}};
@@ -223,7 +274,9 @@ export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=
  // Snapshot the team that actually earned the Symbol before any exchange.
  const exchange=r.facility==='factory'&&wins<GOLD_WINS&&validTeam(opponent,r.format)?{opponent:clone(opponent)}:null;
  const {pikeDoor,...rest}=r;
- return {...p,records:{...p.records,[key]:next},run:{...rest,wins,status:wins===gold?'complete':exchange?'exchange':r.facility==='pike'&&!frontierBrain({...r,wins})?'room':'ready',reason:'',...(exchange?{exchange}:{})}};
+ const expedition=r.facility==='pyramid',hp=expedition&&Array.isArray(pyramidHP)&&pyramidHP.length===r.team.length&&pyramidHP.every(h=>int(h,1,100))?pyramidHP:r.pyramid?.hp;
+ const pyramid=expedition?{...r.pyramid,hp:[...hp],...(wins===gold?{notice:'Reached the top of the Pyramid.'}:{position:0,visited:[0],notice:'Ascended to the next floor. HP carries over.'})}:null;
+ return {...p,records:{...p.records,[key]:next},run:{...rest,wins,status:wins===gold?'complete':exchange?'exchange':expedition?'explore':r.facility==='pike'&&!frontierBrain({...r,wins})?'room':'ready',reason:'',...(exchange?{exchange}:{}),...(pyramid?{pyramid}:{})}};
 }
 export function abandonFrontier(p){
  if(!frontierActive(p)||p.run.status==='battle')throw Error('No idle Frontier streak to abandon.');
