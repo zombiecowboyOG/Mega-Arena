@@ -541,7 +541,7 @@ export function makeMod(Dex){
   if(m.addedMoves.length){const raw=Dex.data?.Learnsets?.[id(m.base)];if(raw?.learnset)Learnsets[id(m.base)]={...raw,learnset:{...raw.learnset,...Object.fromEntries(m.addedMoves.map(move=>[id(move),['9M']]))}};}
  }
  for(const name of ['machop','machoke','machamp']){const raw=Dex.data?.Learnsets?.[name];if(raw?.learnset){const learnset={...raw.learnset};delete learnset.poweruppunch;Learnsets[name]={...raw,learnset};}}
- const shinyEntry={onBegin(){this.megaArenaPikeSetup?.(this);},onSwitchInPriority:100,onSwitchIn(pokemon){this.megaArenaShinyEntry?.(pokemon);}};
+ const shinyEntry={onBegin(){this.megaArenaPikeSetup?.(this);this.megaArenaPyramidSetup?.(this);},onSwitchInPriority:100,onSwitchIn(pokemon){this.megaArenaShinyEntry?.(pokemon);}};
  return {Scripts:{inherit:'gen9'},Pokedex,Items,Abilities,Moves,Learnsets,Formats:[{...shinyEntry,name:'[Gen 9] Mega Arena',mod:'megaarena',gameType:'singles',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Max Team Size = 6','Max Level = 100'],debug:true},{...shinyEntry,name:'[Gen 9] Mega Arena Doubles',mod:'megaarena',gameType:'doubles',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Min Team Size = 2','Max Team Size = 6','Max Level = 100'],debug:true}]};
 }
 export function checkReleaseSet(Dex,dex,set){
