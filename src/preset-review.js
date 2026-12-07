@@ -61,6 +61,14 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='furretmega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Body Slam','Knock Off','Follow Me','Protect']:['Double-Edge','Knock Off','U-turn','Tidy Up'];
+  const evs=doubles?{hp:252,atk:252,spd:4}:{atk:252,spe:252,spd:4};
+  if(!install(moves,{nature:doubles?'Adamant':'Jolly',evs},'Mega Furret Stakeout attacker'))throw Error('Invalid Mega Furret '+format+' preset');
+  s.ability='Frisk';
+  return {...p,set:s,role:doubles?'bulkyPhysical':'physical',review:changes};
+ }
  if(p.id==='typhlosionmega'){
   const moves=format==='doubles'?['Eruption','Heat Wave','Scorching Sands','Protect']:['Eruption','Flamethrower','Scorching Sands','Focus Blast'];
   if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Mega Typhlosion White Smoke attacker'))throw Error('Invalid Mega Typhlosion '+format+' preset');
