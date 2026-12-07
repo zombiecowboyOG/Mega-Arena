@@ -8,7 +8,8 @@ export const FRONTIER_KEY='mega.frontier.v1';
 export const facilities=Object.freeze([
  {id:'tower',name:'Battle Tower',description:'Bring an owned team and keep it for the entire streak.'},
  {id:'factory',name:'Battle Factory',description:'Choose one of three rental teams. After each win before Gold, optionally exchange one Pokémon with the defeated opponent.'},
- {id:'dome',name:'Battle Dome',description:'Bring an owned team into four-round, 16-entrant knockout tournaments. Inspect the bracket and your next opponent.'}
+ {id:'dome',name:'Battle Dome',description:'Bring an owned team into four-round, 16-entrant knockout tournaments. Inspect the bracket and your next opponent.'},
+ {id:'pike',name:'Battle Pike',description:'Choose among three mysterious doors before each ordinary battle. Hints suggest possible dangers; each room changes the upcoming encounter.'}
 ]);
 export const frontierFormats=['singles','doubles'];
 export const frontierSize=f=>f==='doubles'?4:3;
@@ -23,7 +24,9 @@ export const frontierBrains=Object.freeze([
  {key:'frontier-noland',name:'Noland',role:'Factory Head',facility:'factory',rank:'silver',battle:SILVER_WINS,ace:'Articuno',preferredMega:'articunomega',party:['Infernape','Swampert','Articuno'],doublesExtra:'Hitmontop'},
  {key:'frontier-thorton',name:'Thorton',role:'Factory Head',facility:'factory',rank:'gold',battle:GOLD_WINS,ace:'Aggron',preferredMega:'aggronmega',party:['Rotom-Wash','Hydreigon','Aggron'],doublesExtra:'Togekiss'},
  {key:'frontier-tucker',name:'Tucker',role:'Dome Ace',facility:'dome',rank:'silver',battle:DOME_SILVER_WINS,ace:'Swampert',preferredMega:'swampertmega',party:['Charizard','Salamence','Swampert'],doublesExtra:'Pelipper'},
- {key:'frontier-tucker',name:'Tucker',role:'Dome Ace',facility:'dome',rank:'gold',battle:DOME_GOLD_WINS,ace:'Swampert',preferredMega:'swampertmega',party:['Latias','Metagross','Swampert'],doublesExtra:'Pelipper'}
+ {key:'frontier-tucker',name:'Tucker',role:'Dome Ace',facility:'dome',rank:'gold',battle:DOME_GOLD_WINS,ace:'Swampert',preferredMega:'swampertmega',party:['Latias','Metagross','Swampert'],doublesExtra:'Pelipper'},
+ {key:'frontier-lucy',name:'Lucy',role:'Pike Queen',facility:'pike',rank:'silver',battle:SILVER_WINS,ace:'Arbok',preferredMega:'arbokmega',party:['Seviper','Milotic','Arbok'],doublesExtra:'Shuckle'},
+ {key:'frontier-lucy',name:'Lucy',role:'Pike Queen',facility:'pike',rank:'gold',battle:GOLD_WINS,ace:'Arbok',preferredMega:'arbokmega',party:['Steelix','Gyarados','Arbok'],doublesExtra:'Seviper'}
 ]);
 export function frontierBrain(run){
  const brain=frontierBrains.find(b=>b.facility===run?.facility&&b.battle===run.wins+1);
@@ -34,6 +37,33 @@ export function frontierBrain(run){
 function domeRng(seed){
  let n=seed>>>0;
  return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};
+}
+// Door results are generated from the saved seed and stage. Only one door
+// can be opened per stage, and a technical retry cannot reroll the room.
+const pikeRooms=[
+ {id:'clear',hint:'The corridor is strangely quiet.',name:'Safe passage',description:'No special field conditions.'},
+ {id:'ambush',hint:'The corridor is strangely quiet.',name:'Ambush',description:'A strong opponent awaits: Hard AI.'},
+ {id:'spikes',hint:'You hear a scraping sound.',name:'Spiked floor',description:'Spikes on your side of the field.',hazard:'spikes',side:'p1'},
+ {id:'rocks',hint:'You hear a scraping sound.',name:'Rockfall',description:'Stealth Rock on your side of the field.',hazard:'stealthrock',side:'p1'},
+ {id:'poison',hint:'A strange smell drifts from the room.',name:'Venom trap',description:'Toxic Spikes on your side of the field.',hazard:'toxicspikes',side:'p1'},
+ {id:'advantage',hint:'A strange smell drifts from the room.',name:'Lucky passage',description:'Toxic Spikes on the opposing side of the field.',hazard:'toxicspikes',side:'p2'}
+];
+export function pikeRoomChoices(run){
+ if(run?.facility!=='pike'||frontierBrain(run)||run.status==='complete')return [];
+ const rooms=[...pikeRooms],rng=domeRng((run.pikeSeed^Math.imul(run.wins+1,0xc2b2ae35))>>>0);
+ for(let i=rooms.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[rooms[i],rooms[j]]=[rooms[j],rooms[i]];}
+ return rooms.slice(0,3);
+}
+export function pikeRoom(run){return pikeRoomChoices(run)[run?.pikeDoor]||null;}
+export function choosePikeDoor(p,index){
+ if(p.run?.status!=='room'||!int(index,0,2)||!pikeRoomChoices(p.run)[index])throw Error('Choose an unopened Pike door.');
+ return {...p,run:{...p.run,status:'ready',pikeDoor:index}};
+}
+export function applyPikeHazard(battle,run){
+ const room=pikeRoom(run);
+ if(!room?.hazard)return false;
+ const target=battle[room.side],source=battle[room.side==='p1'?'p2':'p1'].pokemon[0];
+ return target.addSideCondition(room.hazard,source);
 }
 export const domeRoundNames=['Round of 16','Quarterfinal','Semifinal','Final'];
 export const domeEntrantName=n=>n===0?'Player':n===16?'Dome Ace Tucker':'Dome Trainer '+String(n).padStart(2,'0');
@@ -70,7 +100,7 @@ export function frontierOpponentName(run){
 }
 export function frontierOpponentTeam(Dex,dex,catalog,run,rng=Math.random){
  const brain=frontierBrain(run);
- if(!brain)return randomTeam(catalog,frontierSize(run.format),run.facility==='dome'?domeRng((run.domeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):rng,null,{rarityWeighted:true});
+ if(!brain)return randomTeam(catalog,frontierSize(run.format),run.facility==='dome'?domeRng((run.domeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='pike'?domeRng((run.pikeSeed^Math.imul(run.wins+1,0x85ebca6b)^Math.imul((run.pikeDoor??0)+1,0x9e3779b9))>>>0):rng,null,{rarityWeighted:true});
  if(trainerAceMega(brain,catalog)==='none')throw Error(brain.name+"'s assigned Mega is unavailable.");
  return normalizeTeam(dex,makeTrainerTeam(Dex,dex,catalog,brain),run.format);
 }
@@ -85,7 +115,7 @@ const validSet=s=>obj(s)&&str(s.species)&&Array.isArray(s.moves)&&s.moves.length
 const validTeam=(team,format)=>Array.isArray(team)&&team.length===frontierSize(format)&&team.every(validSet)&&new Set(team.map(s=>id(s.species))).size===team.length;
 export const freshFrontier=()=>({version:1,run:null,records:{}});
 const recordKeys=facilities.flatMap(f=>frontierFormats.map(format=>frontierRecordKey(f.id,format)));
-export const frontierActive=p=>['choose','ready','exchange','battle'].includes(p?.run?.status);
+export const frontierActive=p=>['choose','ready','exchange','room','battle'].includes(p?.run?.status);
 export function validFrontier(p,{allowBattle=false}={}){
  if(!obj(p)||p.version!==1||!obj(p.records)||!Object.entries(p.records).every(([k,r])=>{
   if(!recordKeys.includes(k)||!obj(r)||!int(r.best,0,frontierThresholds(k.split(':')[0]).gold))return false;
@@ -97,8 +127,14 @@ export function validFrontier(p,{allowBattle=false}={}){
   return true;
  }))return false;
  if(p.run===null)return true;
- const r=p.run;if(!obj(r)||!str(r.id)||!frontierFacility(r.facility)||!frontierFormats.includes(r.format)||!int(r.wins,0,frontierThresholds(r.facility).gold)||!['choose','ready','exchange','failed','complete',...(allowBattle?['battle']:[])].includes(r.status)||!Array.isArray(r.offers)||!(r.mega===null||safeId(r.mega)))return false;
+ const r=p.run;if(!obj(r)||!str(r.id)||!frontierFacility(r.facility)||!frontierFormats.includes(r.format)||!int(r.wins,0,frontierThresholds(r.facility).gold)||!['choose','ready','exchange','room','failed','complete',...(allowBattle?['battle']:[])].includes(r.status)||!Array.isArray(r.offers)||!(r.mega===null||safeId(r.mega)))return false;
  if(r.facility==='dome'?!int(r.domeSeed,0,0xffffffff):r.domeSeed!==undefined)return false;
+ if(r.facility==='pike'){
+  if(!int(r.pikeSeed,0,0xffffffff)||r.pikeDoor!==undefined&&!int(r.pikeDoor,0,2))return false;
+  if(r.status==='room'&&(frontierBrain(r)||r.pikeDoor!==undefined))return false;
+  if(['ready','battle'].includes(r.status)&&(frontierBrain(r)?r.pikeDoor!==undefined:!int(r.pikeDoor,0,2)))return false;
+  if(r.status==='complete'&&r.pikeDoor!==undefined)return false;
+ }else if(r.pikeSeed!==undefined||r.pikeDoor!==undefined||r.status==='room')return false;
  if(r.status==='exchange'){
   if(r.facility!=='factory'||!int(r.wins,1,GOLD_WINS-1)||!validTeam(r.exchange?.opponent,r.format))return false;
  }else if(r.exchange!==undefined)return false;
@@ -125,7 +161,7 @@ export function beginFrontier(p,dex,catalog,{facility,format,team=null,rng=Math.
  const base={id:runID(),facility,format,wins:0,mega:null,reason:'',offers:[],team:null};
  if(facility!=='factory'){
   const locked=normalizeTeam(dex,team,format);
-  return {...p,run:{...base,status:'ready',team:locked,mega:megaID(dex,catalog,locked),...(facility==='dome'?{domeSeed:Math.floor(Math.max(0,Math.min(1-Number.EPSILON,rng()))*4294967296)}:{})}};
+  return {...p,run:{...base,status:facility==='pike'?'room':'ready',team:locked,mega:megaID(dex,catalog,locked),...(['dome','pike'].includes(facility)?{[facility+'Seed']:Math.floor(Math.max(0,Math.min(1-Number.EPSILON,rng()))*4294967296)}:{})}};
  }
  const offers=Array.from({length:3},()=>normalizeTeam(dex,randomTeam(catalog,frontierSize(format),rng,null,{rarityWeighted:true}),format));
  return {...p,run:{...base,status:'choose',offers}};
@@ -167,7 +203,7 @@ export function enterFrontier(p){
  if(p.run?.status!=='ready')throw Error('No Frontier battle is ready.');
  return {...p,run:{...p.run,status:'battle'}};
 }
-export const frontierDifficulty=r=>r.wins>=frontierThresholds(r.facility).silver-1?'hard':'normal';
+export const frontierDifficulty=r=>r.wins>=frontierThresholds(r.facility).silver-1||pikeRoom(r)?.id==='ambush'?'hard':'normal';
 export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=null){
  const r=p.run;if(r?.status!=='battle')return p;
  if(outcome==='error')return {...p,run:{...r,status:'ready',reason:'Technical error; retry this battle.'}};
@@ -178,7 +214,8 @@ export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=
  if(wins===gold&&!next.gold)next.gold=snapshot();
  // Snapshot the team that actually earned the Symbol before any exchange.
  const exchange=r.facility==='factory'&&wins<GOLD_WINS&&validTeam(opponent,r.format)?{opponent:clone(opponent)}:null;
- return {...p,records:{...p.records,[key]:next},run:{...r,wins,status:wins===gold?'complete':exchange?'exchange':'ready',reason:'',...(exchange?{exchange}:{})}};
+ const {pikeDoor,...rest}=r;
+ return {...p,records:{...p.records,[key]:next},run:{...rest,wins,status:wins===gold?'complete':exchange?'exchange':r.facility==='pike'&&!frontierBrain({...r,wins})?'room':'ready',reason:'',...(exchange?{exchange}:{})}};
 }
 export function abandonFrontier(p){
  if(!frontierActive(p)||p.run.status==='battle')throw Error('No idle Frontier streak to abandon.');
