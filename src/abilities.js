@@ -19,6 +19,18 @@ const descriptions={
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ petrifiedwood:{
+  name:'Petrified Wood',num:-114,gen:9,
+  desc:'Halves damage received from Fire- and Water-type moves.',
+  shortDesc:'Takes half damage from Fire and Water moves.',
+  flags:{breakable:1},
+  onSourceModifyDamage(damage,source,target,move){
+   if(move.category!=='Status'&&['Fire','Water'].includes(move.type)){
+    this.add('-activate',target,'ability: Petrified Wood');
+    return this.chainModify(0.5);
+   }
+  },
+ },
  premonition:{
   name:'Premonition',num:-113,gen:9,
   desc:'Halves damage from the first damaging hit after entering battle or Mega Evolving, regardless of HP.',

@@ -61,9 +61,16 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='sudowoodomega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Rock Slide','Horn Leech','High Horsepower','Protect']:['Stone Edge','Horn Leech','Earthquake','Stealth Rock'];
+  if(!install(moves,{nature:doubles?'Brave':'Adamant',evs:{hp:252,atk:252,spd:4}},'Mega Sudowoodo Petrified Wood bulky physical attacker'))throw Error('Invalid Mega Sudowoodo '+format+' preset');
+  s.ability='Sturdy';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:doubles?0:31};
+  return {...p,set:s,role:'bulkyPhysical',review:changes};
+ }
  if(p.id==='azumarillmega'){
   const doubles=format==='doubles';
-  const moves=doubles?['Liquidation','Play Rough','Aqua Jet','Protect']:['Liquidation','Play Rough','Aqua Jet','Belly Drum'];
+  const moves=doubles?['Liquidation','Play Rough','Aqua Jet','Protect']:['Liquidation','Play Rough','Aqua Jet','Knock Off'];
   if(!install(moves,{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Mega Azumarill Huge Power bulky physical attacker'))throw Error('Invalid Mega Azumarill '+format+' preset');
   s.ability='Huge Power';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'bulkyPhysical',review:changes};
