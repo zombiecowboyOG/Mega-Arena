@@ -99,7 +99,7 @@ export function recoverDraftOffers(dex,catalog,progress,run=progress.run,rng=Mat
  return next;
 }
 export const potentialBall=run=>ballTier({difficulty:run?.difficulty,permanentFainting:run?.permanentFainting??(run?.status==='complete'?undefined:false),flawless:run?.faintTracking===true&&run?.faints===0});
-export const minimumSurvivors=format=>format==='doubles'?2:1;
+export const minimumSurvivors=()=>1;
 export function challengeSurvivors(run){
  return (run?.team||[]).flatMap((_,i)=>run.permanentFainting&&(run.faintedSlots||[]).includes(i)?[]:[i]);
 }
