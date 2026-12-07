@@ -9,7 +9,7 @@ test('Mega Jumpluff Wind Rider presets are legal',()=>{
  for(const [format,builds] of [['singles',singles],['doubles',doublesCatalog(Dex,dex,singles)]]){
   const p=builds.find(p=>p.id==='jumpluffmega');
   assert.equal(p.megaAbility,'Wind Rider');assert.equal(p.set.ability,'Infiltrator');
-  assert.deepEqual(p.set.moves,format==='singles'?['Seed Bomb','Aerial Ace','Swords Dance','Strength Sap']:['Seed Bomb','Tailwind','Sleep Powder','Protect']);
+  assert.deepEqual(p.set.moves,format==='singles'?['Seed Bomb','Aerial Ace','U-turn','Strength Sap']:['Seed Bomb','Tailwind','Sleep Powder','Protect']);
   requireValidTeam(Dex,dex,[p.set]);
  }
 });

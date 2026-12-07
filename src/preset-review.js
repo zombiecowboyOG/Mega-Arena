@@ -63,7 +63,7 @@ export function refinePreset(dex,p,form,pool,format='singles'){
  }
  if(p.id==='jumpluffmega'){
   const doubles=format==='doubles';
-  const moves=doubles?['Seed Bomb','Tailwind','Sleep Powder','Protect']:['Seed Bomb','Aerial Ace','Swords Dance','Strength Sap'];
+  const moves=doubles?['Seed Bomb','Tailwind','Sleep Powder','Protect']:['Seed Bomb','Aerial Ace','U-turn','Strength Sap'];
   if(!install(moves,{nature:'Adamant',evs:{atk:252,spe:252,hp:4}},'Mega Jumpluff Wind Rider fast physical attacker / Tailwind utility'))throw Error('Invalid Mega Jumpluff '+format+' preset');
   s.ability='Infiltrator';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:doubles?'fastSupport':'physical',review:changes};
