@@ -342,7 +342,7 @@ test('permanent fainting is locked at draft, keeps original team and excludes ca
   p=loadProgress(JSON.stringify(p));const retry=finishBattle(enterBattle(p),'error',[1]);assert.deepEqual(retry.run.faintedSlots,[0,2]);
   while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win',[]);
   assert.equal(p.hall[0].tier,'masterball');assert.deepEqual(p.hall[0].faintedSlots,[0,2]);
-  let lost=draft('hard','kanto',()=>0,format,true);lost=finishBattle(enterBattle(lost),'win',format==='doubles'?[0,1,2,3,4]:[0,1,2,3,4,5]);assert.equal(lost.run.status,'failed');
+  let lost=draft('hard','kanto',()=>0,format,true);lost=finishBattle(enterBattle(lost),'win',[0,1,2,3,4,5]);assert.equal(lost.run.status,'failed');
  }
  let ordinary=draft('hard');ordinary=finishBattle(enterBattle(ordinary),'win',[0]);assert.deepEqual(challengeSurvivors(ordinary.run),[0,1,2,3,4,5]);
 });
@@ -356,4 +356,9 @@ test('simulator faint hook follows original Pokemon references after team previe
  battle.setPlayer('p1',{name:'Player',team:JSON.parse(JSON.stringify(team))});battle.setPlayer('p2',{name:'Opponent',team:opponent});
  battle.choose('p1','team 213456');battle.choose('p2','team 123456');
  assert.equal(battle.p1.active[0],refs[1]);battle.choose('p1','move 1');battle.choose('p2','move 1');assert.equal(refs[1].fainted,true);assert.deepEqual(casualties,[1]);battle.destroy();
+});
+
+test('one surviving Pokémon can advance a permanent-fainting Doubles league',()=>{
+ let p=draft('hard','kanto',()=>0,'doubles',true);
+ p=finishBattle(enterBattle(p),'win',[0,1,2,3,4]);assert.equal(p.run.status,'ready');assert.deepEqual(challengeSurvivors(p.run),[5]);assert.equal(enterBattle(p).run.status,'battle');
 });
