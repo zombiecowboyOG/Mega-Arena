@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {Dex} from '@pkmn/sim';import {makeMod,id,occupiesMegaSlot} from './roster.js';import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
+import {Dex,Battle} from '@pkmn/sim';import {makeMod,id,occupiesMegaSlot} from './roster.js';import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
 import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),owned=ownedCatalog(freshCollection(),catalog);
 const tower=()=>beginFrontier(freshFrontier(),dex,catalog,{facility:'tower',format:'singles',team:randomTeam(owned,3,()=>.4)});
@@ -130,8 +130,9 @@ test('Pike doors are reproducible and mandatory; Lucy has two unmodified Symbol 
     assert.equal(p.run.status,'room');assert.equal(pikeRoomChoices(p.run).length,3);assert.throws(()=>enterFrontier(p),/No Frontier battle/);
     const choices=pikeRoomChoices(p.run);assert.deepEqual(pikeRoomChoices(loadFrontier(JSON.stringify(p)).run),choices);
     p=choosePikeDoor(p,0);assert.equal(p.run.status,'ready');assert.equal(pikeRoom(p.run).id,choices[0].id);assert.throws(()=>choosePikeDoor(p,1),/unopened/);
-    const calls=[],mock={p1:{pokemon:[{}],addSideCondition:(...a)=>{calls.push(['p1',...a]);return true}},p2:{pokemon:[{}],addSideCondition:(...a)=>{calls.push(['p2',...a]);return true}}};
-    const room=pikeRoom(p.run);assert.equal(applyPikeHazard(mock,p.run),!!room.hazard);assert.deepEqual(calls.map(x=>x.slice(0,2)),room.hazard?[[room.side,room.hazard]]:[]);
+    const side=id=>({id,pokemon:[{getSlot:()=>id+'a'}],sideConditions:{}}),calls=[],mock={p1:side('p1'),p2:side('p2'),initEffectState:s=>s,add:(...args)=>calls.push(args)};
+    const room=pikeRoom(p.run);assert.equal(applyPikeHazard(mock,p.run),!!room.hazard);
+    if(room.hazard){assert.equal(mock[room.side].sideConditions[room.hazard].layers,1);assert.equal(calls[0][0],'-sidestart');assert.equal(calls[0][1].id,room.side);assert.equal(applyPikeHazard(mock,p.run),false);}else assert.deepEqual(calls,[]);
     if(room.id==='ambush')assert.equal(frontierDifficulty(p.run),'hard');
    }
    const opponent=frontierOpponentTeam(Dex,dex,builds,p.run);requireValidTeam(Dex,dex,opponent);
@@ -143,5 +144,31 @@ test('Pike doors are reproducible and mandatory; Lucy has two unmodified Symbol 
    assert.equal(frontierRewardSources(p).length,i<6?0:i<13?1:2);
   }
   assert.equal(p.run.status,'complete');
+ }
+});
+
+test('Pike hazards initialize actual simulator side conditions before lead selection in Singles and Doubles',()=>{
+ for(const format of ['singles','doubles']){
+  const size=format==='singles'?3:4,builds=format==='doubles'?doublesCatalog(Dex,dex,catalog):catalog;
+  const team=randomTeam(builds,size,()=>.4),seen=new Set();
+  for(let seed=0;seed<100&&seen.size<4;seed++){
+   const p=beginFrontier(freshFrontier(),dex,builds,{facility:'pike',format,team,rng:()=>seed/4294967296});
+   for(const [index,room] of pikeRoomChoices(p.run).entries()){
+    if(!room.hazard||seen.has(room.id))continue;seen.add(room.id);
+    const run=choosePikeDoor(p,index).run,battle=new Battle({formatid:format==='singles'?'gen9megaarena':'gen9megaarenadoubles',send:()=>{}},dex);
+    battle.megaArenaPikeSetup=b=>applyPikeHazard(b,run);
+    battle.setPlayer('p1',{name:'Player',team:JSON.parse(JSON.stringify(team))});
+    battle.setPlayer('p2',{name:'Opponent',team:frontierOpponentTeam(Dex,dex,builds,run)});
+    assert.equal(battle.requestState,'teampreview',room.id);
+    assert.equal(battle[room.side].sideConditions[room.hazard]?.layers,1,room.id);
+    const other=room.side==='p1'?'p2':'p1';assert.equal(battle[other].sideConditions[room.hazard],undefined);
+    assert.ok(battle.log.some(line=>line.includes('|-sidestart|')),room.id);
+    battle.choose('p1','team '+Array.from({length:size},(_,i)=>i+1).join(''));
+    battle.choose('p2','team '+Array.from({length:size},(_,i)=>i+1).join(''));
+    assert.equal(battle.turn,1,room.id);
+    battle.destroy();
+   }
+  }
+  assert.equal(seen.size,4,'all four hazard room types exercised');
  }
 });
