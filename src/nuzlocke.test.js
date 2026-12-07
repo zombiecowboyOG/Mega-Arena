@@ -347,11 +347,13 @@ test('permanent fainting is locked at draft, keeps original team and excludes ca
  let ordinary=draft('hard');ordinary=finishBattle(enterBattle(ordinary),'win',[0]);assert.deepEqual(challengeSurvivors(ordinary.run),[0,1,2,3,4,5]);
 });
 test('simulator faint hook follows original Pokemon references after team preview reordering',()=>{
- const p=draft('hard'),team=p.run.team,opponent=makeTrainerTeam(Dex,dex,catalog,getTrainer('brock'));
+ const p=draft('hard'),team=JSON.parse(JSON.stringify(p.run.team)),opponent=makeTrainerTeam(Dex,dex,catalog,getTrainer('brock'));
+ // Test-only moves ensure a deterministic real self-KO after reordering.
+ team[1].moves=['Explosion'];opponent[0].moves=['Protect'];
  const battle=new Battle({formatid:'gen9megaarena',send:()=>{}},dex);let refs=[],casualties=[];
  battle.megaArenaChallengeSetup=b=>{refs=[...b.p1.pokemon];};
  battle.megaArenaChallengeFaint=mon=>{const i=refs.indexOf(mon);if(i>=0)casualties.push(i);};
  battle.setPlayer('p1',{name:'Player',team:JSON.parse(JSON.stringify(team))});battle.setPlayer('p2',{name:'Opponent',team:opponent});
  battle.choose('p1','team 213456');battle.choose('p2','team 123456');
- assert.equal(battle.p1.active[0],refs[1]);battle.p1.active[0].faint();battle.faintMessages();assert.deepEqual(casualties,[1]);battle.destroy();
+ assert.equal(battle.p1.active[0],refs[1]);battle.choose('p1','move 1');battle.choose('p2','move 1');assert.equal(refs[1].fainted,true);assert.deepEqual(casualties,[1]);battle.destroy();
 });
