@@ -31,9 +31,9 @@ test('Frontier Brains have exclusive released Mega aces and valid fixed teams in
  const regionalAces=new Set(trainers.map(t=>id(t.ace)));
  const regionalMegas=new Set(trainers.map(t=>trainerAceMega(t,catalog).split(':').at(-1)));
  const uniqueBrains=[...new Map(frontierBrains.map(b=>[b.key,b])).values()];
- assert.equal(uniqueBrains.length,7);
- assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,7);
- assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,7);
+ assert.equal(uniqueBrains.length,8);
+ assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,8);
+ assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,8);
  for(const brain of frontierBrains)assert.equal(brain.preferredMega,uniqueBrains.find(b=>b.key===brain.key).preferredMega);
  const doubles=doublesCatalog(Dex,dex,catalog);
  for(const brain of frontierBrains){
