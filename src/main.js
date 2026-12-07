@@ -26,7 +26,7 @@ import {openSetEditor} from './set-editor.js';
 import {estimateDamage} from './damage-calculator.js';
 import {achievements} from './achievements.js';
 import {achievementReward,achievementRewardLabel} from './achievement-rewards.js';
-import {FRONTIER_KEY,facilities,frontierFormats,frontierSize,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
+import {FRONTIER_KEY,facilities,frontierFormats,frontierSize,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
 import {COLLECTION_KEY,loadCollection,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward} from './collection.js';
 import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
 import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
@@ -1147,6 +1147,19 @@ function renderPyramid(){
  }
  box.append(health);
 }
+function renderArcade(){
+ const run=frontierProgress.run,box=$('arcade-roulette');box.replaceChildren();
+ box.hidden=run?.facility!=='arcade'||$('frontier-facility').value!=='arcade'||!['roulette','ready','battle'].includes(run.status);if(box.hidden)return;
+ const selected=arcadeEvent(run);
+ box.append(element('h3','Arcade roulette'),element('p',selected?selected.description:'Spin once to determine the modifier for the next battle.'));
+ const grid=element('div');grid.className='arcade-grid';
+ for(const event of arcadeEvents){
+  const tile=element('div',event.name);tile.className='arcade-tile'+(selected?.id===event.id?' arcade-selected':'');tile.dataset.arcadeEvent=event.id;grid.append(tile);
+ }
+ box.append(grid);
+ if(!selected)box.append(button('Spin roulette',()=>{try{if(session)throw Error('Finish the current battle.');saveFrontier(spinArcade(frontierProgress));}catch(e){$('frontier-status').textContent=e.message;}},!!session));
+ else box.append(element('strong','Result: '+selected.name));
+}
 function renderFrontier(){
  const run=frontierProgress.run,live=frontierActive(frontierProgress),busy=!!session;
  if(live){$('frontier-facility').value=run.facility;$('frontier-format').value=run.format;}
@@ -1166,7 +1179,7 @@ function renderFrontier(){
  $('frontier-progress').max=gold;$('frontier-progress').value=run?.wins||0;
  $('frontier-count').textContent=(run?.wins||0)+' / '+gold+' consecutive wins';
  const brain=frontierBrain(run);
- const message=run?({choose:'Choose one rental team.',ready:(run.facility==='pyramid'?(pyramidSurvivors(run).length<minimumSurvivors(run.format)?'Revive a teammate or return to explore for supplies. Next battle ':'Staircase reached. Next battle '):'Team restored. Next battle ')+(run.wins+1)+' of '+gold+' · '+frontierDifficulty(run)+' AI.'+(brain?' Frontier Brain: '+brain.name+' · '+(brain.rank==='silver'?'Silver':'Gold')+' Symbol.':''),explore:'Explore the floor and reach the staircase.',room:'Choose a door to discover your next encounter.',exchange:'Victory! Choose an optional rental exchange before the next battle.',battle:'Frontier battle in progress.',failed:run.reason||'Streak ended.',complete:'Gold threshold cleared. Start another streak to improve other records.'}[run.status]||''):'Choose a facility and begin a streak.';
+ const message=run?({choose:'Choose one rental team.',ready:(run.facility==='pyramid'?(pyramidSurvivors(run).length<minimumSurvivors(run.format)?'Revive a teammate or return to explore for supplies. Next battle ':'Staircase reached. Next battle '):'Team restored. Next battle ')+(run.wins+1)+' of '+gold+' · '+frontierDifficulty(run)+' AI.'+(brain?' Frontier Brain: '+brain.name+' · '+(brain.rank==='silver'?'Silver':'Gold')+' Symbol.':''),explore:'Explore the floor and reach the staircase.',room:'Choose a door to discover your next encounter.',roulette:'Spin the roulette before battle '+(run.wins+1)+' of '+gold+(brain?' · Frontier Brain: '+brain.name+'.':'.'),exchange:'Victory! Choose an optional rental exchange before the next battle.',battle:'Frontier battle in progress.',failed:run.reason||'Streak ended.',complete:'Gold threshold cleared. Start another streak to improve other records.'}[run.status]||''):'Choose a facility and begin a streak.';
  $('frontier-status').textContent=message+(frontierStorageError?' Browser storage is unavailable; export a backup to preserve progress.':'');
  const offers=$('frontier-offers');offers.replaceChildren();offers.hidden=run?.status!=='choose';
  if(run?.status==='choose')for(const [i,team] of run.offers.entries()){
@@ -1177,7 +1190,7 @@ function renderFrontier(){
   const p=requiredBuild(dex,frontierBuilds(run.format),set),label=p?.label||set.species,card=element('div');card.className='frontier-mon';
   card.append(pokemonImage(label,'pokemon-thumb',collectionShiny(set.species)),element('strong',displaySpecies(label)));if(run.facility==='palace'){const nature=set.nature||'Serious',w=palaceWeights(nature,1),low=palaceWeights(nature,.49);card.append(element('small',nature+' · A/D/S '+w.join('/')+' → '+low.join('/')+' below 50% HP'));}lineup.append(card);
  }
- renderFrontierExchange();renderDomeBracket();renderPikeRooms();renderPyramid();
+ renderFrontierExchange();renderDomeBracket();renderPikeRooms();renderPyramid();renderArcade();
  const records=$('frontier-records');records.replaceChildren();
  for(const f of facilities)for(const mode of frontierFormats){
   const record=frontierProgress.records[frontierRecordKey(f.id,mode)],row=element('div');row.className='frontier-record';
@@ -1273,7 +1286,7 @@ function finish(message,outcome='error',winner=null){const challenge=session?.ch
  announceShinies();
  storeFinishedReplay(outcome,message);
  if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
- serial++;session=null;calcRequest=null;$('arena-judging').hidden=true;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome,casualties));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam,pyramidHP));if(frontierProgress.run?.status==='exchange'||['dome','pike','pyramid'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();}
+ serial++;session=null;calcRequest=null;$('arena-judging').hidden=true;$('arcade-modifier').hidden=true;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome,casualties));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam,pyramidHP));if(frontierProgress.run?.status==='exchange'||['dome','pike','pyramid','arcade'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();}
 async function start(challenge=false,frontier=false){
  if(session)return;
  try{
@@ -1324,6 +1337,10 @@ async function start(challenge=false,frontier=false){
    if(frontier&&run.facility==='arena'){
     $('arena-judging').hidden=false;$('arena-judging').textContent='Mind · Skill · Body — judging after three turns';
     battleStream.battle.megaArenaJudgingSetup=battle=>{battle.megaArenaJudge=createArenaJudge(battle);};
+   }
+   if(frontier&&run.facility==='arcade'){
+    const modifier=arcadeEvent(run);$('arcade-modifier').hidden=false;$('arcade-modifier').textContent='Arcade roulette: '+modifier.name+' — '+modifier.description;
+    battleStream.battle.megaArenaArcadeSetup=battle=>applyArcadeEvent(battle,run);
    }
    if(frontier&&run.facility==='pike')battleStream.battle.megaArenaPikeSetup=battle=>applyPikeHazard(battle,run);
    if(frontier&&run.facility==='pyramid')battleStream.battle.megaArenaPyramidSetup=battle=>{session.pyramidParty=applyPyramidHealth(battle,run);};
