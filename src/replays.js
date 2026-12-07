@@ -37,8 +37,11 @@ export function createReplayRecorder({format,mode,p1,p2,date=new Date().toISOStr
   frames.push(f);length+=size;
  }
  return {capture,finish(outcome,result,turn,slots){
-  if(!outcomes.includes(outcome)||!frames.length)return null;
+  if(!outcomes.includes(outcome))return null;
+  // A player can forfeit at team preview before any visible battle event.
+  // Record the terminal message first so that this valid outcome is retained.
   capture(turn,result,slots);
+  if(!frames.length)return null;
   return {version:1,id,date,format,mode,p1:String(p1).slice(0,150),p2:String(p2).slice(0,150),outcome,result:String(result).slice(0,500),truncated,frames:clone(frames)};
  }};
 }
