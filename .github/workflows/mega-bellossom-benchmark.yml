@@ -26,7 +26,7 @@ jobs:
           node-version: 22
       - run: npm install
       - name: Verify release and legal presets
-        run: node --test src/bellossom-release.test.js src/builds.test.js src/mega-integration.test.js
+        run: node --test src/protocol.test.js src/builds.test.js src/mega-integration.test.js
       - name: Run 100 complementary-team battles
         run: |
           node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
