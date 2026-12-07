@@ -6,6 +6,16 @@ import {parseCondition} from './protocol.js';
 export const roleFields=['activeTurns','switchIns','attackAttempts','damagingActions','directKOs','setupKOs','revengeKOs','priorityKOs','physicalTaken','specialTaken','healing','allyHealing','friendlyDamage','selfBoostStages','allyBoostStages','foeDebuffStages','foeStatuses','protectionEvents','pivotExits','hazardsSet','hazardsRemoved','hazardDamage','damage','multiKOBattles'];
 export const blankRole=()=>Object.fromEntries(roleFields.map(k=>[k,0]));
 const roles={
+ sunfloramega:['Sun-dependent special wallbreaker','Slow Solar Power special attacker'],
+ quagsiremega:['Unaware physical wall / recovery','Unaware bulky attacker'],
+ espeonmega:['Fast Magic Bounce special sweeper','Fast special attacker / ally support'],
+ umbreonmega:['Multiscale defensive Wish support','Multiscale special pressure mitigation / support'],
+ slowkingmega:['Bulky special attacker / recovery','Aroma Veil Trick Room setter'],
+ unownmega:['Adaptive Hidden Power special attacker','Adaptive Hidden Power special attacker'],
+ wobbuffetmega:['Shadow Tag counterattacker','Shadow Tag counterattacker'],
+ forretressmega:['Filter hazard control / physical wall','Filter Body Press physical wall'],
+ granbullmega:['Intimidate bulky physical attacker','Intimidate physical attacker'],
+ qwilfishmega:['Inflatable physical setup attacker','Inflatable bulky physical attacker'],
  jumpluffmega:['Fast offensive pivot / U-turn and Strength Sap','Wind Rider Tailwind support / physical offense'],
  politoedmega:['Rain setter / bulky special attacker','Rain setter / spread Water damage and speed control'],
  sudowoodomega:['Physical tank / Horn Leech and Sucker Punch','Slow physical attacker / spread Rock damage and sustain'],

@@ -16,9 +16,47 @@ const descriptions={
  fourarmed:'Eligible single-target damaging moves strike twice; the second hit deals 25% damage.',
  neurotoxin:'Poisoning an opponent lowers its Speed by two stages.'
 };
+// Psychic first resolves equal type-effectiveness scores in favor of STAB.
+export const collectiveMindTypes=['Psychic','Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Bug','Rock','Ghost','Dragon','Dark','Steel','Fairy'];
+export function collectiveMindType(dex,target){
+ let best='Psychic',score=-Infinity;
+ for(const type of collectiveMindTypes){
+  if(!dex.getImmunity(type,target))continue;
+  const effectiveness=dex.getEffectiveness(type,target);
+  if(effectiveness>score){best=type;score=effectiveness;}
+ }
+ return best;
+}
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ collectivemind:{
+  name:'Collective Mind',num:-115,gen:9,
+  desc:'Hidden Power has 100 base power and adopts the type most effective against its actual target, preferring Psychic on ties.',
+  shortDesc:'Hidden Power: 100 BP, best type against the target.',flags:{},
+  onModifyTypePriority:-2,
+  onModifyType(move,pokemon,target){
+   if(!move.id.startsWith('hiddenpower')||!target)return;
+   move.type=collectiveMindType(this.dex,target);
+   this.add('-activate',pokemon,'ability: Collective Mind');
+  },
+  onBasePowerPriority:23,
+  onBasePower(basePower,pokemon,target,move){
+   if(move.id.startsWith('hiddenpower')&&basePower>0)return this.chainModify(100/basePower);
+  },
+ },
+ inflatable:{
+  name:'Inflatable',num:-116,gen:9,
+  desc:'The first time this Pokémon is hit by a damaging attack after entry, its Defense rises by two stages.',
+  shortDesc:'First damaging hit after entry raises Defense by 2.',flags:{breakable:1},
+  onStart(){this.effectState.used=false;},
+  onDamagingHit(damage,target,source,move){
+   if(this.effectState.used||damage<=0||!target.hp||!source||source===target||move.category==='Status')return;
+   this.effectState.used=true;
+   this.add('-activate',target,'ability: Inflatable');
+   this.boost({def:2},target,target);
+  },
+ },
  petrifiedwood:{
   name:'Petrified Wood',num:-114,gen:9,
   desc:'Halves damage received from Fire- and Water-type moves. Reduces damage received from super-effective moves by 25%.',

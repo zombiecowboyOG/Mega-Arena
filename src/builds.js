@@ -48,6 +48,16 @@ rows.push(['Azumarill-Mega','Huge Power','','Adamant','bulkyPhysical','Liquidati
 rows.push(['Sudowoodo-Mega','Sturdy','','Adamant','bulkyPhysical','Stone Edge|Horn Leech|Earthquake|Sucker Punch']);
 rows.push(['Politoed-Mega','Drizzle','','Modest','bulkySpecial','Scald|Ice Beam|Encore|Toxic']);
 rows.push(['Jumpluff-Mega','Infiltrator','','Adamant','physical','Seed Bomb|Aerial Ace|U-turn|Strength Sap']);
+rows.push(["Sunflora-Mega","Chlorophyll","","Quiet","bulkySpecial","Giga Drain|Weather Ball|Sunny Day|Earth Power"]);
+rows.push(["Quagsire-Mega","Unaware","","Impish","physicalwall","Earthquake|Liquidation|Recover|Toxic"]);
+rows.push(["Espeon-Mega","Magic Bounce","","Timid","special","Psychic|Dazzling Gleam|Shadow Ball|Calm Mind"]);
+rows.push(["Umbreon-Mega","Synchronize","","Bold","physicalwall","Foul Play|Wish|Protect|Toxic"]);
+rows.push(["Slowking-Mega","Regenerator","","Quiet","bulkySpecial","Scald|Psyshock|Slack Off|Thunder Wave"]);
+rows.push(["Unown-Mega","Levitate","","Modest","bulkySpecial","Hidden Power"]);
+rows.push(["Wobbuffet-Mega","Shadow Tag","","Bold","physicalwall","Counter|Mirror Coat|Encore|Destiny Bond"]);
+rows.push(["Forretress-Mega","Sturdy","","Relaxed","physicalwall","Gyro Ball|Body Press|Rapid Spin|Spikes"]);
+rows.push(["Granbull-Mega","Intimidate","","Adamant","bulkyPhysical","Play Rough|Close Combat|Earthquake|Thunder Wave"]);
+rows.push(["Qwilfish-Mega","Intimidate","","Adamant","bulkyPhysical","Liquidation|Poison Jab|Swords Dance|Aqua Jet"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

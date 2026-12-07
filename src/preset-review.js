@@ -20,6 +20,222 @@ export function effectiveMoveType(m,form,item,ability){
  if(m.type==='Normal')return ({aerilate:'Flying',pixilate:'Fairy',refrigerate:'Ice',galvanize:'Electric'})[a]||m.type;
  return m.type;
 }
+export const johtoBatchPresets={
+ "sunfloramega": {
+  "ability": "Chlorophyll",
+  "nature": "Quiet",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Giga Drain",
+   "Weather Ball",
+   "Sunny Day",
+   "Earth Power"
+  ],
+  "doubles": [
+   "Giga Drain",
+   "Weather Ball",
+   "Sunny Day",
+   "Protect"
+  ]
+ },
+ "quagsiremega": {
+  "ability": "Unaware",
+  "nature": "Impish",
+  "role": "physicalwall",
+  "evs": {
+   "hp": 252,
+   "def": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Earthquake",
+   "Liquidation",
+   "Recover",
+   "Toxic"
+  ],
+  "doubles": [
+   "High Horsepower",
+   "Liquidation",
+   "Recover",
+   "Protect"
+  ]
+ },
+ "espeonmega": {
+  "ability": "Magic Bounce",
+  "nature": "Timid",
+  "role": "special",
+  "evs": {
+   "spa": 252,
+   "spe": 252,
+   "def": 4
+  },
+  "singles": [
+   "Psychic",
+   "Dazzling Gleam",
+   "Shadow Ball",
+   "Calm Mind"
+  ],
+  "doubles": [
+   "Psychic",
+   "Dazzling Gleam",
+   "Helping Hand",
+   "Protect"
+  ]
+ },
+ "umbreonmega": {
+  "ability": "Synchronize",
+  "nature": "Bold",
+  "role": "physicalwall",
+  "evs": {
+   "hp": 252,
+   "def": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Foul Play",
+   "Wish",
+   "Protect",
+   "Toxic"
+  ],
+  "doubles": [
+   "Foul Play",
+   "Snarl",
+   "Helping Hand",
+   "Moonlight"
+  ]
+ },
+ "slowkingmega": {
+  "ability": "Regenerator",
+  "nature": "Quiet",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "def": 4
+  },
+  "singles": [
+   "Scald",
+   "Psyshock",
+   "Slack Off",
+   "Thunder Wave"
+  ],
+  "doubles": [
+   "Scald",
+   "Psyshock",
+   "Trick Room",
+   "Protect"
+  ]
+ },
+ "unownmega": {
+  "ability": "Levitate",
+  "nature": "Modest",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Hidden Power"
+  ],
+  "doubles": [
+   "Hidden Power"
+  ]
+ },
+ "wobbuffetmega": {
+  "ability": "Shadow Tag",
+  "nature": "Bold",
+  "role": "physicalwall",
+  "evs": {
+   "def": 252,
+   "spd": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Counter",
+   "Mirror Coat",
+   "Encore",
+   "Destiny Bond"
+  ],
+  "doubles": [
+   "Counter",
+   "Mirror Coat",
+   "Encore",
+   "Destiny Bond"
+  ]
+ },
+ "forretressmega": {
+  "ability": "Sturdy",
+  "nature": "Relaxed",
+  "role": "physicalwall",
+  "evs": {
+   "hp": 252,
+   "spd": 252,
+   "def": 4
+  },
+  "singles": [
+   "Gyro Ball",
+   "Body Press",
+   "Rapid Spin",
+   "Spikes"
+  ],
+  "doubles": [
+   "Gyro Ball",
+   "Body Press",
+   "Iron Defense",
+   "Protect"
+  ]
+ },
+ "granbullmega": {
+  "ability": "Intimidate",
+  "nature": "Adamant",
+  "role": "bulkyPhysical",
+  "evs": {
+   "hp": 252,
+   "atk": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Play Rough",
+   "Close Combat",
+   "Earthquake",
+   "Thunder Wave"
+  ],
+  "doubles": [
+   "Play Rough",
+   "Close Combat",
+   "High Horsepower",
+   "Protect"
+  ]
+ },
+ "qwilfishmega": {
+  "ability": "Intimidate",
+  "nature": "Adamant",
+  "role": "bulkyPhysical",
+  "evs": {
+   "hp": 252,
+   "atk": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Liquidation",
+   "Poison Jab",
+   "Swords Dance",
+   "Aqua Jet"
+  ],
+  "doubles": [
+   "Liquidation",
+   "Poison Jab",
+   "Icy Wind",
+   "Protect"
+  ]
+ }
+};
 export function refinePreset(dex,p,form,pool,format='singles'){
  const s={...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},bs=form.baseStats;
  const ability=p.megaAbility||s.ability,a=id(ability);let item=dex.items.get(s.item),held=id(s.item);const custom=p.source==='Approved custom Mega build'||p.source.includes('Approved custom Mega build');
@@ -60,6 +276,15 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   setMoves(moves,reason);if(nature)s.nature=nature;if(evs)s.evs=evs;
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
+ }
+ if(johtoBatchPresets[p.id]){
+  const b=johtoBatchPresets[p.id],moves=b[format];
+  // Explicitly retain the restricted movepools and weather-dependent sets.
+  if(moves.some(n=>!valid(dex.moves.get(n))))throw Error('Invalid '+p.id+' '+format+' preset: '+moves.filter(n=>!valid(dex.moves.get(n))).join(', '));
+  s.moves=[...moves];s.ability=b.ability;s.nature=b.nature;s.evs={...b.evs};
+  if(p.id==='unownmega')delete s.ivs;
+  else s.ivs={hp:31,atk:moves.some(n=>dex.moves.get(n).category==='Physical')?31:0,def:31,spa:31,spd:31,spe:['Relaxed','Quiet'].includes(b.nature)?0:31};
+  return {...p,set:s,role:b.role,review:['Johto batch 1 initial preset']};
  }
  if(p.id==='jumpluffmega'){
   const doubles=format==='doubles';
