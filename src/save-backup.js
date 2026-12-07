@@ -1,3 +1,4 @@
+import {validCarriedStatuses} from './carried-status.js';
 // Versioned, explicit full-save snapshot. Only known Arena save keys are written.
 // Never merge counters or duplicate Hall clears on repeated restores.
 import {loadLibrary} from './team-library.js';
@@ -47,6 +48,7 @@ function validateProgress(p){
  assert(Array.isArray(r.route)&&r.route.length>0&&r.route.every(k=>str(k)&&getTrainer(k))&&count(r.stage)&&r.stage<=r.route.length,'regional route');
  if(r.status==='ready'||r.status==='complete')assert(teamShape(r.team)&&safeId(r.mega)&&r.picks.length===6,'locked regional team');
  assert(r.permanentFainting===undefined||typeof r.permanentFainting==='boolean'&&validFaintedSlots(r.faintedSlots),'regional fainted slots');
+ assert(r.conditions===undefined||r.permanentFainting===true&&validCarriedStatuses(r.conditions,6)&&!r.conditions.some((s,i)=>s!==null&&r.faintedSlots.includes(i)),'regional persistent conditions');
  if(r.status==='ready')assert(r.stage<r.route.length&&challengeSurvivors(r).length>=minimumSurvivors(r.format),'ready run stage');
  if(r.status==='complete')assert(r.stage===r.route.length,'completed run stage');
  if(r.status==='draft'){
