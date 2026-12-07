@@ -5,7 +5,8 @@ test('36 starters and six distinct Mega forms exist, cover all 18 types and form
  const c=freshCollection(),owned=ownedCatalog(c,catalog);assert.equal(STARTER_POKEMON.length,36);assert.equal(STARTER_MEGAS.length,6);
  for(const k of [...STARTER_POKEMON,...STARTER_MEGAS])assert.ok(owned.some(p=>p.id===k),'Missing starter '+k);
  assert.equal(owned.filter(p=>!p.mega).length,36);assert.equal(owned.filter(p=>p.mega).length,6);
- assert.equal(new Set(owned.filter(p=>!p.mega).flatMap(p=>p.types)).size,18);
+ const covered=new Set(owned.filter(p=>!p.mega).flatMap(p=>p.types));
+ const missing=['Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Psychic','Bug','Rock','Ghost','Dragon','Dark','Steel','Fairy'].filter(t=>!covered.has(t));assert.deepEqual(missing,[],'Starter roster missing: '+missing.join(', '));
  for(const p of owned.filter(p=>p.mega))assert.ok(c.pokemon.includes(dex.species.get(p.set.species).id),p.id);
  requireOwnedTeam(dex,catalog,c,randomTeam(owned,6,()=>.5));
  for(let n=0;n<12;n++){const picks=[];for(let i=0;i<6;i++){const options=draftOptions(dex,owned,picks,()=>n/12);assert.equal(options.length,3);picks.push(options[0]);}const mega=draftMegas(owned,picks)[0];assert.ok(mega);requireOwnedTeam(dex,catalog,c,finishDraft(owned,picks,mega.key));}

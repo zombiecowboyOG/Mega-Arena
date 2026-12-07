@@ -22,6 +22,9 @@ try{
   assert.equal(await page.locator('#build-choice option').count(),42);
   assert.equal(await page.locator('#build-choice option[value="charizardmegax"]').count(),0);
   assert.equal(await page.locator('#build-choice option[value="jolteonmega"]').count(),1);
+  assert.equal(await page.locator('#build-choice option[value="gigalith"]').count(),1);
+  assert.equal(await page.locator('#collection-list option').count()>42,true);
+  assert.match(await page.locator('#collection-pending').textContent(),/^0 Pokémon and 0 Mega unlocks available$/);
   await page.locator('[data-tab="nuzlocke"]').click();
   await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
   await page.selectOption('#challenge-region','kanto');await page.selectOption('#challenge-format',format);
@@ -165,7 +168,27 @@ try{
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1'))),backup.data.stats);
   await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
-  assert.deepEqual(errors,[]);console.log('Browser regional draft, practice isolation and full save restore passed:',format);
+  // Simulate a historical aggregate-only crest. It proves one clear but
+  // contains no recoverable draft; one random Pokémon and Mega are claimable.
+  await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.badges={...p.badges,jolteonmega:{kanto:{difficulty:'easy',flawless:false,clears:1}}};localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));});
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
+  assert.match(await page.locator('#collection-pending').textContent(),/^1 Pokémon and 1 Mega unlocks available$/);
+  assert.equal(await page.locator('#collection-choice option').count(),1);
+  await page.locator('#collection-claim').click();
+  const firstClaim=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1')));
+  assert.equal(firstClaim.pokemon.length,37);assert.equal(firstClaim.megas.length,6);
+  assert.equal(firstClaim.claimed['legacy:jolteonmega:kanto'].pokemon,1);
+  assert.match(await page.locator('#collection-pending').textContent(),/^0 Pokémon and 1 Mega unlocks available$/);
+  assert.equal(await page.locator('#collection-claim').isDisabled(),true);
+  await page.selectOption('#collection-kind','megas');await page.locator('#collection-claim').click();
+  const secondClaim=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1')));
+  assert.equal(secondClaim.megas.length,7);assert.ok(secondClaim.pokemon.length===37||secondClaim.pokemon.length===38);
+  assert.equal(secondClaim.claimed['legacy:jolteonmega:kanto'].megas,1);
+  assert.equal(new Set(secondClaim.pokemon).size,secondClaim.pokemon.length);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
+  assert.match(await page.locator('#collection-pending').textContent(),/^0 Pokémon and 0 Mega unlocks available$/);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1'))),secondClaim);
+  assert.deepEqual(errors,[]);console.log('Browser regional draft, practice isolation, full save restore and collection claims passed:',format);
   await context.close();
  }
 }finally{await browser.close();await new Promise(r=>server.close(r));}

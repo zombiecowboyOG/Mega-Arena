@@ -2,7 +2,7 @@
 // cosmetics, and engine legality. Rewards derive from completed league records.
 import {id,occupiesMegaSlot,rayquazaMegaSet,primalTarget} from './roster.js';
 export const COLLECTION_KEY='mega.collection.v1';
-export const STARTER_POKEMON=Object.freeze('butterfree blastoise nidoking arcanine clefable dugtrio jolteon heracross pinsir ampharos skarmory umbreon miltank pelipper ludicolo torkoal flygon mawile plusle minun hariyama froslass gastrodon roserade rotomwash mamoswine bronzong krookodile chandelure galvantula amoonguss talonflame sylveon mudsdale corviknight clodsire'.split(' '));
+export const STARTER_POKEMON=Object.freeze('butterfree blastoise nidoking arcanine clefable dugtrio jolteon heracross pinsir ampharos skarmory umbreon miltank pelipper ludicolo torkoal flygon mawile plusle minun hariyama froslass gastrodon roserade rotomwash mamoswine bronzong krookodile chandelure gigalith amoonguss talonflame sylveon mudsdale corviknight clodsire'.split(' '));
 export const STARTER_MEGAS=Object.freeze('butterfreemega blastoisemega arcaninemega jolteonmega ampharosmega mawilemega'.split(' '));
 const validId=k=>typeof k==='string'&&/^[a-z0-9]+$/.test(k);
 const count=n=>Number.isSafeInteger(n)&&n>=0;

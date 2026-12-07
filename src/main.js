@@ -980,7 +980,7 @@ function initAchievements(){
  renderAchievements();
 }
 function renderCollection(){
- const box=$('collection-rewards');if(!box)return;
+ const box=$('collection-panel');if(!box)return;
  const regular=catalog.filter(p=>!p.mega),megas=catalog.filter(p=>p.mega),owned=ownedCatalog(pokemonCollection,catalog);
  $('collection-count').textContent=owned.filter(p=>!p.mega).length+' / '+regular.length+' Pokémon · '+owned.filter(p=>p.mega).length+' / '+megas.length+' Megas';
  const pending=pendingRewards(pokemonCollection,challengeProgress),select=$('collection-source'),old=select.value;
@@ -991,7 +991,7 @@ function renderCollection(){
  $('collection-pending').textContent=totals[0]+' Pokémon and '+totals[1]+' Mega unlocks available';
  $('collection-redeem').hidden=!pending.length;
  const r=pending.find(x=>x.key===select.value),kind=$('collection-kind').value,choice=$('collection-choice'),previous=choice.value;
- choice.replaceChildren();
+ choice.replaceChildren();$('collection-claim').disabled=true;
  if(r){
   const options=rewardChoices(catalog,pokemonCollection,r,kind);
   const rand=element('option','Random locked '+(kind==='megas'?'Mega / Primal':'Pokémon')+' ('+options.random.length+' remaining)');rand.value='random';choice.append(rand);
