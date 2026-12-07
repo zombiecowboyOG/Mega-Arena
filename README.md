@@ -152,3 +152,5 @@ Battle Tower uses exactly three owned Pokémon in Singles or four in Doubles (on
 
 ### Deployment recovery
 If a commit to main does not create a Build and deploy run, open Actions → Build and deploy → Run workflow, select main, and dispatch the existing workflow. This runs the same unit tests, production build, browser smoke tests and Pages deployment as an automatic push; rerunning an earlier commit does not deploy the newer main revision.
+
+The Frontier release is tested by the existing Build and deploy workflow; no separate deployment workflow is required.
