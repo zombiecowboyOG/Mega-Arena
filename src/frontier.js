@@ -12,7 +12,8 @@ export const facilities=Object.freeze([
  {id:'dome',name:'Battle Dome',description:'Bring an owned team into four-round, 16-entrant knockout tournaments. Inspect the bracket and your next opponent.'},
  {id:'pike',name:'Battle Pike',description:'Choose among three mysterious doors before each ordinary battle. Hints suggest possible dangers; each room changes the upcoming encounter.'},
  {id:'pyramid',name:'Battle Pyramid',description:'Explore dark floors, collect limited healing supplies and preserve your team’s HP across battles.'},
- {id:'arena',name:'Battle Arena',description:'Win three-turn matchups judged on Mind, Skill and Body. Voluntary switching is disabled; normal knockouts reset the judging round.'}
+ {id:'arena',name:'Battle Arena',description:'Win three-turn matchups judged on Mind, Skill and Body. Voluntary switching is disabled; normal knockouts reset the judging round.'},
+ {id:'palace',name:'Battle Palace',description:'Pokémon choose moves and targets according to their nature and remaining HP. Choose when to fight or switch, but not the individual moves.'}
 ]);
 export const frontierFormats=['singles','doubles'];
 export const frontierSize=f=>f==='doubles'?4:3;
@@ -33,7 +34,9 @@ export const frontierBrains=Object.freeze([
  {key:'frontier-brandon',name:'Brandon',role:'Pyramid King',facility:'pyramid',rank:'silver',battle:SILVER_WINS,ace:'Aerodactyl',preferredMega:'aerodactylmega',party:['Regirock','Regice','Aerodactyl'],doublesExtra:'Registeel'},
  {key:'frontier-brandon',name:'Brandon',role:'Pyramid King',facility:'pyramid',rank:'gold',battle:GOLD_WINS,ace:'Aerodactyl',preferredMega:'aerodactylmega',party:['Registeel','Regigigas','Aerodactyl'],doublesExtra:'Regirock'},
  {key:'frontier-greta',name:'Greta',role:'Arena Tycoon',facility:'arena',rank:'silver',battle:SILVER_WINS,ace:'Heracross',preferredMega:'heracrossmega',party:['Umbreon','Shedinja','Heracross'],doublesExtra:'Breloom'},
- {key:'frontier-greta',name:'Greta',role:'Arena Tycoon',facility:'arena',rank:'gold',battle:GOLD_WINS,ace:'Heracross',preferredMega:'heracrossmega',party:['Umbreon','Gengar','Heracross'],doublesExtra:'Breloom'}
+ {key:'frontier-greta',name:'Greta',role:'Arena Tycoon',facility:'arena',rank:'gold',battle:GOLD_WINS,ace:'Heracross',preferredMega:'heracrossmega',party:['Umbreon','Gengar','Heracross'],doublesExtra:'Breloom'},
+ {key:'frontier-spenser',name:'Spenser',role:'Palace Maven',facility:'palace',rank:'silver',battle:SILVER_WINS,ace:'Sceptile',preferredMega:'sceptilemega',party:['Crobat','Lapras','Sceptile'],doublesExtra:'Slaking'},
+ {key:'frontier-spenser',name:'Spenser',role:'Palace Maven',facility:'palace',rank:'gold',battle:GOLD_WINS,ace:'Sceptile',preferredMega:'sceptilemega',party:['Arcanine','Suicune','Sceptile'],doublesExtra:'Slaking'}
 ]);
 export function frontierBrain(run){
  const brain=frontierBrains.find(b=>b.facility===run?.facility&&b.battle===run.wins+1);
