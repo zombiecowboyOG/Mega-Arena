@@ -2,6 +2,7 @@
 // https://github.com/smogon/pokemon-showdown-client/blob/ce010f8d7c2a526368797e381a5be6b12f23a17b/play.pokemonshowdown.com/sprites/trainers/index.php
 export const trainerSpriteSource='https://play.pokemonshowdown.com/sprites/trainers/';
 export const trainerSpriteCandidates={
+ "frontier-dahlia":[{"file":"dahlia.png","artist":null,"url":"https://archives.bulbagarden.net/media/upload/3/36/Spr_Pt_Dahlia.png","sourceLabel":"Pokémon Platinum · Bulbagarden Archives"}],
  "frontier-spenser":[{"file":"spenser.png","artist":"kyledove"}],
  "frontier-greta":[{"file":"greta.png","artist":"kyledove"}],
  "frontier-brandon":[{"file":"brandon.png","artist":"kyledove"}],
