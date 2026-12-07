@@ -2,7 +2,7 @@ import {id} from './roster.js';
 import {statKeys,statNames,cloneSet,sampleForSet,megaFormForSet,legalItems,legalMoves,calculatedStats} from './team-builder.js';
 const el=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x};
 const btn=(label,action)=>{const x=el('button',label);x.type='button';x.onclick=action;return x};
-function field(label,control){const x=el('label');x.className='set-editor-field';x.append(el('span',label),control);return x}
+function field(label,control){const x=el('label');x.className='set-editor-field';control.setAttribute('aria-label',label);x.append(el('span',label),control);return x}
 function option(value,label){const x=el('option',label);x.value=value;return x}
 function selectField(values,current,onChange){const x=el('select');for(const v of values)x.append(option(v.value,v.label));if(!values.some(v=>v.value===current))x.append(option(current,current||'None'));x.value=current;x.onchange=()=>onChange(x.value);return x}
 function textInput(value,onChange,type='text'){const x=el('input');x.type=type;x.value=value??'';x.autocomplete='off';x.oninput=()=>onChange(x.value);return x}

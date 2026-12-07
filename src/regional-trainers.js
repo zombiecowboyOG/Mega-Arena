@@ -407,7 +407,7 @@ const groups=[
    ],
    [
     "marshall",
-    "Marshall",
+    "Marshal",
     "Elite Four",
     "Conkeldurr",
     "Throh|Sawk|Mienshao|Breloom|Lucario|Conkeldurr"

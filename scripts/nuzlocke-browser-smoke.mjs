@@ -13,7 +13,7 @@ const browser=await chromium.launch({headless:true});
 try{
  for(const format of ['singles','doubles']){
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
-  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('Browser exception:',e.message)});page.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource'))console.error('Browser console:',m.text())});
   const url='http://127.0.0.1:'+server.address().port+'/';
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.locator('[data-tab="nuzlocke"]').click();
@@ -45,7 +45,7 @@ try{
   await page.locator('#set-editor').waitFor({state:'visible'});
   assert.equal(await page.locator('#set-editor [aria-label="Pokémon or Mega form"]').count(),0);
   await page.getByLabel('Nickname (optional)').fill(nickname);
-  await page.getByLabel('Nature',{exact:true}).selectOption('Serious');
+  await page.locator('#set-editor').getByLabel('Nature',{exact:true}).selectOption('Serious');
   assert.ok(await page.locator('#set-editor-default').isHidden());
   assert.equal(await page.getByRole('button',{name:'Restore original default',exact:true}).count(),0);
   const defaultsBefore=await page.evaluate(()=>localStorage.getItem('mega.personal-presets.v1'));
@@ -72,8 +72,19 @@ try{
   await page.locator('[data-tab="battle"]').click();
   await page.selectOption('#side2-source','sinnoh-cynthia');
   assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Cynthia trainer sprite');
+  await page.selectOption('#side2-source','unova-marshall');
+  assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Marshal trainer sprite');
+  assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
   await page.selectOption('#side2-source','random');
   assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
+  // Reopen the preview and start a real regional battle. Merely opening it must not forfeit or advance the run.
+  await page.locator('[data-tab="nuzlocke"]').click();await page.locator('#challenge-next').click();
+  await page.locator('#start').click();
+  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status==='battle');
+  await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+  assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'failed');
   assert.deepEqual(errors,[]);console.log('Browser Nuzlocke draft, reload, lock and trainer preview passed:',format);
   await context.close();
  }

@@ -239,7 +239,7 @@ function setTrainerPortrait(img,trainer){
 }
 function clearTrainerPreview(){
  const frame=$('opponent-trainer-frame'),img=$('opponent-trainer-sprite');
- frame.hidden=true;img.hidden=true;img.removeAttribute('src');img.alt='';
+ frame.hidden=true;delete frame.dataset.trainer;img.hidden=true;img.removeAttribute('src');img.alt='';
 }
 function pendingTrainer(){
  const run=challengeProgress.run;
@@ -249,8 +249,8 @@ function showOpponentPreview(){
  if(session)return;
  const pending=pendingTrainer(),trainer=pending||getTrainer($('side2-source').value);
  const frame=$('opponent-trainer-frame'),img=$('opponent-trainer-sprite');
- if(!trainer){if(!frame.hidden){clearTrainerPreview();$('p2health').textContent='Opponent';}return;}
- const asset=setTrainerPortrait(img,trainer);frame.hidden=!asset;
+ if(!trainer){if(frame.dataset.trainer){clearTrainerPreview();delete frame.dataset.trainer;$('p2health').textContent='Opponent';}return;}
+ const asset=setTrainerPortrait(img,trainer);frame.hidden=!asset;frame.dataset.trainer=trainer.key;
  for(const side of ['p1','p2','p1b','p2b'])$(side+'sprite').hidden=true;
  $('battle-arena').classList.remove('is-doubles');for(const el of document.querySelectorAll('.double-slot'))el.hidden=true;
  $('p1health').textContent='Your Pokémon';

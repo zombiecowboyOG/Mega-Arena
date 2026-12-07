@@ -1365,22 +1365,7 @@ export const trainerSpriteCandidates={
   }
  ],
  "unova-marshall": [
-  {
-   "file": "marshall.png",
-   "artist": null
-  },
-  {
-   "file": "marshall-gen4.png",
-   "artist": null
-  },
-  {
-   "file": "marshall-gen3.png",
-   "artist": null
-  },
-  {
-   "file": "marshall-masters.png",
-   "artist": null
-  }
+  {"file":"marshal.png","artist":null}
  ],
  "unova-iris": [
   {
