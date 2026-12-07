@@ -13,7 +13,7 @@ import {intendedRole,roleDisplay} from './role-metrics.js';
 import {loadStats,identifyMega,recordBattle,selectStats,aggregateStats,groupStats,competitiveStats} from './statistics.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
 import {marowakRoomTeam} from './marowak-room.js';
-import {regions,getRegion,regionalMegaReadiness,requireRegionalMegas,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,mergeCrestRecords,recordFaint,hallRecords,hallSummary,trainerVictoryKeys,practiceTrainerUnlocked,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
+import {regions,getRegion,regionalMegaReadiness,requireRegionalMegas,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,challengeSurvivors,minimumSurvivors,mergeCrestRecords,recordFaint,hallRecords,hallSummary,trainerVictoryKeys,practiceTrainerUnlocked,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {alivePokemon,activePosition,availableSwitches,megaSuffix,requestedTargets,moveChoice,leadChoice} from './doubles.js';
 import {ArenaAI} from './arena-ai.js';
 import {createPlayback} from './playback.js';
@@ -23,7 +23,7 @@ import {openSetEditor} from './set-editor.js';
 import {estimateDamage} from './damage-calculator.js';
 import {achievements} from './achievements.js';
 import {achievementReward,achievementRewardLabel} from './achievement-rewards.js';
-import {FRONTIER_KEY,facilities,frontierFormats,frontierSize,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
+import {FRONTIER_KEY,facilities,frontierFormats,frontierSize,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
 import {COLLECTION_KEY,loadCollection,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward} from './collection.js';
 import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
 import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
@@ -678,7 +678,7 @@ function renderFaintStatus(){
   const el=$(key);el.replaceChildren();el.hidden=!r?.team;
   if(!r?.team)continue;
   const tier=potentialBall(r),live=['ready','battle'].includes(r.status),text=r.faintTracking===false?'Earlier faints untracked':(r.faints||0)+' faint'+(r.faints===1?'':'s')+' this run';
-  el.className='faint-status';el.append(ballIcon(tier),element('span',text+' · '+(live?'Eligible for '+ballNames[tier]:r.status==='complete'?'Earned '+ballNames[tier]:'Run ended')));
+  el.className='faint-status';el.append(ballIcon(tier),element('span',(r.permanentFainting?'Permanent fainting · '+challengeSurvivors(r).length+'/6 available · ':'')+text+' · '+(live?'Eligible for '+ballNames[tier]:r.status==='complete'?'Earned '+ballNames[tier]:'Run ended')));
  }
 }
 function refreshCrests(){
@@ -723,9 +723,9 @@ function renderChallengeLoadout(run,builds){
 }
 function renderChallenge(){
  const r=challengeProgress.run,region=getRegion(r?.region),routeKeys=routeFor(r),format=formatFor(r),builds=r?challengeBuilds(r):catalog,mode=format==='doubles'?'Doubles':'Singles',live=r&&['draft','ready','battle'].includes(r.status),draft=r?.status==='draft';
- if(r&&live){$('challenge-region').value=r.region;$('challenge-difficulty').value=r.difficulty;$('challenge-format').value=format;}
+ if(r&&live){$('challenge-region').value=r.region;$('challenge-difficulty').value=r.difficulty;$('challenge-format').value=format;$('challenge-permanent-fainting').checked=r.permanentFainting===true;}
  const readiness=renderRegionReadiness($('challenge-region').value),paused=!!live&&!readiness.unlocked;
- $('challenge-start').disabled=!!live||!!session||!readiness.unlocked;$('challenge-region').disabled=!!live||!!session;$('challenge-difficulty').disabled=!!live||!!session;$('challenge-format').disabled=!!live||!!session;
+ $('challenge-start').disabled=!!live||!!session||!readiness.unlocked;$('challenge-region').disabled=!!live||!!session;$('challenge-difficulty').disabled=!!live||!!session;$('challenge-format').disabled=!!live||!!session;$('challenge-permanent-fainting').disabled=!!live||!!session;
  $('challenge-abandon').hidden=!live;$('challenge-abandon').disabled=!!session;
  $('challenge-resume-draft').hidden=!draft||paused;$('challenge-resume-draft').disabled=!!session;
  $('challenge-draft').hidden=!draft||paused;$('challenge-run').hidden=!r?.team;
@@ -733,7 +733,7 @@ function renderChallenge(){
  $('challenge-battle').hidden=!session?.challenge&&!(r&&['ready','complete','failed'].includes(r.status)&&r.team);
  $('challenge-battle-label').textContent=r?.team?(region?.name+' '+mode+' challenge · '+r.stage+'/'+routeKeys.length+' defeated'+(r.status==='battle'?' · '+(getTrainer(nextTrainer(r))?.name||''):'')+(r.status==='complete'?' · Crest earned':r.status==='failed'?' · Run ended':'')):'';
  const complete=r?.status==='complete'?'League cleared! '+crestName(region,format)+' · '+ballNames[potentialBall(r)]+' awarded to '+displaySpecies(catalog.find(p=>p.id===r.mega)?.label||r.mega||'')+'.':'';
- $('challenge-status').textContent=(r?({draft:mode+' draft in progress.',ready:'Team healed. Next opponent: '+(getTrainer(nextTrainer(r))?.name||''),battle:'Challenge battle in progress.',failed:r.reason||'Challenge ended.',complete}[r.status]||''):'Choose a region and start a new draft.')+(challengeStorageError?' Browser storage is unavailable; progress may be lost when you close the page.':'');
+ $('challenge-status').textContent=(r?({draft:mode+' draft in progress.',ready:(r.permanentFainting?'Surviving team healed. Next opponent: ':'Team healed. Next opponent: ')+(getTrainer(nextTrainer(r))?.name||''),battle:'Challenge battle in progress.',failed:r.reason||'Challenge ended.',complete}[r.status]||''):'Choose a region and start a new draft.')+(challengeStorageError?' Browser storage is unavailable; progress may be lost when you close the page.':'');
  if(paused)$('challenge-status').textContent='Challenge paused until every opponent has a Mega ace. Your saved progress is retained.';
  renderFaintStatus();
  const badges=$('challenge-badges');badges.replaceChildren();
@@ -765,7 +765,8 @@ function renderChallenge(){
  if(r?.team){
   $('challenge-heading').textContent=region.name+' '+mode+' · '+r.stage+' / '+routeKeys.length+' victories';$('challenge-progress').max=routeKeys.length;$('challenge-progress').value=r.stage;const upcoming=$('challenge-upcoming');upcoming.replaceChildren();if(r.status==='ready'){const t=getTrainer(nextTrainer(r));const portrait=element('img');portrait.className='upcoming-trainer-sprite';const asset=setTrainerPortrait(portrait,t);const info=element('div');info.append(element('small','NEXT OPPONENT'),element('strong',t?.name||'Next trainer'));if(asset?.artist)info.append(element('small','Sprite: '+asset.artist));upcoming.append(portrait,info);upcoming.className='upcoming trainer-upcoming'}else upcoming.className='';
   const party=$('challenge-team');party.replaceChildren();
-  for(const set of r.team){const mega=catalog.find(p=>p.id===r.mega&&id(p.set.species)===id(set.species));party.append(refButton('species',mega?.label||set.species,displaySpecies(mega?.label||set.species)));}
+  for(const [i,set] of r.team.entries()){const mega=catalog.find(p=>p.id===r.mega&&id(p.set.species)===id(set.species));const mon=refButton('species',mega?.label||set.species,displaySpecies(mega?.label||set.species)+(r.permanentFainting&&r.faintedSlots?.includes(i)?' · Fainted':''));
+  if(r.permanentFainting&&r.faintedSlots?.includes(i))mon.classList.add('party-fainted');party.append(mon);}
   const route=$('challenge-route');route.replaceChildren();
   for(const [i,key] of routeKeys.entries()){
    const t=getTrainer(key),row=element('div');row.className='challenge-stage'+(i<r.stage?' cleared':i===r.stage&&r.status!=='complete'?' current':'');
@@ -789,7 +790,7 @@ function renderHall(){
   const mega=catalog.find(p=>p.id===r.mega),megaLabel=mega?.label||r.mega;
   const card=element('article');card.className='panel hall-entry';
   const header=element('div');header.className='hall-head';
-  const title=element('div');title.append(element('h3',displaySpecies(megaLabel)),element('small',region.name+' · '+teamFormatLabel(r.format)+' · '+r.difficulty));
+  const title=element('div');title.append(element('h3',displaySpecies(megaLabel)),element('small',region.name+' · '+teamFormatLabel(r.format)+' · '+r.difficulty+(r.permanentFainting?' · Permanent fainting':'')));
   header.append(title,crestElement({region,format:r.format,games:crestGames[r.region],badge:crestName(region,r.format),ball:ballNames[r.tier],tier:r.tier,clears:1}));
   card.append(header);
   const info=element('p', 'Defeated '+r.championName+' · '+r.victories+' victories · '+(r.faints===null?'Faint count unavailable':r.faints+' faint'+(r.faints===1?'':'s')));
@@ -797,10 +798,10 @@ function renderHall(){
   const date=element('small',r.completedAt?new Date(r.completedAt).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'Completion date unavailable');
   date.className='hall-date';card.append(date);
   const party=element('div');party.className='hall-party';
-  for(const set of r.team){
+  for(const [i,set] of r.team.entries()){
    const label=mega&&id(mega.set.species)===id(set.species)?mega.label:set.species;
-   const member=element('div');member.className='hall-member';
-   member.append(pokemonImage(label),refButton('species',label,displaySpecies(label)));party.append(member);
+   const member=element('div');member.className='hall-member'+(r.permanentFainting&&r.faintedSlots?.includes(i)?' party-fainted':'');
+   member.append(pokemonImage(label),refButton('species',label,displaySpecies(label)+(r.permanentFainting&&r.faintedSlots?.includes(i)?' · Fainted':'')));party.append(member);
   }card.append(party);
   const details=element('details');details.className='hall-detail';details.append(element('summary','Team, Champion and route details'));
   if(r.championVersion)details.append(element('p',r.championVersion));
@@ -1107,7 +1108,7 @@ function renderPikeRooms(){
 function renderPyramid(){
  const run=frontierProgress.run,box=$('pyramid-explore');box.replaceChildren();box.hidden=run?.facility!=='pyramid'||$('frontier-facility').value!=='pyramid';if(box.hidden)return;
  const q=run.pyramid,tiles=pyramidFloor(run),neighbors=pyramidNeighbors(run);
- box.append(element('h3','Floor '+Math.min(14,run.wins+1)+' of 14'),element('p',q.notice),element('p','Healing supplies: '+q.supplies+' / 4 · HP carries over; fainted Pokémon return at 1% HP.'));
+ box.append(element('h3','Floor '+Math.min(14,run.wins+1)+' of 14'),element('p',q.notice),element('p','Healing supplies: '+q.supplies+' / 4 · HP carries over; fainted Pokémon require a healing supply to revive.'));
  const grid=element('div');grid.className='pyramid-grid';
  const names={start:'Entrance',exit:'Stairs',clear:'Passage',cache:'Supply cache',trap:'Trap'};
  for(let i=0;i<tiles.length;i++){
@@ -1117,7 +1118,7 @@ function renderPyramid(){
  box.append(grid);
  const health=element('div');health.className='pyramid-health';
  for(const [i,set] of run.team.entries()){
-  const row=element('div');row.className='frontier-record';row.append(element('strong',displaySpecies(set.species)),element('small',q.hp[i]+'% HP'),button('Heal +50%',()=>{try{if(session)throw Error('Finish the current battle.');saveFrontier(usePyramidSupply(frontierProgress,i));}catch(e){$('frontier-status').textContent=e.message;}},!!session||!['explore','ready'].includes(run.status)||!q.supplies||q.hp[i]>=100));health.append(row);
+  const row=element('div');row.className='frontier-record';row.append(element('strong',displaySpecies(set.species)),element('small',q.hp[i]===0?'Fainted':q.hp[i]+'% HP'),button(q.hp[i]===0?'Revive to 50%':'Heal +50%',()=>{try{if(session)throw Error('Finish the current battle.');saveFrontier(usePyramidSupply(frontierProgress,i));}catch(e){$('frontier-status').textContent=e.message;}},!!session||!['explore','ready'].includes(run.status)||!q.supplies||q.hp[i]>=100));health.append(row);
  }
  box.append(health);
 }
@@ -1135,12 +1136,12 @@ function renderFrontier(){
  if([...source.options].some(o=>o.value===previous))source.value=previous;
  $('frontier-start').disabled=live||busy;
  $('frontier-abandon').hidden=!live;$('frontier-abandon').disabled=busy||run?.status==='battle';
- $('frontier-next').hidden=run?.status!=='ready';$('frontier-next').disabled=busy;
+ $('frontier-next').hidden=run?.status!=='ready';$('frontier-next').disabled=busy||run?.facility==='pyramid'&&pyramidSurvivors(run).length<minimumSurvivors(run.format);
  const gold=frontierThresholds(run?.facility||facility).gold;
  $('frontier-progress').max=gold;$('frontier-progress').value=run?.wins||0;
  $('frontier-count').textContent=(run?.wins||0)+' / '+gold+' consecutive wins';
  const brain=frontierBrain(run);
- const message=run?({choose:'Choose one rental team.',ready:(run.facility==='pyramid'?'Staircase reached. Next battle ':'Team restored. Next battle ')+(run.wins+1)+' of '+gold+' · '+frontierDifficulty(run)+' AI.'+(brain?' Frontier Brain: '+brain.name+' · '+(brain.rank==='silver'?'Silver':'Gold')+' Symbol.':''),explore:'Explore the floor and reach the staircase.',room:'Choose a door to discover your next encounter.',exchange:'Victory! Choose an optional rental exchange before the next battle.',battle:'Frontier battle in progress.',failed:run.reason||'Streak ended.',complete:'Gold threshold cleared. Start another streak to improve other records.'}[run.status]||''):'Choose a facility and begin a streak.';
+ const message=run?({choose:'Choose one rental team.',ready:(run.facility==='pyramid'?(pyramidSurvivors(run).length<minimumSurvivors(run.format)?'Revive a teammate or return to explore for supplies. Next battle ':'Staircase reached. Next battle '):'Team restored. Next battle ')+(run.wins+1)+' of '+gold+' · '+frontierDifficulty(run)+' AI.'+(brain?' Frontier Brain: '+brain.name+' · '+(brain.rank==='silver'?'Silver':'Gold')+' Symbol.':''),explore:'Explore the floor and reach the staircase.',room:'Choose a door to discover your next encounter.',exchange:'Victory! Choose an optional rental exchange before the next battle.',battle:'Frontier battle in progress.',failed:run.reason||'Streak ended.',complete:'Gold threshold cleared. Start another streak to improve other records.'}[run.status]||''):'Choose a facility and begin a streak.';
  $('frontier-status').textContent=message+(frontierStorageError?' Browser storage is unavailable; export a backup to preserve progress.':'');
  const offers=$('frontier-offers');offers.replaceChildren();offers.hidden=run?.status!=='choose';
  if(run?.status==='choose')for(const [i,team] of run.offers.entries()){
@@ -1184,7 +1185,7 @@ function initFrontier(){
  }catch(e){$('frontier-status').textContent=e.message;}};
  $('frontier-abandon').onclick=()=>{if(session||!confirm('Abandon this streak? Earned symbols are retained.'))return;try{saveFrontier(abandonFrontier(frontierProgress));}catch(e){$('frontier-status').textContent=e.message;}};
  $('frontier-next').onclick=()=>{
-  const run=frontierProgress.run;if(session||run?.status!=='ready')return;
+  const run=frontierProgress.run;if(session||run?.status!=='ready'||run.facility==='pyramid'&&pyramidSurvivors(run).length<minimumSurvivors(run.format))return;
   pendingChallenge=null;pendingFrontier={id:run.id,wins:run.wins};$('match-settings').hidden=true;
   $('start').disabled=false;$('stop').disabled=true;setStatus(frontierBrain(run)?'Ready to challenge '+frontierBrain(run).name:'Ready for Frontier battle '+(run.wins+1));clearActions('Choose Start battle');openTab('battle');renderFrontier();$('challenge-battle').hidden=true;
  };
@@ -1216,9 +1217,9 @@ function initChallenge(){
  $('challenge-start').onclick=()=>{
   try{
    const format=$('challenge-format').value,builds=format==='doubles'?doubleBuilds():catalog;
-   const region=$('challenge-region').value,difficulty=$('challenge-difficulty').value;
-   const choices=challengeDraftOptions(dex,builds,[],challengeProgress,{region,difficulty,format}).map(x=>x.id);
-   saveChallenge(beginRun(challengeProgress,region,difficulty,choices,Math.random,format,catalog));
+   const region=$('challenge-region').value,difficulty=$('challenge-difficulty').value,permanentFainting=$('challenge-permanent-fainting').checked;
+   const choices=challengeDraftOptions(dex,builds,[],challengeProgress,{region,difficulty,format,permanentFainting}).map(x=>x.id);
+   saveChallenge(beginRun(challengeProgress,region,difficulty,choices,Math.random,format,catalog,permanentFainting));
    revealChallengeDraft();
   }catch(e){$('challenge-status').textContent='Unable to start draft: '+e.message;console.error('Start regional draft:',e);}
  };
@@ -1243,11 +1244,11 @@ function initChallenge(){
  $('challenge-return').onclick=()=>document.querySelector('[data-tab="nuzlocke"]').click();
  saveChallenge(challengeProgress);
 }
-function finish(message,outcome='error',winner=null){const challenge=session?.challenge,frontier=session?.frontier,defeatedTeam=session?.factoryOpponent,pyramidHP=session?.pyramidParty?pyramidHealthSnapshot(session.pyramidParty):null;
+function finish(message,outcome='error',winner=null){const challenge=session?.challenge,frontier=session?.frontier,defeatedTeam=session?.factoryOpponent,pyramidHP=session?.pyramidParty?pyramidHealthSnapshot(session.pyramidParty,frontierProgress.run):null,casualties=session?.challengeCasualties?[...session.challengeCasualties]:[];
  announceShinies();
  storeFinishedReplay(outcome,message);
  if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
- serial++;session=null;calcRequest=null;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam,pyramidHP));if(frontierProgress.run?.status==='exchange'||['dome','pike','pyramid'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();}
+ serial++;session=null;calcRequest=null;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome,casualties));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam,pyramidHP));if(frontierProgress.run?.status==='exchange'||['dome','pike','pyramid'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();}
 async function start(challenge=false,frontier=false){
  if(session)return;
  try{
@@ -1255,7 +1256,8 @@ async function start(challenge=false,frontier=false){
   const watch=challenge||frontier?false:spectating(),key1=challenge||frontier?'current':$('side1-source').value,key2=challenge?nextTrainer(run):frontier?'random':$('side2-source').value;
   if(!challenge&&!frontier)for(const key of [key1,key2]){const trainer=getTrainer(key);if(trainer&&!practiceTrainerUnlocked(challengeProgress,key))throw Error('Defeat '+trainer.name+' in a regional Nuzlocke to unlock this practice team.');}
   const builds=doubles?doubleBuilds():catalog,brain=frontier?frontierBrain(run):null,opponentTrainer=watch?null:frontier?brain:getTrainer(key2);
-  const side1=challenge||frontier?JSON.parse(JSON.stringify(run.team)):battleTeam(key1,'p1',watch,6,builds),side2=frontier?frontierOpponentTeam(Dex,dex,builds,run):battleTeam(key2,'p2',watch,side1.length,builds);
+  const slots=challenge?challengeSurvivors(run):frontier&&run.facility==='pyramid'?pyramidSurvivors(run):null;
+  const side1=challenge||frontier?JSON.parse(JSON.stringify(slots?slots.map(i=>run.team[i]):run.team)):battleTeam(key1,'p1',watch,6,builds),side2=frontier?frontierOpponentTeam(Dex,dex,builds,run):battleTeam(key2,'p2',watch,side1.length,builds);
   if(brain)requireValidTeam(Dex,dex,side2);
   if(!challenge&&(!frontier||run.facility!=='factory')&&!watch)requireOwned(side1,doubles?'doubles':'singles');
   if(doubles&&(side1.length<2||side2.length<2))throw Error('Doubles requires at least two Pokémon per side.');
@@ -1268,7 +1270,7 @@ async function start(challenge=false,frontier=false){
   const battleStream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battleStream);
   const format=doubles?'doubles':'singles',mode=challenge?'challenge':watch?'spectate':'human',difficulty=challenge?run.difficulty:frontier?frontierDifficulty(run):$('difficulty').value;
   const tracked=challenge?[{side:'p1',sets:side1,opponentSets:side2,opponentKey:key2,opponent:label2,difficulty,selfDifficulty:''}]:[];
-  for(const x of tracked){const focus=identifyMega(dex,builds,x.sets);x.metrics=createMetrics(focus,dex,x.side);x.meta={mega:focus?.id||'none',format,mode,difficulty:x.difficulty,selfDifficulty:x.selfDifficulty,opponentKey:x.opponentKey,opponent:x.opponent,size:x.sets.length};}
+  for(const x of tracked){const focus=identifyMega(dex,builds,challenge?run.team:x.sets);x.metrics=createMetrics(focus,dex,x.side);x.meta={mega:focus?.id||'none',format,mode,difficulty:x.difficulty,selfDifficulty:x.selfDifficulty,opponentKey:x.opponentKey,opponent:x.opponent,size:x.sets.length};}
   session={streams,challenge,frontier,doubles,watch,tracked,factoryOpponent:frontier&&run.facility==='factory'?JSON.parse(JSON.stringify(side2)):null,shinyTeam:side1,feats:createBattleFeatTracker(dex,{doubles,enabled:!watch}),replay:createReplayRecorder({format,mode:challenge?'challenge':frontier?'frontier':watch?'spectate':'practice',p1:label1,p2:label2}),shinies:createShinyBattle(shinyCollection,{enabled:!watch&&(!frontier||run.facility!=='factory'),onUnlock:persistShinies})};renderParties();if(challenge)saveChallenge(enterBattle(challengeProgress,catalog));else renderChallenge();if(frontier){saveFrontier(enterFrontier(frontierProgress));$('challenge-battle').hidden=true;}else renderFrontier();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
   clearActions(watch?'Watching AI battle…':'Preparing battle…');setStatus('Battle in progress');$('matchup').scrollIntoView({block:'start',behavior:'instant'});
   const ai2=new ArenaAI(streams.p2,dex,battleStream,{difficulty});
@@ -1293,6 +1295,11 @@ async function start(challenge=false,frontier=false){
    const shinyBattle=session.shinies;
    if(frontier&&run.facility==='pike')battleStream.battle.megaArenaPikeSetup=battle=>applyPikeHazard(battle,run);
    if(frontier&&run.facility==='pyramid')battleStream.battle.megaArenaPyramidSetup=battle=>{session.pyramidParty=applyPyramidHealth(battle,run);};
+   if(challenge&&run.permanentFainting){
+    session.challengeCasualties=new Set();let originals=[];
+    battleStream.battle.megaArenaChallengeSetup=battle=>{originals=[...battle.p1.pokemon];};
+    battleStream.battle.megaArenaChallengeFaint=mon=>{const i=originals.indexOf(mon);if(i>=0)session?.challengeCasualties?.add(slots[i]);};
+   }
    battleStream.battle.megaArenaShinyEntry=pokemon=>{
     if(token!==serial||pokemon.side.id!=='p1'||watch)return;
     const species=pokemon.set.species;
