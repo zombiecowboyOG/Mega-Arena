@@ -1044,7 +1044,18 @@ function renderCollection(){
  $('collection-results').textContent=shown.length+' matching forms';
  for(const card of $('roster').children){const isOwned=pokemonCollection.megas.includes(card.dataset.mega);const label=card.querySelector('.collection-mega-status'),btn=card.querySelector('.roster-build');if(label)label.textContent=isOwned?'Unlocked':'Locked';if(btn)btn.disabled=!isOwned;}
 }
+function revealRandomUnlock(selected,baseWasLocked){
+ const dialog=$('unlock-reveal'),label=displaySpecies(selected.label);
+ $('unlock-reveal-title').textContent=selected.mega?'Mega / Primal unlocked!':'Pokémon unlocked!';
+ $('unlock-reveal-name').textContent=label;
+ const sprite=pokemonImage(selected.label,'unlock-reveal-sprite');
+ const img=sprite.querySelector('img');img.loading='eager';img.alt=label;
+ $('unlock-reveal-art').replaceChildren(sprite);
+ $('unlock-reveal-note').textContent=baseWasLocked?'Also unlocked: '+displaySpecies(selected.set.species)+'.':'Added to your Pokémon collection.';
+ if(!dialog.open)dialog.showModal();
+}
 function initCollection(){
+ $('unlock-reveal-close').onclick=()=>$('unlock-reveal').close();
  for(const key of ['collection-source','collection-kind','collection-filter','collection-form'])$(key).onchange=renderCollection;
  $('collection-search').oninput=renderCollection;
  $('collection-claim').onclick=()=>{try{
@@ -1052,8 +1063,10 @@ function initCollection(){
   const key=$('collection-source').value,kind=$('collection-kind').value,choice=$('collection-choice').value;
   const result=redeemReward(catalog,pokemonCollection,challengeProgress,key,kind,choice,Math.random,frontierProgress,achievementRows||[]);
   try{localStorage.setItem(COLLECTION_KEY,JSON.stringify(result.collection));}catch{throw Error('Browser storage unavailable; reward not spent.');}
+  const baseWasLocked=result.selected.mega&&!pokemonCollection.pokemon.includes(id(result.selected.set.species));
   pokemonCollection=result.collection;
   $('collection-status').textContent=displaySpecies(result.selected.label)+' unlocked!'+(result.selected.mega?' Its regular form is also unlocked.':'');
+  if(choice==='random')revealRandomUnlock(result.selected,baseWasLocked);
   updatePicker();renderTeamSlots();refreshBattleSources();renderCollection();renderAchievements();
  }catch(e){$('collection-status').textContent=e.message;}};
  $('collection-from-hall').onclick=()=>{openTab('teams');$('collection-panel').open=true;renderCollection();$('collection-panel').scrollIntoView({block:'start'});};
