@@ -4,7 +4,7 @@ import {chromium} from 'playwright';
 import {Dex} from '@pkmn/sim';
 import {makeMod} from '../src/roster.js';
 import {buildCatalog,doublesCatalog} from '../src/builds.js';
-import {frontierOpponentTeam,beginFrontier,enterFrontier,finishFrontier,pikeRoomChoices,choosePikeDoor,movePyramid,pyramidFloor} from '../src/frontier.js';
+import {frontierOpponentTeam,beginFrontier,enterFrontier,finishFrontier,pikeRoomChoices,choosePikeDoor,movePyramid,pyramidFloor,spinArcade,arcadeEvent} from '../src/frontier.js';
 const exchangeDex=Dex.mod('megaarena',makeMod(Dex)),exchangeCatalog=buildCatalog(Dex,exchangeDex);
 import {trainerSpriteData} from '../src/trainer-sprite-data.generated.js';
 for(const key of ['frontier-anabel','frontier-palmer','frontier-noland','frontier-thorton','frontier-tucker','frontier-lucy','frontier-brandon','frontier-greta','frontier-spenser'])assert.match(trainerSpriteData[key]?.src||'',/^data:image\/png;base64,/,key+' portrait must be bundled');
@@ -149,7 +149,7 @@ try{
   await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   assert.equal(await page.locator('[data-achievement="clears-1"]').getAttribute('data-earned'),'false');
-  assert.equal(await page.locator('#achievement-list .achievement-card').count(),90);
+  assert.equal(await page.locator('#achievement-list .achievement-card').count(),94);
   await page.selectOption('#achievement-category','Battle Feats');assert.equal(await page.locator('#achievement-list .achievement-card').count(),25);
   assert.equal(await page.locator('[data-achievement="feat-horn-to-horn"]').getAttribute('data-earned'),'false');
   assert.equal(await page.locator('[data-achievement="feat-positive-negative"]').getAttribute('data-earned'),'false');
@@ -425,6 +425,25 @@ try{
   await page.waitForFunction(()=>/Your Pokémon choose|Choose a replacement|Choose replacements/.test(document.getElementById('prompt').textContent));
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Spenser');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  let arcade=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'arcade',format,team:dome.run.team,rng:()=>.47});
+  for(let i=0;i<6;i++)arcade=finishFrontier(enterFrontier(spinArcade(arcade)),'win');
+  await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),arcade);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  assert.match(await page.locator('#frontier-status').textContent(),/Dahlia/);
+  assert.equal(await page.locator('#arcade-roulette .arcade-tile').count(),12);assert.ok(await page.locator('#frontier-next').isHidden());
+  await page.getByRole('button',{name:'Spin roulette',exact:true}).click();arcade=spinArcade(arcade);
+  assert.equal(await page.locator('#arcade-roulette .arcade-selected').textContent(),arcadeEvent(arcade.run).name);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1'))),arcade);
+  assert.equal(await page.getByRole('button',{name:'Spin roulette',exact:true}).count(),0);
+  await page.locator('#frontier-next').click();await page.locator('#start').click();
+  await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+  assert.equal(await page.locator('#arena-message').textContent(),'Arcade Star Dahlia wants to battle');
+  assert.ok(await page.locator('#arcade-modifier').isVisible());assert.ok((await page.locator('#arcade-modifier').textContent()).includes(arcadeEvent(arcade.run).name));
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  assert.ok(await page.locator('#arcade-modifier').isHidden());
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Dahlia');
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
   if(format==='doubles'){
    // A real one-survivor Pyramid match must offer only one lead and start 1v2.
