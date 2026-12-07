@@ -1,3 +1,4 @@
+import {carriedStatuses,validCarriedStatuses,applyCarriedStatuses} from './carried-status.js';
 // Short, independently saved Battle Frontier streaks. Symbols and reward
 // snapshots are bounded by facility/format/rank; no raw histories are kept.
 import {id,occupiesMegaSlot} from './roster.js';
@@ -166,8 +167,8 @@ export function movePyramid(p,index){
 }
 export function usePyramidSupply(p,index){
  const r=p.run,q=r?.pyramid;
- if(r?.facility!=='pyramid'||!['explore','ready'].includes(r.status)||!int(index,0,r.team.length-1)||!q.supplies||q.hp[index]>=100)throw Error('No healing supply can be used on that Pokémon.');
- return {...p,run:{...r,pyramid:{...q,supplies:q.supplies-1,hp:q.hp.map((h,i)=>i===index?Math.min(100,h+50):h),notice:'Restored up to 50% maximum HP to '+r.team[index].species+'.'}}};
+ if(r?.facility!=='pyramid'||!['explore','ready'].includes(r.status)||!int(index,0,r.team.length-1)||!q.supplies||q.hp[index]>=100&&!q.conditions?.[index])throw Error('No healing supply can be used on that Pokémon.');
+ return {...p,run:{...r,pyramid:{...q,supplies:q.supplies-1,hp:q.hp.map((h,i)=>i===index?Math.min(100,h+50):h),conditions:carriedStatuses(q.conditions,r.team.length,[index]),notice:'Restored up to 50% maximum HP and cured status on '+r.team[index].species+'.'}}};
 }
 // Store references to the original simulator party, not its reordered active
 // slots, so Mega Evolution, switching and Transform cannot misattribute HP.
@@ -177,7 +178,7 @@ export function applyPyramidHealth(battle,run){
  const party=battle.p1.pokemon.filter(mon=>!mon.fainted),indices=pyramidSurvivors(run);
  if(party.length!==indices.length)throw Error('Pyramid party size changed.');
  party.forEach((mon,i)=>{mon.hp=Math.max(1,Math.floor(mon.maxhp*run.pyramid.hp[indices[i]]/100));});
- return party;
+ return applyCarriedStatuses(battle,party,indices,run.pyramid.conditions,run.team.length);
 }
 export function pyramidHealthSnapshot(party,run=null){
  const hp=party.map(mon=>mon.hp<=0||mon.fainted?0:Math.max(1,Math.min(100,Math.floor(100*mon.hp/mon.maxhp))));
@@ -199,8 +200,9 @@ export function castlePurchase(p,service,index){
  }else{
   if(!int(index,0,r.team.length-1))throw Error('Choose a team member.');
   const hp=q.hp[index];
-  if(service==='heal'&&(hp===0||hp===100)||service==='revive'&&hp!==0)throw Error('That Pokémon does not need this service.');
+  if(service==='heal'&&(hp===0||hp===100&&!q.conditions?.[index])||service==='revive'&&hp!==0)throw Error('That Pokémon does not need this service.');
   next.hp[index]=service==='revive'?50:Math.min(100,hp+50);
+  next.conditions=carriedStatuses(q.conditions,r.team.length,[index]);
  }
  return {...p,run:{...r,castle:next}};
 }
@@ -209,7 +211,7 @@ export function applyCastleHealth(battle,run){
  const party=battle.p1.pokemon.filter(mon=>!mon.fainted),indices=castleSurvivors(run);
  if(party.length!==indices.length)throw Error('Castle party size changed.');
  party.forEach((mon,i)=>{mon.hp=Math.max(1,Math.floor(mon.maxhp*run.castle.hp[indices[i]]/100));});
- return party;
+ return applyCarriedStatuses(battle,party,indices,run.castle.conditions,run.team.length);
 }
 export function castleHealthSnapshot(party,run){
  const hp=pyramidHealthSnapshot(party),result=[...run.castle.hp];
@@ -285,7 +287,7 @@ export function validFrontier(p,{allowBattle=false}={}){
  const r=p.run;if(!obj(r)||!str(r.id)||!frontierFacility(r.facility)||!frontierFormats.includes(r.format)||!int(r.wins,0,frontierThresholds(r.facility).gold)||!['choose','ready','exchange','room','explore','roulette','failed','complete',...(allowBattle?['battle']:[])].includes(r.status)||!Array.isArray(r.offers)||!(r.mega===null||safeId(r.mega)))return false;
  if(r.facility==='dome'?!int(r.domeSeed,0,0xffffffff):r.domeSeed!==undefined)return false;
  if(r.facility==='castle'){
-  const q=r.castle;if(!int(r.castleSeed,0,0xffffffff)||!obj(q)||!int(q.cp,0,CASTLE_MAX_CP)||!Array.isArray(q.hp)||q.hp.length!==frontierSize(r.format)||!q.hp.every(h=>int(h,0,100))||typeof q.scouted!=='boolean'||!int(q.lastEarned,0,16)||!['ready','battle','complete','failed'].includes(r.status))return false;
+  const q=r.castle;if(!int(r.castleSeed,0,0xffffffff)||!obj(q)||!int(q.cp,0,CASTLE_MAX_CP)||!Array.isArray(q.hp)||q.hp.length!==frontierSize(r.format)||!q.hp.every(h=>int(h,0,100))||!validCarriedStatuses(q.conditions,frontierSize(r.format))||q.conditions?.some((s,i)=>s!==null&&q.hp[i]===0)||typeof q.scouted!=='boolean'||!int(q.lastEarned,0,16)||!['ready','battle','complete','failed'].includes(r.status))return false;
  }else if(r.castleSeed!==undefined||r.castle!==undefined)return false;
  if(r.facility==='arcade'){
   if(!int(r.arcadeSeed,0,0xffffffff)||r.arcadeEvent!==undefined&&!arcadeEvent(r))return false;
@@ -302,7 +304,7 @@ export function validFrontier(p,{allowBattle=false}={}){
  }else if(r.pikeSeed!==undefined||r.pikeDoor!==undefined||r.status==='room')return false;
  if(r.facility==='pyramid'){
   const q=r.pyramid;
-  if(!int(r.pyramidSeed,0,0xffffffff)||!obj(q)||!int(q.position,0,8)||!int(q.supplies,0,PYRAMID_MAX_SUPPLIES)||!Array.isArray(q.hp)||q.hp.length!==frontierSize(r.format)||!q.hp.every(h=>int(h,0,100))||!Array.isArray(q.visited)||!q.visited.includes(0)||!q.visited.includes(q.position)||new Set(q.visited).size!==q.visited.length||!q.visited.every(i=>int(i,0,8))||!str(q.notice))return false;
+  if(!int(r.pyramidSeed,0,0xffffffff)||!obj(q)||!int(q.position,0,8)||!int(q.supplies,0,PYRAMID_MAX_SUPPLIES)||!Array.isArray(q.hp)||q.hp.length!==frontierSize(r.format)||!q.hp.every(h=>int(h,0,100))||!validCarriedStatuses(q.conditions,frontierSize(r.format))||q.conditions?.some((s,i)=>s!==null&&q.hp[i]===0)||!Array.isArray(q.visited)||!q.visited.includes(0)||!q.visited.includes(q.position)||new Set(q.visited).size!==q.visited.length||!q.visited.every(i=>int(i,0,8))||!str(q.notice))return false;
   if(r.status==='explore'&&q.position===PYRAMID_EXIT)return false;
   if(['ready','battle','complete'].includes(r.status)&&q.position!==PYRAMID_EXIT)return false;
   if(!['explore','ready','battle','complete','failed'].includes(r.status))return false;
@@ -334,7 +336,7 @@ export function beginFrontier(p,dex,catalog,{facility,format,team=null,rng=Math.
  const base={id:runID(),facility,format,wins:0,mega:null,reason:'',offers:[],team:null};
  if(facility!=='factory'){
   const locked=normalizeTeam(dex,team,format);
-  return {...p,run:{...base,status:facility==='pike'?'room':facility==='pyramid'?'explore':facility==='arcade'?'roulette':'ready',team:locked,mega:megaID(dex,catalog,locked),...(facility==='pyramid'?{pyramid:{position:0,visited:[0],hp:locked.map(()=>100),supplies:2,notice:'Entered the Pyramid.'}}:{}),...(facility==='castle'?{castle:{cp:CASTLE_START_CP,hp:locked.map(()=>100),scouted:false,lastEarned:0}}:{}),...(['dome','pike','pyramid','arcade','castle'].includes(facility)?{[facility+'Seed']:Math.floor(Math.max(0,Math.min(1-Number.EPSILON,rng()))*4294967296)}:{})}};
+  return {...p,run:{...base,status:facility==='pike'?'room':facility==='pyramid'?'explore':facility==='arcade'?'roulette':'ready',team:locked,mega:megaID(dex,catalog,locked),...(facility==='pyramid'?{pyramid:{position:0,visited:[0],hp:locked.map(()=>100),conditions:locked.map(()=>null),supplies:2,notice:'Entered the Pyramid.'}}:{}),...(facility==='castle'?{castle:{cp:CASTLE_START_CP,hp:locked.map(()=>100),conditions:locked.map(()=>null),scouted:false,lastEarned:0}}:{}),...(['dome','pike','pyramid','arcade','castle'].includes(facility)?{[facility+'Seed']:Math.floor(Math.max(0,Math.min(1-Number.EPSILON,rng()))*4294967296)}:{})}};
  }
  const offers=Array.from({length:3},()=>normalizeTeam(dex,randomTeam(catalog,frontierSize(format),rng,null,{rarityWeighted:true}),format));
  return {...p,run:{...base,status:'choose',offers}};
@@ -378,7 +380,7 @@ export function enterFrontier(p){
  return {...p,run:{...p.run,status:'battle'}};
 }
 export const frontierDifficulty=r=>r.wins>=frontierThresholds(r.facility).silver-1||pikeRoom(r)?.id==='ambush'?'hard':'normal';
-export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=null,pyramidHP=null){
+export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=null,pyramidHP=null,conditions=undefined){
  const r=p.run;if(r?.status!=='battle')return p;
  if(outcome==='error')return {...p,run:{...r,status:'ready',reason:'Technical error; retry this battle.'}};
  if(outcome!=='win')return {...p,run:{...r,status:'failed',reason:outcome==='forfeit'?'Streak forfeited.':outcome==='draw'?'Draw ended the streak.':'Streak ended in defeat.'}};
@@ -391,8 +393,8 @@ export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=
  const {pikeDoor,arcadeEvent:discardedArcadeEvent,...rest}=r;
  const expedition=r.facility==='pyramid',hp=expedition&&Array.isArray(pyramidHP)&&pyramidHP.length===r.team.length&&pyramidHP.every(h=>int(h,0,100))?pyramidHP:r.pyramid?.hp;
  const castleHP=r.facility==='castle'?(Array.isArray(pyramidHP)&&pyramidHP.length===r.team.length&&pyramidHP.every(h=>int(h,0,100))?pyramidHP:r.castle.hp):null;
- const earned=castleHP?castleWinPoints(castleHP):0,castle=castleHP?{hp:[...castleHP],cp:Math.min(CASTLE_MAX_CP,r.castle.cp+earned),lastEarned:Math.min(earned,CASTLE_MAX_CP-r.castle.cp),scouted:false}:null;
- const pyramid=expedition?{...r.pyramid,hp:[...hp],...(wins===gold?{notice:'Reached the top of the Pyramid.'}:{position:0,visited:[0],notice:'Ascended to the next floor. HP carries over.'})}:null;
+ const earned=castleHP?castleWinPoints(castleHP):0,castle=castleHP?{hp:[...castleHP],conditions:carriedStatuses(conditions??r.castle.conditions,r.team.length,castleHP.flatMap((h,i)=>h===0?[i]:[])),cp:Math.min(CASTLE_MAX_CP,r.castle.cp+earned),lastEarned:Math.min(earned,CASTLE_MAX_CP-r.castle.cp),scouted:false}:null;
+ const pyramid=expedition?{...r.pyramid,hp:[...hp],conditions:carriedStatuses(conditions??r.pyramid.conditions,r.team.length,hp.flatMap((h,i)=>h===0?[i]:[])),...(wins===gold?{notice:'Reached the top of the Pyramid.'}:{position:0,visited:[0],notice:'Ascended to the next floor. HP carries over.'})}:null;
  return {...p,records:{...p.records,[key]:next},run:{...rest,wins,status:wins===gold?'complete':exchange?'exchange':expedition?'explore':r.facility==='arcade'?'roulette':r.facility==='pike'&&!frontierBrain({...r,wins})?'room':'ready',reason:'',...(exchange?{exchange}:{}),...(pyramid?{pyramid}:{}),...(castle?{castle}:{})}};
 }
 export function abandonFrontier(p){
