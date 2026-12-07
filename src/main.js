@@ -22,7 +22,7 @@ import {openSetEditor} from './set-editor.js';
 import {estimateDamage} from './damage-calculator.js';
 import {achievements} from './achievements.js';
 import {achievementReward,achievementRewardLabel} from './achievement-rewards.js';
-import {FRONTIER_KEY,facilities,frontierFormats,frontierSize,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
+import {FRONTIER_KEY,facilities,frontierFormats,frontierSize,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
 import {COLLECTION_KEY,loadCollection,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward} from './collection.js';
 import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
 import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
@@ -1088,6 +1088,20 @@ function renderDomeBracket(){
  box.append(grid);
  if(run.status==='ready'&&b.opponent!=null){const builds=frontierBuilds(run.format),team=frontierOpponentTeam(Dex,dex,builds,run);const preview=element('details');preview.append(element('summary','Scout next opponent: '+frontierOpponentName(run)));for(const set of team){const p=requiredBuild(dex,builds,set);const row=element('div');row.className='frontier-mon';row.append(pokemonImage(p?.label||set.species,'pokemon-thumb'),element('strong',displaySpecies(p?.label||set.species)));preview.append(row);}box.append(preview);}
 }
+function renderPikeRooms(){
+ const run=frontierProgress.run,box=$('pike-rooms');box.replaceChildren();
+ box.hidden=run?.facility!=='pike'||$('frontier-facility').value!=='pike'||!['room','ready','battle'].includes(run.status);if(box.hidden)return;
+ if(frontierBrain(run)){box.append(element('h3','Pike Queen Lucy awaits'),element('p','Symbol battles have no room modifier.'));return;}
+ if(run.status==='room'){
+  box.append(element('h3','Choose a door'),element('p','The attendant offers a hint for each room. Similar hints can lead to different outcomes.'));
+  const grid=element('div');grid.className='collection-grid';
+  for(const [i,room] of pikeRoomChoices(run).entries()){
+   const card=element('div');card.className='panel';card.append(element('strong','Door '+(i+1)),element('p',room.hint),button('Enter door '+(i+1),()=>{try{if(session)throw Error('Finish the current battle.');saveFrontier(choosePikeDoor(frontierProgress,i));}catch(e){$('frontier-status').textContent=e.message;}},!!session));grid.append(card);
+  }
+  box.append(grid);return;
+ }
+ const room=pikeRoom(run);if(room)box.append(element('h3',room.name),element('p',room.description));
+}
 function renderFrontier(){
  const run=frontierProgress.run,live=frontierActive(frontierProgress),busy=!!session;
  if(live){$('frontier-facility').value=run.facility;$('frontier-format').value=run.format;}
@@ -1107,7 +1121,7 @@ function renderFrontier(){
  $('frontier-progress').max=gold;$('frontier-progress').value=run?.wins||0;
  $('frontier-count').textContent=(run?.wins||0)+' / '+gold+' consecutive wins';
  const brain=frontierBrain(run);
- const message=run?({choose:'Choose one rental team.',ready:'Team restored. Next battle '+(run.wins+1)+' of '+gold+' · '+frontierDifficulty(run)+' AI.'+(brain?' Frontier Brain: '+brain.name+' · '+(brain.rank==='silver'?'Silver':'Gold')+' Symbol.':''),exchange:'Victory! Choose an optional rental exchange before the next battle.',battle:'Frontier battle in progress.',failed:run.reason||'Streak ended.',complete:'Gold threshold cleared. Start another streak to improve other records.'}[run.status]||''):'Choose a facility and begin a streak.';
+ const message=run?({choose:'Choose one rental team.',ready:'Team restored. Next battle '+(run.wins+1)+' of '+gold+' · '+frontierDifficulty(run)+' AI.'+(brain?' Frontier Brain: '+brain.name+' · '+(brain.rank==='silver'?'Silver':'Gold')+' Symbol.':''),room:'Choose a door to discover your next encounter.',exchange:'Victory! Choose an optional rental exchange before the next battle.',battle:'Frontier battle in progress.',failed:run.reason||'Streak ended.',complete:'Gold threshold cleared. Start another streak to improve other records.'}[run.status]||''):'Choose a facility and begin a streak.';
  $('frontier-status').textContent=message+(frontierStorageError?' Browser storage is unavailable; export a backup to preserve progress.':'');
  const offers=$('frontier-offers');offers.replaceChildren();offers.hidden=run?.status!=='choose';
  if(run?.status==='choose')for(const [i,team] of run.offers.entries()){
@@ -1118,7 +1132,7 @@ function renderFrontier(){
   const p=requiredBuild(dex,frontierBuilds(run.format),set),label=p?.label||set.species,card=element('div');card.className='frontier-mon';
   card.append(pokemonImage(label,'pokemon-thumb',collectionShiny(set.species)),element('strong',displaySpecies(label)));lineup.append(card);
  }
- renderFrontierExchange();renderDomeBracket();
+ renderFrontierExchange();renderDomeBracket();renderPikeRooms();
  const records=$('frontier-records');records.replaceChildren();
  for(const f of facilities)for(const mode of frontierFormats){
   const record=frontierProgress.records[frontierRecordKey(f.id,mode)],row=element('div');row.className='frontier-record';
@@ -1214,7 +1228,7 @@ function finish(message,outcome='error',winner=null){const challenge=session?.ch
  announceShinies();
  storeFinishedReplay(outcome,message);
  if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
- serial++;session=null;calcRequest=null;clearTrainerPreview();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam));if(frontierProgress.run?.status==='exchange'||frontierProgress.run?.facility==='dome'&&outcome==='win')openTab('frontier');}else renderFrontier();}
+ serial++;session=null;calcRequest=null;clearTrainerPreview();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam));if(frontierProgress.run?.status==='exchange'||['dome','pike'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();}
 async function start(challenge=false,frontier=false){
  if(session)return;
  try{
@@ -1258,6 +1272,7 @@ async function start(challenge=false,frontier=false){
   (async()=>{for await(const chunk of streams.p1){if(token!==serial)return;playback.push(chunk)}})().catch(failed);
   await streams.omniscient.write('>start '+JSON.stringify({formatid:doubles?'gen9megaarenadoubles':'gen9megaarena'}));
    const shinyBattle=session.shinies;
+   if(frontier&&run.facility==='pike')battleStream.battle.megaArenaPikeSetup=battle=>applyPikeHazard(battle,run);
    battleStream.battle.megaArenaShinyEntry=pokemon=>{
     if(token!==serial||pokemon.side.id!=='p1'||watch)return;
     const species=pokemon.set.species;
