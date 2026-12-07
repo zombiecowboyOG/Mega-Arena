@@ -2,7 +2,7 @@
 // Uncovered forms are clearly labeled Arena adaptations or fallback builds.
 import {customMegas,officialMegas,id,isMegaForm,megaBase,rayquazaMegaSet,isPrimalEquivalent,isMegaEquivalentItem,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove,isRedundantForm,pickSpeciesFirst,bstAppearanceWeight,eligibleEvolution,unevolvedItems} from './roster.js';
 import {randbatsBuild,coherentMoves} from './randbats.js';
-import {refinePreset} from './preset-review.js';
+import {refinePreset,johtoBatchPresets} from './preset-review.js';
 import {marowakRoomTeam} from './marowak-room.js';
 import {reviewedSingles,reviewedDoubles} from './league-reviewed-presets.js';
 import {protectedDoubles} from './doubles-role-score.js';
@@ -230,6 +230,7 @@ function applyReviewedSet(preset,reviewed){
 
 export function doublesCatalog(Dex,dex,catalog,{roleAware=true}={}){
  return catalog.map(p=>{
+  if(johtoBatchPresets[p.id])return refinePreset(dex,p,dex.species.get(p.label),poolFor(Dex,Dex.species.get(p.set.species)),'doubles');
   if(reviewedDoubles[p.id])return applyReviewedSet(p,reviewedDoubles);
   if(p.id==='electrodemega'){
    const set={...p.set,moves:['Thunderbolt','Volt Switch','Explosion','Protect']};

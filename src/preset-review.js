@@ -209,7 +209,7 @@ export const johtoBatchPresets={
   "doubles": [
    "Play Rough",
    "Close Combat",
-   "High Horsepower",
+   "Crunch",
    "Protect"
   ]
  },

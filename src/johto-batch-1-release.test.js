@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {Dex} from '@pkmn/sim';
+import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {makeMod} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
 import {makeCustomAbilities,collectiveMindType} from './abilities.js';
@@ -31,4 +31,34 @@ test('Inflatable triggers once per entry on a surviving damaging hit',()=>{
  a.onStart.call(ctx);a.onDamagingHit.call(ctx,10,target,source,{category:'Special'});a.onDamagingHit.call(ctx,10,target,source,{category:'Physical'});
  assert.deepEqual(boosts,[{def:2}]);
  a.onStart.call(ctx);a.onDamagingHit.call(ctx,10,target,source,{category:'Physical'});assert.deepEqual(boosts,[{def:2},{def:2}]);
+});
+
+test('Collective Mind and Inflatable activate in actual battle engine',{timeout:20000},async()=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex));
+ const start=async(one,two,run)=>{
+  const stream=new BattleStreams.BattleStream({},dex),s=BattleStreams.getPlayerStreams(stream);
+  const req=async player=>{for await(const chunk of player){for(const line of chunk.split('\n')){if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}}throw Error('No request');};
+  const write=async(a,b)=>Promise.all([s.p1.write(a),s.p2.write(b)]);
+  try{
+   await s.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena',seed:[12,34,56,78]})+'\n>player p1 '+JSON.stringify({name:'Focus',team:Teams.pack([one])})+'\n>player p2 '+JSON.stringify({name:'Target',team:Teams.pack([two])}));
+   let [a,b]=await Promise.all([req(s.p1),req(s.p2)]);
+   if(a.teamPreview&&b.teamPreview){await write('team 1','team 1');[a,b]=await Promise.all([req(s.p1),req(s.p2)]);}
+   assert.ok(a.active[0].canMegaEvo);
+   await write('move 1 mega','move 1');
+   await Promise.all([req(s.p1),req(s.p2)]);
+   await run(stream.battle,write,req,s);
+  }finally{await s.omniscient.writeEnd();}
+ };
+ const set=(species,item,ability,moves)=>({species,item,ability,moves,nature:'Serious',level:100});
+ await start(set('Unown','Unownite','Levitate',['Hidden Power']),set('Toxapex','Leftovers','Regenerator',['Splash']),battle=>{
+  assert.equal(battle.p1.active[0].ability,'collectivemind');
+  assert.ok(battle.log.some(l=>l.includes('ability: Collective Mind')),'Hidden Power type hook must run');
+  assert.ok(battle.log.some(l=>l.includes('|-supereffective|p2')),'Hidden Power must hit Poison super-effectively');
+  assert.ok(battle.p2.active[0].hp<battle.p2.active[0].maxhp);
+ });
+ await start(set('Qwilfish','Qwilfishite','Intimidate',['Splash']),set('Magikarp','Leftovers','Swift Swim',['Tackle']),async(battle,write,req,s)=>{
+  assert.equal(battle.p1.active[0].ability,'inflatable');assert.equal(battle.p1.active[0].boosts.def,2);
+  await write('move 1','move 1');await Promise.all([req(s.p1),req(s.p2)]);
+  assert.equal(battle.p1.active[0].boosts.def,2);
+ });
 });
