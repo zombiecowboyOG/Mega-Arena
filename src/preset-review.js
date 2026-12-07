@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='bellossommega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Quiver Dance','Giga Drain','Dazzling Gleam','Protect']:['Quiver Dance','Giga Drain','Moonblast','Strength Sap'];
+  if(!install(moves,{nature:doubles?'Modest':'Timid',evs:doubles?{hp:252,spa:252,def:4}:{spa:252,spe:252,def:4}},'Mega Bellossom Dancer setup sweeper'))throw Error('Invalid Mega Bellossom '+format+' preset');
+  s.ability='Chlorophyll';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'special',review:changes};
+ }
  if(p.id==='xatumega'){
   const doubles=format==='doubles';
   const moves=doubles?['Psychic','Heat Wave','Tailwind','Protect']:['Psychic','Heat Wave','U-turn','Roost'];
