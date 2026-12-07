@@ -1,5 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {Dex} from '@pkmn/sim';import {makeMod} from './roster.js';import {buildCatalog,randomTeam} from './builds.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
+import {Dex} from '@pkmn/sim';import {makeMod,id,occupiesMegaSlot} from './roster.js';import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
+import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),owned=ownedCatalog(freshCollection(),catalog);
 const tower=()=>beginFrontier(freshFrontier(),dex,catalog,{facility:'tower',format:'singles',team:randomTeam(owned,3,()=>.4)});
 test('Tower fixes size, team and level; Factory offers three legal distinct-party rentals',()=>{
@@ -25,3 +26,29 @@ test('Silver and Gold snapshots are permanent, bounded, and independently claima
  const saved=JSON.stringify(p.records);p=beginFrontier(p,dex,catalog,{facility:'tower',format:'singles',team});for(let i=0;i<14;i++)p=finishFrontier(enterFrontier(p),'win');assert.equal(JSON.stringify(p.records),saved);
 });
 test('losing after Silver does not revoke symbol or best streak',()=>{let p=tower();for(let i=0;i<7;i++)p=finishFrontier(enterFrontier(p),'win');p=finishFrontier(enterFrontier(p),'loss');assert.equal(p.records['tower:singles'].best,7);assert.equal(frontierRewardSources(p).length,1);assert.deepEqual(loadFrontier(JSON.stringify(p)),p);});
+
+test('four Frontier Brains have exclusive released Mega aces and valid fixed teams in both formats',()=>{
+ const regionalAces=new Set(trainers.map(t=>id(t.ace)));
+ const regionalMegas=new Set(trainers.map(t=>trainerAceMega(t,catalog).split(':').at(-1)));
+ assert.equal(new Set(frontierBrains.map(b=>id(b.ace))).size,4);
+ assert.equal(new Set(frontierBrains.map(b=>b.preferredMega)).size,4);
+ const doubles=doublesCatalog(Dex,dex,catalog);
+ for(const brain of frontierBrains){
+  assert.ok(!regionalAces.has(id(brain.ace)),brain.name+' duplicates a regional ace');
+  assert.ok(!regionalMegas.has(brain.preferredMega),brain.name+' duplicates a regional Mega');
+  for(const format of ['singles','doubles']){
+   const builds=format==='doubles'?doubles:catalog,run={facility:brain.facility,format,wins:brain.battle-1};
+   assert.equal(frontierBrain(run).name,brain.name);
+   const team=frontierOpponentTeam(Dex,dex,builds,run);
+   assert.deepEqual(frontierOpponentTeam(Dex,dex,builds,run,()=>.99),team);
+   requireValidTeam(Dex,dex,team);
+   assert.equal(team.length,format==='singles'?3:4);
+   assert.equal(team.filter(s=>occupiesMegaSlot(dex,s)).length,1);
+   const ace=builds.find(p=>p.id===brain.preferredMega);
+   assert.ok(ace?.mega);
+   assert.equal(id(team.at(-1).species),id(ace.set.species));
+   assert.equal(id(team.at(-1).item),id(ace.set.item));
+   assert.equal(frontierBrain({...run,wins:brain.battle-2}),null);
+  }
+ }
+});
