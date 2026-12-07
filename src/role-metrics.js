@@ -6,7 +6,7 @@ import {parseCondition} from './protocol.js';
 export const roleFields=['activeTurns','switchIns','attackAttempts','damagingActions','directKOs','setupKOs','revengeKOs','priorityKOs','physicalTaken','specialTaken','healing','allyHealing','friendlyDamage','selfBoostStages','allyBoostStages','foeDebuffStages','foeStatuses','protectionEvents','pivotExits','hazardsSet','hazardsRemoved','hazardDamage','damage','multiKOBattles'];
 export const blankRole=()=>Object.fromEntries(roleFields.map(k=>[k,0]));
 const roles={
- sudowoodomega:['Physical tank / Horn Leech and Stealth Rock','Slow physical attacker / spread Rock damage and sustain'],
+ sudowoodomega:['Physical tank / Horn Leech and Sucker Punch','Slow physical attacker / spread Rock damage and sustain'],
  azumarillmega:['Huge Power bulky attacker / Knock Off and Aqua Jet','Huge Power bulky attacker / Aqua Jet and Protect'],
  bellossommega:['Quiver Dance special sweeper / Strength Sap','Dancer special attacker / Pollen Puff and Volcarona'],
  xatumega:['Premonition special pivot / U-turn and Roost','Premonition special attacker / Tailwind'],

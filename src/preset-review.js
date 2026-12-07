@@ -63,7 +63,7 @@ export function refinePreset(dex,p,form,pool,format='singles'){
  }
  if(p.id==='sudowoodomega'){
   const doubles=format==='doubles';
-  const moves=doubles?['Rock Slide','Horn Leech','High Horsepower','Protect']:['Stone Edge','Horn Leech','Earthquake','Stealth Rock'];
+  const moves=doubles?['Rock Slide','Horn Leech','High Horsepower','Protect']:['Stone Edge','Horn Leech','Earthquake','Sucker Punch'];
   if(!install(moves,{nature:doubles?'Brave':'Adamant',evs:{hp:252,atk:252,spd:4}},'Mega Sudowoodo Petrified Wood bulky physical attacker'))throw Error('Invalid Mega Sudowoodo '+format+' preset');
   s.ability='Sturdy';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:doubles?0:31};
   return {...p,set:s,role:'bulkyPhysical',review:changes};

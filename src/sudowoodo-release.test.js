@@ -19,7 +19,7 @@ test('Sudowoodo and approved Azumarill presets remain legal',()=>{
  for(const [format,builds] of [['singles',singles],['doubles',doublesCatalog(Dex,dex,singles)]]){
   const p=builds.find(p=>p.id==='sudowoodomega'),a=builds.find(p=>p.id==='azumarillmega');
   assert.equal(p.megaAbility,'Petrified Wood');
-  assert.deepEqual(p.set.moves,format==='singles'?['Stone Edge','Horn Leech','Earthquake','Stealth Rock']:['Rock Slide','Horn Leech','High Horsepower','Protect']);
+  assert.deepEqual(p.set.moves,format==='singles'?['Stone Edge','Horn Leech','Earthquake','Sucker Punch']:['Rock Slide','Horn Leech','High Horsepower','Protect']);
   assert.deepEqual(a.set.moves,['Liquidation','Play Rough','Aqua Jet',format==='singles'?'Knock Off':'Protect']);
   requireValidTeam(Dex,dex,[p.set]);requireValidTeam(Dex,dex,[a.set]);
  }
