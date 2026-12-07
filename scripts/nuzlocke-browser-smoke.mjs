@@ -170,16 +170,19 @@ try{
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   // Simulate a historical aggregate-only crest. It proves one clear but
   // contains no recoverable draft; one random Pokémon and Mega are claimable.
-  await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.badges={...p.badges,jolteonmega:{kanto:{difficulty:'easy',flawless:false,clears:1}}};localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));});
+  // It also proves enough distinct trainer wins for Rising Challenger (two credits).
+  // Isolate this reward fixture from random shiny discoveries in the earlier battles.
+  await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.badges={...p.badges,jolteonmega:{kanto:{difficulty:'easy',flawless:false,clears:1}}};localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));localStorage.removeItem('mega.shinies.v1');localStorage.removeItem('mega.feats.v1');});
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
-  assert.match(await page.locator('#collection-pending').textContent(),/^2 Pokémon and 1 Mega unlocks available$/);
+  assert.match(await page.locator('#collection-pending').textContent(),/^4 Pokémon and 1 Mega unlocks available$/);
+  assert.deepEqual(await page.locator('#collection-source option').evaluateAll(options=>options.map(o=>o.value).sort()),['achievement:trainers-1','achievement:trainers-10','legacy:jolteonmega:kanto']);
   await page.selectOption('#collection-source','legacy:jolteonmega:kanto');
   assert.equal(await page.locator('#collection-choice option').count(),1);
   await page.locator('#collection-claim').click();
   const firstClaim=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1')));
   assert.equal(firstClaim.pokemon.length,37);assert.equal(firstClaim.megas.length,6);
   assert.equal(firstClaim.claimed['legacy:jolteonmega:kanto'].pokemon,1);
-  assert.match(await page.locator('#collection-pending').textContent(),/^1 Pokémon and 1 Mega unlocks available$/);
+  assert.match(await page.locator('#collection-pending').textContent(),/^3 Pokémon and 1 Mega unlocks available$/);
   assert.equal(await page.locator('#collection-claim').isDisabled(),true);
   await page.selectOption('#collection-kind','megas');await page.locator('#collection-claim').click();
   const secondClaim=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1')));
@@ -187,7 +190,7 @@ try{
   assert.equal(secondClaim.claimed['legacy:jolteonmega:kanto'].megas,1);
   assert.equal(new Set(secondClaim.pokemon).size,secondClaim.pokemon.length);
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
-  assert.match(await page.locator('#collection-pending').textContent(),/^1 Pokémon and 0 Mega unlocks available$/);
+  assert.match(await page.locator('#collection-pending').textContent(),/^3 Pokémon and 0 Mega unlocks available$/);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1'))),secondClaim);
   await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
   await page.locator('[data-achievement="trainers-1"]').getByRole('button',{name:'Claim reward'}).click();
@@ -195,10 +198,23 @@ try{
   await page.locator('#collection-claim').click();
   const achievementClaim=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1')));
   assert.equal(achievementClaim.claimed['achievement:trainers-1'].pokemon,1);assert.equal(achievementClaim.pokemon.length,secondClaim.pokemon.length+1);
+  assert.match(await page.locator('#collection-pending').textContent(),/^2 Pokémon and 0 Mega unlocks available$/);
+  await page.locator('[data-tab="hall"]').click();
+  await page.locator('[data-achievement="trainers-10"]').getByRole('button',{name:'Claim reward'}).click();
+  assert.equal(await page.locator('#collection-source').inputValue(),'achievement:trainers-10');
+  await page.locator('#collection-claim').click();
+  assert.match(await page.locator('#collection-pending').textContent(),/^1 Pokémon and 0 Mega unlocks available$/);
+  await page.locator('#collection-claim').click();
+  const milestoneClaim=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1')));
+  assert.equal(milestoneClaim.claimed['achievement:trainers-10'].pokemon,2);
+  assert.equal(milestoneClaim.pokemon.length,achievementClaim.pokemon.length+2);
   assert.match(await page.locator('#collection-pending').textContent(),/^0 Pokémon and 0 Mega unlocks available$/);
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getByRole('button',{name:'Claim reward'}).count(),0);
   assert.match(await page.locator('[data-achievement="trainers-1"]').textContent(),/Claimed/);
+  assert.equal(await page.locator('[data-achievement="trainers-10"]').getByRole('button',{name:'Claim reward'}).count(),0);
+  assert.match(await page.locator('[data-achievement="trainers-10"]').textContent(),/Claimed/);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1'))),milestoneClaim);
   // Factory is accessible without owning rentals, and a real forfeited
   // Frontier battle never changes Nuzlocke stats or consumes credits.
   const beforeFrontier=await page.evaluate(()=>localStorage.getItem('mega.stats.v1'));
