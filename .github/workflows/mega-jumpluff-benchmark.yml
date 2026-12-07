@@ -1,0 +1,85 @@
+name: Mega Jumpluff League V2 benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mega-jumpluff-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip league]')
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      MEGA_LEAGUE_FOCUS: jumpluffmega
+      MEGA_LEAGUE_FORMAT: ${{ matrix.format }}
+      MEGA_LEAGUE_OUTPUT_DIR: benchmark-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run sprites:za
+      - name: Verify release and legal presets
+        run: node --test src/jumpluff-release.test.js src/politoed-release.test.js src/sudowoodo-release.test.js src/protocol.test.js src/builds.test.js src/mega-integration.test.js
+      - name: Run 100 complementary-team battles
+        run: |
+          node --test src/mega-league-benchmark.test.js > benchmark.log 2>&1 || { cat benchmark.log; exit 1; }
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const focus=process.env.MEGA_LEAGUE_FOCUS,format=process.env.MEGA_LEAGUE_FORMAT;
+          const load=name=>JSON.parse(readFileSync(process.env.MEGA_LEAGUE_OUTPUT_DIR+'/'+focus+'-'+name+'.json','utf8'));
+          const panel=load('panel'),result=load(format);
+          assert.equal(result.focus,focus);assert.equal(result.games,100);assert.equal(result.errors.length,0);
+          assert.equal(result.megaAbility,'Wind Rider');assert.deepEqual(result.megaStats,{hp:75,atk:95,def:80,spa:55,spd:105,spe:150});
+          assert.equal(result.rolePerformance.samples,result.transformed);
+          assert.equal(result.matchups.length,20);assert.ok(result.matchups.every(m=>m.games===5));
+          assert.equal(result.focusTeamSets.length,10);assert.equal(result.opponentTeamSets.length,20);
+          console.log(JSON.stringify({format,wins:result.wins,losses:result.losses,winRate:result.winRate,set:result.set}));
+          mkdirSync('out',{recursive:true});
+          writeFileSync('out/league-v2-jumpluffmega-'+format+'-initial.json',JSON.stringify({version:2,benchmark:'league-v2',focus,sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,panel,results:[result]},null,2)+'\n');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: league-v2-jumpluff-${{ matrix.format }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: league-v2-jumpluff-*
+          merge-multiple: true
+          path: reports
+      - name: Assemble initial benchmark report
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const load=format=>JSON.parse(readFileSync('reports/league-v2-jumpluffmega-'+format+'-initial.json','utf8'));
+          const s=load('singles'),d=load('doubles');
+          assert.equal(s.sourceCommit,d.sourceCommit);assert.deepEqual(s.panel,d.panel);
+          writeFileSync('reports/league-v2-jumpluffmega-role-v1.json',JSON.stringify({...s,results:[s.results[0],d.results[0]]},null,2)+'\n');
+          JS
+      - name: Save versioned reports
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/league-v2-jumpluffmega-*.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Mega Jumpluff initial Singles and Doubles benchmark'
+            git push origin main
+          fi
