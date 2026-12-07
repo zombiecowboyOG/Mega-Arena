@@ -281,7 +281,7 @@ function showOpponentPreview(){
  if(pendingFrontier){
   clearTrainerPreview();for(const key of Object.keys(active))$(key+'sprite').hidden=true;$('p1health').textContent='Your Frontier team';
   const brain=frontierBrain(frontierProgress.run),health=$('p2health');
-  if(brain){const frame=$('opponent-trainer-frame'),asset=setTrainerPortrait($('opponent-trainer-sprite'),brain);frame.hidden=!asset;frame.dataset.trainer=brain.key;health.replaceChildren(element('strong',brain.name),element('div',brain.role+' · '+(brain.rank==='silver'?'Silver':'Gold')+' Symbol battle'),element('small','Ace: Mega '+brain.ace));}
+  if(brain){const frame=$('opponent-trainer-frame'),asset=setTrainerPortrait($('opponent-trainer-sprite'),brain);frame.hidden=!asset;frame.dataset.trainer=brain.key;health.replaceChildren(element('strong',brain.name),element('div',brain.role+' · '+(brain.rank==='silver'?'Silver':'Gold')+' Symbol battle'),element('small','Ace: '+(trainerAceMega(brain,frontierBuilds(frontierProgress.run.format))!=='none'?'Mega ':'')+brain.ace));}
   else health.textContent=frontierOpponentName(frontierProgress.run);
   return;
  }
