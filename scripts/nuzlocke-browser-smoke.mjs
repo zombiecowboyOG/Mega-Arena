@@ -4,7 +4,7 @@ import {chromium} from 'playwright';
 import {Dex} from '@pkmn/sim';
 import {makeMod} from '../src/roster.js';
 import {buildCatalog,doublesCatalog} from '../src/builds.js';
-import {frontierOpponentTeam,beginFrontier,enterFrontier,finishFrontier,pikeRoomChoices,choosePikeDoor,movePyramid,pyramidFloor,spinArcade,arcadeEvent,castlePurchase} from '../src/frontier.js';
+import {frontierOpponentTeam,beginFrontier,enterFrontier,finishFrontier,pikeRoomChoices,choosePikeDoor,movePyramid,pyramidFloor,spinArcade,arcadeEvent,castlePurchase,chooseHallType,hallTypes} from '../src/frontier.js';
 const exchangeDex=Dex.mod('megaarena',makeMod(Dex)),exchangeCatalog=buildCatalog(Dex,exchangeDex);
 import {trainerSpriteData} from '../src/trainer-sprite-data.generated.js';
 for(const key of ['frontier-anabel','frontier-palmer','frontier-noland','frontier-thorton','frontier-tucker','frontier-lucy','frontier-brandon','frontier-greta','frontier-spenser'])assert.match(trainerSpriteData[key]?.src||'',/^data:image\/png;base64,/,key+' portrait must be bundled');
@@ -149,7 +149,7 @@ try{
   await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   assert.equal(await page.locator('[data-achievement="clears-1"]').getAttribute('data-earned'),'false');
-  assert.equal(await page.locator('#achievement-list .achievement-card').count(),98);
+  assert.equal(await page.locator('#achievement-list .achievement-card').count(),100);
   await page.selectOption('#achievement-category','Battle Feats');assert.equal(await page.locator('#achievement-list .achievement-card').count(),25);
   assert.equal(await page.locator('[data-achievement="feat-horn-to-horn"]').getAttribute('data-earned'),'false');
   assert.equal(await page.locator('[data-achievement="feat-positive-negative"]').getAttribute('data-earned'),'false');
@@ -465,6 +465,30 @@ try{
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Darach');
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  if(format==='singles'){
+   let hall=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'hall',format,team:[dome.run.team[0]],rng:()=>.47});
+   await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),hall);
+   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+   assert.equal(await page.locator('#battle-hall-types [data-hall-type]').count(),18);assert.ok(await page.locator('#frontier-format').isDisabled());assert.ok(await page.locator('#frontier-next').isHidden());
+   await page.locator('#battle-hall-types [data-hall-type="Fire"]').click();hall=chooseHallType(hall,'Fire');
+   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1'))),hall);
+   await page.locator('#frontier-next').click();await page.locator('#start').click();
+   await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
+   assert.equal(await page.locator('#actions button').count(),1);await page.locator('#actions button').first().click();
+   await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your move');
+   assert.equal(await page.locator('#party-p1 .party-member').count(),1);assert.equal(await page.locator('#party-p2 .party-member').count(),1);
+   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+   for(let i=0;i<9;i++){if(hall.run.status==='halltype')hall=chooseHallType(hall,hallTypes.find(type=>!hall.run.hallCleared.includes(type)));hall=finishFrontier(enterFrontier(hall),'win');}
+   await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),hall);
+   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+   assert.match(await page.locator('#frontier-status').textContent(),/Argenta/);
+   await page.locator('#frontier-next').click();await page.locator('#start').click();
+   await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
+   assert.equal(await page.locator('#arena-message').textContent(),'Hall Matron Argenta wants to battle');
+   if(trainerSpriteData['frontier-argenta'])assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
+   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Argenta');
+  }
   if(format==='doubles'){
    // A real one-survivor Pyramid match must offer only one lead and start 1v2.
    const solo={...healed,run:{...healed.run,pyramid:{...healed.run.pyramid,hp:healed.run.team.map((_,i)=>i===0?100:0),conditions:healed.run.team.map((_,i)=>i===0?{id:'brn'}:null)}}};
