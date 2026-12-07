@@ -224,6 +224,7 @@ test('Pyramid casualties stay at zero, traps never revive them, and a supply rev
  const q=p.run.pyramid;p=usePyramidSupply(p,0);assert.equal(p.run.pyramid.hp[0],50);assert.equal(p.run.pyramid.supplies,q.supplies-1);
  const doubled=doublesCatalog(Dex,dex,catalog);let dbl=beginFrontier(freshFrontier(),dex,doubled,{facility:'pyramid',format:'doubles',team:randomTeam(doubled,4,()=>.4),rng:()=>.47});
  for(const i of [1,2,5,8])dbl=movePyramid(dbl,i);
- dbl={...dbl,run:{...dbl.run,pyramid:{...dbl.run.pyramid,hp:[0,0,0,50]}}};assert.throws(()=>enterFrontier(dbl),/Revive/);
+ dbl={...dbl,run:{...dbl.run,pyramid:{...dbl.run.pyramid,hp:[0,0,0,50]}}};assert.equal(enterFrontier(dbl).run.status,'battle');
+ dbl={...dbl,run:{...dbl.run,pyramid:{...dbl.run.pyramid,hp:[0,0,0,0]}}};assert.throws(()=>enterFrontier(dbl),/Revive/);
  dbl=usePyramidSupply(dbl,0);assert.equal(enterFrontier(dbl).run.status,'battle');
 });
