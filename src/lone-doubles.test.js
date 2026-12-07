@@ -24,7 +24,7 @@ test('lone Doubles uses one real survivor, an inert eliminated slot, and normal 
  assert.ok(!battle.log.some(l=>l.includes('|switch|p1b:')));
  battle.choose('p1','move 1, pass');battle.choose('p2','move 2 1, move 2 1');
  assert.equal(battle.turn,2);assert.equal(battle.p1.pokemonLeft,1);assert.equal(vacant.hp,0);
- battle.choose('p1','move 2, pass');battle.choose('p2','move 1, move 1');
+ battle.choose('p1','move 2, pass');battle.choose('p2','move 2 1, move 2 1');
  assert.equal(battle.turn,3);assert.equal(battle.p1.pokemonLeft,1);assert.equal(vacant.hp,0);
  battle.choose('p1','move 3, pass');battle.choose('p2','move 1, move 1');
  assert.equal(battle.ended,true);assert.equal(battle.winner,'Opponent');assert.equal(battle.p1.pokemonLeft,0);battle.destroy();
