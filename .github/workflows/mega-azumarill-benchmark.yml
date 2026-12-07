@@ -25,6 +25,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - run: npm run sprites:za
       - name: Verify release and legal presets
         run: node --test src/protocol.test.js src/builds.test.js src/mega-integration.test.js
       - name: Run 100 complementary-team battles
