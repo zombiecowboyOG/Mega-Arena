@@ -2,6 +2,10 @@
 // https://github.com/smogon/pokemon-showdown-client/blob/ce010f8d7c2a526368797e381a5be6b12f23a17b/play.pokemonshowdown.com/sprites/trainers/index.php
 export const trainerSpriteSource='https://play.pokemonshowdown.com/sprites/trainers/';
 export const trainerSpriteCandidates={
+ "frontier-anabel":[{"file":"anabel-gen3.png","artist":null},{"file":"anabel.png","artist":"kyledove"}],
+ "frontier-palmer":[{"file":"palmer.png","artist":null}],
+ "frontier-noland":[{"file":"noland-gen3.png","artist":null},{"file":"noland.png","artist":null}],
+ "frontier-thorton":[{"file":"thorton.png","artist":null}],
  "brock": [
   {
    "file": "brock-lgpe.png",
