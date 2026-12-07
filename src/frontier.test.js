@@ -302,3 +302,17 @@ test('Castle real simulator health uses original surviving slots and preserves z
  battle.choose('p1','team 21');battle.choose('p2','team 123');assert.equal(battle.turn,1);
  refs[0].hp=0;assert.deepEqual(castleHealthSnapshot(refs,p.run).slice(0,2),[0,0]);battle.destroy();
 });
+
+test('Pyramid and Castle persist status, allow status-only healing, and clear conditions on eliminated slots',()=>{
+ for(const facility of ['pyramid','castle']){
+  let p=beginFrontier(freshFrontier(),dex,catalog,{facility,format:'singles',team:randomTeam(owned,3,()=>.4),rng:()=>.47});
+  if(facility==='pyramid')for(const tile of [1,2,5,8])p=movePyramid(p,tile);
+  const conditions=[{id:'brn'},{id:'slp',time:2},{id:'tox'}];
+  p=finishFrontier(enterFrontier(p),'win',undefined,null,[100,60,0],conditions);
+  assert.deepEqual(p.run[facility].conditions,[{id:'brn'},{id:'slp',time:2},null]);
+  assert.ok(validFrontier(p));assert.deepEqual(loadFrontier(JSON.stringify(p)),p);
+  p=facility==='pyramid'?usePyramidSupply(p,0):castlePurchase(p,'heal',0);
+  assert.equal(p.run[facility].hp[0],100);assert.equal(p.run[facility].conditions[0],null);
+  assert.equal(p.run[facility].conditions[1].id,'slp');
+ }
+});
