@@ -41,6 +41,7 @@ rows.push(['Noctowl-Mega','Tinted Lens','','Timid','special','Boomburst|Shadow B
 rows.push(['Ledian-Mega','Iron Fist','','Jolly','physical','Drain Punch|U-turn|Knock Off|Bullet Punch']);
 rows.push(['Ariados-Mega','Insomnia','','Adamant','bulkyPhysical','First Impression|Leech Life|Poison Jab|Sucker Punch']);
 rows.push(['Crobat-Mega','Inner Focus','','Jolly','physical','Brave Bird|Cross Poison|U-turn|Roost']);
+rows.push(['Lanturn-Mega','Volt Absorb','','Modest','bulkySpecial','Scald|Thunderbolt|Ice Beam|Volt Switch']);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

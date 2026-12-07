@@ -61,6 +61,12 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='lanturnmega'){
+  const moves=format==='doubles'?['Muddy Water','Electroweb','Volt Switch','Protect']:['Scald','Thunderbolt','Ice Beam','Volt Switch'];
+  if(!install(moves,{nature:'Modest',evs:{hp:252,spa:252,def:4}},'Mega Lanturn Regenerator pivot'))throw Error('Invalid Mega Lanturn '+format+' preset');
+  s.ability='Volt Absorb';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'bulkySpecial',review:changes};
+ }
  if(p.id==='crobatmega'){
   const moves=format==='doubles'?['Brave Bird','Cross Poison','Tailwind','Protect']:['Brave Bird','Cross Poison','U-turn','Roost'];
   if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Crobat Infiltrator attacker'))throw Error('Invalid Mega Crobat '+format+' preset');
