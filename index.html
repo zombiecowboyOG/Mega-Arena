@@ -379,7 +379,7 @@
 <div>
 <span class="eyebrow">LEAGUE CHALLENGE</span>
 <h2>Regional Nuzlocke</h2>
-<p>Draft six Pokémon and choose one Mega. Defeat the regional league with your locked team. Your party fully recovers after each victory. A loss, draw or forfeit ends the run.</p>
+<p>Draft six Pokémon and choose one Mega. Defeat the regional league with your locked team. Your surviving party recovers after each victory. Enable permanent fainting to lose fainted Pokémon for the rest of the run. A loss, draw or forfeit ends the run.</p>
 </div>
 </div>
 <div class="panel challenge-setup">
@@ -393,6 +393,7 @@
 <option value="hard">Hard</option>
 </select>
 </label>
+<label class="permanent-fainting-option"><input id="challenge-permanent-fainting" type="checkbox"> Permanent fainting (Hard clear earns Master Ball)</label>
 <button id="challenge-start">Start regional draft</button>
 <button id="challenge-resume-draft" hidden>Resume draft</button>
 <button id="challenge-abandon" hidden>Abandon challenge</button>
@@ -435,7 +436,7 @@
 <div class="panel">
 <div class="toolbar"><h3>Earned regional crests</h3><button id="challenge-hall">Hall of Fame</button></div>
 <p>Earn separate Singles and Doubles crests for each Mega. Your highest rank is retained.</p>
-<div class="ball-legend"><span>Poké Ball · Easy</span><span>Great Ball · Normal</span><span>Ultra Ball · Hard</span><span>Master Ball · Hard, zero faints</span></div>
+<div class="ball-legend"><span>Poké Ball · Easy</span><span>Great Ball · Normal</span><span>Ultra Ball · Hard</span><span>Master Ball · Hard, permanent fainting</span></div>
 <div id="challenge-badges">
 </div>
 </div>
