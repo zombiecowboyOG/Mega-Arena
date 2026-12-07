@@ -20,8 +20,8 @@ test('Palace issues legal real simulator turns in Singles and Doubles',()=>{
  for(const format of ['singles','doubles']){
   const doubles=format==='doubles',battle=new Battle({formatid:doubles?'gen9megaarenadoubles':'gen9megaarena',send:()=>{}},dex);
   const set=(species,ability)=>({name:species,species,ability,moves:['Tackle','Protect','Growl'],nature:'Hardy',level:100,evs:{},ivs:{},item:''});
-  battle.setPlayer('p1',{name:'Player',team:[set('Chansey','Natural Cure'),set('Blissey','Natural Cure')]});
-  battle.setPlayer('p2',{name:'Opponent',team:[set('Snorlax','Thick Fat'),set('Miltank','Thick Fat')]});
+  battle.setPlayer('p1',{name:'Player',team:[set('Shuckle','Sturdy'),set('Forretress','Sturdy')]});
+  battle.setPlayer('p2',{name:'Opponent',team:[set('Steelix','Sturdy'),set('Skarmory','Sturdy')]});
   battle.choose('p1','team 12');battle.choose('p2','team 12');
   for(let i=0;i<3;i++){
    const r1=battle.p1.activeRequest,r2=battle.p2.activeRequest;
