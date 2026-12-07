@@ -362,3 +362,14 @@ test('one surviving Pokémon can advance a permanent-fainting Doubles league',()
  let p=draft('hard','kanto',()=>0,'doubles',true);
  p=finishBattle(enterBattle(p),'win',[0,1,2,3,4]);assert.equal(p.run.status,'ready');assert.deepEqual(challengeSurvivors(p.run),[5]);assert.equal(enterBattle(p).run.status,'battle');
 });
+
+test('permanent-fainting status persists by original slot, casualties clear it and technical retries preserve prior conditions',()=>{
+ let p=draft('hard','kanto',()=>0,'singles',true);
+ const conditions=[{id:'brn'},{id:'slp',time:2},{id:'tox'},null,null,{id:'frz'}];
+ p=finishBattle(enterBattle(p),'win',[0],conditions);
+ assert.deepEqual(p.run.conditions,[null,{id:'slp',time:2},{id:'tox'},null,null,{id:'frz'}]);
+ assert.deepEqual(loadProgress(JSON.stringify(p)).run.conditions,p.run.conditions);
+ assert.deepEqual(finishBattle(enterBattle(p),'error',[],Array(6).fill(null)).run.conditions,p.run.conditions);
+ p=finishBattle(enterBattle(p),'win',[],Array(6).fill(null));assert.ok(p.run.conditions.every(s=>s===null));
+ let ordinary=draft('hard');ordinary=finishBattle(enterBattle(ordinary),'win',[],conditions);assert.equal(ordinary.run.conditions,undefined);
+});
