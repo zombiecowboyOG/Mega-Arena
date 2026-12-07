@@ -86,6 +86,14 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
   const bestByFamily=new Map();for(const x of ranked)if(!bestByFamily.has(family(x.p)))bestByFamily.set(family(x.p),x.p);
   const shortlist=[...bestByFamily.values()].slice(0,8);team.push(pickSpeciesFirst(shortlist,rng));
  }
+ // The Ariados retest replaced one existing partner after building each team.
+ if(format==='doubles'&&megaId==='ariadosmega'&&size>=2){
+  const partner=pool.find(p=>p.id==='cresselia');
+  if(partner){
+   const existing=team.findIndex(p=>family(p)===family(partner));
+   team[existing<0?1:existing]={...partner,set:cresseliaSet()};
+  }
+ }
  return team.map(p=>copy(p.set));
 }
 export const draftMegas=(catalog,picks)=>picks.flatMap((p,index)=>catalog.filter(m=>m.mega&&id(m.set.species)===id(p.set.species)).map(m=>({key:index+':'+m.id,index,preset:m})));

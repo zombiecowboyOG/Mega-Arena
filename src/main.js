@@ -338,7 +338,7 @@ function initBuilder(){
    if(!confirmDiscard())return;
    const room=editorFormat==='doubles'&&p.id==='marowakmega';
    beginEditor(editorFormat,null,displaySpecies(p.label)+(room?' Trick Room':' team'));
-   currentTeam=room?marowakRoomTeam(p.set):complementaryTeam(dex,pickerCatalog(),p.id);
+   currentTeam=room?marowakRoomTeam(p.set):complementaryTeam(dex,pickerCatalog(),p.id,6,Math.random,editorFormat);
    syncTeam();
    $('saveinfo').textContent=room?'Marowak Trick Room team loaded. Save it under a name.':'Complementary team generated. Save it under a name.';
   }catch(e){$('saveinfo').textContent=e.message}

@@ -63,7 +63,7 @@ export function refinePreset(dex,p,form,pool,format='singles'){
  }
  if(p.id==='ariadosmega'){
   const doubles=format==='doubles';
-  const moves=doubles?['First Impression','Poison Jab','Rage Powder','Protect']:['First Impression','Leech Life','Poison Jab','Sucker Punch'];
+  const moves=doubles?['First Impression','Poison Jab','Leech Life','Protect']:['First Impression','Leech Life','Poison Jab','Sucker Punch'];
   if(!install(moves,{nature:doubles?'Brave':'Adamant',evs:{hp:252,atk:252,spd:4}},'Mega Ariados Arena Trap attacker'))throw Error('Invalid Mega Ariados '+format+' preset');
   s.ability='Insomnia';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:doubles?0:31};
   return {...p,set:s,role:'bulkyPhysical',review:changes};

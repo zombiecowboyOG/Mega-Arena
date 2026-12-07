@@ -2,7 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex} from '@pkmn/sim';
 import {makeMod,occupiesMegaSlot,officialMegas,pickSpeciesFirst} from './roster.js';
-import {buildCatalog} from './builds.js';
+import {buildCatalog,doublesCatalog} from './builds.js';
+import {cresseliaSet} from './poliwrath-room.js';
 import {validateTeam} from './validation.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft,synergyScore} from './team-modes.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
@@ -57,4 +58,18 @@ test('Mega Raticate Singles guarantees tested Corviknight partner without changi
  const doubles=complementaryTeam(dex,catalog,'raticatemega',2,()=>.3,'doubles');
  assert.notDeepEqual(doubles[1],partner);assert.deepEqual(validateTeam(Dex,dex,doubles),[]);
  const regular=catalog.find(p=>p.id==='corviknight');assert.notEqual(regular.set.ivs.spe,0);
+});
+
+test('Mega Ariados doubles generates its approved Leech Life and Cresselia pairing',()=>{
+ const doubles=doublesCatalog(Dex,dex,catalog);
+ for(const size of [2,6]){
+  const team=complementaryTeam(dex,doubles,'ariadosmega',size,()=>.3,'doubles');
+  assert.deepEqual(team[0].moves,['First Impression','Poison Jab','Leech Life','Protect']);
+  assert.deepEqual(team.find(set=>set.species==='Cresselia'),cresseliaSet());
+  assert.equal(team.filter(set=>set.species==='Cresselia').length,1);
+  assert.deepEqual(validateTeam(Dex,dex,team),[]);
+ }
+ const singles=complementaryTeam(dex,catalog,'ariadosmega',2,()=>.3,'singles');
+ assert.deepEqual(singles[0].moves,['First Impression','Leech Life','Poison Jab','Sucker Punch']);
+ assert.notDeepEqual(singles[1],cresseliaSet());
 });
