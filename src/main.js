@@ -251,7 +251,7 @@ let frontierProgress=loadFrontier(localStorageSafe(FRONTIER_KEY)),frontierStorag
 function setTrainerPortrait(img,trainer){
  const asset=trainer&&trainerSpriteData[trainer.key];
  img.hidden=!asset;
- if(asset){img.src=asset.src;img.alt=trainer.name+' trainer sprite';img.title=asset.artist?'Sprite by '+asset.artist:'Trainer sprite from Pokémon Showdown';}
+ if(asset){img.src=asset.src;img.alt=trainer.name+' trainer sprite';img.title=asset.sourceLabel||(asset.artist?'Sprite by '+asset.artist:'Trainer sprite from Pokémon Showdown');}
  else{img.removeAttribute('src');img.alt='';img.removeAttribute('title');}
  return asset;
 }
@@ -270,7 +270,7 @@ function showLeadTrainer(trainer){
  const frame=$('opponent-trainer-frame'),asset=setTrainerPortrait($('opponent-trainer-sprite'),trainer);
  frame.hidden=!asset;frame.dataset.trainer=trainer.key;
  const health=$('p2health');health.replaceChildren(element('strong',trainer.name),element('div',trainer.role));
- if(asset){const credit=element('small',asset.artist?'Sprite: '+asset.artist:'Game sprite · Pokémon Showdown');credit.className='trainer-sprite-credit';health.append(credit);}
+ if(asset){const credit=element('small',asset.sourceLabel||(asset.artist?'Sprite: '+asset.artist:'Game sprite · Pokémon Showdown'));credit.className='trainer-sprite-credit';health.append(credit);}
 }
 function pendingTrainer(){
  const run=challengeProgress.run;
@@ -293,7 +293,7 @@ function showOpponentPreview(){
  $('battle-arena').classList.remove('is-doubles');for(const el of document.querySelectorAll('.double-slot'))el.hidden=true;
  $('p1health').textContent='Your Pokémon';
  const health=$('p2health');health.replaceChildren(element('strong',trainer.name),element('div',trainer.role));
- if(asset){const credit=element('small',asset.artist?'Sprite: '+asset.artist:'Game sprite · Pokémon Showdown');credit.className='trainer-sprite-credit';health.append(credit);}
+ if(asset){const credit=element('small',asset.sourceLabel||(asset.artist?'Sprite: '+asset.artist:'Game sprite · Pokémon Showdown'));credit.className='trainer-sprite-credit';health.append(credit);}
 }
 function updateBattleSetup(){
  const watch=spectating(),key=$('side1-source').value,t=getTrainer(key),sel=$('player-mega'),prev=sel.value;
