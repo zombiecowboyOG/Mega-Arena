@@ -1,6 +1,11 @@
 // Run against the production bundle, not just draft engine functions.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import {Dex} from '@pkmn/sim';
+import {makeMod} from '../src/roster.js';
+import {buildCatalog,doublesCatalog} from '../src/builds.js';
+import {frontierOpponentTeam,enterFrontier,finishFrontier} from '../src/frontier.js';
+const exchangeDex=Dex.mod('megaarena',makeMod(Dex)),exchangeCatalog=buildCatalog(Dex,exchangeDex);
 import {trainerSpriteData} from '../src/trainer-sprite-data.generated.js';
 for(const key of ['frontier-anabel','frontier-palmer','frontier-noland','frontier-thorton'])assert.match(trainerSpriteData[key]?.src||'',/^data:image\/png;base64,/,key+' portrait must be bundled');
 import {createServer} from 'node:http';
@@ -239,6 +244,31 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')).run.status),'failed');
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'frontier');
+  // Generate a legal post-victory fixture with the same engine transition as
+  // a real win, then exercise exchange UI, reload, skip and collection isolation.
+  const exchangeBuilds=format==='doubles'?doublesCatalog(Dex,exchangeDex,exchangeCatalog):exchangeCatalog;
+  const opponent=frontierOpponentTeam(Dex,exchangeDex,exchangeBuilds,{facility:'factory',format,wins:6});
+  const beforeExchange=await page.evaluate(()=>localStorage.getItem('mega.collection.v1'));
+  const readyFixture={version:1,records:{},run:rental};
+  const exchangeFixture=finishFrontier(enterFrontier(readyFixture),'win',undefined,opponent);
+  await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),exchangeFixture);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  assert.ok(await page.locator('#frontier-exchange').isVisible());assert.ok(await page.locator('#frontier-next').isHidden());
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1'))),exchangeFixture);
+  const out=Number(await page.locator('#frontier-exchange-out').inputValue()),incoming=Number(await page.locator('#frontier-exchange-in').inputValue());
+  assert.ok(await page.locator('#frontier-exchange-confirm').isEnabled());
+  await page.locator('#frontier-exchange-confirm').click();
+  const swapped=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')));
+  assert.equal(swapped.run.status,'ready');assert.equal(swapped.run.wins,1);assert.deepEqual(swapped.run.team[out],opponent[incoming]);assert.equal(swapped.run.exchange,undefined);
+  assert.ok(await page.locator('#frontier-exchange').isHidden());assert.ok(await page.locator('#frontier-next').isVisible());
+  const secondOffer=finishFrontier(enterFrontier(swapped),'win',undefined,opponent);
+  await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),secondOffer);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.locator('#frontier-exchange-skip').click();
+  const kept=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')));
+  assert.equal(kept.run.status,'ready');assert.equal(kept.run.wins,2);assert.deepEqual(kept.run.team,swapped.run.team);assert.equal(kept.run.exchange,undefined);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.collection.v1')),beforeExchange);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
   // Advance a test-only rental fixture to each boss threshold. Preview,
   // actual battle and replay must identify the same fixed named opponent.
   for(const [wins,name,rank] of [[6,'Noland','Silver'],[13,'Thorton','Gold']]){
