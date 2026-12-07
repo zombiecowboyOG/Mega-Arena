@@ -27,7 +27,7 @@ test('Silver and Gold snapshots are permanent, bounded, and independently claima
 });
 test('losing after Silver does not revoke symbol or best streak',()=>{let p=tower();for(let i=0;i<7;i++)p=finishFrontier(enterFrontier(p),'win');p=finishFrontier(enterFrontier(p),'loss');assert.equal(p.records['tower:singles'].best,7);assert.equal(frontierRewardSources(p).length,1);assert.deepEqual(loadFrontier(JSON.stringify(p)),p);});
 
-test('Frontier Brains have exclusive released Mega aces and valid fixed teams in both formats',()=>{
+test('Frontier Brains have exclusive assigned Mega aces and valid fixed teams in both formats',()=>{
  const regionalAces=new Set(trainers.map(t=>id(t.ace)));
  const regionalMegas=new Set(trainers.map(t=>trainerAceMega(t,catalog).split(':').at(-1)));
  const uniqueBrains=[...new Map(frontierBrains.map(b=>[b.key,b])).values()];
@@ -46,11 +46,10 @@ test('Frontier Brains have exclusive released Mega aces and valid fixed teams in
    assert.deepEqual(frontierOpponentTeam(Dex,dex,builds,run,()=>.99),team);
    requireValidTeam(Dex,dex,team);
    assert.equal(team.length,format==='singles'?3:4);
-   assert.equal(team.filter(s=>occupiesMegaSlot(dex,s)).length,1);
    const ace=builds.find(p=>p.id===brain.preferredMega);
-   assert.ok(ace?.mega);
-   assert.equal(id(team.at(-1).species),id(ace.set.species));
-   assert.equal(id(team.at(-1).item),id(ace.set.item));
+   assert.equal(id(team.at(-1).species),id(brain.ace));
+   if(ace){assert.ok(ace.mega);assert.equal(team.filter(s=>occupiesMegaSlot(dex,s)).length,1);assert.equal(id(team.at(-1).item),id(ace.set.item));}
+   else{assert.equal(brain.pendingMega,true);assert.equal(team.filter(s=>occupiesMegaSlot(dex,s)).length,0);assert.equal(trainerAceMega(frontierBrain(run),builds),'none');}
    assert.equal(frontierBrain({...run,wins:brain.battle-2}),null);
   }
  }
@@ -227,4 +226,13 @@ test('Pyramid casualties stay at zero, traps never revive them, and a supply rev
  dbl={...dbl,run:{...dbl.run,pyramid:{...dbl.run.pyramid,hp:[0,0,0,50]}}};assert.equal(enterFrontier(dbl).run.status,'battle');
  dbl={...dbl,run:{...dbl.run,pyramid:{...dbl.run.pyramid,hp:[0,0,0,0]}}};assert.throws(()=>enterFrontier(dbl),/Revive/);
  dbl=usePyramidSupply(dbl,0);assert.equal(enterFrontier(dbl).run.status,'battle');
+});
+
+test('reserved Frontier aces remain unique and do not borrow a supporting Mega while awaiting release',()=>{
+ const reserved={palmer:'Rhyperior',thorton:'Magnezone',lucy:'Seviper',brandon:'Regirock',spenser:'Suicune'};
+ assert.equal(trainers.find(t=>t.key==='sinnoh-bertha').ace,'Hippowdon');
+ for(const [name,ace] of Object.entries(reserved)){
+  const rows=frontierBrains.filter(b=>b.key==='frontier-'+name);assert.ok(rows.length);
+  for(const brain of rows){assert.equal(brain.ace,ace);assert.equal(brain.preferredMega,id(ace)+'mega');assert.ok(brain.pendingMega);}
+ }
 });
