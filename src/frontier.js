@@ -4,6 +4,7 @@ import {id,occupiesMegaSlot} from './roster.js';
 import {randomTeam} from './builds.js';
 import {makeTrainerTeam,trainerAceMega} from './trainers.js';
 import {requireValidTeam} from './validation.js';
+import {minimumSurvivors} from './nuzlocke.js';
 export const FRONTIER_KEY='mega.frontier.v1';
 export const facilities=Object.freeze([
  {id:'tower',name:'Battle Tower',description:'Bring an owned team and keep it for the entire streak.'},
@@ -87,7 +88,7 @@ export function pyramidFloor(run){
 }
 const adjacent=(a,b)=>Math.abs(a%3-b%3)+Math.abs(Math.floor(a/3)-Math.floor(b/3))===1;
 export function pyramidNeighbors(run){
- if(run?.status!=='explore'||run.facility!=='pyramid')return [];
+ if(!['explore','ready'].includes(run?.status)||run.facility!=='pyramid')return [];
  return Array.from({length:9},(_,i)=>i).filter(i=>adjacent(run.pyramid.position,i));
 }
 export function movePyramid(p,index){
@@ -96,7 +97,7 @@ export function movePyramid(p,index){
  const q=r.pyramid,seen=q.visited.includes(index),tile=pyramidFloor(r)[index];
  const next={...q,position:index,visited:seen?[...q.visited]:[...q.visited,index],hp:[...q.hp],notice:seen?'Returned to a cleared tile.':'Explored a quiet passage.'};
  if(!seen&&tile==='cache'){next.supplies=Math.min(PYRAMID_MAX_SUPPLIES,q.supplies+1);next.notice=next.supplies===q.supplies?'Supply bag already full.':'Found one healing supply.';}
- if(!seen&&tile==='trap'){next.hp=next.hp.map(h=>Math.max(1,h-15));next.notice='A trap drains 15% of every team member’s maximum HP.';}
+ if(!seen&&tile==='trap'){next.hp=next.hp.map(h=>h===0?0:Math.max(1,h-15));next.notice='A trap drains 15% of every team member’s maximum HP.';}
  if(tile==='exit')next.notice=frontierBrain(r)?'Reached the summit chamber. Pyramid King Brandon awaits.':'Found the staircase. Defeat its guardian to ascend.';
  return {...p,run:{...r,pyramid:next,status:tile==='exit'?'ready':'explore'}};
 }
@@ -107,15 +108,18 @@ export function usePyramidSupply(p,index){
 }
 // Store references to the original simulator party, not its reordered active
 // slots, so Mega Evolution, switching and Transform cannot misattribute HP.
+export function pyramidSurvivors(run){return (run?.pyramid?.hp||[]).flatMap((hp,i)=>hp>0?[i]:[]);}
 export function applyPyramidHealth(battle,run){
  if(run?.facility!=='pyramid')return [];
- const party=[...battle.p1.pokemon];
- if(party.length!==run.pyramid.hp.length)throw Error('Pyramid party size changed.');
- party.forEach((mon,i)=>{mon.hp=Math.max(1,Math.floor(mon.maxhp*run.pyramid.hp[i]/100));});
+ const party=[...battle.p1.pokemon],indices=pyramidSurvivors(run);
+ if(party.length!==indices.length)throw Error('Pyramid party size changed.');
+ party.forEach((mon,i)=>{mon.hp=Math.max(1,Math.floor(mon.maxhp*run.pyramid.hp[indices[i]]/100));});
  return party;
 }
-export function pyramidHealthSnapshot(party){
- return party.map(mon=>Math.max(1,Math.min(100,Math.floor(100*mon.hp/mon.maxhp))));
+export function pyramidHealthSnapshot(party,run=null){
+ const hp=party.map(mon=>mon.hp<=0||mon.fainted?0:Math.max(1,Math.min(100,Math.floor(100*mon.hp/mon.maxhp))));
+ if(!run)return hp;
+ const result=[...run.pyramid.hp];pyramidSurvivors(run).forEach((slot,i)=>{result[slot]=hp[i];});return result;
 }
 export const domeRoundNames=['Round of 16','Quarterfinal','Semifinal','Final'];
 export const domeEntrantName=n=>n===0?'Player':n===16?'Dome Ace Tucker':'Dome Trainer '+String(n).padStart(2,'0');
@@ -189,8 +193,8 @@ export function validFrontier(p,{allowBattle=false}={}){
  }else if(r.pikeSeed!==undefined||r.pikeDoor!==undefined||r.status==='room')return false;
  if(r.facility==='pyramid'){
   const q=r.pyramid;
-  if(!int(r.pyramidSeed,0,0xffffffff)||!obj(q)||!int(q.position,0,8)||!int(q.supplies,0,PYRAMID_MAX_SUPPLIES)||!Array.isArray(q.hp)||q.hp.length!==frontierSize(r.format)||!q.hp.every(h=>int(h,1,100))||!Array.isArray(q.visited)||!q.visited.includes(0)||!q.visited.includes(q.position)||new Set(q.visited).size!==q.visited.length||!q.visited.every(i=>int(i,0,8))||!str(q.notice))return false;
-  if(r.status==='explore'&&q.visited.includes(PYRAMID_EXIT))return false;
+  if(!int(r.pyramidSeed,0,0xffffffff)||!obj(q)||!int(q.position,0,8)||!int(q.supplies,0,PYRAMID_MAX_SUPPLIES)||!Array.isArray(q.hp)||q.hp.length!==frontierSize(r.format)||!q.hp.every(h=>int(h,0,100))||!Array.isArray(q.visited)||!q.visited.includes(0)||!q.visited.includes(q.position)||new Set(q.visited).size!==q.visited.length||!q.visited.every(i=>int(i,0,8))||!str(q.notice))return false;
+  if(r.status==='explore'&&q.position===PYRAMID_EXIT)return false;
   if(['ready','battle','complete'].includes(r.status)&&q.position!==PYRAMID_EXIT)return false;
   if(!['explore','ready','battle','complete','failed'].includes(r.status))return false;
  }else if(r.pyramid!==undefined||r.pyramidSeed!==undefined||r.status==='explore')return false;
@@ -260,6 +264,7 @@ export function resolveFrontierExchange(p,Dex,dex,catalog,choice=null){
 }
 export function enterFrontier(p){
  if(p.run?.status!=='ready')throw Error('No Frontier battle is ready.');
+ if(p.run.facility==='pyramid'&&pyramidSurvivors(p.run).length<minimumSurvivors(p.run.format))throw Error('Revive a teammate before beginning this battle.');
  return {...p,run:{...p.run,status:'battle'}};
 }
 export const frontierDifficulty=r=>r.wins>=frontierThresholds(r.facility).silver-1||pikeRoom(r)?.id==='ambush'?'hard':'normal';
@@ -274,7 +279,7 @@ export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=
  // Snapshot the team that actually earned the Symbol before any exchange.
  const exchange=r.facility==='factory'&&wins<GOLD_WINS&&validTeam(opponent,r.format)?{opponent:clone(opponent)}:null;
  const {pikeDoor,...rest}=r;
- const expedition=r.facility==='pyramid',hp=expedition&&Array.isArray(pyramidHP)&&pyramidHP.length===r.team.length&&pyramidHP.every(h=>int(h,1,100))?pyramidHP:r.pyramid?.hp;
+ const expedition=r.facility==='pyramid',hp=expedition&&Array.isArray(pyramidHP)&&pyramidHP.length===r.team.length&&pyramidHP.every(h=>int(h,0,100))?pyramidHP:r.pyramid?.hp;
  const pyramid=expedition?{...r.pyramid,hp:[...hp],...(wins===gold?{notice:'Reached the top of the Pyramid.'}:{position:0,visited:[0],notice:'Ascended to the next floor. HP carries over.'})}:null;
  return {...p,records:{...p.records,[key]:next},run:{...rest,wins,status:wins===gold?'complete':exchange?'exchange':expedition?'explore':r.facility==='pike'&&!frontierBrain({...r,wins})?'room':'ready',reason:'',...(exchange?{exchange}:{}),...(pyramid?{pyramid}:{})}};
 }
