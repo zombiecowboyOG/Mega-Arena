@@ -23,7 +23,7 @@ import {openSetEditor} from './set-editor.js';
 import {estimateDamage} from './damage-calculator.js';
 import {achievements} from './achievements.js';
 import {achievementReward,achievementRewardLabel} from './achievement-rewards.js';
-import {FRONTIER_KEY,facilities,frontierFormats,frontierSize,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
+import {FRONTIER_KEY,facilities,frontierFormats,frontierSize,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
 import {COLLECTION_KEY,loadCollection,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward} from './collection.js';
 import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
 import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
@@ -1104,6 +1104,23 @@ function renderPikeRooms(){
  }
  const room=pikeRoom(run);if(room)box.append(element('h3',room.name),element('p',room.description));
 }
+function renderPyramid(){
+ const run=frontierProgress.run,box=$('pyramid-explore');box.replaceChildren();box.hidden=run?.facility!=='pyramid'||$('frontier-facility').value!=='pyramid';if(box.hidden)return;
+ const q=run.pyramid,tiles=pyramidFloor(run),neighbors=pyramidNeighbors(run);
+ box.append(element('h3','Floor '+Math.min(14,run.wins+1)+' of 14'),element('p',q.notice),element('p','Healing supplies: '+q.supplies+' / 4 · HP carries over; fainted Pokémon return at 1% HP.'));
+ const grid=element('div');grid.className='pyramid-grid';
+ const names={start:'Entrance',exit:'Stairs',clear:'Passage',cache:'Supply cache',trap:'Trap'};
+ for(let i=0;i<tiles.length;i++){
+  const visited=q.visited.includes(i),label=q.position===i?'You are here':visited?names[tiles[i]]:i===8?'Stairs':'Unknown';
+  const tile=button(label,()=>{try{if(session)throw Error('Finish the current battle.');saveFrontier(movePyramid(frontierProgress,i));}catch(e){$('frontier-status').textContent=e.message;}},!!session||!neighbors.includes(i));tile.dataset.pyramidTile=String(i);tile.dataset.visited=String(visited);tile.dataset.current=String(q.position===i);grid.append(tile);
+ }
+ box.append(grid);
+ const health=element('div');health.className='pyramid-health';
+ for(const [i,set] of run.team.entries()){
+  const row=element('div');row.className='frontier-record';row.append(element('strong',displaySpecies(set.species)),element('small',q.hp[i]+'% HP'),button('Heal +50%',()=>{try{if(session)throw Error('Finish the current battle.');saveFrontier(usePyramidSupply(frontierProgress,i));}catch(e){$('frontier-status').textContent=e.message;}},!!session||!['explore','ready'].includes(run.status)||!q.supplies||q.hp[i]>=100));health.append(row);
+ }
+ box.append(health);
+}
 function renderFrontier(){
  const run=frontierProgress.run,live=frontierActive(frontierProgress),busy=!!session;
  if(live){$('frontier-facility').value=run.facility;$('frontier-format').value=run.format;}
@@ -1123,7 +1140,7 @@ function renderFrontier(){
  $('frontier-progress').max=gold;$('frontier-progress').value=run?.wins||0;
  $('frontier-count').textContent=(run?.wins||0)+' / '+gold+' consecutive wins';
  const brain=frontierBrain(run);
- const message=run?({choose:'Choose one rental team.',ready:'Team restored. Next battle '+(run.wins+1)+' of '+gold+' · '+frontierDifficulty(run)+' AI.'+(brain?' Frontier Brain: '+brain.name+' · '+(brain.rank==='silver'?'Silver':'Gold')+' Symbol.':''),room:'Choose a door to discover your next encounter.',exchange:'Victory! Choose an optional rental exchange before the next battle.',battle:'Frontier battle in progress.',failed:run.reason||'Streak ended.',complete:'Gold threshold cleared. Start another streak to improve other records.'}[run.status]||''):'Choose a facility and begin a streak.';
+ const message=run?({choose:'Choose one rental team.',ready:(run.facility==='pyramid'?'Staircase reached. Next battle ':'Team restored. Next battle ')+(run.wins+1)+' of '+gold+' · '+frontierDifficulty(run)+' AI.'+(brain?' Frontier Brain: '+brain.name+' · '+(brain.rank==='silver'?'Silver':'Gold')+' Symbol.':''),explore:'Explore the floor and reach the staircase.',room:'Choose a door to discover your next encounter.',exchange:'Victory! Choose an optional rental exchange before the next battle.',battle:'Frontier battle in progress.',failed:run.reason||'Streak ended.',complete:'Gold threshold cleared. Start another streak to improve other records.'}[run.status]||''):'Choose a facility and begin a streak.';
  $('frontier-status').textContent=message+(frontierStorageError?' Browser storage is unavailable; export a backup to preserve progress.':'');
  const offers=$('frontier-offers');offers.replaceChildren();offers.hidden=run?.status!=='choose';
  if(run?.status==='choose')for(const [i,team] of run.offers.entries()){
@@ -1134,7 +1151,7 @@ function renderFrontier(){
   const p=requiredBuild(dex,frontierBuilds(run.format),set),label=p?.label||set.species,card=element('div');card.className='frontier-mon';
   card.append(pokemonImage(label,'pokemon-thumb',collectionShiny(set.species)),element('strong',displaySpecies(label)));lineup.append(card);
  }
- renderFrontierExchange();renderDomeBracket();renderPikeRooms();
+ renderFrontierExchange();renderDomeBracket();renderPikeRooms();renderPyramid();
  const records=$('frontier-records');records.replaceChildren();
  for(const f of facilities)for(const mode of frontierFormats){
   const record=frontierProgress.records[frontierRecordKey(f.id,mode)],row=element('div');row.className='frontier-record';
@@ -1226,11 +1243,11 @@ function initChallenge(){
  $('challenge-return').onclick=()=>document.querySelector('[data-tab="nuzlocke"]').click();
  saveChallenge(challengeProgress);
 }
-function finish(message,outcome='error',winner=null){const challenge=session?.challenge,frontier=session?.frontier,defeatedTeam=session?.factoryOpponent;
+function finish(message,outcome='error',winner=null){const challenge=session?.challenge,frontier=session?.frontier,defeatedTeam=session?.factoryOpponent,pyramidHP=session?.pyramidParty?pyramidHealthSnapshot(session.pyramidParty):null;
  announceShinies();
  storeFinishedReplay(outcome,message);
  if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
- serial++;session=null;calcRequest=null;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam));if(frontierProgress.run?.status==='exchange'||['dome','pike'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();}
+ serial++;session=null;calcRequest=null;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam,pyramidHP));if(frontierProgress.run?.status==='exchange'||['dome','pike','pyramid'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();}
 async function start(challenge=false,frontier=false){
  if(session)return;
  try{
@@ -1275,6 +1292,7 @@ async function start(challenge=false,frontier=false){
   await streams.omniscient.write('>start '+JSON.stringify({formatid:doubles?'gen9megaarenadoubles':'gen9megaarena'}));
    const shinyBattle=session.shinies;
    if(frontier&&run.facility==='pike')battleStream.battle.megaArenaPikeSetup=battle=>applyPikeHazard(battle,run);
+   if(frontier&&run.facility==='pyramid')battleStream.battle.megaArenaPyramidSetup=battle=>{session.pyramidParty=applyPyramidHealth(battle,run);};
    battleStream.battle.megaArenaShinyEntry=pokemon=>{
     if(token!==serial||pokemon.side.id!=='p1'||watch)return;
     const species=pokemon.set.species;
