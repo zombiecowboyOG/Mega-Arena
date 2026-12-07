@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {Dex,Battle} from '@pkmn/sim';import {makeMod,id,occupiesMegaSlot} from './roster.js';import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
+import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),owned=ownedCatalog(freshCollection(),catalog);
 const tower=()=>beginFrontier(freshFrontier(),dex,catalog,{facility:'tower',format:'singles',team:randomTeam(owned,3,()=>.4)});
 test('Tower fixes size, team and level; Factory offers three legal distinct-party rentals',()=>{
@@ -183,14 +183,14 @@ test('Pyramid exploration, caches and traps are saved; every floor requires a gu
    assert.equal(p.run.status,'explore');assert.equal(p.run.pyramid.position,0);
    assert.deepEqual(pyramidFloor(loadFrontier(JSON.stringify(p)).run),pyramidFloor(p.run));
    for(const tile of [1,2,5,8]){assert.ok(pyramidNeighbors(p.run).includes(tile));p=movePyramid(p,tile);assert.ok(validFrontier(p));}
-   assert.equal(p.run.status,'ready');assert.throws(()=>movePyramid(p,7),/adjacent/);
+   assert.equal(p.run.status,'ready');assert.ok(pyramidNeighbors(p.run).includes(7));
    assert.equal(frontierBrain(p.run)?.name,i===6||i===13?'Brandon':undefined);
    if(p.run.pyramid.supplies&&p.run.pyramid.hp[0]<100){const q=p.run.pyramid;p=usePyramidSupply(p,0);assert.equal(p.run.pyramid.supplies,q.supplies-1);assert.equal(p.run.pyramid.hp[0],Math.min(100,q.hp[0]+50));}
    const opponent=frontierOpponentTeam(Dex,dex,builds,p.run);requireValidTeam(Dex,dex,opponent);
    assert.deepEqual(frontierOpponentTeam(Dex,dex,builds,p.run,()=>.99),opponent);
    const battle=enterFrontier(p),retry=finishFrontier(battle,'error');
    assert.deepEqual(retry.run.pyramid,p.run.pyramid);assert.deepEqual(loadFrontier(JSON.stringify(p)),p);
-   const hp=team.map((_,j)=>j===0?1:60);p=finishFrontier(battle,'win',undefined,null,hp);
+   const hp=team.map((_,j)=>j===0?0:60);p=finishFrontier(battle,'win',undefined,null,hp);
    assert.deepEqual(p.run.pyramid.hp,hp);assert.ok(validFrontier(p));assert.equal(frontierRewardSources(p).length,i<6?0:i<13?1:2);
   }
   assert.equal(p.run.status,'complete');
@@ -208,5 +208,22 @@ test('Pyramid visited tiles cannot repeatedly drain HP or award supplies; real b
  battle.setPlayer('p2',{name:'Opponent',team:randomTeam(catalog,3,()=>.7)});
  assert.equal(battle.requestState,'teampreview');assert.deepEqual(party.map(m=>m.hp),party.map((m,i)=>Math.max(1,Math.floor(m.maxhp*[1,50,90][i]/100))));
  battle.choose('p1','team 123');battle.choose('p2','team 123');assert.equal(battle.turn,1);
- party[0].hp=0;assert.equal(pyramidHealthSnapshot(party)[0],1);battle.destroy();
+ party[0].hp=0;assert.equal(pyramidHealthSnapshot(party)[0],0);battle.destroy();
+});
+
+test('Pyramid casualties stay at zero, traps never revive them, and a supply revives one to half HP',()=>{
+ const team=randomTeam(catalog,3,()=>.4);let p=beginFrontier(freshFrontier(),dex,catalog,{facility:'pyramid',format:'singles',team,rng:()=>.47});
+ p={...p,run:{...p.run,pyramid:{...p.run.pyramid,hp:[0,45,70]}}};
+ assert.deepEqual(pyramidSurvivors(p.run),[1,2]);assert.ok(validFrontier(p));
+ p=movePyramid(p,1);assert.equal(p.run.pyramid.hp[0],0);
+ const battle=new Battle({formatid:'gen9megaarena',send:()=>{}},dex);let refs;
+ battle.megaArenaPyramidSetup=b=>{refs=applyPyramidHealth(b,p.run);};
+ battle.setPlayer('p1',{name:'Player',team:pyramidSurvivors(p.run).map(i=>JSON.parse(JSON.stringify(team[i])))});
+ battle.setPlayer('p2',{name:'Opponent',team:randomTeam(catalog,3,()=>.7)});
+ assert.equal(refs.length,2);assert.equal(pyramidHealthSnapshot(refs,p.run)[0],0);refs[0].hp=0;assert.deepEqual(pyramidHealthSnapshot(refs,p.run).slice(0,2),[0,0]);battle.destroy();
+ const q=p.run.pyramid;p=usePyramidSupply(p,0);assert.equal(p.run.pyramid.hp[0],50);assert.equal(p.run.pyramid.supplies,q.supplies-1);
+ const doubled=doublesCatalog(Dex,dex,catalog);let dbl=beginFrontier(freshFrontier(),dex,doubled,{facility:'pyramid',format:'doubles',team:randomTeam(doubled,4,()=>.4),rng:()=>.47});
+ for(const i of [1,2,5,8])dbl=movePyramid(dbl,i);
+ dbl={...dbl,run:{...dbl.run,pyramid:{...dbl.run.pyramid,hp:[0,0,0,50]}}};assert.throws(()=>enterFrontier(dbl),/Revive/);
+ dbl=usePyramidSupply(dbl,0);assert.equal(enterFrontier(dbl).run.status,'battle');
 });
