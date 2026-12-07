@@ -1,23 +1,23 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {Dex} from '@pkmn/sim';
+import {Dex,Battle} from '@pkmn/sim';
 import {makeMod,occupiesMegaSlot} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
 import {getTrainer,makeTrainerTeam,trainers} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
-import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun as gatedBeginRun,pickPokemon,lockTeam,nextTrainer,enterBattle as gatedEnterBattle,finishBattle,abandonRun,badgesFor,requiredRegionalOpponents,regionalMegaReadiness,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,trainerVictoryKeys,practiceTrainerUnlocked} from './nuzlocke.js';
+import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun as gatedBeginRun,pickPokemon,lockTeam,nextTrainer,enterBattle as gatedEnterBattle,finishBattle,abandonRun,badgesFor,requiredRegionalOpponents,regionalMegaReadiness,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,trainerVictoryKeys,practiceTrainerUnlocked,challengeSurvivors} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 // Lifecycle tests model a future fully released roster; actual battle teams still use the real catalog.
 const completeCatalog=trainers.map(t=>({mega:true,id:t.preferredMega||'testmega-'+t.ace,base:t.ace}));
-const beginRun=(p,r,d,o,rng,format)=>gatedBeginRun(p,r,d,o,rng,format,completeCatalog);
+const beginRun=(p,r,d,o,rng,format,permanentFainting=false)=>gatedBeginRun(p,r,d,o,rng,format,completeCatalog,permanentFainting);
 const enterBattle=p=>gatedEnterBattle(p,completeCatalog);
 let doublePresets;
-function draft(difficulty='normal',region='kanto',rng=()=>0,format='singles'){
+function draft(difficulty='normal',region='kanto',rng=()=>0,format='singles',permanentFainting=false){
  const builds=format==='doubles'?(doublePresets||(doublePresets=doublesCatalog(Dex,dex,catalog))):catalog;
  const picks=[];let choices=draftOptions(dex,builds,picks,()=>.2);
- let p=beginRun(freshProgress(),region,difficulty,choices.map(x=>x.id),rng,format);
+ let p=beginRun(freshProgress(),region,difficulty,choices.map(x=>x.id),rng,format,permanentFainting);
  for(let i=0;i<6;i++){const choice=choices[0];picks.push(choice);choices=draftOptions(dex,builds,picks,()=>.2);p=pickPokemon(p,choice.id,choices.map(x=>x.id));}
  const selected=draftMegas(builds,picks)[0];
  return lockTeam(p,finishDraft(builds,picks,selected.key),selected.preset.id);
@@ -171,12 +171,14 @@ test('paired game titles identify all nine regional crests',()=>{
  assert.equal(crestName(getRegion('kanto'),'singles'),'Red/Blue Singles Crest');
  assert.equal(crestName(getRegion('kalos'),'doubles'),'X/Y Doubles Crest');
 });
-test('ball tiers require a verified flawless hard clear and do not downgrade',()=>{
+test('new Master Balls require Hard permanent fainting; legacy Master Balls do not downgrade',()=>{
  assert.equal(ballTier({difficulty:'easy',flawless:true}),'pokeball');
  assert.equal(ballTier({difficulty:'normal',flawless:true}),'greatball');
  assert.equal(ballTier({difficulty:'hard'}),'ultraball');
  assert.equal(ballTier({difficulty:'hard',flawless:false}),'ultraball');
  assert.equal(ballTier({difficulty:'hard',flawless:true}),'masterball');
+ assert.equal(ballTier({difficulty:'hard',permanentFainting:false,flawless:true}),'ultraball');
+ assert.equal(ballTier({difficulty:'hard',permanentFainting:true,flawless:false}),'masterball');
  const master={difficulty:'hard',flawless:true,clears:2,earnedAt:'2026-01-01'};
  const ultra={difficulty:'hard',flawless:false,clears:1,earnedAt:'2026-02-01'};
  assert.equal(ballTier(mergeCrestRecords(master,ultra)),'masterball');
@@ -185,7 +187,7 @@ test('ball tiers require a verified flawless hard clear and do not downgrade',()
 });
 test('run-wide faint events persist through healing, retries, and doubles slots',()=>{
  let p=draft('hard','kanto',()=>0,'doubles');
- assert.equal(potentialBall(p.run),'masterball');
+ assert.equal(potentialBall(p.run),'ultraball');
  p=enterBattle(p);const same=recordFaint(p,'|faint|p2a: Golem');assert.equal(same,p);
  p=recordFaint(p,'|faint|p1b: Persian');assert.equal(p.run.faints,1);
  assert.equal(potentialBall(p.run),'ultraball');
@@ -196,12 +198,12 @@ test('run-wide faint events persist through healing, retries, and doubles slots'
  while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win');
  const b=badgesFor(p,p.run.mega)[0];assert.equal(b.tier,'ultraball');assert.equal(b.format,'doubles');
 });
-test('flawless hard clears upgrade an existing crest and preserve separate formats',()=>{
+test('Hard permanent-fainting clears upgrade an existing crest and preserve separate formats',()=>{
  let p=draft('hard','kanto');const mega=p.run.mega;
  p=enterBattle(p);p=recordFaint(p,'|faint|p1a: Jolteon');p=finishBattle(p,'win');
  while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win');
  assert.equal(badgesFor(p,mega)[0].tier,'ultraball');
- let q=draft('hard','kanto');q.badges=p.badges;while(q.run.status==='ready')q=finishBattle(enterBattle(q),'win');
+ let q=draft('hard','kanto',()=>0,'singles',true);q.badges=p.badges;while(q.run.status==='ready')q=finishBattle(enterBattle(q),'win');
  assert.equal(badgesFor(q,mega)[0].tier,'masterball');assert.equal(badgesFor(q,mega)[0].clears,2);
  let later=draft('easy','kanto');later.badges=q.badges;while(later.run.status==='ready')later=finishBattle(enterBattle(later),'win');
  assert.equal(badgesFor(later,mega)[0].tier,'masterball');assert.equal(badgesFor(later,mega)[0].clears,3);
@@ -216,7 +218,7 @@ test('legacy hard clears remain Ultra Ball and incomplete old runs cannot claim 
 });
 
 test('Hall of Fame records each successful run with exact team and variant, no duplicate on reload',()=>{
- let p=draft('hard','kanto',()=>0,'doubles');const team=JSON.stringify(p.run.team),route=[...p.run.route],firstId=p.run.id;
+ let p=draft('hard','kanto',()=>0,'doubles',true);const team=JSON.stringify(p.run.team),route=[...p.run.route],firstId=p.run.id;
  while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win');
  assert.equal(p.hall.length,1);const h=p.hall[0];assert.equal(h.id,firstId);assert.equal(JSON.stringify(h.team),team);assert.deepEqual(h.route,route);assert.equal(h.champion,'blue');assert.equal(h.tier,'masterball');assert.equal(h.faints,0);
  assert.deepEqual(loadProgress(JSON.stringify(p)),p);
@@ -331,4 +333,25 @@ test('existing Nuzlocke statistics, Hall records and trainer variants migrate wi
  const old={...p,hall:[{route:['brock','misty','trace-p']}]};assert.ok(practiceTrainerUnlocked(old,'trace-e'));assert.ok(practiceTrainerUnlocked(old,'brock'));
  assert.ok(practiceTrainerUnlocked({...p,defeatedTrainers:['hoenn-tate-liza']},'hoenn-tate'));
  assert.equal(practiceTrainerUnlocked({...p,defeatedTrainers:['hoenn-tate']},'hoenn-tate-liza'),false);
+});
+
+test('permanent fainting is locked at draft, keeps original team and excludes casualties on later battles',()=>{
+ for(const format of ['singles','doubles']){
+  let p=draft('hard','kanto',()=>0,format,true);const original=JSON.stringify(p.run.team);
+  p=finishBattle(enterBattle(p),'win',[0,2,2]);assert.deepEqual(p.run.faintedSlots,[0,2]);assert.deepEqual(challengeSurvivors(p.run),[1,3,4,5]);assert.equal(JSON.stringify(p.run.team),original);
+  p=loadProgress(JSON.stringify(p));const retry=finishBattle(enterBattle(p),'error',[1]);assert.deepEqual(retry.run.faintedSlots,[0,2]);
+  while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win',[]);
+  assert.equal(p.hall[0].tier,'masterball');assert.deepEqual(p.hall[0].faintedSlots,[0,2]);
+  let lost=draft('hard','kanto',()=>0,format,true);lost=finishBattle(enterBattle(lost),'win',format==='doubles'?[0,1,2,3,4]:[0,1,2,3,4,5]);assert.equal(lost.run.status,'failed');
+ }
+ let ordinary=draft('hard');ordinary=finishBattle(enterBattle(ordinary),'win',[0]);assert.deepEqual(challengeSurvivors(ordinary.run),[0,1,2,3,4,5]);
+});
+test('simulator faint hook follows original Pokemon references after team preview reordering',()=>{
+ const p=draft('hard'),team=p.run.team,opponent=makeTrainerTeam(Dex,dex,catalog,getTrainer('brock'));
+ const battle=new Battle({formatid:'gen9megaarena',send:()=>{}},dex);let refs=[],casualties=[];
+ battle.megaArenaChallengeSetup=b=>{refs=[...b.p1.pokemon];};
+ battle.megaArenaChallengeFaint=mon=>{const i=refs.indexOf(mon);if(i>=0)casualties.push(i);};
+ battle.setPlayer('p1',{name:'Player',team:JSON.parse(JSON.stringify(team))});battle.setPlayer('p2',{name:'Opponent',team:opponent});
+ battle.choose('p1','team 213456');battle.choose('p2','team 123456');
+ assert.equal(battle.p1.active[0],refs[1]);battle.p1.active[0].faint();battle.faintMessages();assert.deepEqual(casualties,[1]);battle.destroy();
 });
