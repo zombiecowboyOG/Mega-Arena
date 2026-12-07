@@ -2,6 +2,7 @@
 // snapshots are bounded by facility/format/rank; no raw histories are kept.
 import {id,occupiesMegaSlot} from './roster.js';
 import {randomTeam} from './builds.js';
+import {makeTrainerTeam,trainerAceMega} from './trainers.js';
 export const FRONTIER_KEY='mega.frontier.v1';
 export const facilities=Object.freeze([
  {id:'tower',name:'Battle Tower',description:'Bring an owned team and keep it for the entire streak.'},
@@ -10,6 +11,26 @@ export const facilities=Object.freeze([
 export const frontierFormats=['singles','doubles'];
 export const frontierSize=f=>f==='doubles'?4:3;
 export const SILVER_WINS=7,GOLD_WINS=14;
+// Arena adaptations: each Brain has a unique, released Mega ace, distinct
+// from all regional trainer ace species, including alternate Champion parties.
+export const frontierBrains=Object.freeze([
+ {key:'frontier-anabel',name:'Anabel',role:'Salon Maiden',facility:'tower',rank:'silver',battle:SILVER_WINS,ace:'Snorlax',preferredMega:'snorlaxmega',party:['Alakazam','Entei','Snorlax'],doublesExtra:'Amoonguss'},
+ {key:'frontier-palmer',name:'Palmer',role:'Tower Tycoon',facility:'tower',rank:'gold',battle:GOLD_WINS,ace:'Tyranitar',preferredMega:'tyranitarmega',party:['Cresselia','Excadrill','Tyranitar'],doublesExtra:'Rotom-Wash'},
+ {key:'frontier-noland',name:'Noland',role:'Factory Head',facility:'factory',rank:'silver',battle:SILVER_WINS,ace:'Articuno',preferredMega:'articunomega',party:['Infernape','Swampert','Articuno'],doublesExtra:'Hitmontop'},
+ {key:'frontier-thorton',name:'Thorton',role:'Factory Head',facility:'factory',rank:'gold',battle:GOLD_WINS,ace:'Aggron',preferredMega:'aggronmega',party:['Rotom-Wash','Hydreigon','Aggron'],doublesExtra:'Togekiss'}
+]);
+export function frontierBrain(run){
+ const brain=frontierBrains.find(b=>b.facility===run?.facility&&b.battle===run.wins+1);
+ if(!brain)return null;
+ const party=run.format==='doubles'?[...brain.party.slice(0,-1),brain.doublesExtra,brain.ace]:[...brain.party];
+ return {...brain,party};
+}
+export function frontierOpponentTeam(Dex,dex,catalog,run,rng=Math.random){
+ const brain=frontierBrain(run);
+ if(!brain)return randomTeam(catalog,frontierSize(run.format),rng,null,{rarityWeighted:true});
+ if(trainerAceMega(brain,catalog)==='none')throw Error(brain.name+"'s assigned Mega is unavailable.");
+ return normalizeTeam(dex,makeTrainerTeam(Dex,dex,catalog,brain),run.format);
+}
 export const frontierFacility=k=>facilities.find(f=>f.id===k);
 export const frontierRecordKey=(facility,format)=>facility+':'+format;
 const clone=x=>JSON.parse(JSON.stringify(x));
