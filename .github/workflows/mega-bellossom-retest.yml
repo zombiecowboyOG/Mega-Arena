@@ -1,0 +1,51 @@
+name: Mega Bellossom paired doubles retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mega-bellossom-retest.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [control, lead-control, volcarona, oricorio, volcarona-puff, oricorio-puff]
+    runs-on: ubuntu-latest
+    env:
+      BELLOSSOM_RETEST: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/bellossom-retest.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bellossom-retest-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bellossom-retest-*
+          merge-multiple: true
+          path: reports/bellossom-retests
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/bellossom-retests
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save paired Mega Bellossom doubles retest results'
+            git push origin main
+          fi
