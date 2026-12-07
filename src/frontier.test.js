@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {Dex,Battle} from '@pkmn/sim';import {makeMod,id,occupiesMegaSlot} from './roster.js';import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
+import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),owned=ownedCatalog(freshCollection(),catalog);
 const tower=()=>beginFrontier(freshFrontier(),dex,catalog,{facility:'tower',format:'singles',team:randomTeam(owned,3,()=>.4)});
 test('Tower fixes size, team and level; Factory offers three legal distinct-party rentals',()=>{
@@ -31,9 +31,9 @@ test('Frontier Brains have exclusive assigned Mega aces and valid fixed teams in
  const regionalAces=new Set(trainers.map(t=>id(t.ace)));
  const regionalMegas=new Set(trainers.map(t=>trainerAceMega(t,catalog).split(':').at(-1)));
  const uniqueBrains=[...new Map(frontierBrains.map(b=>[b.key,b])).values()];
- assert.equal(uniqueBrains.length,9);
- assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,9);
- assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,9);
+ assert.equal(uniqueBrains.length,10);
+ assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,10);
+ assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,10);
  for(const brain of frontierBrains)assert.equal(brain.preferredMega,uniqueBrains.find(b=>b.key===brain.key).preferredMega);
  const doubles=doublesCatalog(Dex,dex,catalog);
  for(const brain of frontierBrains){
@@ -234,5 +234,41 @@ test('reserved Frontier aces remain unique and do not borrow a supporting Mega w
  for(const [name,ace] of Object.entries(reserved)){
   const rows=frontierBrains.filter(b=>b.key==='frontier-'+name);assert.ok(rows.length);
   for(const brain of rows){assert.equal(brain.ace,ace);assert.equal(brain.preferredMega,id(ace)+'mega');assert.ok(brain.pendingMega);}
+ }
+});
+
+test('Arcade roulette persists one deterministic result per encounter, including Dahlia and technical retries',()=>{
+ for(const format of ['singles','doubles']){
+  const builds=format==='doubles'?doublesCatalog(Dex,dex,catalog):catalog;
+  const team=randomTeam(builds,format==='doubles'?4:3,()=>.4);
+  let p=beginFrontier(freshFrontier(),dex,builds,{facility:'arcade',format,team,rng:()=>.47});
+  for(let i=0;i<14;i++){
+   assert.equal(p.run.status,'roulette');assert.ok(validFrontier(p));assert.throws(()=>enterFrontier(p),/No Frontier battle/);
+   assert.deepEqual(spinArcade(p),spinArcade(loadFrontier(JSON.stringify(p))));
+   p=spinArcade(p);assert.ok(arcadeEvent(p.run));assert.ok(validFrontier(p));assert.throws(()=>spinArcade(p),/unspun/);
+   if(i===6||i===13)assert.equal(frontierBrain(p.run).name,'Dahlia');
+   assert.deepEqual(arcadeEvent(finishFrontier(enterFrontier(p),'error').run),arcadeEvent(p.run));
+   p=finishFrontier(enterFrontier(p),'win');
+  }
+  assert.equal(p.run.status,'complete');assert.equal(frontierRewardSources(p).length,2);assert.ok(validFrontier(p));
+ }
+});
+test('every Arcade modifier initializes real simulator state in Singles and Doubles',()=>{
+ for(const format of ['singles','doubles'])for(const event of arcadeEvents){
+  const size=format==='singles'?3:4,builds=format==='singles'?catalog:doublesCatalog(Dex,dex,catalog);
+  const p=beginFrontier(freshFrontier(),dex,builds,{facility:'arcade',format,team:randomTeam(builds,size,()=>.4),rng:()=>.47});
+  const run={...p.run,status:'ready',arcadeEvent:event.id};
+  const battle=new Battle({formatid:format==='singles'?'gen9megaarena':'gen9megaarenadoubles',send:()=>{}},dex);
+  battle.megaArenaArcadeSetup=b=>applyArcadeEvent(b,run);
+  battle.setPlayer('p1',{name:'Player',team:JSON.parse(JSON.stringify(run.team))});battle.setPlayer('p2',{name:'Opponent',team:randomTeam(builds,size,()=>.7)});
+  assert.equal(battle.requestState,'teampreview');
+  if(event.hp)assert.ok(battle[event.side].pokemon.every(mon=>mon.hp===Math.floor(mon.maxhp*.8)));
+  if(event.hazard)assert.ok(battle[event.side].sideConditions[event.hazard]);
+  if(event.weather)assert.equal(battle.field.weather,event.weather);
+  if(event.field)assert.ok(battle.field.pseudoWeather[event.field]);
+  assert.ok(battle.log.some(l=>l.includes('Arcade roulette: '+event.name)));
+  const order='team '+Array.from({length:size},(_,i)=>i+1).join('');
+  assert.equal(battle.choose('p1',order),true);assert.equal(battle.choose('p2',order),true);assert.equal(battle.turn,1);
+  battle.destroy();
  }
 });
