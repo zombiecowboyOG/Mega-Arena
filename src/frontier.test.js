@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {Dex} from '@pkmn/sim';import {makeMod,id,occupiesMegaSlot} from './roster.js';import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
+import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),owned=ownedCatalog(freshCollection(),catalog);
 const tower=()=>beginFrontier(freshFrontier(),dex,catalog,{facility:'tower',format:'singles',team:randomTeam(owned,3,()=>.4)});
 test('Tower fixes size, team and level; Factory offers three legal distinct-party rentals',()=>{
@@ -31,9 +31,9 @@ test('Frontier Brains have exclusive released Mega aces and valid fixed teams in
  const regionalAces=new Set(trainers.map(t=>id(t.ace)));
  const regionalMegas=new Set(trainers.map(t=>trainerAceMega(t,catalog).split(':').at(-1)));
  const uniqueBrains=[...new Map(frontierBrains.map(b=>[b.key,b])).values()];
- assert.equal(uniqueBrains.length,5);
- assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,5);
- assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,5);
+ assert.equal(uniqueBrains.length,6);
+ assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,6);
+ assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,6);
  for(const brain of frontierBrains)assert.equal(brain.preferredMega,uniqueBrains.find(b=>b.key===brain.key).preferredMega);
  const doubles=doublesCatalog(Dex,dex,catalog);
  for(const brain of frontierBrains){
@@ -117,5 +117,31 @@ test('Dome runs four persistent 16-player knockout brackets, with Tucker at Silv
    assert.equal(frontierRewardSources(p).length,i<7?0:i<15?1:2);
   }
   assert.equal(p.run.status,'complete');assert.equal(domeBracket(p.run).champion,0);assert.equal(p.records['dome:'+format].best,16);
+ }
+});
+
+test('Pike doors are reproducible and mandatory; Lucy has two unmodified Symbol encounters',()=>{
+ for(const format of ['singles','doubles']){
+  const builds=format==='doubles'?doublesCatalog(Dex,dex,catalog):catalog;
+  let p=beginFrontier(freshFrontier(),dex,builds,{facility:'pike',format,team:randomTeam(builds,format==='singles'?3:4,()=>.4),rng:()=>.47});
+  for(let i=0;i<14;i++){
+   if(i===6||i===13){assert.equal(p.run.status,'ready');assert.equal(frontierBrain(p.run).name,'Lucy');assert.equal(pikeRoom(p.run),null);assert.throws(()=>choosePikeDoor(p,0),/unopened/);}
+   else{
+    assert.equal(p.run.status,'room');assert.equal(pikeRoomChoices(p.run).length,3);assert.throws(()=>enterFrontier(p),/No Frontier battle/);
+    const choices=pikeRoomChoices(p.run);assert.deepEqual(pikeRoomChoices(loadFrontier(JSON.stringify(p)).run),choices);
+    p=choosePikeDoor(p,0);assert.equal(p.run.status,'ready');assert.equal(pikeRoom(p.run).id,choices[0].id);assert.throws(()=>choosePikeDoor(p,1),/unopened/);
+    const calls=[],mock={p1:{pokemon:[{}],addSideCondition:(...a)=>{calls.push(['p1',...a]);return true}},p2:{pokemon:[{}],addSideCondition:(...a)=>{calls.push(['p2',...a]);return true}}};
+    const room=pikeRoom(p.run);assert.equal(applyPikeHazard(mock,p.run),!!room.hazard);assert.deepEqual(calls.map(x=>x.slice(0,2)),room.hazard?[[room.side,room.hazard]]:[]);
+    if(room.id==='ambush')assert.equal(frontierDifficulty(p.run),'hard');
+   }
+   const opponent=frontierOpponentTeam(Dex,dex,builds,p.run);requireValidTeam(Dex,dex,opponent);
+   assert.deepEqual(frontierOpponentTeam(Dex,dex,builds,p.run,()=>.99),opponent);
+   assert.deepEqual(loadFrontier(JSON.stringify(p)),p);assert.ok(validFrontier(p));
+   const battle=enterFrontier(p),retry=finishFrontier(battle,'error');
+   assert.deepEqual(pikeRoom(retry.run),pikeRoom(p.run));
+   p=finishFrontier(battle,'win');assert.ok(validFrontier(p));assert.equal(p.run.pikeDoor,undefined);
+   assert.equal(frontierRewardSources(p).length,i<6?0:i<13?1:2);
+  }
+  assert.equal(p.run.status,'complete');
  }
 });
