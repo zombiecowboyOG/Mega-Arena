@@ -448,25 +448,26 @@ try{
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
   let castle=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'castle',format,team:dome.run.team,rng:()=>.47});
   for(let i=0;i<6;i++)castle=finishFrontier(enterFrontier(castle),'win');
-  castle={...castle,run:{...castle.run,castle:{...castle.run.castle,hp:castle.run.team.map((_,i)=>i===0?0:50)}}};
+  castle={...castle,run:{...castle.run,castle:{...castle.run.castle,hp:castle.run.team.map((_,i)=>i===0?0:50),conditions:castle.run.team.map((_,i)=>i===1?{id:'par'}:null)}}};
   await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),castle);
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
   assert.match(await page.locator('#frontier-status').textContent(),/Darach/);
   await page.getByRole('button',{name:'Revive to 50% · 10 CP',exact:true}).click();castle=castlePurchase(castle,'revive',0);
   await page.getByRole('button',{name:'Scout opponent · 4 CP',exact:true}).click();castle=castlePurchase(castle,'scout');
-  assert.match(await page.locator('#castle-services').textContent(),/Scouted opponent: Darach/);
+  assert.match(await page.locator('#castle-services').textContent(),/Scouted opponent: Darach/);assert.match(await page.locator('#castle-services').textContent(),/Paralysis/);
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1'))),castle);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
   assert.equal(await page.locator('#arena-message').textContent(),'Castle Valet Darach wants to battle');
+  assert.match(await page.locator('#party-p1').textContent(),/PAR/);
   if(trainerSpriteData['frontier-darach'])assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Darach');
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
   if(format==='doubles'){
    // A real one-survivor Pyramid match must offer only one lead and start 1v2.
-   const solo={...healed,run:{...healed.run,pyramid:{...healed.run.pyramid,hp:healed.run.team.map((_,i)=>i===0?100:0)}}};
+   const solo={...healed,run:{...healed.run,pyramid:{...healed.run.pyramid,hp:healed.run.team.map((_,i)=>i===0?100:0),conditions:healed.run.team.map((_,i)=>i===0?{id:'brn'}:null)}}};
    await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),solo);
    await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
    assert.ok(await page.locator('#frontier-next').isEnabled());await page.locator('#frontier-next').click();await page.locator('#start').click();
@@ -476,13 +477,13 @@ try{
    await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your move');
    assert.ok(await page.locator('#p1sprite').isVisible());assert.ok(await page.locator('#p1bsprite').isHidden());
    assert.ok(await page.locator('#p2sprite').isVisible());assert.ok(await page.locator('#p2bsprite').isVisible());
-   assert.equal(await page.locator('#p1bhealth').textContent(),'Empty position');
+   assert.equal(await page.locator('#p1bhealth').textContent(),'Empty position');assert.match(await page.locator('#p1health').textContent(),/brn/i);
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();
    assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
    // Use the actual locked six-member draft; five slots are permanently fainted.
-   await page.evaluate(run=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.run={...run,permanentFainting:true,faintedSlots:[1,2,3,4,5],faints:5,status:'ready'};localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));},locked);
+   await page.evaluate(run=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.run={...run,permanentFainting:true,faintedSlots:[1,2,3,4,5],conditions:[{id:'tox'},null,null,null,null,null],faints:5,status:'ready'};localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));},locked);
    await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
-   assert.match(await page.locator('#challenge-faint-status').textContent(),/1\/6 available/);assert.equal(await page.locator('#challenge-team .party-fainted').count(),5);
+   assert.match(await page.locator('#challenge-faint-status').textContent(),/1\/6 available/);assert.equal(await page.locator('#challenge-team .party-fainted').count(),5);assert.match(await page.locator('#challenge-team').textContent(),/Bad poison/);
    await page.locator('#challenge-next').click();await page.locator('#start').click();
    await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
    assert.equal(await page.locator('#double-selection .double-options button').count(),1);
