@@ -6,7 +6,7 @@ import {buildCatalog,doublesCatalog} from './builds.js';
 import {getTrainer,makeTrainerTeam,trainers} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
-import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun as gatedBeginRun,pickPokemon,lockTeam,nextTrainer,enterBattle as gatedEnterBattle,finishBattle,abandonRun,badgesFor,requiredRegionalOpponents,regionalMegaReadiness,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty} from './nuzlocke.js';
+import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun as gatedBeginRun,pickPokemon,lockTeam,nextTrainer,enterBattle as gatedEnterBattle,finishBattle,abandonRun,badgesFor,requiredRegionalOpponents,regionalMegaReadiness,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,trainerVictoryKeys,practiceTrainerUnlocked} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 // Lifecycle tests model a future fully released roster; actual battle teams still use the real catalog.
@@ -316,4 +316,19 @@ test('crest-aware final choices fall back safely when fewer than three unearned 
  const noMega=regular.filter(x=>!draftMegas(catalog,[x]).length).filter((x,i,arr)=>arr.findIndex(y=>y.family===x.family)===i).slice(0,5);
  const last={...broken,run:{...broken.run,picks:noMega.map(x=>x.id),choices:[]}};
  assert.ok(recoverDraftOffers(dex,catalog,last).every(key=>draftMegas(catalog,[catalog.find(x=>x.id===key)]).length));
+});
+
+test('practice trainers unlock on a real regional win and remain unlocked after failed or restarted runs',()=>{
+ let p=draft();assert.equal(practiceTrainerUnlocked(p,'brock'),false);
+ for(const outcome of ['loss','draw','forfeit','error'])assert.equal(practiceTrainerUnlocked(finishBattle(enterBattle(p),outcome),'brock'),false);
+ p=finishBattle(enterBattle(p),'win');assert.equal(practiceTrainerUnlocked(p,'brock'),true);assert.equal(practiceTrainerUnlocked(p,'misty'),false);
+ p=finishBattle(enterBattle(p),'loss');p=loadProgress(JSON.stringify(p));assert.equal(practiceTrainerUnlocked(p,'brock'),true);
+ const restarted=beginRun(p,'kanto','normal',['a','b','c']);assert.equal(practiceTrainerUnlocked(restarted,'brock'),true);
+});
+test('existing Nuzlocke statistics, Hall records and trainer variants migrate without granting practice-only wins',()=>{
+ const p=freshProgress(),stats={rows:{a:{mode:'human',opponentKey:'misty',wins:4},b:{mode:'playtest',opponentKey:'sinnoh-cynthia',wins:50},c:{mode:'challenge',opponentKey:'blue-venusaur',wins:1},d:{mode:'challenge',opponentKey:'brock',wins:0}}};
+ assert.deepEqual(trainerVictoryKeys(p,stats),['blue-venusaur']);assert.ok(practiceTrainerUnlocked(p,'blue-rematch-charizard',stats));assert.equal(practiceTrainerUnlocked(p,'red',stats),false);assert.equal(practiceTrainerUnlocked(p,'misty',stats),false);
+ const old={...p,hall:[{route:['brock','misty','trace-p']}]};assert.ok(practiceTrainerUnlocked(old,'trace-e'));assert.ok(practiceTrainerUnlocked(old,'brock'));
+ assert.ok(practiceTrainerUnlocked({...p,defeatedTrainers:['hoenn-tate-liza']},'hoenn-tate'));
+ assert.equal(practiceTrainerUnlocked({...p,defeatedTrainers:['hoenn-tate']},'hoenn-tate-liza'),false);
 });

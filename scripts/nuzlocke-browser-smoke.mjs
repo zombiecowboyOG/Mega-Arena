@@ -72,11 +72,15 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'ready');
   await page.locator('#challenge-return').click();
   await page.locator('[data-tab="battle"]').click();
-  await page.selectOption('#side2-source','sinnoh-cynthia');
-  assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Cynthia trainer sprite');
-  await page.selectOption('#side2-source','unova-marshall');
-  assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Marshal trainer sprite');
+  assert.ok(await page.locator('#side2-source option[value="sinnoh-cynthia"]').isDisabled());
+  assert.ok(await page.locator('#side2-source option[value="unova-marshall"]').isDisabled());
+  assert.ok(await page.locator('#side1-source option[value="sinnoh-cynthia"]').isDisabled());
+  assert.ok(await page.locator('#side2-source option[value="brock"]').isEnabled());
+  await page.selectOption('#side2-source','brock');
+  assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Brock trainer sprite');
   assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
+  // Development playtests intentionally remain unrestricted.
+  assert.ok(await page.locator('#test-opponent option[value="sinnoh-cynthia"]').isEnabled());
   await page.selectOption('#side2-source','random');
   assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
   // Reopen the preview and start a real regional battle. Merely opening it must not forfeit or advance the run.

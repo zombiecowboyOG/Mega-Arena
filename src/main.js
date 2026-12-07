@@ -12,7 +12,7 @@ import {intendedRole,roleDisplay} from './role-metrics.js';
 import {loadStats,identifyMega,recordBattle,selectStats,aggregateStats,groupStats,competitiveStats} from './statistics.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
 import {marowakRoomTeam} from './marowak-room.js';
-import {regions,getRegion,regionalMegaReadiness,requireRegionalMegas,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,mergeCrestRecords,recordFaint,hallRecords,hallSummary,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
+import {regions,getRegion,regionalMegaReadiness,requireRegionalMegas,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,mergeCrestRecords,recordFaint,hallRecords,hallSummary,trainerVictoryKeys,practiceTrainerUnlocked,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {alivePokemon,activePosition,availableSwitches,megaSuffix,requestedTargets,moveChoice,leadChoice} from './doubles.js';
 import {ArenaAI} from './arena-ai.js';
 import {createPlayback} from './playback.js';
@@ -220,11 +220,11 @@ function spectating(){return $('battle-mode').value==='spectate'}
 function savedSource(key){return key?.startsWith('saved:')?getTeam(teamLibrary,key.slice(6)):null}
 function sourceName(key,fallback){return savedSource(key)?.name||getTrainer(key)?.name||fallback}
 function sourceSelect(el,first){
- const previous=el.value;el.replaceChildren();
+ const previous=el.value,isPractice=el.id==='side1-source'||el.id==='side2-source';el.replaceChildren();
  for(const [v,label] of first?[['current','Current team from Teams'],['random','Random team']]:[['random','Random opponent']]){const o=element('option',label);o.value=v;el.append(o)}
  if(el.id==='side1-source'||el.id==='side2-source'){const group=element('optgroup');group.label='Saved '+teamFormatLabel($('battle-format').value)+' teams';for(const t of teamsFor(teamLibrary,$('battle-format').value)){const o=element('option',t.name);o.value='saved:'+t.id;group.append(o)}if(group.children.length)el.append(group);}
- for(const region of regions){const group=element('optgroup');group.label=region.name;for(const t of trainers.filter(t=>t.region===region.id)){const o=element('option',t.name+' — '+t.role.replace(region.name+' ',''));o.value=t.key;group.append(o)}el.append(group)}
- if([...el.options].some(o=>o.value===previous))el.value=previous;
+ for(const region of regions){const group=element('optgroup');group.label=region.name;for(const t of trainers.filter(t=>t.region===region.id)){const unlocked=!isPractice||practiceTrainerUnlocked(challengeProgress,t.key);const o=element('option',t.name+' — '+t.role.replace(region.name+' ','')+(unlocked?'':' (Locked)'));o.value=t.key;o.disabled=!unlocked;group.append(o)}el.append(group)}
+ if([...el.options].some(o=>o.value===previous&&!o.disabled))el.value=previous;
 }
 function sourceInfo(key,ai,megaKey){
  const saved=savedSource(key);if(saved){let sets=[];try{sets=Teams.import(saved.text)||[]}catch{}return teamFormatLabel(saved.format)+' · '+sets.map(x=>x.species).join(', ');}
@@ -251,7 +251,7 @@ function pendingTrainer(){
 }
 function showOpponentPreview(){
  if(session)return;
- const pending=pendingTrainer(),trainer=pending||getTrainer($('side2-source').value);
+ const pending=pendingTrainer(),key=$('side2-source').value,trainer=pending||(practiceTrainerUnlocked(challengeProgress,key)?getTrainer(key):null);
  const frame=$('opponent-trainer-frame'),img=$('opponent-trainer-sprite');
  if(!trainer){if(frame.dataset.trainer){clearTrainerPreview();delete frame.dataset.trainer;$('p2health').textContent='Opponent';}return;}
  const asset=setTrainerPortrait(img,trainer);frame.hidden=!asset;frame.dataset.trainer=trainer.key;
@@ -263,6 +263,7 @@ function showOpponentPreview(){
 }
 function updateBattleSetup(){
  const watch=spectating(),key=$('side1-source').value,t=getTrainer(key),sel=$('player-mega'),prev=sel.value;
+ const unlocked=trainers.filter(t=>practiceTrainerUnlocked(challengeProgress,t.key)).length;$('practice-trainer-count').textContent=unlocked+' / '+trainers.length+' trainer teams unlocked through Nuzlocke victories.';
  $('side1-label').childNodes[0].textContent=watch?'Side 1 team':'Your team source';
  $('difficulty1-label').hidden=!watch;$('player-mega-label').hidden=watch||!t;$('load-trainer').hidden=watch||!t;
  sel.replaceChildren();const none=element('option','No Mega Stone');none.value='none';sel.append(none);
@@ -274,7 +275,7 @@ function initBattleSetup(){
  sourceSelect($('side1-source'),true);sourceSelect($('side2-source'),false);
  for(const k of ['battle-mode','side1-source','side2-source','player-mega'])$(k).onchange=updateBattleSetup;
  $('battle-format').onchange=refreshBattleSources;
- $('load-trainer').onclick=()=>{try{const t=getTrainer($('side1-source').value);if(!t||!confirmDiscard())return;const format=$('battle-format').value;const builds=format==='doubles'?doubleBuilds():catalog;beginEditor(format,null,t.name);currentTeam=makeTrainerTeam(Dex,dex,builds,t,{ai:false,mega:$('player-mega').value});syncTeam();$('side1-source').value='current';updateBattleSetup();document.querySelector('[data-tab="teams"]').click();$('saveinfo').textContent=t.name+"'s team loaded. Edit or save it here."}catch(e){setStatus(e.message)}};
+ $('load-trainer').onclick=()=>{try{const t=getTrainer($('side1-source').value);if(!t||!confirmDiscard())return;if(!practiceTrainerUnlocked(challengeProgress,t.key))throw Error('Defeat '+t.name+' in a regional Nuzlocke first.');const format=$('battle-format').value;const builds=format==='doubles'?doubleBuilds():catalog;beginEditor(format,null,t.name);currentTeam=makeTrainerTeam(Dex,dex,builds,t,{ai:false,mega:$('player-mega').value});syncTeam();$('side1-source').value='current';updateBattleSetup();document.querySelector('[data-tab="teams"]').click();$('saveinfo').textContent=t.name+"'s team loaded. Edit or save it here."}catch(e){setStatus(e.message)}};
  updateBattleSetup();
 }
 function lockSetup(locked){for(const k of ['battle-format','difficulty','difficulty1','battle-mode','side1-source','side2-source','player-mega','load-trainer'])$(k).disabled=locked}
@@ -584,6 +585,7 @@ function request(r){calcRequest=r;renderDamageCalculator();if(session?.doubles&&
 function parseTeam(raw){const sets=Teams.import(raw);return Teams.pack(requireValidTeam(Dex,dex,sets));}
 $('validate-team').onclick=()=>{try{validateEditor();$('validation-result').textContent='Team passed Arena validation.'}catch(e){$('validation-result').textContent=e.message}};
 let challengeProgress=loadProgress(localStorageSafe('mega.nuzlocke.v1')),challengeStorageError=false;
+challengeProgress={...challengeProgress,defeatedTrainers:trainerVictoryKeys(challengeProgress,battleStats)};
 function persistChallenge(){try{localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(challengeProgress));challengeStorageError=false}catch{challengeStorageError=true}}
 function saveChallenge(next){
  // Build/validate offers before writing the new run. Render it before
@@ -601,7 +603,7 @@ function saveChallenge(next){
  try{renderChallenge();}catch(e){challengeProgress=previous;try{renderChallenge()}catch{}throw e;}
  persistChallenge();
  // Crest and Hall views are secondary and must not interrupt the draft.
- try{refreshCrests();renderHall();}catch(e){console.error('Challenge secondary view:',e);}
+ try{refreshCrests();renderHall();refreshBattleSources();}catch(e){console.error('Challenge secondary view:',e);}
 }
 function revealChallengeDraft(){
  const draft=$('challenge-draft');
@@ -940,6 +942,7 @@ async function start(challenge=false){
  try{
   const run=challenge?challengeProgress.run:null;const doubles=challenge?formatFor(run)==='doubles':$('battle-format').value==='doubles';if(challenge&&run?.status!=='ready')throw Error('No challenge battle is ready.');if(challenge)requireRegionalMegas(run.region,catalog);
   const watch=challenge?false:spectating(),key1=challenge?'current':$('side1-source').value,key2=challenge?nextTrainer(run):$('side2-source').value;
+  if(!challenge)for(const key of [key1,key2]){const trainer=getTrainer(key);if(trainer&&!practiceTrainerUnlocked(challengeProgress,key))throw Error('Defeat '+trainer.name+' in a regional Nuzlocke to unlock this practice team.');}
   const builds=doubles?doubleBuilds():catalog;
   const side1=challenge?JSON.parse(JSON.stringify(run.team)):battleTeam(key1,'p1',watch,6,builds),side2=battleTeam(key2,'p2',watch,side1.length,builds);
   if(doubles&&(side1.length<2||side2.length<2))throw Error('Doubles requires at least two Pokémon per side.');

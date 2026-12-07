@@ -3,7 +3,7 @@
 import {loadLibrary} from './team-library.js';
 import {loadPersonalPresets,PERSONAL_PRESETS_KEY} from './personal-presets.js';
 import {loadShinies,SHINY_STORAGE_KEY} from './shinies.js';
-import {loadProgress,getRegion,routeFor} from './nuzlocke.js';
+import {loadProgress,getRegion,routeFor,trainerVictoryKeys} from './nuzlocke.js';
 import {loadStats} from './statistics.js';
 import {getTrainer} from './trainers.js';
 export const BACKUP_FORMAT='mega-arena-save';
@@ -23,6 +23,7 @@ function noUnsafeKeys(x){
 }
 function validateProgress(p){
  assert(version(p)&&obj(p.badges)&&Array.isArray(p.hall),'regional progress');
+ assert(p.defeatedTrainers===undefined||Array.isArray(p.defeatedTrainers)&&p.defeatedTrainers.every(k=>str(k)&&getTrainer(k)),'defeated trainer keys');
  for(const [mega,records] of Object.entries(p.badges)){
   assert(safeId(mega)&&obj(records),'crest record');
   for(const [key,r] of Object.entries(records)){
@@ -63,7 +64,7 @@ function validatePayload(d){
  }
  assert(obj(preferences)&&difficulties.includes(preferences.difficulty)&&difficulties.includes(preferences.difficulty1)&&speeds.includes(preferences['battle-speed']),'battle preferences');
  // Use the existing schema loaders for compatibility and filter obsolete practice rows.
- return {teams:loadLibrary(JSON.stringify(teams)),presets:loadPersonalPresets(JSON.stringify(presets)),shinies:loadShinies(JSON.stringify(shinies)),nuzlocke:loadProgress(JSON.stringify(nuzlocke)),stats:loadStats(JSON.stringify(stats)),preferences:{difficulty:preferences.difficulty,difficulty1:preferences.difficulty1,'battle-speed':preferences['battle-speed']}};
+ return {teams:loadLibrary(JSON.stringify(teams)),presets:loadPersonalPresets(JSON.stringify(presets)),shinies:loadShinies(JSON.stringify(shinies)),nuzlocke:{...loadProgress(JSON.stringify(nuzlocke)),defeatedTrainers:trainerVictoryKeys(nuzlocke,stats)},stats:loadStats(JSON.stringify(stats)),preferences:{difficulty:preferences.difficulty,difficulty1:preferences.difficulty1,'battle-speed':preferences['battle-speed']}};
 }
 export function makeBackup(data,createdAt=new Date().toISOString()){
  return {format:BACKUP_FORMAT,version:1,createdAt,data:validatePayload(data)};

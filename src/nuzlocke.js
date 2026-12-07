@@ -109,7 +109,44 @@ export function recordFaint(progress,line){
 }
 export function routeFor(run){return run?.route||getRegion(run?.region)?.trainers||[];}
 const clone=x=>JSON.parse(JSON.stringify(x));
-export const freshProgress=()=>({version:1,run:null,badges:{},hall:[]});
+export const freshProgress=()=>({version:1,run:null,badges:{},hall:[],defeatedTrainers:[]});
+// Keep exact encounter keys for evidence; practice unlocks are per trainer
+// identity across their game-version parties and regions.
+export function trainerVictoryKeys(progress,stats=null){
+ const won=new Set();
+ const add=k=>{if(typeof k==='string'&&getTrainer(k))won.add(k);};
+ for(const k of Array.isArray(progress?.defeatedTrainers)?progress.defeatedTrainers:[])add(k);
+ const run=progress?.run;
+ for(const event of Array.isArray(run?.history)?run.history:[])if(event?.outcome==='win')add(event.trainer);
+ for(const k of routeFor(run).slice(0,Math.max(0,Number(run?.stage)||0)))add(k);
+ for(const entry of Array.isArray(progress?.hall)?progress.hall:[]){
+  for(const k of Array.isArray(entry?.route)?entry.route:[])add(k);
+  for(const event of Array.isArray(entry?.history)?entry.history:[])if(event?.outcome==='win')add(event.trainer);
+ }
+ // Historical aggregate stats are already restricted to the Nuzlocke mode.
+ for(const row of Object.values(stats?.rows||{}))if(row?.mode==='challenge'&&Number(row.wins)>0)add(row.opponentKey);
+ // Older crests without Hall records prove only the opponents common to every
+ // possible route for that region and format, never a random champion variant.
+ for(const records of Object.values(progress?.badges||{}))for(const [key,record] of Object.entries(records||{})){
+  if(!(Number(record?.clears)>0))continue;
+  const [region,f]=key.split(':'),pool=championPools[region];
+  if(!pool)continue;
+  const routes=pool.flatMap((variants,i)=>variants.map((_,j)=>{const rolls=[(i+.5)/pool.length,(j+.5)/variants.length];return createRoute(region,()=>rolls.shift()??0,f==='doubles'?'doubles':'singles');}));
+  for(const k of routes[0]||[])if(routes.every(route=>route.includes(k)))add(k);
+ }
+ return [...won].sort();
+}
+function trainerIdentities(key){
+ const t=getTrainer(key);if(!t)return [];
+ if(key==='hoenn-tate-liza')return ['tate','liza'];
+ if(key==='trace-p'||key==='trace-e')return ['trace'];
+ return [id(t.name)];
+}
+export function practiceTrainerUnlocked(progress,key,stats=null){
+ const identities=trainerIdentities(key);if(!identities.length)return false;
+ const defeated=new Set(trainerVictoryKeys(progress,stats).flatMap(trainerIdentities));
+ return identities.every(v=>defeated.has(v));
+}
 function runID(){return globalThis.crypto?.randomUUID?.()||'run-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
 function hallEntry(r,completedAt){
  const champion=routeFor(r).at(-1),t=getTrainer(champion);
@@ -145,6 +182,7 @@ export function loadProgress(raw){
   if(p.run){p.run.id=p.run.id||runID();if(p.run.status==='complete'&&Array.isArray(p.run.team)&&p.run.team.length===6&&p.run.mega&&p.run.stage===routeFor(p.run).length&&!p.hall.some(h=>h.id===p.run.id))p.hall.push(hallEntry(p.run,p.run.completedAt||null));}
   // No battle resumption is supported. Refreshing during a battle counts as forfeiting.
   if(p.run?.status==='battle'){p.run.status='failed';p.run.reason='Battle interrupted by reload or closing the page.';}
+  p.defeatedTrainers=trainerVictoryKeys(p);
   return p;
  }catch{return freshProgress();}
 }
@@ -183,6 +221,7 @@ export function finishBattle(progress,outcome){
  if(outcome!=='win')return {...progress,run:{...r,status:'failed',history,reason:outcome==='forfeit'?'Battle forfeited.':outcome==='draw'?'Battle ended in a draw.':'Battle lost.'}};
  const stage=r.stage+1,complete=stage===routeFor(r).length;
  const next={...progress,run:{...r,stage,status:complete?'complete':'ready',history,reason:''}};
+ next.defeatedTrainers=trainerVictoryKeys(next);
  if(complete){
   const key=formatFor(r)==='doubles'?r.region+':doubles':r.region;
   const previous=progress.badges[r.mega]||{},old=previous[key];
