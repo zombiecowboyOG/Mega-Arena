@@ -1,0 +1,52 @@
+name: Mega Sudowoodo paired retests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mega-sudowoodo-retest.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [singles-control, rock-blast, sucker-punch, special-bulk, combined, doubles-control, lead-control, cresselia]
+    runs-on: ubuntu-latest
+    env:
+      SUDOWOODO_RETEST: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/sudowoodo-retest.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sudowoodo-retest-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sudowoodo-retest-*
+          merge-multiple: true
+          path: reports/sudowoodo-retests
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/sudowoodo-retests
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save paired Mega Sudowoodo retest results'
+            git push origin main
+          fi
