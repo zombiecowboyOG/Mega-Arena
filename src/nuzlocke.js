@@ -1,3 +1,4 @@
+import {carriedStatuses,validCarriedStatuses} from './carried-status.js';
 // A draft-based regional gauntlet. A fresh engine battle restores the exact locked
 // team after victory unless permanent fainting is enabled. A loss/draw/forfeit ends it.
 import {regionalRoutes} from './regional-trainers.js';
@@ -187,6 +188,7 @@ export function loadProgress(raw){
   // but older aggregate crest totals cannot reconstruct individual teams.
   if(p.run){p.run.id=p.run.id||runID();if(p.run.status==='complete'&&Array.isArray(p.run.team)&&p.run.team.length===6&&p.run.mega&&p.run.stage===routeFor(p.run).length&&!p.hall.some(h=>h.id===p.run.id))p.hall.push(hallEntry(p.run,p.run.completedAt||null));}
   if(p.run&&p.run.permanentFainting===true&&!validFaintedSlots(p.run.faintedSlots)){p.run.status='failed';p.run.reason='Invalid permanent-fainting record; start a new run.';p.run.faintedSlots=[];}
+  if(p.run?.permanentFainting&&p.run.conditions!==undefined){if(!validCarriedStatuses(p.run.conditions,6)){p.run.status='failed';p.run.reason='Invalid persistent status record; start a new run.';delete p.run.conditions;}else p.run.conditions=carriedStatuses(p.run.conditions,6,p.run.faintedSlots||[]);}
   // No battle resumption is supported. Refreshing during a battle counts as forfeiting.
   if(p.run?.status==='battle'){p.run.status='failed';p.run.reason='Battle interrupted by reload or closing the page.';}
   p.defeatedTrainers=trainerVictoryKeys(p);
@@ -213,7 +215,7 @@ export function lockTeam(progress,team,megaId){
  const r=progress.run;
  if(r?.status!=='draft'||r.picks.length!==6||team.length!==6||!megaId)throw Error('Complete the draft and select your Mega first.');
  const {draftLoadout,...locked}=r;
- return {...progress,run:{...locked,team:clone(team),mega:megaId,status:'ready'}};
+ return {...progress,run:{...locked,team:clone(team),mega:megaId,status:'ready',...(r.permanentFainting?{conditions:Array(6).fill(null)}:{})}};
 }
 export function nextTrainer(run){return routeFor(run)[run?.stage]||null;}
 export function enterBattle(progress,catalog){
@@ -222,7 +224,7 @@ export function enterBattle(progress,catalog){
  if(challengeSurvivors(r).length<minimumSurvivors(formatFor(r)))throw Error('Too few surviving Pokémon for this battle format.');
  return {...progress,run:{...r,status:'battle'}};
 }
-export function finishBattle(progress,outcome,casualties=[]){
+export function finishBattle(progress,outcome,casualties=[],conditions=undefined){
  const r=progress.run;if(r?.status!=='battle')return progress;
  const history=[...r.history,{trainer:nextTrainer(r),outcome}];
  if(outcome==='error')return {...progress,run:{...r,status:'ready',reason:'Technical battle error; retry the same opponent.'}};
@@ -230,7 +232,7 @@ export function finishBattle(progress,outcome,casualties=[]){
  const stage=r.stage+1,complete=stage===routeFor(r).length;
  const faintedSlots=r.permanentFainting?[...new Set([...(r.faintedSlots||[]),...casualties.filter(i=>Number.isInteger(i)&&i>=0&&i<r.team.length)])].sort((a,b)=>a-b):[];
  const insufficient=r.permanentFainting&&r.team.length-faintedSlots.length<minimumSurvivors(formatFor(r));
- const next={...progress,run:{...r,stage,status:complete?'complete':insufficient?'failed':'ready',history,reason:!complete&&insufficient?'Too few surviving Pokémon to continue this '+formatFor(r)+' league.':'',...(r.permanentFainting===undefined?{}:{faintedSlots})}};
+ const next={...progress,run:{...r,stage,status:complete?'complete':insufficient?'failed':'ready',history,reason:!complete&&insufficient?'Too few surviving Pokémon to continue this '+formatFor(r)+' league.':'',...(r.permanentFainting===undefined?{}:{faintedSlots}),...(r.permanentFainting?{conditions:carriedStatuses(conditions??r.conditions,r.team.length,faintedSlots)}:{})}};
  next.defeatedTrainers=trainerVictoryKeys(next);
  if(complete){
   const key=formatFor(r)==='doubles'?r.region+':doubles':r.region;
