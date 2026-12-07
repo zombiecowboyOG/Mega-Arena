@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {Dex,Battle} from '@pkmn/sim';import {makeMod,id,occupiesMegaSlot} from './roster.js';import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,castlePurchase,castleSurvivors,applyCastleHealth,castleHealthSnapshot,castleWinPoints} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
+import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierFormatsFor,frontierSize,hallTypes,chooseHallType,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,castlePurchase,castleSurvivors,applyCastleHealth,castleHealthSnapshot,castleWinPoints} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),owned=ownedCatalog(freshCollection(),catalog);
 const tower=()=>beginFrontier(freshFrontier(),dex,catalog,{facility:'tower',format:'singles',team:randomTeam(owned,3,()=>.4)});
 test('Tower fixes size, team and level; Factory offers three legal distinct-party rentals',()=>{
@@ -31,21 +31,21 @@ test('Frontier Brains have exclusive assigned Mega aces and valid fixed teams in
  const regionalAces=new Set(trainers.map(t=>id(t.ace)));
  const regionalMegas=new Set(trainers.map(t=>trainerAceMega(t,catalog).split(':').at(-1)));
  const uniqueBrains=[...new Map(frontierBrains.map(b=>[b.key,b])).values()];
- assert.equal(uniqueBrains.length,11);
- assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,11);
- assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,11);
+ assert.equal(uniqueBrains.length,12);
+ assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,12);
+ assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,12);
  for(const brain of frontierBrains)assert.equal(brain.preferredMega,uniqueBrains.find(b=>b.key===brain.key).preferredMega);
  const doubles=doublesCatalog(Dex,dex,catalog);
  for(const brain of frontierBrains){
   assert.ok(!regionalAces.has(id(brain.ace)),brain.name+' duplicates a regional ace');
   assert.ok(!regionalMegas.has(brain.preferredMega),brain.name+' duplicates a regional Mega');
-  for(const format of ['singles','doubles']){
+  for(const format of frontierFormatsFor(brain.facility)){
    const builds=format==='doubles'?doubles:catalog,run={facility:brain.facility,format,wins:brain.battle-1};
    assert.equal(frontierBrain(run).name,brain.name);
    const team=frontierOpponentTeam(Dex,dex,builds,run);
    assert.deepEqual(frontierOpponentTeam(Dex,dex,builds,run,()=>.99),team);
    requireValidTeam(Dex,dex,team);
-   assert.equal(team.length,format==='singles'?3:4);
+   assert.equal(team.length,frontierSize(format,brain.facility));
    const ace=builds.find(p=>p.id===brain.preferredMega);
    assert.equal(id(team.at(-1).species),id(brain.ace));
    if(ace){assert.ok(ace.mega);assert.equal(team.filter(s=>occupiesMegaSlot(dex,s)).length,1);assert.equal(id(team.at(-1).item),id(ace.set.item));}
@@ -315,4 +315,23 @@ test('Pyramid and Castle persist status, allow status-only healing, and clear co
   assert.equal(p.run[facility].hp[0],100);assert.equal(p.run[facility].conditions[0],null);
   assert.equal(p.run[facility].conditions[1].id,'slp');
  }
+});
+
+test('Hall locks one Pokémon, commits each of eighteen types once, and grants both symbols',()=>{
+ const team=[randomTeam(owned,1,()=>.4)[0]];
+ let p=beginFrontier(freshFrontier(),dex,catalog,{facility:'hall',format:'singles',team,rng:()=>.47});
+ assert.ok(validFrontier(p));assert.throws(()=>beginFrontier(freshFrontier(),dex,catalog,{facility:'hall',format:'doubles',team}));
+ assert.throws(()=>enterFrontier(p));
+ for(let i=0;i<20;i++){
+  if(i===9||i===19){assert.equal(frontierBrain(p.run).name,'Argenta');assert.equal(p.run.status,'ready');assert.throws(()=>chooseHallType(p,'Fire'));}
+  else{
+   assert.equal(p.run.status,'halltype');const type=hallTypes.find(x=>!p.run.hallCleared.includes(x));p=chooseHallType(p,type);
+   const foe=frontierOpponentTeam(Dex,dex,catalog,p.run);assert.equal(foe.length,1);requireValidTeam(Dex,dex,foe);assert.ok(dex.species.get(foe[0].species).types.includes(type));assert.deepEqual(foe,frontierOpponentTeam(Dex,dex,catalog,loadFrontier(JSON.stringify(p)).run,()=>.99));
+   assert.throws(()=>chooseHallType(p,type));
+  }
+  assert.ok(validFrontier(p));const retry=finishFrontier(enterFrontier(p),'error');assert.equal(retry.run.hallType,p.run.hallType);
+  p=finishFrontier(enterFrontier(p),'win');assert.ok(validFrontier(p));assert.deepEqual(loadFrontier(JSON.stringify(p)),p);
+ }
+ assert.equal(p.run.status,'complete');assert.equal(p.run.hallCleared.length,18);assert.equal(frontierRewardSources(p).length,2);
+ const regular=catalog.find(x=>!x.mega&&x.id==='butterfree');const nonMega=beginFrontier(freshFrontier(),dex,catalog,{facility:'hall',format:'singles',team:[regular.set]});assert.equal(nonMega.run.mega,null);assert.ok(validFrontier(nonMega));
 });
