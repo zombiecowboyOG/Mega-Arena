@@ -32,7 +32,8 @@ export function requireOwnedTeam(dex,catalog,collection,team){
 }
 export const clearReward=tier=>({pokeball:{pokemon:1,megas:1},greatball:{pokemon:2,megas:1},ultraball:{pokemon:3,megas:2},masterball:{pokemon:4,megas:3}}[tier]||{pokemon:1,megas:1});
 const recordKey=(mega,region,format)=>mega+':'+region+(format==='doubles'?':doubles':'');
-export function rewardSources(progress){
+import {frontierRewardSources} from './frontier.js';
+export function rewardSources(progress,frontier=null){
  const out=[],seen=new Set(),represented=new Map();
  for(const entry of progress?.hall||[]){
   if(!entry?.id||seen.has(entry.id)||!entry.mega||!Array.isArray(entry.team)||entry.team.length!==6)continue;
@@ -46,18 +47,18 @@ export function rewardSources(progress){
   const key=mega+':'+region,missing=Math.max(0,(count(r?.clears)?r.clears:0)-(represented.get(key)||0));
   if(missing)out.push({key:'legacy:'+key,label:'Earlier '+region.replace(':doubles',' doubles')+' clears ('+missing+')',team:[],mega:null,pokemon:missing,megas:missing});
  }
- return out.reverse();
+ return [...out.reverse(),...frontierRewardSources(frontier)];
 }
-export function pendingRewards(collection,progress){
- return rewardSources(progress).map(r=>({...r,pokemon:Math.max(0,r.pokemon-(collection.claimed[r.key]?.pokemon||0)),megas:Math.max(0,r.megas-(collection.claimed[r.key]?.megas||0))})).filter(r=>r.pokemon||r.megas);
+export function pendingRewards(collection,progress,frontier=null){
+ return rewardSources(progress,frontier).map(r=>({...r,pokemon:Math.max(0,r.pokemon-(collection.claimed[r.key]?.pokemon||0)),megas:Math.max(0,r.megas-(collection.claimed[r.key]?.megas||0))})).filter(r=>r.pokemon||r.megas);
 }
 export function rewardChoices(catalog,collection,reward,kind){
  if(!['pokemon','megas'].includes(kind))throw Error('Invalid reward type.');
  const pool=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p));
  return {random:pool,drafted:pool.filter(p=>kind==='megas'?p.id===reward.mega:reward.team.includes(p.id))};
 }
-export function redeemReward(catalog,collection,progress,source,kind,choice='random',rng=Math.random){
- const reward=pendingRewards(collection,progress).find(r=>r.key===source);
+export function redeemReward(catalog,collection,progress,source,kind,choice='random',rng=Math.random,frontier=null){
+ const reward=pendingRewards(collection,progress,frontier).find(r=>r.key===source);
  if(!reward||!['pokemon','megas'].includes(kind)||reward[kind]<1)throw Error('No unclaimed reward of this type.');
  const choices=rewardChoices(catalog,collection,reward,kind);
  const selected=choice==='random'?pickWeighted(choices.random,rng):choices.drafted.find(p=>p.id===choice);

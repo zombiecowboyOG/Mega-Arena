@@ -134,7 +134,7 @@ try{
   await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   assert.equal(await page.locator('[data-achievement="clears-1"]').getAttribute('data-earned'),'false');
-  assert.equal(await page.locator('#achievement-list .achievement-card').count(),62);
+  assert.equal(await page.locator('#achievement-list .achievement-card').count(),70);
   await page.selectOption('#achievement-category','Battle Feats');assert.equal(await page.locator('#achievement-list .achievement-card').count(),25);
   assert.equal(await page.locator('[data-achievement="feat-horn-to-horn"]').getAttribute('data-earned'),'false');
   assert.equal(await page.locator('[data-achievement="feat-positive-negative"]').getAttribute('data-earned'),'false');
@@ -188,7 +188,24 @@ try{
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
   assert.match(await page.locator('#collection-pending').textContent(),/^0 Pokémon and 0 Mega unlocks available$/);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1'))),secondClaim);
-  assert.deepEqual(errors,[]);console.log('Browser regional draft, practice isolation, full save restore and collection claims passed:',format);
+  // Factory is accessible without owning rentals, and a real forfeited
+  // Frontier battle never changes Nuzlocke stats or consumes credits.
+  const beforeFrontier=await page.evaluate(()=>localStorage.getItem('mega.stats.v1'));
+  await page.locator('[data-tab="frontier"]').click();await page.selectOption('#frontier-facility','factory');await page.selectOption('#frontier-format',format);
+  await page.locator('#frontier-start').click();assert.equal(await page.locator('#frontier-offers button').count(),3);
+  await page.locator('#frontier-offers button').first().click();await page.locator('#frontier-next').waitFor({state:'visible'});
+  const rental=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')).run);
+  assert.equal(rental.team.length,format==='singles'?3:4);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')).run),rental);
+  await page.locator('#frontier-next').click();await page.locator('#start').click();
+  await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')).run.status),'battle');
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')).run.status),'failed');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'frontier');
+  assert.deepEqual(errors,[]);console.log('Browser regional draft, practice isolation, full save restore, collection claims and Frontier factory passed:',format);
   await context.close();
  }
 }finally{await browser.close();await new Promise(r=>server.close(r));}

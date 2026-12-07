@@ -48,6 +48,7 @@
 </svg>
 <span>Nuzlocke</span>
 </button>
+<button data-tab="frontier"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12M8 21V11h8v10M3 21h18M12 3v5"/></svg><span>Frontier</span></button>
 <button data-tab="playtest">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 20V4M4 20h16M8 15v-4M12 15V7M16 15v-8M20 15V3"/>
@@ -79,6 +80,7 @@
 </p><div id="challenge-battle-faints" hidden></div></div>
 <button id="challenge-return">Regional challenge</button>
 </div>
+<div id="frontier-battle" class="panel challenge-battle" hidden><p id="frontier-battle-label"></p><button id="frontier-return" type="button">Battle Frontier</button></div>
 <details id="match-settings" class="match-settings" open>
 <summary>Battle setup</summary>
 <div class="battle-setup">
@@ -202,8 +204,8 @@
 <p>Up to six Pokémon (level 100 by default) and one Mega Evolution or Primal Reversion per team. Other battle gimmicks and Totem forms are excluded.</p>
 </details>
 <details id="collection-panel" class="panel collection-panel"><summary>Pokémon collection <span id="collection-count"></span></summary>
-<p>Begin with 36 Pokémon and six Mega forms. Clear regional Nuzlockes to earn unlocks. Choose a locked member of the winning draft or receive a random locked form. Mega unlocks include the regular Pokémon. Challenge drafts and AI opponents use the full roster; your practice teams use your collection.</p>
-<p id="collection-pending" role="status"></p><div id="collection-redeem" hidden><label>Completed challenge<select id="collection-source"></select></label><div class="collection-grid"><label>Reward type<select id="collection-kind"><option value="pokemon">Pokémon</option><option value="megas">Mega / Primal</option></select></label><label>Unlock choice<select id="collection-choice"></select></label></div><p id="collection-reward-note"></p><button id="collection-claim" type="button">Claim unlock</button></div><p id="collection-status" role="status"></p>
+<p>Begin with 36 Pokémon and six Mega forms. Clear regional Nuzlockes or earn Frontier Symbols to earn unlocks. Choose a locked member of the winning draft or Frontier team, or receive a random locked form. Mega unlocks include the regular Pokémon. Challenge drafts and AI opponents use the full roster; your practice teams use your collection.</p>
+<p id="collection-pending" role="status"></p><div id="collection-redeem" hidden><label>Completed challenge or symbol<select id="collection-source"></select></label><div class="collection-grid"><label>Reward type<select id="collection-kind"><option value="pokemon">Pokémon</option><option value="megas">Mega / Primal</option></select></label><label>Unlock choice<select id="collection-choice"></select></label></div><p id="collection-reward-note"></p><button id="collection-claim" type="button">Claim unlock</button></div><p id="collection-status" role="status"></p>
 <details><summary>Browse collection</summary><div class="collection-grid"><label>Ownership<select id="collection-filter"><option value="all">All</option><option value="owned">Unlocked</option><option value="locked">Locked</option></select></label><label>Form<select id="collection-form"><option value="all">All</option><option value="normal">Regular</option><option value="mega">Mega / Primal</option></select></label></div><label>Search<input id="collection-search" type="search" placeholder="Pokémon name"></label><p id="collection-results"></p><select id="collection-list" size="8" aria-label="Collection forms"></select></details></details>
 <div class="panel team-library">
 <div class="toolbar"><h2>Saved teams</h2><span id="team-collection-count" class="result-count"></span></div>
@@ -314,6 +316,12 @@
 </div>
 <div id="roster">
 </div>
+</section>
+<section id="frontier" class="page" hidden>
+<div class="page-heading"><div><span class="eyebrow">BATTLE FRONTIER</span><h2>Frontier</h2><p>Build a consecutive win streak in specialized facilities. Pokémon are restored between battles. A loss, draw or forfeit ends the streak; earned symbols remain.</p></div><button id="frontier-rewards" type="button">Claim rewards</button></div>
+<div class="panel"><div class="collection-grid"><label>Facility<select id="frontier-facility"><option value="tower">Battle Tower</option><option value="factory">Battle Factory</option></select></label><label>Format<select id="frontier-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label></div><p id="frontier-description"></p><label id="frontier-team-source-label">Owned team<select id="frontier-team-source"></select></label><p class="builder-help">Tower: prepare exactly three Pokémon for Singles or four for Doubles in Teams, including one Mega or Primal. Factory: choose a rental team from the full eligible roster; rental shinies cannot be unlocked.</p><div class="toolbar"><button id="frontier-start" type="button">Begin streak</button><button id="frontier-abandon" type="button" hidden>Abandon streak</button><button id="frontier-next" type="button" hidden>Next battle</button></div><p id="frontier-status" role="status"></p><progress id="frontier-progress" max="14" value="0"></progress><p id="frontier-count"></p><div id="frontier-offers" hidden></div><div id="frontier-team"></div></div>
+<div class="panel"><h3>Frontier Symbols</h3><p id="frontier-symbol-count"></p><p>First Silver Symbol in each facility and format: 3 Pokémon and 1 Mega reward. First Gold Symbol: 7 Pokémon and 3 Mega rewards. Claim a locked member of your successful team or a random locked form. Repeat symbols do not award duplicate credits.</p><div id="frontier-records"></div></div>
+<p class="builder-help">This initial Mega Arena adaptation uses escalating randomized opponents, not the original games' full facility rules or Frontier Brain teams. Frontier results are separate from regional Nuzlocke statistics.</p>
 </section>
 <section id="playtest" class="page" hidden>
 <div class="page-heading">
@@ -435,9 +443,9 @@
 <div class="page-heading"><div><span class="eyebrow">LEAGUE RECORDS</span><h2>Hall of Fame</h2><p>Winning teams and earned ranks.</p></div><button id="hall-export">Export records</button></div>
 <div id="hall-summary" class="hall-summary"></div><div class="toolbar"><button id="collection-from-hall" type="button">Claim Pokémon unlocks</button></div>
 <details id="achievement-panel" class="panel achievement-panel"><summary>Achievements <span id="achievement-count"></span></summary>
-<p>League milestones and shiny discoveries carry over from existing saves. Battle Feats can be earned in player-controlled practice and Nuzlocke battles. Spectators, replay viewing and automated playtests never award feats.</p>
+<p>League milestones and shiny discoveries carry over from existing saves. Battle Feats can be earned in player-controlled practice, Nuzlocke and Frontier battles. Spectators, replay viewing and automated playtests never award feats.</p>
 <progress id="achievement-total" aria-label="Total achievement progress" max="1" value="0"></progress>
-<div class="achievement-filters"><label>Show<select id="achievement-filter"><option value="all">All achievements</option><option value="earned">Earned</option><option value="locked">Locked</option></select></label><label>Category<select id="achievement-category"><option value="all">All categories</option><option>Trainers</option><option>League</option><option>Regions</option><option>Shinies</option><option>Battle Feats</option></select></label></div>
+<div class="achievement-filters"><label>Show<select id="achievement-filter"><option value="all">All achievements</option><option value="earned">Earned</option><option value="locked">Locked</option></select></label><label>Category<select id="achievement-category"><option value="all">All categories</option><option>Trainers</option><option>League</option><option>Regions</option><option>Shinies</option><option>Battle Feats</option><option>Frontier</option></select></label></div>
 <p id="achievement-storage-warning" hidden role="alert">Browser storage unavailable; export a full backup to preserve new battle feats.</p>
 <div id="achievement-list"></div></details>
 <p id="hall-legacy" class="builder-help" hidden></p>
