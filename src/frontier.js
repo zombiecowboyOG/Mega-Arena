@@ -111,7 +111,7 @@ export function usePyramidSupply(p,index){
 export function pyramidSurvivors(run){return (run?.pyramid?.hp||[]).flatMap((hp,i)=>hp>0?[i]:[]);}
 export function applyPyramidHealth(battle,run){
  if(run?.facility!=='pyramid')return [];
- const party=[...battle.p1.pokemon],indices=pyramidSurvivors(run);
+ const party=battle.p1.pokemon.filter(mon=>!mon.fainted),indices=pyramidSurvivors(run);
  if(party.length!==indices.length)throw Error('Pyramid party size changed.');
  party.forEach((mon,i)=>{mon.hp=Math.max(1,Math.floor(mon.maxhp*run.pyramid.hp[indices[i]]/100));});
  return party;
