@@ -17,6 +17,11 @@ try{
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('Browser exception:',e.message)});page.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource'))console.error('Browser console:',m.text())});
   const url='http://127.0.0.1:'+server.address().port+'/';
   await page.goto(url,{waitUntil:'domcontentloaded'});
+  await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
+  assert.match(await page.locator('#collection-count').textContent(),/^36 \/ \d+ Pokémon · 6 \/ \d+ Megas$/);
+  assert.equal(await page.locator('#build-choice option').count(),42);
+  assert.equal(await page.locator('#build-choice option[value="charizardmegax"]').count(),0);
+  assert.equal(await page.locator('#build-choice option[value="jolteonmega"]').count(),1);
   await page.locator('[data-tab="nuzlocke"]').click();
   await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
   await page.selectOption('#challenge-region','kanto');await page.selectOption('#challenge-format',format);
