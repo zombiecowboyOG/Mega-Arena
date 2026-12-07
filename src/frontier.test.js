@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {Dex} from '@pkmn/sim';import {makeMod,id,occupiesMegaSlot} from './roster.js';import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
+import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),owned=ownedCatalog(freshCollection(),catalog);
 const tower=()=>beginFrontier(freshFrontier(),dex,catalog,{facility:'tower',format:'singles',team:randomTeam(owned,3,()=>.4)});
 test('Tower fixes size, team and level; Factory offers three legal distinct-party rentals',()=>{
@@ -51,4 +51,41 @@ test('four Frontier Brains have exclusive released Mega aces and valid fixed tea
    assert.equal(frontierBrain({...run,wins:brain.battle-2}),null);
   }
  }
+});
+
+test('Factory exchanges keep one Mega slot, preserve the exact defeated set, and can only occur once per win',()=>{
+ for(const format of ['singles','doubles']){
+  const builds=format==='doubles'?doublesCatalog(Dex,dex,catalog):catalog;
+  let p=beginFrontier(freshFrontier(),dex,builds,{facility:'factory',format,rng:()=>.35});
+  p=chooseRental(p,dex,builds,0);
+  const before=JSON.stringify(p.run.team),opponent=frontierOpponentTeam(Dex,dex,builds,{facility:'factory',format,wins:6});
+  p=finishFrontier(enterFrontier(p),'win',undefined,opponent);
+  assert.equal(p.run.status,'exchange');assert.ok(frontierActive(p));assert.ok(validFrontier(p));assert.deepEqual(loadFrontier(JSON.stringify(p)),p);
+  assert.throws(()=>enterFrontier(p),/No Frontier battle/);
+  const choices=frontierExchangeChoices(Dex,dex,builds,p.run);
+  assert.ok(choices.length);assert.ok(choices.every(({outgoing,incoming})=>occupiesMegaSlot(dex,p.run.team[outgoing])===occupiesMegaSlot(dex,opponent[incoming])));
+  const skipped=resolveFrontierExchange(p,Dex,dex,builds);assert.equal(skipped.run.status,'ready');assert.equal(JSON.stringify(skipped.run.team),before);assert.equal(skipped.run.exchange,undefined);
+  const illegal={outgoing:p.run.team.findIndex(s=>!occupiesMegaSlot(dex,s)),incoming:opponent.findIndex(s=>occupiesMegaSlot(dex,s))};
+  assert.throws(()=>resolveFrontierExchange(p,Dex,dex,builds,illegal),/exactly one Mega/);
+  const choice=choices.find(x=>occupiesMegaSlot(dex,opponent[x.incoming]))||choices[0],next=resolveFrontierExchange(p,Dex,dex,builds,choice);
+  assert.equal(next.run.status,'ready');assert.equal(next.run.wins,1);assert.equal(next.run.exchange,undefined);assert.equal(JSON.stringify(p.run.team),before);
+  assert.deepEqual(next.run.team[choice.outgoing],opponent[choice.incoming]);requireValidTeam(Dex,dex,next.run.team);
+  if(occupiesMegaSlot(dex,opponent[choice.incoming]))assert.equal(next.run.mega,'articunomega');
+  assert.throws(()=>resolveFrontierExchange(next,Dex,dex,builds,choice),/No rental exchange/);
+  assert.equal(abandonFrontier(p).run.exchange,undefined);
+  assert.ok(!validFrontier({...p,run:{...p.run,exchange:{opponent:[]}}}));
+ }
+});
+test('Silver rewards snapshot the winning team before exchanges; Gold completes without another offer',()=>{
+ let p=beginFrontier(freshFrontier(),dex,catalog,{facility:'factory',format:'singles',rng:()=>.35});
+ p=chooseRental(p,dex,catalog,0);p={...p,run:{...p.run,wins:6}};
+ const opponent=frontierOpponentTeam(Dex,dex,catalog,p.run),winning=p.run.team.map(s=>id(s.species)),mega=p.run.mega;
+ p=finishFrontier(enterFrontier(p),'win',undefined,opponent);assert.equal(p.run.status,'exchange');
+ const choices=frontierExchangeChoices(Dex,dex,catalog,p.run);
+ p=resolveFrontierExchange(p,Dex,dex,catalog,choices[0]);
+ assert.deepEqual(p.records['factory:singles'].silver.team,winning);assert.equal(p.records['factory:singles'].silver.mega,mega);
+ p={...p,run:{...p.run,wins:13}};
+ p=finishFrontier(enterFrontier(p),'win',undefined,frontierOpponentTeam(Dex,dex,catalog,p.run));
+ assert.equal(p.run.status,'complete');assert.equal(p.run.exchange,undefined);assert.ok(validFrontier(p));
+ const t=finishFrontier(enterFrontier(tower()),'win',undefined,opponent);assert.equal(t.run.status,'ready');assert.equal(t.run.exchange,undefined);
 });
