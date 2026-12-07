@@ -4,7 +4,7 @@ export const trainerSpriteSource='https://play.pokemonshowdown.com/sprites/train
 export const trainerSpriteCandidates={
  "frontier-anabel":[{"file":"anabel-gen3.png","artist":null},{"file":"anabel.png","artist":"kyledove"}],
  "frontier-palmer":[{"file":"palmer.png","artist":null}],
- "frontier-noland":[{"file":"noland-gen3.png","artist":null},{"file":"noland.png","artist":null}],
+ "frontier-noland":[{"file":"noland-gen3.png","artist":null},{"file":"noland.png","artist":"kyledove"}],
  "frontier-thorton":[{"file":"thorton.png","artist":null}],
  "brock": [
   {
