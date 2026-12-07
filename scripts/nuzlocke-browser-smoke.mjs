@@ -440,6 +440,7 @@ try{
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
   assert.equal(await page.locator('#arena-message').textContent(),'Arcade Star Dahlia wants to battle');
+  if(trainerSpriteData['frontier-dahlia']){assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Dahlia trainer sprite');assert.match(trainerSpriteData['frontier-dahlia'].src,/^data:image\/png;base64,/);}else{assert.ok(await page.locator('#opponent-trainer-sprite').isHidden());console.warn('Dahlia archive portrait unavailable; verified name-only fallback');}
   assert.ok(await page.locator('#arcade-modifier').isVisible());assert.ok((await page.locator('#arcade-modifier').textContent()).includes(arcadeEvent(arcade.run).name));
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.ok(await page.locator('#arcade-modifier').isHidden());
