@@ -195,6 +195,8 @@ export function usePyramidSupply(p,index){
  if(r?.facility!=='pyramid'||!['explore','ready'].includes(r.status)||!int(index,0,r.team.length-1)||!q.supplies||q.hp[index]>=100&&!q.conditions?.[index])throw Error('No healing supply can be used on that Pokémon.');
  return {...p,run:{...r,pyramid:{...q,supplies:q.supplies-1,hp:q.hp.map((h,i)=>i===index?Math.min(100,h+50):h),conditions:carriedStatuses(q.conditions,r.team.length,[index]),notice:'Restored up to 50% maximum HP and cured status on '+r.team[index].species+'.'}}};
 }
+// The stored HP is a rounded-down integer percent. Restore with ceil so
+// saving and restoring without taking damage cannot repeatedly drain HP.
 // Store references to the original simulator party, not its reordered active
 // slots, so Mega Evolution, switching and Transform cannot misattribute HP.
 export function pyramidSurvivors(run){return (run?.pyramid?.hp||[]).flatMap((hp,i)=>hp>0?[i]:[]);}
@@ -202,7 +204,7 @@ export function applyPyramidHealth(battle,run){
  if(run?.facility!=='pyramid')return [];
  const party=battle.p1.pokemon.filter(mon=>!mon.fainted),indices=pyramidSurvivors(run);
  if(party.length!==indices.length)throw Error('Pyramid party size changed.');
- party.forEach((mon,i)=>{mon.hp=Math.max(1,Math.floor(mon.maxhp*run.pyramid.hp[indices[i]]/100));});
+ party.forEach((mon,i)=>{mon.hp=Math.max(1,Math.ceil(mon.maxhp*run.pyramid.hp[indices[i]]/100));});
  return applyCarriedStatuses(battle,party,indices,run.pyramid.conditions,run.team.length);
 }
 export function pyramidHealthSnapshot(party,run=null){
@@ -235,7 +237,7 @@ export function applyCastleHealth(battle,run){
  if(run?.facility!=='castle')return [];
  const party=battle.p1.pokemon.filter(mon=>!mon.fainted),indices=castleSurvivors(run);
  if(party.length!==indices.length)throw Error('Castle party size changed.');
- party.forEach((mon,i)=>{mon.hp=Math.max(1,Math.floor(mon.maxhp*run.castle.hp[indices[i]]/100));});
+ party.forEach((mon,i)=>{mon.hp=Math.max(1,Math.ceil(mon.maxhp*run.castle.hp[indices[i]]/100));});
  return applyCarriedStatuses(battle,party,indices,run.castle.conditions,run.team.length);
 }
 export function castleHealthSnapshot(party,run){
@@ -277,10 +279,16 @@ export function frontierOpponentName(run){
  const brain=frontierBrain(run);if(brain)return brain.name;
  return run.facility==='hall'?(run.hallType||'Type')+' Hall opponent':run.facility==='dome'?domeEntrantName(domeBracket(run).opponent):frontierFacility(run.facility).name+' opponent '+(run.wins+1);
 }
+// Derive a stable per-encounter seed from the run ID for older facilities as
+// well. No migration is required for existing saves without a facility seed.
+function frontierRunSeed(run){
+ let n=2166136261;for(const ch of String(run.id||'')){n=Math.imul(n^ch.charCodeAt(0),16777619);}
+ return (n^Math.imul(run.wins+1,0x85ebca6b))>>>0;
+}
 export function frontierOpponentTeam(Dex,dex,catalog,run,rng=Math.random){
  const brain=frontierBrain(run);
  if(run.facility==='hall'&&!brain)return hallOpponent(dex,catalog,run);
- if(!brain)return randomTeam(catalog,frontierSize(run.format),run.facility==='dome'?domeRng((run.domeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='pike'?domeRng((run.pikeSeed^Math.imul(run.wins+1,0x85ebca6b)^Math.imul((run.pikeDoor??0)+1,0x9e3779b9))>>>0):run.facility==='pyramid'?domeRng((run.pyramidSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='arcade'?domeRng((run.arcadeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='castle'?domeRng((run.castleSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):rng,null,{rarityWeighted:true});
+ if(!brain)return randomTeam(catalog,frontierSize(run.format),run.facility==='dome'?domeRng((run.domeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='pike'?domeRng((run.pikeSeed^Math.imul(run.wins+1,0x85ebca6b)^Math.imul((run.pikeDoor??0)+1,0x9e3779b9))>>>0):run.facility==='pyramid'?domeRng((run.pyramidSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='arcade'?domeRng((run.arcadeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='castle'?domeRng((run.castleSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.id?domeRng(frontierRunSeed(run)):rng,null,{rarityWeighted:true});
  const missing=trainerAceMega(brain,catalog)==='none';
  if(missing&&!brain.pendingMega)throw Error(brain.name+"'s assigned Mega is unavailable.");
  // Only a specifically reserved, unreleased Brain ace may use zero Mega slots.
