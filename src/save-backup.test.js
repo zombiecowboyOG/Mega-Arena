@@ -26,3 +26,5 @@ test('restore rolls back existing values on storage failure',()=>{
  storage.setItem=(k,v)=>{if(k==='mega.stats.v1'&&!failed){failed=true;throw Error('quota');}write(k,v);};
  assert.throws(()=>restoreBackup(storage,d),/preserved/);assert.deepEqual(Object.fromEntries(storage.map),before);
 });
+
+test('niche battle feats survive full save transfer; old backups default to no feats',()=>{const raw=data();const old=makeBackup(raw);assert.deepEqual(old.data.feats,{version:1,earned:[]});const doc=makeBackup({...raw,feats:{version:1,earned:['feat-horn-to-horn','feat-positive-negative']}});const storage=store();restoreBackup(storage,doc);assert.deepEqual(JSON.parse(storage.getItem('mega.feats.v1')),doc.data.feats);assert.equal(backupSummary(doc).feats,2);assert.throws(()=>makeBackup({...raw,feats:{version:1,earned:['invalid']}}),/battle feats/);});

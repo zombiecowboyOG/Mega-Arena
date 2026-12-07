@@ -431,9 +431,10 @@
 <div class="page-heading"><div><span class="eyebrow">LEAGUE RECORDS</span><h2>Hall of Fame</h2><p>Winning teams and earned ranks.</p></div><button id="hall-export">Export records</button></div>
 <div id="hall-summary" class="hall-summary"></div>
 <details id="achievement-panel" class="panel achievement-panel"><summary>Achievements <span id="achievement-count"></span></summary>
-<p>Milestones from regional Nuzlockes and shiny discoveries. Earned achievements carry over from existing saves. Practice results, spectators, replays and automated playtest wins do not count.</p>
+<p>League milestones and shiny discoveries carry over from existing saves. Battle Feats can be earned in player-controlled practice and Nuzlocke battles. Spectators, replay viewing and automated playtests never award feats.</p>
 <progress id="achievement-total" aria-label="Total achievement progress" max="1" value="0"></progress>
-<div class="achievement-filters"><label>Show<select id="achievement-filter"><option value="all">All achievements</option><option value="earned">Earned</option><option value="locked">Locked</option></select></label><label>Category<select id="achievement-category"><option value="all">All categories</option><option>Trainers</option><option>League</option><option>Regions</option><option>Shinies</option></select></label></div>
+<div class="achievement-filters"><label>Show<select id="achievement-filter"><option value="all">All achievements</option><option value="earned">Earned</option><option value="locked">Locked</option></select></label><label>Category<select id="achievement-category"><option value="all">All categories</option><option>Trainers</option><option>League</option><option>Regions</option><option>Shinies</option><option>Battle Feats</option></select></label></div>
+<p id="achievement-storage-warning" hidden role="alert">Browser storage unavailable; export a full backup to preserve new battle feats.</p>
 <div id="achievement-list"></div></details>
 <p id="hall-legacy" class="builder-help" hidden></p>
 <div class="panel hall-filters">

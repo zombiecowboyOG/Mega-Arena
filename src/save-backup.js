@@ -7,6 +7,7 @@ import {loadProgress,getRegion,routeFor,trainerVictoryKeys} from './nuzlocke.js'
 import {loadStats} from './statistics.js';
 import {getTrainer} from './trainers.js';
 import {REPLAY_KEY,REPLAY_LIMIT,emptyReplays,validReplay,loadReplays} from './replays.js';
+import {FEAT_KEY,emptyFeats,validFeats,loadFeats} from './battle-feats.js';
 export const BACKUP_FORMAT='mega-arena-save';
 export const MAX_BACKUP_BYTES=16*1024*1024;
 const formats=['singles','doubles'],difficulties=['easy','normal','hard'],speeds=['fast','normal','slow'];
@@ -52,7 +53,8 @@ function validateProgress(p){
 }
 function validatePayload(d){
  assert(obj(d),'missing save data');noUnsafeKeys(d);
- const {teams,presets,shinies,nuzlocke,stats,preferences,replays=emptyReplays()}=d;
+ const {teams,presets,shinies,nuzlocke,stats,preferences,replays=emptyReplays(),feats=emptyFeats()}=d;
+ assert(validFeats(feats),'battle feats');
  assert(version(replays)&&Array.isArray(replays.replays)&&replays.replays.length<=REPLAY_LIMIT&&replays.replays.every(validReplay)&&new Set(replays.replays.map(r=>r.id)).size===replays.replays.length,'recent replays');
  assert(version(teams)&&Array.isArray(teams.teams)&&obj(teams.selected)&&formats.includes(teams.format),'team collection');
  assert(teams.teams.every(t=>obj(t)&&str(t.id)&&str(t.name)&&formats.includes(t.format)&&str(t.text))&&new Set(teams.teams.map(t=>t.id)).size===teams.teams.length,'saved teams');
@@ -66,7 +68,7 @@ function validatePayload(d){
  }
  assert(obj(preferences)&&difficulties.includes(preferences.difficulty)&&difficulties.includes(preferences.difficulty1)&&speeds.includes(preferences['battle-speed']),'battle preferences');
  // Use the existing schema loaders for compatibility and filter obsolete practice rows.
- return {teams:loadLibrary(JSON.stringify(teams)),presets:loadPersonalPresets(JSON.stringify(presets)),shinies:loadShinies(JSON.stringify(shinies)),nuzlocke:{...loadProgress(JSON.stringify(nuzlocke)),defeatedTrainers:trainerVictoryKeys(nuzlocke,stats)},stats:loadStats(JSON.stringify(stats)),replays:loadReplays(JSON.stringify(replays)),preferences:{difficulty:preferences.difficulty,difficulty1:preferences.difficulty1,'battle-speed':preferences['battle-speed']}};
+ return {teams:loadLibrary(JSON.stringify(teams)),presets:loadPersonalPresets(JSON.stringify(presets)),shinies:loadShinies(JSON.stringify(shinies)),nuzlocke:{...loadProgress(JSON.stringify(nuzlocke)),defeatedTrainers:trainerVictoryKeys(nuzlocke,stats)},stats:loadStats(JSON.stringify(stats)),replays:loadReplays(JSON.stringify(replays)),feats:loadFeats(JSON.stringify(feats)),preferences:{difficulty:preferences.difficulty,difficulty1:preferences.difficulty1,'battle-speed':preferences['battle-speed']}};
 }
 export function makeBackup(data,createdAt=new Date().toISOString()){
  return {format:BACKUP_FORMAT,version:1,createdAt,data:validatePayload(data)};
@@ -80,12 +82,12 @@ export function parseBackup(text){
 }
 export function backupSummary(doc){
  const d=doc.data;
- return {teams:d.teams.teams.length,presets:formats.reduce((n,f)=>n+Object.keys(d.presets[f]).length,0),shinies:Object.keys(d.shinies.unlocked).length,crests:Object.values(d.nuzlocke.badges).reduce((n,r)=>n+Object.keys(r).length,0),hall:d.nuzlocke.hall.length,replays:d.replays.replays.length,battles:Object.values(d.stats.rows).reduce((n,r)=>n+r.battles,0),run:d.nuzlocke.run?d.nuzlocke.run.region+' · '+d.nuzlocke.run.status+' · '+d.nuzlocke.run.picks.length+'/6 picks · '+d.nuzlocke.run.stage+' victories':'None'};
+ return {teams:d.teams.teams.length,presets:formats.reduce((n,f)=>n+Object.keys(d.presets[f]).length,0),shinies:Object.keys(d.shinies.unlocked).length,crests:Object.values(d.nuzlocke.badges).reduce((n,r)=>n+Object.keys(r).length,0),hall:d.nuzlocke.hall.length,replays:d.replays.replays.length,feats:d.feats.earned.length,battles:Object.values(d.stats.rows).reduce((n,r)=>n+r.battles,0),run:d.nuzlocke.run?d.nuzlocke.run.region+' · '+d.nuzlocke.run.status+' · '+d.nuzlocke.run.picks.length+'/6 picks · '+d.nuzlocke.run.stage+' victories':'None'};
 }
 // Validate before any mutation. Roll back in reverse order if storage is full or unavailable.
 export function restoreBackup(storage,doc){
  const d=parseBackup(JSON.stringify(doc)).data;
- const writes=[['mega.teams.v1',JSON.stringify(d.teams)],[PERSONAL_PRESETS_KEY,JSON.stringify(d.presets)],[SHINY_STORAGE_KEY,JSON.stringify(d.shinies)],['mega.nuzlocke.v1',JSON.stringify(d.nuzlocke)],['mega.stats.v1',JSON.stringify(d.stats)],[REPLAY_KEY,JSON.stringify(d.replays)],...Object.entries(d.preferences).map(([k,v])=>['mega.'+k,v]),['mega.team1',null]];
+ const writes=[['mega.teams.v1',JSON.stringify(d.teams)],[PERSONAL_PRESETS_KEY,JSON.stringify(d.presets)],[SHINY_STORAGE_KEY,JSON.stringify(d.shinies)],['mega.nuzlocke.v1',JSON.stringify(d.nuzlocke)],['mega.stats.v1',JSON.stringify(d.stats)],[REPLAY_KEY,JSON.stringify(d.replays)],[FEAT_KEY,JSON.stringify(d.feats)],...Object.entries(d.preferences).map(([k,v])=>['mega.'+k,v]),['mega.team1',null]];
  const previous=writes.map(([k])=>[k,storage.getItem(k)]),changed=[];
  try{
   for(let i=0;i<writes.length;i++){const [key,value]=writes[i];if(value===null)storage.removeItem(key);else storage.setItem(key,value);changed.push(i);}

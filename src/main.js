@@ -21,6 +21,7 @@ import {cloneSet,parseTeamText,replaceTeamSlot,sampleForSet,megaFormForSet,calcu
 import {openSetEditor} from './set-editor.js';
 import {estimateDamage} from './damage-calculator.js';
 import {achievements} from './achievements.js';
+import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
 import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
 import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
 import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,personalPresetForSet,playerPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
@@ -364,6 +365,8 @@ function saveEditor(asNew=false){
 function downloadText(name,text,type='text/plain'){
  const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
+let battleFeatProgress=loadFeats(localStorageSafe(FEAT_KEY));
+function recordBattleFeats(line){try{const keys=session?.feats?.event(line,active,effects.state.weather?.key||'')||[];if(!keys.length)return;const next=earnFeats(battleFeatProgress,keys);if(next===battleFeatProgress)return;battleFeatProgress=next;try{localStorage.setItem(FEAT_KEY,JSON.stringify(next));}catch{$('achievement-storage-warning').hidden=false;}refreshAchievements();}catch(e){console.error('Battle feats:',e);}}
 let replayLibrary=loadReplays(localStorageSafe(REPLAY_KEY));
 let replayStorageError=false;
 function persistReplays(){try{localStorage.setItem(REPLAY_KEY,JSON.stringify(replayLibrary));replayStorageError=false;}catch{replayStorageError=true;}}
@@ -371,7 +374,7 @@ function replaySlots(){return Object.fromEntries(Object.entries(active).map(([ke
 function recordReplayFrame(message){session?.replay?.capture(effects.state.turn,message,replaySlots());}
 function storeFinishedReplay(outcome,message){try{const replay=session?.replay?.finish(outcome,message,effects.state.turn,replaySlots());if(replay){replayLibrary=addReplay(replayLibrary,replay);persistReplays();renderReplayLibrary();}}catch(e){console.error('Replay save:',e);}}
 function currentBackup(){
- return makeBackup({teams:teamLibrary,presets:personalPresets,shinies:shinyCollection,nuzlocke:challengeProgress,stats:competitiveStats(battleStats),replays:replayLibrary,preferences:Object.fromEntries(['difficulty','difficulty1','battle-speed'].map(k=>[k,$(k).value]))});
+ return makeBackup({teams:teamLibrary,presets:personalPresets,shinies:shinyCollection,nuzlocke:challengeProgress,stats:competitiveStats(battleStats),replays:replayLibrary,feats:battleFeatProgress,preferences:Object.fromEntries(['difficulty','difficulty1','battle-speed'].map(k=>[k,$(k).value]))});
 }
 function backupBusy(){return !!session||!!testController;}
 function backupFilename(){return 'mega-arena-save-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';}
@@ -392,7 +395,7 @@ function initBackup(){
    const doc=parseBackup(await file.text());
    pending=doc;const counts=backupSummary(doc);
    summary.append(element('p','Backup created: '+new Date(doc.createdAt).toLocaleString()));
-   for(const [label,value] of [['Saved teams',counts.teams],['Personal defaults',counts.presets],['Shiny unlocks',counts.shinies],['Regional crests',counts.crests],['Hall of Fame entries',counts.hall],['Recorded Nuzlocke battles',counts.battles],['Recent replays',counts.replays],['Regional run',counts.run]]){
+   for(const [label,value] of [['Saved teams',counts.teams],['Personal defaults',counts.presets],['Shiny unlocks',counts.shinies],['Regional crests',counts.crests],['Hall of Fame entries',counts.hall],['Recorded Nuzlocke battles',counts.battles],['Recent replays',counts.replays],['Battle feats',counts.feats],['Regional run',counts.run]]){
     const row=element('div');row.className='report-row';row.append(element('span',label),element('strong',String(value)));summary.append(row);
    }
    review.hidden=false;status.textContent='Backup validated. Review the contents before restoring.';
@@ -525,6 +528,7 @@ function announceShinies(key,side){
  log(message);return message;
 }
 function event(line){
+ recordBattleFeats(line);
  for(const tracked of session?.tracked||[])tracked.metrics.event(line);
  if(session?.challenge){const next=recordFaint(challengeProgress,line);if(next!==challengeProgress){challengeProgress=next;persistChallenge();renderFaintStatus();}}
  if(partyTracker?.event(line))renderParties();
@@ -958,14 +962,14 @@ function refreshAchievements(){
  if(!achievementRows)return;
  try{
   const old=new Set(achievementRows.filter(a=>a.earned).map(a=>a.id));
-  achievementRows=achievements(challengeProgress,battleStats,shinyCollection);
+  achievementRows=achievements(challengeProgress,battleStats,shinyCollection,battleFeatProgress);
   const unlocked=achievementRows.filter(a=>a.earned&&!old.has(a.id));
   if(unlocked.length){$('achievement-notice').hidden=false;$('achievement-message').textContent='Achievement unlocked: '+unlocked.map(a=>a.name).join(', ');}
   renderAchievements();
  }catch(e){console.error('Achievements:',e);}
 }
 function initAchievements(){
- achievementRows=achievements(challengeProgress,battleStats,shinyCollection);
+ achievementRows=achievements(challengeProgress,battleStats,shinyCollection,battleFeatProgress);
  $('achievement-filter').onchange=renderAchievements;$('achievement-category').onchange=renderAchievements;
  $('achievement-dismiss').onclick=()=>{$('achievement-notice').hidden=true;};
  $('achievement-view').onclick=()=>{openTab('hall');$('achievement-panel').open=true;$('achievement-panel').scrollIntoView({block:'start'});$('achievement-notice').hidden=true;};
@@ -1046,7 +1050,7 @@ async function start(challenge=false){
   const format=doubles?'doubles':'singles',mode=challenge?'challenge':watch?'spectate':'human',difficulty=challenge?run.difficulty:$('difficulty').value;
   const tracked=challenge?[{side:'p1',sets:side1,opponentSets:side2,opponentKey:key2,opponent:label2,difficulty,selfDifficulty:''}]:[];
   for(const x of tracked){const focus=identifyMega(dex,builds,x.sets);x.metrics=createMetrics(focus,dex,x.side);x.meta={mega:focus?.id||'none',format,mode,difficulty:x.difficulty,selfDifficulty:x.selfDifficulty,opponentKey:x.opponentKey,opponent:x.opponent,size:x.sets.length};}
-  session={streams,challenge,doubles,watch,tracked,shinyTeam:side1,replay:createReplayRecorder({format,mode:challenge?'challenge':watch?'spectate':'practice',p1:label1,p2:label2}),shinies:createShinyBattle(shinyCollection,{enabled:!watch,onUnlock:persistShinies})};renderParties();if(challenge)saveChallenge(enterBattle(challengeProgress,catalog));else renderChallenge();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
+  session={streams,challenge,doubles,watch,tracked,shinyTeam:side1,feats:createBattleFeatTracker(dex,{doubles,enabled:!watch}),replay:createReplayRecorder({format,mode:challenge?'challenge':watch?'spectate':'practice',p1:label1,p2:label2}),shinies:createShinyBattle(shinyCollection,{enabled:!watch,onUnlock:persistShinies})};renderParties();if(challenge)saveChallenge(enterBattle(challengeProgress,catalog));else renderChallenge();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
   clearActions(watch?'Watching AI battle…':'Preparing battle…');setStatus('Battle in progress');$('matchup').scrollIntoView({block:'start',behavior:'instant'});
   const ai2=new ArenaAI(streams.p2,dex,battleStream,{difficulty:challenge?run.difficulty:$('difficulty').value});
   const ai1=watch?new ArenaAI(streams.p1,dex,battleStream,{difficulty:$('difficulty1').value}):null;

@@ -126,7 +126,11 @@ try{
   await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   assert.equal(await page.locator('[data-achievement="clears-1"]').getAttribute('data-earned'),'false');
-  assert.equal(await page.locator('#achievement-list .achievement-card').count(),37);
+  assert.equal(await page.locator('#achievement-list .achievement-card').count(),62);
+  await page.selectOption('#achievement-category','Battle Feats');assert.equal(await page.locator('#achievement-list .achievement-card').count(),25);
+  assert.equal(await page.locator('[data-achievement="feat-horn-to-horn"]').getAttribute('data-earned'),'false');
+  assert.equal(await page.locator('[data-achievement="feat-positive-negative"]').getAttribute('data-earned'),'false');
+  await page.selectOption('#achievement-category','all');
   await page.selectOption('#achievement-filter','earned');
   assert.equal(await page.locator('#achievement-list [data-earned="false"]').count(),0);
   assert.ok(await page.locator('[data-achievement="trainers-1"]').isVisible());
