@@ -3,6 +3,7 @@ import {id,occupiesMegaSlot,primalTarget} from './roster.js';
 import {movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMove,allySpread,setupMove,redirectMove} from './tactics.js';
 import {strategicMoveScore,hazardCost,trickRoomEdge} from './strategy.js';
 import {alivePokemon,availableSwitches,megaSuffix,requestedTargets,moveChoice,switchChoices,leadChoice} from './doubles.js';
+import {palaceTurnChoice} from './palace.js';
 const recovery=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest']);
 const setup=new Set(['bellydrum','dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
 const hazards=new Set(['stealthrock','spikes','toxicspikes','stickyweb']);
@@ -228,8 +229,8 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
 // Uses only the AI's own request and the publicly observable opposing active species,
 // HP percentage, status, typing, stat stages, and field conditions. No opponent movesets.
 export class ArenaAI extends RandomPlayerAI {
- constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null}={}){
-  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;
+ constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false}={}){
+  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;this.palace=palace;
  }
  observe(line){
   const [,kind,ident,value]=String(line).split('|');
@@ -358,6 +359,7 @@ export class ArenaAI extends RandomPlayerAI {
   this.choose(pair.map(p=>p.choice).join(', '));
  }
  receiveRequest(r){
+  if(this.palace&&r&&!r.wait&&!r.teamPreview&&!r.forceSwitch&&r.active){this.choose(palaceTurnChoice(this.arenaDex,r,this.arenaBattle.battle,this.rng));return;}
   if(r?.active?.length>1||r?.forceSwitch?.length>1||this.arenaBattle.battle?.gameType==='doubles'){this.receiveDoubles(r);return;}
   if(!r||r.wait)return;
   const party=r.side?.pokemon||[],dex=this.arenaDex,level=this.difficulty;
