@@ -372,7 +372,35 @@ try{
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Brandon');
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
-  assert.deepEqual(errors,[]);console.log('Browser regional, collection, Factory, Dome, Pike and Pyramid tests passed:',format);
+  if(format==='doubles'){
+   // A real one-survivor Pyramid match must offer only one lead and start 1v2.
+   const solo={...healed,run:{...healed.run,pyramid:{...healed.run.pyramid,hp:healed.run.team.map((_,i)=>i===0?100:0)}}};
+   await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),solo);
+   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+   assert.ok(await page.locator('#frontier-next').isEnabled());await page.locator('#frontier-next').click();await page.locator('#start').click();
+   await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
+   assert.equal(await page.locator('#double-selection .double-options button').count(),1);
+   await page.locator('#double-selection .double-options button').first().click();
+   await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your move');
+   assert.ok(await page.locator('#p1sprite').isVisible());assert.ok(await page.locator('#p1bsprite').isHidden());
+   assert.ok(await page.locator('#p2sprite').isVisible());assert.ok(await page.locator('#p2bsprite').isVisible());
+   assert.equal(await page.locator('#p1bhealth').textContent(),'Empty position');
+   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+   // Use the actual locked six-member draft; five slots are permanently fainted.
+   await page.evaluate(run=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.run={...run,permanentFainting:true,faintedSlots:[1,2,3,4,5],faints:5,status:'ready'};localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));},locked);
+   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
+   assert.match(await page.locator('#challenge-faint-status').textContent(),/1\/6 available/);assert.equal(await page.locator('#challenge-team .party-fainted').count(),5);
+   await page.locator('#challenge-next').click();await page.locator('#start').click();
+   await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
+   assert.equal(await page.locator('#double-selection .double-options button').count(),1);
+   await page.locator('#double-selection .double-options button').first().click();
+   await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your move');
+   assert.ok(await page.locator('#p1sprite').isVisible());assert.ok(await page.locator('#p1bsprite').isHidden());
+   assert.ok(await page.locator('#p2sprite').isVisible());assert.ok(await page.locator('#p2bsprite').isVisible());
+   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  }
+  assert.deepEqual(errors,[]);console.log('Browser regional, collection, Factory, Dome, Pike, Pyramid and lone-survivor Doubles tests passed:',format);
   await context.close();
  }
 }finally{await browser.close();await new Promise(r=>server.close(r));}
