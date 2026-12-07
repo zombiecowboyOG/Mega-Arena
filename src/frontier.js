@@ -13,7 +13,8 @@ export const facilities=Object.freeze([
  {id:'pike',name:'Battle Pike',description:'Choose among three mysterious doors before each ordinary battle. Hints suggest possible dangers; each room changes the upcoming encounter.'},
  {id:'pyramid',name:'Battle Pyramid',description:'Explore dark floors, collect limited healing supplies and preserve your team’s HP across battles.'},
  {id:'arena',name:'Battle Arena',description:'Win three-turn matchups judged on Mind, Skill and Body. Voluntary switching is disabled; normal knockouts reset the judging round.'},
- {id:'palace',name:'Battle Palace',description:'Pokémon choose moves and targets according to their nature and remaining HP. Choose when to fight or switch, but not the individual moves.'}
+ {id:'palace',name:'Battle Palace',description:'Pokémon choose moves and targets according to their nature and remaining HP. Choose when to fight or switch, but not the individual moves.'},
+ {id:'arcade',name:'Battle Arcade',description:'Spin a roulette before every encounter to reveal a beneficial, harmful or neutral battle modifier.'}
 ]);
 export const frontierFormats=['singles','doubles'];
 export const frontierSize=f=>f==='doubles'?4:3;
@@ -37,7 +38,9 @@ export const frontierBrains=Object.freeze([
  {key:'frontier-greta',name:'Greta',role:'Arena Tycoon',facility:'arena',rank:'silver',battle:SILVER_WINS,ace:'Heracross',preferredMega:'heracrossmega',party:['Umbreon','Shedinja','Heracross'],doublesExtra:'Breloom'},
  {key:'frontier-greta',name:'Greta',role:'Arena Tycoon',facility:'arena',rank:'gold',battle:GOLD_WINS,ace:'Heracross',preferredMega:'heracrossmega',party:['Umbreon','Gengar','Heracross'],doublesExtra:'Breloom'},
  {key:'frontier-spenser',name:'Spenser',role:'Palace Maven',facility:'palace',rank:'silver',battle:SILVER_WINS,ace:'Suicune',preferredMega:'suicunemega',pendingMega:true,party:['Crobat','Lapras','Suicune'],doublesExtra:'Slaking'},
- {key:'frontier-spenser',name:'Spenser',role:'Palace Maven',facility:'palace',rank:'gold',battle:GOLD_WINS,ace:'Suicune',preferredMega:'suicunemega',pendingMega:true,party:['Arcanine','Sceptile','Suicune'],doublesExtra:'Slaking'}
+ {key:'frontier-spenser',name:'Spenser',role:'Palace Maven',facility:'palace',rank:'gold',battle:GOLD_WINS,ace:'Suicune',preferredMega:'suicunemega',pendingMega:true,party:['Arcanine','Sceptile','Suicune'],doublesExtra:'Slaking'},
+ {key:'frontier-dahlia',name:'Dahlia',role:'Arcade Star',facility:'arcade',rank:'silver',battle:SILVER_WINS,ace:'Ludicolo',preferredMega:'ludicolomega',pendingMega:true,party:['Dusknoir','Medicham','Ludicolo'],doublesExtra:'Togekiss'},
+ {key:'frontier-dahlia',name:'Dahlia',role:'Arcade Star',facility:'arcade',rank:'gold',battle:GOLD_WINS,ace:'Ludicolo',preferredMega:'ludicolomega',pendingMega:true,party:['Zapdos','Blaziken','Ludicolo'],doublesExtra:'Togekiss'}
 ]);
 export function frontierBrain(run){
  const brain=frontierBrains.find(b=>b.facility===run?.facility&&b.battle===run.wins+1);
@@ -49,6 +52,56 @@ function domeRng(seed){
  let n=seed>>>0;
  return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};
 }
+// The roulette is committed once per encounter, including Symbol battles.
+export const arcadeEvents=Object.freeze([
+ {id:'clear',name:'No effect',description:'Battle starts normally.'},
+ {id:'playerhp',name:'Player HP reduced',description:'Your team starts at 80% HP.',side:'p1',hp:80},
+ {id:'foehp',name:'Opponent HP reduced',description:'The opponent starts at 80% HP.',side:'p2',hp:80},
+ {id:'playerspikes',name:'Player Spikes',description:'One layer of Spikes on your field.',side:'p1',hazard:'spikes'},
+ {id:'foespikes',name:'Opponent Spikes',description:'One layer of Spikes on the opponent’s field.',side:'p2',hazard:'spikes'},
+ {id:'playerrocks',name:'Player Stealth Rock',description:'Stealth Rock on your field.',side:'p1',hazard:'stealthrock'},
+ {id:'foerocks',name:'Opponent Stealth Rock',description:'Stealth Rock on the opponent’s field.',side:'p2',hazard:'stealthrock'},
+ {id:'rain',name:'Rain',description:'Rain starts the battle for five turns.',weather:'raindance',label:'RainDance'},
+ {id:'sun',name:'Harsh sunlight',description:'Sun starts the battle for five turns.',weather:'sunnyday',label:'SunnyDay'},
+ {id:'sand',name:'Sandstorm',description:'Sandstorm starts the battle for five turns.',weather:'sandstorm',label:'Sandstorm'},
+ {id:'snow',name:'Snow',description:'Snow starts the battle for five turns.',weather:'snowscape',label:'Snowscape'},
+ {id:'trickroom',name:'Trick Room',description:'Trick Room starts the battle for five turns.',field:'trickroom',label:'move: Trick Room'}
+]);
+export function arcadeEvent(run){
+ if(run?.facility!=='arcade')return null;
+ return arcadeEvents.find(e=>e.id===run.arcadeEvent)||null;
+}
+export function spinArcade(p){
+ const r=p.run;if(r?.facility!=='arcade'||r.status!=='roulette'||r.arcadeEvent!==undefined)throw Error('No unspun Arcade roulette.');
+ const rng=domeRng((r.arcadeSeed^Math.imul(r.wins+1,0x9e3779b9))>>>0);
+ const selected=arcadeEvents[Math.floor(rng()*arcadeEvents.length)];
+ return {...p,run:{...r,status:'ready',arcadeEvent:selected.id}};
+}
+export function applyArcadeEvent(battle,run){
+ const event=arcadeEvent(run);if(!event)return false;
+ const target=event.side?battle[event.side]:null;
+ if(event.hp)for(const mon of target.pokemon)mon.hp=Math.max(1,Math.floor(mon.maxhp*event.hp/100));
+ if(event.hazard){
+  const source=battle[event.side==='p1'?'p2':'p1'].pokemon[0];
+  target.sideConditions[event.hazard]=battle.initEffectState({id:event.hazard,target,source,sourceSlot:source.getSlot(),layers:1});
+  battle.add('-sidestart',target,event.hazard==='spikes'?'Spikes':'move: Stealth Rock');
+ }
+ // Seed field state before the initial switch, like Pike hazards, so
+ // entry abilities and later weather changes use ordinary engine mechanics.
+ const source=battle.p1.pokemon[0];
+ if(event.weather){
+  battle.field.weather=event.weather;
+  battle.field.weatherState=battle.initEffectState({id:event.weather,source,sourceSlot:source.getSlot(),duration:5});
+  battle.add('-weather',event.label);
+ }
+ if(event.field){
+  battle.field.pseudoWeather[event.field]=battle.initEffectState({id:event.field,source,sourceSlot:source.getSlot(),duration:5});
+  battle.add('-fieldstart',event.label);
+ }
+ battle.add('message','Arcade roulette: '+event.name+' — '+event.description);
+ return true;
+}
+
 // Door results are generated from the saved seed and stage. Only one door
 // can be opened per stage, and a technical retry cannot reroll the room.
 const pikeRooms=[
@@ -163,7 +216,7 @@ export function frontierOpponentName(run){
 }
 export function frontierOpponentTeam(Dex,dex,catalog,run,rng=Math.random){
  const brain=frontierBrain(run);
- if(!brain)return randomTeam(catalog,frontierSize(run.format),run.facility==='dome'?domeRng((run.domeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='pike'?domeRng((run.pikeSeed^Math.imul(run.wins+1,0x85ebca6b)^Math.imul((run.pikeDoor??0)+1,0x9e3779b9))>>>0):run.facility==='pyramid'?domeRng((run.pyramidSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):rng,null,{rarityWeighted:true});
+ if(!brain)return randomTeam(catalog,frontierSize(run.format),run.facility==='dome'?domeRng((run.domeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='pike'?domeRng((run.pikeSeed^Math.imul(run.wins+1,0x85ebca6b)^Math.imul((run.pikeDoor??0)+1,0x9e3779b9))>>>0):run.facility==='pyramid'?domeRng((run.pyramidSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):run.facility==='arcade'?domeRng((run.arcadeSeed^Math.imul(run.wins+1,0x85ebca6b))>>>0):rng,null,{rarityWeighted:true});
  const missing=trainerAceMega(brain,catalog)==='none';
  if(missing&&!brain.pendingMega)throw Error(brain.name+"'s assigned Mega is unavailable.");
  // Only a specifically reserved, unreleased Brain ace may use zero Mega slots.
@@ -181,7 +234,7 @@ const validSet=s=>obj(s)&&str(s.species)&&Array.isArray(s.moves)&&s.moves.length
 const validTeam=(team,format)=>Array.isArray(team)&&team.length===frontierSize(format)&&team.every(validSet)&&new Set(team.map(s=>id(s.species))).size===team.length;
 export const freshFrontier=()=>({version:1,run:null,records:{}});
 const recordKeys=facilities.flatMap(f=>frontierFormats.map(format=>frontierRecordKey(f.id,format)));
-export const frontierActive=p=>['choose','ready','exchange','room','explore','battle'].includes(p?.run?.status);
+export const frontierActive=p=>['choose','ready','exchange','room','explore','roulette','battle'].includes(p?.run?.status);
 export function validFrontier(p,{allowBattle=false}={}){
  if(!obj(p)||p.version!==1||!obj(p.records)||!Object.entries(p.records).every(([k,r])=>{
   if(!recordKeys.includes(k)||!obj(r)||!int(r.best,0,frontierThresholds(k.split(':')[0]).gold))return false;
@@ -193,8 +246,15 @@ export function validFrontier(p,{allowBattle=false}={}){
   return true;
  }))return false;
  if(p.run===null)return true;
- const r=p.run;if(!obj(r)||!str(r.id)||!frontierFacility(r.facility)||!frontierFormats.includes(r.format)||!int(r.wins,0,frontierThresholds(r.facility).gold)||!['choose','ready','exchange','room','explore','failed','complete',...(allowBattle?['battle']:[])].includes(r.status)||!Array.isArray(r.offers)||!(r.mega===null||safeId(r.mega)))return false;
+ const r=p.run;if(!obj(r)||!str(r.id)||!frontierFacility(r.facility)||!frontierFormats.includes(r.format)||!int(r.wins,0,frontierThresholds(r.facility).gold)||!['choose','ready','exchange','room','explore','roulette','failed','complete',...(allowBattle?['battle']:[])].includes(r.status)||!Array.isArray(r.offers)||!(r.mega===null||safeId(r.mega)))return false;
  if(r.facility==='dome'?!int(r.domeSeed,0,0xffffffff):r.domeSeed!==undefined)return false;
+ if(r.facility==='arcade'){
+  if(!int(r.arcadeSeed,0,0xffffffff)||r.arcadeEvent!==undefined&&!arcadeEvent(r))return false;
+  if(r.status==='roulette'&&r.arcadeEvent!==undefined)return false;
+  if(['ready','battle'].includes(r.status)&&!arcadeEvent(r))return false;
+  if(r.status==='complete'&&r.arcadeEvent!==undefined)return false;
+  if(!['roulette','ready','battle','failed','complete'].includes(r.status))return false;
+ }else if(r.arcadeSeed!==undefined||r.arcadeEvent!==undefined||r.status==='roulette')return false;
  if(r.facility==='pike'){
   if(!int(r.pikeSeed,0,0xffffffff)||r.pikeDoor!==undefined&&!int(r.pikeDoor,0,2))return false;
   if(r.status==='room'&&(frontierBrain(r)||r.pikeDoor!==undefined))return false;
@@ -235,7 +295,7 @@ export function beginFrontier(p,dex,catalog,{facility,format,team=null,rng=Math.
  const base={id:runID(),facility,format,wins:0,mega:null,reason:'',offers:[],team:null};
  if(facility!=='factory'){
   const locked=normalizeTeam(dex,team,format);
-  return {...p,run:{...base,status:facility==='pike'?'room':facility==='pyramid'?'explore':'ready',team:locked,mega:megaID(dex,catalog,locked),...(facility==='pyramid'?{pyramid:{position:0,visited:[0],hp:locked.map(()=>100),supplies:2,notice:'Entered the Pyramid.'}}:{}),...(['dome','pike','pyramid'].includes(facility)?{[facility+'Seed']:Math.floor(Math.max(0,Math.min(1-Number.EPSILON,rng()))*4294967296)}:{})}};
+  return {...p,run:{...base,status:facility==='pike'?'room':facility==='pyramid'?'explore':facility==='arcade'?'roulette':'ready',team:locked,mega:megaID(dex,catalog,locked),...(facility==='pyramid'?{pyramid:{position:0,visited:[0],hp:locked.map(()=>100),supplies:2,notice:'Entered the Pyramid.'}}:{}),...(['dome','pike','pyramid','arcade'].includes(facility)?{[facility+'Seed']:Math.floor(Math.max(0,Math.min(1-Number.EPSILON,rng()))*4294967296)}:{})}};
  }
  const offers=Array.from({length:3},()=>normalizeTeam(dex,randomTeam(catalog,frontierSize(format),rng,null,{rarityWeighted:true}),format));
  return {...p,run:{...base,status:'choose',offers}};
@@ -289,10 +349,10 @@ export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=
  if(wins===gold&&!next.gold)next.gold=snapshot();
  // Snapshot the team that actually earned the Symbol before any exchange.
  const exchange=r.facility==='factory'&&wins<GOLD_WINS&&validTeam(opponent,r.format)?{opponent:clone(opponent)}:null;
- const {pikeDoor,...rest}=r;
+ const {pikeDoor,arcadeEvent:discardedArcadeEvent,...rest}=r;
  const expedition=r.facility==='pyramid',hp=expedition&&Array.isArray(pyramidHP)&&pyramidHP.length===r.team.length&&pyramidHP.every(h=>int(h,0,100))?pyramidHP:r.pyramid?.hp;
  const pyramid=expedition?{...r.pyramid,hp:[...hp],...(wins===gold?{notice:'Reached the top of the Pyramid.'}:{position:0,visited:[0],notice:'Ascended to the next floor. HP carries over.'})}:null;
- return {...p,records:{...p.records,[key]:next},run:{...rest,wins,status:wins===gold?'complete':exchange?'exchange':expedition?'explore':r.facility==='pike'&&!frontierBrain({...r,wins})?'room':'ready',reason:'',...(exchange?{exchange}:{}),...(pyramid?{pyramid}:{})}};
+ return {...p,records:{...p.records,[key]:next},run:{...rest,wins,status:wins===gold?'complete':exchange?'exchange':expedition?'explore':r.facility==='arcade'?'roulette':r.facility==='pike'&&!frontierBrain({...r,wins})?'room':'ready',reason:'',...(exchange?{exchange}:{}),...(pyramid?{pyramid}:{})}};
 }
 export function abandonFrontier(p){
  if(!frontierActive(p)||p.run.status==='battle')throw Error('No idle Frontier streak to abandon.');
