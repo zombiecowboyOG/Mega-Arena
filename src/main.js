@@ -845,18 +845,18 @@ function renderDamageCalculator(){
  const nature=$('damage-calc-nature').value;
  const assumedStats=calculatedStats(dex,d.form,{level:d.level,evs:{hp:ev('damage-calc-hp'),def:ev('damage-calc-def'),spd:ev('damage-calc-spd')},nature});
  const abilitySel=$('damage-calc-ability');
- const revealed=d.member?.ability;
+ const revealed=d.member?.publicAbility;
  const knownAbilities=[...new Set(Object.values(d.form.abilities||{}))];
  const assumptionKey=d.mon.ident+'|'+d.form.id+'|'+String(revealed);
  if(abilitySel.dataset.target!==assumptionKey){abilitySel.dataset.target=assumptionKey;abilitySel.replaceChildren();const options=revealed?[[revealed,dex.abilities.get(revealed).name||revealed]]:[['','Unknown — no ability modifier'],...knownAbilities.map(v=>[v,v+' (assumed)'])];calcSelect(abilitySel,options);}
  abilitySel.disabled=!!revealed;
- const def={...d,stats:assumedStats,ability:abilitySel.value,item:d.member?.item||''};
+ const def={...d,stats:assumedStats,ability:abilitySel.value,item:d.member?.publicItem||''};
  const attacker={...a,stats:{...ownStats,hp:a.member.maxHP},ability:a.member.ability||original.ability,item:a.member.item??original.item};
  const ctx={weather:effects.state.weather?.key||'',terrain:Object.keys(effects.state.fields).find(k=>k.endsWith('terrain'))||'',gravity:!!effects.state.fields.gravity,screens:effects.state.sides.p2,doubles:session.doubles,spread:session.doubles&&attackers.length+defenders.length>2};
  const mega=megaSuffix(req)?megaFormForSet(dex,catalog,{...original,item:attacker.item,moves:a.member.moves||original.moves}):null;
  const variants=[{label:displaySpecies(a.form.name),mon:attacker}];
  if(mega?.exists&&mega.id!==a.form.id)variants.push({label:displaySpecies(mega.name)+' (if evolved)',mon:{...attacker,types:mega.types,ability:mega.abilities[0],stats:calculatedStats(dex,mega,{...original,level:a.level}),item:attacker.item}});
- const note=element('p','Opponent: level '+d.level+', 31 IVs, '+nature+' nature, '+ev('damage-calc-hp')+' HP / '+ev('damage-calc-def')+' Def / '+ev('damage-calc-spd')+' SpD EVs. '+(d.member?.item===null?'Unknown item ignored.':d.member?.item?'Revealed item: '+dex.items.get(d.member.item).name+'.':'No known held item.'));
+ const note=element('p','Opponent: level '+d.level+', 31 IVs, '+nature+' nature, '+ev('damage-calc-hp')+' HP / '+ev('damage-calc-def')+' Def / '+ev('damage-calc-spd')+' SpD EVs. '+(d.member?.publicItem==null?'Unknown item ignored.':d.member?.publicItem?'Revealed item: '+dex.items.get(d.member.publicItem).name+'.':'No known held item.'));
  note.className='damage-calc-note';results.append(note);
  for(const variant of variants){
   results.append(element('h3',variant.label));

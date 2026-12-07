@@ -101,6 +101,7 @@ try{
   await page.locator('#damage-calc-controls').waitFor({state:'visible'});
   assert.ok(await page.locator('#damage-calc-attacker option').count()>0);
   assert.ok(await page.locator('#damage-calc-target option').count()>0);
+  assert.ok(await page.locator('#damage-calc-results h3').count()>0,await page.locator('#damage-calc-results').textContent());
   await page.locator('#damage-calculator > summary').click();
   await page.locator('#stop').click();assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
   await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#stats-mode').count(),0);

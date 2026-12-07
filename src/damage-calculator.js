@@ -21,7 +21,7 @@ export function estimateDamage(dex,attacker,defender,moveName,ctx={}){
  const m=dex.moves.get(moveName),a=attacker,d=defender;
  if(!m?.exists||m.category==='Status')return unavailable('No direct damage.');
  const aa=id(a.ability),da=id(d.ability),ai=id(a.item),di=id(d.item),mid=m.id;
- if(!a.stats||!d.stats||!Number.isFinite(d.stats.hp)||!d.hpFraction||!a.types?.length||!d.types?.length)return unavailable('Stats or target HP unavailable.');
+ if(!a.stats||!d.stats||!['atk','spa'].every(k=>Number.isFinite(a.stats[k])&&a.stats[k]>0)||!['def','spd','hp'].every(k=>Number.isFinite(d.stats[k])&&d.stats[k]>0)||!Number.isFinite(a.level)||!d.hpFraction||!a.types?.length||!d.types?.length)return unavailable('Stats or target HP unavailable.');
  if(m.ohko||m.damageCallback||m.basePowerCallback||m.onBasePower||m.onModifyMove||unsupportedMoves.includes(mid))return unavailable('Variable power or special move mechanics are not supported.');
  if((m.multihit&&typeof m.multihit!=='number')||m.multiaccuracy)return unavailable('Variable hit count or separate accuracy checks are not supported.');
  if([aa,da].some(x=>unsupportedAbilities.includes(x)&&!supported.has(x)))return unavailable('This ability has a conditional damage interaction not modeled.');

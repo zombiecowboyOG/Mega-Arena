@@ -2,7 +2,7 @@ import {parseCondition,speciesOf,megaEventTarget} from './protocol.js';
 const nick=ident=>String(ident||'').replace(/^p[12][a-z]?: /,'');
 const sideOf=ident=>String(ident||'').slice(0,2);
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const slot=()=>({species:null,ident:null,hp:null,max:null,status:'',active:false,revealed:false,item:null,ability:null,baseAbility:null,stats:null,level:null,maxHP:null,moves:null});
+const slot=()=>({species:null,ident:null,hp:null,max:null,status:'',active:false,revealed:false,item:null,ability:null,publicItem:null,publicAbility:null,baseAbility:null,stats:null,level:null,maxHP:null,moves:null});
 export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
  const state={p1:team1.map(s=>spectator?slot():({...slot(),species:s.species,ident:'p1: '+(s.name||s.species),hp:100,max:100,revealed:true,item:s.item??'',ability:s.ability??null,baseAbility:s.ability??null,moves:Array.isArray(s.moves)?[...s.moves]:null})),p2:team2.map(()=>slot())};
  const active={};const pos=ident=>/^p[12][ab]: /.test(ident||'')?String(ident).slice(0,3):null;
@@ -49,7 +49,7 @@ export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
    if(kind==='replace'&&x){Object.assign(x,{species,ident:a,revealed:true,level:Number(String(b).match(/(?:^|,\s*)L(\d+)(?:,|$)/)?.[1]||100)},parseCondition(c));return true;}
    const next=resolve(side,a,species);
    if(!next)return false;
-   if(x&&x!==next){x.active=false;if(side==='p1'&&!spectator)x.ability=x.baseAbility;else{x.ability=null;}}
+   if(x&&x!==next){x.active=false;if(side==='p1'&&!spectator)x.ability=x.baseAbility;else{x.publicAbility=null;}}
    Object.assign(next,{species,ident:a,revealed:true,active:true,level:Number(String(b).match(/(?:^|,\s*)L(\d+)(?:,|$)/)?.[1]||100)},parseCondition(c));active[position]=next;return true;
   }
   if(kind==='swap'&&position&&/^[01]$/.test(b)&&x){const target=side+(b==='1'?'b':'a');if(target!==position){[active[position],active[target]]=[active[target],active[position]];for(const key of [position,target])if(active[key])active[key].ident=key+': '+nick(active[key].ident);return true;}}
@@ -59,16 +59,16 @@ export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
   if(kind==='faint'){x.hp=0;x.status='fnt';x.active=false;return true;}
   if(kind==='-status'||kind==='-curestatus'){x.status=kind==='-status'?b:'';return true;}
   const own=side==='p1'&&!spectator;
-  if(kind==='-item'){x.item=b.replace(/^item:\s*/i,'');return true;}
-  if(kind==='-enditem'){x.item='';return true;}
-  if(kind==='-ability'){x.ability=b.replace(/^ability:\s*/i,'');return true;}
+  if(kind==='-item'){x.publicItem=b.replace(/^item:\s*/i,'');if(own)x.item=x.publicItem;return true;}
+  if(kind==='-enditem'){x.publicItem='';if(own)x.item='';return true;}
+  if(kind==='-ability'){x.publicAbility=b.replace(/^ability:\s*/i,'');if(own)x.ability=x.publicAbility;return true;}
   function setForm(species){
    if(own&&norm(x.species)!==norm(species))x.stats=null;
    x.species=species;
    // Mega Evolution changes the permanent ability; subsequent requests confirm it.
    if(/-mega(?:-[xyz])?$/i.test(species)){
     const ability=dex.species?.get(species)?.abilities?.[0];
-    if(ability)x.baseAbility=x.ability=ability;
+    if(ability){if(own)x.baseAbility=x.ability=ability;else x.publicAbility=ability;}
    }
   }
   if(kind==='detailschange'||kind==='-formechange'){if(x.status==='fnt'&&!position)return false;setForm(speciesOf(b));return true;}
