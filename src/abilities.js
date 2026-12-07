@@ -21,13 +21,15 @@ export function makeCustomAbilities(Dex){
  return {
  petrifiedwood:{
   name:'Petrified Wood',num:-114,gen:9,
-  desc:'Halves damage received from Fire- and Water-type moves.',
-  shortDesc:'Takes half damage from Fire and Water moves.',
+  desc:'Halves damage received from Fire- and Water-type moves. Reduces damage received from super-effective moves by 25%.',
+  shortDesc:'Halves Fire and Water damage; takes 25% less super-effective damage.',
   flags:{breakable:1},
   onSourceModifyDamage(damage,source,target,move){
-   if(move.category!=='Status'&&['Fire','Water'].includes(move.type)){
+   if(move.category==='Status')return;
+   const elemental=['Fire','Water'].includes(move.type),superEffective=target.getMoveHitData(move).typeMod>0;
+   if(elemental||superEffective){
     this.add('-activate',target,'ability: Petrified Wood');
-    return this.chainModify(0.5);
+    return this.chainModify((elemental?0.5:1)*(superEffective?0.75:1));
    }
   },
  },

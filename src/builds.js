@@ -46,6 +46,7 @@ rows.push(['Xatu-Mega','Magic Bounce','','Timid','special','Psychic|Heat Wave|U-
 rows.push(['Bellossom-Mega','Chlorophyll','','Timid','special','Quiver Dance|Giga Drain|Moonblast|Strength Sap']);
 rows.push(['Azumarill-Mega','Huge Power','','Adamant','bulkyPhysical','Liquidation|Play Rough|Aqua Jet|Knock Off']);
 rows.push(['Sudowoodo-Mega','Sturdy','','Adamant','bulkyPhysical','Stone Edge|Horn Leech|Earthquake|Sucker Punch']);
+rows.push(['Politoed-Mega','Drizzle','','Modest','bulkySpecial','Scald|Ice Beam|Encore|Toxic']);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

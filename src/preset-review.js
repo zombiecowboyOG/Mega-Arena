@@ -61,6 +61,13 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='politoedmega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Muddy Water','Icy Wind','Helping Hand','Protect']:['Scald','Ice Beam','Encore','Toxic'];
+  if(!install(moves,{nature:'Modest',evs:{hp:252,spa:252,def:4}},'Mega Politoed Drizzle bulky special attacker / rain support'))throw Error('Invalid Mega Politoed '+format+' preset');
+  s.ability='Drizzle';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'bulkySpecial',review:changes};
+ }
  if(p.id==='sudowoodomega'){
   const doubles=format==='doubles';
   const moves=doubles?['Rock Slide','Horn Leech','High Horsepower','Protect']:['Stone Edge','Horn Leech','Earthquake','Sucker Punch'];
