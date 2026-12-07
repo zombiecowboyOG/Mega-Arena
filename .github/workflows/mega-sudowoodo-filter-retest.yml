@@ -1,0 +1,52 @@
+name: Mega Sudowoodo Filter-style Petrified Wood retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mega-sudowoodo-filter-retest.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [singles-control, singles-filter, doubles-control, doubles-filter]
+    runs-on: ubuntu-latest
+    env:
+      SUDOWOODO_FILTER_RETEST: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/sudowoodo-filter-retest.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sudowoodo-filter-retest-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sudowoodo-filter-retest-*
+          merge-multiple: true
+          path: reports/sudowoodo-filter-retests
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/sudowoodo-filter-retests
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save paired Mega Sudowoodo Filter-style Petrified Wood results'
+            git push origin main
+          fi
