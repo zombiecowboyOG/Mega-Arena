@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {Dex,Battle} from '@pkmn/sim';import {makeMod,id,occupiesMegaSlot} from './roster.js';import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
+import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),owned=ownedCatalog(freshCollection(),catalog);
 const tower=()=>beginFrontier(freshFrontier(),dex,catalog,{facility:'tower',format:'singles',team:randomTeam(owned,3,()=>.4)});
 test('Tower fixes size, team and level; Factory offers three legal distinct-party rentals',()=>{
@@ -31,9 +31,9 @@ test('Frontier Brains have exclusive released Mega aces and valid fixed teams in
  const regionalAces=new Set(trainers.map(t=>id(t.ace)));
  const regionalMegas=new Set(trainers.map(t=>trainerAceMega(t,catalog).split(':').at(-1)));
  const uniqueBrains=[...new Map(frontierBrains.map(b=>[b.key,b])).values()];
- assert.equal(uniqueBrains.length,6);
- assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,6);
- assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,6);
+ assert.equal(uniqueBrains.length,7);
+ assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,7);
+ assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,7);
  for(const brain of frontierBrains)assert.equal(brain.preferredMega,uniqueBrains.find(b=>b.key===brain.key).preferredMega);
  const doubles=doublesCatalog(Dex,dex,catalog);
  for(const brain of frontierBrains){
@@ -171,4 +171,42 @@ test('Pike hazards initialize actual simulator side conditions before lead selec
   }
   assert.equal(seen.size,4,'all four hazard room types exercised');
  }
+});
+
+test('Pyramid exploration, caches and traps are saved; every floor requires a guardian victory',()=>{
+ for(const format of ['singles','doubles']){
+  const builds=format==='doubles'?doublesCatalog(Dex,dex,catalog):catalog,team=randomTeam(builds,format==='singles'?3:4,()=>.4);
+  let p=beginFrontier(freshFrontier(),dex,builds,{facility:'pyramid',format,team,rng:()=>.47});
+  assert.equal(p.run.status,'explore');assert.equal(p.run.pyramid.supplies,2);
+  assert.throws(()=>movePyramid(p,8),/adjacent/);assert.throws(()=>enterFrontier(p),/No Frontier battle/);
+  for(let i=0;i<14;i++){
+   assert.equal(p.run.status,'explore');assert.equal(p.run.pyramid.position,0);
+   assert.deepEqual(pyramidFloor(loadFrontier(JSON.stringify(p)).run),pyramidFloor(p.run));
+   for(const tile of [1,2,5,8]){assert.ok(pyramidNeighbors(p.run).includes(tile));p=movePyramid(p,tile);assert.ok(validFrontier(p));}
+   assert.equal(p.run.status,'ready');assert.throws(()=>movePyramid(p,7),/adjacent/);
+   assert.equal(frontierBrain(p.run)?.name,i===6||i===13?'Brandon':undefined);
+   if(p.run.pyramid.supplies&&p.run.pyramid.hp[0]<100){const q=p.run.pyramid;p=usePyramidSupply(p,0);assert.equal(p.run.pyramid.supplies,q.supplies-1);assert.equal(p.run.pyramid.hp[0],Math.min(100,q.hp[0]+50));}
+   const opponent=frontierOpponentTeam(Dex,dex,builds,p.run);requireValidTeam(Dex,dex,opponent);
+   assert.deepEqual(frontierOpponentTeam(Dex,dex,builds,p.run,()=>.99),opponent);
+   const battle=enterFrontier(p),retry=finishFrontier(battle,'error');
+   assert.deepEqual(retry.run.pyramid,p.run.pyramid);assert.deepEqual(loadFrontier(JSON.stringify(p)),p);
+   const hp=team.map((_,j)=>j===0?1:60);p=finishFrontier(battle,'win',undefined,null,hp);
+   assert.deepEqual(p.run.pyramid.hp,hp);assert.ok(validFrontier(p));assert.equal(frontierRewardSources(p).length,i<6?0:i<13?1:2);
+  }
+  assert.equal(p.run.status,'complete');
+ }
+});
+test('Pyramid visited tiles cannot repeatedly drain HP or award supplies; real battle starts at carried HP',()=>{
+ const team=randomTeam(catalog,3,()=>.4);let p=beginFrontier(freshFrontier(),dex,catalog,{facility:'pyramid',format:'singles',team,rng:()=>.47});
+ const tiles=pyramidFloor(p.run);assert.equal(tiles.filter(t=>t==='cache').length,1);assert.equal(tiles.filter(t=>t==='trap').length,3);
+ p=movePyramid(p,1);const first=p.run.pyramid;p=movePyramid(p,0);p=movePyramid(p,1);
+ assert.deepEqual(p.run.pyramid.hp,first.hp);assert.equal(p.run.pyramid.supplies,first.supplies);
+ p={...p,run:{...p.run,pyramid:{...p.run.pyramid,hp:[1,50,90]}}};
+ const battle=new Battle({formatid:'gen9megaarena',send:()=>{}},dex);let party;
+ battle.megaArenaPyramidSetup=b=>{party=applyPyramidHealth(b,p.run);};
+ battle.setPlayer('p1',{name:'Player',team:JSON.parse(JSON.stringify(team))});
+ battle.setPlayer('p2',{name:'Opponent',team:randomTeam(catalog,3,()=>.7)});
+ assert.equal(battle.requestState,'teampreview');assert.deepEqual(party.map(m=>m.hp),party.map((m,i)=>Math.max(1,Math.floor(m.maxhp*[1,50,90][i]/100))));
+ battle.choose('p1','team 123');battle.choose('p2','team 123');assert.equal(battle.turn,1);
+ party[0].hp=0;assert.equal(pyramidHealthSnapshot(party)[0],1);battle.destroy();
 });
