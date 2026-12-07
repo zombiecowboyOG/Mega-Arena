@@ -323,7 +323,8 @@ try{
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1'))),opened);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
-  await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+  try{await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));}
+  catch(e){throw Error('Pike hazard setup failed: '+await page.locator('#status').textContent()+' | '+await page.locator('#log').textContent()+' | '+errors.join(' | '),{cause:e});}
   const hazardName={spikes:'Spikes',stealthrock:'Stealth Rock',toxicspikes:'Toxic Spikes'}[hazard.hazard];
   assert.ok((await page.locator('#effects-'+hazard.side).textContent()).includes(hazardName));
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
