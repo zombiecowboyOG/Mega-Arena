@@ -61,10 +61,17 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='azumarillmega'){
+  const doubles=format==='doubles';
+  const moves=doubles?['Liquidation','Play Rough','Aqua Jet','Protect']:['Liquidation','Play Rough','Aqua Jet','Belly Drum'];
+  if(!install(moves,{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Mega Azumarill Huge Power bulky physical attacker'))throw Error('Invalid Mega Azumarill '+format+' preset');
+  s.ability='Huge Power';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'bulkyPhysical',review:changes};
+ }
  if(p.id==='bellossommega'){
   const doubles=format==='doubles';
-  const moves=doubles?['Quiver Dance','Giga Drain','Dazzling Gleam','Protect']:['Quiver Dance','Giga Drain','Moonblast','Strength Sap'];
-  if(!install(moves,{nature:doubles?'Modest':'Timid',evs:doubles?{hp:252,spa:252,def:4}:{spa:252,spe:252,def:4}},'Mega Bellossom Dancer setup sweeper'))throw Error('Invalid Mega Bellossom '+format+' preset');
+  const moves=doubles?['Pollen Puff','Giga Drain','Dazzling Gleam','Protect']:['Quiver Dance','Giga Drain','Moonblast','Strength Sap'];
+  if(!install(moves,{nature:doubles?'Modest':'Timid',evs:doubles?{hp:252,spa:252,def:4}:{spa:252,spe:252,def:4}},'Mega Bellossom Dancer sweeper / Pollen Puff support'))throw Error('Invalid Mega Bellossom '+format+' preset');
   s.ability='Chlorophyll';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'special',review:changes};
  }

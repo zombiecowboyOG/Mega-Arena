@@ -60,6 +60,11 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
  const team=[mega],pool=regulars(dex,catalog);
  if(format==='doubles'&&megaId==='butterfreemega'&&size>=2){const p=pool.find(p=>p.id==='amoonguss');if(p)team.push({...p,set:{...p.set,ability:'Regenerator',item:'Rocky Helmet',nature:'Calm',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100}});}
+ // Approved Bellossom Dancer partnership; keep other Volcarona presets unchanged.
+ if(format==='doubles'&&megaId==='bellossommega'&&size>=2){
+  const p=pool.find(p=>p.id==='volcarona');
+  if(p)team.push({...p,role:'special',set:{species:'Volcarona',ability:'Flame Body',item:'Heavy-Duty Boots',nature:'Timid',evs:{spa:252,spe:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Quiver Dance','Fiery Dance','Rage Powder','Protect'],level:100}});
+ }
  // Approved Steelix Sand Force partnership.
  if(format==='doubles'&&megaId==='steelixmega'&&size>=2){
   const p=pool.find(p=>p.id==='tyranitar');
