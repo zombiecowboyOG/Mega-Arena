@@ -91,7 +91,8 @@ try{
   await page.selectOption('#battle-mode','human');await page.selectOption('#battle-format',format);await page.selectOption('#side1-source','random');await page.selectOption('#side2-source','random');
   await page.locator('#start').click();await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
   await page.locator('#stop').click();assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
-  await page.locator('[data-tab="stats"]').click();assert.deepEqual(await page.locator('#stats-mode option').evaluateAll(els=>els.map(e=>e.value)),['challenge','playtest','all']);
+  await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#stats-mode').count(),0);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
   assert.deepEqual(errors,[]);console.log('Browser Nuzlocke draft, reload, lock and trainer preview passed:',format);
   await context.close();
  }

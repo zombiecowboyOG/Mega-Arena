@@ -129,17 +129,16 @@ function initPlaytest(){
   const format=$('test-format').value,builds=format==='doubles'?doubleBuilds():catalog;
   const focus=builds.find(p=>p.id===mega.value);if(!focus)return;
   const opponent=getTrainer(foe.value),count=Number($('test-count').value),size=opponent?6:Number($('test-size').value),difficulty=$('test-difficulty').value;
-  const controller=new AbortController();testController=controller;testReport=null;let recorded=0;
-  const meta={mega:focus.id,format,mode:'playtest',difficulty,selfDifficulty:difficulty,opponentKey:opponent?.key||'random',opponent:opponent?.name||'Random',size};
+  const controller=new AbortController();testController=controller;testReport=null;
   $('run-test').disabled=true;$('cancel-test').disabled=false;$('export-test').disabled=true;
   for(const k of ['test-format','test-mega','test-opponent','test-count','test-size','test-difficulty'])$(k).disabled=true;
   $('test-results').replaceChildren();$('test-progress').hidden=false;$('test-progress').value=0;$('test-status').textContent='Running 0 / '+count+' battles…';
   try{
-   const report=await runPlaytest(dex,builds,{focus,opponent,count,size,difficulty,format,signal:controller.signal,onProgress:(summary,rows)=>{while(recorded<rows.length)battleStats=recordBattle(battleStats,meta,rows[recorded++]);persistStats();renderReport(summary);$('test-progress').value=100*summary.games/count;testReport={format,mega:focus.label,opponent:opponent?.name||'Random',difficulty,size,requested:count,summary,rows:[...rows]};$('test-status').textContent='Completed '+summary.games+' / '+count+' battles';}});
+   const report=await runPlaytest(dex,builds,{focus,opponent,count,size,difficulty,format,signal:controller.signal,onProgress:(summary,rows)=>{renderReport(summary);$('test-progress').value=100*summary.games/count;testReport={format,mega:focus.label,opponent:opponent?.name||'Random',difficulty,size,requested:count,summary,rows:[...rows]};$('test-status').textContent='Completed '+summary.games+' / '+count+' battles';}});
    testReport={format,mega:focus.label,opponent:opponent?.name||'Random',difficulty,size,requested:count,...report};
    renderReport(report.summary);$('test-status').textContent=controller.signal.aborted?'Stopped after '+report.summary.games+' battles.':'Playtest complete.';
   }catch(e){$('test-status').textContent='Playtest stopped: '+e.message}
-  finally{renderStats();testController=null;$('run-test').disabled=false;$('cancel-test').disabled=true;$('export-test').disabled=!testReport;
+  finally{testController=null;$('run-test').disabled=false;$('cancel-test').disabled=true;$('export-test').disabled=!testReport;
    for(const k of ['test-format','test-mega','test-opponent','test-count','test-size','test-difficulty'])$(k).disabled=false;updateTestSizes();
   }
  };
@@ -738,9 +737,9 @@ const pct=n=>n===null?'—':n.toFixed(1)+'%';
 const decimal=n=>n===null?'—':n.toFixed(1);
 function statMegaName(key){return key==='none'?'No Mega':displaySpecies(catalog.find(p=>p.id===key)?.label||key)}
 function renderStats(){
- const mode=$('stats-mode').value,format=$('stats-format').value,difficulty=$('stats-difficulty').value,mega=$('stats-mega').value;
+ const format=$('stats-format').value,difficulty=$('stats-difficulty').value,mega=$('stats-mega').value;
  const records=competitiveStats(battleStats);
- const base=selectStats(records,{format,difficulty,mega,mode});
+ const base=selectStats(records,{format,difficulty,mega});
  const opponent=$('stats-opponent'),previous=opponent.value;opponent.replaceChildren();const all=element('option','All opponents');all.value='all';opponent.append(all);
  const options=new Map(base.map(r=>[r.opponentKey,r.opponent]));
  for(const [key,label] of [...options].sort((a,b)=>a[1].localeCompare(b[1]))){const o=element('option',label);o.value=key;opponent.append(o);}
@@ -767,7 +766,7 @@ function renderStats(){
 }
 function initStats(){
  const sel=$('stats-mega');for(const p of catalog.filter(p=>p.mega)){const o=element('option',displaySpecies(p.label));o.value=p.id;sel.append(o);}
- for(const key of ['stats-mode','stats-format','stats-difficulty','stats-mega','stats-opponent'])$(key).onchange=renderStats;
+ for(const key of ['stats-format','stats-difficulty','stats-mega','stats-opponent'])$(key).onchange=renderStats;
  $('stats-export').onclick=()=>downloadText('mega-arena-statistics.json',JSON.stringify(competitiveStats(battleStats),null,2),'application/json');
  renderStats();
 }
