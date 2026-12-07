@@ -1,0 +1,28 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {makeBackup,parseBackup,restoreBackup,backupSummary} from './save-backup.js';
+import {emptyLibrary,saveNamedTeam} from './team-library.js';
+import {freshProgress} from './nuzlocke.js';
+const set={species:'Jolteon',item:'Leftovers',moves:['Thunderbolt','Protect'],nature:'Timid'};
+const data=()=>({teams:saveNamedTeam(emptyLibrary(),{name:'Jolteon team',format:'singles',text:'Jolteon @ Leftovers\n- Thunderbolt'}),presets:{version:1,singles:{jolteon:set},doubles:{}},shinies:{version:1,unlocked:{jolteon:false,blastoise:true}},nuzlocke:{...freshProgress(),badges:{jolteonmega:{kanto:{difficulty:'hard',flawless:true,clears:1}}}},stats:{version:1,rows:{a:{mode:'challenge',mega:'jolteonmega',format:'singles',difficulty:'hard',opponentKey:'brock',opponent:'Brock',battles:3,wins:3},b:{mode:'playtest',battles:100}}},preferences:{difficulty:'hard',difficulty1:'normal','battle-speed':'fast'}});
+function store(initial={}){const map=new Map(Object.entries(initial));return {map,getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};}
+test('full save round trip preserves progression and preferences; excludes historical playtests',()=>{
+ const original=makeBackup(data()),copy=parseBackup(JSON.stringify(original));assert.deepEqual(copy,original);assert.equal(backupSummary(copy).teams,1);assert.equal(backupSummary(copy).crests,1);assert.equal(backupSummary(copy).shinies,2);assert.equal(backupSummary(copy).battles,3);
+ const storage=store({'other.app':'unchanged','mega.team1':'old legacy team'});restoreBackup(storage,copy);
+ assert.equal(storage.getItem('other.app'),'unchanged');assert.equal(storage.getItem('mega.team1'),null);
+ assert.deepEqual(JSON.parse(storage.getItem('mega.nuzlocke.v1')),copy.data.nuzlocke);assert.equal(JSON.parse(storage.getItem('mega.shinies.v1')).unlocked.jolteon,false);assert.equal(storage.getItem('mega.difficulty'),'hard');
+ const snapshot=[...storage.map];restoreBackup(storage,copy);assert.deepEqual([...storage.map],snapshot);
+});
+test('reject missing sections, bad versions and live battle saves without modifying storage',()=>{
+ const d=makeBackup(data());const storage=store({'mega.stats.v1':'original'});const snapshot=[...storage.map];
+ assert.throws(()=>restoreBackup(storage,{...d,version:2}),/unsupported/);
+ assert.throws(()=>restoreBackup(storage,{...d,data:{...d.data,shinies:null}}),/shiny/);
+ assert.throws(()=>parseBackup('not JSON'),/JSON/);
+ assert.throws(()=>restoreBackup(storage,{...d,data:{...d.data,nuzlocke:{...d.data.nuzlocke,run:{status:'battle'}}}}),/regional run/);
+ assert.deepEqual([...storage.map],snapshot);
+});
+test('restore rolls back existing values on storage failure',()=>{
+ const d=makeBackup(data()),storage=store({'mega.teams.v1':'old teams','mega.shinies.v1':'old shinies','mega.stats.v1':'old stats','other.app':'keep'});
+ const before=Object.fromEntries(storage.map),write=storage.setItem;let failed=false;
+ storage.setItem=(k,v)=>{if(k==='mega.stats.v1'&&!failed){failed=true;throw Error('quota');}write(k,v);};
+ assert.throws(()=>restoreBackup(storage,d),/preserved/);assert.deepEqual(Object.fromEntries(storage.map),before);
+});

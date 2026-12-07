@@ -19,6 +19,7 @@ import {createPlayback} from './playback.js';
 import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
 import {cloneSet,parseTeamText,replaceTeamSlot,sampleForSet,megaFormForSet} from './team-builder.js';
 import {openSetEditor} from './set-editor.js';
+import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
 import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,personalPresetForSet,playerPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
 import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
 import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,createBattleLog,displaySpecies} from './protocol.js';
@@ -358,6 +359,46 @@ function saveEditor(asNew=false){
 }
 function downloadText(name,text,type='text/plain'){
  const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function currentBackup(){
+ return makeBackup({teams:teamLibrary,presets:personalPresets,shinies:shinyCollection,nuzlocke:challengeProgress,stats:competitiveStats(battleStats),preferences:Object.fromEntries(['difficulty','difficulty1','battle-speed'].map(k=>[k,$(k).value]))});
+}
+function backupBusy(){return !!session||!!testController;}
+function backupFilename(){return 'mega-arena-save-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';}
+function exportFullBackup(){
+ if(backupBusy())throw Error('Finish the current battle or playtest before backing up.');
+ if(updateEditorStatus()&&!confirm('Your current team has unsaved edits. Export the saved teams only?'))return false;
+ const doc=currentBackup();downloadText(backupFilename(),JSON.stringify(doc,null,2),'application/json');return true;
+}
+function initBackup(){
+ const status=$('full-backup-status'),input=$('full-backup-file'),review=$('full-backup-review'),summary=$('full-backup-summary');let pending=null;
+ function closeReview(){pending=null;review.hidden=true;summary.replaceChildren();input.value='';}
+ $('full-backup-export').onclick=()=>{try{if(exportFullBackup())status.textContent='Full save backup exported.';}catch(e){status.textContent=e.message;}};
+ input.onchange=async()=>{
+  const file=input.files?.[0];closeReview();if(!file)return;
+  try{
+   if(backupBusy())throw Error('Finish the current battle or playtest before restoring.');
+   if(file.size>MAX_BACKUP_BYTES)throw Error('Backup file is too large.');
+   const doc=parseBackup(await file.text());
+   pending=doc;const counts=backupSummary(doc);
+   summary.append(element('p','Backup created: '+new Date(doc.createdAt).toLocaleString()));
+   for(const [label,value] of [['Saved teams',counts.teams],['Personal defaults',counts.presets],['Shiny unlocks',counts.shinies],['Regional crests',counts.crests],['Hall of Fame entries',counts.hall],['Recorded Nuzlocke battles',counts.battles],['Regional run',counts.run]]){
+    const row=element('div');row.className='report-row';row.append(element('span',label),element('strong',String(value)));summary.append(row);
+   }
+   review.hidden=false;status.textContent='Backup validated. Review the contents before restoring.';
+  }catch(e){closeReview();status.textContent=e.message;}
+ };
+ $('full-backup-cancel').onclick=()=>{closeReview();status.textContent='Restore cancelled. No save data changed.';};
+ $('full-backup-restore').onclick=()=>{
+  if(!pending)return;
+  try{
+   if(backupBusy())throw Error('Finish the current battle or playtest before restoring.');
+   const unsaved=updateEditorStatus()?' Unsaved team edits will also be lost.':'';
+   if(!confirm('Replace ALL current Mega Arena save data with this backup? This is not a merge.'+unsaved))return;
+   restoreBackup(localStorage,pending);
+   closeReview();status.textContent='Backup restored. Reloading saved data…';location.reload();
+  }catch(e){status.textContent=e.message;}
+ };
 }
 function initBuilder(){
  catalog=buildCatalog(Dex,dex);
@@ -902,4 +943,4 @@ function initRoster(){
  }
  $('roster-search').oninput=filterRoster;$('roster-filter').onchange=filterRoster;filterRoster();
 }
-try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
+try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}

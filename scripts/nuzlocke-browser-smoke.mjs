@@ -95,7 +95,23 @@ try{
   await page.locator('#stop').click();assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
   await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#stats-mode').count(),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
-  assert.deepEqual(errors,[]);console.log('Browser Nuzlocke draft, reload, lock and trainer preview passed:',format);
+  // Download an actual complete save, reject a malformed file, restore after a deliberate stats change.
+  await page.locator('[data-tab="teams"]').click();await page.locator('#full-backup summary').click();
+  const downloaded=page.waitForEvent('download');await page.locator('#full-backup-export').click();
+  const backupFile=await downloaded,backupBytes=await readFile(await backupFile.path()),backup=JSON.parse(backupBytes);
+  assert.equal(backup.format,'mega-arena-save');assert.equal(backup.data.nuzlocke.run.id,locked.id);assert.deepEqual(backup.data.stats,JSON.parse(recorded));
+  await page.locator('#full-backup-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+  await page.waitForFunction(()=>document.getElementById('full-backup-status').textContent.includes('Invalid backup'));
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
+  await page.evaluate(()=>localStorage.setItem('mega.stats.v1',JSON.stringify({version:1,rows:{}})));
+  await page.locator('#full-backup-file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:backupBytes});
+  await page.locator('#full-backup-review').waitFor({state:'visible'});
+  page.once('dialog',d=>d.accept());await page.locator('#full-backup-restore').click();
+  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows&&Object.keys(JSON.parse(localStorage.getItem('mega.stats.v1')).rows).length>0);
+  await page.locator('[data-tab="nuzlocke"]').click();
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run),backup.data.nuzlocke.run);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1'))),backup.data.stats);
+  assert.deepEqual(errors,[]);console.log('Browser regional draft, practice isolation and full save restore passed:',format);
   await context.close();
  }
 }finally{await browser.close();await new Promise(r=>server.close(r));}
