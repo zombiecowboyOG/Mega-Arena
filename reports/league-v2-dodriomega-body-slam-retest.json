@@ -1,0 +1,399 @@
+{
+  "focus": "dodriomega",
+  "benchmark": "league-v2",
+  "method": "Matched replay of launch teams, opponent panel and seeds, with Body Slam replacing Double-Edge.",
+  "approvedMoves": {
+    "singles": "Double-Edge",
+    "doubles": "Body Slam"
+  },
+  "results": [
+    {
+      "format": "singles",
+      "variant": "control",
+      "set": {
+        "species": "Dodrio",
+        "item": "Dodrionite",
+        "ability": "Early Bird",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Double-Edge",
+          "Drill Peck",
+          "Knock Off",
+          "Jump Kick"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 64,
+      "losses": 36,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 64,
+      "transformed": 93,
+      "rolePerformance": {
+        "samples": 93,
+        "totals": {
+          "activeTurns": 182,
+          "switchIns": 37,
+          "attackAttempts": 215,
+          "damagingActions": 202,
+          "directKOs": 84,
+          "setupKOs": 0,
+          "revengeKOs": 20,
+          "priorityKOs": 0,
+          "physicalTaken": 2150.5747126436786,
+          "specialTaken": 2903.0651340996164,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 2,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 11510.454561820326,
+          "multiKOBattles": 19
+        },
+        "averages": {
+          "activeTurns": 1.956989247311828,
+          "switchIns": 0.3978494623655914,
+          "attackAttempts": 2.3118279569892475,
+          "damagingActions": 2.172043010752688,
+          "directKOs": 0.9032258064516129,
+          "setupKOs": 0,
+          "revengeKOs": 0.21505376344086022,
+          "priorityKOs": 0,
+          "physicalTaken": 23.12445927573848,
+          "specialTaken": 31.215754130103402,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.021505376344086023,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 123.76832862172394,
+          "multiKOBattles": 0.20430107526881722
+        },
+        "damagePerAttack": 53.53699796195501
+      },
+      "totals": {
+        "moveUses": 69,
+        "paralyses": 0
+      }
+    },
+    {
+      "format": "singles",
+      "variant": "body-slam",
+      "set": {
+        "species": "Dodrio",
+        "item": "Dodrionite",
+        "ability": "Early Bird",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Slam",
+          "Drill Peck",
+          "Knock Off",
+          "Jump Kick"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 57,
+      "losses": 43,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 56.99999999999999,
+      "transformed": 94,
+      "rolePerformance": {
+        "samples": 94,
+        "totals": {
+          "activeTurns": 239,
+          "switchIns": 53,
+          "attackAttempts": 249,
+          "damagingActions": 233,
+          "directKOs": 90,
+          "setupKOs": 0,
+          "revengeKOs": 21,
+          "priorityKOs": 0,
+          "physicalTaken": 2223.754789272031,
+          "specialTaken": 3507.6628352490425,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 33,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 11656.229011818124,
+          "multiKOBattles": 20
+        },
+        "averages": {
+          "activeTurns": 2.5425531914893615,
+          "switchIns": 0.5638297872340425,
+          "attackAttempts": 2.648936170212766,
+          "damagingActions": 2.478723404255319,
+          "directKOs": 0.9574468085106383,
+          "setupKOs": 0,
+          "revengeKOs": 0.22340425531914893,
+          "priorityKOs": 0,
+          "physicalTaken": 23.656965843319476,
+          "specialTaken": 37.31556207711747,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.35106382978723405,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 124.0024362959375,
+          "multiKOBattles": 0.2127659574468085
+        },
+        "damagePerAttack": 46.81216470609689
+      },
+      "totals": {
+        "moveUses": 75,
+        "paralyses": 33
+      }
+    },
+    {
+      "format": "doubles",
+      "variant": "control",
+      "set": {
+        "species": "Dodrio",
+        "item": "Dodrionite",
+        "ability": "Early Bird",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Double-Edge",
+          "Drill Peck",
+          "Knock Off",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 52,
+      "losses": 48,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 52,
+      "transformed": 96,
+      "rolePerformance": {
+        "samples": 96,
+        "totals": {
+          "activeTurns": 102,
+          "switchIns": 0,
+          "attackAttempts": 158,
+          "damagingActions": 142,
+          "directKOs": 49,
+          "setupKOs": 0,
+          "revengeKOs": 8,
+          "priorityKOs": 0,
+          "physicalTaken": 1956.7049808429122,
+          "specialTaken": 4978.16091954023,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 6,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 17,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 9617.09199535343,
+          "multiKOBattles": 13
+        },
+        "averages": {
+          "activeTurns": 1.0625,
+          "switchIns": 0,
+          "attackAttempts": 1.6458333333333333,
+          "damagingActions": 1.4791666666666667,
+          "directKOs": 0.5104166666666666,
+          "setupKOs": 0,
+          "revengeKOs": 0.08333333333333333,
+          "priorityKOs": 0,
+          "physicalTaken": 20.382343550447,
+          "specialTaken": 51.855842911877396,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.0625,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0.17708333333333334,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 100.1780416182649,
+          "multiKOBattles": 0.13541666666666666
+        },
+        "damagePerAttack": 60.86767085666728
+      },
+      "totals": {
+        "moveUses": 102,
+        "paralyses": 0
+      }
+    },
+    {
+      "format": "doubles",
+      "variant": "body-slam",
+      "set": {
+        "species": "Dodrio",
+        "item": "Dodrionite",
+        "ability": "Early Bird",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Slam",
+          "Drill Peck",
+          "Knock Off",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "games": 100,
+      "wins": 52,
+      "losses": 48,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 52,
+      "transformed": 95,
+      "rolePerformance": {
+        "samples": 95,
+        "totals": {
+          "activeTurns": 150,
+          "switchIns": 3,
+          "attackAttempts": 189,
+          "damagingActions": 177,
+          "directKOs": 59,
+          "setupKOs": 0,
+          "revengeKOs": 15,
+          "priorityKOs": 0,
+          "physicalTaken": 2393.4865900383143,
+          "specialTaken": 5357.088122605364,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 6,
+          "foeDebuffStages": 0,
+          "foeStatuses": 29,
+          "protectionEvents": 27,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 8958.908549567284,
+          "multiKOBattles": 11
+        },
+        "averages": {
+          "activeTurns": 1.5789473684210527,
+          "switchIns": 0.031578947368421054,
+          "attackAttempts": 1.9894736842105263,
+          "damagingActions": 1.8631578947368421,
+          "directKOs": 0.6210526315789474,
+          "setupKOs": 0,
+          "revengeKOs": 0.15789473684210525,
+          "priorityKOs": 0,
+          "physicalTaken": 25.194595684613834,
+          "specialTaken": 56.39040129058278,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.06315789473684211,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.30526315789473685,
+          "protectionEvents": 0.28421052631578947,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 94.3043005217609,
+          "multiKOBattles": 0.11578947368421053
+        },
+        "damagePerAttack": 47.40163253739304
+      },
+      "totals": {
+        "moveUses": 87,
+        "paralyses": 29
+      }
+    }
+  ]
+}

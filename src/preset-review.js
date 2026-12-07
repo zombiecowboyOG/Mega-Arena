@@ -391,10 +391,10 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   s.ability='Thick Fat';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'specialwall',review:changes};
  }
- // Initial Dodrio role: reliable flying STAB, strong normal STAB and coverage.
+ // Body Slam won the paired review for doubles, where recoil and paralysis matter.
  if(p.id==='dodriomega'){
-  const moves=format==='doubles'?['Double-Edge','Drill Peck','Knock Off','Protect']:['Double-Edge','Drill Peck','Knock Off','Jump Kick'];
-  if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Dodrio initial Triple Threat physical attacker'))throw Error('Illegal Dodrio role preset');
+  const moves=format==='doubles'?['Body Slam','Drill Peck','Knock Off','Protect']:['Double-Edge','Drill Peck','Knock Off','Jump Kick'];
+  if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Dodrio Triple Threat physical attacker'))throw Error('Illegal Dodrio role preset');
   s.ability='Early Bird';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'physical',review:changes};
  }
