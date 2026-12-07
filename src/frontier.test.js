@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {Dex,Battle} from '@pkmn/sim';import {makeMod,id,occupiesMegaSlot} from './roster.js';import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
+import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,castlePurchase,castleSurvivors,applyCastleHealth,castleHealthSnapshot,castleWinPoints} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),owned=ownedCatalog(freshCollection(),catalog);
 const tower=()=>beginFrontier(freshFrontier(),dex,catalog,{facility:'tower',format:'singles',team:randomTeam(owned,3,()=>.4)});
 test('Tower fixes size, team and level; Factory offers three legal distinct-party rentals',()=>{
@@ -31,9 +31,9 @@ test('Frontier Brains have exclusive assigned Mega aces and valid fixed teams in
  const regionalAces=new Set(trainers.map(t=>id(t.ace)));
  const regionalMegas=new Set(trainers.map(t=>trainerAceMega(t,catalog).split(':').at(-1)));
  const uniqueBrains=[...new Map(frontierBrains.map(b=>[b.key,b])).values()];
- assert.equal(uniqueBrains.length,10);
- assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,10);
- assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,10);
+ assert.equal(uniqueBrains.length,11);
+ assert.equal(new Set(uniqueBrains.map(b=>id(b.ace))).size,11);
+ assert.equal(new Set(uniqueBrains.map(b=>b.preferredMega)).size,11);
  for(const brain of frontierBrains)assert.equal(brain.preferredMega,uniqueBrains.find(b=>b.key===brain.key).preferredMega);
  const doubles=doublesCatalog(Dex,dex,catalog);
  for(const brain of frontierBrains){
@@ -271,4 +271,34 @@ test('every Arcade modifier initializes real simulator state in Singles and Doub
   assert.equal(battle.choose('p1',order),true);assert.equal(battle.choose('p2',order),true);assert.equal(battle.turn,1);
   battle.destroy();
  }
+});
+
+test('Castle points, scouting, healing, and casualty carryover persist through a whole run',()=>{
+ for(const format of ['singles','doubles']){
+  const builds=format==='singles'?catalog:doublesCatalog(Dex,dex,catalog),size=format==='singles'?3:4;
+  let p=beginFrontier(freshFrontier(),dex,builds,{facility:'castle',format,team:randomTeam(builds,size,()=>.4),rng:()=>.47});
+  assert.equal(p.run.castle.cp,10);assert.ok(validFrontier(p));const foe=frontierOpponentTeam(Dex,dex,builds,p.run);
+  p=castlePurchase(p,'scout');assert.equal(p.run.castle.cp,6);assert.ok(p.run.castle.scouted);assert.throws(()=>castlePurchase(p,'scout'));
+  assert.deepEqual(frontierOpponentTeam(Dex,dex,builds,loadFrontier(JSON.stringify(p)).run),foe);
+  assert.deepEqual(finishFrontier(enterFrontier(p),'error').run.castle,p.run.castle);
+  const hp=Array.from({length:size},(_,i)=>i===0?0:i===1?40:100);
+  p=finishFrontier(enterFrontier(p),'win',undefined,null,hp);
+  assert.deepEqual(p.run.castle.hp,hp);assert.equal(p.run.castle.cp,6+castleWinPoints(hp));assert.equal(p.run.castle.scouted,false);
+  p=castlePurchase(p,'revive',0);assert.equal(p.run.castle.hp[0],50);
+  p=castlePurchase(p,'heal',1);assert.equal(p.run.castle.hp[1],90);
+  assert.ok(validFrontier(p));assert.deepEqual(loadFrontier(JSON.stringify(p)),p);
+  for(let i=1;i<14;i++){if(i===6||i===13)assert.equal(frontierBrain(p.run).name,'Darach');p=finishFrontier(enterFrontier(p),'win');}
+  assert.equal(p.run.status,'complete');assert.equal(frontierRewardSources(p).length,2);assert.ok(validFrontier(p));
+ }
+});
+test('Castle real simulator health uses original surviving slots and preserves zero HP',()=>{
+ const team=randomTeam(catalog,3,()=>.4);let p=beginFrontier(freshFrontier(),dex,catalog,{facility:'castle',format:'singles',team});
+ p={...p,run:{...p.run,castle:{...p.run.castle,hp:[0,40,90]}}};
+ const battle=new Battle({formatid:'gen9megaarena',send:()=>{}},dex);let refs;
+ battle.megaArenaCastleSetup=b=>{refs=applyCastleHealth(b,p.run);};
+ battle.setPlayer('p1',{name:'Player',team:castleSurvivors(p.run).map(i=>JSON.parse(JSON.stringify(team[i])))});
+ battle.setPlayer('p2',{name:'Opponent',team:randomTeam(catalog,3,()=>.7)});
+ assert.equal(refs.length,2);assert.equal(refs[0].hp,Math.max(1,Math.floor(refs[0].maxhp*.4)));
+ battle.choose('p1','team 21');battle.choose('p2','team 123');assert.equal(battle.turn,1);
+ refs[0].hp=0;assert.deepEqual(castleHealthSnapshot(refs,p.run).slice(0,2),[0,0]);battle.destroy();
 });
