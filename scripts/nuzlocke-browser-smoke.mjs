@@ -94,6 +94,14 @@ try{
   if(!await page.locator('#match-settings').evaluate(el=>el.open))await page.locator('#match-settings > summary').click();
   await page.selectOption('#battle-mode','human');await page.selectOption('#battle-format',format);await page.selectOption('#side1-source','random');await page.selectOption('#side2-source','random');
   await page.locator('#start').click();await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+  assert.equal(await page.locator('#damage-calculator').evaluate(el=>el.open),false);
+  if(format==='singles'){await page.locator('#actions button').first().click();}else{await page.locator('#double-selection .double-options button').first().click();await page.locator('#double-selection .double-options button').first().click();}
+  await page.waitForFunction(()=>/Choose (your move|actions for both Pokémon)/.test(document.getElementById('prompt').textContent));
+  await page.locator('#damage-calculator > summary').click();
+  await page.locator('#damage-calc-controls').waitFor({state:'visible'});
+  assert.ok(await page.locator('#damage-calc-attacker option').count()>0);
+  assert.ok(await page.locator('#damage-calc-target option').count()>0);
+  await page.locator('#damage-calculator > summary').click();
   await page.locator('#stop').click();assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
   await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#stats-mode').count(),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);

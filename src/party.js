@@ -46,11 +46,11 @@ export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
   if(['switch','drag','replace'].includes(kind)){
    if(!position)return false;
    const species=speciesOf(b);
-   if(kind==='replace'&&x){Object.assign(x,{species,ident:a,revealed:true},parseCondition(c));return true;}
+   if(kind==='replace'&&x){Object.assign(x,{species,ident:a,revealed:true,level:Number(String(b).match(/(?:^|,\s*)L(\d+)(?:,|$)/)?.[1]||100)},parseCondition(c));return true;}
    const next=resolve(side,a,species);
    if(!next)return false;
-   if(x&&x!==next){x.active=false;if(side==='p1'&&!spectator)x.ability=x.baseAbility;}
-   Object.assign(next,{species,ident:a,revealed:true,active:true},parseCondition(c));active[position]=next;return true;
+   if(x&&x!==next){x.active=false;if(side==='p1'&&!spectator)x.ability=x.baseAbility;else{x.ability=null;}}
+   Object.assign(next,{species,ident:a,revealed:true,active:true,level:Number(String(b).match(/(?:^|,\s*)L(\d+)(?:,|$)/)?.[1]||100)},parseCondition(c));active[position]=next;return true;
   }
   if(kind==='swap'&&position&&/^[01]$/.test(b)&&x){const target=side+(b==='1'?'b':'a');if(target!==position){[active[position],active[target]]=[active[target],active[position]];for(const key of [position,target])if(active[key])active[key].ident=key+': '+nick(active[key].ident);return true;}}
   x=resolve(side,a,undefined,true);
@@ -59,14 +59,14 @@ export function createPartyTracker(dex,team1=[],team2=[],spectator=false){
   if(kind==='faint'){x.hp=0;x.status='fnt';x.active=false;return true;}
   if(kind==='-status'||kind==='-curestatus'){x.status=kind==='-status'?b:'';return true;}
   const own=side==='p1'&&!spectator;
-  if(own&&kind==='-item'){x.item=b.replace(/^item:\s*/i,'');return true;}
-  if(own&&kind==='-enditem'){x.item='';return true;}
-  if(own&&kind==='-ability'){x.ability=b.replace(/^ability:\s*/i,'');return true;}
+  if(kind==='-item'){x.item=b.replace(/^item:\s*/i,'');return true;}
+  if(kind==='-enditem'){x.item='';return true;}
+  if(kind==='-ability'){x.ability=b.replace(/^ability:\s*/i,'');return true;}
   function setForm(species){
    if(own&&norm(x.species)!==norm(species))x.stats=null;
    x.species=species;
    // Mega Evolution changes the permanent ability; subsequent requests confirm it.
-   if(own&&/-mega(?:-[xyz])?$/i.test(species)){
+   if(/-mega(?:-[xyz])?$/i.test(species)){
     const ability=dex.species?.get(species)?.abilities?.[0];
     if(ability)x.baseAbility=x.ability=ability;
    }

@@ -163,6 +163,7 @@
 </aside>
 </div>
 <details class="panel active-effects-panel"><summary>Active Pokémon effects</summary><div id="active-effects"></div></details>
+<details id="damage-calculator" class="panel damage-calculator"><summary>Damage calculator (optional)</summary><p>Advisory estimates only; assumes the attack hits, no random critical hit or opponent action. Unknown opponent information is never read from the engine. Conditional mechanics may be unsupported.</p><div id="damage-calc-controls" hidden><div class="damage-calc-grid"><label>Attacker<select id="damage-calc-attacker"></select></label><label>Opponent target<select id="damage-calc-target"></select></label><label>Assumed HP EVs<input id="damage-calc-hp" type="number" min="0" max="252" step="4" value="0"></label><label>Assumed Defense EVs<input id="damage-calc-def" type="number" min="0" max="252" step="4" value="0"></label><label>Assumed Sp. Def EVs<input id="damage-calc-spd" type="number" min="0" max="252" step="4" value="0"></label><label>Assumed nature<select id="damage-calc-nature"><option>Serious</option><option>Bold</option><option>Calm</option><option>Relaxed</option><option>Sassy</option><option>Hasty</option><option>Naive</option></select></label><label>Opponent ability<select id="damage-calc-ability"></select></label></div></div><div id="damage-calc-results" aria-live="polite"><p>Open during a move-selection turn.</p></div></details>
 <div class="panel">
 <h2 id="prompt">Choose Start battle</h2>
 <div id="double-selection" hidden></div>

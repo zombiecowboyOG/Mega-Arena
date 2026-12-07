@@ -17,8 +17,9 @@ import {alivePokemon,activePosition,availableSwitches,megaSuffix,requestedTarget
 import {ArenaAI} from './arena-ai.js';
 import {createPlayback} from './playback.js';
 import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {cloneSet,parseTeamText,replaceTeamSlot,sampleForSet,megaFormForSet} from './team-builder.js';
+import {cloneSet,parseTeamText,replaceTeamSlot,sampleForSet,megaFormForSet,calculatedStats} from './team-builder.js';
 import {openSetEditor} from './set-editor.js';
+import {estimateDamage} from './damage-calculator.js';
 import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
 import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,personalPresetForSet,playerPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
 import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
@@ -529,8 +530,9 @@ function event(line){
  }
  return message;
 }
+let calcRequest=null;
 function clearActions(text){$('double-selection').hidden=true;$('double-selection').replaceChildren();$('prompt').textContent=text;$('actions').replaceChildren();$('mega').replaceChildren();$('switches').replaceChildren()}
-function send(choice){if(!session)return;clearActions('Resolving turn…');session.streams.p1.write(choice)}
+function send(choice){if(!session)return;calcRequest=null;renderDamageCalculator();clearActions('Resolving turn…');session.streams.p1.write(choice)}
 function doubleRequest(r){
  clearActions(r.teamPreview?'Choose two leads':r.forceSwitch?'Choose replacements':'Choose actions for both Pokémon');
  const box=$('double-selection');box.hidden=false;const party=r.side?.pokemon||[],chosenLeads=[];
@@ -578,7 +580,7 @@ function doubleRequest(r){
  }
  render();
 }
-function request(r){if(session?.doubles&&r&&!r.wait){doubleRequest(r);return;}if(!r||r.wait){clearActions('Waiting for opponent…');return}clearActions(r.teamPreview?'Choose your lead':r.forceSwitch?'Choose a replacement':'Choose your move');const party=r.side?.pokemon||[];if(r.teamPreview){party.forEach((p,i)=>$('actions').append(button(speciesOf(p.details),()=>send('team '+[i+1,...party.map((_,j)=>j+1).filter(n=>n!==i+1)].join('')))));return}const a=r.active?.[0];const forced=!!r.forceSwitch?.[0];let mega=null;if(a?.canMegaEvo||a?.canMegaEvoX||a?.canMegaEvoY){const label=document.createElement('label');mega=document.createElement('input');mega.type='checkbox';mega.style.accentColor='#b5e28e';label.append(mega,document.createTextNode(' Mega Evolve (select, then choose a move)'));$('mega').append(label)}if(a&&!forced){a.moves.forEach((m,i)=>{const b=button(m.move,()=>send('move '+(i+1)+(mega?.checked?(a.canMegaEvo?' mega':a.canMegaEvoX?' megax':' megay'):'')),m.disabled||m.pp===0);const d=dex.moves.get(m.id);b.classList.add('battle-move');b.style.setProperty('--type-color',typeColors[d.type]||'#9ea9bd');const info=document.createElement('small');info.textContent=(d.type||'')+' · PP '+(m.pp??'—')+'/'+(m.maxpp??'—');b.append(info);const group=element('div');group.className='move-option';group.append(b,refButton('moves',m.id||m.move,'Info'));$('actions').append(group)})}party.forEach((p,i)=>{if(!p.active&&!p.condition.includes('fnt'))$('switches').append(button('Switch: '+speciesOf(p.details),()=>send('switch '+(i+1)),!forced&&!!a?.trapped))})}
+function request(r){calcRequest=r;renderDamageCalculator();if(session?.doubles&&r&&!r.wait){doubleRequest(r);return;}if(!r||r.wait){clearActions('Waiting for opponent…');return}clearActions(r.teamPreview?'Choose your lead':r.forceSwitch?'Choose a replacement':'Choose your move');const party=r.side?.pokemon||[];if(r.teamPreview){party.forEach((p,i)=>$('actions').append(button(speciesOf(p.details),()=>send('team '+[i+1,...party.map((_,j)=>j+1).filter(n=>n!==i+1)].join('')))));return}const a=r.active?.[0];const forced=!!r.forceSwitch?.[0];let mega=null;if(a?.canMegaEvo||a?.canMegaEvoX||a?.canMegaEvoY){const label=document.createElement('label');mega=document.createElement('input');mega.type='checkbox';mega.style.accentColor='#b5e28e';label.append(mega,document.createTextNode(' Mega Evolve (select, then choose a move)'));$('mega').append(label)}if(a&&!forced){a.moves.forEach((m,i)=>{const b=button(m.move,()=>send('move '+(i+1)+(mega?.checked?(a.canMegaEvo?' mega':a.canMegaEvoX?' megax':' megay'):'')),m.disabled||m.pp===0);const d=dex.moves.get(m.id);b.classList.add('battle-move');b.style.setProperty('--type-color',typeColors[d.type]||'#9ea9bd');const info=document.createElement('small');info.textContent=(d.type||'')+' · PP '+(m.pp??'—')+'/'+(m.maxpp??'—');b.append(info);const group=element('div');group.className='move-option';group.append(b,refButton('moves',m.id||m.move,'Info'));$('actions').append(group)})}party.forEach((p,i)=>{if(!p.active&&!p.condition.includes('fnt'))$('switches').append(button('Switch: '+speciesOf(p.details),()=>send('switch '+(i+1)),!forced&&!!a?.trapped))})}
 function parseTeam(raw){const sets=Teams.import(raw);return Teams.pack(requireValidTeam(Dex,dex,sets));}
 $('validate-team').onclick=()=>{try{validateEditor();$('validation-result').textContent='Team passed Arena validation.'}catch(e){$('validation-result').textContent=e.message}};
 let challengeProgress=loadProgress(localStorageSafe('mega.nuzlocke.v1')),challengeStorageError=false;
@@ -808,6 +810,70 @@ function renderStats(){
  renderGroup('stats-by-format',groupStats(rows,'format'),teamFormatLabel);
  renderGroup('stats-by-difficulty',groupStats(rows,'difficulty'),key=>key.charAt(0).toUpperCase()+key.slice(1));
 }
+function calcMember(key){
+ const mon=active[key];if(!mon||mon.hp<=0||mon.status==='fnt')return null;
+ const side=key.slice(0,2),name=mon.ident.replace(/^p[12][ab]?: /,'');
+ const member=partyTracker?.state[side]?.find(p=>p.active&&p.ident?.replace(/^p[12][ab]?: /,'')===name&&id(p.species)===id(mon.species));
+ const form=dex.species.get(mon.species);if(!form.exists)return null;
+ const effectsAt=effects.state.positions[key]||{};
+ return {mon,member,form,level:member?.level||100,types:form.types,hpFraction:mon.hp/mon.max,status:mon.status,boosts:effectsAt.boosts||{},effects:effectsAt.effects||{},turnEffects:effectsAt.turnEffects||{}};
+}
+function calcSelect(select,choices){
+ const old=select.value;select.replaceChildren();
+ for(const [value,label] of choices){const o=element('option',label);o.value=value;select.append(o);}
+ if(choices.some(([v])=>v===old))select.value=old;
+}
+function renderDamageCalculator(){
+ const panel=$('damage-calculator');if(!panel?.open)return;
+ const results=$('damage-calc-results');results.replaceChildren();
+ const controls=$('damage-calc-controls');
+ if(!session||session.watch||!calcRequest||calcRequest.wait||calcRequest.teamPreview||calcRequest.forceSwitch){
+  controls.hidden=true;results.append(element('p','Available during your move-selection turns in Singles and Doubles.'));return;
+ }
+ const attackers=['p1','p1b'].filter((key,i)=>calcMember(key)&&calcRequest.active?.[i]);
+ const defenders=['p2','p2b'].filter(key=>calcMember(key));
+ if(!attackers.length||!defenders.length){controls.hidden=true;results.append(element('p','Waiting for active Pokémon.'));return;}
+ controls.hidden=false;
+ calcSelect($('damage-calc-attacker'),attackers.map(k=>[k,displaySpecies(active[k].species)]));
+ calcSelect($('damage-calc-target'),defenders.map(k=>[k,displaySpecies(active[k].species)]));
+ const aKey=$('damage-calc-attacker').value,dKey=$('damage-calc-target').value;
+ const a=calcMember(aKey),d=calcMember(dKey),index=aKey==='p1b'?1:0,req=calcRequest.active[index];
+ const original=session.shinyTeam.find(s=>(s.name||s.species)===a.mon.ident.replace(/^p1[ab]?: /,''));
+ const ownStats=a.member?.stats;
+ if(!ownStats||!original){results.append(element('p','Exact player stats unavailable for this position.'));return;}
+ const ev=k=>Math.max(0,Math.min(252,Number($(k).value)||0));
+ const nature=$('damage-calc-nature').value;
+ const assumedStats=calculatedStats(dex,d.form,{level:d.level,evs:{hp:ev('damage-calc-hp'),def:ev('damage-calc-def'),spd:ev('damage-calc-spd')},nature});
+ const abilitySel=$('damage-calc-ability');
+ const revealed=d.member?.ability;
+ const knownAbilities=[...new Set(Object.values(d.form.abilities||{}))];
+ const assumptionKey=d.mon.ident+'|'+d.form.id+'|'+String(revealed);
+ if(abilitySel.dataset.target!==assumptionKey){abilitySel.dataset.target=assumptionKey;abilitySel.replaceChildren();const options=revealed?[[revealed,dex.abilities.get(revealed).name||revealed]]:[['','Unknown — no ability modifier'],...knownAbilities.map(v=>[v,v+' (assumed)'])];calcSelect(abilitySel,options);}
+ abilitySel.disabled=!!revealed;
+ const def={...d,stats:assumedStats,ability:abilitySel.value,item:d.member?.item||''};
+ const attacker={...a,stats:{...ownStats,hp:a.member.maxHP},ability:a.member.ability||original.ability,item:a.member.item??original.item};
+ const ctx={weather:effects.state.weather?.key||'',terrain:Object.keys(effects.state.fields).find(k=>k.endsWith('terrain'))||'',gravity:!!effects.state.fields.gravity,screens:effects.state.sides.p2,doubles:session.doubles,spread:session.doubles&&attackers.length+defenders.length>2};
+ const mega=megaSuffix(req)?megaFormForSet(dex,catalog,{...original,item:attacker.item,moves:a.member.moves||original.moves}):null;
+ const variants=[{label:displaySpecies(a.form.name),mon:attacker}];
+ if(mega?.exists&&mega.id!==a.form.id)variants.push({label:displaySpecies(mega.name)+' (if evolved)',mon:{...attacker,types:mega.types,ability:mega.abilities[0],stats:calculatedStats(dex,mega,{...original,level:a.level}),item:attacker.item}});
+ const note=element('p','Opponent: level '+d.level+', 31 IVs, '+nature+' nature, '+ev('damage-calc-hp')+' HP / '+ev('damage-calc-def')+' Def / '+ev('damage-calc-spd')+' SpD EVs. '+(d.member?.item===null?'Unknown item ignored.':d.member?.item?'Revealed item: '+dex.items.get(d.member.item).name+'.':'No known held item.'));
+ note.className='damage-calc-note';results.append(note);
+ for(const variant of variants){
+  results.append(element('h3',variant.label));
+  for(const move of req.moves||[]){
+   const m=dex.moves.get(move.id||move.move);if(m.category==='Status')continue;
+   const row=element('div');row.className='damage-calc-row';const name=element('div');name.append(element('strong',m.name),element('small',m.type+' · '+m.category+(move.disabled?' · Unavailable':'')));row.append(name);
+   let estimate;try{estimate=estimateDamage(dex,variant.mon,def,m.id,ctx);}catch{estimate={available:false,reason:'Calculation unavailable for this interaction.'};}
+   if(!estimate.available){row.append(element('small',estimate.reason));results.append(row);continue;}
+   const output=element('div');output.append(element('strong',estimate.min+'–'+estimate.max+' HP ('+estimate.percentMin.toFixed(1)+'–'+estimate.percentMax.toFixed(1)+'%)'),element('small','Estimated KO on hit: '+estimate.ko.toFixed(1)+'% · '+estimate.type+'× type · '+estimate.stab+'× STAB'+(estimate.hits>1?' · '+estimate.hits+' hits':'')+(estimate.critical?' · Guaranteed critical':'')));
+   for(const n of estimate.notes)output.append(element('small',n));row.append(output);results.append(row);
+  }
+ }
+}
+function initDamageCalculator(){
+ $('damage-calculator').addEventListener('toggle',renderDamageCalculator);
+ for(const k of ['damage-calc-attacker','damage-calc-target','damage-calc-hp','damage-calc-def','damage-calc-spd','damage-calc-nature','damage-calc-ability'])$(k).addEventListener('change',renderDamageCalculator);
+}
 function initStats(){
  const sel=$('stats-mega');for(const p of catalog.filter(p=>p.mega)){const o=element('option',displaySpecies(p.label));o.value=p.id;sel.append(o);}
  for(const key of ['stats-format','stats-difficulty','stats-mega','stats-opponent'])$(key).onchange=renderStats;
@@ -868,7 +934,7 @@ function initChallenge(){
 function finish(message,outcome='error',winner=null){const challenge=session?.challenge;
  announceShinies();
  if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
- serial++;session=null;pendingChallenge=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge()}
+ serial++;session=null;calcRequest=null;renderDamageCalculator();pendingChallenge=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge()}
 async function start(challenge=false){
  if(session)return;
  try{
@@ -943,4 +1009,4 @@ function initRoster(){
  }
  $('roster-search').oninput=filterRoster;$('roster-filter').onchange=filterRoster;filterRoster();
 }
-try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
+try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
