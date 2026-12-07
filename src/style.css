@@ -284,3 +284,5 @@ footer details summary{cursor:pointer}footer details p{margin:8px 0 0;font-size:
 @media(max-width:480px){.battlefield-hazards,.is-doubles .battlefield-hazards{height:19px;bottom:-2px}.hazard-sprite,.is-doubles .hazard-sprite{height:19px;flex-basis:23px;width:23px}}
 
 .pyramid-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:460px;margin:12px auto}.pyramid-grid button{min-height:62px;padding:8px;overflow-wrap:anywhere;font-size:12px}.pyramid-grid button[data-visited='true']{background:#263f3a}.pyramid-grid button[data-current='true']{background:var(--accent);color:#17251b;opacity:1}.pyramid-health{display:grid;gap:5px}.pyramid-health button{font-size:12px;padding:6px 10px}
+
+.challenge-setup .permanent-fainting-option{display:flex;align-items:center;gap:8px;grid-column:1/-1;line-height:1.4}.permanent-fainting-option input{width:18px;height:18px;flex-shrink:0;accent-color:var(--accent)}
