@@ -4,6 +4,7 @@ import {trainers,getTrainer,trainerMegaOptions,trainerAceMega,makeTrainerTeam} f
 import {createPartyTracker} from './party.js';
 import {createFieldTracker} from './field.js';
 import {createEffectTracker,activeEffects} from './effects.js';
+import {renderHazardSprites} from './hazard-sprites.js';
 import {loadLibrary,teamsFor,getTeam,selectTeam,saveNamedTeam,duplicateTeam,deleteTeam,exportLibrary,importLibrary,teamFormatLabel} from './team-library.js';
 const effects=createEffectTracker();
 import {validateTeam,requireValidTeam} from './validation.js';
@@ -516,6 +517,7 @@ function renderEffects(){
   const list=$('effects-'+side);list.replaceChildren();
   $('effects-'+side+'-title').textContent=$('party-'+side+'-title').textContent+' field';
   for(const e of Object.values(state.sides[side]))list.append(effectChip(e));
+  renderHazardSprites($('hazards-'+side),state.sides[side]);
   if(!list.childElementCount)list.append(element('span','Clear'));
  }
  const list=$('active-effects');list.replaceChildren();
@@ -1228,7 +1230,7 @@ function finish(message,outcome='error',winner=null){const challenge=session?.ch
  announceShinies();
  storeFinishedReplay(outcome,message);
  if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
- serial++;session=null;calcRequest=null;clearTrainerPreview();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam));if(frontierProgress.run?.status==='exchange'||['dome','pike'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();}
+ serial++;session=null;calcRequest=null;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam));if(frontierProgress.run?.status==='exchange'||['dome','pike'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();}
 async function start(challenge=false,frontier=false){
  if(session)return;
  try{
