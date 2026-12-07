@@ -20,6 +20,7 @@ import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
 import {cloneSet,parseTeamText,replaceTeamSlot,sampleForSet,megaFormForSet,calculatedStats} from './team-builder.js';
 import {openSetEditor} from './set-editor.js';
 import {estimateDamage} from './damage-calculator.js';
+import {achievements} from './achievements.js';
 import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
 import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
 import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,personalPresetForSet,playerPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
@@ -32,7 +33,7 @@ import {SHINY_STORAGE_KEY,loadShinies,shinyKey,hasShiny,shinyEnabled,toggleShiny
 function spriteURL(species,back=false,options){const url=resolveSpriteURL(species,back,{...options,dexSpecies:dex?.species.get(species)});return bundledSpriteData[url]||url;}
 const shinyCollection=loadShinies(localStorageSafe(SHINY_STORAGE_KEY));
 let shinyStorageError=false;
-function persistShinies(){try{localStorage.setItem(SHINY_STORAGE_KEY,JSON.stringify(shinyCollection));shinyStorageError=false}catch{shinyStorageError=true}}
+function persistShinies(){try{localStorage.setItem(SHINY_STORAGE_KEY,JSON.stringify(shinyCollection));shinyStorageError=false}catch{shinyStorageError=true}refreshAchievements();}
 const collectionShiny=species=>shinyEnabled(shinyCollection,shinyKey(dex,species));
 function battleShiny(species,side,ident){
  if(side!=='p1'||!session?.shinies)return false;
@@ -611,7 +612,7 @@ function saveChallenge(next){
  try{renderChallenge();}catch(e){challengeProgress=previous;try{renderChallenge()}catch{}throw e;}
  persistChallenge();
  // Crest and Hall views are secondary and must not interrupt the draft.
- try{refreshCrests();renderHall();refreshBattleSources();}catch(e){console.error('Challenge secondary view:',e);}
+ try{refreshCrests();renderHall();refreshBattleSources();refreshAchievements();}catch(e){console.error('Challenge secondary view:',e);}
 }
 function revealChallengeDraft(){
  const draft=$('challenge-draft');
@@ -935,6 +936,41 @@ function initStats(){
  $('stats-export').onclick=()=>downloadText('mega-arena-statistics.json',JSON.stringify(competitiveStats(battleStats),null,2),'application/json');
  renderStats();
 }
+let achievementRows=null;
+function renderAchievements(){
+ if(!achievementRows)return;
+ const list=$('achievement-list'),status=$('achievement-filter').value,category=$('achievement-category').value;
+ const earned=achievementRows.filter(a=>a.earned).length;
+ $('achievement-count').textContent=earned+' / '+achievementRows.length+' earned';
+ $('achievement-total').max=achievementRows.length;$('achievement-total').value=earned;
+ const filtered=achievementRows.filter(a=>(category==='all'||a.category===category)&&(status==='all'||(status==='earned')===a.earned));
+ list.replaceChildren();
+ for(const a of filtered){
+  const card=element('article');card.className='achievement-card'+(a.earned?' achievement-earned':'');card.dataset.achievement=a.id;card.dataset.earned=String(a.earned);
+  const head=element('div');head.className='achievement-head';head.append(element('strong',a.name),element('small',a.earned?'Earned':'Locked'));card.append(head,element('small',a.category),element('p',a.description));
+  const progress=element('progress');progress.max=a.target;progress.value=a.current;progress.setAttribute('aria-label',a.name+' progress');const line=element('div');line.className='achievement-progress';line.append(progress,element('small',a.current+' / '+a.target));card.append(line);list.append(card);
+ }
+ if(!filtered.length)list.append(element('p','No achievements match these filters.'));
+}
+function refreshAchievements(){
+ // During startup there is no previous achievement snapshot; never announce
+ // a mass unlock just because a legacy save is opened for the first time.
+ if(!achievementRows)return;
+ try{
+  const old=new Set(achievementRows.filter(a=>a.earned).map(a=>a.id));
+  achievementRows=achievements(challengeProgress,battleStats,shinyCollection);
+  const unlocked=achievementRows.filter(a=>a.earned&&!old.has(a.id));
+  if(unlocked.length){$('achievement-notice').hidden=false;$('achievement-message').textContent='Achievement unlocked: '+unlocked.map(a=>a.name).join(', ');}
+  renderAchievements();
+ }catch(e){console.error('Achievements:',e);}
+}
+function initAchievements(){
+ achievementRows=achievements(challengeProgress,battleStats,shinyCollection);
+ $('achievement-filter').onchange=renderAchievements;$('achievement-category').onchange=renderAchievements;
+ $('achievement-dismiss').onclick=()=>{$('achievement-notice').hidden=true;};
+ $('achievement-view').onclick=()=>{openTab('hall');$('achievement-panel').open=true;$('achievement-panel').scrollIntoView({block:'start'});$('achievement-notice').hidden=true;};
+ renderAchievements();
+}
 function initHall(){
  for(const region of regions){const o=element('option',region.name);o.value=region.id;$('hall-region').append(o);}
  for(const key of ['hall-region','hall-format','hall-tier'])$(key).onchange=renderHall;
@@ -1066,4 +1102,4 @@ function initRoster(){
  }
  $('roster-search').oninput=filterRoster;$('roster-filter').onchange=filterRoster;filterRoster();
 }
-try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();initReplays();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
+try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();initReplays();initAchievements();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}

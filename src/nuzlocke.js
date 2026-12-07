@@ -142,6 +142,7 @@ function trainerIdentities(key){
  if(key==='trace-p'||key==='trace-e')return ['trace'];
  return [id(t.name)];
 }
+export function defeatedTrainerCount(progress,stats=null){return new Set(trainerVictoryKeys(progress,stats).flatMap(trainerIdentities)).size;}
 export function practiceTrainerUnlocked(progress,key,stats=null){
  const identities=trainerIdentities(key);if(!identities.length)return false;
  const defeated=new Set(trainerVictoryKeys(progress,stats).flatMap(trainerIdentities));

@@ -121,6 +121,15 @@ try{
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
   await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#stats-mode').count(),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
+  // Achievements are retroactive: legacy Brock wins earn First Victory,
+  // not a full league clear. Filtered cards and reload must preserve this.
+  await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
+  assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
+  assert.equal(await page.locator('[data-achievement="clears-1"]').getAttribute('data-earned'),'false');
+  assert.equal(await page.locator('#achievement-list .achievement-card').count(),37);
+  await page.selectOption('#achievement-filter','earned');
+  assert.equal(await page.locator('#achievement-list [data-earned="false"]').count(),0);
+  assert.ok(await page.locator('[data-achievement="trainers-1"]').isVisible());
   // Download an actual complete save, reject a malformed file, restore after a deliberate stats change.
   await page.locator('[data-tab="teams"]').click();await page.locator('#full-backup summary').click();
   console.log('Regional statistics and practice isolation verified:',format);
@@ -145,6 +154,8 @@ try{
   await page.locator('[data-tab="nuzlocke"]').click();
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run),backup.data.nuzlocke.run);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1'))),backup.data.stats);
+  await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
+  assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   assert.deepEqual(errors,[]);console.log('Browser regional draft, practice isolation and full save restore passed:',format);
   await context.close();
  }
