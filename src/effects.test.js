@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createEffectTracker,activeEffects} from './effects.js';
+import {hazardSpriteLayers} from './hazard-sprites.js';
 const labels=(t,key)=>activeEffects(t.state,key).map(e=>e.label);
 test('global and per-side effects track hazard layers, screens, terrain replacement and clearing',()=>{
  const t=createEffectTracker();
@@ -45,4 +46,16 @@ test('charging, recharge and ordinary volatile effects follow start/end events',
 test('illusion reveal retains active effects, normal switch resets them',()=>{
  const t=createEffectTracker();t.event('|switch|p2a: Zoroark|Pikachu|100/100');t.event('|-boost|p2a: Zoroark|spa|2');t.event('|replace|p2a: Zoroark|Zoroark|100/100');assert.deepEqual(labels(t,'p2'),['SpA +2']);
  t.event('|switch|p2a: Golem|Golem|100/100');assert.deepEqual(labels(t,'p2'),[]);
+});
+
+test('battlefield sprites mirror all hazard layers on the affected side, including Court Change and removal',()=>{
+ const t=createEffectTracker(),sprites=side=>hazardSpriteLayers(t.state.sides[side]);
+ for(const line of ['|-sidestart|p1: Player|Spikes','|-sidestart|p1: Player|Spikes','|-sidestart|p1: Player|Spikes','|-sidestart|p1: Player|Spikes','|-sidestart|p1: Player|move: Toxic Spikes','|-sidestart|p1: Player|Toxic Spikes','|-sidestart|p1: Player|Toxic Spikes','|-sidestart|p1: Player|Stealth Rock','|-sidestart|p1: Player|Sticky Web','|-sidestart|p1: Player|Reflect','|-sidestart|p2: Computer|Stealth Rock'])t.event(line);
+ assert.deepEqual(sprites('p1').map(s=>s.key+':'+s.layer),['stickyweb:1','stealthrock:1','spikes:1','spikes:2','spikes:3','toxicspikes:1','toxicspikes:2']);
+ assert.deepEqual(sprites('p2'),[{key:'stealthrock',layer:1}]);
+ t.event('|-swapsideconditions');assert.equal(sprites('p2').length,7);
+ t.event('|-sideend|p2: Computer|Toxic Spikes');assert.equal(sprites('p2').length,5);assert.ok(!sprites('p2').some(s=>s.key==='toxicspikes'));
+ t.event('|-sideend|p2: Computer|Spikes');assert.equal(sprites('p2').length,2);
+ t.event('|-sideend|p2: Computer|Sticky Web');t.event('|-sideend|p2: Computer|Stealth Rock');assert.deepEqual(sprites('p2'),[]);
+ t.reset();assert.deepEqual(sprites('p1'),[]);assert.deepEqual(sprites('p2'),[]);
 });
