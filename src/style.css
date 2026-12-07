@@ -273,3 +273,12 @@ footer details summary{cursor:pointer}footer details p{margin:8px 0 0;font-size:
 .collection-panel{margin:12px 0}.collection-panel summary{cursor:pointer;font-weight:700}.collection-panel summary span{display:block;font-size:12px;font-weight:400}.collection-panel p{font-size:13px;line-height:1.5}.collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.collection-panel select,.collection-panel input{width:100%;min-width:0}.collection-panel label{min-width:0}.collection-mega-status{display:block;font-size:11px}.collection-panel details{margin-top:12px}
 
 #frontier-progress{width:100%;accent-color:#b5e28e}#frontier-offers{display:grid;gap:8px;margin:12px 0}#frontier-offers[hidden]{display:none}#frontier-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}.frontier-mon{display:flex;align-items:center;flex-direction:column;border:1px solid #8194a455;border-radius:8px;padding:6px;text-align:center;font-size:12px}.frontier-record{display:grid;gap:4px;border-bottom:1px solid #8194a433;padding:10px 0;font-size:13px}#frontier-team-source{width:100%;margin-bottom:8px}#frontier .toolbar{flex-wrap:wrap}
+
+/* Side-wide hazard art sits at the feet of the active Pokémon, separate from
+   the accessible effect labels. It never intercepts battle controls. */
+.battlefield-hazards{position:absolute;left:0;right:0;bottom:-3px;height:24px;z-index:2;pointer-events:none;display:flex;justify-content:center;align-items:flex-end;gap:1px}
+.battlefield-hazards:empty{display:none}
+.hazard-sprite{display:block;flex:0 1 27px;width:27px;min-width:0;height:24px;overflow:visible;filter:drop-shadow(0 1px 0 #24362b55)}
+.is-doubles .battlefield-hazards{left:0;right:auto;width:208%;height:24px}
+.is-doubles .hazard-sprite{flex-basis:32px;width:32px}
+@media(max-width:480px){.battlefield-hazards,.is-doubles .battlefield-hazards{height:19px;bottom:-2px}.hazard-sprite,.is-doubles .hazard-sprite{height:19px;flex-basis:23px;width:23px}}
