@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {Dex,Battle} from '@pkmn/sim';import {makeMod,id,occupiesMegaSlot} from './roster.js';import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,frontierFormatsFor,frontierSize,hallTypes,chooseHallType,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,castlePurchase,castleSurvivors,applyCastleHealth,castleHealthSnapshot,castleWinPoints} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
+import {trainers,trainerAceMega} from './trainers.js';import {requireValidTeam} from './validation.js';import {freshFrontier,beginFrontier,chooseRental,enterFrontier,finishFrontier,abandonFrontier,validFrontier,loadFrontier,frontierRewardSources,frontierDifficulty,facilities,frontierSymbolCount,frontierFormatsFor,frontierSize,hallTypes,chooseHallType,frontierBrains,frontierBrain,frontierOpponentTeam,frontierExchangeChoices,resolveFrontierExchange,frontierActive,domeBracket,frontierThresholds,frontierOpponentName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,castlePurchase,castleSurvivors,applyCastleHealth,castleHealthSnapshot,castleWinPoints} from './frontier.js';import {freshCollection,ownedCatalog,pendingRewards,redeemReward} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),owned=ownedCatalog(freshCollection(),catalog);
 const tower=()=>beginFrontier(freshFrontier(),dex,catalog,{facility:'tower',format:'singles',team:randomTeam(owned,3,()=>.4)});
 test('Tower fixes size, team and level; Factory offers three legal distinct-party rentals',()=>{
@@ -298,7 +298,7 @@ test('Castle real simulator health uses original surviving slots and preserves z
  battle.megaArenaCastleSetup=b=>{refs=applyCastleHealth(b,p.run);};
  battle.setPlayer('p1',{name:'Player',team:castleSurvivors(p.run).map(i=>JSON.parse(JSON.stringify(team[i])))});
  battle.setPlayer('p2',{name:'Opponent',team:randomTeam(catalog,3,()=>.7)});
- assert.equal(refs.length,2);assert.equal(refs[0].hp,Math.max(1,Math.floor(refs[0].maxhp*.4)));
+ assert.equal(refs.length,2);assert.equal(refs[0].hp,Math.max(1,Math.ceil(refs[0].maxhp*.4)));
  battle.choose('p1','team 21');battle.choose('p2','team 123');assert.equal(battle.turn,1);
  refs[0].hp=0;assert.deepEqual(castleHealthSnapshot(refs,p.run).slice(0,2),[0,0]);battle.destroy();
 });
@@ -334,4 +334,47 @@ test('Hall locks one Pokémon, commits each of eighteen types once, and grants b
  }
  assert.equal(p.run.status,'complete');assert.equal(p.run.hallCleared.length,18);assert.equal(frontierRewardSources(p).length,2);
  const regular=catalog.find(x=>!x.mega&&x.id==='butterfree');const nonMega=beginFrontier(freshFrontier(),dex,catalog,{facility:'hall',format:'singles',team:[regular.set]});assert.equal(nonMega.run.mega,null);assert.ok(validFrontier(nonMega));
+});
+
+test('restoring integer HP snapshots does not cause passive attrition between battles',()=>{
+ for(const facility of ['pyramid','castle']){
+  const team=randomTeam(owned,3,()=>.4);
+  let p=beginFrontier(freshFrontier(),dex,catalog,{facility,format:'singles',team});
+  const hp=[37,59,81];p={...p,run:{...p.run,[facility]:{...p.run[facility],hp}}};
+  const party=[{hp:317,maxhp:317},{hp:389,maxhp:389},{hp:251,maxhp:251}];
+  const battle={p1:{pokemon:party},initEffectState:s=>s};
+  const apply=facility==='pyramid'?applyPyramidHealth:applyCastleHealth,snapshot=facility==='pyramid'?pyramidHealthSnapshot:castleHealthSnapshot;
+  for(let i=0;i<14;i++){const refs=apply(battle,p.run);assert.deepEqual(snapshot(refs,p.run),hp);}
+ }
+});
+test('complete Frontier progression matrix: all legal formats, opponents, retries, save round-trips and reward totals',()=>{
+ const doubles=doublesCatalog(Dex,dex,catalog);
+ let p=freshFrontier(),battleCount=0;
+ for(const facility of facilities)for(const format of frontierFormatsFor(facility.id)){
+  const builds=format==='doubles'?doubles:catalog,size=frontierSize(format,facility.id);
+  p=beginFrontier(p,dex,builds,{facility:facility.id,format,team:randomTeam(builds,size,()=>.41),rng:()=>.371});
+  if(p.run.status==='choose')p=chooseRental(p,dex,builds,0);
+  const {silver,gold}=frontierThresholds(facility.id);
+  for(let i=0;i<gold;i++){
+   if(p.run.status==='exchange')p=resolveFrontierExchange(p,Dex,dex,builds);
+   if(p.run.status==='room')p=choosePikeDoor(p,0);
+   if(p.run.status==='explore')for(const tile of [1,2,5,8])p=movePyramid(p,tile);
+   if(p.run.status==='roulette')p=spinArcade(p);
+   if(p.run.status==='halltype')p=chooseHallType(p,hallTypes.find(type=>!p.run.hallCleared.includes(type)));
+   assert.equal(p.run.wins,i);assert.ok(validFrontier(p),facility.id+':'+format+':'+i);
+   const foe=frontierOpponentTeam(Dex,dex,builds,p.run,()=>.01);
+   assert.equal(foe.length,size);requireValidTeam(Dex,dex,foe);
+   const retry=finishFrontier(enterFrontier(p),'error');
+   assert.deepEqual(frontierOpponentTeam(Dex,dex,builds,retry.run,()=>.99),foe);
+   assert.equal(frontierDifficulty(p.run),i>=silver-1||pikeRoom(p.run)?.id==='ambush'?'hard':'normal');
+   assert.deepEqual(loadFrontier(JSON.stringify(p)),p);
+   p=finishFrontier(enterFrontier(p),'win',undefined,foe);
+   battleCount++;assert.ok(validFrontier(p));
+  }
+  assert.equal(p.run.status,'complete');
+ }
+ assert.equal(battleCount,276);assert.equal(frontierSymbolCount(p),38);
+ const rewards=frontierRewardSources(p);assert.equal(new Set(rewards.map(r=>r.key)).size,38);
+ assert.equal(rewards.reduce((n,r)=>n+r.pokemon,0),190);assert.equal(rewards.reduce((n,r)=>n+r.megas,0),76);
+ assert.deepEqual(loadFrontier(JSON.stringify(p)),p);
 });
