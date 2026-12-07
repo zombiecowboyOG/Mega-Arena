@@ -3,10 +3,11 @@
 import {id,occupiesMegaSlot} from './roster.js';
 import {randomTeam} from './builds.js';
 import {makeTrainerTeam,trainerAceMega} from './trainers.js';
+import {requireValidTeam} from './validation.js';
 export const FRONTIER_KEY='mega.frontier.v1';
 export const facilities=Object.freeze([
  {id:'tower',name:'Battle Tower',description:'Bring an owned team and keep it for the entire streak.'},
- {id:'factory',name:'Battle Factory',description:'Choose one of three randomly generated rental teams and keep it for the streak.'}
+ {id:'factory',name:'Battle Factory',description:'Choose one of three rental teams. After each win before Gold, optionally exchange one Pokémon with the defeated opponent.'}
 ]);
 export const frontierFormats=['singles','doubles'];
 export const frontierSize=f=>f==='doubles'?4:3;
@@ -42,7 +43,7 @@ const validSet=s=>obj(s)&&str(s.species)&&Array.isArray(s.moves)&&s.moves.length
 const validTeam=(team,format)=>Array.isArray(team)&&team.length===frontierSize(format)&&team.every(validSet)&&new Set(team.map(s=>id(s.species))).size===team.length;
 export const freshFrontier=()=>({version:1,run:null,records:{}});
 const recordKeys=facilities.flatMap(f=>frontierFormats.map(format=>frontierRecordKey(f.id,format)));
-export const frontierActive=p=>['choose','ready','battle'].includes(p?.run?.status);
+export const frontierActive=p=>['choose','ready','exchange','battle'].includes(p?.run?.status);
 export function validFrontier(p,{allowBattle=false}={}){
  if(!obj(p)||p.version!==1||!obj(p.records)||!Object.entries(p.records).every(([k,r])=>{
   if(!recordKeys.includes(k)||!obj(r)||!int(r.best,0,GOLD_WINS))return false;
@@ -54,7 +55,10 @@ export function validFrontier(p,{allowBattle=false}={}){
   return true;
  }))return false;
  if(p.run===null)return true;
- const r=p.run;if(!obj(r)||!str(r.id)||!frontierFacility(r.facility)||!frontierFormats.includes(r.format)||!int(r.wins,0,GOLD_WINS)||!['choose','ready','failed','complete',...(allowBattle?['battle']:[])].includes(r.status)||!Array.isArray(r.offers)||!(r.mega===null||safeId(r.mega)))return false;
+ const r=p.run;if(!obj(r)||!str(r.id)||!frontierFacility(r.facility)||!frontierFormats.includes(r.format)||!int(r.wins,0,GOLD_WINS)||!['choose','ready','exchange','failed','complete',...(allowBattle?['battle']:[])].includes(r.status)||!Array.isArray(r.offers)||!(r.mega===null||safeId(r.mega)))return false;
+ if(r.status==='exchange'){
+  if(r.facility!=='factory'||!int(r.wins,1,GOLD_WINS-1)||!validTeam(r.exchange?.opponent,r.format))return false;
+ }else if(r.exchange!==undefined)return false;
  if(r.status==='choose')return r.facility==='factory'&&r.wins===0&&r.team===null&&r.mega===null&&r.offers.length===3&&r.offers.every(t=>validTeam(t,r.format));
  if(r.offers.length!==0)return false;
  if(r.team===null)return r.status==='failed'&&r.wins===0&&r.mega===null;
@@ -94,12 +98,34 @@ export function chooseRental(p,dex,catalog,index){
  const team=normalizeTeam(dex,r.offers[index],r.format);
  return {...p,run:{...r,status:'ready',team,mega:megaID(dex,catalog,team),offers:[]}};
 }
+// Only the exact opponent defeated in the last battle is eligible. Copy the
+// original set, including its item, nature and moves, never battle mutations.
+function exchangedTeam(Dex,dex,catalog,r,outgoing,incoming){
+ if(r?.status!=='exchange'||!int(outgoing,0,r.team.length-1)||!int(incoming,0,r.exchange.opponent.length-1))throw Error('Choose an available rental exchange.');
+ const team=normalizeTeam(dex,r.team.map((s,i)=>i===outgoing?r.exchange.opponent[incoming]:s),r.format);
+ requireValidTeam(Dex,dex,team);
+ return {team,mega:megaID(dex,catalog,team)};
+}
+export function frontierExchangeChoices(Dex,dex,catalog,run){
+ if(run?.status!=='exchange')return [];
+ const options=[];
+ for(let outgoing=0;outgoing<run.team.length;outgoing++)for(let incoming=0;incoming<run.exchange.opponent.length;incoming++){
+  try{exchangedTeam(Dex,dex,catalog,run,outgoing,incoming);options.push({outgoing,incoming});}catch{}
+ }
+ return options;
+}
+export function resolveFrontierExchange(p,Dex,dex,catalog,choice=null){
+ const r=p.run;if(r?.status!=='exchange')throw Error('No rental exchange is pending.');
+ const {exchange,...rest}=r;
+ const replacement=choice===null?{}:exchangedTeam(Dex,dex,catalog,r,choice.outgoing,choice.incoming);
+ return {...p,run:{...rest,...replacement,status:'ready',reason:''}};
+}
 export function enterFrontier(p){
  if(p.run?.status!=='ready')throw Error('No Frontier battle is ready.');
  return {...p,run:{...p.run,status:'battle'}};
 }
 export const frontierDifficulty=r=>r.wins>=SILVER_WINS-1?'hard':'normal';
-export function finishFrontier(p,outcome,date=new Date().toISOString()){
+export function finishFrontier(p,outcome,date=new Date().toISOString(),opponent=null){
  const r=p.run;if(r?.status!=='battle')return p;
  if(outcome==='error')return {...p,run:{...r,status:'ready',reason:'Technical error; retry this battle.'}};
  if(outcome!=='win')return {...p,run:{...r,status:'failed',reason:outcome==='forfeit'?'Streak forfeited.':outcome==='draw'?'Draw ended the streak.':'Streak ended in defeat.'}};
@@ -107,11 +133,14 @@ export function finishFrontier(p,outcome,date=new Date().toISOString()){
  const snapshot=()=>({date,team:r.team.map(s=>id(s.species)),mega:r.mega});
  if(wins===SILVER_WINS&&!next.silver)next.silver=snapshot();
  if(wins===GOLD_WINS&&!next.gold)next.gold=snapshot();
- return {...p,records:{...p.records,[key]:next},run:{...r,wins,status:wins===GOLD_WINS?'complete':'ready',reason:''}};
+ // Snapshot the team that actually earned the Symbol before any exchange.
+ const exchange=r.facility==='factory'&&wins<GOLD_WINS&&validTeam(opponent,r.format)?{opponent:clone(opponent)}:null;
+ return {...p,records:{...p.records,[key]:next},run:{...r,wins,status:wins===GOLD_WINS?'complete':exchange?'exchange':'ready',reason:'',...(exchange?{exchange}:{})}};
 }
 export function abandonFrontier(p){
  if(!frontierActive(p)||p.run.status==='battle')throw Error('No idle Frontier streak to abandon.');
- return {...p,run:{...p.run,status:'failed',offers:[],reason:'Streak abandoned.'}};
+ const {exchange,...run}=p.run;
+ return {...p,run:{...run,status:'failed',offers:[],reason:'Streak abandoned.'}};
 }
 export function frontierRewardSources(p){
  const out=[];
