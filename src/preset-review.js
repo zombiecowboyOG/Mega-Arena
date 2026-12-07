@@ -61,6 +61,12 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   item=dex.items.get(s.item);held=id(s.item);main=(s.evs.atk||0)>(s.evs.spa||0)?'atk':(s.evs.spa||0)>(s.evs.atk||0)?'spa':strength('atk')>strength('spa')?'atk':'spa';
   if(!changes.includes(reason))changes.push(reason);return true;
  }
+ if(p.id==='noctowlmega'){
+  const moves=format==='doubles'?['Hyper Voice','Air Slash','Tailwind','Protect']:['Boomburst','Shadow Ball','Roost','Nasty Plot'];
+  if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Mega Noctowl Tinted Lens attacker'))throw Error('Invalid Mega Noctowl '+format+' preset');
+  s.ability='Tinted Lens';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
+  return {...p,set:s,role:'special',review:changes};
+ }
  if(p.id==='furretmega'){
   const doubles=format==='doubles';
   const moves=doubles?['Body Slam','Knock Off','Follow Me','Protect']:['Double-Edge','Knock Off','U-turn','Tidy Up'];

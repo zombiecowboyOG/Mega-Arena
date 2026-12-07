@@ -37,6 +37,7 @@ rows.push(['Moltres-Mega','Flame Body','','Timid','special','Flamethrower|Hurric
 rows.push(['Mew-Mega','Synchronize','','Jolly','physical','U-turn|Knock Off|Close Combat|Ice Spinner']);
 rows.push(['Typhlosion-Mega','Flash Fire','','Timid','special','Eruption|Flamethrower|Scorching Sands|Focus Blast']);
 rows.push(['Furret-Mega','Frisk','','Jolly','physical','Double-Edge|Knock Off|U-turn|Tidy Up']);
+rows.push(['Noctowl-Mega','Tinted Lens','','Timid','special','Boomburst|Shadow Ball|Roost|Nasty Plot']);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
