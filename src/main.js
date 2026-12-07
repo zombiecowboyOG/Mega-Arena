@@ -594,9 +594,9 @@ function renderChallengeLoadout(run,builds){
   head.append(identity,button('Edit',()=>{
    try{
     const live=challengeProgress.run;if(live?.status!=='draft'||live.id!==run.id||live.draftLoadout?.key!==run.draftLoadout.key||session)throw Error('This draft is not editable.');
-    openSetEditor({Dex,dex,catalog:builds,set:live.draftLoadout.team[i],index:i,fixedSample:sample,allowItem:item=>draftItemAllowed(dex,sample,item),...defaultEditorOptions(formatFor(live)),onApply:(updated,makeDefault)=>{
+    openSetEditor({Dex,dex,catalog:builds,set:live.draftLoadout.team[i],index:i,fixedSample:sample,allowItem:item=>draftItemAllowed(dex,sample,item),onApply:updated=>{
      const current=challengeProgress.run;if(current?.status!=='draft'||current.id!==run.id||current.draftLoadout?.key!==run.draftLoadout.key)throw Error('The draft has changed.');
-     const next=editDraftSlot(Dex,dex,builds,current,i,updated);if(makeDefault)storeDefault(formatFor(current),updated,sample.id);saveDraftLoadout(next);if(makeDefault){$('challenge-status').textContent='Personal '+teamFormatLabel(formatFor(current))+' default saved for '+displaySpecies(sample.label)+'.';updatePreview();}
+     const next=editDraftSlot(Dex,dex,builds,current,i,updated);saveDraftLoadout(next);$('challenge-status').textContent='Set saved for this draft only. Personal defaults are unchanged.';
     }});
    }catch(e){$('challenge-status').textContent=e.message;}
   },!!session));

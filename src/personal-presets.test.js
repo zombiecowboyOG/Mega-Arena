@@ -4,7 +4,7 @@ import {Dex} from '@pkmn/sim';
 import {makeMod} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
 import {emptyPersonalPresets,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
-import {selectDraftLoadout} from './challenge-loadout.js';
+import {selectDraftLoadout,editDraftSlot} from './challenge-loadout.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),doubles=doublesCatalog(Dex,dex,catalog);
 const p=(key,builds=catalog)=>builds.find(p=>p.id===key);
 test('personal defaults persist independently of format, Mega form and original AI samples',()=>{
@@ -27,4 +27,8 @@ test('draft loadouts use saved base and Mega sets without changing picks or oppo
  const run={status:'draft',picks:['jolteon','charizard','dewgong','blastoise','arcanine','clefable']};
  const loadout=selectDraftLoadout(Dex,dex,catalog,run,'0:jolteonmega',playerCatalog(Dex,dex,catalog,store,'singles'));
  assert.equal(loadout.team[0].name,'Mega');assert.equal(loadout.team[2].name,'Regular');assert.equal(loadout.team[0].item,mega.item);assert.notEqual(p('dewgong').set.name,'Regular');
+ const snapshot=JSON.stringify(store);const edited=editDraftSlot(Dex,dex,catalog,{...run,draftLoadout:loadout},2,{...loadout.team[2],name:'Draft Only',nature:'Serious'});
+ assert.equal(edited.team[2].name,'Draft Only');assert.equal(JSON.stringify(store),snapshot);
+ const future=selectDraftLoadout(Dex,dex,catalog,run,'0:jolteonmega',playerCatalog(Dex,dex,catalog,store,'singles'));
+ assert.equal(future.team[2].name,'Regular');assert.equal(future.team[2].nature,base.nature);
 });
