@@ -70,6 +70,7 @@
 <div class="toolbar battle-toolbar">
 <button id="start">Start battle</button>
 <button id="stop" disabled>End battle</button>
+<button id="open-replays" type="button">Replays</button>
 <span id="status">Ready to start</span>
 </div>
 <div id="challenge-battle" class="panel challenge-battle" hidden>
@@ -449,6 +450,13 @@
 <details class="rules-note"><summary>How statistics are measured</summary><p>Only regional Nuzlocke battles contribute to these records. Practice, spectator and automated playtest results are excluded, including historical results. Win rate excludes draws and unresolved battles but includes forfeits. Mega survival and direct damage are measured after evolution. Expanded role metrics use only battles with those measurements. Records are saved in this browser.</p></details>
 </section>
 </main>
+<dialog id="replay-dialog" aria-labelledby="replay-dialog-title">
+<div class="reference-head"><h2 id="replay-dialog-title">Battle replays</h2><button id="close-replays" type="button">Close</button></div>
+<p>Only your five newest recorded battles are kept. Save a replay to your device before it is replaced. Imported files are viewed without adding to local storage.</p>
+<div class="toolbar"><span id="replay-count"></span><label>Open replay file <input id="replay-import" type="file" accept=".json,application/json"></label></div>
+<p id="replay-status" role="status"></p><div id="replay-list"></div>
+<section id="replay-viewer" hidden><h3 id="replay-title"></h3><p id="replay-result"></p><div id="replay-board"></div><p id="replay-message" role="status"></p><div class="toolbar"><button id="replay-prev">Previous</button><button id="replay-play">Play</button><button id="replay-next">Next</button><label>Speed<select id="replay-speed"><option value="700">Slow</option><option value="350" selected>Normal</option><option value="100">Fast</option></select></label></div><label id="replay-progress"></label><input id="replay-position" aria-label="Replay event position" type="range" min="0" max="0" value="0"><div id="replay-log"></div></section>
+</dialog>
 <dialog id="reference-dialog" aria-labelledby="reference-title">
 <div class="reference-head">
 <h2 id="reference-title">Battle reference</h2>

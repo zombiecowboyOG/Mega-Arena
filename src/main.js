@@ -20,6 +20,7 @@ import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
 import {cloneSet,parseTeamText,replaceTeamSlot,sampleForSet,megaFormForSet,calculatedStats} from './team-builder.js';
 import {openSetEditor} from './set-editor.js';
 import {estimateDamage} from './damage-calculator.js';
+import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
 import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
 import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,personalPresetForSet,playerPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
 import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
@@ -362,8 +363,14 @@ function saveEditor(asNew=false){
 function downloadText(name,text,type='text/plain'){
  const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
+let replayLibrary=loadReplays(localStorageSafe(REPLAY_KEY));
+let replayStorageError=false;
+function persistReplays(){try{localStorage.setItem(REPLAY_KEY,JSON.stringify(replayLibrary));replayStorageError=false;}catch{replayStorageError=true;}}
+function replaySlots(){return Object.fromEntries(Object.entries(active).map(([key,p])=>[key,p?[p.species,Math.max(0,Math.min(100,Math.round(100*p.hp/p.max))),p.status||'',battleShiny(p.species,key.startsWith('p1')?'p1':'p2',p.ident)]:null]));}
+function recordReplayFrame(message){session?.replay?.capture(effects.state.turn,message,replaySlots());}
+function storeFinishedReplay(outcome,message){try{const replay=session?.replay?.finish(outcome,message,effects.state.turn,replaySlots());if(replay){replayLibrary=addReplay(replayLibrary,replay);persistReplays();renderReplayLibrary();}}catch(e){console.error('Replay save:',e);}}
 function currentBackup(){
- return makeBackup({teams:teamLibrary,presets:personalPresets,shinies:shinyCollection,nuzlocke:challengeProgress,stats:competitiveStats(battleStats),preferences:Object.fromEntries(['difficulty','difficulty1','battle-speed'].map(k=>[k,$(k).value]))});
+ return makeBackup({teams:teamLibrary,presets:personalPresets,shinies:shinyCollection,nuzlocke:challengeProgress,stats:competitiveStats(battleStats),replays:replayLibrary,preferences:Object.fromEntries(['difficulty','difficulty1','battle-speed'].map(k=>[k,$(k).value]))});
 }
 function backupBusy(){return !!session||!!testController;}
 function backupFilename(){return 'mega-arena-save-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';}
@@ -384,7 +391,7 @@ function initBackup(){
    const doc=parseBackup(await file.text());
    pending=doc;const counts=backupSummary(doc);
    summary.append(element('p','Backup created: '+new Date(doc.createdAt).toLocaleString()));
-   for(const [label,value] of [['Saved teams',counts.teams],['Personal defaults',counts.presets],['Shiny unlocks',counts.shinies],['Regional crests',counts.crests],['Hall of Fame entries',counts.hall],['Recorded Nuzlocke battles',counts.battles],['Regional run',counts.run]]){
+   for(const [label,value] of [['Saved teams',counts.teams],['Personal defaults',counts.presets],['Shiny unlocks',counts.shinies],['Regional crests',counts.crests],['Hall of Fame entries',counts.hall],['Recorded Nuzlocke battles',counts.battles],['Recent replays',counts.replays],['Regional run',counts.run]]){
     const row=element('div');row.className='report-row';row.append(element('span',label),element('strong',String(value)));summary.append(row);
    }
    review.hidden=false;status.textContent='Backup validated. Review the contents before restoring.';
@@ -527,8 +534,9 @@ function event(line){
  const [,kind,ident,details]=line.split('|');
  if(['switch','drag','replace'].includes(kind)&&/^p1[ab]: /.test(ident||'')){
   const discovery=announceShinies(shinyKey(dex,speciesOf(details)),ident.startsWith('p1b:')?'p1b':'p1');
-  if(discovery)return discovery;
+  if(discovery){recordReplayFrame([message,discovery].filter(Boolean).join(' '));return discovery;}
  }
+ recordReplayFrame(message);
  return message;
 }
 let calcRequest=null;
@@ -872,6 +880,51 @@ function renderDamageCalculator(){
   }
  }
 }
+let viewingReplay=null,replayFrames=[],replayIndex=0,replayTimer=null;
+function pauseReplay(){if(replayTimer!==null){clearTimeout(replayTimer);replayTimer=null;}$('replay-play').textContent='Play';}
+function renderReplayLibrary(){
+ const list=$('replay-list');list.replaceChildren();
+ $('replay-count').textContent=replayLibrary.replays.length+' / '+REPLAY_LIMIT+' recent replays'+(replayStorageError?' · Browser storage unavailable; export to keep them.':'');
+ if(!replayLibrary.replays.length){list.append(element('p','No recorded battles yet.'));return;}
+ for(const replay of replayLibrary.replays){
+  const row=element('article');row.className='replay-card';
+  row.append(element('strong',replay.p1+' vs '+replay.p2),element('small',new Date(replay.date).toLocaleString()+' · '+teamFormatLabel(replay.format)+' · '+(replay.mode==='challenge'?'Nuzlocke':replay.mode==='spectate'?'AI vs AI':'Practice')+' · '+replay.outcome+(replay.truncated?' · Partial recording':'')));
+  const actions=element('div');actions.className='toolbar';
+  actions.append(button('Watch',()=>openReplay(replay)),button('Save to device',()=>downloadText('mega-arena-replay-'+replay.id.replace(/[^a-zA-Z0-9-]/g,'')+'.json',exportReplay(replay),'application/json')),button('Delete',()=>{if(!confirm('Delete this local replay? Exported files will not be affected.'))return;if(viewingReplay?.id===replay.id)closeReplayViewer();replayLibrary=removeReplay(replayLibrary,replay.id);persistReplays();renderReplayLibrary();}));row.append(actions);list.append(row);
+ }
+}
+function closeReplayViewer(){pauseReplay();viewingReplay=null;replayFrames=[];$('replay-viewer').hidden=true;}
+function openReplay(replay){pauseReplay();viewingReplay=replay;replayFrames=replayTimeline(replay);replayIndex=0;$('replay-viewer').hidden=false;$('replay-title').textContent=replay.p1+' vs '+replay.p2;$('replay-result').textContent=replay.result+(replay.truncated?' — Recording reached its size limit; some events omitted.':'');$('replay-position').max=String(replayFrames.length-1);renderReplayFrame();$('replay-viewer').scrollIntoView({block:'nearest'});}
+function renderReplayFrame(){
+ const frame=replayFrames[replayIndex];if(!frame)return;
+ $('replay-position').value=String(replayIndex);$('replay-progress').textContent='Turn '+frame.turn+' · Event '+(replayIndex+1)+' / '+replayFrames.length;
+ $('replay-prev').disabled=replayIndex===0;$('replay-next').disabled=replayIndex>=replayFrames.length-1;
+ const board=$('replay-board');board.replaceChildren();
+ for(const key of ['p2','p2b','p1','p1b']){
+  if(key.endsWith('b')&&viewingReplay.format!=='doubles')continue;
+  const card=element('div');card.className='replay-slot';const slot=frame.slots[key];
+  card.append(element('small',(key.startsWith('p1')?'Side 1':'Side 2')+(viewingReplay.format==='doubles'?(key.endsWith('b')?' · B':' · A'):'')));
+  if(slot){const [species,hp,status,shiny]=slot;if(dex.species.get(species).exists)card.append(pokemonImage(species,'replay-sprite',shiny));card.append(element('strong',(shiny?'★ ':'')+displaySpecies(species)));const bar=element('div');bar.className='hp'+(hp<25?' low':'');const fill=element('i');fill.style.width=hp+'%';bar.append(fill);card.append(bar,element('small',hp+'%'+(status?' · '+status.toUpperCase():'')));}else card.append(element('span','Empty'));
+  board.append(card);
+ }
+ $('replay-message').textContent=frame.message||'Field updated';
+ const logBox=$('replay-log');logBox.replaceChildren();
+ for(const f of replayFrames.slice(Math.max(0,replayIndex-19),replayIndex+1))if(f.message)logBox.append(element('div',f.message));logBox.scrollTop=logBox.scrollHeight;
+}
+function stepReplay(delta){pauseReplay();replayIndex=Math.max(0,Math.min(replayFrames.length-1,replayIndex+delta));renderReplayFrame();}
+function playReplay(){
+ if(!viewingReplay)return;if(replayTimer!==null){pauseReplay();return;}
+ if(replayIndex===replayFrames.length-1){replayIndex=0;renderReplayFrame();}
+ $('replay-play').textContent='Pause';
+ const next=()=>{if(replayIndex>=replayFrames.length-1){pauseReplay();return;}replayIndex++;renderReplayFrame();replayTimer=setTimeout(next,Number($('replay-speed').value)||350);};
+ replayTimer=setTimeout(next,Number($('replay-speed').value)||350);
+}
+function initReplays(){
+ const dialog=$('replay-dialog');$('open-replays').onclick=()=>{renderReplayLibrary();dialog.showModal();};$('close-replays').onclick=()=>dialog.close();dialog.addEventListener('close',closeReplayViewer);
+ $('replay-play').onclick=playReplay;$('replay-prev').onclick=()=>stepReplay(-1);$('replay-next').onclick=()=>stepReplay(1);$('replay-position').oninput=()=>{pauseReplay();replayIndex=Number($('replay-position').value);renderReplayFrame();};
+ $('replay-import').onchange=async()=>{const input=$('replay-import'),file=input.files?.[0];input.value='';if(!file)return;try{if(file.size>(MAX_REPLAY_CHARS+4096)*4)throw Error('Replay file is too large.');const replay=parseReplay(await file.text());if(!dialog.open)return;openReplay(replay);$('replay-status').textContent='Imported for viewing only; your five saved replays are unchanged.';}catch(e){$('replay-status').textContent=e.message;}};
+ renderReplayLibrary();
+}
 function initDamageCalculator(){
  $('damage-calculator').addEventListener('toggle',renderDamageCalculator);
  for(const k of ['damage-calc-attacker','damage-calc-target','damage-calc-hp','damage-calc-def','damage-calc-spd','damage-calc-nature','damage-calc-ability'])$(k).addEventListener('change',renderDamageCalculator);
@@ -935,6 +988,7 @@ function initChallenge(){
 }
 function finish(message,outcome='error',winner=null){const challenge=session?.challenge;
  announceShinies();
+ storeFinishedReplay(outcome,message);
  if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
  serial++;session=null;calcRequest=null;renderDamageCalculator();pendingChallenge=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome));else renderChallenge()}
 async function start(challenge=false){
@@ -956,7 +1010,7 @@ async function start(challenge=false){
   const format=doubles?'doubles':'singles',mode=challenge?'challenge':watch?'spectate':'human',difficulty=challenge?run.difficulty:$('difficulty').value;
   const tracked=challenge?[{side:'p1',sets:side1,opponentSets:side2,opponentKey:key2,opponent:label2,difficulty,selfDifficulty:''}]:[];
   for(const x of tracked){const focus=identifyMega(dex,builds,x.sets);x.metrics=createMetrics(focus,dex,x.side);x.meta={mega:focus?.id||'none',format,mode,difficulty:x.difficulty,selfDifficulty:x.selfDifficulty,opponentKey:x.opponentKey,opponent:x.opponent,size:x.sets.length};}
-  session={streams,challenge,doubles,watch,tracked,shinyTeam:side1,shinies:createShinyBattle(shinyCollection,{enabled:!watch,onUnlock:persistShinies})};renderParties();if(challenge)saveChallenge(enterBattle(challengeProgress,catalog));else renderChallenge();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
+  session={streams,challenge,doubles,watch,tracked,shinyTeam:side1,replay:createReplayRecorder({format,mode:challenge?'challenge':watch?'spectate':'practice',p1:label1,p2:label2}),shinies:createShinyBattle(shinyCollection,{enabled:!watch,onUnlock:persistShinies})};renderParties();if(challenge)saveChallenge(enterBattle(challengeProgress,catalog));else renderChallenge();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
   clearActions(watch?'Watching AI battle…':'Preparing battle…');setStatus('Battle in progress');$('matchup').scrollIntoView({block:'start',behavior:'instant'});
   const ai2=new ArenaAI(streams.p2,dex,battleStream,{difficulty:challenge?run.difficulty:$('difficulty').value});
   const ai1=watch?new ArenaAI(streams.p1,dex,battleStream,{difficulty:$('difficulty1').value}):null;
@@ -1012,4 +1066,4 @@ function initRoster(){
  }
  $('roster-search').oninput=filterRoster;$('roster-filter').onchange=filterRoster;filterRoster();
 }
-try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
+try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();initReplays();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}

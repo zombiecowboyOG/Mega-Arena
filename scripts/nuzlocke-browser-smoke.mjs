@@ -72,15 +72,16 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'ready');
   await page.locator('#challenge-return').click();
   await page.locator('[data-tab="battle"]').click();
-  assert.ok(await page.locator('#side2-source option[value="sinnoh-cynthia"]').isDisabled());
-  assert.ok(await page.locator('#side2-source option[value="unova-marshall"]').isDisabled());
-  assert.ok(await page.locator('#side1-source option[value="sinnoh-cynthia"]').isDisabled());
-  assert.ok(await page.locator('#side2-source option[value="brock"]').isEnabled());
+  // Native option.disabled is the actual selection gate; Playwright's actionability checks are not reliable for hidden option elements on mobile.
+  assert.equal(await page.locator('#side2-source option[value="sinnoh-cynthia"]').evaluate(el=>el.disabled),true);
+  assert.equal(await page.locator('#side2-source option[value="unova-marshall"]').evaluate(el=>el.disabled),true);
+  assert.equal(await page.locator('#side1-source option[value="sinnoh-cynthia"]').evaluate(el=>el.disabled),true);
+  assert.equal(await page.locator('#side2-source option[value="brock"]').evaluate(el=>el.disabled),false);
   await page.selectOption('#side2-source','brock');
   assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Brock trainer sprite');
   assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
   // Development playtests intentionally remain unrestricted.
-  assert.ok(await page.locator('#test-opponent option[value="sinnoh-cynthia"]').isEnabled());
+  assert.equal(await page.locator('#test-opponent option[value="sinnoh-cynthia"]').evaluate(el=>el.disabled),false);
   await page.selectOption('#side2-source','random');
   assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
   // Reopen the preview and start a real regional battle. Merely opening it must not forfeit or advance the run.
@@ -108,6 +109,16 @@ try{
   assert.ok(await page.locator('#damage-calc-results h3').count()>0,await page.locator('#damage-calc-results').textContent());
   await page.locator('#damage-calculator > summary').click();
   await page.locator('#stop').click();assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
+  const replays=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')));assert.ok(replays.replays.length>=1&&replays.replays.length<=5);assert.equal(replays.replays[0].mode,'practice');
+  await page.locator('#open-replays').click();await page.locator('#replay-dialog').waitFor({state:'visible'});
+  await page.locator('#replay-list .replay-card').first().getByRole('button',{name:'Watch',exact:true}).click();
+  assert.ok(await page.locator('#replay-viewer').isVisible());await page.locator('#replay-next').click();
+  const replayDownload=page.waitForEvent('download');await page.locator('#replay-list .replay-card').first().getByRole('button',{name:'Save to device',exact:true}).click();const replayBytes=await readFile(await (await replayDownload).path());
+  assert.equal(JSON.parse(replayBytes).format,'mega-arena-replay');
+  await page.locator('#replay-import').setInputFiles({name:'saved-replay.json',mimeType:'application/json',buffer:replayBytes});await page.waitForFunction(()=>document.getElementById('replay-status').textContent.includes('Imported for viewing only'));
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1'))),replays);
+  await page.locator('#close-replays').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
   await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#stats-mode').count(),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
   // Download an actual complete save, reject a malformed file, restore after a deliberate stats change.
@@ -120,7 +131,7 @@ try{
   const backupFile=await downloadResult;
   if(backupFile instanceof Error)throw Error('Full save export failed: '+await page.locator('#full-backup-status').textContent()+'; '+backupFile.message);
   const backupBytes=await readFile(await backupFile.path()),backup=JSON.parse(backupBytes);
-  assert.equal(backup.format,'mega-arena-save');assert.equal(backup.data.nuzlocke.run.id,locked.id);assert.deepEqual(backup.data.stats,JSON.parse(recorded));
+  assert.equal(backup.format,'mega-arena-save');assert.equal(backup.data.nuzlocke.run.id,locked.id);assert.deepEqual(backup.data.stats,JSON.parse(recorded));assert.deepEqual(backup.data.replays,replays);
   await page.locator('#full-backup-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});
   await page.waitForFunction(()=>document.getElementById('full-backup-status').textContent.includes('Invalid backup'));
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
