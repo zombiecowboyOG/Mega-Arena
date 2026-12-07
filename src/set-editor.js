@@ -22,7 +22,7 @@ function searchable(label,values,current,onChange){
  search.oninput=render;list.onchange=()=>{selected=list.value;onChange(selected);};render();
  box.append(title,search,list);return box;
 }
-export function openSetEditor({Dex,dex,catalog,set,index,onApply}){
+export function openSetEditor({Dex,dex,catalog,set,index,onApply,fixedSample=null,allowItem=()=>true}){
  const dialog=document.getElementById('set-editor'),body=document.getElementById('set-editor-body'),error=document.getElementById('set-editor-error');
  let draft=cloneSet(set);
  const redraw=()=>{
@@ -32,10 +32,16 @@ export function openSetEditor({Dex,dex,catalog,set,index,onApply}){
   section.append(el('h3','Pokémon & sample set'));
   let picked=sample?.id||catalog.find(p=>id(p.set.species)===base.id)?.id||'';
   const speciesOptions=catalog.map(p=>({value:p.id,label:p.label}));
-  section.append(searchable('Pokémon or Mega form',speciesOptions,picked,v=>picked=v));
   const sampleActions=el('div');sampleActions.className='toolbar';
-  sampleActions.append(btn('Load selected sample',()=>{const p=catalog.find(x=>x.id===picked);if(p){draft=cloneSet(p.set);redraw()}}),btn('Reset current sample',()=>{const p=sampleForSet(catalog,draft);if(p){draft=cloneSet(p.set);redraw()}}));
-  section.append(sampleActions,el('p','Selecting a sample replaces only this slot. Your edits are not saved until Apply set.'));
+  if(fixedSample){
+   section.append(el('strong',fixedSample.label));
+   sampleActions.append(btn('Restore sample set',()=>{draft=cloneSet(fixedSample.set);redraw()}));
+   section.append(sampleActions,el('p','Your drafted Pokémon and selected Mega are fixed. Customize its set, then select Apply set.'));
+  }else{
+   section.append(searchable('Pokémon or Mega form',speciesOptions,picked,v=>picked=v));
+   sampleActions.append(btn('Load selected sample',()=>{const p=catalog.find(x=>x.id===picked);if(p){draft=cloneSet(p.set);redraw()}}),btn('Reset current sample',()=>{const p=sampleForSet(catalog,draft);if(p){draft=cloneSet(p.set);redraw()}}));
+   section.append(sampleActions,el('p','Selecting a sample replaces only this slot. Your edits are not saved until Apply set.'));
+  }
   const fields=el('div');fields.className='set-editor-grid';
   const nickname=textInput(draft.name&&draft.name!==draft.species?draft.name:'',v=>{if(v.trim())draft.name=v.trim();else delete draft.name});nickname.maxLength=24;
   fields.append(field('Nickname (optional)',nickname));
@@ -48,7 +54,7 @@ export function openSetEditor({Dex,dex,catalog,set,index,onApply}){
   fields.append(field('Gender',selectField(genders,draft.gender||base.gender||'',v=>{if(v)draft.gender=v;else delete draft.gender})));
   fields.append(field('Happiness',numberInput(draft.happiness??255,0,255,v=>draft.happiness=v)));
   section.append(fields);
-  const items=legalItems(Dex,dex,catalog,draft).map(x=>({value:x.value??x.name,label:x.name}));
+  const items=legalItems(Dex,dex,catalog,draft).filter(allowItem).map(x=>({value:x.value??x.name,label:x.name}));
   section.append(searchable('Held item',items,draft.item||'',v=>{draft.item=v;refreshStats()}));
   const megaInfo=el('p');megaInfo.className='set-editor-mega';section.append(megaInfo);
   body.append(section);

@@ -167,7 +167,8 @@ export function pickPokemon(progress,pick,nextOptions){
 export function lockTeam(progress,team,megaId){
  const r=progress.run;
  if(r?.status!=='draft'||r.picks.length!==6||team.length!==6||!megaId)throw Error('Complete the draft and select your Mega first.');
- return {...progress,run:{...r,team:clone(team),mega:megaId,status:'ready'}};
+ const {draftLoadout,...locked}=r;
+ return {...progress,run:{...locked,team:clone(team),mega:megaId,status:'ready'}};
 }
 export function nextTrainer(run){return routeFor(run)[run?.stage]||null;}
 export function enterBattle(progress,catalog){

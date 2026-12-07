@@ -19,6 +19,7 @@ import {createPlayback} from './playback.js';
 import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
 import {cloneSet,parseTeamText,replaceTeamSlot,sampleForSet,megaFormForSet} from './team-builder.js';
 import {openSetEditor} from './set-editor.js';
+import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
 import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,createBattleLog,displaySpecies} from './protocol.js';
 import {bundledSpriteData} from './bundled-sprite-data.generated.js';
 import {SHINY_STORAGE_KEY,loadShinies,shinyKey,hasShiny,shinyEnabled,toggleShiny,createShinyBattle} from './shinies.js';
@@ -509,6 +510,11 @@ function saveChallenge(next){
  if(next.run?.status==='draft'){
   const choices=recoverDraftOffers(dex,challengeBuilds(next.run),next);
   next={...next,run:{...next.run,choices}};
+  if(next.run.picks.length===6&&!next.run.draftLoadout){
+   const builds=challengeBuilds(next.run),available=orderedChallengeMegas(builds,next.run,next);
+   if(!available.length)throw Error('No Mega is available for these six picks.');
+   next={...next,run:{...next.run,draftLoadout:selectDraftLoadout(Dex,dex,builds,next.run,available[0].key)}};
+  }
  }
  const previous=challengeProgress;challengeProgress=next;
  try{renderChallenge();}catch(e){challengeProgress=previous;try{renderChallenge()}catch{}throw e;}
@@ -561,6 +567,35 @@ function renderRegionReadiness(regionId){
  if(status.missing.length){const details=element('details');details.append(element('summary','Missing Mega aces'));const list=element('ul');for(const [ace,missing] of [...new Set(status.missing.map(t=>t.ace))].map(ace=>[ace,status.missing.filter(t=>t.ace===ace)])){list.append(element('li',displaySpecies(ace)+' — '+[...new Set(missing.map(t=>t.name))].join(', ')));}details.append(list);el.append(details);}
  return status;
 }
+function orderedChallengeMegas(builds,run,progress=challengeProgress){
+ const picks=run.picks.map(x=>builds.find(p=>p.id===x)).filter(Boolean);
+ return draftMegas(builds,picks).sort((a,b)=>Number(hasCrestAtDifficulty(progress,a.preset.id,run))-Number(hasCrestAtDifficulty(progress,b.preset.id,run)));
+}
+function saveDraftLoadout(loadout){
+ const run=challengeProgress.run;
+ if(run?.status!=='draft'||run.picks.length!==6||session)throw Error('This draft is not editable.');
+ validateDraftLoadout(Dex,dex,challengeBuilds(run),run,loadout);
+ saveChallenge({...challengeProgress,run:{...run,draftLoadout:loadout}});
+}
+function renderChallengeLoadout(run,builds){
+ const box=$('challenge-loadout');box.replaceChildren();
+ if(!run.draftLoadout){box.append(element('p','Select your Mega to prepare the team.'));return;}
+ for(const [i,set] of run.draftLoadout.team.entries()){
+  const sample=draftSlotSample(builds,run,i),card=element('article');card.className='team-slot';
+  const head=element('div');head.className='slot-header';const identity=element('div');identity.className='slot-identity';
+  identity.append(pokemonImage(sample.label,'pokemon-thumb',collectionShiny(set.species)),element('strong',displaySpecies(sample.label)));
+  head.append(identity,button('Edit',()=>{
+   try{
+    const live=challengeProgress.run;if(live?.status!=='draft'||live.id!==run.id||live.draftLoadout?.key!==run.draftLoadout.key||session)throw Error('This draft is not editable.');
+    openSetEditor({Dex,dex,catalog:builds,set:live.draftLoadout.team[i],index:i,fixedSample:sample,allowItem:item=>draftItemAllowed(dex,sample,item),onApply:updated=>{
+     const current=challengeProgress.run;if(current?.status!=='draft'||current.id!==run.id||current.draftLoadout?.key!==run.draftLoadout.key)throw Error('The draft has changed.');
+     saveDraftLoadout(editDraftSlot(Dex,dex,builds,current,i,updated));
+    }});
+   }catch(e){$('challenge-status').textContent=e.message;}
+  },!!session));
+  const details=element('details');details.className='team-set-details';details.append(element('summary','Moveset & held item'),describeSet(set,sample.mega?sample.megaAbility:undefined));card.append(head,details);box.append(card);
+ }
+}
 function renderChallenge(){
  const r=challengeProgress.run,region=getRegion(r?.region),routeKeys=routeFor(r),format=formatFor(r),builds=r?challengeBuilds(r):catalog,mode=format==='doubles'?'Doubles':'Singles',live=r&&['draft','ready','battle'].includes(r.status),draft=r?.status==='draft';
  if(r&&live){$('challenge-region').value=r.region;$('challenge-difficulty').value=r.difficulty;$('challenge-format').value=format;}
@@ -585,12 +620,15 @@ function renderChallenge(){
   draftProgress('challenge-draft-progress',r.picks.length);
   const picks=r.picks.map(x=>builds.find(p=>p.id===x)).filter(Boolean),picked=$('challenge-picks'),choices=$('challenge-choices'),select=$('challenge-mega');picked.replaceChildren();choices.replaceChildren();
   for(const p of picks)picked.append(refButton('species',p.label,displaySpecies(p.label)));
-  $('challenge-round').textContent=picks.length===6?'Select the team’s Mega':'Round '+(picks.length+1)+' of 6';
+  $('challenge-round').textContent=picks.length===6?'Select your Mega and customize your team':'Round '+(picks.length+1)+' of 6';
   $('challenge-mega-step').hidden=picks.length!==6;
   if(picks.length===6){
    select.replaceChildren();
-   const available=draftMegas(builds,picks).sort((a,b)=>Number(hasCrestAtDifficulty(challengeProgress,a.preset.id,r))-Number(hasCrestAtDifficulty(challengeProgress,b.preset.id,r)));
+   const available=orderedChallengeMegas(builds,r);
    for(const x of available){const o=element('option',displaySpecies(x.preset.label)+(hasCrestAtDifficulty(challengeProgress,x.preset.id,r)?'':' — New crest'));o.value=x.key;select.append(o);}
+   if(r.draftLoadout)select.value=r.draftLoadout.key;
+   renderChallengeLoadout(r,builds);
+   $('challenge-lock').disabled=!!session||!r.draftLoadout;
   }else for(const key of r.choices){
    const p=builds.find(x=>x.id===key);if(!p)continue;
    choices.append(renderDraftCard(p,()=>{
@@ -728,7 +766,21 @@ function initChallenge(){
  };
  $('challenge-resume-draft').onclick=()=>{try{saveChallenge(challengeProgress);revealChallengeDraft();}catch(e){$('challenge-status').textContent='Unable to resume draft: '+e.message;}};
  $('challenge-abandon').onclick=()=>{if(!session&&confirm('Abandon this run? Earned crests will be kept.'))saveChallenge(abandonRun(challengeProgress))};
- $('challenge-lock').onclick=()=>{try{requireRegionalMegas(challengeProgress.run?.region,catalog);const builds=challengeBuilds(),picks=challengeProgress.run.picks.map(x=>builds.find(p=>p.id===x)),key=$('challenge-mega').value,team=finishDraft(builds,picks,key),mega=draftMegas(builds,picks).find(x=>x.key===key);requireValidTeam(Dex,dex,team);saveChallenge(lockTeam(challengeProgress,team,mega.preset.id))}catch(e){$('challenge-status').textContent=e.message}};
+ $('challenge-mega').onchange=()=>{
+  const r=challengeProgress.run,key=$('challenge-mega').value;
+  try{
+   if(r?.draftLoadout?.key===key)return;
+   if(r?.draftLoadout&&!confirm('Changing your Mega restores the sample sets for the affected Pokémon. Other edits will be kept. Continue?')){$('challenge-mega').value=r.draftLoadout.key;return;}
+   saveDraftLoadout(selectDraftLoadout(Dex,dex,challengeBuilds(r),r,key));
+  }catch(e){$('challenge-status').textContent=e.message;if(r?.draftLoadout)$('challenge-mega').value=r.draftLoadout.key;}
+ };
+ $('challenge-lock').onclick=()=>{try{
+  const r=challengeProgress.run;if(session)throw Error('Finish the current battle first.');
+  requireRegionalMegas(r?.region,catalog);
+  const mega=validateDraftLoadout(Dex,dex,challengeBuilds(r),r,r.draftLoadout);
+  if(!confirm('Lock these six Pokémon and their current sets for the entire league?'))return;
+  saveChallenge(lockTeam(challengeProgress,r.draftLoadout.team,mega.preset.id));
+ }catch(e){$('challenge-status').textContent=e.message}};
  $('challenge-next').onclick=()=>{if(session)return;document.querySelector('[data-tab="battle"]').click();void start(true)};
  $('challenge-return').onclick=()=>document.querySelector('[data-tab="nuzlocke"]').click();
  saveChallenge(challengeProgress);

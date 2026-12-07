@@ -108,3 +108,6 @@ Sample Singles and Doubles sets remain the default when adding Pokémon. Edit an
 ### Unique trainer aces
 
 Every named trainer owns exclusive ace species across all regions, including optional opponents and Champion variants. Distinct official Mega forms can be assigned to different trainers (Red: Charizard X; Leon: Charizard Y; Lt. Surge: Raichu X; Trace: Raichu Y; Maylene: Lucario Z; Korrina: ordinary Mega Lucario). Rematches and alternate parties of the same person may reuse their own ace; the joint Tate & Liza battle may retain Tate's Solrock. Replacements come from existing party members, favoring the trainer's region. An assigned Mega form cannot silently fall back to another form. Regional readiness still requires the designated ace's Mega to be released. The audit is saved in reports/trainer-ace-audit.json.
+
+### Editable regional drafts
+After six draft picks, choose your Mega and edit each set using the visual team editor. Sample sets remain the baseline; drafted species/forms and the single chosen Mega are enforced. Edits persist with browser-local draft progress and are validated again before locking. Changing the Mega resets only the affected slots to their respective samples. No edits are allowed after locking, and general team presets and opponent builds remain unchanged.

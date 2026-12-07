@@ -1,0 +1,28 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Dex} from '@pkmn/sim';
+import {makeMod} from './roster.js';
+import {buildCatalog,doublesCatalog} from './builds.js';
+import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
+import {lockTeam,finishBattle} from './nuzlocke.js';
+const dex=Dex.mod('megaarena',makeMod(Dex)),singles=buildCatalog(Dex,dex),doubles=doublesCatalog(Dex,dex,singles);
+for(const [format,catalog] of [['singles',singles],['doubles',doubles]])test(format+' Nuzlocke edits persist without species or Mega changes',()=>{
+ const run={status:'draft',format,picks:['jolteon','charizard','dewgong','blastoise','arcanine','clefable'],route:['brock','misty'],stage:0,history:[]};
+ const loadout=selectDraftLoadout(Dex,dex,catalog,run,'0:jolteonmega');run.draftLoadout=loadout;
+ const sample=draftSlotSample(catalog,run,0);assert.equal(sample.id,'jolteonmega');assert.ok(!draftItemAllowed(dex,sample,{name:'Leftovers'}));
+ const set={...loadout.team[2],name:'Glacier',nature:'Modest',moves:['Surf','Ice Beam','Protect','Encore']};
+ const edited=editDraftSlot(Dex,dex,catalog,run,2,set);assert.equal(edited.team[2].name,'Glacier');assert.notEqual(loadout.team[2].name,'Glacier');
+ assert.throws(()=>editDraftSlot(Dex,dex,catalog,run,2,{...set,species:'Pikachu'}),/cannot be replaced/);
+ assert.throws(()=>editDraftSlot(Dex,dex,catalog,run,0,{...loadout.team[0],item:'Leftovers'}),/retain/);
+ assert.throws(()=>editDraftSlot(Dex,dex,catalog,run,2,{...set,item:'Dewgongite'}),/selected Mega/);
+ assert.throws(()=>editDraftSlot(Dex,dex,catalog,run,2,{...set,moves:['Splash']}),/learnset/);
+ assert.throws(()=>editDraftSlot(Dex,dex,catalog,run,2,{...set,evs:{hp:252,spa:252,spe:252}}),/510/);
+ run.draftLoadout=edited;
+ const changed=selectDraftLoadout(Dex,dex,catalog,run,'1:charizardmegax');
+ assert.deepEqual(changed.team[2],edited.team[2]);assert.equal(changed.team[1].item,'Charizardite X');
+ const selected=validateDraftLoadout(Dex,dex,catalog,run,changed);
+ const locked=lockTeam({run:{...run,draftLoadout:changed},badges:{}},changed.team,selected.preset.id);
+ assert.equal(locked.run.status,'ready');assert.equal(locked.run.draftLoadout,undefined);
+ assert.throws(()=>editDraftSlot(Dex,dex,catalog,locked.run,2,set),/Mega first|draft/);
+ const won=finishBattle({...locked,run:{...locked.run,status:'battle'}},'win');assert.deepEqual(won.run.team,changed.team);
+});
