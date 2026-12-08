@@ -1,0 +1,75 @@
+name: Ho-Oh matched Magic Guard review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hooh-final-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: hooh, format: singles, variant: standard-control}
+          - {focus: hooh, format: singles, variant: standard-magic-guard}
+          - {focus: hooh, format: singles, variant: restricted-control}
+          - {focus: hooh, format: singles, variant: restricted-magic-guard}
+          - {focus: hooh, format: doubles, variant: standard-control}
+          - {focus: hooh, format: doubles, variant: standard-magic-guard}
+          - {focus: hooh, format: doubles, variant: restricted-control}
+          - {focus: hooh, format: doubles, variant: restricted-magic-guard}
+    runs-on: ubuntu-latest
+    env:
+      HOOH_FINAL_FOCUS: ${{ matrix.focus }}
+      HOOH_FINAL_FORMAT: ${{ matrix.format }}
+      HOOH_FINAL_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/hooh-final-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hooh-final-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hooh-final-*
+          merge-multiple: true
+          path: reports/hooh-final-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[["hooh","singles","standard-control"],["hooh","singles","standard-magic-guard"],["hooh","singles","restricted-control"],["hooh","singles","restricted-magic-guard"],["hooh","doubles","standard-control"],["hooh","doubles","standard-magic-guard"],["hooh","doubles","restricted-control"],["hooh","doubles","restricted-magic-guard"]],summary=[],missing=[];
+          for(const [name,format,variant] of variants){
+           const file='reports/hooh-final-review/'+name+'-'+format+'-'+variant+'.json';
+           if(!existsSync(file)){missing.push({name,format,variant});continue;}
+           const r=JSON.parse(readFileSync(file,'utf8'));
+           const {rows,focusTeamSets,opponentTeamSets,...rest}=r;
+           summary.push(rest);
+          }
+          writeFileSync('reports/hooh-final-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/hooh-final-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Ho-Oh final ability review'
+            git push origin main
+          fi

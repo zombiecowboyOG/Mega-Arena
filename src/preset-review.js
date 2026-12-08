@@ -503,10 +503,7 @@ export const johtoBatchPresets={
     "Stomping Tantrum",
     "Rock Slide"
    ],
-   [
-    "Helping Hand",
-    "Thunder Wave"
-   ],
+   "Thunder Wave",
    "Protect"
   ]
  },
