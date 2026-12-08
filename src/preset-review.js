@@ -247,20 +247,14 @@ export const johtoBatchPresets={
   "singles": [
    "Sticky Web",
    "Stealth Rock",
-   "Encore",
+   "Body Press",
    "Toxic"
   ],
   "doubles": [
-   "Encore",
-   [
-    "Helping Hand",
-    "Struggle Bug"
-   ],
-   "Protect",
-   [
-    "Knock Off",
-    "Rock Slide"
-   ]
+   "Body Press",
+   "Toxic",
+   "Helping Hand",
+   "Protect"
   ]
  },
  "magcargomega": {
@@ -305,7 +299,13 @@ export const johtoBatchPresets={
    "Power Gem",
    "Recover",
    "Protect"
-  ]
+  ],
+  "singlesNature": "Calm",
+  "singlesEvs": {
+   "hp": 252,
+   "spd": 252,
+   "def": 4
+  }
  },
  "octillerymega": {
   "ability": "Sniper",
@@ -480,6 +480,218 @@ export const johtoBatchPresets={
    "Fake Out",
    "Protect"
   ]
+ },
+ "miltankmega": {
+  "ability": "Thick Fat",
+  "nature": "Jolly",
+  "role": "bulkyPhysical",
+  "evs": {
+   "hp": 252,
+   "atk": 252,
+   "spe": 4
+  },
+  "singles": [
+   "Body Slam",
+   "Earthquake",
+   "Milk Drink",
+   "Stealth Rock"
+  ],
+  "doubles": [
+   "Body Slam",
+   [
+    "High Horsepower",
+    "Stomping Tantrum",
+    "Rock Slide"
+   ],
+   [
+    "Helping Hand",
+    "Thunder Wave"
+   ],
+   "Protect"
+  ]
+ },
+ "blisseymega": {
+  "ability": "Natural Cure",
+  "nature": "Bold",
+  "role": "physicalwall",
+  "evs": {
+   "hp": 4,
+   "def": 252,
+   "spd": 252
+  },
+  "singles": [
+   "Seismic Toss",
+   "Soft-Boiled",
+   "Toxic",
+   "Stealth Rock"
+  ],
+  "doubles": [
+   "Dazzling Gleam",
+   "Helping Hand",
+   "Soft-Boiled",
+   "Protect"
+  ]
+ },
+ "raikoumega": {
+  "ability": "Pressure",
+  "nature": "Timid",
+  "role": "special",
+  "evs": {
+   "spa": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Thunderbolt",
+   "Volt Switch",
+   [
+    "Aura Sphere",
+    "Shadow Ball"
+   ],
+   "Calm Mind"
+  ],
+  "doubles": [
+   "Thunderbolt",
+   "Snarl",
+   [
+    "Aura Sphere",
+    "Shadow Ball"
+   ],
+   "Protect"
+  ]
+ },
+ "enteimega": {
+  "ability": "Pressure",
+  "nature": "Jolly",
+  "role": "physical",
+  "evs": {
+   "atk": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Sacred Fire",
+   "Extreme Speed",
+   "Stone Edge",
+   [
+    "Stomping Tantrum",
+    "Bulldoze",
+    "Iron Head"
+   ]
+  ],
+  "doubles": [
+   "Sacred Fire",
+   "Extreme Speed",
+   [
+    "Stomping Tantrum",
+    "Rock Slide",
+    "Iron Head"
+   ],
+   "Protect"
+  ]
+ },
+ "suicunemega": {
+  "ability": "Pressure",
+  "nature": "Bold",
+  "role": "physicalwall",
+  "evs": {
+   "hp": 252,
+   "def": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Scald",
+   "Ice Beam",
+   "Calm Mind",
+   "Rest"
+  ],
+  "doubles": [
+   "Scald",
+   "Ice Beam",
+   [
+    "Tailwind",
+    "Snarl"
+   ],
+   "Protect"
+  ]
+ },
+ "lugiamega": {
+  "ability": "Multiscale",
+  "nature": "Bold",
+  "role": "physicalwall",
+  "evs": {
+   "hp": 252,
+   "def": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Aeroblast",
+   "Psyshock",
+   [
+    "Roost",
+    "Recover"
+   ],
+   "Calm Mind"
+  ],
+  "doubles": [
+   "Aeroblast",
+   "Psyshock",
+   "Tailwind",
+   [
+    "Roost",
+    "Recover"
+   ]
+  ]
+ },
+ "hoohmega": {
+  "ability": "Regenerator",
+  "nature": "Adamant",
+  "role": "bulkyPhysical",
+  "evs": {
+   "hp": 252,
+   "atk": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Sacred Fire",
+   "Brave Bird",
+   "Earthquake",
+   [
+    "Recover",
+    "Roost"
+   ]
+  ],
+  "doubles": [
+   "Sacred Fire",
+   "Brave Bird",
+   "Tailwind",
+   "Protect"
+  ]
+ },
+ "celebimega": {
+  "ability": "Natural Cure",
+  "nature": "Timid",
+  "role": "special",
+  "evs": {
+   "spa": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Psychic",
+   "Giga Drain",
+   "Nasty Plot",
+   "Recover"
+  ],
+  "doubles": [
+   "Psychic",
+   "Giga Drain",
+   [
+    "Helping Hand",
+    "Thunder Wave"
+   ],
+   "Protect"
+  ]
  }
 };
 export function refinePreset(dex,p,form,pool,format='singles'){
@@ -527,10 +739,10 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   const b=johtoBatchPresets[p.id],moves=b[format].map(n=>Array.isArray(n)?n.find(v=>valid(dex.moves.get(v))):n);
   // Explicitly retain the restricted movepools and weather-dependent sets.
   if(moves.some(n=>!n||!valid(dex.moves.get(n))))throw Error('Invalid '+p.id+' '+format+' preset: '+JSON.stringify(b[format]));
-  s.moves=[...moves];s.ability=b.ability;s.nature=b.nature;s.evs={...b.evs};
+  s.moves=[...moves];s.ability=b.ability;s.nature=b[format+'Nature']||b.nature;s.evs={...(b[format+'Evs']||b.evs)};
   if(p.id==='unownmega')delete s.ivs;
-  else s.ivs={hp:31,atk:moves.some(n=>dex.moves.get(n).category==='Physical')?31:0,def:31,spa:31,spd:31,spe:['Relaxed','Quiet'].includes(b.nature)?0:31};
-  return {...p,set:s,role:b.role,review:['Johto batch 1 initial preset']};
+  else s.ivs={hp:31,atk:moves.some(n=>dex.moves.get(n).category==='Physical')?31:0,def:31,spa:31,spd:31,spe:['Relaxed','Quiet'].includes(s.nature)?0:31};
+  return {...p,set:s,role:b.role,review:['Johto curated preset']};
  }
  if(p.id==='jumpluffmega'){
   const doubles=format==='doubles';

@@ -230,6 +230,7 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
  });
  // Approved Butterfree setup partnership: reserve both lead slots when the
  // AI owns Mega Butterfree and its tested Amoonguss redirection partner.
+ if(!doubles){const delibird=info.find(x=>x.form.id==='delibirdmega');if(delibird)return [delibird.index];}
  if(doubles){
   const unown=info.find(x=>x.form.id==='unownmega');
   if(unown){const partner=info.find(x=>x.index!==unown.index);if(partner)return [unown.index,partner.index];}

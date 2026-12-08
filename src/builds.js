@@ -68,6 +68,14 @@ rows.push(["Kingdra-Mega","Sniper","","Timid","special","Hydro Pump|Draco Meteor
 rows.push(["Donphan-Mega","Sturdy","","Adamant","bulkyPhysical","Earthquake|Heavy Slam|Ice Spinner|Rapid Spin"]);
 rows.push(["Smeargle-Mega","Own Tempo","","Timid","fastSupport","Spore|Sticky Web|Stealth Rock|Memento"]);
 rows.push(["Hitmontop-Mega","Intimidate","","Jolly","physical","Close Combat|Triple Axel|Fake Out|Rapid Spin"]);
+rows.push(["Miltank-Mega","Thick Fat","","Jolly","bulkyPhysical","Body Slam|Earthquake|Milk Drink|Stealth Rock"]);
+rows.push(["Blissey-Mega","Natural Cure","","Bold","physicalwall","Seismic Toss|Soft-Boiled|Toxic|Stealth Rock"]);
+rows.push(["Raikou-Mega","Pressure","","Timid","special","Thunderbolt|Volt Switch|Aura Sphere|Calm Mind"]);
+rows.push(["Entei-Mega","Pressure","","Jolly","physical","Sacred Fire|Extreme Speed|Stone Edge|Stomping Tantrum"]);
+rows.push(["Suicune-Mega","Pressure","","Bold","physicalwall","Scald|Ice Beam|Calm Mind|Rest"]);
+rows.push(["Lugia-Mega","Multiscale","","Bold","physicalwall","Aeroblast|Psyshock|Roost|Calm Mind"]);
+rows.push(["Ho-Oh-Mega","Regenerator","","Adamant","bulkyPhysical","Sacred Fire|Brave Bird|Earthquake|Recover"]);
+rows.push(["Celebi-Mega","Natural Cure","","Timid","special","Psychic|Giga Drain|Nasty Plot|Recover"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

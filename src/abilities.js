@@ -31,6 +31,18 @@ export const rollingForceMoves=new Set(['rollout','iceball','rapidspin','icespin
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ volcanic:{
+  name:'Volcanic',num:-121,gen:9,desc:'After successfully using a damaging Fire-type move, removes all entry hazards from both sides.',shortDesc:'Successful damaging Fire moves clear all entry hazards.',flags:{},
+  onAfterMove(pokemon,target,move){
+   if(move.type!=='Fire'||move.category==='Status'||pokemon.moveThisTurnResult!==true)return;
+   let activated=false;
+   for(const side of this.sides)for(const hazard of ['stealthrock','spikes','toxicspikes','stickyweb','steelsurge'])if(side.removeSideCondition(hazard)){if(!activated){this.add('-activate',pokemon,'ability: Volcanic');activated=true;}this.add('-sideend',side,this.dex.conditions.get(hazard).name,'[from] ability: Volcanic','[of] '+pokemon);}
+  }
+ },
+ purifyingwater:{
+  name:'Purifying Water',num:-122,gen:9,desc:'After successfully using a Water-type move, cures its own major status conditions.',shortDesc:'Successful Water moves cure its own status.',flags:{},
+  onAfterMove(pokemon,target,move){if(move.type==='Water'&&pokemon.moveThisTurnResult===true&&pokemon.status){this.add('-activate',pokemon,'ability: Purifying Water');pokemon.cureStatus();}}
+ },
  fermentation:{
   name:'Fermentation',num:-117,gen:9,desc:'Restores 1/8 of maximum HP at the end of each turn.',shortDesc:'Heals 1/8 maximum HP each turn.',flags:{},
   onResidualOrder:28,onResidual(pokemon){if(pokemon.hp<pokemon.maxhp){this.heal(pokemon.baseMaxhp/8,pokemon,pokemon);}}

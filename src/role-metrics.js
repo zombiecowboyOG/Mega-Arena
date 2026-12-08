@@ -6,9 +6,17 @@ import {parseCondition} from './protocol.js';
 export const roleFields=['activeTurns','switchIns','attackAttempts','damagingActions','directKOs','setupKOs','revengeKOs','priorityKOs','physicalTaken','specialTaken','healing','allyHealing','friendlyDamage','selfBoostStages','allyBoostStages','foeDebuffStages','foeStatuses','protectionEvents','pivotExits','hazardsSet','hazardsRemoved','hazardDamage','damage','multiKOBattles'];
 export const blankRole=()=>Object.fromEntries(roleFields.map(k=>[k,0]));
 const roles={
+ miltankmega:['Fur Coat physical wall','Fur Coat bulky support'],
+ blisseymega:['Special wall','Friend Guard ally protection'],
+ raikoumega:['Transistor fast special offense','Transistor fast offense'],
+ enteimega:['Volcanic physical offense and hazard removal','Volcanic physical offense'],
+ suicunemega:['Purifying Water bulky setup','Purifying Water bulky support'],
+ lugiamega:['Multiscale defensive setup','Multiscale bulky speed control'],
+ hoohmega:['Regenerator physical pivot','Regenerator bulky offense'],
+ celebimega:['Natural Cure fast special setup','Natural Cure fast support'],
  shucklemega:['Fermentation hazard support','Fermentation disruption support'],
  magcargomega:['Desolate Land special wallbreaker','Desolate Land bulky spread offense'],
- corsolamega:['Reef Growth defensive recovery','Reef Growth bulky support'],
+ corsolamega:['Sap Sipper defensive recovery','Sap Sipper bulky support'],
  octillerymega:['Mega Launcher special wallbreaker','Mega Launcher spread offense'],
  delibirdmega:['Special Delivery fast attacker','Special Delivery fast offense'],
  mantinemega:['Volt Absorb defensive utility','Volt Absorb Tailwind support'],
