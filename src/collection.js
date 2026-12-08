@@ -9,11 +9,16 @@ const count=n=>Number.isSafeInteger(n)&&n>=0;
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 export const freshCollection=()=>({version:1,pokemon:[...STARTER_POKEMON].sort(),megas:[...STARTER_MEGAS].sort(),claimed:{}});
 export function validCollection(x){
- return obj(x)&&x.version===1&&['pokemon','megas'].every(k=>Array.isArray(x[k])&&x[k].length<=4000&&x[k].every(validId)&&new Set(x[k]).size===x[k].length)&&obj(x.claimed)&&Object.entries(x.claimed).every(([k,v])=>/^(hall|legacy|frontier|achievement|royale|pwt):[a-zA-Z0-9:_-]{1,150}$/.test(k)&&obj(v)&&count(v.pokemon)&&count(v.megas));
+ return obj(x)&&x.version===1&&['pokemon','megas'].every(k=>Array.isArray(x[k])&&x[k].length<=4000&&x[k].every(validId)&&new Set(x[k]).size===x[k].length)&&(x.retiredRewards===undefined||Array.isArray(x.retiredRewards)&&x.retiredRewards.length<=4000&&new Set(x.retiredRewards.map(r=>r?.key)).size===x.retiredRewards.length&&x.retiredRewards.every(r=>obj(r)&&typeof r.key==='string'&&/^(achievement:|pwt:multi:)[a-zA-Z0-9:_-]{1,150}$/.test(r.key)&&typeof r.label==='string'&&Array.isArray(r.team)&&r.team.every(validId)&&(r.mega===null||validId(r.mega))&&count(r.pokemon)&&count(r.megas)))&&obj(x.claimed)&&Object.entries(x.claimed).every(([k,v])=>/^(hall|legacy|frontier|achievement|royale|pwt):[a-zA-Z0-9:_-]{1,150}$/.test(k)&&obj(v)&&count(v.pokemon)&&count(v.megas));
 }
 export function loadCollection(raw){
  try{const x=JSON.parse(raw);if(validCollection(x))return {...x,pokemon:[...new Set([...STARTER_POKEMON,...x.pokemon])].sort(),megas:[...new Set([...STARTER_MEGAS,...x.megas])].sort()};}catch{}
  return freshCollection();
+}
+// One-time migration of already-earned bonuses, including unspent credits.
+export function grandfatherRewards(collection,achievementRows=[],pwt=null){
+ if(collection.retiredRewards!==undefined)return collection;
+ return {...collection,retiredRewards:[...legacyAchievementRewardSources(achievementRows.filter(a=>!a.id.startsWith('specialized-all-'))),...legacyMultiRewards(pwt?.multi)]};
 }
 export function ownedBuild(collection,p){return (p.mega?collection.megas:collection.pokemon).includes(p.id);}
 export function ownedCatalog(collection,catalog){const regular=new Set(collection.pokemon),mega=new Set(collection.megas);return catalog.filter(p=>(p.mega?mega:regular).has(p.id));}
@@ -27,7 +32,7 @@ export function requiredBuild(dex,catalog,set){
  return catalog.find(p=>p.mega&&id(p.set.species)===base&&targets.some(t=>id(t)===p.id))||null;
 }
 export function requireOwnedTeam(dex,catalog,collection,team){
- for(const set of team){const p=requiredBuild(dex,catalog,set);if(!p||!ownedBuild(collection,p)||p.mega&&!collection.pokemon.includes(id(p.set.species)))throw Error((p?.label||set.species)+' is locked. Earn Pokémon and Mega unlocks through Nuzlockes, Frontier Symbols, Royale or achievements.');}
+ for(const set of team){const p=requiredBuild(dex,catalog,set);if(!p||!ownedBuild(collection,p)||p.mega&&!collection.pokemon.includes(id(p.set.species)))throw Error((p?.label||set.species)+' is locked. Earn Pokémon and Mega unlocks through Nuzlockes, Frontier Symbols, Royale or other progression modes.');}
  return team;
 }
 export const clearReward=tier=>({pokeball:{pokemon:1,megas:1},greatball:{pokemon:2,megas:1},ultraball:{pokemon:3,megas:2},masterball:{pokemon:4,megas:3}}[tier]||{pokemon:1,megas:1});
@@ -35,7 +40,11 @@ import {royaleRewardSources} from './royale.js';
 import {specializedRecords,leagueLabel,validLeague,specializedMilestones} from './specialized-leagues.js';
 import {pwtRewardSources} from './pwt.js';
 import {frontierRewardSources} from './frontier.js';
-import {achievementRewardSources} from './achievement-rewards.js';
+import {legacyAchievementRewardSources} from './achievement-rewards.js';
+import {legacyMultiRewards,multiMilestones} from './multi-battle.js';
+import {infiniteStatus} from './infinite-royale.js';
+import {regions} from './nuzlocke.js';
+import {facilities,frontierFormatsFor} from './frontier.js';
 // Award standard tiers once per region/format, using the first run
 // that reached that tier as its redemption source. Existing hall and legacy
 // claim keys remain valid, even for players who claimed under older rules.
@@ -76,10 +85,10 @@ export function rewardSources(progress,frontier=null,achievementRows=[],royale=n
   out.push({key:'hall:'+h.id,group,label:leagueLabel(h.league)+' · Earlier clear',team:[],mega:null,pokemon:0,megas:0});
  }
  const collective=specializedMilestones(progress).filter(m=>m.earned).map(m=>({key:'achievement:'+m.id,group:'specialized:'+m.kind+':'+m.format,label:m.name,team:[],mega:null,pokemon:m.pokemon,megas:m.megas}));
- return [...out.reverse(),...collective,...frontierRewardSources(frontier),...achievementRewardSources(achievementRows.filter(a=>!a.id.startsWith('specialized-all-'))),...royaleRewardSources(royale),...pwtRewardSources(pwt)];
+ return [...out.reverse(),...collective,...frontierRewardSources(frontier),...royaleRewardSources(royale),...pwtRewardSources(pwt)];
 }
-export function pendingRewards(collection,progress,frontier=null,achievementRows=[],royale=null,pwt=null){
- const sources=rewardSources(progress,frontier,achievementRows,royale,pwt),overflow=new Map();
+export function pendingRewards(collection,progress,frontier=null,achievementRows=[],royale=null,pwt=null,catalog=null){
+ const sources=[...rewardSources(progress,frontier,achievementRows,royale,pwt),...(collection.retiredRewards||[])],overflow=new Map();
  const rows=sources.map(r=>{
   const used=collection.claimed[r.key]||{},extra=overflow.get(r.group)||{pokemon:0,megas:0},next={...r};
   for(const kind of ['pokemon','megas']){
@@ -92,7 +101,36 @@ export function pendingRewards(collection,progress,frontier=null,achievementRows
  // Older repeat-clear claims can exceed that run's new tier entitlement.
  // Offset them against other unclaimed tiers in the same progression track.
  for(const r of rows)if(r.group){const extra=overflow.get(r.group);for(const kind of ['pokemon','megas']){const n=Math.min(extra[kind],r[kind]);r[kind]-=n;extra[kind]-=n;}}
- return rows.filter(r=>r.pokemon||r.megas);
+ const pending=rows.filter(r=>r.pokemon||r.megas);
+ if(catalog&&royale&&[royale.singles,royale.doubles].some(r=>r?.cleared===26)){
+  const status=infiniteStatus(royale),key='royale:infinite:collection',claimed=collection.claimed[key]||{},reward=infiniteBudget(catalog);
+  // Credits are distributed across unique first wins. Once all other reward
+  // tracks and the encounter pool are completed, reconcile actual outstanding
+  // ownership with already-bankable credits (including grandfathered credits).
+  const maximum=otherRewardBudget(),normal=rewardSources(progress,frontier,[],royale,pwt);
+  const earnedTotals=normal.reduce((s,r)=>({pokemon:s.pokemon+r.pokemon,megas:s.megas+r.megas}),{pokemon:0,megas:0});
+  const allOther=earnedTotals.pokemon>=maximum.pokemon&&earnedTotals.megas>=maximum.megas;
+  const next={key,label:'Infinite Royale · Collection completion',team:[],mega:null,pokemon:0,megas:0};
+  for(const kind of ['pokemon','megas']){
+   const total=status.total?Math.floor(reward[kind]*status.cleared/status.total):reward[kind];
+   const remaining=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p)).length;
+   const banked=pending.reduce((n,r)=>n+r[kind],0);
+   next[kind]=Math.min(remaining,Math.max(0,total-(claimed[kind]||0)));
+   if(status.complete&&allOther)next[kind]=Math.max(next[kind],Math.max(0,remaining-banked));
+  }
+  if(next.pokemon||next.megas)pending.push(next);
+ }
+ return pending;
+}
+// Derive maximum other-mode entitlement from the supported tracks. Future
+// reward modes must update this budget; it is independent of what is claimed.
+export function otherRewardBudget(){
+ const standard=regions.length*2,frontier=facilities.reduce((n,f)=>n+frontierFormatsFor(f.id).length,0),special=specializedMilestones(null).reduce((n,m)=>n+m.pokemon,0);
+ return {pokemon:standard*10+frontier*3+special+10+6+3+multiMilestones.length*2,megas:standard*7+frontier*2+special+10+2+2+multiMilestones.length};
+}
+export function infiniteBudget(catalog){
+ const other=otherRewardBudget(),starter=freshCollection();
+ return Object.fromEntries(['pokemon','megas'].map(kind=>[kind,Math.max(0,catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(starter,p)).length-other[kind])]));
 }
 export function rewardChoices(catalog,collection,reward,kind){
  if(!['pokemon','megas'].includes(kind))throw Error('Invalid reward type.');
@@ -100,7 +138,7 @@ export function rewardChoices(catalog,collection,reward,kind){
  return {random:pool,drafted:pool.filter(p=>kind==='megas'?p.id===reward.mega:reward.team.includes(p.id))};
 }
 export function redeemReward(catalog,collection,progress,source,kind,choice='random',rng=Math.random,frontier=null,achievementRows=[],royale=null,pwt=null){
- const reward=pendingRewards(collection,progress,frontier,achievementRows,royale,pwt).find(r=>r.key===source);
+ const reward=pendingRewards(collection,progress,frontier,achievementRows,royale,pwt,catalog).find(r=>r.key===source);
  if(!reward||!['pokemon','megas'].includes(kind)||reward[kind]<1)throw Error('No unclaimed reward of this type.');
  const choices=rewardChoices(catalog,collection,reward,kind);
  const selected=choice==='random'?pickWeighted(choices.random,rng):choices.drafted.find(p=>p.id===choice);
