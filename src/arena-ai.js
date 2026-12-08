@@ -90,7 +90,8 @@ export function dynamicAttack(dex,move,foe,ctx={}){
 function offense(dex,original,form,foe,context={}){
  let m=dynamicAttack(dex,original,foe,context);const ability=id(context.ability||''),item=dex.items.get(context.item||'');
  const convert={aerilate:'Flying',pixilate:'Fairy',refrigerate:'Ice',galvanize:'Electric'};
- if(m.type==='Normal'&&convert[ability])m={...m,type:convert[ability],basePower:m.basePower*1.2};
+ const converted=m.type==='Normal'&&convert[ability]&&!['weatherball','terrainpulse'].includes(m.id);
+ if(converted)m={...m,type:convert[ability]};
  if(m.id==='judgment'&&item.onPlate)m={...m,type:item.onPlate};
  if(m.id==='multiattack'&&item.onMemory)m={...m,type:item.onMemory};
  if(attackBlocked(m,foe,context))return 0;
@@ -101,10 +102,11 @@ function offense(dex,original,form,foe,context={}){
  if(!factor)return 0;
  const physical=m.category==='Physical',atkKey=m.id==='bodypress'?'def':physical?'atk':'spa',defKey=physical||['psyshock','psystrike','secretsword'].includes(m.id)?'def':'spd';
  const maxHP=Math.max(1,(foe.baseStats?.hp||85)*2+204);
- if(['seismictoss','nightshade'].includes(m.id))return 100/maxHP/.0035;
- if(['superfang','naturesmadness','ruination'].includes(m.id))return (foe.hp??1)*.5/.0035;
+ if(['seismictoss','nightshade'].includes(m.id))return 100/maxHP/.0035*hitChance(m,form,foe,context)*Number(abilityFactor(m,form,foe,{...context,typeFactor:factor})>0);
+ if(['superfang','naturesmadness','ruination'].includes(m.id))return (foe.hp??1)*.5/.0035*hitChance(m,form,foe,context)*Number(abilityFactor(m,form,foe,{...context,typeFactor:factor})>0);
  let power=conditionalPower(m,form,foe,context)||movePower(m);
  if(!power)return 0;
+ if(converted)power*=1.2;
  if(m.multihit)power*=Array.isArray(m.multihit)?ability==='skilllink'?m.multihit[1]:3:Number(m.multihit);
  if(m.id==='populationbomb')power=20*(ability==='skilllink'?10:Math.min(10,Array.from({length:10},(_,i)=>hitChance(m,form,foe,context)**i).reduce((a,b)=>a+b,0)));
  if(context.lunarField&&m.type==='Ghost')power*=1.3;
@@ -347,7 +349,7 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
 // Uses only the AI's own request and the publicly observable opposing active species,
 // HP percentage, status, typing, stat stages, and field conditions. No opponent movesets.
 export class ArenaAI extends RandomPlayerAI {
- constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true,supportAware=false,dnaTrial='active'}={}){
+ constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true,supportAware=true,dnaTrial='active'}={}){
   super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.observedTypes=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;this.supportAware=supportAware;this.dnaTrial=dnaTrial;
  }
  observe(line){
