@@ -7,6 +7,12 @@ import {pwtPool,pwtEligiblePool,freshPwt,loadPwt,pwtRewardSources} from './pwt.j
 import {multiPartners,multiOpponents,multiTrainerTeam,requireMultiPlayer,freshMulti,finishMulti,multiRewards,multiTargets,multiChoices,createMultiBattle} from './multi-battle.js';
 import {recordDailyWin} from './daily-challenges.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),builds=doublesCatalog(Dex,dex,catalog);
+test('Multi Battles require three distinct defeated trainers',()=>{
+ const roster=n=>multiPartners(pwtEligiblePool(null,null,{singles:{cleared:n},doubles:{cleared:0}}));
+ assert.equal(roster(0).length,0);
+ assert.throws(()=>multiOpponents(roster(2),roster(2)[0],()=>0),/three distinct/);
+ assert.equal(multiOpponents(roster(3),roster(3)[0],()=>0).length,2);
+});
 test('eligible trainers produce legal three-member lineups with assigned ace and no duplicate participants',()=>{
  const pool=multiPartners(pwtEligiblePool(null,null,{singles:{cleared:7},doubles:{cleared:0}})),partner=pool[0],opponents=multiOpponents(pool,partner,()=>0);
  assert.equal(new Set([partner,...opponents].map(t=>t.name)).size,3);
