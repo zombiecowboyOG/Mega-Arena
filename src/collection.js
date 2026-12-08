@@ -49,8 +49,7 @@ export function rewardSources(progress,frontier=null,achievementRows=[],royale=n
   out.push({key:'hall:'+entry.id,label:entry.region+' · '+entry.format+' · '+entry.difficulty+(first?'':' · Repeat clear'),team:[...new Set(entry.team.map(s=>id(s.species)))],mega:entry.mega,pokemon:first?reward.pokemon:0,megas:first?reward.megas:0});
  }
  // A pre-Hall crest proves the number of clears, not the individual drafts
- // or every clear's difficulty. Preserve legacy credits when difficulty is unknown;
- // a known Easy-only crest cannot generate repeat credits.
+ // or every clear's difficulty. Grant one minimum first-clear credit of each type; no repeats.
  for(const [mega,records] of Object.entries(progress?.badges||{}))for(const [region,r] of Object.entries(records||{})){
   const key=mega+':'+region,missing=Math.max(0,(count(r?.clears)?r.clears:0)-(represented.get(key)||0));
   if(missing){
