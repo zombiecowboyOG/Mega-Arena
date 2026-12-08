@@ -78,11 +78,24 @@ test('Nuzlocke tier rewards accumulate once per region and format, regardless of
  assert.equal(pendingRewards(c,legacy).reduce((n,x)=>n+x.megas,0),1);
 });
 
-test('cumulative tier totals, legacy highest crests and specialized tracks remain independent',()=>{
+test('standard cumulative tiers remain independent from individual specialized clears',()=>{
  for(const [tier,pokemon,megas] of [['pokeball',1,1],['greatball',3,2],['ultraball',6,4],['masterball',10,7]])assert.deepEqual(cumulativeClearReward(tier),{pokemon,megas});
  const h=progress.hall[0],p={hall:[{...h,id:'great',tier:'greatball',difficulty:'normal'},{...h,id:'master'}],badges:{},specializedHall:[{...h,id:'water-great',league:{kind:'monotype',value:'Water'},tier:'greatball',difficulty:'normal'},{...h,id:'water-master',league:{kind:'monotype',value:'Water'}},{...h,id:'gen-master',league:{kind:'generation',value:1}}]};
  const c=freshCollection(),rows=pendingRewards(c,p),sum=rs=>rs.reduce((a,r)=>[a[0]+r.pokemon,a[1]+r.megas],[0,0]);
- assert.deepEqual(sum(rows),[30,21]);assert.deepEqual(sum(rows.filter(r=>r.key==='hall:water-master')),[7,5]);
- const old={...c,claimed:{'hall:great':{pokemon:2,megas:1},'hall:master':{pokemon:0,megas:3}}};assert.deepEqual(sum(pendingRewards(old,p)),[28,17]);
+ assert.deepEqual(sum(rows),[10,7]);assert.deepEqual(sum(rows.filter(r=>r.key==='hall:water-master')),[0,0]);
+ const old={...c,claimed:{'hall:great':{pokemon:2,megas:1},'hall:master':{pokemon:0,megas:3}}};assert.deepEqual(sum(pendingRewards(old,p)),[8,3]);
  const legacy={hall:[],badges:{jolteonmega:{kanto:{clears:3,difficulty:'hard',permanentFainting:true}}}};assert.deepEqual(sum(pendingRewards(c,legacy)),[10,7]);
+});
+
+import {leagueTypes,leagueGenerations,specializedMilestones} from './specialized-leagues.js';
+test('collective milestones count distinct restrictions across regions and grant 48 credits of each kind across both formats',()=>{
+ const h=progress.hall[0],make=(kind,values,format)=>values.map((value,i)=>({...h,id:kind+'-'+format+'-'+i,region:i%2?'johto':'kanto',format,league:{kind,value}}));
+ const mono=make('monotype',leagueTypes,'singles'),gen=make('generation',leagueGenerations,'singles'),all=[...mono,...gen,...make('monotype',leagueTypes,'doubles'),...make('generation',leagueGenerations,'doubles')];
+ const p={hall:[],badges:{},specializedHall:all},c=freshCollection(),sum=rows=>rows.reduce((a,r)=>[a[0]+r.pokemon,a[1]+r.megas],[0,0]);
+ assert.equal(specializedMilestones(p).filter(m=>m.earned).length,16);assert.deepEqual(sum(pendingRewards(c,p)),[48,48]);
+ const partial={...p,specializedHall:[...mono.slice(0,-1),{...mono[0],id:'duplicate-region',region:'hoenn'},...gen]};assert.deepEqual(sum(pendingRewards(c,partial)),[10,10]);
+ const mixed={...p,specializedHall:mono.map((h,i)=>i===0?{...h,tier:'greatball',difficulty:'normal'}:h)};assert.deepEqual(sum(pendingRewards(c,mixed)),[5,5]);
+ const old={...c,claimed:{['hall:'+mono[0].id]:{pokemon:3,megas:1}}};assert.deepEqual(sum(pendingRewards(old,p)),[45,47]);
+ const key='achievement:specialized-all-monotype-singles-pokeball';const next=redeemReward(catalog,c,p,key,'pokemon','random',()=>0).collection;assert.deepEqual(sum(pendingRewards(next,p)),[47,48]);assert.deepEqual(loadCollection(JSON.stringify(next)),next);
+ assert.throws(()=>redeemReward(catalog,c,partial,key,'pokemon'),/No unclaimed/);
 });
