@@ -1,5 +1,5 @@
 import {RandomPlayerAI} from '@pkmn/sim';
-import {collectiveMindType} from './abilities.js';
+import {collectiveMindType,rollingForceMoves} from './abilities.js';
 import {id,occupiesMegaSlot,primalTarget} from './roster.js';
 import {movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMove,allySpread,setupMove,redirectMove} from './tactics.js';
 import {strategicMoveScore,hazardCost,trickRoomEdge} from './strategy.js';
@@ -32,6 +32,9 @@ export function abilityFactor(move,form,foe,context={}){
   if(defense==='thickfat'&&['Fire','Ice'].includes(type)||defense==='purifyingsalt'&&type==='Ghost'||defense==='waterbubble'&&type==='Fire')f*=.5;
  }
  if(attack==='adaptability'&&form.types.includes(type))f*=4/3;
+ if(attack==='rollingforce'&&rollingForceMoves.has(move.id))f*=1.3;
+ if(attack==='megalauncher'&&move.flags?.pulse)f*=1.5;
+ if(attack==='sniper'&&context.focusEnergy)f*=1.625;
  if(context.dynamicAware&&attack==='solarpower'&&move.category==='Special'&&['sunnyday','desolateland'].includes(context.weather))f*=1.5;
  if(['hugepower','purepower'].includes(attack)&&move.category==='Physical')f*=2;
  if(attack==='strongjaw'&&move.flags?.bite)f*=1.5;
@@ -72,6 +75,7 @@ export function abilityFactor(move,form,foe,context={}){
 export function dynamicAttack(dex,move,foe,ctx={}){
  if(!ctx.dynamicAware)return move;
  const ability=id(ctx.ability||'');
+ if(ability==='specialdelivery'&&move.id==='present')return {...move,type:'Ice',basePower:150,accuracy:100};
  if(ability==='collectivemind'&&move.id.startsWith('hiddenpower')&&foe.types?.length)return {...move,type:collectiveMindType(dex,foe.types),basePower:100};
  if(ability==='solarpower'&&move.id==='weatherball'){
   const type={sunnyday:'Fire',desolateland:'Fire',raindance:'Water',primordialsea:'Water',sandstorm:'Rock',hail:'Ice',snow:'Ice',snowscape:'Ice'}[ctx.weather];
@@ -134,6 +138,7 @@ export function scoreMove(dex,move,form,foe,context={}){
   if(move.id==='lastresort')return -1000;
   return total;
  }
+ if(move.id==='focusenergy'&&id(context.ability)==='sniper')return context.focusEnergy?-150:hp>.55&&(context.incoming||0)<.4?110:10;
  if(recovery.has(move.id))return hp<.34?230:hp<.60?hard?130:95:hp<.8?35:-60;
  if(setup.has(move.id)){const stages=Math.max(context.boosts?.atk||0,context.boosts?.spa||0,context.boosts?.spe||0,context.boosts?.def||0,context.boosts?.spd||0);return hard&&hp>.62&&foeHP>.45&&stages<2&&context.danger<2?95:18;}
  if(hazards.has(move.id)){const current=context.foeConditions?.[move.id];return !current&&context.foeRemaining>2?hard?105:56:-45;}
@@ -290,9 +295,9 @@ export class ArenaAI extends RandomPlayerAI {
   return estimatedFraction(Math.max(0,...scores))*(foe.status==='slp' ? .25 : foe.status==='frz' ? .2 : 1);
  }
  contextFor(form,p,self,foes,battle,ownSide,foeSide,mega,party,doubles=false){
-  const ctx={difficulty:this.difficulty,item:p.item,stats:mega?undefined:p.stats,substitute:!!self?.volatiles?.substitute,wish:!!battle?.[ownSide]?.sideConditions?.wish,canRest:(p.moves||[]).some(n=>['sleeptalk','snore'].includes(id(n)))||['chestoberry','lumberry'].includes(id(p.item||''))||['naturalcure','hydration','shedskin','earlybird'].includes(id(p.ability||'')),teamAbilities:party.filter(alivePokemon).map(x=>x.ability),ability:mega?form.abilities?.[0]:p.ability,status:self?.status||String(p.condition||'').split(' ')[1],charged:!!self?.volatiles?.charge,weather:mega&&id(form.abilities?.[0])==='snowwarning'?'snowscape':battle?.field?.weather,terrain:battle?.field?.terrain,trickRoom:!!battle?.field?.pseudoWeather?.trickroom,grounded:!form.types.includes('Flying')&&id(mega?form.abilities?.[0]:p.ability)!=='levitate',hp:hpFraction(p),boosts:self?.boosts||{},activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,hasBench:availableSwitches(party).length>0,foeRemaining:battle?.[foeSide]?.pokemonLeft||1,foeConditions:battle?.[foeSide]?.sideConditions||{},ownConditions:battle?.[ownSide]?.sideConditions||{},doubles};
+  const ctx={difficulty:this.difficulty,item:p.item,stats:mega?undefined:p.stats,substitute:!!self?.volatiles?.substitute,wish:!!battle?.[ownSide]?.sideConditions?.wish,canRest:(p.moves||[]).some(n=>['sleeptalk','snore'].includes(id(n)))||['chestoberry','lumberry'].includes(id(p.item||''))||['naturalcure','hydration','shedskin','earlybird'].includes(id(p.ability||'')),teamAbilities:party.filter(alivePokemon).map(x=>x.ability),ability:mega?form.abilities?.[0]:p.ability,status:self?.status||String(p.condition||'').split(' ')[1],charged:!!self?.volatiles?.charge,weather:mega&&id(form.abilities?.[0])==='snowwarning'?'snowscape':mega&&id(form.abilities?.[0])==='desolateland'?'desolateland':battle?.field?.weather,terrain:battle?.field?.terrain,trickRoom:!!battle?.field?.pseudoWeather?.trickroom,grounded:!form.types.includes('Flying')&&id(mega?form.abilities?.[0]:p.ability)!=='levitate',hp:hpFraction(p),boosts:self?.boosts||{},activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,hasBench:availableSwitches(party).length>0,foeRemaining:battle?.[foeSide]?.pokemonLeft||1,foeConditions:battle?.[foeSide]?.sideConditions||{},ownConditions:battle?.[ownSide]?.sideConditions||{},doubles};
   const me={baseStats:form.baseStats,speed:mega?undefined:p.stats?.spe,boosts:ctx.boosts,ability:ctx.ability,status:ctx.status,item:p.item,hp:ctx.hp,tailwind:!!ctx.ownConditions.tailwind};
-  ctx.counterAware=this.counterAware;ctx.dynamicAware=this.dynamicAware;ctx.destinyBondLast=!!self?.volatiles?.destinybond;ctx.self=me;ctx.speedDisadvantage=foes.some(f=>!movesFirst(me,f,ctx));ctx.revealedSpread=foes.some(f=>f.moves.some(spreadMove));ctx.incoming=foes.reduce((sum,f)=>sum+this.incoming(form,p,f,ctx),0)*(doubles ? .65 : 1);
+  ctx.focusEnergy=!!self?.volatiles?.focusenergy;ctx.counterAware=this.counterAware;ctx.dynamicAware=this.dynamicAware;ctx.destinyBondLast=!!self?.volatiles?.destinybond;ctx.self=me;ctx.speedDisadvantage=foes.some(f=>!movesFirst(me,f,ctx));ctx.revealedSpread=foes.some(f=>f.moves.some(spreadMove));ctx.incoming=foes.reduce((sum,f)=>sum+this.incoming(form,p,f,ctx),0)*(doubles ? .65 : 1);
   ctx.residualBenefit=foes.some(f=>['tox','brn','psn'].includes(f.status)||f.seeded)&&!['tox','brn','psn'].includes(ctx.status)&&ctx.incoming>.15;
   return ctx;
  }

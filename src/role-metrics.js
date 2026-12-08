@@ -6,6 +6,16 @@ import {parseCondition} from './protocol.js';
 export const roleFields=['activeTurns','switchIns','attackAttempts','damagingActions','directKOs','setupKOs','revengeKOs','priorityKOs','physicalTaken','specialTaken','healing','allyHealing','friendlyDamage','selfBoostStages','allyBoostStages','foeDebuffStages','foeStatuses','protectionEvents','pivotExits','hazardsSet','hazardsRemoved','hazardDamage','damage','multiKOBattles'];
 export const blankRole=()=>Object.fromEntries(roleFields.map(k=>[k,0]));
 const roles={
+ shucklemega:['Fermentation hazard support','Fermentation disruption support'],
+ magcargomega:['Desolate Land special wallbreaker','Desolate Land bulky spread offense'],
+ corsolamega:['Reef Growth defensive recovery','Reef Growth bulky support'],
+ octillerymega:['Mega Launcher special wallbreaker','Mega Launcher spread offense'],
+ delibirdmega:['Special Delivery fast attacker','Special Delivery fast offense'],
+ mantinemega:['Volt Absorb defensive utility','Volt Absorb Tailwind support'],
+ kingdramega:['Sniper critical-hit special offense','Sniper special offense'],
+ donphanmega:['Rolling Force physical tank / hazard removal','Rolling Force physical offense'],
+ smearglemega:['Magic Bounce hazard support','Magic Bounce redirection support'],
+ hitmontopmega:['Technician physical offense / utility','Technician Fake Out offense'],
  sunfloramega:['Sun-dependent special wallbreaker','Slow Solar Power special attacker'],
  quagsiremega:['Unaware physical wall / recovery','Unaware bulky attacker'],
  espeonmega:['Fast Magic Bounce special sweeper','Fast special attacker / ally support'],

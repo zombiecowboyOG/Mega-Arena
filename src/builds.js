@@ -58,6 +58,16 @@ rows.push(["Wobbuffet-Mega","Shadow Tag","","Bold","physicalwall","Counter|Mirro
 rows.push(["Forretress-Mega","Sturdy","","Relaxed","physicalwall","Gyro Ball|Body Press|Rapid Spin|Spikes"]);
 rows.push(["Granbull-Mega","Intimidate","","Adamant","bulkyPhysical","Play Rough|Close Combat|Earthquake|Thunder Wave"]);
 rows.push(["Qwilfish-Mega","Intimidate","","Adamant","bulkyPhysical","Liquidation|Poison Jab|Swords Dance|Aqua Jet"]);
+rows.push(["Shuckle-Mega","Sturdy","","Careful","specialwall","Sticky Web|Stealth Rock|Encore|Toxic"]);
+rows.push(["Magcargo-Mega","Flame Body","","Quiet","bulkySpecial","Flamethrower|Power Gem|Earth Power|Recover"]);
+rows.push(["Corsola-Mega","Regenerator","","Bold","physicalwall","Scald|Power Gem|Recover|Toxic"]);
+rows.push(["Octillery-Mega","Sniper","","Quiet","bulkySpecial","Origin Pulse|Aura Sphere|Dragon Pulse|Ice Beam"]);
+rows.push(["Delibird-Mega","Vital Spirit","","Jolly","physical","Present|Brave Bird|Ice Shard|U-turn"]);
+rows.push(["Mantine-Mega","Water Absorb","","Bold","physicalwall","Scald|Air Slash|Roost|Defog"]);
+rows.push(["Kingdra-Mega","Sniper","","Timid","special","Hydro Pump|Draco Meteor|Focus Energy|Ice Beam"]);
+rows.push(["Donphan-Mega","Sturdy","","Adamant","bulkyPhysical","Earthquake|Heavy Slam|Ice Spinner|Rapid Spin"]);
+rows.push(["Smeargle-Mega","Own Tempo","","Timid","fastSupport","Spore|Sticky Web|Stealth Rock|Memento"]);
+rows.push(["Hitmontop-Mega","Intimidate","","Jolly","physical","Close Combat|Triple Axel|Fake Out|Rapid Spin"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
@@ -86,7 +96,7 @@ export function poolFor(Dex,base){
  }
  for(const m of additions(base))pool.add(id(m));
  if(['machop','machoke','machamp'].includes(base.id))pool.delete('poweruppunch');
- if(base.id==='smeargle')for(const m of ['spore','stickyweb','stealthrock','memento'])pool.add(m);
+ if(base.id==='smeargle')for(const m of ['spore','stickyweb','stealthrock','memento','followme','fakeout','protect'])pool.add(m);
  return pool;
 }
 const recovery=['recover','roost','softboiled','slackoff','shoreup','strengthsap','milkdrink','synthesis','moonlight','morningsun','healorder','wish','rest'];

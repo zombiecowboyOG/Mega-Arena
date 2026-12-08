@@ -27,9 +27,29 @@ export function collectiveMindType(dex,target){
  }
  return best;
 }
+export const rollingForceMoves=new Set(['rollout','iceball','rapidspin','icespinner','gyroball','steelroller','steamroller','flamewheel','spinout','mortalspin']);
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ fermentation:{
+  name:'Fermentation',num:-117,gen:9,desc:'Restores 1/8 of maximum HP at the end of each turn.',shortDesc:'Heals 1/8 maximum HP each turn.',flags:{},
+  onResidualOrder:28,onResidual(pokemon){if(pokemon.hp<pokemon.maxhp){this.heal(pokemon.baseMaxhp/8,pokemon,pokemon);}}
+ },
+ reefgrowth:{
+  name:'Reef Growth',num:-118,gen:9,desc:'Restores 20% of maximum HP at the end of each turn in which its HP did not decrease.',shortDesc:'Heals 20% if no HP was lost this turn.',flags:{},
+  onStart(){this.effectState.lostHP=false;},
+  onDamagePriority:-100,onDamage(damage){if(damage>0)this.effectState.lostHP=true;},
+  onResidualOrder:28,onResidual(pokemon){if(!this.effectState.lostHP&&pokemon.hp<pokemon.maxhp)this.heal(pokemon.baseMaxhp/5,pokemon,pokemon);this.effectState.lostHP=false;}
+ },
+ specialdelivery:{
+  name:'Special Delivery',num:-119,gen:9,desc:'Present becomes an Ice-type move with 150 base power and 100% accuracy that never heals its target.',shortDesc:'Present: Ice, 150 BP, 100% accuracy; never heals.',flags:{},
+  onModifyType(move){if(move.id==='present')move.type='Ice';},
+  onModifyMovePriority:-10,onModifyMove(move,pokemon){if(move.id!=='present')return;move.type='Ice';move.basePower=150;move.accuracy=100;delete move.heal;delete move.infiltrates;this.add('-activate',pokemon,'ability: Special Delivery');}
+ },
+ rollingforce:{
+  name:'Rolling Force',num:-120,gen:9,desc:'Boosts the power of rolling and spinning moves by 30%.',shortDesc:'Rolling and spinning moves have 1.3x power.',flags:{},
+  onBasePower(basePower,pokemon,target,move){if(rollingForceMoves.has(move.id))return this.chainModify(1.3);}
+ },
  collectivemind:{
   name:'Collective Mind',num:-115,gen:9,
   desc:'Hidden Power has 100 base power and adopts the type most effective against its actual target, preferring Psychic on ties.',
@@ -137,9 +157,11 @@ export function makeCustomAbilities(Dex){
  };
 }
 export function makeCustomMoves(Dex){
+ const present=Dex.data.Moves.present;
  const raw=Dex.data.Moves.imprison;
  const original=raw.condition;
  return {
+ present:{inherit:true,onModifyMove(move,pokemon,target){if(pokemon.hasAbility('specialdelivery')){move.type='Ice';move.basePower=150;move.accuracy=100;delete move.heal;delete move.infiltrates;return;}return present.onModifyMove.call(this,move,pokemon,target);}},
  gravebone:{name:'Gravebone',num:-201,gen:9,type:'Ghost',category:'Physical',basePower:80,accuracy:100,pp:10,priority:0,flags:{protect:1,mirror:1,metronome:1},target:'normal',desc:'Deals damage with no secondary effect.',shortDesc:'No additional effect.'},
  imprison:{inherit:true,condition:{...original,onFoeDisableMove(pokemon){if(pokemon.hasAbility('deadhost'))return;return original.onFoeDisableMove.call(this,pokemon);},onFoeBeforeMove(attacker,defender,move){if(attacker.hasAbility('deadhost'))return;return original.onFoeBeforeMove.call(this,attacker,defender,move);}}}};
 }
