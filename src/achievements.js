@@ -66,5 +66,6 @@ export function achievements(progress,stats,shinies,feats=emptyFeats(),frontier=
   add('royale-'+format+'-a','Z-A Royale',label+' Rank A','Reach Rank A in '+label+' Royale.',count(royale?.[format]?.cleared),26);
   add('pwt-'+format,'World Masters',label+' World Master','Win World Masters in '+label+'.',count(pwt?.records?.['masters:'+format]?.wins),1);
  }
+ for(const difficulty of ['normal','hard'])add('battle-royal-'+difficulty,'Battle Royal',difficulty==='hard'?'Royal Master':'Royal Victor','Win a Battle Royal on '+(difficulty==='hard'?'Hard':'Normal')+' difficulty.',count(pwt?.battleRoyal?.records?.[difficulty]?.win),1);
  return rows;
 }
