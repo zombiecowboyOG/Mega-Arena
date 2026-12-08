@@ -34,7 +34,7 @@ import {estimateDamage} from './damage-calculator.js';
 import {achievements} from './achievements.js';
 import {achievementReward,achievementRewardLabel} from './achievement-rewards.js';
 import {FRONTIER_KEY,facilities,frontierFormats,frontierFormatsFor,frontierSize,hallTypes,chooseHallType,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,CASTLE_COSTS,castlePurchase,castleSurvivors,applyCastleHealth,castleHealthSnapshot,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
-import {COLLECTION_KEY,loadCollection,grandfatherRewards,infiniteBudget,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward} from './collection.js';
+import {COLLECTION_KEY,loadCollection,grandfatherRewards,infiniteBudget,bankInfiniteCredits,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward} from './collection.js';
 import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
 import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
 import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
@@ -1418,14 +1418,14 @@ function renderRoyale(){
  $('royale-progress').textContent=r.cleared+'/26 rank clears · '+(e.infinite?'Infinite Royale · '+status.cleared+'/'+status.total+' unique aces defeated'+(e.complete?' · Complete':'')+' · Streak '+r.streak+' · Best '+r.best:'Next rank '+t.rank);
  const mega=t&&trainerAceMega(t,frontierBuilds(format))!=='none';
  $('royale-opponent').textContent=t?t.role+' '+t.name+' · '+e.size+' Pokémon · '+e.difficulty+' AI · Ace: '+(mega?'Mega ':'')+t.ace:'All available unassigned Mega aces defeated. Complete other modes and claim collection credits.';
- const asset=setTrainerPortrait($('royale-portrait'),t);
+ const asset=setTrainerPortrait($('royale-portrait'),t);if(status){const budget=infiniteBudget(catalog);$('royale-opponent').textContent+=' · Collection budget: '+budget.pokemon+' Pokémon / '+budget.megas+' Mega credits.';}
  $('royale-status').textContent=(asset?.sourceLabel||(!asset?'Named portrait unavailable. ':''))+(royaleStorageError?' Progress could not be saved.':'');
  $('royale-ranks').replaceChildren(...royaleTrainers.map((trainer,i)=>element('li',trainer.rank+' — '+(i===25?'Urbain / Taunie':trainer.name)+' · '+trainer.ace+(ROYALE_MILESTONES.includes(trainer.rank)?' · Reward':'')+' · '+(i<r.cleared?'Cleared':i===r.cleared?'Next':'Locked'))));
  $('royale-battle').hidden=!(session?.royale&&!session.royale.pwt)&&!(pendingRoyale&&!pendingRoyale.pwt);
  $('royale-battle-label').textContent='Z-A Royale · '+teamFormatLabel(format)+' · '+(e.infinite?'Infinite':'Rank '+t.rank);
 }
 function saveRoyale(next){
- royaleProgress=next;try{localStorage.setItem(ROYALE_KEY,JSON.stringify(next));royaleStorageError=false;}catch{royaleStorageError=true;}renderRoyale();refreshAchievements();renderCollection();
+ royaleProgress=next=bankInfiniteCredits(next,catalog);try{localStorage.setItem(ROYALE_KEY,JSON.stringify(next));royaleStorageError=false;}catch{royaleStorageError=true;}renderRoyale();refreshAchievements();renderCollection();
 }
 function initRoyale(){
  $('royale-format').onchange=renderRoyale;
