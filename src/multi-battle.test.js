@@ -8,12 +8,12 @@ import {multiPartners,multiOpponents,multiTrainerTeam,requireMultiPlayer,freshMu
 import {recordDailyWin} from './daily-challenges.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),builds=doublesCatalog(Dex,dex,catalog);
 test('eligible trainers produce legal three-member lineups with assigned ace and no duplicate participants',()=>{
- const pool=multiPartners(pwtEligiblePool(null,null,null)),partner=pool[0],opponents=multiOpponents(pool,partner,()=>0);
+ const pool=multiPartners(pwtEligiblePool(null,null,{singles:{cleared:7},doubles:{cleared:0}})),partner=pool[0],opponents=multiOpponents(pool,partner,()=>0);
  assert.equal(new Set([partner,...opponents].map(t=>t.name)).size,3);
  for(const t of pwtPool('masters')){const team=multiTrainerTeam(Dex,dex,builds,t);assert.equal(team.length,3,t.name);assert.equal(id(team.at(-1).species),id(t.ace),t.name);assert.ok(team.filter(s=>occupiesMegaSlot(dex,s)).length<=1);}
 });
 test('distinct partner milestones grant fixed one-time rewards rather than per-partner credits',()=>{
- const partners=multiPartners(pwtEligiblePool(null,null,null)),team=['jolteonmega','blastoise','nidoking'].map(k=>builds.find(p=>p.id===k).set);
+ const partners=multiPartners(pwtEligiblePool(null,null,{singles:{cleared:7},doubles:{cleared:0}})),team=['jolteonmega','blastoise','nidoking'].map(k=>builds.find(p=>p.id===k).set);
  requireMultiPlayer(Dex,dex,team);
  let p=finishMulti(freshMulti(),partners[0],'loss',team,'jolteonmega');assert.deepEqual(multiRewards(p),[]);
  for(let i=0;i<4;i++)p=finishMulti(p,partners[i],'win',team,'jolteonmega');
