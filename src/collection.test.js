@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {Dex} from '@pkmn/sim';import {makeMod} from './roster.js';import {buildCatalog,randomTeam} from './builds.js';import {draftOptions,draftMegas,finishDraft} from './team-modes.js';import {freshCollection,grandfatherRewards,STARTER_POKEMON,STARTER_MEGAS,loadCollection,ownedCatalog,requireOwnedTeam,clearReward,cumulativeClearReward,pendingRewards,redeemReward,rewardChoices,validCollection} from './collection.js';
+import {Dex} from '@pkmn/sim';import {makeMod,legendaryUnlockWeight} from './roster.js';import {buildCatalog,randomTeam} from './builds.js';import {draftOptions,draftMegas,finishDraft} from './team-modes.js';import {freshCollection,grandfatherRewards,STARTER_POKEMON,STARTER_MEGAS,loadCollection,ownedCatalog,requireOwnedTeam,clearReward,cumulativeClearReward,pendingRewards,redeemReward,rewardChoices,validCollection} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 test('36 starters and six distinct Mega forms exist, cover all 18 types and form legal practice drafts',()=>{
  const c=freshCollection(),owned=ownedCatalog(c,catalog);assert.equal(STARTER_POKEMON.length,36);assert.equal(STARTER_MEGAS.length,6);
@@ -98,4 +98,15 @@ test('collective milestones count distinct restrictions across regions and grant
  const old={...c,claimed:{['hall:'+mono[0].id]:{pokemon:3,megas:1}}};assert.deepEqual(sum(pendingRewards(old,p)),[45,47]);
  const key='achievement:specialized-all-monotype-singles-pokeball';const next=redeemReward(catalog,c,p,key,'pokemon','random',()=>0).collection;assert.deepEqual(sum(pendingRewards(next,p)),[47,48]);assert.deepEqual(loadCollection(JSON.stringify(next)),next);
  assert.throws(()=>redeemReward(catalog,c,partial,key,'pokemon'),/No unclaimed/);
+});
+
+test('random collection rewards use Legendary and Mythical classification, not BST or Mega status',()=>{
+ const find=k=>{const p=catalog.find(x=>x.id===k);assert.ok(p,k);return p;};
+ for(const k of ['articuno','zapdos','moltres','mew','celebi','jirachi','heatran','heatranmega','mewtwo'])assert.equal(legendaryUnlockWeight(find(k)),1,k);
+ for(const k of ['dragonite','dragonitemega','tyranitar','tyranitarmega','salamencemega','metagrossmega','garchompmega'])assert.equal(legendaryUnlockWeight(find(k)),4,k);
+ assert.equal(legendaryUnlockWeight({bst:780}),4);assert.equal(legendaryUnlockWeight({bst:400,legendary:true}),1);assert.equal(legendaryUnlockWeight({bst:400,mythical:true}),1);
+ const c=freshCollection(),pool=[find('mew'),find('dragonite')];
+ assert.equal(redeemReward(pool,c,progress,'hall:clear-1','pokemon','random',()=>.19).selected.id,'mew');
+ assert.equal(redeemReward(pool,c,progress,'hall:clear-1','pokemon','random',()=>.21).selected.id,'dragonite');
+ assert.throws(()=>redeemReward([find('dragonitemega'),find('mewtwo')],c,progress,'hall:clear-1','pokemon','random',()=>0),/No eligible locked/);
 });
