@@ -112,7 +112,7 @@ export function pendingRewards(collection,progress,frontier=null,achievementRows
   const allOther=earnedTotals.pokemon>=maximum.pokemon&&earnedTotals.megas>=maximum.megas;
   const next={key,label:'Infinite Royale · Collection completion',team:[],mega:null,pokemon:0,megas:0};
   for(const kind of ['pokemon','megas']){
-   const total=status.total?Math.floor(reward[kind]*status.cleared/status.total):reward[kind];
+   const total=Math.max(royale.infiniteCredits?.[kind]||0,status.total?Math.floor(reward[kind]*status.cleared/status.total):reward[kind]);
    const remaining=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p)).length;
    const banked=pending.reduce((n,r)=>n+r[kind],0);
    next[kind]=Math.min(remaining,Math.max(0,total-(claimed[kind]||0)));
@@ -148,4 +148,11 @@ export function redeemReward(catalog,collection,progress,source,kind,choice='ran
  const previous=next.claimed[source]||{pokemon:0,megas:0};
  next.claimed[source]={...previous,[kind]:previous[kind]+1};
  return {collection:next,selected};
+}
+
+// Bank earned entitlement at first-win checkpoints; roster expansions cannot revoke it.
+export function bankInfiniteCredits(royale,catalog){
+ if(!royale||![royale.singles,royale.doubles].some(r=>r?.cleared===26))return royale;
+ const s=infiniteStatus(royale),budget=infiniteBudget(catalog),old=royale.infiniteCredits||{};
+ return {...royale,infiniteCredits:Object.fromEntries(['pokemon','megas'].map(k=>[k,Math.max(old[k]||0,s.total?Math.floor(budget[k]*s.cleared/s.total):budget[k])]))};
 }
