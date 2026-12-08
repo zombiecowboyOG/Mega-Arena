@@ -1,0 +1,86 @@
+// Dedicated legendary encounters; boss modifiers exist only in the live battle.
+import {id} from './roster.js';
+export const legendaryBosses=Object.freeze([
+ {id:'mewtwo',name:'Mewtwo',species:'Mewtwo',hp:2,description:'Alternates physical and special Mega forms; gains offensive boosts below half HP.'},
+ {id:'groudon',name:'Groudon',species:'Groudon',hp:2,description:'Primal Reversion and harsh sunlight; Attack rises as HP falls.'},
+ {id:'kyogre',name:'Kyogre',species:'Kyogre',hp:2,description:'Primal Reversion and heavy rain; Special Attack rises as HP falls.'},
+ {id:'rayquaza',name:'Rayquaza',species:'Rayquaza',hp:2,description:'Mega Evolution, strong winds and escalating Speed.'},
+ {id:'eternatus',name:'Eternatus',species:'Eternatus',hp:3,description:'Eternamax-inspired raid HP and defensive phases.'},
+ {id:'necrozma',name:'Necrozma',species:'Necrozma',hp:2,description:'Ultra-inspired offensive phases and intense light.'},
+ {id:'arceus',name:'Arceus',species:'Arceus',hp:2,description:'Changes type as HP falls, adapting to its opponent.'},
+ {id:'zygarde',name:'Zygarde',species:'Zygarde',hp:2,description:'Power Construct-inspired defensive and offensive phases.'}
+]);
+const bossIds=new Set(legendaryBosses.map(b=>b.id));
+export const getLegendaryBoss=key=>legendaryBosses.find(b=>b.id===key);
+export function legendaryOwner(p){
+ const base=id(p?.family||p?.base||p?.set?.species||'');
+ if(bossIds.has(base))return base;
+ const species=id(p?.set?.species||p?.base||'');
+ return legendaryBosses.find(b=>species===b.id||species.startsWith(b.id))?.id||null;
+}
+export const isLegendaryExclusive=p=>!!legendaryOwner(p);
+export function legendaryForms(catalog,key){
+ const forms=catalog.filter(p=>legendaryOwner(p)===key);
+ const base=forms.find(p=>!p.mega&&p.id===key);
+ return {base,megas:forms.filter(p=>p.mega).sort((a,b)=>a.id.localeCompare(b.id)),alternates:forms.filter(p=>!p.mega&&p.id!==key).sort((a,b)=>a.id.localeCompare(b.id))};
+}
+export const freshLegendary=()=>({version:1,records:{}});
+const outcomes=['win','loss','draw','forfeit'],count=n=>Number.isSafeInteger(n)&&n>=0;
+export function validLegendary(s){return !!s&&s.version===1&&s.records&&typeof s.records==='object'&&!Array.isArray(s.records)&&Object.entries(s.records).every(([k,v])=>bossIds.has(k)&&v&&outcomes.every(x=>count(v[x])));}
+export function finishLegendary(s,key,outcome){
+ if(!bossIds.has(key)||!outcomes.includes(outcome))return s||freshLegendary();
+ const state=validLegendary(s)?s:freshLegendary(),r=state.records[key]||{win:0,loss:0,draw:0,forfeit:0};
+ return {...state,records:{...state.records,[key]:{...r,[outcome]:r[outcome]+1}}};
+}
+export function legendaryEncounter(catalog,state,key,team){
+ const b=getLegendaryBoss(key),f=legendaryForms(catalog,key);
+ if(!b||!f.base)throw Error('This legendary encounter is not released.');
+ const wins=state?.records?.[key]?.win||0;
+ // First encounter is a base form except the weather/sky bosses, which
+ // demonstrate their signature transformation immediately.
+ const useMega=wins>0||['groudon','kyogre','rayquaza','zygarde'].includes(key);
+ const preset=useMega&&f.megas.length?f.megas[wins%f.megas.length]:f.base;
+ return {legendary:key,trainer:{key:'legendary-'+key,name:b.name,role:'Legendary Boss',ace:b.species,party:[b.species],preferredMega:preset.mega?preset.id:'none'},format:'singles',difficulty:'hard',team,bossPreset:preset.id};
+}
+export function legendaryOpponentTeam(catalog,encounter){
+ const p=catalog.find(x=>x.id===encounter.bossPreset&&legendaryOwner(x)===encounter.legendary);
+ if(!p)throw Error('Legendary boss preset unavailable.');
+ return [{...p.set,moves:[...p.set.moves],evs:{...p.set.evs},level:100}];
+}
+// Separate reward keys are deterministic. A victory earns one dedicated
+// form credit: base first, then Mega/Primal forms, then alternate starting
+// forms (if any). No generic credit can ever acquire these forms.
+export function legendaryRewardSources(state,catalog){
+ if(!validLegendary(state)||!catalog)return [];
+ const rows=[];
+ for(const b of legendaryBosses){
+  const wins=state.records[b.id]?.win||0;if(!wins)continue;
+  const f=legendaryForms(catalog,b.id);if(!f.base)continue;
+  rows.push({key:'pwt:legendary:'+b.id+':base',label:b.name+' · First victory',team:[f.base.id],mega:null,exclusive:[f.base.id],pokemon:1,megas:0});
+  if(wins>1&&f.megas.length)rows.push({key:'pwt:legendary:'+b.id+':mega',label:b.name+' · Special form rewards',team:[],mega:null,exclusive:f.megas.map(p=>p.id),pokemon:0,megas:Math.min(wins-1,f.megas.length)});
+  if(wins>1+f.megas.length&&f.alternates.length)rows.push({key:'pwt:legendary:'+b.id+':forms',label:b.name+' · Alternate forms',team:f.alternates.map(p=>p.id),mega:null,exclusive:f.alternates.map(p=>p.id),pokemon:Math.min(wins-1-f.megas.length,f.alternates.length),megas:0});
+ }
+ return rows;
+}
+// HP and phase changes are instance-local, never changes to Dex or presets.
+export function installLegendaryBattle(battle,key){
+ const boss=getLegendaryBoss(key);if(!boss)throw Error('Unknown legendary boss.');
+ let mon=null,phase=0;
+ battle.megaArenaBossSwitch=p=>{
+  if(p.side.id!=='p2'||mon)return;
+  mon=p;const old=p.maxhp;p.baseMaxhp*=boss.hp;p.maxhp=old*boss.hp;p.hp=Math.min(p.maxhp,p.hp*boss.hp);
+  battle.add('-heal',p,p.getHealth,'[silent]');battle.add('message',boss.name+' has empowered boss HP!');
+ };
+ battle.megaArenaBossTurn=()=>{
+  if(!mon||mon.fainted||mon.hp<=0)return;
+  const next=mon.hp*4<=mon.maxhp?2:mon.hp*2<=mon.maxhp?1:0;
+  if(next<=phase)return;
+  while(phase<next){
+   phase++;
+   const boosts=key==='groudon'?{atk:1}:key==='kyogre'?{spa:1}:key==='rayquaza'?{spe:1,atk:1}:key==='eternatus'?{def:1,spd:1}:key==='zygarde'?phase===1?{def:1,spd:1}:{atk:1,spa:1}:key==='arceus'?{spe:1}:{atk:1,spa:1};
+   if(key==='arceus'){const type=phase===1?'Ghost':'Fairy';if(mon.setType(type))battle.add('-start',mon,'typechange',type);}
+   battle.boost(boosts,mon,mon);
+   battle.add('message',boss.name+' enters phase '+(phase+1)+'!');
+  }
+ };
+}
