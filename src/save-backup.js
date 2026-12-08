@@ -6,6 +6,7 @@ import {validCarriedStatuses} from './carried-status.js';
 import {loadLibrary} from './team-library.js';
 import {loadPersonalPresets,PERSONAL_PRESETS_KEY} from './personal-presets.js';
 import {loadShinies,SHINY_STORAGE_KEY} from './shinies.js';
+import {validLeague} from './specialized-leagues.js';
 import {loadProgress,getRegion,routeFor,trainerVictoryKeys,validFaintedSlots,challengeSurvivors,minimumSurvivors} from './nuzlocke.js';
 import {loadStats} from './statistics.js';
 import {getTrainer} from './trainers.js';
@@ -39,14 +40,17 @@ function validateProgress(p){
   }
  }
  const ids=new Set();
- for(const h of p.hall){
+ assert(p.specializedHall===undefined||Array.isArray(p.specializedHall),'specialized league records');
+ for(const h of [...p.hall,...(p.specializedHall||[])]){
   assert(obj(h)&&str(h.id)&&!ids.has(h.id)&&getRegion(h.region)&&formats.includes(h.format)&&difficulties.includes(h.difficulty)&&safeId(h.mega)&&teamShape(h.team)&&Array.isArray(h.route)&&h.route.length>0&&h.route.every(str)&&Array.isArray(h.history)&&['pokeball','greatball','ultraball','masterball'].includes(h.tier),'Hall of Fame entry');
+  assert(validLeague(h.league)&&((p.specializedHall||[]).includes(h)?!!h.league:!h.league),'Hall league restriction');
   assert(h.permanentFainting===undefined||typeof h.permanentFainting==='boolean'&&validFaintedSlots(h.faintedSlots),'Hall fainted slots');
   ids.add(h.id);
  }
  const r=p.run;
  if(r===null)return;
  assert(obj(r)&&str(r.id)&&getRegion(r.region)&&formats.includes(r.format)&&difficulties.includes(r.difficulty)&&['draft','ready','failed','complete'].includes(r.status)&&Array.isArray(r.picks)&&r.picks.length<=6&&r.picks.every(safeId)&&new Set(r.picks).size===r.picks.length&&Array.isArray(r.choices)&&r.choices.every(safeId)&&Array.isArray(r.history),'regional run (cannot restore a battle in progress)');
+ assert(validLeague(r.league),'regional league restriction');
  assert(Array.isArray(r.route)&&r.route.length>0&&r.route.every(k=>str(k)&&getTrainer(k))&&count(r.stage)&&r.stage<=r.route.length,'regional route');
  if(r.status==='ready'||r.status==='complete')assert(teamShape(r.team)&&safeId(r.mega)&&r.picks.length===6,'locked regional team');
  assert(r.permanentFainting===undefined||typeof r.permanentFainting==='boolean'&&validFaintedSlots(r.faintedSlots),'regional fainted slots');
@@ -54,7 +58,7 @@ function validateProgress(p){
  if(r.status==='ready')assert(r.stage<r.route.length&&challengeSurvivors(r).length>=minimumSurvivors(r.format),'ready run stage');
  if(r.status==='complete')assert(r.stage===r.route.length,'completed run stage');
  if(r.status==='draft'){
-  assert(r.stage===0&&r.team===null&&(r.picks.length===6?r.choices.length===0:r.choices.length===3),'unfinished draft');
+  assert(r.stage===0&&r.team===null&&(r.picks.length===6?r.choices.length===0:r.choices.length===3||!!r.league&&r.picks.length===5&&r.choices.length>=1&&r.choices.length<=3),'unfinished draft');
   if(r.draftLoadout!=null)assert(r.picks.length===6&&obj(r.draftLoadout)&&/^([0-5]):[a-z0-9]+$/.test(r.draftLoadout.key)&&teamShape(r.draftLoadout.team),'edited draft');
  }
  if(r.team!=null)assert(teamShape(r.team),'saved regional team');
