@@ -571,6 +571,21 @@ try{
   await page.selectOption('#daily-shiny-choice','jolteon');await page.locator('#daily-claim').click();
   const dailySave=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.shinies.v1')));
   assert.equal(dailySave.daily.credits,0);assert.equal(dailySave.unlocked.jolteon,true);
+  // Multi Battle starts a native four-player encounter from an owned Doubles team.
+  const multiBuilds=doublesCatalog(Dex,exchangeDex,exchangeCatalog),multiTeam=Teams.export(['jolteonmega','blastoise','nidoking'].map(k=>multiBuilds.find(p=>p.id===k).set));
+  await page.evaluate(team=>{const lib=JSON.parse(localStorage.getItem('mega.teams.v1'));lib.teams.push({id:'multi-smoke',name:'Multi smoke',format:'doubles',text:team});localStorage.setItem('mega.teams.v1',JSON.stringify(lib));},multiTeam);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="multi"]').click();
+  await page.selectOption('#multi-team-source','multi-smoke');await page.locator('#multi-start').click();
+  await page.locator('#multi-actions button').first().waitFor({state:'visible'});assert.match(await page.locator('#multi-status').textContent(),/Choose your lead/);
+  await page.locator('#multi-actions button').first().click();await page.waitForFunction(()=>document.querySelector('#multi-status').textContent==='Choose your move or switch.');
+  assert.equal(await page.locator('#multi-p1 progress,#multi-p2 progress,#multi-p3 progress,#multi-p4 progress').count(),4);
+  assert.ok(await page.locator('#multi-actions input[type="checkbox"]').count());
+  const attack=page.locator('#multi-actions button').filter({hasText:'→'}).first();if(await attack.count())await attack.click();else await page.locator('#multi-actions button').first().click();
+  await page.waitForFunction(()=>document.querySelector('#multi-actions button')||document.querySelector('#multi-stop').hidden);
+  if(await page.locator('#multi-stop').isVisible()){page.once('dialog',d=>d.accept());await page.locator('#multi-stop').click();}
+  const multiRecord=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.pwt.v1')).multi);
+  assert.equal(Object.values(multiRecord.records).reduce((n,r)=>n+r.win+r.loss+r.draw+r.forfeit,0),1);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'multi');
   assert.deepEqual(errors,[]);console.log('Browser regional, collection, Factory, Dome, Pike, Pyramid and lone-survivor Doubles tests passed:',format);
   await context.close();
  }
