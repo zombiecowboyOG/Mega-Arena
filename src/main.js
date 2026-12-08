@@ -1,5 +1,5 @@
 import {ROYALE_KEY,royaleTrainers,loadRoyale,royaleEncounter,royaleOpponentTeam,finishRoyale,ROYALE_MILESTONES} from './royale.js';
-import {PWT_KEY,pwtDivisions,pwtEligiblePool,pwtSize,loadPwt,pwtActive,pwtUnlocked,beginPwt,pwtBracket,pwtName,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,abandonPwt,pwtAceAudit} from './pwt.js';
+import {PWT_KEY,pwtDivisions,pwtEligiblePool,pwtSize,loadPwt,pwtActive,pwtUnlocked,beginPwt,pwtBracket,pwtName,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,abandonPwt,pwtAceAudit,pwtEndgameStatus} from './pwt.js';
 import {applyCarriedStatuses,captureCarriedStatuses,carriedStatusLabel} from './carried-status.js';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {customMegas,makeMod,id,releasedMegas,checkReleaseSet,canonicalForm} from './roster.js';
@@ -1254,7 +1254,9 @@ function renderPwt(){
  $('pwt-opponent').textContent='';$('pwt-portrait').hidden=true;
  if(r?.status==='ready'){const e=pwtEncounter(pwtProgress),t=e.trainer;setTrainerPortrait($('pwt-portrait'),t);$('pwt-opponent').textContent=t.role+' '+t.name+' · Ace: '+(trainerAceMega(t,frontierBuilds(f))!=='none'?'Mega ':'')+t.ace;}
  $('pwt-records').replaceChildren(...pwtDivisions.map(x=>element('li',x.label+' · '+(pwtProgress.records[x.id+':'+f]?.wins||0)+' titles · '+(pwtUnlocked(pwtProgress,x.id,f,frontierProgress,royaleProgress,challengeProgress)?'Unlocked':'Locked'))));
- const audit=pwtAceAudit(catalog);$('pwt-ace-count').textContent=audit.released+' of '+audit.totalReleased+' released Mega/Primal forms assigned · '+audit.reserved+' distinct future/active Mega reservations';
+ const audit=pwtAceAudit(catalog);const endgame=pwtEndgameStatus(challengeProgress,frontierProgress,royaleProgress,pwtProgress);
+ $('pwt-endgame').textContent=endgame.unlocked?'Endgame collection rewards unlocked: three regular Pokémon credits per subsequent championship.':'Endgame collection rewards locked · '+endgame.checks.map(c=>c.name+' '+c.done+'/'+c.total).join(' · ');
+ $('pwt-ace-count').textContent=audit.released+' of '+audit.totalReleased+' released Mega/Primal forms assigned · '+audit.reserved+' distinct future/active Mega reservations';
  $('pwt-battle').hidden=!(session?.royale?.pwt||pendingRoyale?.pwt);
  $('pwt-battle-label').textContent='PWT · '+(r?pwtDivisions.find(x=>x.id===r.division).label:'')+' · '+teamFormatLabel(r?.format||f)+' · Round '+(Math.min(3,(r?.round||0)+1))+'/3';
  if(pwtStorageError)$('pwt-status').textContent='Progress could not be saved.';
@@ -1405,7 +1407,7 @@ function finish(message,outcome='error',winner=null){const challenge=session?.ch
  announceShinies();
  storeFinishedReplay(outcome,message);
  if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
- serial++;session=null;calcRequest=null;$('arena-judging').hidden=true;$('arcade-modifier').hidden=true;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome,casualties,conditions));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam,pyramidHP,conditions));if(frontierProgress.run?.status==='exchange'||['dome','pike','pyramid','arcade','castle','hall'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();if(royale?.pwt){savePwt(finishPwt(pwtProgress,royale,outcome));openTab('pwt');$('pwt-status').textContent=message;}else if(royale){saveRoyale(finishRoyale(royaleProgress,royale,outcome));openTab('royale');$('royale-status').textContent=message+' · '+$('royale-status').textContent;}else{renderRoyale();renderPwt();}}
+ serial++;session=null;calcRequest=null;$('arena-judging').hidden=true;$('arcade-modifier').hidden=true;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome,casualties,conditions));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam,pyramidHP,conditions));if(frontierProgress.run?.status==='exchange'||['dome','pike','pyramid','arcade','castle','hall'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();if(royale?.pwt){savePwt(finishPwt(pwtProgress,royale,outcome,undefined,{challenge:challengeProgress,frontier:frontierProgress,royale:royaleProgress}));openTab('pwt');$('pwt-status').textContent=message;}else if(royale){saveRoyale(finishRoyale(royaleProgress,royale,outcome));openTab('royale');$('royale-status').textContent=message+' · '+$('royale-status').textContent;}else{renderRoyale();renderPwt();}}
 async function start(challenge=false,frontier=false,royale=null){
  if(session)return;
  try{
