@@ -1,0 +1,89 @@
+name: Hoenn batch 4 final matched independent balance review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hoenn-batch-4-final.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: milotic, format: singles, variant: control}
+          - {focus: milotic, format: singles, variant: marvel-original}
+          - {focus: milotic, format: singles, variant: marvel-moderate}
+          - {focus: milotic, format: singles, variant: veil-original}
+          - {focus: milotic, format: singles, variant: veil-moderate}
+          - {focus: milotic, format: singles, variant: competitive-deep}
+          - {focus: milotic, format: doubles, variant: control}
+          - {focus: milotic, format: doubles, variant: marvel-original}
+          - {focus: milotic, format: doubles, variant: marvel-moderate}
+          - {focus: milotic, format: doubles, variant: veil-original}
+          - {focus: milotic, format: doubles, variant: veil-moderate}
+          - {focus: milotic, format: doubles, variant: competitive-deep}
+          - {focus: castform, format: singles, variant: control}
+          - {focus: castform, format: singles, variant: rain-start}
+          - {focus: castform, format: singles, variant: slot-weather}
+          - {focus: castform, format: singles, variant: slot-coverage}
+          - {focus: castform, format: singles, variant: slot-rain-fallback}
+          - {focus: castform, format: doubles, variant: control}
+          - {focus: castform, format: doubles, variant: rain-start}
+          - {focus: castform, format: doubles, variant: slot-weather}
+          - {focus: castform, format: doubles, variant: slot-coverage}
+          - {focus: castform, format: doubles, variant: slot-rain-fallback}
+    runs-on: ubuntu-latest
+    env:
+      HOENN4_FINAL_FOCUS: ${{ matrix.focus }}
+      HOENN4_FINAL_FORMAT: ${{ matrix.format }}
+      HOENN4_FINAL_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/hoenn-batch-4-final.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoenn4-final-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hoenn4-final-*
+          merge-multiple: true
+          path: reports/hoenn-batch-4-final
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"milotic","format":"singles","variant":"control"},{"focus":"milotic","format":"singles","variant":"marvel-original"},{"focus":"milotic","format":"singles","variant":"marvel-moderate"},{"focus":"milotic","format":"singles","variant":"veil-original"},{"focus":"milotic","format":"singles","variant":"veil-moderate"},{"focus":"milotic","format":"singles","variant":"competitive-deep"},{"focus":"milotic","format":"doubles","variant":"control"},{"focus":"milotic","format":"doubles","variant":"marvel-original"},{"focus":"milotic","format":"doubles","variant":"marvel-moderate"},{"focus":"milotic","format":"doubles","variant":"veil-original"},{"focus":"milotic","format":"doubles","variant":"veil-moderate"},{"focus":"milotic","format":"doubles","variant":"competitive-deep"},{"focus":"castform","format":"singles","variant":"control"},{"focus":"castform","format":"singles","variant":"rain-start"},{"focus":"castform","format":"singles","variant":"slot-weather"},{"focus":"castform","format":"singles","variant":"slot-coverage"},{"focus":"castform","format":"singles","variant":"slot-rain-fallback"},{"focus":"castform","format":"doubles","variant":"control"},{"focus":"castform","format":"doubles","variant":"rain-start"},{"focus":"castform","format":"doubles","variant":"slot-weather"},{"focus":"castform","format":"doubles","variant":"slot-coverage"},{"focus":"castform","format":"doubles","variant":"slot-rain-fallback"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/hoenn-batch-4-final/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/hoenn-batch-4-final/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/hoenn-batch-4-final
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Hoenn batch 4 final matched reviews'
+            git push origin main
+          fi

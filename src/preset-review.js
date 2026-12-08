@@ -1535,6 +1535,7 @@ export const johtoBatchPresets={
  "claydolmega": {
   "ability": "Levitate",
   "nature": "Modest",
+  "doublesNature": "Quiet",
   "role": "bulkySpecial",
   "evs": {
    "hp": 252,
@@ -1585,11 +1586,11 @@ export const johtoBatchPresets={
  "armaldomega": {
   "ability": "Battle Armor",
   "nature": "Adamant",
-  "role": "bulkyPhysical",
+  "role": "physical",
   "evs": {
-   "hp": 252,
+   "hp": 4,
    "atk": 252,
-   "spd": 4
+   "spe": 252
   },
   "singles": [
    "Stone Edge",
