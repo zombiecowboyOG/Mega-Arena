@@ -6,6 +6,16 @@ import {parseCondition} from './protocol.js';
 export const roleFields=['activeTurns','switchIns','attackAttempts','damagingActions','directKOs','setupKOs','revengeKOs','priorityKOs','physicalTaken','specialTaken','healing','allyHealing','friendlyDamage','selfBoostStages','allyBoostStages','foeDebuffStages','foeStatuses','protectionEvents','pivotExits','hazardsSet','hazardsRemoved','hazardDamage','damage','multiKOBattles'];
 export const blankRole=()=>Object.fromEntries(roleFields.map(k=>[k,0]));
 const roles={
+ swalotmega:["Bottomless Stomach bulkySpecial","Bottomless Stomach doubles utility/offense"],
+ wailordmega:["Water Bubble bulkySpecial","Water Bubble doubles utility/offense"],
+ torkoalmega:["White Smoke physicalwall","White Smoke doubles utility/offense"],
+ grumpigmega:["Psychic Surge bulkySpecial","Psychic Surge doubles utility/offense"],
+ spindamega:["Contrary physical","Contrary doubles utility/offense"],
+ flygonmega:["Sand Song mixed","Sand Song doubles utility/offense"],
+ cacturnemega:["Stakeout bulkyPhysical","Stakeout doubles utility/offense"],
+ zangoosemega:["Tough Claws physical","Tough Claws doubles utility/offense"],
+ sevipermega:["Merciless bulkySpecial","Merciless doubles utility/offense"],
+ lunatonemega:["Lunar Phase bulkySpecial","Lunar Phase doubles utility/offense"],
  slakingmega:["Defeatist bulkyPhysical","Defeatist doubles utility/offense"],
  ninjaskmega:["Tinted Lens physical","Tinted Lens doubles utility/offense"],
  shedinjamega:["Wonder Guard physical","Wonder Guard doubles utility/offense"],

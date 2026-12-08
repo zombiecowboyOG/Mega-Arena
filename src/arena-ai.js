@@ -232,6 +232,9 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
  // AI owns Mega Butterfree and its tested Amoonguss redirection partner.
  if(!doubles){const delibird=info.find(x=>x.form.id==='delibirdmega');if(delibird)return [delibird.index];}
  if(doubles){
+  const support=info.find(x=>['pluslemega','minunmega','volbeatmega'].includes(x.form.id)&&x.has('helpinghand'));
+  const garchomp=info.find(x=>x.form.id==='garchomp'&&x.has('dragonclaw')&&x.has('stompingtantrum')&&x.has('rockslide')&&x.has('protect'));
+  if(support&&garchomp)return [support.index,garchomp.index];
   const linoone=info.find(x=>x.form.id==='linoonemega'&&x.has('extremespeed')&&x.has('return')&&x.has('protect'));
   if(linoone){const partner=info.find(x=>x.index!==linoone.index);if(partner)return [linoone.index,partner.index];}
   const unown=info.find(x=>x.form.id==='unownmega');

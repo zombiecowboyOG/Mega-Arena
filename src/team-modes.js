@@ -109,6 +109,15 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
    team.splice(1,0,{...partner,set:{species:'Amoonguss',ability:'Regenerator',item:'Rocky Helmet',nature:'Calm',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100}});
   }
  }
+ // Approved support Megas: use the tested offensive partner in generated doubles teams only.
+ if(format==='doubles'&&['pluslemega','minunmega','volbeatmega'].includes(megaId)&&size>=2){
+  const partner=pool.find(p=>p.id==='garchomp');
+  if(partner){
+   const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
+   team.splice(existing<0?1:existing,1);
+   team.splice(1,0,{...partner,set:{species:'Garchomp',ability:'Rough Skin',item:'Life Orb',nature:'Jolly',evs:{atk:252,spe:252,hp:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},moves:['Dragon Claw','Stomping Tantrum','Rock Slide','Protect'],level:100}});
+  }
+ }
  return team.map(p=>copy(p.set));
 }
 export const draftMegas=(catalog,picks)=>picks.flatMap((p,index)=>catalog.filter(m=>m.mega&&id(m.set.species)===id(p.set.species)).map(m=>({key:index+':'+m.id,index,preset:m})));

@@ -1227,6 +1227,238 @@ export const johtoBatchPresets={
    ],
    "Protect"
   ]
+ },
+ "swalotmega": {
+  "ability": "Liquid Ooze",
+  "nature": "Modest",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Sludge Bomb",
+   "Giga Drain",
+   "Jaw Lock",
+   "Pain Split"
+  ],
+  "doubles": [
+   "Sludge Bomb",
+   "Giga Drain",
+   "Acid Spray",
+   "Protect"
+  ]
+ },
+ "wailordmega": {
+  "ability": "Water Veil",
+  "nature": "Modest",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Water Spout",
+   "Surf",
+   "Ice Beam",
+   "Protect"
+  ],
+  "doubles": [
+   "Water Spout",
+   "Surf",
+   "Ice Beam",
+   "Protect"
+  ]
+ },
+ "torkoalmega": {
+  "ability": "Drought",
+  "nature": "Bold",
+  "role": "physicalwall",
+  "evs": {
+   "hp": 252,
+   "def": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Lava Plume",
+   "Body Press",
+   "Rapid Spin",
+   "Stealth Rock"
+  ],
+  "doubles": [
+   "Heat Wave",
+   "Body Press",
+   "Yawn",
+   "Protect"
+  ]
+ },
+ "grumpigmega": {
+  "ability": "Thick Fat",
+  "nature": "Modest",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Psychic",
+   "Snarl",
+   "Focus Blast",
+   "Calm Mind"
+  ],
+  "doubles": [
+   "Psychic",
+   "Snarl",
+   "Helping Hand",
+   "Protect"
+  ]
+ },
+ "spindamega": {
+  "ability": "Contrary",
+  "nature": "Jolly",
+  "role": "physical",
+  "evs": {
+   "atk": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Superpower",
+   [
+    "Return",
+    "Double-Edge"
+   ],
+   "Sucker Punch",
+   "Drain Punch"
+  ],
+  "doubles": [
+   "Superpower",
+   [
+    "Return",
+    "Double-Edge"
+   ],
+   "Fake Out",
+   "Protect"
+  ]
+ },
+ "flygonmega": {
+  "ability": "Levitate",
+  "nature": "Naive",
+  "role": "mixed",
+  "evs": {
+   "atk": 252,
+   "spa": 4,
+   "spe": 252
+  },
+  "singles": [
+   "Earthquake",
+   "Boomburst",
+   "Dragon Claw",
+   "U-turn"
+  ],
+  "doubles": [
+   "Boomburst",
+   "Dragon Pulse",
+   "Earth Power",
+   "Protect"
+  ],
+  "doublesNature": "Timid",
+  "doublesEvs": {
+   "spa": 252,
+   "spe": 252,
+   "hp": 4
+  }
+ },
+ "cacturnemega": {
+  "ability": "Water Absorb",
+  "nature": "Brave",
+  "role": "bulkyPhysical",
+  "evs": {
+   "hp": 252,
+   "atk": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Seed Bomb",
+   "Sucker Punch",
+   "Drain Punch",
+   "Shadow Ball"
+  ],
+  "doubles": [
+   "Seed Bomb",
+   "Shadow Ball",
+   "Sucker Punch",
+   "Spiky Shield"
+  ]
+ },
+ "zangoosemega": {
+  "ability": "Toxic Boost",
+  "nature": "Jolly",
+  "role": "physical",
+  "evs": {
+   "atk": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Double-Edge",
+   "Close Combat",
+   "Knock Off",
+   "Quick Attack"
+  ],
+  "doubles": [
+   "Double-Edge",
+   "Close Combat",
+   "Knock Off",
+   "Protect"
+  ]
+ },
+ "sevipermega": {
+  "ability": "Infiltrator",
+  "nature": "Quiet",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "atk": 4
+  },
+  "singles": [
+   "Sludge Bomb",
+   "Flamethrower",
+   "Earthquake",
+   "Toxic"
+  ],
+  "doubles": [
+   "Sludge Bomb",
+   "Flamethrower",
+   "Glare",
+   "Protect"
+  ]
+ },
+ "lunatonemega": {
+  "ability": "Levitate",
+  "nature": "Modest",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Power Gem",
+   "Psychic",
+   "Moonlight",
+   "Calm Mind"
+  ],
+  "doubles": [
+   "Power Gem",
+   "Psychic",
+   "Trick Room",
+   "Protect"
+  ]
  }
 };
 export function refinePreset(dex,p,form,pool,format='singles'){

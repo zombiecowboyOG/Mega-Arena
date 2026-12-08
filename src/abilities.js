@@ -31,6 +31,20 @@ export const rollingForceMoves=new Set(['rollout','iceball','rapidspin','icespin
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ bottomlessstomach:{
+  name:'Bottomless Stomach',num:-133,gen:9,desc:'Restores 25% maximum HP after successfully damaging an opponent with a biting or draining move, in addition to normal recovery.',shortDesc:'Biting or draining attacks that damage a foe heal 25% max HP.',flags:{},
+  onSourceDamagingHit(damage,target,source,move){if(damage>0&&target.side!==source.side&&(move.flags?.bite||move.drain)&&move.category!=='Status')this.effectState.fed=true;},
+  onAfterMove(source){if(this.effectState.fed&&source.hp){this.add('-activate',source,'ability: Bottomless Stomach');this.heal(source.baseMaxhp/4,source,source);}this.effectState.fed=false;}
+ },
+ sandsong:{
+  name:'Sand Song',num:-134,gen:9,desc:'Sound-based moves become Ground-type without changing their base power.',shortDesc:'Sound moves become Ground-type.',flags:{},
+  onModifyType(move){if(move.flags?.sound)move.type='Ground';}
+ },
+ lunarphase:{
+  name:'Lunar Phase',num:-135,gen:9,desc:'Starts in Full Moon (155 Sp. Atk, 105 Sp. Def); alternates with New Moon (105 Sp. Atk, 155 Sp. Def) at the end of each turn. Resets upon switching in.',shortDesc:'Alternates Full Moon and New Moon each turn.',flags:{failroleplay:1,noreceiver:1,noentrain:1,notrace:1,failskillswap:1},
+  onStart(pokemon){this.effectState.newMoon=false;for(const stat of ['spa','spd'])pokemon.storedStats[stat]=this.statModify(pokemon.species.baseStats,pokemon.set,stat);this.add('-activate',pokemon,'ability: Lunar Phase','Full Moon');},
+  onResidualOrder:29,onResidual(pokemon){if(!pokemon.hp)return;this.effectState.newMoon=!this.effectState.newMoon;const stats={...pokemon.species.baseStats,spa:this.effectState.newMoon?105:155,spd:this.effectState.newMoon?155:105};for(const stat of ['spa','spd'])pokemon.storedStats[stat]=this.statModify(stats,pokemon.set,stat);this.add('-activate',pokemon,'ability: Lunar Phase',this.effectState.newMoon?'New Moon':'Full Moon');}
+ },
  positivecharge:{
   name:'Positive Charge',num:-130,gen:9,desc:'Increases the power of damaging moves used by itself and allies by 30%.',shortDesc:'Own and allies’ damaging moves have 1.3x power.',flags:{},
   onBasePowerPriority:22,onBasePower(bp,attacker,defender,move){if(move.category!=='Status')return this.chainModify([5325,4096]);},

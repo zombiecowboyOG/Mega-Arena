@@ -96,6 +96,16 @@ rows.push(["Plusle-Mega","Lightning Rod","","Timid","special","Thunderbolt|Volt 
 rows.push(["Minun-Mega","Volt Absorb","","Bold","bulkySpecial","Thunderbolt|Volt Switch|Encore|Thunder Wave"]);
 rows.push(["Volbeat-Mega","Prankster","","Timid","special","Tail Glow|Bug Buzz|Thunderbolt|Roost"]);
 rows.push(["Illumise-Mega","Prankster","","Modest","bulkySpecial","Quiver Dance|Bug Buzz|Thunderbolt|Roost"]);
+rows.push(["Swalot-Mega","Liquid Ooze","","Modest","bulkySpecial","Sludge Bomb|Giga Drain|Jaw Lock|Pain Split"]);
+rows.push(["Wailord-Mega","Water Veil","","Modest","bulkySpecial","Water Spout|Surf|Ice Beam|Protect"]);
+rows.push(["Torkoal-Mega","Drought","","Bold","physicalwall","Lava Plume|Body Press|Rapid Spin|Stealth Rock"]);
+rows.push(["Grumpig-Mega","Thick Fat","","Modest","bulkySpecial","Psychic|Snarl|Focus Blast|Calm Mind"]);
+rows.push(["Spinda-Mega","Contrary","","Jolly","physical","Superpower|Return|Sucker Punch|Drain Punch"]);
+rows.push(["Flygon-Mega","Levitate","","Naive","mixed","Earthquake|Boomburst|Dragon Claw|U-turn"]);
+rows.push(["Cacturne-Mega","Water Absorb","","Brave","bulkyPhysical","Seed Bomb|Sucker Punch|Drain Punch|Shadow Ball"]);
+rows.push(["Zangoose-Mega","Toxic Boost","","Jolly","physical","Double-Edge|Close Combat|Knock Off|Quick Attack"]);
+rows.push(["Seviper-Mega","Infiltrator","","Quiet","bulkySpecial","Sludge Bomb|Flamethrower|Earthquake|Toxic"]);
+rows.push(["Lunatone-Mega","Levitate","","Modest","bulkySpecial","Power Gem|Psychic|Moonlight|Calm Mind"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

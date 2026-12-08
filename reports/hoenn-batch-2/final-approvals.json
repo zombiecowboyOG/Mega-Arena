@@ -1,0 +1,31 @@
+{
+  "approved": [
+    "slaking",
+    "ninjask",
+    "shedinja",
+    "exploud",
+    "hariyama",
+    "delcatty",
+    "plusle",
+    "minun",
+    "volbeat",
+    "illumise"
+  ],
+  "volbeatStats": [
+    65,
+    53,
+    135,
+    97,
+    105,
+    75
+  ],
+  "supportPartners": {
+    "plusle": "Garchomp",
+    "minun": "Garchomp",
+    "volbeat": "Garchomp"
+  },
+  "shedinja": "Independent original set; no dedicated partner",
+  "policy": "Prefer stat or build balance to dedicated partners for non-support Megas.",
+  "reviewCommit": "fd39ada97f75f33fa0529c0a34eeb7513219442a",
+  "volbeatReviewCommit": "35ecf391089fb384b9e83886ecbe2605fc24e2c3"
+}
