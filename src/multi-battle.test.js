@@ -12,12 +12,13 @@ test('eligible trainers produce legal three-member lineups with assigned ace and
  assert.equal(new Set([partner,...opponents].map(t=>t.name)).size,3);
  for(const t of pwtPool('masters')){const team=multiTrainerTeam(Dex,dex,builds,t);assert.equal(team.length,3,t.name);assert.equal(id(team.at(-1).species),id(t.ace),t.name);assert.ok(team.filter(s=>occupiesMegaSlot(dex,s)).length<=1);}
 });
-test('first victory per partner gives one regular and one Mega reward, repeats give no further credit',()=>{
- const partner=multiPartners(pwtEligiblePool(null,null,null))[0],team=['jolteonmega','blastoise','nidoking'].map(k=>builds.find(p=>p.id===k).set);
+test('distinct partner milestones grant fixed one-time rewards rather than per-partner credits',()=>{
+ const partners=multiPartners(pwtEligiblePool(null,null,null)),team=['jolteonmega','blastoise','nidoking'].map(k=>builds.find(p=>p.id===k).set);
  requireMultiPlayer(Dex,dex,team);
- let p=finishMulti(freshMulti(),partner,'loss',team,'jolteonmega');assert.deepEqual(multiRewards(p),[]);
- p=finishMulti(p,partner,'win',team,'jolteonmega');p=finishMulti(p,partner,'win',team,'jolteonmega');
- assert.equal(multiRewards(p).length,1);assert.equal(multiRewards(p)[0].pokemon,1);assert.equal(multiRewards(p)[0].megas,1);
+ let p=finishMulti(freshMulti(),partners[0],'loss',team,'jolteonmega');assert.deepEqual(multiRewards(p),[]);
+ for(let i=0;i<4;i++)p=finishMulti(p,partners[i],'win',team,'jolteonmega');
+ p=finishMulti(p,partners[0],'win',team,'jolteonmega');assert.deepEqual(multiRewards(p),[]);
+ p=finishMulti(p,partners[4],'win',team,'jolteonmega');assert.equal(multiRewards(p).length,1);assert.equal(multiRewards(p)[0].pokemon,2);assert.equal(multiRewards(p)[0].megas,1);
  const save={...freshPwt(),multi:p};assert.deepEqual(loadPwt(JSON.stringify(save)),save);assert.deepEqual(pwtRewardSources(save),multiRewards(p));
 });
 test('native four-stream battle exposes both foes and independent Mega choices', {timeout:20000},async()=>{
