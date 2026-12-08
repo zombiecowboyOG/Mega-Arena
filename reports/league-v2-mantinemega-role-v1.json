@@ -2,11 +2,11 @@
   "version": 2,
   "benchmark": "league-v2",
   "focus": "mantinemega",
-  "sourceCommit": "50df0aa17640a3cd27a9a508bf5b5f90b64caade",
-  "workflowRun": "47955283238",
+  "sourceCommit": "be3162e2f33a9e26f746fd7bf42e4d49d7f2f704",
+  "workflowRun": "47962216266",
   "panel": {
     "focus": "mantinemega",
-    "roster": 177,
+    "roster": 185,
     "panel": [
       "pidgeotmega",
       "blazikenmega",
