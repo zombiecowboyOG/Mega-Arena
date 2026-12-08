@@ -1,4 +1,5 @@
 import {ROYALE_KEY,royaleTrainers,loadRoyale,royaleEncounter,royaleOpponentTeam,finishRoyale,ROYALE_MILESTONES} from './royale.js';
+import {multiPartners,multiOpponents,multiTrainerTeam,requireMultiPlayer,freshMulti,finishMulti,multiChoices,createMultiBattle,multiIdentity} from './multi-battle.js';
 import {PWT_KEY,pwtDivisions,pwtEligiblePool,pwtSize,loadPwt,pwtActive,pwtUnlocked,beginPwt,pwtBracket,pwtName,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,abandonPwt,pwtAceAudit} from './pwt.js';
 import {applyCarriedStatuses,captureCarriedStatuses,carriedStatusLabel} from './carried-status.js';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
@@ -419,7 +420,7 @@ function storeFinishedReplay(outcome,message){try{const replay=session?.replay?.
 function currentBackup(){
  return makeBackup({teams:teamLibrary,presets:personalPresets,shinies:shinyCollection,nuzlocke:challengeProgress,stats:competitiveStats(battleStats),replays:replayLibrary,feats:battleFeatProgress,collection:pokemonCollection,frontier:frontierProgress,royale:royaleProgress,pwt:pwtProgress,preferences:Object.fromEntries(['difficulty','difficulty1','battle-speed'].map(k=>[k,$(k).value]))});
 }
-function backupBusy(){return !!session||!!testController;}
+function backupBusy(){return !!session||!!testController||!!multiLive;}
 function backupFilename(){return 'mega-arena-save-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';}
 function exportFullBackup(){
  if(backupBusy())throw Error('Finish the current battle or playtest before backing up.');
@@ -494,7 +495,7 @@ function initBuilder(){
  $('import-library').onchange=async()=>{const input=$('import-library'),file=input.files?.[0];if(!file)return;try{teamLibrary=importLibrary(teamLibrary,await file.text());renderTeamCollection();const ok=persistLibrary();refreshBattleSources();if(ok)$('saveinfo').textContent='Team collection merged. Existing teams preserved.';}catch(e){$('saveinfo').textContent=e.message}finally{input.value='';}};
  updatePicker();
 }
-function openTab(key){if(key!=='battle'&&(pendingChallenge||pendingFrontier||pendingRoyale)&&!session){pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;$('start').textContent='Start battle';}for(const tab of document.querySelectorAll('[data-tab]')){const selected=tab.dataset.tab===key;tab.classList.toggle('selected',selected);if(selected)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=!selected}if(key==='battle'&&!session)showOpponentPreview();if(key==='royale')renderRoyale();else if(key!=='battle'&&!session)$('royale-battle').hidden=true;if(key==='pwt')renderPwt();else if(key!=='battle'&&!session)$('pwt-battle').hidden=true;if(key==='frontier')renderFrontier();else if(key!=='battle'&&!session)$('frontier-battle').hidden=true;if(key==='achievements'){renderAchievements();renderDaily();}window.scrollTo({top:0,behavior:'instant'})}
+function openTab(key){if(multiLive&&key!=='multi')return;if(key==='multi')renderMulti();if(key!=='battle'&&(pendingChallenge||pendingFrontier||pendingRoyale)&&!session){pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;$('start').textContent='Start battle';}for(const tab of document.querySelectorAll('[data-tab]')){const selected=tab.dataset.tab===key;tab.classList.toggle('selected',selected);if(selected)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=!selected}if(key==='battle'&&!session)showOpponentPreview();if(key==='royale')renderRoyale();else if(key!=='battle'&&!session)$('royale-battle').hidden=true;if(key==='pwt')renderPwt();else if(key!=='battle'&&!session)$('pwt-battle').hidden=true;if(key==='frontier')renderFrontier();else if(key!=='battle'&&!session)$('frontier-battle').hidden=true;if(key==='achievements'){renderAchievements();renderDaily();}window.scrollTo({top:0,behavior:'instant'})}
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>openTab(b.dataset.tab);
 $('team-to-battle').onclick=()=>{if(!session){$('battle-format').value=$('build-format').value;$('battle-mode').value='human';refreshBattleSources();$('side1-source').value='current';updateBattleSetup()}openTab('battle')};
 function renderParties(){
@@ -950,7 +951,7 @@ function renderReplayLibrary(){
  if(!replayLibrary.replays.length){list.append(element('p','No recorded battles yet.'));return;}
  for(const replay of replayLibrary.replays){
   const row=element('article');row.className='replay-card';
-  row.append(element('strong',replay.p1+' vs '+replay.p2),element('small',new Date(replay.date).toLocaleString()+' · '+teamFormatLabel(replay.format)+' · '+(replay.mode==='challenge'?'Nuzlocke':replay.mode==='frontier'?'Frontier':replay.mode==='royale'?'Z-A Royale':replay.mode==='pwt'?'PWT':replay.mode==='spectate'?'AI vs AI':'Practice')+' · '+replay.outcome+(replay.truncated?' · Partial recording':'')));
+  row.append(element('strong',replay.p1+' vs '+replay.p2),element('small',new Date(replay.date).toLocaleString()+' · '+teamFormatLabel(replay.format)+' · '+(replay.mode==='challenge'?'Nuzlocke':replay.mode==='frontier'?'Frontier':replay.mode==='royale'?'Z-A Royale':replay.mode==='pwt'?'PWT':replay.mode==='multi'?'Multi Battle':replay.mode==='spectate'?'AI vs AI':'Practice')+' · '+replay.outcome+(replay.truncated?' · Partial recording':'')));
   const actions=element('div');actions.className='toolbar';
   actions.append(button('Watch',()=>openReplay(replay)),button('Save to device',()=>downloadText('mega-arena-replay-'+replay.id.replace(/[^a-zA-Z0-9-]/g,'')+'.json',exportReplay(replay),'application/json')),button('Delete',()=>{if(!confirm('Delete this local replay? Exported files will not be affected.'))return;if(viewingReplay?.id===replay.id)closeReplayViewer();replayLibrary=removeReplay(replayLibrary,replay.id);persistReplays();renderReplayLibrary();}));row.append(actions);list.append(row);
  }
@@ -998,7 +999,7 @@ function initStats(){
  renderStats();
 }
 let achievementRows=null;
-function dailyContext(){const modes=['practice','frontier','royale','pwt'];if(regions.some(r=>regionalMegaReadiness(r.id,catalog).unlocked))modes.push('challenge');return dailyEligibility(dex,[...personalBuilds('singles'),...personalBuilds('doubles')],pokemonCollection,modes);}
+function dailyContext(){const modes=['practice','frontier','royale','pwt','multi'];if(regions.some(r=>regionalMegaReadiness(r.id,catalog).unlocked))modes.push('challenge');return dailyEligibility(dex,[...personalBuilds('singles'),...personalBuilds('doubles')],pokemonCollection,modes);}
 function dailyState(){const now=new Date(),old=shinyCollection.daily;if(validDaily(old)&&old.day>=dailyDay(now))return old;const next=currentDaily(old,now,dailyContext());if(next!==shinyCollection.daily){try{localStorage.setItem(SHINY_STORAGE_KEY,JSON.stringify({...shinyCollection,daily:next}));shinyCollection.daily=next;}catch{$('daily-status').textContent='Browser storage unavailable; daily progress may not persist.';}}return next;}
 function renderDaily(){
  const panel=$('daily-tasks');if(!panel||!catalog)return;
@@ -1281,6 +1282,93 @@ function renderPwt(){
  if(pwtStorageError)$('pwt-status').textContent='Progress could not be saved.';
 }
 function savePwt(next){pwtProgress=next;try{localStorage.setItem(PWT_KEY,JSON.stringify(next));pwtStorageError=false;}catch{pwtStorageError=true;}renderPwt();refreshAchievements();renderCollection();}
+let multiLive=null,multiField={},multiTurn=0,multiMega=false;
+const multiSides=['p1','p3','p2','p4'],multiReplayKeys={p1:'p1',p3:'p1b',p2:'p2',p4:'p2b'};
+function multiPool(){return multiPartners(pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress));}
+function renderMulti(){
+ const sel=$('multi-partner'),source=$('multi-team-source'),old=sel.value,previous=source.value,partners=multiPool();
+ if(!multiLive){
+  sel.replaceChildren();for(const t of partners){const o=element('option',t.name+' · '+t.ace);o.value=t.key;sel.append(o);}if([...sel.options].some(o=>o.value===old))sel.value=old;
+  source.replaceChildren();const current=element('option','Current Doubles team');current.value='current';source.append(current);
+  for(const t of teamsFor(teamLibrary,'doubles')){const o=element('option',t.name);o.value=t.id;source.append(o);}if([...source.options].some(o=>o.value===previous))source.value=previous;
+ }
+ const partner=partners.find(t=>t.key===sel.value),record=pwtProgress.multi?.records||{};
+ setTrainerPortrait($('multi-partner-portrait'),partner&&{...partner,key:partner.portraitKey||partner.key});
+ $('multi-partner-info').textContent=partner?partner.role+' '+partner.name+' · Ace: '+partner.ace:'No eligible partners';
+ $('multi-records').replaceChildren(...Object.values(record).sort((a,b)=>b.win-a.win||a.name.localeCompare(b.name)).map(r=>element('li',r.name+' · '+r.win+' wins / '+r.loss+' losses / '+r.draw+' draws / '+r.forfeit+' forfeits')));
+ $('multi-completion').textContent=Object.values(record).filter(r=>r.win>0).length+' / '+partners.length+' partners with a victory';
+ $('multi-start').disabled=!!multiLive||!!session||!!testController||partners.length<3;
+ for(const key of ['multi-partner','multi-team-source','multi-difficulty'])$(key).disabled=!!multiLive;
+ $('multi-stop').hidden=!multiLive;
+}
+function multiSlots(){return Object.fromEntries(multiSides.map(k=>{const p=multiField[k];return [multiReplayKeys[k],p?[p.species,Math.max(0,Math.min(100,Math.round(p.hp*100/p.max))),p.status||'',k==='p1'&&collectionShiny(p.species)]:null]}));}
+function paintMulti(){
+ for(const k of multiSides){const box=$('multi-'+k),p=multiField[k];box.replaceChildren(element('strong',multiLive?.names[k]||k));
+  if(!p){box.append(element('p','Awaiting lead'));continue;}
+  box.append(pokemonImage(p.species,'pokemon-thumb',k==='p1'&&collectionShiny(p.species)),element('p',displaySpecies(p.species)+(p.hp<=0?' · Fainted':p.status?' · '+p.status:'')));
+  const hp=element('progress');hp.max=p.max;hp.value=p.hp;hp.setAttribute('aria-label',displaySpecies(p.species)+' HP');box.append(hp,element('small',Math.round(p.hp*100/p.max)+'% HP'));
+ }
+}
+function multiLog(message){if(!message)return;const box=$('multi-log');box.append(element('div',message));while(box.children.length>200)box.firstChild.remove();box.scrollTop=box.scrollHeight;}
+function observeMulti(line){
+ const game=multiLive;if(!game)return;game.daily.event(line);
+ const [,kind,a='',b='',c='']=line.split('|'),side=/^(p[1-4])[a-d]?: /.exec(a)?.[1];
+ if(kind==='turn')multiTurn=Number(a)||0;
+ if(side){
+  if(['switch','drag','replace'].includes(kind))multiField[side]={species:speciesOf(b),...parseCondition(c)};
+  else if(multiField[side]){
+   const p=multiField[side];if(['-damage','-heal','-sethp'].includes(kind))Object.assign(p,parseCondition(b));
+   else if(['detailschange','-formechange'].includes(kind))p.species=speciesOf(b);
+   else if(kind==='faint'){p.hp=0;p.status='fnt';}
+   else if(kind==='-status')p.status=b;
+   else if(kind==='-curestatus')p.status='';
+  }
+ }
+ const actor=side?(game.names[side]+' · '+displaySpecies(multiField[side]?.species||a.split(': ').at(-1))):'';
+ let message=kind==='turn'?'Turn '+a:kind==='switch'||kind==='drag'?game.names[side]+' sent out '+displaySpecies(b)+'!':kind==='move'?actor+' used '+b+'!':kind==='faint'?actor+' fainted.':kind==='-mega'?actor+' Mega Evolved!':kind==='-primal'?actor+' underwent Primal Reversion!':kind==='-status'?actor+' received '+b+'.':kind==='-weather'?'Weather: '+a:kind==='-supereffective'?'Super effective!':kind==='-immune'?'It had no effect.':kind==='-crit'?'A critical hit!':kind==='win'?a+' won!':kind==='tie'?'The battle ended in a draw.':'';
+ if(message)multiLog(message);game.replay.capture(multiTurn,message,multiSlots());paintMulti();
+}
+function renderMultiRequest(r,battle){
+ if(!multiLive)return;const box=$('multi-actions');box.replaceChildren();const canMega=!!megaSuffix(r.active?.[0]);
+ $('multi-status').textContent=r.teamPreview?'Choose your lead.':r.forceSwitch?'Choose a replacement.':'Choose your move or switch.';
+ if(canMega){const label=element('label'),input=element('input');input.type='checkbox';input.checked=multiMega;input.onchange=()=>{multiMega=input.checked;renderMultiRequest(r,battle);};label.append(input,' Mega Evolve');box.append(label);}
+ const options=multiChoices(battle,'p1',r,{mega:multiMega});
+ for(const x of options)box.append(button(x.label,()=>{if(!multiLive)return;box.replaceChildren();$('multi-status').textContent='Waiting for the other trainers…';multiMega=false;multiLive.controller.choose(x.command);}));
+ const party=$('multi-own-party');party.replaceChildren(...(r.side?.pokemon||[]).map(p=>element('li',displaySpecies(p.details)+' · '+p.condition+(p.active?' · Active':''))));
+}
+function endMulti(outcome,error){
+ const game=multiLive;if(!game)return;multiLive=null;game.controller?.close();
+ if(['win','loss','draw','forfeit'].includes(outcome)){
+  const next=finishMulti(pwtProgress.multi||freshMulti(),game.partner,outcome,game.team,game.mega);
+  try{savePwt({...pwtProgress,multi:next});}catch(e){console.error(e);}
+  if(outcome==='win'){const old=dailyState(),d=recordDailyWin(old,{outcome,format:'multi',mode:'multi',metrics:game.daily.summary()});shinyCollection.daily=d;persistShinies();}
+  const replay=game.replay.finish(outcome,'Multi Battle: '+outcome,multiTurn,multiSlots());if(replay){replayLibrary=addReplay(replayLibrary,replay);persistReplays();renderReplayLibrary();}
+ }
+ $('multi-actions').replaceChildren();$('multi-status').textContent=error?'Battle error: '+error.message:outcome==='win'?'Victory!':outcome==='loss'?'Defeat.':outcome==='draw'?'Draw.':'Battle forfeited.';
+ renderMulti();refreshAchievements();renderDaily();renderCollection();
+}
+function initMulti(){
+ $('multi-partner').onchange=renderMulti;
+ $('multi-rewards').onclick=()=>{if(multiLive)return;openTab('teams');$('collection-panel').open=true;renderCollection();};
+ $('multi-stop').onclick=()=>{if(multiLive&&confirm('Forfeit this Multi Battle?'))multiLive.controller.forfeit();};
+ $('multi-start').onclick=()=>{
+  try{
+   if(multiLive||session||testController)throw Error('Finish the current battle or playtest.');
+   const pool=multiPool(),partner=pool.find(t=>t.key===$('multi-partner').value);if(!partner)throw Error('Choose a partner.');
+   const source=$('multi-team-source').value,saved=source==='current'?null:getTeam(teamLibrary,source);
+   if(source==='current'&&editorFormat!=='doubles'||source!=='current'&&saved?.format!=='doubles')throw Error('Select a three-Pokémon Doubles team in Teams.');
+   const team=requireMultiPlayer(Dex,dex,Teams.import(source==='current'?$('team1').value:saved.text)||[]);requireOwned(team,'doubles');
+   const builds=doubleBuilds(),mega=team.map(s=>requiredBuild(dex,builds,s)).find(p=>p?.mega)?.id;if(!mega)throw Error('Choose an owned Mega.');
+   const [op1,op2]=multiOpponents(pool,partner),names={p1:'Player',p2:op1.name,p3:partner.name,p4:op2.name},teams={p1:team,p2:multiTrainerTeam(Dex,dex,builds,op1),p3:multiTrainerTeam(Dex,dex,builds,partner),p4:multiTrainerTeam(Dex,dex,builds,op2)},difficulty=$('multi-difficulty').value;
+   multiField={};multiTurn=0;multiMega=false;$('multi-log').replaceChildren();$('multi-own-party').replaceChildren();$('multi-actions').replaceChildren();
+   const shiny=createShinyBattle(shinyCollection,{onUnlock:persistShinies}),daily=createDailyBattle(dex,team,{difficulty,named:true});
+   multiLive={partner,team,mega,names,daily,replay:createReplayRecorder({format:'multi',mode:'multi',p1:'Player + '+partner.name,p2:op1.name+' + '+op2.name})};
+   multiLive.controller=createMultiBattle(dex,{teams,names,difficulty,onRequest:renderMultiRequest,onLine:observeMulti,onEnd:endMulti,onError:(e,retry)=>{if(retry){$('multi-status').textContent=e.message;return;}endMulti('error',e);},onEntry:species=>{daily.enter(species);if(shiny.enter(shinyKey(dex,species),species,'p1'))multiLog('Shiny '+displaySpecies(species)+' unlocked!');},onChoice:(command,r)=>daily.choice(command,r)});
+   $('multi-status').textContent=trainerIntroduction(op1)+' '+trainerIntroduction(op2);$('multi-matchup').textContent='Player & '+partner.name+' vs '+op1.name+' & '+op2.name;paintMulti();renderMulti();multiLive.controller.start();
+  }catch(e){$('multi-status').textContent=e.message;if(multiLive)endMulti('error',e);}
+ };
+ renderMulti();
+}
 function initPwt(){
  const division=$('pwt-division');for(const d of pwtDivisions){const o=element('option',d.label);o.value=d.id;division.append(o);}
  $('pwt-format').onchange=division.onchange=renderPwt;
@@ -1432,7 +1520,7 @@ function finish(message,outcome='error',winner=null){const challenge=session?.ch
  if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
  serial++;session=null;calcRequest=null;$('arena-judging').hidden=true;$('arcade-modifier').hidden=true;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome,casualties,conditions));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam,pyramidHP,conditions));if(frontierProgress.run?.status==='exchange'||['dome','pike','pyramid','arcade','castle','hall'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();if(royale?.pwt){savePwt(finishPwt(pwtProgress,royale,outcome,undefined,{challenge:challengeProgress,frontier:frontierProgress,royale:royaleProgress}));openTab('pwt');$('pwt-status').textContent=message;}else if(royale){saveRoyale(finishRoyale(royaleProgress,royale,outcome));openTab('royale');$('royale-status').textContent=message+' · '+$('royale-status').textContent;}else{renderRoyale();renderPwt();}renderDaily();}
 async function start(challenge=false,frontier=false,royale=null){
- if(session)return;
+ if(session||multiLive)return;
  try{
   const run=challenge?challengeProgress.run:frontier?frontierProgress.run:null;const doubles=challenge?formatFor(run)==='doubles':frontier?run?.format==='doubles':royale?royale.format==='doubles':$('battle-format').value==='doubles';if(frontier&&(run?.status!=='ready'||pendingFrontier?.id!==run.id||pendingFrontier.wins!==run.wins))throw Error('No Frontier battle is ready.');if(challenge&&run?.status!=='ready')throw Error('No challenge battle is ready.');if(challenge)requireRegionalMegas(run.region,catalog);
   const watch=challenge||frontier||royale?false:spectating(),key1=challenge||frontier||royale?'current':$('side1-source').value,key2=challenge?nextTrainer(run):royale?royale.trainer.key:frontier?'random':$('side2-source').value;
@@ -1533,4 +1621,4 @@ function initRoster(){
  }
  $('roster-search').oninput=filterRoster;$('roster-filter').onchange=filterRoster;filterRoster();
 }
-try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();initReplays();initAchievements();initCollection();initFrontier();initRoyale();initPwt();initDaily();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
+try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();initReplays();initAchievements();initCollection();initFrontier();initRoyale();initPwt();initDaily();initMulti();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
