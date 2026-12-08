@@ -140,7 +140,7 @@ try{
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
   // Achievements are retroactive: legacy Brock wins earn First Victory,
   // not a full league clear. Filtered cards and reload must preserve this.
-  await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
+  await page.locator('[data-tab="achievements"]').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   assert.equal(await page.locator('[data-achievement="clears-1"]').getAttribute('data-earned'),'false');
   assert.equal(await page.locator('#achievement-list .achievement-card').count(),100);
@@ -175,7 +175,7 @@ try{
   await page.locator('[data-tab="nuzlocke"]').click();
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run),backup.data.nuzlocke.run);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1'))),backup.data.stats);
-  await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
+  await page.locator('[data-tab="achievements"]').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   // Simulate a historical aggregate-only crest. It proves one clear but
   // contains no recoverable draft; one random Pokémon and Mega are claimable.
@@ -212,20 +212,20 @@ try{
   assert.equal(await page.locator('#collection-claim').isDisabled(),true);
   await page.selectOption('#collection-kind','megas');await claimAndReveal('megas');
   const secondClaim=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1')));
-  assert.equal(secondClaim.megas.length,7);assert.ok(secondClaim.pokemon.length===37||secondClaim.pokemon.length===38);
+  assert.equal(secondClaim.megas.length,7);assert.equal(secondClaim.pokemon.length,37);
   assert.equal(secondClaim.claimed['legacy:jolteonmega:kanto'].megas,1);
   assert.equal(new Set(secondClaim.pokemon).size,secondClaim.pokemon.length);
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
   assert.match(await page.locator('#collection-pending').textContent(),/^3 Pokémon and 0 Mega unlocks available$/);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1'))),secondClaim);
-  await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
+  await page.locator('[data-tab="achievements"]').click();
   await page.locator('[data-achievement="trainers-1"]').getByRole('button',{name:'Claim reward'}).click();
   assert.equal(await page.locator('#collection-source').inputValue(),'achievement:trainers-1');
   await claimAndReveal('pokemon');
   const achievementClaim=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1')));
   assert.equal(achievementClaim.claimed['achievement:trainers-1'].pokemon,1);assert.equal(achievementClaim.pokemon.length,secondClaim.pokemon.length+1);
   assert.match(await page.locator('#collection-pending').textContent(),/^2 Pokémon and 0 Mega unlocks available$/);
-  await page.locator('[data-tab="hall"]').click();
+  await page.locator('[data-tab="achievements"]').click();
   await page.locator('[data-achievement="trainers-10"]').getByRole('button',{name:'Claim reward'}).click();
   assert.equal(await page.locator('#collection-source').inputValue(),'achievement:trainers-10');
   await claimAndReveal('pokemon');
@@ -235,7 +235,7 @@ try{
   assert.equal(milestoneClaim.claimed['achievement:trainers-10'].pokemon,2);
   assert.equal(milestoneClaim.pokemon.length,achievementClaim.pokemon.length+2);
   assert.match(await page.locator('#collection-pending').textContent(),/^0 Pokémon and 0 Mega unlocks available$/);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="hall"]').click();await page.locator('#achievement-panel > summary').click();
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="achievements"]').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getByRole('button',{name:'Claim reward'}).count(),0);
   assert.match(await page.locator('[data-achievement="trainers-1"]').textContent(),/Claimed/);
   assert.equal(await page.locator('[data-achievement="trainers-10"]').getByRole('button',{name:'Claim reward'}).count(),0);
