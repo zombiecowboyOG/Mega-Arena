@@ -32,7 +32,7 @@ export function pwtPool(division){
  if(division==='royale')return royaleTrainers;
  return division==='masters'?all:[];
 }
-export const freshPwt=()=>({version:1,run:null,records:{}});
+export const freshPwt=()=>({version:1,run:null,records:{},battles:{}});
 const clone=x=>JSON.parse(JSON.stringify(x)),count=x=>Number.isSafeInteger(x)&&x>=0,validFormat=f=>pwtFormats.includes(f),validDivision=d=>pwtDivisions.some(x=>x.id===d);
 export const pwtSize=format=>format==='doubles'?4:3;
 export const pwtRecordKey=(division,format)=>division+':'+format;
@@ -51,6 +51,7 @@ const validTeam=(t,f)=>Array.isArray(t)&&t.length===pwtSize(f)&&t.every(s=>s&&ty
 export function validPwt(p){
  if(!p||p.version!==1||!p.records||Array.isArray(p.records)||typeof p.records!=='object')return false;
  for(const [k,v] of Object.entries(p.records)){const [d,f,...rest]=k.split(':');if(rest.length||!validDivision(d)||!validFormat(f)||!v||!count(v.wins)||v.wins<1||!Array.isArray(v.team)||v.team.length!==pwtSize(f)||!v.team.every(x=>typeof x==='string'&&/^[a-z0-9]+$/.test(x))||typeof v.mega!=='string'||!v.mega||typeof v.date!=='string'||!Number.isFinite(Date.parse(v.date)))return false;}
+ if(p.battles!==undefined&&(!p.battles||Array.isArray(p.battles)||Object.entries(p.battles).some(([k,v])=>{const [f,trainer,...rest]=k.split(':');return rest.length||!validFormat(f)||!byKey.has(trainer)||!v||!['win','loss','draw','forfeit'].every(x=>count(v[x]));})))return false;
  if(p.run===null)return true;
  const r=p.run;
  return !!r&&typeof r.id==='string'&&r.id.length>0&&validDivision(r.division)&&validFormat(r.format)&&validTeam(r.team,r.format)&&typeof r.mega==='string'&&!!r.mega&&Array.isArray(r.entrants)&&r.entrants.length===7&&r.entrants.every(k=>byKey.has(k)&&pwtPool(r.division).some(t=>t.key===k))&&new Set(r.entrants.map(k=>owner(byKey.get(k)))).size===7&&count(r.seed)&&r.seed<=0xffffffff&&count(r.round)&&r.round<=3&&['ready','battle','failed','complete'].includes(r.status)&&(r.status==='complete'?r.round===3:r.round<3);
@@ -66,8 +67,8 @@ export function beginPwt(p,dex,catalog,{division,format,team,frontierProgress,ro
  const mega=catalog.find(b=>b.mega&&team.some(s=>id(s.species)===id(b.set.species)&&id(s.item||'')===id(b.set.item||'')&&occupiesMegaSlot(dex,s)));
  if(!mega)throw Error('Assigned Mega is unavailable.');
  const seed=Math.floor(rng()*4294967296)>>>0,random=rngFor(seed),unique=new Map();
- for(const t of shuffle(pwtPool(division),random))if(!unique.has(owner(t)))unique.set(owner(t),t.key);
- const entrants=[...unique.values()].slice(0,7);
+ for(const t of pwtPool(division)){const k=owner(t);if(!unique.has(k))unique.set(k,[]);unique.get(k).push(t.key);}
+ const entrants=shuffle([...unique.values()],random).slice(0,7).map(xs=>xs[Math.floor(random()*xs.length)]);
  if(entrants.length<7)throw Error('This division requires seven distinct opponents.');
  return {...p,run:{id:globalThis.crypto?.randomUUID?.()||'pwt-'+Date.now()+'-'+seed,division,format,team:clone(team).map(s=>({...s,level:100})),mega:mega.id,entrants,seed,round:0,status:'ready'}};
 }
@@ -103,6 +104,9 @@ export function enterPwt(p,e){
 export function finishPwt(p,e,outcome,date=new Date().toISOString()){
  const r=p.run;if(!r||r.status!=='battle'||r.id!==e.id||r.round!==e.round)return p;
  if(outcome==='error')return {...p,run:{...r,status:'ready'}};
+ if(!['win','loss','draw','forfeit'].includes(outcome))return p;
+ const keyBattle=r.format+':'+pwtBracket(r).opponent,previous=p.battles?.[keyBattle]||{win:0,loss:0,draw:0,forfeit:0};
+ p={...p,battles:{...p.battles,[keyBattle]:{...previous,[outcome]:previous[outcome]+1}}};
  if(outcome!=='win')return {...p,run:{...r,status:'failed'}};
  const round=r.round+1;
  if(round<3)return {...p,run:{...r,round,status:'ready'}};
