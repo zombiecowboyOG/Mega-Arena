@@ -6,7 +6,7 @@ import {buildCatalog,doublesCatalog} from './builds.js';
 import {getTrainer,makeTrainerTeam,trainers} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
-import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun as gatedBeginRun,pickPokemon,lockTeam,nextTrainer,enterBattle as gatedEnterBattle,finishBattle,abandonRun,badgesFor,requiredRegionalOpponents,regionalMegaReadiness,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,trainerVictoryKeys,practiceTrainerUnlocked,challengeSurvivors} from './nuzlocke.js';
+import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun as gatedBeginRun,pickPokemon,lockTeam,nextTrainer,enterBattle as gatedEnterBattle,finishBattle,abandonRun,badgesFor,requiredRegionalOpponents,regionalMegaReadiness,ownedChallengeCatalog,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,trainerVictoryKeys,practiceTrainerUnlocked,challengeSurvivors} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 // Lifecycle tests model a future fully released roster; actual battle teams still use the real catalog.
@@ -372,4 +372,30 @@ test('permanent-fainting status persists by original slot, casualties clear it a
  assert.deepEqual(finishBattle(enterBattle(p),'error',[],Array(6).fill(null)).run.conditions,p.run.conditions);
  p=finishBattle(enterBattle(p),'win',[],Array(6).fill(null));assert.ok(p.run.conditions.every(s=>s===null));
  let ordinary=draft('hard');ordinary=finishBattle(enterBattle(ordinary),'win',[],conditions);assert.equal(ordinary.run.conditions,undefined);
+});
+
+test('owned-only Nuzlocke drafts never offer or lock unowned Pokémon or Megas',()=>{
+ for(const format of ['singles','doubles']){
+  const builds=format==='doubles'?doublesCatalog(Dex,dex,catalog):catalog;
+  // A deliberately tight six-family collection requires reduced offers.
+  const collection={pokemon:['jolteon','blastoise','arcanine','nidoking','dugtrio','clefable'],megas:['jolteonmega','charizardmegax']};
+  const owned=ownedChallengeCatalog(builds,collection);assert.ok(!owned.some(p=>p.id==='charizardmegax'));
+  const run={region:'kanto',format,difficulty:'normal'};
+  const progress=freshProgress();const choices=challengeDraftOptions(dex,owned,[],progress,run,()=>.7);
+  assert.throws(()=>gatedBeginRun(progress,'kanto','normal',['charizard'],()=>0,format,builds,false,undefined,dex,collection),/unlocked/);
+  let p=gatedBeginRun(progress,'kanto','normal',choices.map(x=>x.id),()=>0,format,builds,false,undefined,dex,collection),picks=[];
+  for(let i=0;i<6;i++){
+   const offers=recoverDraftOffers(dex,owned,p,p.run,()=>.7);
+   assert.ok(offers.length>=1&&offers.length<=3);assert.ok(offers.every(k=>collection.pokemon.includes(k)));
+   const selected=owned.find(x=>x.id===offers[0]);picks.push(selected);
+   const next=challengeDraftOptions(dex,owned,picks,p,p.run,()=>.7).map(x=>x.id);
+   if(i===0)assert.throws(()=>pickPokemon(p,selected.id,['charizard'],builds,collection),/unlocked/);
+   p=pickPokemon(p,selected.id,next,builds,collection);
+  }
+  const options=draftMegas(owned,picks);assert.deepEqual(options.map(x=>x.preset.id),['jolteonmega']);
+  const team=finishDraft(owned,picks,options[0].key);
+  assert.throws(()=>lockTeam(p,team,'charizardmegax',dex,builds,collection),/unlocked/);
+  const locked=lockTeam(p,team,'jolteonmega',dex,builds,collection);assert.equal(locked.run.status,'ready');
+  assert.deepEqual(loadProgress(JSON.stringify(locked)),locked);
+ }
 });
