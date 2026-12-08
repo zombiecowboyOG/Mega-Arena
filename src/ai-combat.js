@@ -68,7 +68,8 @@ export function finishValue(move,damage,self,foe,ctx={}){
  const chance=hitChance(move,self,foe,ctx),hp=foe.hp??1;
  if(damage<=0||hp<=0)return -1000;
  const onHit=damage/Math.max(.01,chance),first=movesFirst(self,foe,ctx,move.priority||0);
- const survival=hp>=.999&&(['sturdy','disguise','iceface'].includes(id(foe.ability||''))||id(foe.item||'')==='focussash')&&!move.multihit&&!move.ignoreAbility&&!['moldbreaker','teravolt','turboblaze'].includes(id(ctx.ability||''));
+ const f=id(foe.ability||''),bypass=move.ignoreAbility||['moldbreaker','teravolt','turboblaze'].includes(id(ctx.ability||''));
+ const survival=hp>=.999&&!move.multihit&&(id(foe.item||'')==='focussash'||!bypass&&(f==='sturdy'||f==='disguise'||f==='iceface'&&move.category==='Physical'));
  let score=Math.min(onHit,hp)*chance/.0035;
  const ko=onHit>=hp&&!survival&&!foe.substitute;
  if(ko)score+=chance*(first?105:(ctx.incoming||0)>=(self.hp??1)*.9?18:65);
