@@ -512,7 +512,7 @@ const entries=[
  ["Huntail","Huntailite","Water/Dark","Strong Jaw",[55,164,140,94,105,27],177,["Fishious Rend"]],
  ["Gorebyss","Gorebyssite","Water/Psychic","Mesmerize",[55,74,140,164,115,37],178,["Psychic Noise"]],
  ["Relicanth","Relicanthite","Water/Rock","Rock Head",[100,130,160,45,95,55],179,[]],
- ["Luvdisc","Luvdiscite","Water/Fairy","Soulmate",[43,30,85,70,95,107],180,[]],
+ ["Luvdisc","Luvdiscite","Water/Fairy","Soulmate",[43,20,145,30,145,47],180,[]],
  ["Regirock","Regirockite","Rock","Solid Rock",[80,140,250,50,120,40],183,[]],
  ["Regice","Regicite","Ice","Permafrost",[80,50,130,140,250,30],184,[]],
  ["Registeel","Registeelite","Steel","Perfect Alloy",[80,100,190,100,190,20],185,[]],

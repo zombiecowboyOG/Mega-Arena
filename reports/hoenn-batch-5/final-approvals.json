@@ -1,0 +1,33 @@
+{
+  "approved": [
+    "walrein",
+    "huntail",
+    "gorebyss",
+    "relicanth",
+    "luvdisc",
+    "regirock",
+    "regice",
+    "registeel",
+    "jirachi"
+  ],
+  "pending": [
+    "deoxys"
+  ],
+  "luvdisc": {
+    "stats": [
+      43,
+      20,
+      145,
+      30,
+      145,
+      47
+    ],
+    "ability": "Soulmate",
+    "effect": "Constant Rage Powder; standard immunities, no mitigation.",
+    "singles": 50,
+    "doubles": 45,
+    "workflowRun": "47986814465",
+    "sourceCommit": "29863b53ade5ad85f43c65fe2b45aaf41207c23d"
+  },
+  "deoxysReview": "47987735751"
+}
