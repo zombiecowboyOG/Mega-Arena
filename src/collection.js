@@ -37,18 +37,25 @@ import {pwtRewardSources} from './pwt.js';
 import {frontierRewardSources} from './frontier.js';
 import {achievementRewardSources} from './achievement-rewards.js';
 export function rewardSources(progress,frontier=null,achievementRows=[],royale=null,pwt=null){
- const out=[],seen=new Set(),represented=new Map();
+ const out=[],seen=new Set(),represented=new Map(),firstRegionFormats=new Set();
  for(const entry of progress?.hall||[]){
   if(!entry?.id||seen.has(entry.id)||!entry.mega||!Array.isArray(entry.team)||entry.team.length!==6)continue;
   seen.add(entry.id);const key=recordKey(entry.mega,entry.region,entry.format);
   represented.set(key,(represented.get(key)||0)+1);
-  out.push({key:'hall:'+entry.id,label:entry.region+' · '+entry.format+' · '+entry.difficulty,team:[...new Set(entry.team.map(s=>id(s.species)))],mega:entry.mega,...clearReward(entry.tier)});
+  const regionFormat=entry.region+':'+(entry.format==='doubles'?'doubles':'singles'),first=!firstRegionFormats.has(regionFormat);
+  firstRegionFormats.add(regionFormat);
+  const reward=clearReward(entry.tier);
+  out.push({key:'hall:'+entry.id,label:entry.region+' · '+entry.format+' · '+entry.difficulty+(first?'':' · Repeat clear'),team:[...new Set(entry.team.map(s=>id(s.species)))],mega:entry.mega,pokemon:first?reward.pokemon:0,megas:reward.megas});
  }
  // A pre-Hall crest proves the number of clears, not the individual drafts
  // or every clear's difficulty. Give the minimum reward per missing clear.
  for(const [mega,records] of Object.entries(progress?.badges||{}))for(const [region,r] of Object.entries(records||{})){
   const key=mega+':'+region,missing=Math.max(0,(count(r?.clears)?r.clears:0)-(represented.get(key)||0));
-  if(missing)out.push({key:'legacy:'+key,label:'Earlier '+region.replace(':doubles',' doubles')+' clears ('+missing+')',team:[],mega:null,pokemon:missing,megas:missing});
+  if(missing){
+   const [regionId,format='singles']=region.split(':'),regionFormat=regionId+':'+format,first=!firstRegionFormats.has(regionFormat);
+   firstRegionFormats.add(regionFormat);
+   out.push({key:'legacy:'+key,label:'Earlier '+region.replace(':doubles',' doubles')+' clears ('+missing+')',team:[],mega:null,pokemon:first?1:0,megas:missing});
+  }
  }
  return [...out.reverse(),...frontierRewardSources(frontier),...achievementRewardSources(achievementRows),...royaleRewardSources(royale),...pwtRewardSources(pwt)];
 }
