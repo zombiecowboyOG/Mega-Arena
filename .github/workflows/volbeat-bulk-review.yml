@@ -1,0 +1,87 @@
+name: Volbeat matched bulk redistribution review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/volbeat-bulk-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: volbeat, format: singles, variant: control}
+          - {focus: volbeat, format: singles, variant: balanced}
+          - {focus: volbeat, format: singles, variant: physical}
+          - {focus: volbeat, format: singles, variant: special}
+          - {focus: volbeat, format: singles, variant: max-bulk}
+          - {focus: volbeat, format: doubles, variant: control}
+          - {focus: volbeat, format: doubles, variant: balanced}
+          - {focus: volbeat, format: doubles, variant: physical}
+          - {focus: volbeat, format: doubles, variant: special}
+          - {focus: volbeat, format: doubles, variant: max-bulk}
+          - {focus: volbeat, format: doubles, variant: control-bulk}
+          - {focus: volbeat, format: doubles, variant: balanced-bulk}
+          - {focus: volbeat, format: doubles, variant: physical-bulk}
+          - {focus: volbeat, format: doubles, variant: special-bulk}
+          - {focus: volbeat, format: doubles, variant: max-bulk-bulk}
+          - {focus: volbeat, format: doubles, variant: control-partner}
+          - {focus: volbeat, format: doubles, variant: balanced-partner}
+          - {focus: volbeat, format: doubles, variant: physical-partner}
+          - {focus: volbeat, format: doubles, variant: special-partner}
+          - {focus: volbeat, format: doubles, variant: max-bulk-partner}
+    runs-on: ubuntu-latest
+    env:
+      VOLBEAT_BULK_FOCUS: ${{ matrix.focus }}
+      VOLBEAT_BULK_FORMAT: ${{ matrix.format }}
+      VOLBEAT_BULK_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/volbeat-bulk-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: volbeat-bulk-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: volbeat-bulk-*
+          merge-multiple: true
+          path: reports/volbeat-bulk-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[["volbeat","singles","control"],["volbeat","singles","balanced"],["volbeat","singles","physical"],["volbeat","singles","special"],["volbeat","singles","max-bulk"],["volbeat","doubles","control"],["volbeat","doubles","balanced"],["volbeat","doubles","physical"],["volbeat","doubles","special"],["volbeat","doubles","max-bulk"],["volbeat","doubles","control-bulk"],["volbeat","doubles","balanced-bulk"],["volbeat","doubles","physical-bulk"],["volbeat","doubles","special-bulk"],["volbeat","doubles","max-bulk-bulk"],["volbeat","doubles","control-partner"],["volbeat","doubles","balanced-partner"],["volbeat","doubles","physical-partner"],["volbeat","doubles","special-partner"],["volbeat","doubles","max-bulk-partner"]],summary=[],missing=[];
+          for(const [name,format,variant] of variants){
+           const file='reports/volbeat-bulk-review/'+name+'-'+format+'-'+variant+'.json';
+           if(!existsSync(file)){missing.push({name,format,variant});continue;}
+           const r=JSON.parse(readFileSync(file,'utf8'));
+           const {rows,focusTeamSets,opponentTeamSets,...rest}=r;
+           summary.push(rest);
+          }
+          writeFileSync('reports/volbeat-bulk-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/volbeat-bulk-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Volbeat bulk redistribution results'
+            git push origin main
+          fi
