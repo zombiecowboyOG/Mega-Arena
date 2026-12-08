@@ -87,16 +87,16 @@ export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.ran
 // no opponent sets or private requests are used in its scoring.
 export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest=()=>{},onLine=()=>{},onEnd=()=>{},onError=()=>{},onEntry=()=>{},onChoice=()=>{},royal=false,onStandings=()=>{}}){
  const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
- let live=true,request=null,lastRequest=null,ended=false;const scoring=royal?createRoyalScoring():null;let hasFaint=false;
- const close=()=>{live=false;Promise.resolve(streams.omniscient.writeEnd()).catch(()=>{});};
+ let live=true,request=null,lastRequest=null,ended=false;const scoring=royal?createRoyalScoring():null;let hasFaint=false,royalPending=null,royalTimer=null;
+ const close=()=>{live=false;if(royalTimer!==null)clearTimeout(royalTimer);Promise.resolve(streams.omniscient.writeEnd()).catch(()=>{});};
  function done(outcome,result=null){if(ended)return;ended=true;close();onEnd(outcome,result);}
- function checkRoyal(){if(!royal||!hasFaint||!stream.battle)return false;const rows=scoring.standings(stream.battle);onStandings(rows);const result=royalResult(rows);if(!result)return false;done(result.outcome,result);return true;}
+ function checkRoyal(side='p1'){if(!royal||!hasFaint||!stream.battle)return false;const rows=scoring.standings(stream.battle);onStandings(rows);const result=royalPending||royalResult(rows);if(!result)return false;royalPending=result;if(side==='p1')done(result.outcome,result);else if(royalTimer===null)royalTimer=setTimeout(()=>{if(live)done(result.outcome,result);},0);return true;}
  const fail=e=>{if(!live)return;close();onError(e);};
  async function write(side,command){if(live)await streams[side].write(command);}
  async function read(side){for await(const chunk of streams[side]){if(!live)return;for(const line of String(chunk).split('\n')){
   if(!live)return;
   if(line.startsWith('|error|')){if(side==='p1'){onError(Error(line.slice(7)),true);request=lastRequest;if(request)onRequest(request,stream.battle);}else throw Error(side+' '+line);continue;}
-  if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(checkRoyal())return;if(!r||r.wait)continue;if(side==='p1'){request=lastRequest=r;onRequest(r,stream.battle);}else{const command=chooseMultiAI(dex,stream.battle,side,r,difficulty);if(command)await write(side,command);}continue;}
+  if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(checkRoyal(side))return;if(!r||r.wait)continue;if(side==='p1'){request=lastRequest=r;onRequest(r,stream.battle);}else{const command=chooseMultiAI(dex,stream.battle,side,r,difficulty);if(command)await write(side,command);}continue;}
   if(side!=='p1'||!line.startsWith('|'))continue;
   onLine(line,stream.battle);
   if(line.startsWith('|win|')){if(checkRoyal())return;const winner=line.slice(5);done(winner===names.p1||winner===names.p3||winner.includes(names.p1+' &')?'win':'loss');return;}
