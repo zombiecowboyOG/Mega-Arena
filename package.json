@@ -1,1 +1,27 @@
-{"name":"mega-arena","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build --base=./","preview":"vite preview","test":"node --test src/*.test.js","sprites:butterfree":"node scripts/import-butterfree.mjs","prebuild":"npm run sprites:za && npm run sprites:embed && npm run sprites:trainers","predev":"npm run sprites:za && npm run sprites:embed && npm run sprites:trainers","sprites:trainers":"node scripts/import-trainer-sprites.mjs","sprites:za":"node scripts/import-za-sprites.mjs","sprites:embed":"node scripts/embed-sprites.mjs","pretest":"npm run sprites:za"},"dependencies":{"@pkmn/sim":"0.11.0"},"devDependencies":{"vite":"^7.0.0","pngjs":"7.0.0"}}
+{
+  "name": "mega-arena",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "preview": "vite preview",
+    "test": "node --test src/*.test.js",
+    "sprites:butterfree": "node scripts/import-butterfree.mjs",
+    "prebuild": "npm run sprites:za && npm run sprites:embed && npm run sprites:trainers && npm run pokedex:flavor",
+    "predev": "npm run sprites:za && npm run sprites:embed && npm run sprites:trainers && npm run pokedex:flavor",
+    "sprites:trainers": "node scripts/import-trainer-sprites.mjs",
+    "sprites:za": "node scripts/import-za-sprites.mjs",
+    "sprites:embed": "node scripts/embed-sprites.mjs",
+    "pretest": "npm run sprites:za",
+    "pokedex:flavor": "node scripts/import-pokedex-flavor.mjs"
+  },
+  "dependencies": {
+    "@pkmn/sim": "0.11.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0",
+    "pngjs": "7.0.0"
+  }
+}
