@@ -1,0 +1,18 @@
+{
+  "source": "Master Megas - Arena Sync 2026-12-07.pdf",
+  "standard": [
+    "walreinmega",
+    "huntailmega",
+    "gorebyssmega",
+    "relicanthmega",
+    "luvdiscmega",
+    "regirockmega",
+    "regicemega",
+    "registeelmega",
+    "jirachimega"
+  ],
+  "pendingSpecial": [
+    "deoxysmega"
+  ],
+  "reason": "DNA Shift requires action-consuming Forme selection and Mega retention; do not benchmark a nonfunctional placeholder."
+}

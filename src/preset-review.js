@@ -1644,11 +1644,11 @@ export const johtoBatchPresets={
  "castformmega": {
   "ability": "Forecast",
   "nature": "Modest",
-  "role": "bulkySpecial",
+  "role": "special",
   "evs": {
-   "hp": 252,
+   "hp": 4,
    "spa": 252,
-   "spd": 4
+   "spe": 252
   },
   "singles": [
    "Rain Dance",
@@ -1706,7 +1706,16 @@ export const johtoBatchPresets={
    "Tailwind",
    "Protect"
   ]
- }
+ },
+ "walreinmega": {"ability":"Thick Fat","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":[["Surf","Scald"],"Ice Beam","Earthquake","Rest"],"doubles":[["Muddy Water","Surf"],"Ice Beam","Protect",["Yawn","Encore","Earthquake"]]},
+ "huntailmega": {"ability":"Swift Swim","nature":"Brave","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Fishious Rend","Crunch","Ice Fang","Shell Smash"],"doubles":["Fishious Rend","Crunch","Ice Fang","Protect"]},
+ "gorebyssmega": {"ability":"Swift Swim","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Psychic Noise","Surf","Ice Beam","Shell Smash"],"doubles":["Psychic Noise",["Muddy Water","Surf"],"Ice Beam","Protect"]},
+ "relicanthmega": {"ability":"Rock Head","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Head Smash",["Liquidation","Waterfall"],"Earthquake","Stealth Rock"],"doubles":["Head Smash",["Liquidation","Waterfall"],["High Horsepower","Earthquake"],"Protect"]},
+ "luvdiscmega": {"ability":"Swift Swim","nature":"Timid","role":"fastSupport","evs":{"hp":252,"spe":252,"spa":4},"singles":[["Scald","Surf"],["Draining Kiss","Sweet Kiss","Ice Beam"],["Encore","Charm","Thunder Wave"],["Wish","Protect","Aqua Ring"]],"doubles":[["Scald","Surf"],["Helping Hand","Charm"],["Heal Pulse","Encore","Icy Wind"],"Protect"]},
+ "regirockmega": {"ability":"Clear Body","nature":"Brave","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Stone Edge","Body Press","Earthquake","Stealth Rock"],"doubles":["Rock Slide","Body Press","Earthquake","Protect"]},
+ "regicemega": {"ability":"Clear Body","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"def":4},"singles":["Ice Beam","Thunderbolt","Focus Blast","Rest"],"doubles":["Ice Beam","Thunderbolt","Focus Blast","Protect"]},
+ "registeelmega": {"ability":"Clear Body","nature":"Relaxed","role":"physicalwall","evs":{"hp":252,"def":252,"spd":4},"singles":["Body Press","Iron Head","Stealth Rock","Rest"],"doubles":["Body Press","Iron Head",["Thunder Wave","Icy Wind"],"Protect"]},
+ "jirachimega": {"ability":"Serene Grace","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Psychic","Flash Cannon","Calm Mind","Wish"],"doubles":["Psychic","Flash Cannon","Helping Hand","Protect"]}
 };
 export function refinePreset(dex,p,form,pool,format='singles'){
  const s={...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},bs=form.baseStats;
