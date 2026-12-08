@@ -1,0 +1,85 @@
+name: Johto batch 1 targeted matched retests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/johto-batch-1-retest.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: sunflora, format: doubles, variant: control}
+          - {focus: sunflora, format: doubles, variant: lead-control}
+          - {focus: sunflora, format: doubles, variant: drought}
+          - {focus: sunflora, format: doubles, variant: sun-room}
+          - {focus: unown, format: doubles, variant: control}
+          - {focus: unown, format: doubles, variant: lead-control}
+          - {focus: unown, format: doubles, variant: redirection}
+          - {focus: unown, format: doubles, variant: trick-room}
+          - {focus: wobbuffet, format: singles, variant: control}
+          - {focus: wobbuffet, format: singles, variant: counter-ai}
+          - {focus: wobbuffet, format: doubles, variant: control}
+          - {focus: wobbuffet, format: doubles, variant: counter-ai}
+          - {focus: forretress, format: singles, variant: control}
+          - {focus: forretress, format: singles, variant: forced-mega}
+          - {focus: forretress, format: singles, variant: base-form}
+          - {focus: qwilfish, format: doubles, variant: control}
+          - {focus: qwilfish, format: doubles, variant: defense-offense}
+          - {focus: qwilfish, format: doubles, variant: swords-dance}
+    runs-on: ubuntu-latest
+    env:
+      JOHTO_RETEST_FOCUS: ${{ matrix.focus }}
+      JOHTO_RETEST_FORMAT: ${{ matrix.format }}
+      JOHTO_RETEST_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/johto-batch-1-retest.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: johto-retest-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: johto-retest-*
+          merge-multiple: true
+          path: reports/johto-batch-1-retests
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[["sunflora","doubles","control"],["sunflora","doubles","lead-control"],["sunflora","doubles","drought"],["sunflora","doubles","sun-room"],["unown","doubles","control"],["unown","doubles","lead-control"],["unown","doubles","redirection"],["unown","doubles","trick-room"],["wobbuffet","singles","control"],["wobbuffet","singles","counter-ai"],["wobbuffet","doubles","control"],["wobbuffet","doubles","counter-ai"],["forretress","singles","control"],["forretress","singles","forced-mega"],["forretress","singles","base-form"],["qwilfish","doubles","control"],["qwilfish","doubles","defense-offense"],["qwilfish","doubles","swords-dance"]],summary=[],missing=[];
+          for(const [name,format,variant] of variants){
+           const file='reports/johto-batch-1-retests/'+name+'-'+format+'-'+variant+'.json';
+           if(!existsSync(file)){missing.push({name,format,variant});continue;}
+           const r=JSON.parse(readFileSync(file,'utf8'));
+           const {rows,focusTeamSets,opponentTeamSets,...rest}=r;
+           summary.push(rest);
+          }
+          writeFileSync('reports/johto-batch-1-retests/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/johto-batch-1-retests
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Johto batch 1 targeted matched retests'
+            git push origin main
+          fi
