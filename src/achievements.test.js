@@ -2,7 +2,7 @@ import {test} from 'node:test';import assert from 'node:assert/strict';
 import {achievements,achievementProgress} from './achievements.js';
 import {freshProgress} from './nuzlocke.js';
 const lookup=(rows,id)=>rows.find(r=>r.id===id);
-test('fresh saves begin with no earned achievements',()=>{const rows=achievements(freshProgress(),{rows:{}},{unlocked:{}});assert.equal(rows.length,149);assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);assert.ok(rows.every(r=>!r.earned));});
+test('fresh saves begin with no earned achievements',()=>{const rows=achievements(freshProgress(),{rows:{}},{unlocked:{}});assert.equal(rows.length,157);assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);assert.ok(rows.every(r=>!r.earned));});
 test('legacy trainer wins count only once per identity, not practice or playtest wins',()=>{
  const stats={rows:{a:{mode:'challenge',opponentKey:'blue',wins:3},b:{mode:'challenge',opponentKey:'blue-venusaur',wins:1},c:{mode:'human',opponentKey:'brock',wins:500},d:{mode:'playtest',opponentKey:'misty',wins:500}}};
  const p=achievementProgress(freshProgress(),stats,{unlocked:{}});assert.equal(p.trainers,1);assert.equal(p.clears,0);assert.equal(lookup(achievements(freshProgress(),stats,{}),'trainers-1').earned,true);
