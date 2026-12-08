@@ -573,6 +573,9 @@ export const presetFamily=p=>p.family||id(p.base||p.label||p.set?.species);
 // Player-facing encounter rarity. Use the selected form's actual BST,
 // never its calculated level/EV stats. Exactly 600 remains ordinary.
 export const bstAppearanceWeight=p=>Number(p?.bst)>=601?1:4;
+// Collection rarity follows the underlying species classification, never
+// inflated Mega BST, and does not affect temporary draft/encounter rarity.
+export const legendaryUnlockWeight=p=>p?.legendary||p?.mythical?1:4;
 export function pickWeighted(pool,rng=Math.random,weight=bstAppearanceWeight){
  if(!pool.length)return undefined;
  const weights=pool.map(p=>weight(p)),total=weights.reduce((a,b)=>a+b,0);
