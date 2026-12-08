@@ -755,7 +755,7 @@ function renderChallenge(){
  $('challenge-next').hidden=r?.status!=='ready';$('challenge-next').disabled=!!session||paused;
  $('challenge-battle').hidden=!session?.challenge&&!(r&&['ready','complete','failed'].includes(r.status)&&r.team);
  $('challenge-battle-label').textContent=r?.team?(region?.name+' '+mode+' challenge · '+r.stage+'/'+routeKeys.length+' defeated'+(r.status==='battle'?' · '+(getTrainer(nextTrainer(r))?.name||''):'')+(r.status==='complete'?' · Crest earned':r.status==='failed'?' · Run ended':'')):'';
- const complete=r?.status==='complete'?'League cleared! '+crestName(region,format)+' · '+ballNames[potentialBall(r)]+' awarded to '+displaySpecies(catalog.find(p=>p.id===r.mega)?.label||r.mega||'')+'.':'';
+ const complete=r?.status==='complete'?'League cleared! '+(r.league?leagueLabel(r.league)+' · '+region.name+' '+mode:crestName(region,format))+' · '+ballNames[potentialBall(r)]+' awarded to '+displaySpecies(catalog.find(p=>p.id===r.mega)?.label||r.mega||'')+'.':'';
  $('challenge-status').textContent=(r?({draft:mode+' draft in progress.',ready:(r.permanentFainting?'Survivors restored to full HP; status carries over. Next opponent: ':'Team healed. Next opponent: ')+(getTrainer(nextTrainer(r))?.name||''),battle:'Challenge battle in progress.',failed:r.reason||'Challenge ended.',complete}[r.status]||''):'Choose a region and start a new draft.')+(challengeStorageError?' Browser storage is unavailable; progress may be lost when you close the page.':'');
  if(paused)$('challenge-status').textContent='Challenge paused until every opponent has a Mega ace. Your saved progress is retained.';
  renderFaintStatus();
@@ -1368,9 +1368,9 @@ let syncChallengeLeague;
 function initChallenge(){
  syncChallengeLeague=setupLeague('challenge',renderChallenge);
  const legacy=challengeProgress.run;if(legacy?.status==='draft'){
-  const oldPicks=legacy.picks.map(x=>catalog.find(p=>p.id===x)||catalog.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));
+  const available=challengeBuilds(legacy);const oldPicks=legacy.picks.map(x=>available.find(p=>p.id===x)||available.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));
   if(oldPicks.some(p=>!p)||new Set(oldPicks.map(p=>p.family)).size!==oldPicks.length){challengeProgress=abandonRun(challengeProgress);challengeProgress.run.reason='Draft contained a removed cosmetic form. Start a new draft; earned crests are retained.';}
-  else{const picks=oldPicks.map(p=>p.id);const existing=legacy.choices.map(x=>catalog.find(p=>p.id===x)||catalog.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));const ok=existing.length===(oldPicks.length===6?0:3)&&existing.every(Boolean)&&new Set([...oldPicks,...existing].map(p=>p.family)).size===oldPicks.length+existing.length;
+  else{const picks=oldPicks.map(p=>p.id);const existing=legacy.choices.map(x=>available.find(p=>p.id===x)||available.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));const ok=(existing.length===(oldPicks.length===6?0:3)||legacy.league&&oldPicks.length===5&&existing.length>=1&&existing.length<=3)&&existing.every(Boolean)&&new Set([...oldPicks,...existing].map(p=>p.family)).size===oldPicks.length+existing.length;
    challengeProgress={...challengeProgress,run:{...legacy,picks,choices:ok?existing.map(p=>p.id):challengeDraftOptions(dex,challengeBuilds(legacy),oldPicks,challengeProgress,legacy).map(p=>p.id)}};}
  }
  // Preserve previously earned cosmetic Mega Magearna crests on the retained form.
