@@ -9,7 +9,7 @@ const count=n=>Number.isSafeInteger(n)&&n>=0;
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 export const freshCollection=()=>({version:1,pokemon:[...STARTER_POKEMON].sort(),megas:[...STARTER_MEGAS].sort(),claimed:{}});
 export function validCollection(x){
- return obj(x)&&x.version===1&&['pokemon','megas'].every(k=>Array.isArray(x[k])&&x[k].length<=4000&&x[k].every(validId)&&new Set(x[k]).size===x[k].length)&&obj(x.claimed)&&Object.entries(x.claimed).every(([k,v])=>/^(hall|legacy|frontier|achievement|royale):[a-zA-Z0-9:_-]{1,150}$/.test(k)&&obj(v)&&count(v.pokemon)&&count(v.megas));
+ return obj(x)&&x.version===1&&['pokemon','megas'].every(k=>Array.isArray(x[k])&&x[k].length<=4000&&x[k].every(validId)&&new Set(x[k]).size===x[k].length)&&obj(x.claimed)&&Object.entries(x.claimed).every(([k,v])=>/^(hall|legacy|frontier|achievement|royale|pwt):[a-zA-Z0-9:_-]{1,150}$/.test(k)&&obj(v)&&count(v.pokemon)&&count(v.megas));
 }
 export function loadCollection(raw){
  try{const x=JSON.parse(raw);if(validCollection(x))return {...x,pokemon:[...new Set([...STARTER_POKEMON,...x.pokemon])].sort(),megas:[...new Set([...STARTER_MEGAS,...x.megas])].sort()};}catch{}
@@ -33,9 +33,10 @@ export function requireOwnedTeam(dex,catalog,collection,team){
 export const clearReward=tier=>({pokeball:{pokemon:1,megas:1},greatball:{pokemon:2,megas:1},ultraball:{pokemon:3,megas:2},masterball:{pokemon:4,megas:3}}[tier]||{pokemon:1,megas:1});
 const recordKey=(mega,region,format)=>mega+':'+region+(format==='doubles'?':doubles':'');
 import {royaleRewardSources} from './royale.js';
+import {pwtRewardSources} from './pwt.js';
 import {frontierRewardSources} from './frontier.js';
 import {achievementRewardSources} from './achievement-rewards.js';
-export function rewardSources(progress,frontier=null,achievementRows=[],royale=null){
+export function rewardSources(progress,frontier=null,achievementRows=[],royale=null,pwt=null){
  const out=[],seen=new Set(),represented=new Map();
  for(const entry of progress?.hall||[]){
   if(!entry?.id||seen.has(entry.id)||!entry.mega||!Array.isArray(entry.team)||entry.team.length!==6)continue;
@@ -49,18 +50,18 @@ export function rewardSources(progress,frontier=null,achievementRows=[],royale=n
   const key=mega+':'+region,missing=Math.max(0,(count(r?.clears)?r.clears:0)-(represented.get(key)||0));
   if(missing)out.push({key:'legacy:'+key,label:'Earlier '+region.replace(':doubles',' doubles')+' clears ('+missing+')',team:[],mega:null,pokemon:missing,megas:missing});
  }
- return [...out.reverse(),...frontierRewardSources(frontier),...achievementRewardSources(achievementRows),...royaleRewardSources(royale)];
+ return [...out.reverse(),...frontierRewardSources(frontier),...achievementRewardSources(achievementRows),...royaleRewardSources(royale),...pwtRewardSources(pwt)];
 }
-export function pendingRewards(collection,progress,frontier=null,achievementRows=[],royale=null){
- return rewardSources(progress,frontier,achievementRows,royale).map(r=>({...r,pokemon:Math.max(0,r.pokemon-(collection.claimed[r.key]?.pokemon||0)),megas:Math.max(0,r.megas-(collection.claimed[r.key]?.megas||0))})).filter(r=>r.pokemon||r.megas);
+export function pendingRewards(collection,progress,frontier=null,achievementRows=[],royale=null,pwt=null){
+ return rewardSources(progress,frontier,achievementRows,royale,pwt).map(r=>({...r,pokemon:Math.max(0,r.pokemon-(collection.claimed[r.key]?.pokemon||0)),megas:Math.max(0,r.megas-(collection.claimed[r.key]?.megas||0))})).filter(r=>r.pokemon||r.megas);
 }
 export function rewardChoices(catalog,collection,reward,kind){
  if(!['pokemon','megas'].includes(kind))throw Error('Invalid reward type.');
  const pool=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p));
  return {random:pool,drafted:pool.filter(p=>kind==='megas'?p.id===reward.mega:reward.team.includes(p.id))};
 }
-export function redeemReward(catalog,collection,progress,source,kind,choice='random',rng=Math.random,frontier=null,achievementRows=[],royale=null){
- const reward=pendingRewards(collection,progress,frontier,achievementRows,royale).find(r=>r.key===source);
+export function redeemReward(catalog,collection,progress,source,kind,choice='random',rng=Math.random,frontier=null,achievementRows=[],royale=null,pwt=null){
+ const reward=pendingRewards(collection,progress,frontier,achievementRows,royale,pwt).find(r=>r.key===source);
  if(!reward||!['pokemon','megas'].includes(kind)||reward[kind]<1)throw Error('No unclaimed reward of this type.');
  const choices=rewardChoices(catalog,collection,reward,kind);
  const selected=choice==='random'?pickWeighted(choices.random,rng):choices.drafted.find(p=>p.id===choice);
