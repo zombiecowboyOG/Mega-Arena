@@ -592,7 +592,18 @@ try{
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="battleroyal"]').click();
   assert.equal(await page.locator('#multi-records li').count(),2);
   await page.locator('[data-tab="multi"]').click();assert.ok(await page.locator('#multi-partner-label').isVisible());
-  assert.deepEqual(errors,[]);console.log('Browser regional, collection, Factory, Dome, Pike, Pyramid and lone-survivor Doubles tests passed:',format);
+  // Legendary battles use the normal battle interface with a distinct save and replay.
+   await page.locator('[data-tab="legendary"]').click();assert.equal(await page.locator('#legendary-boss option').count(),8);
+   const legendaryTeam=Teams.export(['jolteonmega','blastoise','nidoking'].map(k=>exchangeCatalog.find(p=>p.id===k).set));
+   await page.evaluate(team=>{const lib=JSON.parse(localStorage.getItem('mega.teams.v1'));lib.teams.push({id:'legendary-smoke',name:'Legendary smoke',format:'singles',text:team});localStorage.setItem('mega.teams.v1',JSON.stringify(lib));},legendaryTeam);
+   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="legendary"]').click();
+   await page.selectOption('#legendary-team-source','legendary-smoke');await page.selectOption('#legendary-boss','mewtwo');await page.locator('#legendary-start').click();await page.locator('#start').click();
+   await page.waitForFunction(()=>document.querySelector('#stop')&&!document.querySelector('#stop').disabled);
+   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.pwt.v1')).legendary.records.mewtwo.forfeit),1);
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'legendary');
+   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="legendary"]').click();assert.match(await page.locator('#legendary-records').textContent(),/Mewtwo · 0 W.*1 forfeits/);
+   assert.deepEqual(errors,[]);console.log('Browser regional, collection, Factory, Dome, Pike, Pyramid and lone-survivor Doubles tests passed:',format);
   await context.close();
  }
 }finally{await browser.close();await new Promise(r=>server.close(r));}
