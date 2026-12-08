@@ -1,7 +1,7 @@
 // Achievements are projections of durable progression, not a second counter
 // store. Older saves and restored backups receive credit automatically.
 import {regions,getRegion,ballTier,defeatedTrainerCount} from './nuzlocke.js';
-import {leagueTypes,leagueGenerations,leagueKey,leagueLabel,specializedRecords} from './specialized-leagues.js';
+import {leagueTypes,leagueGenerations,leagueKey,leagueLabel,specializedRecords,specializedMilestones} from './specialized-leagues.js';
 import {battleFeats,emptyFeats} from './battle-feats.js';
 import {facilities,frontierFormatsFor,frontierRecordKey} from './frontier.js';
 const positive=v=>Number.isFinite(Number(v))&&Number(v)>0;
@@ -61,6 +61,7 @@ export function achievements(progress,stats,shinies,feats=emptyFeats(),frontier=
   const key=leagueKey(league),earned=specializedRecords(progress).some(h=>leagueKey(h.league)===key);
   add('specialized-'+key,'Specialized Leagues',leagueLabel(league)+' Champion','Clear a regional league with this restriction in either format.',earned?1:0,1);
  }
+ for(const m of specializedMilestones(progress))add(m.id,'Specialized Leagues',m.name,'Complete every '+(m.kind==='monotype'?'type':'generation')+' in this format at this Ball tier or higher, in any region.',m.current,m.target);
  for(const format of formats){
   const label=format==='singles'?'Singles':'Doubles';
   add('royale-'+format+'-a','Z-A Royale',label+' Rank A','Reach Rank A in '+label+' Royale.',count(royale?.[format]?.cleared),26);
