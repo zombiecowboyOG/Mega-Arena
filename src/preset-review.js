@@ -847,20 +847,11 @@ export const johtoBatchPresets={
    "Sucker Punch"
   ],
   "doubles": [
-   [
-    "Leaf Storm",
-    "Leaf Blade"
-   ],
+   "Leaf Blade",
    "Knock Off",
    "Tailwind",
    "Protect"
-  ],
-  "doublesNature": "Naughty",
-  "doublesEvs": {
-   "atk": 252,
-   "spa": 4,
-   "spe": 252
-  }
+  ]
  },
  "swellowmega": {
   "ability": "Guts",

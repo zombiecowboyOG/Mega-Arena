@@ -246,6 +246,8 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
   const butterfly=info.find(x=>x.form.id==='butterfreemega'&&x.has('quiverdance'));
   const mushroom=info.find(x=>x.form.id==='amoonguss'&&x.has('ragepowder'));
   if(butterfly&&mushroom)return [butterfly.index,mushroom.index];
+  const masquerain=info.find(x=>x.form.id==='masquerainmega'&&x.has('quiverdance'));
+  if(masquerain&&mushroom)return [masquerain.index,mushroom.index];
   // The paired Venomoth retest favored leading with its first teammate
   // over requiring a dedicated redirection or Fake Out partner.
   const moth=info.find(x=>x.form.id==='venomothmega'&&x.has('quiverdance')&&x.has('sleeppowder')&&x.has('bugbuzz')&&x.has('protect'));

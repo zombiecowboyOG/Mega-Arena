@@ -99,6 +99,16 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
    team[existing<0?1:existing]={...partner,set:cresseliaSet()};
   }
  }
+ // Approved Masquerain setup partnership: replicate the tested replacement
+ // of one existing teammate, preserving the rest of the generated lineup.
+ if(format==='doubles'&&megaId==='masquerainmega'&&size>=2){
+  const partner=pool.find(p=>p.id==='amoonguss');
+  if(partner){
+   const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
+   team.splice(existing<0?1:existing,1);
+   team.splice(1,0,{...partner,set:{species:'Amoonguss',ability:'Regenerator',item:'Rocky Helmet',nature:'Calm',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100}});
+  }
+ }
  return team.map(p=>copy(p.set));
 }
 export const draftMegas=(catalog,picks)=>picks.flatMap((p,index)=>catalog.filter(m=>m.mega&&id(m.set.species)===id(p.set.species)).map(m=>({key:index+':'+m.id,index,preset:m})));
