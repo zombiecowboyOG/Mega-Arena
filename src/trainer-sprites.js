@@ -3114,3 +3114,379 @@ Object.assign(trainerSpriteCandidates,{
     }
   ]
 });
+
+// PWT assets: credited index matches where listed, original-game filenames otherwise.
+Object.assign(trainerSpriteCandidates,{
+  "pwt-chase": [
+    {
+      "file": "chase.png",
+      "artist": "Brumirage"
+    }
+  ],
+  "pwt-elaine": [
+    {
+      "file": "elaine.png",
+      "artist": "Brumirage"
+    }
+  ],
+  "pwt-silver": [
+    {
+      "file": "silver-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-ethan": [
+    {
+      "file": "ethan-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-lyra": [
+    {
+      "file": "lyra-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-kris": [
+    {
+      "file": "kris.png",
+      "artist": "Selena"
+    }
+  ],
+  "pwt-wally": [
+    {
+      "file": "wally.png",
+      "artist": "Beliot419"
+    }
+  ],
+  "pwt-brendan": [
+    {
+      "file": "brendan.png",
+      "artist": "hyo-oppa"
+    }
+  ],
+  "pwt-may": [
+    {
+      "file": "may.png",
+      "artist": "hyo-oppa"
+    }
+  ],
+  "pwt-barry": [
+    {
+      "file": "barry-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-lucas": [
+    {
+      "file": "lucas-contest.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-dawn": [
+    {
+      "file": "dawn.png",
+      "artist": null
+    }
+  ],
+  "pwt-bianca": [
+    {
+      "file": "bianca-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-hugh": [
+    {
+      "file": "hugh-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-n": [
+    {
+      "file": "n-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-hilbert": [
+    {
+      "file": "hilbert-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-hilda": [
+    {
+      "file": "hilda-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-nate": [
+    {
+      "file": "nate-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-rosa": [
+    {
+      "file": "rosa-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-calem": [
+    {
+      "file": "calem.png",
+      "artist": "Brumirage"
+    }
+  ],
+  "pwt-serena": [
+    {
+      "file": "serena.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-shauna": [
+    {
+      "file": "shauna.png",
+      "artist": "ZacWeavile"
+    }
+  ],
+  "pwt-tierno": [
+    {
+      "file": "tierno.png",
+      "artist": "Gnomowladny"
+    }
+  ],
+  "pwt-trevor": [
+    {
+      "file": "trevor.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-lillie": [
+    {
+      "file": "lillie.png",
+      "artist": "Beliot419"
+    }
+  ],
+  "pwt-gladion": [
+    {
+      "file": "gladion.png",
+      "artist": "Beliot419"
+    }
+  ],
+  "pwt-elio": [
+    {
+      "file": "elio.png",
+      "artist": "Beliot419"
+    }
+  ],
+  "pwt-selene": [
+    {
+      "file": "selene.png",
+      "artist": "Beliot419"
+    }
+  ],
+  "pwt-klara": [
+    {
+      "file": "klara.png",
+      "artist": "Brumirage"
+    }
+  ],
+  "pwt-avery": [
+    {
+      "file": "avery.png",
+      "artist": "Brumirage"
+    }
+  ],
+  "pwt-arven": [
+    {
+      "file": "arven-v.png",
+      "artist": "ZacWeavile"
+    }
+  ],
+  "pwt-penny": [
+    {
+      "file": "penny.png",
+      "artist": "ZacWeavile"
+    }
+  ],
+  "pwt-kieran": [
+    {
+      "file": "kieran.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-carmine": [
+    {
+      "file": "carmine.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-florian": [
+    {
+      "file": "florian-s.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-juliana": [
+    {
+      "file": "juliana-s.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-oak": [
+    {
+      "file": "oak.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-sycamore": [
+    {
+      "file": "sycamore.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-cheryl": [
+    {
+      "file": "cheryl.png",
+      "artist": null
+    }
+  ],
+  "pwt-riley": [
+    {
+      "file": "riley.png",
+      "artist": null
+    }
+  ],
+  "pwt-buck": [
+    {
+      "file": "buck.png",
+      "artist": null
+    }
+  ],
+  "pwt-mira": [
+    {
+      "file": "mira.png",
+      "artist": null
+    }
+  ],
+  "pwt-marley": [
+    {
+      "file": "marley-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-colress": [
+    {
+      "file": "colress-gen7.png",
+      "artist": "Beliot419"
+    }
+  ],
+  "pwt-dexio": [
+    {
+      "file": "dexio.png",
+      "artist": "Beliot419"
+    }
+  ],
+  "pwt-sina": [
+    {
+      "file": "sina.png",
+      "artist": "Beliot419"
+    }
+  ],
+  "pwt-maxie": [
+    {
+      "file": "maxie-gen6.png",
+      "artist": "hyo-oppa"
+    }
+  ],
+  "pwt-archie": [
+    {
+      "file": "archie-gen6.png",
+      "artist": "Brumirage"
+    }
+  ],
+  "pwt-cyrus": [
+    {
+      "file": "cyrus-masters.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-mars": [
+    {
+      "file": "mars.png",
+      "artist": null
+    }
+  ],
+  "pwt-jupiter": [
+    {
+      "file": "jupiter.png",
+      "artist": null
+    }
+  ],
+  "pwt-saturn": [
+    {
+      "file": "saturn.png",
+      "artist": null
+    }
+  ],
+  "pwt-ghetsis": [
+    {
+      "file": "ghetsis.png",
+      "artist": null
+    }
+  ],
+  "pwt-lysandre": [
+    {
+      "file": "lysandre.png",
+      "artist": "kyledove"
+    }
+  ],
+  "pwt-guzma": [
+    {
+      "file": "guzma.png",
+      "artist": "Gnomowladny"
+    }
+  ],
+  "pwt-lusamine": [
+    {
+      "file": "lusamine.png",
+      "artist": "Beliot419"
+    }
+  ],
+  "pwt-rose": [
+    {
+      "file": "rose.png",
+      "artist": "Brumirage"
+    }
+  ],
+  "pwt-giacomo": [
+    {
+      "file": "giacomo.png",
+      "artist": "ZacWeavile"
+    }
+  ],
+  "pwt-mela": [
+    {
+      "file": "mela.png",
+      "artist": "ZacWeavile"
+    }
+  ],
+  "pwt-atticus": [
+    {
+      "file": "atticus.png",
+      "artist": "ZacWeavile"
+    }
+  ],
+  "pwt-ortega": [
+    {
+      "file": "ortega.png",
+      "artist": "ZacWeavile"
+    }
+  ],
+  "pwt-eri": [
+    {
+      "file": "eri.png",
+      "artist": "ZacWeavile"
+    }
+  ]
+});
