@@ -1,3 +1,4 @@
+import {infiniteStatus} from './infinite-royale.js';
 import {ROYALE_KEY,royaleTrainers,loadRoyale,royaleEncounter,royaleOpponentTeam,finishRoyale,ROYALE_MILESTONES} from './royale.js';
 import {royalOpponents,freshRoyal,finishRoyal} from './battle-royal.js';
 import {multiPartners,multiOpponents,multiTrainerTeam,requireMultiPlayer,freshMulti,finishMulti,multiChoices,createMultiBattle,multiIdentity} from './multi-battle.js';
@@ -33,7 +34,7 @@ import {estimateDamage} from './damage-calculator.js';
 import {achievements} from './achievements.js';
 import {achievementReward,achievementRewardLabel} from './achievement-rewards.js';
 import {FRONTIER_KEY,facilities,frontierFormats,frontierFormatsFor,frontierSize,hallTypes,chooseHallType,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,CASTLE_COSTS,castlePurchase,castleSurvivors,applyCastleHealth,castleHealthSnapshot,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
-import {COLLECTION_KEY,loadCollection,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward} from './collection.js';
+import {COLLECTION_KEY,loadCollection,grandfatherRewards,infiniteBudget,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward} from './collection.js';
 import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
 import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
 import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
@@ -1016,7 +1017,7 @@ function renderAchievements(){
  const earned=achievementRows.filter(a=>a.earned).length;
  $('achievement-count').textContent=earned+' / '+achievementRows.length+' earned';
  $('achievement-total').max=achievementRows.length;$('achievement-total').value=earned;
- const pending=new Map(pendingRewards(pokemonCollection,challengeProgress,frontierProgress,achievementRows,royaleProgress,pwtProgress).map(r=>[r.key,r]));
+ const pending=new Map(pendingRewards(pokemonCollection,challengeProgress,frontierProgress,achievementRows,royaleProgress,pwtProgress,catalog).map(r=>[r.key,r]));
  const filtered=achievementRows.filter(a=>(category==='all'||a.category===category)&&(status==='all'||(status==='earned')===a.earned));
  list.replaceChildren();
  for(const a of filtered){
@@ -1028,7 +1029,7 @@ function renderAchievements(){
    const available=remaining.pokemon||remaining.megas;
    const summary=element('small',achievementRewardLabel(reward)+' · '+reward.tier+(a.earned?(available?' · Available: '+achievementRewardLabel(remaining):' · Claimed'):''));summary.className='achievement-reward';card.append(summary);
    if(a.earned&&available){const b=button('Claim reward',()=>{openTab('teams');$('collection-panel').open=true;renderCollection();$('collection-source').value='achievement:'+a.id;$('collection-kind').value=remaining.pokemon?'pokemon':'megas';renderCollection();$('collection-panel').scrollIntoView({block:'start'});},!!session);card.append(b);}
-  }else card.append(element('small',a.id.startsWith('specialized-')?'Counts toward collective league milestones.':'Reward included in the related clear or Symbol.'));
+  }else card.append(element('small',a.id.startsWith('specialized-')?'Counts toward collective league milestones.':'Completion record only.'));
   const progress=element('progress');progress.max=a.target;progress.value=a.current;progress.setAttribute('aria-label',a.name+' progress');const line=element('div');line.className='achievement-progress';line.append(progress,element('small',a.current+' / '+a.target));card.append(line);list.append(card);
  }
  if(!filtered.length)list.append(element('p','No achievements match these filters.'));
@@ -1047,6 +1048,7 @@ function refreshAchievements(){
 }
 function initAchievements(){
  achievementRows=achievements(challengeProgress,battleStats,shinyCollection,battleFeatProgress,frontierProgress,royaleProgress,pwtProgress);
+ const migrated=grandfatherRewards(pokemonCollection,achievementRows,pwtProgress);if(migrated!==pokemonCollection){pokemonCollection=migrated;try{localStorage.setItem(COLLECTION_KEY,JSON.stringify(migrated));}catch(e){console.error('Collection migration:',e);}}
  $('achievement-filter').onchange=renderAchievements;$('achievement-category').onchange=renderAchievements;
  $('achievement-dismiss').onclick=()=>{$('achievement-notice').hidden=true;};
  $('achievement-view').onclick=()=>{openTab('achievements');$('achievement-panel').open=true;$('achievement-panel').scrollIntoView({block:'start'});$('achievement-notice').hidden=true;};
@@ -1056,7 +1058,7 @@ function renderCollection(){
  const box=$('collection-panel');if(!box)return;
  const regular=catalog.filter(p=>!p.mega),megas=catalog.filter(p=>p.mega),owned=ownedCatalog(pokemonCollection,catalog);
  $('collection-count').textContent=owned.filter(p=>!p.mega).length+' / '+regular.length+' Pokémon · '+owned.filter(p=>p.mega).length+' / '+megas.length+' Megas';
- const pending=pendingRewards(pokemonCollection,challengeProgress,frontierProgress,achievementRows||[],royaleProgress,pwtProgress),select=$('collection-source'),old=select.value;
+ const pending=pendingRewards(pokemonCollection,challengeProgress,frontierProgress,achievementRows||[],royaleProgress,pwtProgress,catalog),select=$('collection-source'),old=select.value;
  select.replaceChildren();
  for(const r of pending){const o=element('option',r.label+' · '+r.pokemon+' Pokémon / '+r.megas+' Mega rewards');o.value=r.key;select.append(o);}
  if([...select.options].some(o=>o.value===old))select.value=old;
@@ -1298,7 +1300,7 @@ function renderMulti(){
  const royal=fourMode==='battleroyal',partner=partners.find(t=>t.key===sel.value),record=pwtProgress.multi?.records||{};
  $('four-title').textContent=royal?'Battle Royal':'Multi Battles';
  $('four-description').textContent=royal?'Four independent trainers fight in a free-for-all. No allies; one active Pokémon and one independent Mega slot per trainer.':'Fight alongside an AI partner against two AI trainers. Each trainer commands three Pokémon and one independent Mega slot.';
- $('four-rules').textContent=royal?'Choose an owned three-Pokémon Doubles team with one Mega or Primal. The battle ends after a trainer loses their final Pokémon and the current simulator update resolves. Score one point per credited knockout and one per surviving Pokémon; ties use remaining Pokémon, then total remaining HP percentage. Exact ties are draws for tied winners. First Normal win: one Pokémon and one Mega credit. First Hard win: two Pokémon and one Mega credit.':'Choose a legal, owned three-Pokémon Doubles team with one Mega or Primal. Partners and opponents are drawn from your eligible World Masters roster. A partner’s first victory grants one Pokémon and one Mega reward; repeats count only toward records and daily challenges.';
+ $('four-rules').textContent=royal?'Choose an owned three-Pokémon Doubles team with one Mega or Primal. The battle ends after a trainer loses their final Pokémon and the current simulator update resolves. Score one point per credited knockout and one per surviving Pokémon; ties use remaining Pokémon, then total remaining HP percentage. Exact ties are draws for tied winners. First Normal win: one Pokémon and one Mega credit. First Hard win: two Pokémon and one Mega credit.':'Choose a legal, owned three-Pokémon Doubles team with one Mega or Primal. Partners and opponents are drawn from your eligible World Masters roster. Win with 5, 10, 25, 50 and 100 distinct partners for two Pokémon and one Mega credit per milestone. Repeat wins grant no permanent credits.';
  $('multi-partner-label').hidden=royal;$('multi-partner-info').hidden=royal;$('royal-scoreboard').hidden=!royal;
  setTrainerPortrait($('multi-partner-portrait'),!royal&&partner&&{...partner,key:partner.portraitKey||partner.key});
  $('multi-partner-info').textContent=partner?partner.role+' '+partner.name+' · Ace: '+partner.ace:'No eligible partners';
@@ -1408,14 +1410,14 @@ function initPwt(){
 }
 
 function renderRoyale(){
- const format=$('royale-format').value,r=royaleProgress[format],e=royaleEncounter(royaleProgress,format),t=e.trainer,busy=!!session;
+ const format=$('royale-format').value,r=royaleProgress[format],e=royaleEncounter(royaleProgress,format),t=e.trainer,busy=!!session,status=e.infinite?infiniteStatus(royaleProgress):null;
  const sel=$('royale-team-source'),prev=sel.value;sel.replaceChildren();const current=element('option','Current team builder');current.value='current';sel.append(current);
  for(const team of teamsFor(teamLibrary,format)){const o=element('option',team.name);o.value=team.id;sel.append(o);}
  if(Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;
- $('royale-format').disabled=busy;$('royale-team-source').disabled=busy;$('royale-next').disabled=busy;
- $('royale-progress').textContent=r.cleared+'/26 rank clears · '+(e.infinite?'Infinite Royale · '+r.infiniteWins+' wins · Streak '+r.streak+' · Best '+r.best:'Next rank '+t.rank);
- const mega=trainerAceMega(t,frontierBuilds(format))!=='none';
- $('royale-opponent').textContent=t.role+' '+t.name+' · '+e.size+' Pokémon · '+e.difficulty+' AI · Ace: '+(mega?'Mega ':'')+t.ace;
+ $('royale-format').disabled=busy;$('royale-team-source').disabled=busy;$('royale-next').disabled=busy||!!e.complete;
+ $('royale-progress').textContent=r.cleared+'/26 rank clears · '+(e.infinite?'Infinite Royale · '+status.cleared+'/'+status.total+' unique aces defeated'+(e.complete?' · Complete':'')+' · Streak '+r.streak+' · Best '+r.best:'Next rank '+t.rank);
+ const mega=t&&trainerAceMega(t,frontierBuilds(format))!=='none';
+ $('royale-opponent').textContent=t?t.role+' '+t.name+' · '+e.size+' Pokémon · '+e.difficulty+' AI · Ace: '+(mega?'Mega ':'')+t.ace:'All available unassigned Mega aces defeated. Complete other modes and claim collection credits.';
  const asset=setTrainerPortrait($('royale-portrait'),t);
  $('royale-status').textContent=(asset?.sourceLabel||(!asset?'Named portrait unavailable. ':''))+(royaleStorageError?' Progress could not be saved.':'');
  $('royale-ranks').replaceChildren(...royaleTrainers.map((trainer,i)=>element('li',trainer.rank+' — '+(i===25?'Urbain / Taunie':trainer.name)+' · '+trainer.ace+(ROYALE_MILESTONES.includes(trainer.rank)?' · Reward':'')+' · '+(i<r.cleared?'Cleared':i===r.cleared?'Next':'Locked'))));
@@ -1435,7 +1437,7 @@ function initRoyale(){
   const team=Teams.import(key==='current'?$('team1').value:saved.text)||[];
   requireValidTeam(Dex,dex,team);requireOwned(team,format);
   if(format==='doubles'&&team.length<2)throw Error('Doubles requires at least two Pokémon.');
-  pendingChallenge=null;pendingFrontier=null;pendingRoyale={...royaleEncounter(royaleProgress,format),team};$('match-settings').hidden=true;$('start').disabled=false;$('stop').disabled=true;
+  const encounter=royaleEncounter(royaleProgress,format);if(encounter.complete)throw Error('Infinite Royale is complete.');pendingChallenge=null;pendingFrontier=null;pendingRoyale={...encounter,team};$('match-settings').hidden=true;$('start').disabled=false;$('stop').disabled=true;
   setStatus('Ready to challenge '+pendingRoyale.trainer.name);clearActions('Choose Start battle');openTab('battle');renderRoyale();$('challenge-battle').hidden=true;$('frontier-battle').hidden=true;
  }catch(e){$('royale-status').textContent=e.message;}};
  $('royale-return').onclick=()=>openTab('royale');
