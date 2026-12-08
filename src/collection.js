@@ -33,6 +33,7 @@ export function requireOwnedTeam(dex,catalog,collection,team){
 export const clearReward=tier=>({pokeball:{pokemon:1,megas:1},greatball:{pokemon:2,megas:1},ultraball:{pokemon:3,megas:2},masterball:{pokemon:4,megas:3}}[tier]||{pokemon:1,megas:1});
 const recordKey=(mega,region,format)=>mega+':'+region+(format==='doubles'?':doubles':'');
 import {royaleRewardSources} from './royale.js';
+import {specializedRecords,leagueLabel} from './specialized-leagues.js';
 import {pwtRewardSources} from './pwt.js';
 import {frontierRewardSources} from './frontier.js';
 import {achievementRewardSources} from './achievement-rewards.js';
@@ -58,6 +59,7 @@ export function rewardSources(progress,frontier=null,achievementRows=[],royale=n
    out.push({key:'legacy:'+key,label:'Earlier '+region.replace(':doubles',' doubles')+' clears ('+missing+')',team:[],mega:null,pokemon:first?1:0,megas:r.difficulty==='easy'?(first?1:0):missing});
   }
  }
+ for(const h of specializedRecords(progress)){if(!h.id||seen.has(h.id)||!h.mega||!Array.isArray(h.team)||h.team.length!==6||h.difficulty==='easy')continue;seen.add(h.id);out.push({key:'hall:'+h.id,label:leagueLabel(h.league)+' · '+h.region+' · '+h.format+' · '+h.difficulty,team:[],mega:h.mega,pokemon:0,megas:clearReward(h.tier).megas});}
  return [...out.reverse(),...frontierRewardSources(frontier),...achievementRewardSources(achievementRows),...royaleRewardSources(royale),...pwtRewardSources(pwt)];
 }
 export function pendingRewards(collection,progress,frontier=null,achievementRows=[],royale=null,pwt=null){
