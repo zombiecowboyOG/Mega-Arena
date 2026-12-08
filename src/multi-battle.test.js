@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
-import {makeMod,occupiesMegaSlot} from './roster.js';
+import {makeMod,occupiesMegaSlot,id} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
 import {pwtPool,pwtEligiblePool,freshPwt,loadPwt,pwtRewardSources} from './pwt.js';
 import {multiPartners,multiOpponents,multiTrainerTeam,requireMultiPlayer,freshMulti,finishMulti,multiRewards,multiTargets,multiChoices,createMultiBattle} from './multi-battle.js';
@@ -10,7 +10,7 @@ const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),builds
 test('eligible trainers produce legal three-member lineups with assigned ace and no duplicate participants',()=>{
  const pool=multiPartners(pwtEligiblePool(null,null,null)),partner=pool[0],opponents=multiOpponents(pool,partner,()=>0);
  assert.equal(new Set([partner,...opponents].map(t=>t.name)).size,3);
- for(const t of pwtPool('masters')){const team=multiTrainerTeam(Dex,dex,builds,t);assert.equal(team.length,3,t.name);assert.equal(team.at(-1).species,t.ace,t.name);assert.ok(team.filter(s=>occupiesMegaSlot(dex,s)).length<=1);}
+ for(const t of pwtPool('masters')){const team=multiTrainerTeam(Dex,dex,builds,t);assert.equal(team.length,3,t.name);assert.equal(id(team.at(-1).species),id(t.ace),t.name);assert.ok(team.filter(s=>occupiesMegaSlot(dex,s)).length<=1);}
 });
 test('first victory per partner gives one regular and one Mega reward, repeats give no further credit',()=>{
  const partner=multiPartners(pwtEligiblePool(null,null,null))[0],team=['jolteonmega','blastoise','nidoking'].map(k=>builds.find(p=>p.id===k).set);
