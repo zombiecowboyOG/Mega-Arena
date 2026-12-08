@@ -45,3 +45,25 @@ export function specializedBest(p){
  }
  return [...records.values()];
 }
+
+ // Collective milestones use the best tier for each restriction across all
+ // regions, independently in Singles and Doubles. No per-region reward.
+export const specializedTiers=Object.freeze(['pokeball','greatball','ultraball','masterball']);
+export const specializedTierNames=Object.freeze(['Poké Ball','Great Ball','Ultra Ball','Master Ball']);
+export function specializedMilestones(progress){
+ const best=new Map();
+ for(const h of specializedRecords(progress)){
+  if(!h?.id||!h.league||!validLeague(h.league)||!['singles','doubles'].includes(h.format)||!h.mega||!Array.isArray(h.team)||h.team.length!==6)continue;
+  const rank=specializedTiers.indexOf(h.tier);if(rank<0)continue;
+  const key=h.format+':'+leagueKey(h.league);
+  best.set(key,Math.max(best.get(key)??-1,rank));
+ }
+ return ['monotype','generation'].flatMap(kind=>['singles','doubles'].flatMap(format=>{
+  const values=kind==='monotype'?leagueTypes:leagueGenerations,name=kind==='monotype'?'All 18 Monotypes':'All 9 Generations';
+  return specializedTiers.map((tier,i)=>{
+   const current=values.filter(value=>(best.get(format+':'+leagueKey({kind,value}))??-1)>=i).length;
+   const target=values.length,reward=i+(kind==='monotype'?2:1),key='specialized-all-'+kind+'-'+format+'-'+tier;
+   return {id:key,kind,format,tier,name:name+' · '+(format==='singles'?'Singles':'Doubles')+' · '+specializedTierNames[i],current,target,earned:current===target,pokemon:reward,megas:reward};
+  });
+ }));
+}
