@@ -32,11 +32,11 @@ export function requireOwnedTeam(dex,catalog,collection,team){
 }
 export const clearReward=tier=>({pokeball:{pokemon:1,megas:1},greatball:{pokemon:2,megas:1},ultraball:{pokemon:3,megas:2},masterball:{pokemon:4,megas:3}}[tier]||{pokemon:1,megas:1});
 import {royaleRewardSources} from './royale.js';
-import {specializedRecords,leagueLabel,leagueKey} from './specialized-leagues.js';
+import {specializedRecords,leagueLabel,validLeague,specializedMilestones} from './specialized-leagues.js';
 import {pwtRewardSources} from './pwt.js';
 import {frontierRewardSources} from './frontier.js';
 import {achievementRewardSources} from './achievement-rewards.js';
-// Award each tier once per region/format/restriction, using the first run
+// Award standard tiers once per region/format, using the first run
 // that reached that tier as its redemption source. Existing hall and legacy
 // claim keys remain valid, even for players who claimed under older rules.
 const tiers=['pokeball','greatball','ultraball','masterball'];
@@ -70,10 +70,13 @@ export function rewardSources(progress,frontier=null,achievementRows=[],royale=n
  }
  for(const h of specializedRecords(progress)){
   if(!h.id||seen.has(h.id)||!h.mega||!Array.isArray(h.team)||h.team.length!==6)continue;
-  seen.add(h.id);const format=h.format==='doubles'?'doubles':'singles',group=[leagueKey(h.league),h.region,format].join(':');
-  add('hall:'+h.id,group,leagueLabel(h.league)+' · '+h.region+' · '+format,[...new Set(h.team.map(s=>id(s.species)))],h.mega,h.tier||legacyTier(h));
+  if(!h.league||!validLeague(h.league)||!['singles','doubles'].includes(h.format))continue;
+  seen.add(h.id);const group='specialized:'+h.league.kind+':'+h.format;
+  // Retain old source identities solely to account for already redeemed credits.
+  out.push({key:'hall:'+h.id,group,label:leagueLabel(h.league)+' · Earlier clear',team:[],mega:null,pokemon:0,megas:0});
  }
- return [...out.reverse(),...frontierRewardSources(frontier),...achievementRewardSources(achievementRows),...royaleRewardSources(royale),...pwtRewardSources(pwt)];
+ const collective=specializedMilestones(progress).filter(m=>m.earned).map(m=>({key:'achievement:'+m.id,group:'specialized:'+m.kind+':'+m.format,label:m.name,team:[],mega:null,pokemon:m.pokemon,megas:m.megas}));
+ return [...out.reverse(),...collective,...frontierRewardSources(frontier),...achievementRewardSources(achievementRows.filter(a=>!a.id.startsWith('specialized-all-'))),...royaleRewardSources(royale),...pwtRewardSources(pwt)];
 }
 export function pendingRewards(collection,progress,frontier=null,achievementRows=[],royale=null,pwt=null){
  const sources=rewardSources(progress,frontier,achievementRows,royale,pwt),overflow=new Map();
