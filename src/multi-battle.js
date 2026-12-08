@@ -37,7 +37,9 @@ export function finishMulti(p,partner,outcome,team,mega){
  if(outcome==='win'&&!old.win)next.first={team:team.map(s=>id(s.species)),mega};
  return {...p,records:{...p.records,[key]:next}};
 }
-export function multiRewards(p){return validMulti(p)?Object.entries(p.records).filter(([,r])=>r.win>0).map(([k,r])=>({key:'pwt:multi:'+k,label:'Multi Battle · '+r.name,team:r.first.team,mega:r.first.mega,pokemon:1,megas:1})):[];}
+export const multiMilestones=Object.freeze([5,10,25,50,100]);
+export function legacyMultiRewards(p){return validMulti(p)?Object.entries(p.records).filter(([,r])=>r.win>0).map(([k,r])=>({key:'pwt:multi:'+k,label:'Earlier Multi Battle · '+r.name,team:r.first.team,mega:r.first.mega,pokemon:1,megas:1})):[];}
+export function multiRewards(p){const n=validMulti(p)?Object.values(p.records).filter(r=>r.win>0).length:0;return multiMilestones.filter(t=>n>=t).map(t=>({key:'pwt:multi-milestone:'+t,label:'Multi Battles · '+t+' distinct winning partners',team:[],mega:null,pokemon:2,megas:1}));}
 const targeted=new Set(['normal','any','adjacentFoe','adjacentAlly','adjacentAllyOrSelf']);
 export function multiTargets(battle,side,target){
  if(!targeted.has(target))return null;
