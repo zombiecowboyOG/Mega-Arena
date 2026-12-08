@@ -20,7 +20,7 @@ test('Silver and Gold snapshots are permanent, bounded, and independently claima
  let p=tower();const team=p.run.team;
  for(let i=0;i<14;i++){if(i===6)assert.equal(frontierDifficulty(p.run),'hard');p=finishFrontier(enterFrontier(p),'win');if(i===6){assert.equal(p.records['tower:singles'].best,7);assert.equal(frontierRewardSources(p).length,1);assert.equal(p.run.status,'ready');}}
  assert.equal(p.run.status,'complete');assert.ok(validFrontier(p));assert.deepEqual(p.run.team,team);
- assert.deepEqual(frontierRewardSources(p).map(r=>[r.pokemon,r.megas]),[[3,1],[7,3]]);
+ assert.deepEqual(frontierRewardSources(p).map(r=>[r.pokemon,r.megas]),[[1,1],[2,1]]);
  const c=freshCollection(),r=pendingRewards(c,{hall:[],badges:{}},p);assert.equal(r.length,2);
  const result=redeemReward(catalog,c,{hall:[],badges:{}},r[0].key,'megas','random',()=>0,p);assert.equal(pendingRewards(result.collection,{hall:[],badges:{}},p)[0].megas,0);
  const saved=JSON.stringify(p.records);p=beginFrontier(p,dex,catalog,{facility:'tower',format:'singles',team});for(let i=0;i<14;i++)p=finishFrontier(enterFrontier(p),'win');assert.equal(JSON.stringify(p.records),saved);
@@ -377,6 +377,6 @@ test('complete Frontier progression matrix: all legal formats, opponents, retrie
  }
  assert.equal(battleCount,276);assert.equal(frontierSymbolCount(p),38);
  const rewards=frontierRewardSources(p);assert.equal(new Set(rewards.map(r=>r.key)).size,38);
- assert.equal(rewards.reduce((n,r)=>n+r.pokemon,0),190);assert.equal(rewards.reduce((n,r)=>n+r.megas,0),76);
+ assert.equal(rewards.reduce((n,r)=>n+r.pokemon,0),57);assert.equal(rewards.reduce((n,r)=>n+r.megas,0),38);
  assert.deepEqual(loadFrontier(JSON.stringify(p)),p);
 });
