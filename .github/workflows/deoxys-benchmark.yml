@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/deoxys-benchmark.yml'
       - 'src/deoxys-release.test.js'
+      - 'src/preset-review.js'
       - 'src/abilities.js'
       - 'src/roster.js'
       - 'src/builds.js'
