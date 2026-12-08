@@ -10,7 +10,9 @@ export function validateTeam(Dex,dex,sets){
   if(!base.exists){fail('Unknown Pokémon.');continue;}
   const family=id(base.baseSpecies||base.name);
   if(used.has(family))fail('Duplicate species, including alternate forms.');used.add(family);
-  if(base.num<=0||base.battleOnly||base.isNonstandard&&!['Past','Unobtainable'].includes(base.isNonstandard))fail('Not an eligible starting Pokémon.');
+  // The two Let's Go partner forms are assigned PWT aces. Keep every other nonstandard form restricted.
+  const partnerForm=['pikachustarter','eeveestarter'].includes(base.id);
+  if(base.num<=0||base.battleOnly||base.isNonstandard&&!['Past','Unobtainable'].includes(base.isNonstandard)&&!partnerForm)fail('Not an eligible starting Pokémon.');
   try{checkReleaseSet(Dex,dex,s)}catch(e){fail(e.message)}
   if(s.item&&!item.exists)fail('Unknown held item: '+s.item);
   if(item.exists&&item.isNonstandard&&!['Past','Unobtainable'].includes(item.isNonstandard)&&!isMegaEquivalentItem(item))fail('Unavailable held item.');
