@@ -4,7 +4,7 @@ import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {makeMod} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
 import {pwtEligiblePool,freshPwt,loadPwt,pwtRewardSources} from './pwt.js';
-import {multiTargets,multiChoices,createMultiBattle} from './multi-battle.js';
+import {multiTargets,multiChoices,createMultiBattle,chooseMultiAI} from './multi-battle.js';
 import {royalOpponents,createRoyalScoring,royalResult,freshRoyal,finishRoyal,royalRewards} from './battle-royal.js';
 import {recordDailyWin} from './daily-challenges.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),builds=doublesCatalog(Dex,dex,catalog);
@@ -46,6 +46,11 @@ test('native free-for-all exposes all three opponents as legal individual target
   await streams.omniscient.write(keys.map(k=>'>player '+k+' '+JSON.stringify({name:names[k],team:Teams.pack(teams[k])})).join('\n'));
   assert.ok((await Promise.all(keys.map(req))).every(r=>r.teamPreview));await Promise.all(keys.map(k=>streams[k].write('team 123')));
   const requests=await Promise.all(keys.map(req));assert.ok(requests.every(r=>r.active.length===1&&r.active[0].canMegaEvo));
+  for(const [i,k] of Object.keys(teams).entries())for(const difficulty of ['easy','normal','hard']){
+   const choice=chooseMultiAI(dex,stream.battle,k,requests[i],difficulty,()=>.2);
+   const legal=[...multiChoices(stream.battle,k,requests[i],{mega:true}),...multiChoices(stream.battle,k,requests[i],{mega:false})];
+   assert.ok(legal.some(c=>c.command===choice),k+' '+difficulty+' '+choice);
+  }
   for(const k of keys){const targets=multiTargets(stream.battle,k,'adjacentFoe');assert.equal(targets.length,3,k);assert.equal(new Set(targets.map(t=>t.loc)).size,3,k);assert.ok(targets.every(t=>!t.ally&&t.side!==k));}
   const choices=keys.map((k,i)=>multiChoices(stream.battle,k,requests[i],{mega:true}).find(c=>c.move&&c.target&&!c.target.ally&&c.command.includes(' mega'))||multiChoices(stream.battle,k,requests[i],{mega:true}).find(c=>c.move&&c.command.includes(' mega')));
   assert.ok(choices.every(Boolean));await Promise.all(keys.map((k,i)=>streams[k].write(choices[i].command)));
