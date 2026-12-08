@@ -1,0 +1,933 @@
+// Named Infinite Royale challengers. Mega choices are Arena adaptations, not claims of canonical partners.
+// Portrait credits: pinned Pokémon Showdown trainer index ce010f8d7c2a526368797e381a5be6b12f23a17b.
+export const namedInfiniteRows=Object.freeze([
+ [
+  "butterfreemega",
+  "Daisy Oak",
+  "Kanto Pokémon Researcher",
+  "kanto",
+  "daisy.png",
+  "kyledove"
+ ],
+ [
+  "raticatemega",
+  "Baoba",
+  "Safari Zone Warden",
+  "johto",
+  "baoba.png",
+  "kyledove"
+ ],
+ [
+  "fearowmega",
+  "Sierra",
+  "Team GO Rocket Leader",
+  "kanto",
+  "sierra.png",
+  "kyledove"
+ ],
+ [
+  "arbokmega",
+  "Cliff",
+  "Team GO Rocket Leader",
+  "kanto",
+  "cliff.png",
+  "kyledove"
+ ],
+ [
+  "sandslashmega",
+  "Lian",
+  "Pearl Clan Warden",
+  "hisui",
+  "lian.png",
+  "Brumirage"
+ ],
+ [
+  "nidoqueenmega",
+  "Green",
+  "Kanto Trainer",
+  "kanto",
+  "green.png",
+  "ZacWeavile"
+ ],
+ [
+  "ninetalesmega",
+  "Cogita",
+  "Ancient Retreat Resident",
+  "hisui",
+  "cogita.png",
+  "Brumirage"
+ ],
+ [
+  "parasectmega",
+  "Pesselle",
+  "Medical Corps Captain",
+  "hisui",
+  "pesselle.png",
+  "Brumirage"
+ ],
+ [
+  "dugtriomega",
+  "Lacey",
+  "Blueberry Elite Four",
+  "unova",
+  "lacey.png",
+  "kyledove"
+ ],
+ [
+  "persianmega",
+  "Oleana",
+  "Macro Cosmos Secretary",
+  "galar",
+  "oleana.png",
+  "Brumirage"
+ ],
+ [
+  "golduckmega",
+  "Calaba",
+  "Pearl Clan Warden",
+  "hisui",
+  "calaba.png",
+  "Brumirage"
+ ],
+ [
+  "tentacruelmega",
+  "Shelly",
+  "Team Aqua Admin",
+  "hoenn",
+  "shelly.png",
+  "Gnomowladny"
+ ],
+ [
+  "farfetchdmega",
+  "Beni",
+  "Galaxy Team Cook",
+  "hisui",
+  "beni.png",
+  "kyledove"
+ ],
+ [
+  "dodriomega",
+  "Vince",
+  "SBC Trainer",
+  "kalos",
+  "vince.png",
+  "kyledove"
+ ],
+ [
+  "dewgongmega",
+  "Palina",
+  "Pearl Clan Warden",
+  "hisui",
+  "palina.png",
+  "kyledove"
+ ],
+ [
+  "cloystermega",
+  "Matt",
+  "Team Aqua Admin",
+  "hoenn",
+  "matt.png",
+  "kyledove"
+ ],
+ [
+  "hypnomega",
+  "Fennel",
+  "Dream Researcher",
+  "unova",
+  "fennel.png",
+  "kyledove"
+ ],
+ [
+  "kinglermega",
+  "Mr. Briney",
+  "Sailor",
+  "hoenn",
+  "mrbriney.png",
+  "kyledove"
+ ],
+ [
+  "electrodemega",
+  "Melli",
+  "Diamond Clan Warden",
+  "hisui",
+  "melli.png",
+  "kyledove"
+ ],
+ [
+  "exeggutormega",
+  "Samson Oak",
+  "Pokémon Researcher",
+  "alola",
+  "samsonoak.png",
+  "Beliot419"
+ ],
+ [
+  "marowakmega",
+  "Vessa",
+  "Hisui Resident",
+  "hisui",
+  "vessa.png",
+  "kyledove"
+ ],
+ [
+  "hitmonleemega",
+  "Dendra",
+  "Battle Studies Teacher",
+  "paldea",
+  "dendra.png",
+  "kyledove"
+ ],
+ [
+  "hitmonchanmega",
+  "Mustard",
+  "Master Dojo Master",
+  "galar",
+  "mustard.png",
+  "Brumirage"
+ ],
+ [
+  "seakingmega",
+  "Iscan",
+  "Diamond Clan Warden",
+  "hisui",
+  "iscan.png",
+  "kyledove"
+ ],
+ [
+  "jynxmega",
+  "Irida",
+  "Pearl Clan Leader",
+  "hisui",
+  "irida.png",
+  "Brumirage"
+ ],
+ [
+  "taurosmega",
+  "Kamado",
+  "Galaxy Team Commander",
+  "hisui",
+  "kamado.png",
+  "kyledove"
+ ],
+ [
+  "dittomega",
+  "Todd Snap",
+  "Pokémon Photographer",
+  "kanto",
+  "toddsnap.png",
+  "kyledove"
+ ],
+ [
+  "vaporeonmega",
+  "Bill",
+  "Pokémon Storage Researcher",
+  "kanto",
+  "bill.png",
+  "kyledove"
+ ],
+ [
+  "omastarmega",
+  "Caraliss",
+  "Fossil Researcher",
+  "galar",
+  "caraliss.png",
+  "kyledove"
+ ],
+ [
+  "kabutopsmega",
+  "Raifort",
+  "History Teacher",
+  "paldea",
+  "raifort.png",
+  "kyledove"
+ ],
+ [
+  "zapdosmega",
+  "Spark",
+  "Team Instinct Leader",
+  "kanto",
+  "spark.png",
+  "kyledove"
+ ],
+ [
+  "moltresmega",
+  "Candela",
+  "Team Valor Leader",
+  "kanto",
+  "candela.png",
+  "kyledove"
+ ],
+ [
+  "furretmega",
+  "Elm",
+  "Pokémon Professor",
+  "johto",
+  "elm.png",
+  "kyledove"
+ ],
+ [
+  "noctowlmega",
+  "Sada",
+  "Pokémon Professor",
+  "paldea",
+  "sada.png",
+  "kyledove"
+ ],
+ [
+  "ledianmega",
+  "Rei",
+  "Survey Corps Member",
+  "hisui",
+  "rei.png",
+  "Brumirage"
+ ],
+ [
+  "lanturnmega",
+  "Blanche",
+  "Team Mystic Leader",
+  "kanto",
+  "blanche.png",
+  "kyledove"
+ ],
+ [
+  "bellossommega",
+  "Lisia",
+  "Contest Idol",
+  "hoenn",
+  "lisia.png",
+  "Brumirage"
+ ],
+ [
+  "azumarillmega",
+  "Evelyn",
+  "Battle Maison Chatelaine",
+  "kalos",
+  "evelyn.png",
+  "Gnomowladny"
+ ],
+ [
+  "sudowoodomega",
+  "Colza",
+  "Agriculture Corps Captain",
+  "hisui",
+  "colza.png",
+  "kyledove"
+ ],
+ [
+  "politoedmega",
+  "Hayley",
+  "Pokémon Ranch Owner",
+  "sinnoh",
+  "hayley.png",
+  "kyledove"
+ ],
+ [
+  "jumpluffmega",
+  "Anthe",
+  "Clothier",
+  "hisui",
+  "anthe.png",
+  "kyledove"
+ ],
+ [
+  "sunfloramega",
+  "Miriam",
+  "Academy Nurse",
+  "paldea",
+  "miriam.png",
+  "kyledove"
+ ],
+ [
+  "quagsiremega",
+  "Dana",
+  "Battle Maison Chatelaine",
+  "kalos",
+  "dana.png",
+  "kyledove"
+ ],
+ [
+  "slowkingmega",
+  "Faba",
+  "Aether Branch Chief",
+  "alola",
+  "faba.png",
+  "Beliot419"
+ ],
+ [
+  "unownmega",
+  "Cyllene",
+  "Survey Corps Captain",
+  "hisui",
+  "cyllene.png",
+  "kyledove"
+ ],
+ [
+  "wobbuffetmega",
+  "Ball Guy",
+  "Poké Ball Mascot",
+  "galar",
+  "ballguy.png",
+  "Brumirage"
+ ],
+ [
+  "forretressmega",
+  "Amarys",
+  "Blueberry Elite Four",
+  "unova",
+  "amarys.png",
+  "kyledove"
+ ],
+ [
+  "granbullmega",
+  "Shielbert",
+  "Royal Descendant",
+  "galar",
+  "shielbert.png",
+  "Brumirage"
+ ],
+ [
+  "qwilfishmega",
+  "Clover",
+  "Miss Fortune Sister",
+  "hisui",
+  "clover.png",
+  "kyledove"
+ ],
+ [
+  "shucklemega",
+  "Kurt",
+  "Poké Ball Craftsman",
+  "johto",
+  "kurt.png",
+  "kyledove"
+ ],
+ [
+  "magcargomega",
+  "Crispin",
+  "Blueberry Elite Four",
+  "unova",
+  "crispin.png",
+  "kyledove"
+ ],
+ [
+  "corsolamega",
+  "Perrin",
+  "Pokémon Photographer",
+  "sinnoh",
+  "perrin.png",
+  "kyledove"
+ ],
+ [
+  "octillerymega",
+  "Saguaro",
+  "Home Economics Teacher",
+  "paldea",
+  "saguaro.png",
+  "kyledove"
+ ],
+ [
+  "delibirdmega",
+  "Peonia",
+  "Crown Tundra Explorer",
+  "galar",
+  "peonia.png",
+  "Grapo"
+ ],
+ [
+  "mantinemega",
+  "Dulse",
+  "Ultra Recon Squad",
+  "alola",
+  "dulse.png",
+  "ZacWeavile"
+ ],
+ [
+  "donphanmega",
+  "Gaeric",
+  "Pearl Clan Warden",
+  "hisui",
+  "gaeric.png",
+  "kyledove"
+ ],
+ [
+  "hitmontopmega",
+  "Zisu",
+  "Security Corps Captain",
+  "hisui",
+  "zisu.png",
+  "Brumirage"
+ ],
+ [
+  "raikoumega",
+  "Arlo",
+  "Team GO Rocket Leader",
+  "kanto",
+  "arlo.png",
+  "kyledove"
+ ],
+ [
+  "enteimega",
+  "Anvin",
+  "Craftworks Shopkeeper",
+  "hisui",
+  "anvin.png",
+  "kyledove"
+ ],
+ [
+  "celebimega",
+  "Volo",
+  "Ginkgo Guild Merchant",
+  "hisui",
+  "volo.png",
+  "Brumirage"
+ ],
+ [
+  "mightyenamega",
+  "Tabitha",
+  "Team Magma Admin",
+  "hoenn",
+  "tabitha.png",
+  "kyledove"
+ ],
+ [
+  "linoonemega",
+  "Birch",
+  "Pokémon Professor",
+  "hoenn",
+  "birch.png",
+  "kyledove"
+ ],
+ [
+  "beautiflymega",
+  "Johanna",
+  "Contest Coordinator",
+  "sinnoh",
+  "johanna.png",
+  "kyledove"
+ ],
+ [
+  "dustoxmega",
+  "Plumeria",
+  "Team Skull Admin",
+  "alola",
+  "plumeria.png",
+  "Beliot419"
+ ],
+ [
+  "shiftrymega",
+  "Sabi",
+  "Diamond Clan Warden",
+  "hisui",
+  "sabi.png",
+  "Brumirage"
+ ],
+ [
+  "swellowmega",
+  "Roy",
+  "Rising Volt Tackler",
+  "paldea",
+  "roy.png",
+  "Horo"
+ ],
+ [
+  "pelippermega",
+  "Ginter",
+  "Ginkgo Guild Merchant",
+  "hisui",
+  "ginter.png",
+  "kyledove"
+ ],
+ [
+  "masquerainmega",
+  "Liko",
+  "Rising Volt Tackler",
+  "paldea",
+  "liko.png",
+  "Horo"
+ ],
+ [
+  "breloommega",
+  "Nita",
+  "Battle Maison Chatelaine",
+  "kalos",
+  "nita.png",
+  "Gnomowladny"
+ ],
+ [
+  "shedinjamega",
+  "Charm",
+  "Miss Fortune Sister",
+  "hisui",
+  "charm.png",
+  "ZacWeavile"
+ ],
+ [
+  "exploudmega",
+  "Ryuki",
+  "Dragon Trainer",
+  "alola",
+  "ryuki.png",
+  "Beliot419"
+ ],
+ [
+  "delcattymega",
+  "Wicke",
+  "Aether Branch Assistant",
+  "alola",
+  "wicke.png",
+  "Beliot419"
+ ],
+ [
+  "pluslemega",
+  "Tuli",
+  "Pokémon GO Trainer",
+  "kanto",
+  "tuli.png",
+  "kyledove"
+ ],
+ [
+  "minunmega",
+  "Rhi",
+  "GO Ultra Recon Squad",
+  "alola",
+  "rhi.png",
+  "kyledove"
+ ],
+ [
+  "volbeatmega",
+  "Curtis",
+  "Celebrity",
+  "unova",
+  "curtis.png",
+  "kyledove"
+ ],
+ [
+  "illumisemega",
+  "Yancy",
+  "Celebrity",
+  "unova",
+  "yancy.png",
+  "kyledove"
+ ],
+ [
+  "swalotmega",
+  "Mable",
+  "Team Flare Scientist",
+  "kalos",
+  "mable.png",
+  "Horo"
+ ],
+ [
+  "wailordmega",
+  "Mohn",
+  "Poké Pelago Caretaker",
+  "alola",
+  "mohn.png",
+  "kyledove"
+ ],
+ [
+  "grumpigmega",
+  "Burnet",
+  "Pokémon Professor",
+  "alola",
+  "burnet.png",
+  "Beliot419"
+ ],
+ [
+  "spindamega",
+  "Choy",
+  "General Store Shopkeeper",
+  "hisui",
+  "choy.png",
+  "kyledove"
+ ],
+ [
+  "flygonmega",
+  "Aarune",
+  "Secret Base Expert",
+  "hoenn",
+  "aarune.png",
+  "kyledove"
+ ],
+ [
+  "zangoosemega",
+  "Coin",
+  "Miss Fortune Sister",
+  "hisui",
+  "coin.png",
+  "ZacWeavile"
+ ],
+ [
+  "whiscashmega",
+  "Dagero",
+  "Photography Studio Owner",
+  "hisui",
+  "dagero.png",
+  "kyledove"
+ ],
+ [
+  "cradilymega",
+  "Briar",
+  "Academy Teacher",
+  "unova",
+  "briar.png",
+  "kyledove"
+ ],
+ [
+  "armaldomega",
+  "Rowan",
+  "Pokémon Professor",
+  "sinnoh",
+  "rowan.png",
+  "kyledove"
+ ],
+ [
+  "castformmega",
+  "Lanette",
+  "Pokémon Storage Developer",
+  "hoenn",
+  "lanette.png",
+  "kyledove"
+ ],
+ [
+  "kecleonmega",
+  "Celio",
+  "Pokémon Storage Developer",
+  "kanto",
+  "celio.png",
+  "kyledove"
+ ],
+ [
+  "tropiusmega",
+  "Mai",
+  "Diamond Clan Warden",
+  "hisui",
+  "mai.png",
+  "Brumirage"
+ ],
+ [
+  "walreinmega",
+  "Phyco",
+  "Ultra Recon Squad Captain",
+  "alola",
+  "phyco.png",
+  "ZacWeavile"
+ ],
+ [
+  "huntailmega",
+  "Xerosic",
+  "Team Flare Scientist",
+  "kalos",
+  "xerosic.png",
+  "Gnomowladny"
+ ],
+ [
+  "gorebyssmega",
+  "Soliera",
+  "Ultra Recon Squad",
+  "alola",
+  "soliera.png",
+  "ZacWeavile"
+ ],
+ [
+  "relicanthmega",
+  "Cedric Juniper",
+  "Pokémon Professor",
+  "unova",
+  "cedricjuniper.png",
+  "kyledove"
+ ],
+ [
+  "luvdiscmega",
+  "Grace",
+  "Rhyhorn Racer",
+  "kalos",
+  "grace.png",
+  "kyledove"
+ ],
+ [
+  "regicemega",
+  "Peony",
+  "Crown Tundra Expedition Leader",
+  "galar",
+  "peony.png",
+  "Brumirage"
+ ],
+ [
+  "registeelmega",
+  "Mr. Stone",
+  "Devon Corporation President",
+  "hoenn",
+  "mrstone.png",
+  "kyledove"
+ ],
+ [
+  "jirachimega",
+  "Bellis",
+  "Pokémon Professor",
+  "pasio",
+  "bellis.png",
+  "kyledove"
+ ],
+ [
+  "deoxysmega",
+  "Turo",
+  "Pokémon Professor",
+  "paldea",
+  "turo.png",
+  "kyledove"
+ ],
+ [
+  "deoxysattackmega",
+  "Heath",
+  "Area Zero Explorer",
+  "paldea",
+  "heath.png",
+  "kyledove"
+ ],
+ [
+  "deoxysdefensemega",
+  "Hyde",
+  "Master Dojo Researcher",
+  "galar",
+  "hyde.png",
+  "kyledove"
+ ],
+ [
+  "deoxysspeedmega",
+  "Jacq",
+  "Biology Teacher",
+  "paldea",
+  "jacq.png",
+  "kyledove"
+ ],
+ [
+  "beedrillmega",
+  "Bryony",
+  "Team Flare Scientist",
+  "kalos",
+  "bryony.png",
+  "Gnomowladny"
+ ],
+ [
+  "pinsirmega",
+  "Scott",
+  "Battle Frontier Owner",
+  "hoenn",
+  "scott.png",
+  "kyledove"
+ ],
+ [
+  "ampharosmega",
+  "Sonia",
+  "Pokémon Professor",
+  "galar",
+  "sonia.png",
+  "Brumirage"
+ ],
+ [
+  "tyranitarmega",
+  "Alain",
+  "Mega Evolution Trainer",
+  "kalos",
+  "alain.png",
+  "ZacWeavile"
+ ],
+ [
+  "mawilemega",
+  "Akari",
+  "Survey Corps Member",
+  "hisui",
+  "akari.png",
+  "Brumirage"
+ ],
+ [
+  "chimechomega",
+  "Adaman",
+  "Diamond Clan Leader",
+  "hisui",
+  "adaman.png",
+  "Brumirage"
+ ],
+ [
+  "absolmegaz",
+  "Courtney",
+  "Team Magma Admin",
+  "hoenn",
+  "courtney.png",
+  "ZacWeavile"
+ ],
+ [
+  "latiasmega",
+  "Brigette",
+  "Pokémon Storage Developer",
+  "hoenn",
+  "brigette.png",
+  "kyledove"
+ ],
+ [
+  "latiosmega",
+  "Zinnia",
+  "Draconid Lorekeeper",
+  "hoenn",
+  "zinnia.png",
+  "Gnomowladny"
+ ],
+ [
+  "lopunnymega",
+  "Gloria",
+  "Galar Trainer",
+  "galar",
+  "gloria.png",
+  "Brumirage"
+ ],
+ [
+  "garchompmegaz",
+  "Drayton",
+  "Blueberry Elite Four",
+  "unova",
+  "drayton.png",
+  "kyledove"
+ ],
+ [
+  "heatranmega",
+  "Ansha",
+  "Lumiose Trainer",
+  "kalos",
+  "ansha.png",
+  "kyledove"
+ ],
+ [
+  "golurkmega",
+  "Gurkinn",
+  "Mega Evolution Guru",
+  "kalos",
+  "gurkinn.png",
+  "kyledove"
+ ],
+ [
+  "floettemega",
+  "AZ",
+  "Hotel Z Owner",
+  "kalos",
+  "az.png",
+  "Gnomowladny"
+ ],
+ [
+  "dianciemega",
+  "Morgan",
+  "Battle Maison Chatelaine",
+  "kalos",
+  "morgan.png",
+  "ZacWeavile"
+ ],
+ [
+  "scovillainmega",
+  "Sordward",
+  "Royal Descendant",
+  "galar",
+  "sordward.png",
+  "Brumirage"
+ ]
+]);
+export const namedInfiniteTrainers=Object.freeze(Object.fromEntries(namedInfiniteRows.map(([mega,name,role,region,file,artist])=>[mega,Object.freeze({name,role,region,portrait:{file,artist}})])));
