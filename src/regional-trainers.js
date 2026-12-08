@@ -337,8 +337,9 @@ const groups=[
     "roxie",
     "Roxie",
     "Gym Leader",
-    "Scolipede",
-    "Weezing|Garbodor|Amoonguss|Drapion|Toxicroak|Scolipede"
+    "Weezing",
+    "Scolipede|Garbodor|Amoonguss|Drapion|Toxicroak|Weezing",
+    "weezingmega"
    ],
    [
     "burgh",
