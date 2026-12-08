@@ -18,18 +18,18 @@ const tiers=Object.freeze({
  'feat-last-hp':'rare','feat-two-for-one':'rare','feat-hat-trick':'uncommon','feat-mega-vs-mega':'rare'
 });
 const feats=new Map(battleFeats.map(f=>[f.id,f]));
-export function achievementReward(id){
+export function legacyAchievementReward(id){
  const milestone=/^specialized-all-(monotype|generation)-(singles|doubles)-(pokeball|greatball|ultraball|masterball)$/.exec(id);
  if(milestone){const n=specializedTiers.indexOf(milestone[3])+(milestone[1]==='monotype'?2:1);return {tier:'Collective milestone',pokemon:n,megas:n,team:[],mega:null};}
  const feat=feats.get(id),tier=tiers[id]||(feat?'common':null);
  if(!tier)return null;
  return {tier,...achievementTiers[tier],team:[...(feat?.pokemon||[])],mega:null};
 }
-export function achievementRewardSources(rows=[]){
+export function legacyAchievementRewardSources(rows=[]){
  const out=[],seen=new Set();
  for(const row of rows||[]){
   if(!row.earned||seen.has(row.id))continue;
-  const reward=achievementReward(row.id);if(!reward)continue;
+  const reward=legacyAchievementReward(row.id);if(!reward)continue;
   seen.add(row.id);out.push({key:'achievement:'+row.id,label:'Achievement · '+row.name,...reward});
  }
  return out;
@@ -41,3 +41,8 @@ export function achievementRewardLabel(reward){
  if(reward.megas)parts.push(reward.megas+' Mega unlock'+(reward.megas===1?'':'s'));
  return parts.join(' + ');
 }
+
+// Standalone achievements are records only. Collective league milestones
+// retain the mode reward they display, rather than paying an extra bonus.
+export function achievementReward(id){return id.startsWith('specialized-all-')?legacyAchievementReward(id):null;}
+export function achievementRewardSources(rows=[]){return legacyAchievementRewardSources(rows.filter(r=>r.id.startsWith('specialized-all-')));}
