@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {Dex} from '@pkmn/sim';import {makeMod} from './roster.js';import {buildCatalog,randomTeam} from './builds.js';import {draftOptions,draftMegas,finishDraft} from './team-modes.js';import {freshCollection,STARTER_POKEMON,STARTER_MEGAS,loadCollection,ownedCatalog,requireOwnedTeam,clearReward,cumulativeClearReward,pendingRewards,redeemReward,rewardChoices,validCollection} from './collection.js';
+import {Dex} from '@pkmn/sim';import {makeMod} from './roster.js';import {buildCatalog,randomTeam} from './builds.js';import {draftOptions,draftMegas,finishDraft} from './team-modes.js';import {freshCollection,grandfatherRewards,STARTER_POKEMON,STARTER_MEGAS,loadCollection,ownedCatalog,requireOwnedTeam,clearReward,cumulativeClearReward,pendingRewards,redeemReward,rewardChoices,validCollection} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 test('36 starters and six distinct Mega forms exist, cover all 18 types and form legal practice drafts',()=>{
  const c=freshCollection(),owned=ownedCatalog(c,catalog);assert.equal(STARTER_POKEMON.length,36);assert.equal(STARTER_MEGAS.length,6);
@@ -35,9 +35,9 @@ test('legacy clears count only once, incomplete runs grant no rewards, and locke
  assert.throws(()=>requireOwnedTeam(dex,catalog,unlock,[catalog.find(p=>p.id==='charizardmegay').set]),/locked/);
 });
 
-test('achievement reward claims support specific Pokémon, random weighted unlocks and no double claims',()=>{
+test('grandfathered achievement claims preserve earlier entitlement, but no new achievement credits',()=>{
  const rows=[{id:'feat-eternal-feud',name:'Eternal Feud',earned:true},{id:'feat-mega-vs-mega',name:'Mega Showdown',earned:true},{id:'feat-horn-to-horn',name:'Horn to Horn',earned:false},{id:'clears-1',name:'League Champion',earned:true}];
- const p={hall:[],badges:{}},c=freshCollection(),sources=pendingRewards(c,p,null,rows);
+ const p={hall:[],badges:{}},fresh=freshCollection();assert.equal(pendingRewards(fresh,p,null,rows).length,0);const c=grandfatherRewards(fresh,rows),sources=pendingRewards(c,p,null,rows);assert.deepEqual(grandfatherRewards(c,[...rows,{id:'feat-horn-to-horn',name:'Horn to Horn',earned:true}]),c);
  assert.equal(sources.length,2);
  const source=sources.find(r=>r.key==='achievement:feat-eternal-feud');
  assert.deepEqual(rewardChoices(catalog,c,source,'pokemon').drafted.map(p=>p.id).sort(),['seviper','zangoose']);
