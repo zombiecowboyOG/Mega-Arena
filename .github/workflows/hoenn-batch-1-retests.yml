@@ -1,0 +1,90 @@
+name: Hoenn batch 1 matched retests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hoenn-batch-1-retests.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: linoone, format: doubles, variant: control}
+          - {focus: linoone, format: doubles, variant: recoil-free}
+          - {focus: linoone, format: doubles, variant: coverage}
+          - {focus: linoone, format: doubles, variant: recoil-free-lead}
+          - {focus: beautifly, format: singles, variant: control}
+          - {focus: beautifly, format: singles, variant: revised-stats}
+          - {focus: beautifly, format: singles, variant: revised-bulky}
+          - {focus: beautifly, format: singles, variant: revised-coverage}
+          - {focus: beautifly, format: singles, variant: revised-fast-bulk}
+          - {focus: beautifly, format: doubles, variant: control}
+          - {focus: beautifly, format: doubles, variant: revised-stats}
+          - {focus: beautifly, format: doubles, variant: revised-bulky}
+          - {focus: beautifly, format: doubles, variant: revised-setup}
+          - {focus: beautifly, format: doubles, variant: revised-redirection}
+          - {focus: shiftry, format: doubles, variant: control}
+          - {focus: shiftry, format: doubles, variant: physical}
+          - {focus: shiftry, format: doubles, variant: special}
+          - {focus: shiftry, format: doubles, variant: mixed-bulk}
+          - {focus: masquerain, format: doubles, variant: control}
+          - {focus: masquerain, format: doubles, variant: tailwind}
+          - {focus: masquerain, format: doubles, variant: struggle-bug}
+          - {focus: masquerain, format: doubles, variant: bulky-support}
+          - {focus: masquerain, format: doubles, variant: setup-redirection}
+    runs-on: ubuntu-latest
+    env:
+      HOENN1_RETEST_FOCUS: ${{ matrix.focus }}
+      HOENN1_RETEST_FORMAT: ${{ matrix.format }}
+      HOENN1_RETEST_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/hoenn-batch-1-retests.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoenn1-retest-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hoenn1-retest-*
+          merge-multiple: true
+          path: reports/hoenn-batch-1-retests
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[["linoone","doubles","control"],["linoone","doubles","recoil-free"],["linoone","doubles","coverage"],["linoone","doubles","recoil-free-lead"],["beautifly","singles","control"],["beautifly","singles","revised-stats"],["beautifly","singles","revised-bulky"],["beautifly","singles","revised-coverage"],["beautifly","singles","revised-fast-bulk"],["beautifly","doubles","control"],["beautifly","doubles","revised-stats"],["beautifly","doubles","revised-bulky"],["beautifly","doubles","revised-setup"],["beautifly","doubles","revised-redirection"],["shiftry","doubles","control"],["shiftry","doubles","physical"],["shiftry","doubles","special"],["shiftry","doubles","mixed-bulk"],["masquerain","doubles","control"],["masquerain","doubles","tailwind"],["masquerain","doubles","struggle-bug"],["masquerain","doubles","bulky-support"],["masquerain","doubles","setup-redirection"]],summary=[],missing=[];
+          for(const [name,format,variant] of variants){
+           const file='reports/hoenn-batch-1-retests/'+name+'-'+format+'-'+variant+'.json';
+           if(!existsSync(file)){missing.push({name,format,variant});continue;}
+           const r=JSON.parse(readFileSync(file,'utf8'));
+           const {rows,focusTeamSets,opponentTeamSets,...rest}=r;
+           summary.push(rest);
+          }
+          writeFileSync('reports/hoenn-batch-1-retests/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/hoenn-batch-1-retests
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Hoenn batch 1 matched retests'
+            git push origin main
+          fi
