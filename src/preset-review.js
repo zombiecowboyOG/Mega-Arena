@@ -745,16 +745,9 @@ export const johtoBatchPresets={
    "Belly Drum"
   ],
   "doubles": [
-   [
-    "Double-Edge",
-    "Return",
-    "Headbutt"
-   ],
+   "Return",
    "Shadow Claw",
-   [
-    "Extreme Speed",
-    "Quick Attack"
-   ],
+   "Extreme Speed",
    "Protect"
   ]
  },
