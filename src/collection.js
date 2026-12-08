@@ -42,6 +42,7 @@ import {pwtRewardSources} from './pwt.js';
 import {frontierRewardSources} from './frontier.js';
 import {legacyAchievementRewardSources} from './achievement-rewards.js';
 import {legacyMultiRewards,multiMilestones} from './multi-battle.js';
+import {isLegendaryExclusive,legendaryRewardSources} from './legendary-battles.js';
 import {infiniteStatus} from './infinite-royale.js';
 import {regions} from './nuzlocke.js';
 import {facilities,frontierFormatsFor} from './frontier.js';
@@ -88,7 +89,7 @@ export function rewardSources(progress,frontier=null,achievementRows=[],royale=n
  return [...out.reverse(),...collective,...frontierRewardSources(frontier),...royaleRewardSources(royale),...pwtRewardSources(pwt)];
 }
 export function pendingRewards(collection,progress,frontier=null,achievementRows=[],royale=null,pwt=null,catalog=null){
- const sources=[...rewardSources(progress,frontier,achievementRows,royale,pwt),...(collection.retiredRewards||[])],overflow=new Map();
+ const sources=[...rewardSources(progress,frontier,achievementRows,royale,pwt),...(collection.retiredRewards||[]),...legendaryRewardSources(pwt?.legendary,catalog)],overflow=new Map();
  const rows=sources.map(r=>{
   const used=collection.claimed[r.key]||{},extra=overflow.get(r.group)||{pokemon:0,megas:0},next={...r};
   for(const kind of ['pokemon','megas']){
@@ -101,7 +102,7 @@ export function pendingRewards(collection,progress,frontier=null,achievementRows
  // Older repeat-clear claims can exceed that run's new tier entitlement.
  // Offset them against other unclaimed tiers in the same progression track.
  for(const r of rows)if(r.group){const extra=overflow.get(r.group);for(const kind of ['pokemon','megas']){const n=Math.min(extra[kind],r[kind]);r[kind]-=n;extra[kind]-=n;}}
- const pending=rows.filter(r=>r.pokemon||r.megas);
+ const pending=rows.filter(r=>r.pokemon||r.megas).map(r=>{if(!r.exclusive||!catalog)return r;const next={...r};for(const kind of ['pokemon','megas'])next[kind]=Math.min(r[kind],catalog.filter(p=>p.mega===(kind==='megas')&&r.exclusive.includes(p.id)&&!ownedBuild(collection,p)).length);return next;}).filter(r=>r.pokemon||r.megas);
  if(catalog&&royale&&[royale.singles,royale.doubles].some(r=>r?.cleared===26)){
   const status=infiniteStatus(royale),key='royale:infinite:collection',claimed=collection.claimed[key]||{},reward=infiniteBudget(catalog);
   // Credits are distributed across unique first wins. Once all other reward
@@ -113,8 +114,8 @@ export function pendingRewards(collection,progress,frontier=null,achievementRows
   const next={key,label:'Infinite Royale · Collection completion',team:[],mega:null,pokemon:0,megas:0};
   for(const kind of ['pokemon','megas']){
    const total=Math.max(royale.infiniteCredits?.[kind]||0,status.total?Math.floor(reward[kind]*status.cleared/status.total):reward[kind]);
-   const remaining=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p)).length;
-   const banked=pending.reduce((n,r)=>n+r[kind],0);
+   const remaining=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p)&&!isLegendaryExclusive(p)).length;
+   const banked=pending.filter(r=>!r.exclusive).reduce((n,r)=>n+r[kind],0);
    next[kind]=Math.min(remaining,Math.max(0,total-(claimed[kind]||0)));
    if(status.complete&&allOther)next[kind]=Math.max(next[kind],Math.max(0,remaining-banked));
   }
@@ -130,12 +131,12 @@ export function otherRewardBudget(){
 }
 export function infiniteBudget(catalog){
  const other=otherRewardBudget(),starter=freshCollection();
- return Object.fromEntries(['pokemon','megas'].map(kind=>[kind,Math.max(0,catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(starter,p)).length-other[kind])]));
+ return Object.fromEntries(['pokemon','megas'].map(kind=>[kind,Math.max(0,catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(starter,p)&&!isLegendaryExclusive(p)).length-other[kind])]));
 }
 export function rewardChoices(catalog,collection,reward,kind){
  if(!['pokemon','megas'].includes(kind))throw Error('Invalid reward type.');
- const pool=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p)&&(!p.mega||collection.pokemon.includes(id(p.set.species))));
- return {random:pool,drafted:pool.filter(p=>kind==='megas'?p.id===reward.mega:reward.team.includes(p.id))};
+ const pool=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p)&&(reward.exclusive?reward.exclusive.includes(p.id):!isLegendaryExclusive(p))&&(!p.mega||collection.pokemon.includes(id(p.set.species))));
+ return {random:pool,drafted:pool.filter(p=>reward.exclusive?reward.exclusive.includes(p.id):kind==='megas'?p.id===reward.mega:reward.team.includes(p.id))};
 }
 export function redeemReward(catalog,collection,progress,source,kind,choice='random',rng=Math.random,frontier=null,achievementRows=[],royale=null,pwt=null){
  const reward=pendingRewards(collection,progress,frontier,achievementRows,royale,pwt,catalog).find(r=>r.key===source);
