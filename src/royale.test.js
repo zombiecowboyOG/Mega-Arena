@@ -33,6 +33,7 @@ test('every opponent has a legal team for both formats and only the reserved rel
   let p=freshRoyale();
   for(let i=0;i<52;i++){
    const e=royaleEncounter(p,format),team=royaleOpponentTeam(Dex,dex,builds,e);
+   assert.equal(e.difficulty,'hard',e.trainer.name+' '+format);
    assert.equal(team.length,e.size,e.trainer.name);
    assert.deepEqual(validateTeam(Dex,dex,team),[],e.trainer.name+' '+format);
    assert.equal(id(team.at(-1).species),id(e.trainer.ace));
