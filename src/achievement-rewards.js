@@ -1,6 +1,7 @@
 // Rewards are derived from the already-earned achievement records. The
 // collection's existing per-source claim ledger is the sole consumption store.
 import {battleFeats} from './battle-feats.js';
+import {specializedTiers} from './specialized-leagues.js';
 export const achievementTiers=Object.freeze({
  common:Object.freeze({pokemon:1,megas:0}),uncommon:Object.freeze({pokemon:2,megas:0}),
  rare:Object.freeze({pokemon:0,megas:1}),exceptional:Object.freeze({pokemon:2,megas:1})
@@ -18,6 +19,8 @@ const tiers=Object.freeze({
 });
 const feats=new Map(battleFeats.map(f=>[f.id,f]));
 export function achievementReward(id){
+ const milestone=/^specialized-all-(monotype|generation)-(singles|doubles)-(pokeball|greatball|ultraball|masterball)$/.exec(id);
+ if(milestone){const n=specializedTiers.indexOf(milestone[3])+(milestone[1]==='monotype'?2:1);return {tier:'Collective milestone',pokemon:n,megas:n,team:[],mega:null};}
  const feat=feats.get(id),tier=tiers[id]||(feat?'common':null);
  if(!tier)return null;
  return {tier,...achievementTiers[tier],team:[...(feat?.pokemon||[])],mega:null};
