@@ -1,0 +1,89 @@
+name: Luvdisc five ability reworks - matched League V2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/luvdisc-rework.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: luvdisc, format: singles, variant: control}
+          - {focus: luvdisc, format: singles, variant: drain}
+          - {focus: luvdisc, format: singles, variant: bulk-drain}
+          - {focus: luvdisc, format: singles, variant: triage}
+          - {focus: luvdisc, format: singles, variant: bulk-triage}
+          - {focus: luvdisc, format: singles, variant: friendguard}
+          - {focus: luvdisc, format: singles, variant: bulk-friendguard}
+          - {focus: luvdisc, format: singles, variant: hospitality}
+          - {focus: luvdisc, format: singles, variant: bulk-hospitality}
+          - {focus: luvdisc, format: singles, variant: redirect}
+          - {focus: luvdisc, format: singles, variant: bulk-redirect}
+          - {focus: luvdisc, format: doubles, variant: control}
+          - {focus: luvdisc, format: doubles, variant: drain}
+          - {focus: luvdisc, format: doubles, variant: bulk-drain}
+          - {focus: luvdisc, format: doubles, variant: triage}
+          - {focus: luvdisc, format: doubles, variant: bulk-triage}
+          - {focus: luvdisc, format: doubles, variant: friendguard}
+          - {focus: luvdisc, format: doubles, variant: bulk-friendguard}
+          - {focus: luvdisc, format: doubles, variant: hospitality}
+          - {focus: luvdisc, format: doubles, variant: bulk-hospitality}
+          - {focus: luvdisc, format: doubles, variant: redirect}
+          - {focus: luvdisc, format: doubles, variant: bulk-redirect}
+    runs-on: ubuntu-latest
+    env:
+      LUVDISC_REWORK_FOCUS: ${{ matrix.focus }}
+      LUVDISC_REWORK_FORMAT: ${{ matrix.format }}
+      LUVDISC_REWORK_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/luvdisc-rework.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luvdisc-rework-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: luvdisc-rework-*
+          merge-multiple: true
+          path: reports/luvdisc-rework
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"luvdisc","format":"singles","variant":"control"},{"focus":"luvdisc","format":"singles","variant":"drain"},{"focus":"luvdisc","format":"singles","variant":"bulk-drain"},{"focus":"luvdisc","format":"singles","variant":"triage"},{"focus":"luvdisc","format":"singles","variant":"bulk-triage"},{"focus":"luvdisc","format":"singles","variant":"friendguard"},{"focus":"luvdisc","format":"singles","variant":"bulk-friendguard"},{"focus":"luvdisc","format":"singles","variant":"hospitality"},{"focus":"luvdisc","format":"singles","variant":"bulk-hospitality"},{"focus":"luvdisc","format":"singles","variant":"redirect"},{"focus":"luvdisc","format":"singles","variant":"bulk-redirect"},{"focus":"luvdisc","format":"doubles","variant":"control"},{"focus":"luvdisc","format":"doubles","variant":"drain"},{"focus":"luvdisc","format":"doubles","variant":"bulk-drain"},{"focus":"luvdisc","format":"doubles","variant":"triage"},{"focus":"luvdisc","format":"doubles","variant":"bulk-triage"},{"focus":"luvdisc","format":"doubles","variant":"friendguard"},{"focus":"luvdisc","format":"doubles","variant":"bulk-friendguard"},{"focus":"luvdisc","format":"doubles","variant":"hospitality"},{"focus":"luvdisc","format":"doubles","variant":"bulk-hospitality"},{"focus":"luvdisc","format":"doubles","variant":"redirect"},{"focus":"luvdisc","format":"doubles","variant":"bulk-redirect"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/luvdisc-rework/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/luvdisc-rework/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/luvdisc-rework
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Luvdisc matched ability rework reports'
+            git push origin main
+          fi

@@ -1,0 +1,20 @@
+{
+  "control": "Original 43/30/85/70/95/107, Soulmate",
+  "bulk": [
+    43,
+    30,
+    110,
+    50,
+    120,
+    77
+  ],
+  "abilities": {
+    "drain": "25% of individually dealt opponent damage",
+    "triage": "Native Triage; doubles Draining Kiss/Charm/Heal Pulse/Protect",
+    "friendguard": "Native Friend Guard",
+    "hospitality": "Native Hospitality",
+    "redirect": "Always-active Rage Powder; enemy single-target moves directed at ally; powder immunity, valid targets and native redirection bypass apply"
+  },
+  "games": 2200,
+  "matchedBaseline": "9ed784b6a4bd0f1a6981a7541b4d06678df5cd2b"
+}
