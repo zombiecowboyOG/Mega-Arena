@@ -9,7 +9,7 @@ import {royalOpponents,createRoyalScoring,royalResult,freshRoyal,finishRoyal,roy
 import {recordDailyWin} from './daily-challenges.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),builds=doublesCatalog(Dex,dex,catalog);
 test('Battle Royal opponents are distinct and first wins reward each difficulty once',()=>{
- const pool=pwtEligiblePool(null,null,null),opponents=royalOpponents(pool,()=>0);
+ const pool=pwtEligiblePool(null,null,{singles:{cleared:7},doubles:{cleared:0}}),opponents=royalOpponents(pool,()=>0);
  assert.equal(new Set(opponents.map(t=>t.name)).size,3);
  const team=['jolteonmega','blastoise','nidoking'].map(k=>builds.find(p=>p.id===k).set);
  let p=freshRoyal();p=finishRoyal(p,'normal','loss',team,'jolteonmega');assert.deepEqual(royalRewards(p),[]);
