@@ -4,7 +4,9 @@ import {id,occupiesMegaSlot} from './roster.js';
 import {makeTrainerTeam} from './trainers.js';
 import {requireValidTeam} from './validation.js';
 import {alivePokemon,leadChoice,megaSuffix,moveChoice} from './doubles.js';
-import {scoreMove} from './arena-ai.js';
+import {ArenaAI,scoreAction,estimateAttack,predictedForm,chooseLeads} from './arena-ai.js';
+import {movesFirst,guardMove,spreadMove,trickRoomEdge} from './tactics.js';
+import {usefulSwitch} from './ai-combat.js';
 import {parseCondition,speciesOf} from './protocol.js';
 import {createRoyalScoring,royalResult} from './battle-royal.js';
 const keys=['p1','p2','p3','p4'];
@@ -66,29 +68,68 @@ export function multiChoices(battle,side,request,{mega=false}={}){
  if(!active.trapped)out.push(...switches);
  return out;
 }
-export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.random){
- const choices=multiChoices(battle,side,r,{mega:true});
+export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.random,observer=null){
+ const ai=observer||new ArenaAI({},dex,{battle},{difficulty,rng});
+ const party=r.side?.pokemon||[],own=battle?.sides?.find(s=>s.id===side),self=own?.active?.[0];
+ const opponents=(battle?.sides||[]).filter(s=>s&&s!==own&&(battle.gameType==='freeforall'||!self||!s.active.some(p=>p&&self.isAlly(p))));
+ const preview=opponents.flatMap(s=>ai.previewSpecies.get(s.id)||[]);
+ if(r.teamPreview){const picks=chooseLeads(dex,party,preview,{difficulty,rng});return picks.length?leadChoice(picks,party.length):'default';}
+ const targets=multiTargets(battle,side,'adjacentFoe')||[],ally=(multiTargets(battle,side,'adjacentAlly')||[])[0];
+ const publicMon=t=>{const s=battle.sides.find(s=>s.id===t?.side),p=s?.active[0];return ai.publicFoe(p,s);};
+ const foes=targets.map(publicMon),primary=targets[0]?.side||opponents[0]?.id;
+ const rate=p=>ai.rateSwitch(p,foes,battle,side,primary,party);
+ let choices=multiChoices(battle,side,r,{mega:true});
  if(!choices.length)return null;
- if(r.teamPreview||r.forceSwitch||!r.active?.[0])return choices[0].command;
- const active=r.side.pokemon.find(p=>p.active),form=dex.species.get(speciesOf(active?.details||'')),targets=multiTargets(battle,side,'adjacentFoe')||[],ally=(multiTargets(battle,side,'adjacentAlly')||[])[0];
+ if(r.forceSwitch||!r.active?.[0]){
+  if(difficulty==='easy')return choices[Math.floor(rng()*choices.length)].command;
+  return [...choices].sort((a,b)=>rate(party[Number(b.command.split(' ')[1])-1])-rate(party[Number(a.command.split(' ')[1])-1]))[0].command;
+ }
+ const active=party.find(p=>p.active)||party[0];
+ if(!active)return choices[0].command;
+ const req=r.active[0],mega=ai.megaTiming(active,req,self,foes,battle,side,primary,party,true);
+ choices=multiChoices(battle,side,r,{mega});
  const options=choices.filter(x=>x.move);
- if(!options.length)return choices[0].command;
- const hp=(()=>{const [a,b]=String(active?.condition||'100/100').split(' ')[0].split('/').map(Number);return b?a/b:1;})();
- const context={difficulty,hp,ability:active?.ability,item:active?.item,stats:active?.stats,doubles:true,hasBench:choices.some(c=>c.switch),activeTurns:2,foeRemaining:3};
- function foe(t){const s=dex.species.get(t?.name||'');return {types:s.types||[],baseStats:s.baseStats||{},hp:(t?.hp??100)/100,boosts:{}};}
+ if(!options.length)return choices[0]?.command||null;
+ if(difficulty==='easy')return options[Math.floor(rng()*options.length)].command;
+ const form=predictedForm(dex,active,mega?req:null);
+ const context=ai.contextFor(form,active,self,foes,battle,side,primary,mega,party,true);
+ context.foeRemaining=opponents.reduce((n,s)=>n+(s.pokemonLeft||0),0)||targets.length||1;
+ context.allyCanAttack=!!ally;context.allyThreatened=!!ally&&foes.some(f=>f.types.some(type=>dex.getEffectiveness(type,publicMon(ally).types)>0));
+ context.trickRoomAdvantage=trickRoomEdge([context.self,ally&&publicMon(ally)],foes,context);
+ const damage=m=>['Physical','Special'].includes(m.category);
+ context.bestDamage=Math.max(0,...options.flatMap(x=>{const m=dex.moves.get(x.move.id||x.move.move);return damage(m)?foes.map(f=>estimateAttack(dex,m,form,f,context)):[];}));
+ const currentRating=rate(active),switches=choices.filter(x=>x.switch).map(x=>({...x,rating:rate(party[Number(x.command.split(' ')[1])-1])})).sort((a,b)=>b.rating-a.rating);
+ context.switchGain=Math.max(0,(switches[0]?.rating??currentRating)-currentRating);
  const ranked=options.map(x=>{
-  const m=dex.moves.get(x.move.id||x.move.move),damage=m.category!=='Status';
-  if(x.target?.ally){if(damage&&m.id!=='pollenpuff')return {...x,score:-10000};return {...x,score:['helpinghand','heal pulse','healpulse','pollenpuff','coaching','life dew','lifedew'].includes(m.id)?45:-100};}
-  const f=foe(x.target||targets[0]);let score=scoreMove(dex,m,form,f,context);
-  if(damage&&['allAdjacentFoes','allAdjacent'].includes(m.target)){score=targets.reduce((sum,t)=>sum+Math.max(0,scoreMove(dex,m,form,foe(t),context)),0)*.75;if(m.target==='allAdjacent'&&ally)score-=Math.max(0,scoreMove(dex,m,form,foe(ally),context))*.9;}
-  return {...x,score};
+  const m=dex.moves.get(x.move.id||x.move.move),isDamage=damage(m);
+  if(x.target?.ally){
+   const friend=publicMon(x.target);
+   if(isDamage&&m.id!=='pollenpuff')return {...x,score:-10000};
+   if(['healpulse','floralhealing','pollenpuff'].includes(m.id))return {...x,score:friend.hp<.8?(1-friend.hp)*225:-100};
+   return {...x,score:['helpinghand','coaching','decorate'].includes(m.id)?75:-100};
+  }
+  const f=x.target?publicMon(x.target):foes[0]||ai.publicFoe(null);
+  const scoreFor=v=>scoreAction(dex,m,form,v,{...context,foeConditions:v.conditions||{},danger:Math.max(1,...v.types.map(t=>2**dex.getEffectiveness(t,form.types)))});
+  let score=scoreFor(f);
+  if(isDamage&&spreadMove(m)){
+   const spread=targets.length+(m.target==='allAdjacent'&&ally?1:0)>1?.75:1;
+   score=foes.reduce((sum,v)=>sum+Math.max(0,scoreFor(v)),0)*spread;
+   if(m.target==='allAdjacent'&&ally)score-=Math.max(0,scoreFor(publicMon(ally)))*1.35;
+  }
+  if(guardMove(m)&&!ally&&battle.gameType==='freeforall')score-=35;
+  return {...x,score:score+rng()*(difficulty==='hard'?4:15)};
  }).sort((a,b)=>b.score-a.score);
- return ranked[0]?.command||choices[0].command;
+ const best=ranked[0],turn=battle?.turn||0,sw=switches[0];
+ if(sw&&!mega&&!req.trapped&&turn-ai.lastSwitchTurn>(difficulty==='hard'?1:2)&&usefulSwitch({gain:sw.rating-currentRating,currentHP:context.hp,incoming:context.incoming,bestScore:best.score,boosts:context.boosts,difficulty})){
+  ai.lastSwitchTurn=turn;return sw.command;
+ }
+ return best?.command||choices[0]?.command||null;
 }
 // Own stream requests are authoritative. AI sees public active species/HP only;
 // no opponent sets or private requests are used in its scoring.
 export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest=()=>{},onLine=()=>{},onEnd=()=>{},onError=()=>{},onEntry=()=>{},onChoice=()=>{},royal=false,onStandings=()=>{}}){
  const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
+ const observers=Object.fromEntries(keys.filter(k=>k!=='p1').map(k=>[k,new ArenaAI(streams[k],dex,stream,{difficulty})]));
  let live=true,request=null,lastRequest=null,ended=false;const scoring=royal?createRoyalScoring():null;let hasFaint=false,royalPending=null,royalTimer=null;
  const close=()=>{live=false;if(royalTimer!==null)clearTimeout(royalTimer);Promise.resolve(streams.omniscient.writeEnd()).catch(()=>{});};
  function done(outcome,result=null){if(ended)return;ended=true;close();onEnd(outcome,result);}
@@ -97,8 +138,9 @@ export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest
  async function write(side,command){if(live)await streams[side].write(command);}
  async function read(side){for await(const chunk of streams[side]){if(!live)return;for(const line of String(chunk).split('\n')){
   if(!live)return;
+  observers[side]?.observe(line);
   if(line.startsWith('|error|')){if(side==='p1'){onError(Error(line.slice(7)),true);request=lastRequest;if(request)onRequest(request,stream.battle);}else throw Error(side+' '+line);continue;}
-  if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(checkRoyal(side))return;if(!r||r.wait)continue;if(side==='p1'){request=lastRequest=r;onRequest(r,stream.battle);}else{const command=chooseMultiAI(dex,stream.battle,side,r,difficulty);if(command)await write(side,command);}continue;}
+  if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(checkRoyal(side))return;if(!r||r.wait)continue;if(side==='p1'){request=lastRequest=r;onRequest(r,stream.battle);}else{const command=chooseMultiAI(dex,stream.battle,side,r,difficulty,Math.random,observers[side]);if(command)await write(side,command);}continue;}
   if(side!=='p1'||!line.startsWith('|'))continue;
   onLine(line,stream.battle);
   if(line.startsWith('|win|')){if(checkRoyal())return;const winner=line.slice(5);done(winner===names.p1||winner===names.p3||winner.includes(names.p1+' &')?'win':'loss');return;}
