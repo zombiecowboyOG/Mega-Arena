@@ -1,5 +1,5 @@
 import {ROYALE_KEY,royaleTrainers,loadRoyale,royaleEncounter,royaleOpponentTeam,finishRoyale,ROYALE_MILESTONES} from './royale.js';
-import {PWT_KEY,pwtDivisions,pwtSize,loadPwt,pwtActive,pwtUnlocked,beginPwt,pwtBracket,pwtName,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,abandonPwt,pwtAceAudit} from './pwt.js';
+import {PWT_KEY,pwtDivisions,pwtEligiblePool,pwtSize,loadPwt,pwtActive,pwtUnlocked,beginPwt,pwtBracket,pwtName,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,abandonPwt,pwtAceAudit} from './pwt.js';
 import {applyCarriedStatuses,captureCarriedStatuses,carriedStatusLabel} from './carried-status.js';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {customMegas,makeMod,id,releasedMegas,checkReleaseSet,canonicalForm} from './roster.js';
@@ -238,8 +238,8 @@ function sourceName(key,fallback){return savedSource(key)?.name||getTrainer(key)
 function sourceSelect(el,first){
  const previous=el.value,isPractice=el.id==='side1-source'||el.id==='side2-source';el.replaceChildren();
  for(const [v,label] of first?[['current','Current team from Teams'],['random','Random team']]:[['random','Random opponent']]){const o=element('option',label);o.value=v;el.append(o)}
- if(el.id==='side1-source'||el.id==='side2-source'){const group=element('optgroup');group.label='Saved '+teamFormatLabel($('battle-format').value)+' teams';for(const t of teamsFor(teamLibrary,$('battle-format').value)){const o=element('option',t.name);o.value='saved:'+t.id;group.append(o)}if(group.children.length)el.append(group);}
- for(const region of regions){const group=element('optgroup');group.label=region.name;for(const t of trainers.filter(t=>t.region===region.id)){const unlocked=!isPractice||practiceTrainerUnlocked(challengeProgress,t.key);const o=element('option',t.name+' — '+t.role.replace(region.name+' ','')+(unlocked?'':' (Locked)'));o.value=t.key;o.disabled=!unlocked;group.append(o)}el.append(group)}
+ if(el.id==='side1-source'){const group=element('optgroup');group.label='Saved '+teamFormatLabel($('battle-format').value)+' teams';for(const t of teamsFor(teamLibrary,$('battle-format').value)){const o=element('option',t.name);o.value='saved:'+t.id;group.append(o)}if(group.children.length)el.append(group);}
+ if(!isPractice)for(const region of regions){const group=element('optgroup');group.label=region.name;for(const t of trainers.filter(t=>t.region===region.id)){const unlocked=true;const o=element('option',t.name+' — '+t.role.replace(region.name+' ','')+(unlocked?'':' (Locked)'));o.value=t.key;o.disabled=!unlocked;group.append(o)}el.append(group)}
  if([...el.options].some(o=>o.value===previous&&!o.disabled))el.value=previous;
 }
 function sourceInfo(key,ai,megaKey){
@@ -291,7 +291,7 @@ function showOpponentPreview(){
   else health.textContent=frontierOpponentName(frontierProgress.run);
   return;
  }
- const pending=pendingTrainer(),key=$('side2-source').value,trainer=pending||(practiceTrainerUnlocked(challengeProgress,key)?getTrainer(key):null);
+ const trainer=pendingTrainer();
  const frame=$('opponent-trainer-frame'),img=$('opponent-trainer-sprite');
  if(!trainer){if(frame.dataset.trainer){clearTrainerPreview();delete frame.dataset.trainer;$('p2health').textContent='Opponent';}return;}
  const asset=setTrainerPortrait(img,trainer);frame.hidden=!asset;frame.dataset.trainer=trainer.key;
@@ -303,7 +303,7 @@ function showOpponentPreview(){
 }
 function updateBattleSetup(){
  const watch=spectating(),key=$('side1-source').value,t=getTrainer(key),sel=$('player-mega'),prev=sel.value;
- const unlocked=trainers.filter(t=>practiceTrainerUnlocked(challengeProgress,t.key)).length;$('practice-trainer-count').textContent=unlocked+' / '+trainers.length+' trainer teams unlocked through Nuzlocke victories.';
+ $('practice-trainer-count').textContent='Practice opponents are randomized. Named trainers compete in World Masters after you defeat them in their original modes.';
  $('side1-label').childNodes[0].textContent=watch?'Side 1 team':'Your team source';
  $('difficulty1-label').hidden=!watch;$('player-mega-label').hidden=watch||!t;$('load-trainer').hidden=watch||!t;
  sel.replaceChildren();const none=element('option','No Mega Stone');none.value='none';sel.append(none);
@@ -1241,19 +1241,19 @@ function renderPwt(){
  const r=pwtProgress.run,live=pwtActive(pwtProgress),busy=!!session;
  const format=$('pwt-format'),division=$('pwt-division');
  if(live){format.value=r.format;division.value=r.division;}
- const f=format.value,d=division.value,allowed=pwtUnlocked(pwtProgress,d,f,frontierProgress,royaleProgress);
+ const f=format.value,d=division.value,allowed=pwtUnlocked(pwtProgress,d,f,frontierProgress,royaleProgress,challengeProgress),eligible=pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress);
  const sel=$('pwt-team-source'),prev=sel.value;sel.replaceChildren();const current=element('option','Current team builder');current.value='current';sel.append(current);
  for(const team of teamsFor(teamLibrary,f)){const o=element('option',team.name);o.value=team.id;sel.append(o);}
  if(Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;
  format.disabled=division.disabled=sel.disabled=busy||live;
  $('pwt-start').disabled=busy||live||!allowed;$('pwt-next').hidden=r?.status!=='ready';$('pwt-next').disabled=busy;$('pwt-abandon').hidden=!live;$('pwt-abandon').disabled=busy;
- const record=pwtProgress.records[d+':'+f];$('pwt-progress').textContent=(live?'Round '+(r.round+1)+'/3':r?.status==='complete'?'Last tournament won':r?.status==='failed'?'Last tournament ended':'No active tournament')+' · '+(record?.wins||0)+' championships in selected division';
- $('pwt-unlock').textContent=allowed?'Division unlocked.':'Locked: complete the required tournaments or challenge milestones.';
+ const record=pwtProgress.records[d+':'+f];$('pwt-progress').textContent=(live?'Round '+(r.round+1)+'/3':r?.status==='complete'?'Last tournament won':r?.status==='failed'?'Last tournament ended':'No active tournament')+' · '+(record?.wins||0)+' World Masters championships';
+ $('pwt-unlock').textContent=eligible.length+' eligible trainer lineups · Defeat named opponents in other modes to expand the pool.';
  const bracket=$('pwt-bracket');bracket.replaceChildren();
  if(r){const b=pwtBracket(r);for(let i=0;i<3;i++){const box=element('div');box.className='panel';box.append(element('strong',['Quarterfinal','Semifinal','Final'][i]));if(!b.rounds[i].length)box.append(element('p','To be decided'));for(const match of b.rounds[i])box.append(element('p',pwtName(match.a)+' vs '+pwtName(match.b)+(match.winner?' · Winner: '+pwtName(match.winner):'')));bracket.append(box);}}
  $('pwt-opponent').textContent='';$('pwt-portrait').hidden=true;
  if(r?.status==='ready'){const e=pwtEncounter(pwtProgress),t=e.trainer;setTrainerPortrait($('pwt-portrait'),t);$('pwt-opponent').textContent=t.role+' '+t.name+' · Ace: '+(trainerAceMega(t,frontierBuilds(f))!=='none'?'Mega ':'')+t.ace;}
- $('pwt-records').replaceChildren(...pwtDivisions.map(x=>element('li',x.label+' · '+(pwtProgress.records[x.id+':'+f]?.wins||0)+' titles · '+(pwtUnlocked(pwtProgress,x.id,f,frontierProgress,royaleProgress)?'Unlocked':'Locked'))));
+ $('pwt-records').replaceChildren(...pwtDivisions.map(x=>element('li',x.label+' · '+(pwtProgress.records[x.id+':'+f]?.wins||0)+' titles · '+(pwtUnlocked(pwtProgress,x.id,f,frontierProgress,royaleProgress,challengeProgress)?'Unlocked':'Locked'))));
  const audit=pwtAceAudit(catalog);$('pwt-ace-count').textContent=audit.released+' of '+audit.totalReleased+' released Mega/Primal forms assigned · '+audit.reserved+' distinct future/active Mega reservations';
  $('pwt-battle').hidden=!(session?.royale?.pwt||pendingRoyale?.pwt);
  $('pwt-battle-label').textContent='PWT · '+(r?pwtDivisions.find(x=>x.id===r.division).label:'')+' · '+teamFormatLabel(r?.format||f)+' · Round '+(Math.min(3,(r?.round||0)+1))+'/3';
@@ -1269,7 +1269,7 @@ function initPwt(){
  if(key!=='current'&&saved?.format!==format||key==='current'&&editorFormat!==format)throw Error('Choose a team in the selected format.');
  const team=Teams.import(key==='current'?$('team1').value:saved.text)||[];
  requireValidTeam(Dex,dex,team);requireOwned(team,format);
- savePwt(beginPwt(pwtProgress,dex,frontierBuilds(format),{division:division.value,format,team,frontierProgress,royale:royaleProgress}));$('pwt-status').textContent='Tournament started.';
+ savePwt(beginPwt(pwtProgress,dex,frontierBuilds(format),{division:division.value,format,team,frontierProgress,royale:royaleProgress,challengeProgress}));$('pwt-status').textContent='Tournament started.';
  }catch(e){$('pwt-status').textContent=e.message;}};
  $('pwt-next').onclick=()=>{try{
  if(session)throw Error('Finish your current battle first.');
@@ -1411,7 +1411,7 @@ async function start(challenge=false,frontier=false,royale=null){
  try{
   const run=challenge?challengeProgress.run:frontier?frontierProgress.run:null;const doubles=challenge?formatFor(run)==='doubles':frontier?run?.format==='doubles':royale?royale.format==='doubles':$('battle-format').value==='doubles';if(frontier&&(run?.status!=='ready'||pendingFrontier?.id!==run.id||pendingFrontier.wins!==run.wins))throw Error('No Frontier battle is ready.');if(challenge&&run?.status!=='ready')throw Error('No challenge battle is ready.');if(challenge)requireRegionalMegas(run.region,catalog);
   const watch=challenge||frontier||royale?false:spectating(),key1=challenge||frontier||royale?'current':$('side1-source').value,key2=challenge?nextTrainer(run):royale?royale.trainer.key:frontier?'random':$('side2-source').value;
-  if(!challenge&&!frontier&&!royale)for(const key of [key1,key2]){const trainer=getTrainer(key);if(trainer&&!practiceTrainerUnlocked(challengeProgress,key))throw Error('Defeat '+trainer.name+' in a regional Nuzlocke to unlock this practice team.');}
+  if(!challenge&&!frontier&&!royale&&(getTrainer(key1)||key2!=='random'))throw Error('Practice uses randomized opponents. Named trainers compete in World Masters.');
   const builds=doubles?doubleBuilds():catalog,brain=frontier?frontierBrain(run):null,opponentTrainer=watch?null:royale?royale.trainer:frontier?brain:getTrainer(key2);
   const slots=challenge?challengeSurvivors(run):frontier&&run.facility==='pyramid'?pyramidSurvivors(run):frontier&&run.facility==='castle'?castleSurvivors(run):null;
   const side1=royale?JSON.parse(JSON.stringify(royale.team)):challenge||frontier?JSON.parse(JSON.stringify(slots?slots.map(i=>run.team[i]):run.team)):battleTeam(key1,'p1',watch,6,builds),side2=royale?(royale.pwt?pwtOpponentTeam(Dex,dex,builds,royale):royaleOpponentTeam(Dex,dex,builds,royale)):frontier?frontierOpponentTeam(Dex,dex,builds,run):battleTeam(key2,'p2',watch,side1.length,builds);
