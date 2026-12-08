@@ -3,12 +3,13 @@
 import {formGeneration} from './specialized-leagues.js';
 import {parseCondition} from './protocol.js';
 const id=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const side=x=>{const n=/^p([1-4])[a-d]?: /.exec(x||'')?.[1];return n==='4'?'2':n;};
+const rawSide=x=>/^p([1-4])[a-d]?: /.exec(x||'')?.[1];
 const position=x=>/^p1([a-d])?: /.exec(x||'')?.[1]||'a';
 const name=x=>String(x||'').replace(/^p[1-4][a-d]?: /,'');
 const identity=x=>(/^p([1-4])/.exec(x||'')?.[1]||'')+':'+name(x);
 const weatherKeys={raindance:'rain',primordialsea:'rain',sunnyday:'sun',desolateland:'sun',sandstorm:'sand',snow:'snow',hail:'snow',snowscape:'snow'};
-export function createDailyBattle(dex,team,{difficulty='normal',named=false}={}){
+export function createDailyBattle(dex,team,{difficulty='normal',named=false,freeforall=false}={}){
+ const side=x=>{const n=rawSide(x);return n==='4'||freeforall&&n==='3'?'2':n;};
  const members=team.map(s=>dex.species.get(s.species)).filter(s=>s.exists);
  const common=members.length>=3?members[0].types.filter(t=>members.every(s=>s.types.includes(t))):[];
  const gen=members.length>=3?formGeneration(dex,members[0].name):0;
