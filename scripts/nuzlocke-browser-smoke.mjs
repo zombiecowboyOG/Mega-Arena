@@ -143,7 +143,7 @@ try{
   await page.locator('[data-tab="achievements"]').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   assert.equal(await page.locator('[data-achievement="clears-1"]').getAttribute('data-earned'),'false');
-  assert.equal(await page.locator('#achievement-list .achievement-card').count(),100);
+  assert.equal(await page.locator('#achievement-list .achievement-card').count(),131);
   await page.selectOption('#achievement-category','Battle Feats');assert.equal(await page.locator('#achievement-list .achievement-card').count(),25);
   assert.equal(await page.locator('[data-achievement="feat-horn-to-horn"]').getAttribute('data-earned'),'false');
   assert.equal(await page.locator('[data-achievement="feat-positive-negative"]').getAttribute('data-earned'),'false');
@@ -557,6 +557,13 @@ try{
   await page.locator('#start-draft').click();
   for(let i=0;i<6;i++)await page.locator('#draft-options .draft-card').first().getByRole('button',{name:'Choose',exact:true}).click();
   assert.ok(await page.locator('#draft-mega option').count()>0);assert.equal(await page.locator('#draft-picked button').count(),6);
+  // Daily credit claim is persisted with the shiny collection and restricted to owned forms.
+  await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mega.shinies.v1'))||{version:1,unlocked:{}};s.daily={day:new Date().toISOString().slice(0,10),counts:[0,0,0],credits:1};delete s.unlocked.jolteon;localStorage.setItem('mega.shinies.v1',JSON.stringify(s));});
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="achievements"]').click();
+  assert.equal(await page.locator('#daily-tasks .achievement-card').count(),3);assert.match(await page.locator('#daily-credits').textContent(),/^1 shiny/);
+  await page.selectOption('#daily-shiny-choice','jolteon');await page.locator('#daily-claim').click();
+  const dailySave=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.shinies.v1')));
+  assert.equal(dailySave.daily.credits,0);assert.equal(dailySave.unlocked.jolteon,true);
   assert.deepEqual(errors,[]);console.log('Browser regional, collection, Factory, Dome, Pike, Pyramid and lone-survivor Doubles tests passed:',format);
   await context.close();
  }
