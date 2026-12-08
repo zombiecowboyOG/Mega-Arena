@@ -8,15 +8,18 @@ import {trainers,trainerAceMega} from './trainers.js';
 import {frontierBrains} from './frontier.js';
 import {royaleTrainers,royaleRival} from './royale.js';
 import {pwtNewTrainers} from './pwt-trainers.js';
+export const sharedMegaAce=id=>({meowsticfmega:'meowsticmega',tatsugiridroopymega:'tatsugiricurlymega',tatsugiristretchymega:'tatsugiricurlymega'}[id]||id);
+export const sharedInfiniteKey=k=>k.startsWith('infinite-')?'infinite-'+sharedMegaAce(k.slice(9)):k;
 let cached;
 export function infinitePool(){
  if(cached)return cached;
  const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
  const existing=[...trainers,...frontierBrains,...royaleTrainers,royaleRival,...pwtNewTrainers];
- const reserved=new Set(existing.flatMap(t=>[t.preferredMega||id(t.ace)+'mega',trainerAceMega(t,catalog).split(':').at(-1)]));
+ const reserved=new Set(existing.flatMap(t=>[t.preferredMega||id(t.ace)+'mega',trainerAceMega(t,catalog).split(':').at(-1)]).map(sharedMegaAce));
  const regular=catalog.filter(p=>!p.mega),fallback=['Blastoise','Arcanine','Nidoking','Skarmory','Jolteon','Clefable'];
- cached=catalog.filter(p=>p.mega&&!reserved.has(p.id)&&!isLegendaryExclusive(p)).map(p=>{
+ cached=catalog.filter(p=>p.mega&&sharedMegaAce(p.id)===p.id&&!reserved.has(p.id)&&!isLegendaryExclusive(p)).map(p=>{
   const ace=p.set.species,base=dex.species.get(ace),used=new Set([id(base.baseSpecies||ace)]),party=[];
+  if(p.id==='tatsugiricurlymega'){party.push('Dondozo');used.add('dondozo');}
   const pool=[...regular.filter(x=>x.types.some(t=>base.types.includes(t))).sort((a,b)=>a.id.localeCompare(b.id)),...fallback.map(s=>regular.find(x=>x.id===id(s))).filter(Boolean)];
   // Stable rotation gives different supporting teams for different aces.
   let hash=0;for(const c of p.id)hash=(Math.imul(hash,31)+c.charCodeAt(0))>>>0;
@@ -28,7 +31,7 @@ export function infinitePool(){
  }).sort((a,b)=>a.key.localeCompare(b.key));
  return cached;
 }
-export const infiniteDefeated=p=>new Set(p?.infiniteDefeated||[]);
+export const infiniteDefeated=p=>new Set((p?.infiniteDefeated||[]).map(sharedInfiniteKey));
 export function infiniteStatus(p){const pool=infinitePool(),won=infiniteDefeated(p),remaining=pool.filter(t=>!won.has(t.key));return {total:pool.length,cleared:pool.length-remaining.length,remaining,complete:remaining.length===0};}
 export function infiniteEncounter(p,format){
  const r=p[format],{remaining}=infiniteStatus(p);if(!remaining.length)return null;
