@@ -928,6 +928,7 @@ export const namedInfiniteRows=Object.freeze([
   "galar",
   "sordward.png",
   "Brumirage"
- ]
+ ],
+ ["tatsugiricurlymega","Salvatore","Language Teacher","paldea","salvatore.png","kyledove"]
 ]);
 export const namedInfiniteTrainers=Object.freeze(Object.fromEntries(namedInfiniteRows.map(([mega,name,role,region,file,artist])=>[mega,Object.freeze({name,role,region,portrait:{file,artist}})])));
