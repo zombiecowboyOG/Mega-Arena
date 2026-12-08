@@ -1,4 +1,5 @@
 // Stable generated Arena trainers for released, genuinely unassigned Mega aces.
+import {isLegendaryExclusive} from './legendary-battles.js';
 import {Dex} from '@pkmn/sim';
 import {id,makeMod} from './roster.js';
 import {buildCatalog} from './builds.js';
@@ -13,7 +14,7 @@ export function infinitePool(){
  const existing=[...trainers,...frontierBrains,...royaleTrainers,royaleRival,...pwtNewTrainers];
  const reserved=new Set(existing.flatMap(t=>[t.preferredMega||id(t.ace)+'mega',trainerAceMega(t,catalog).split(':').at(-1)]));
  const regular=catalog.filter(p=>!p.mega),fallback=['Blastoise','Arcanine','Nidoking','Skarmory','Jolteon','Clefable'];
- cached=catalog.filter(p=>p.mega&&!reserved.has(p.id)).map(p=>{
+ cached=catalog.filter(p=>p.mega&&!reserved.has(p.id)&&!isLegendaryExclusive(p)).map(p=>{
   const ace=p.set.species,base=dex.species.get(ace),used=new Set([id(base.baseSpecies||ace)]),party=[];
   const pool=[...regular.filter(x=>x.types.some(t=>base.types.includes(t))).sort((a,b)=>a.id.localeCompare(b.id)),...fallback.map(s=>regular.find(x=>x.id===id(s))).filter(Boolean)];
   // Stable rotation gives different supporting teams for different aces.
