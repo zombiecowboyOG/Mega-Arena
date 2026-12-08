@@ -1,0 +1,80 @@
+name: Johto batch 2 Body Press and anti-stall Reef Growth trials
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/johto-batch-2-retest-2.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: shuckle, format: doubles, variant: control}
+          - {focus: shuckle, format: doubles, variant: body-press}
+          - {focus: shuckle, format: doubles, variant: body-press-defense}
+          - {focus: shuckle, format: doubles, variant: body-press-toxic}
+          - {focus: shuckle, format: singles, variant: control}
+          - {focus: shuckle, format: singles, variant: body-press}
+          - {focus: shuckle, format: singles, variant: body-press-defense}
+          - {focus: corsola, format: singles, variant: control}
+          - {focus: corsola, format: singles, variant: guarded-reef}
+          - {focus: corsola, format: singles, variant: guarded-reef-special}
+          - {focus: corsola, format: doubles, variant: control}
+          - {focus: corsola, format: doubles, variant: guarded-reef}
+          - {focus: corsola, format: doubles, variant: guarded-reef-no-protect}
+    runs-on: ubuntu-latest
+    env:
+      JOHTO2_FINAL_FOCUS: ${{ matrix.focus }}
+      JOHTO2_FINAL_FORMAT: ${{ matrix.format }}
+      JOHTO2_FINAL_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/johto-batch-2-retest-2.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: johto2-final-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: johto2-final-*
+          merge-multiple: true
+          path: reports/johto-batch-2-retest-2s
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[["shuckle","doubles","control"],["shuckle","doubles","body-press"],["shuckle","doubles","body-press-defense"],["shuckle","doubles","body-press-toxic"],["shuckle","singles","control"],["shuckle","singles","body-press"],["shuckle","singles","body-press-defense"],["corsola","singles","control"],["corsola","singles","guarded-reef"],["corsola","singles","guarded-reef-special"],["corsola","doubles","control"],["corsola","doubles","guarded-reef"],["corsola","doubles","guarded-reef-no-protect"]],summary=[],missing=[];
+          for(const [name,format,variant] of variants){
+           const file='reports/johto-batch-2-retest-2s/'+name+'-'+format+'-'+variant+'.json';
+           if(!existsSync(file)){missing.push({name,format,variant});continue;}
+           const r=JSON.parse(readFileSync(file,'utf8'));
+           const {rows,focusTeamSets,opponentTeamSets,...rest}=r;
+           summary.push(rest);
+          }
+          writeFileSync('reports/johto-batch-2-retest-2s/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/johto-batch-2-retest-2s
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Johto batch 2 second matched retests'
+            git push origin main
+          fi
