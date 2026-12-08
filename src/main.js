@@ -951,7 +951,7 @@ function renderReplayLibrary(){
  if(!replayLibrary.replays.length){list.append(element('p','No recorded battles yet.'));return;}
  for(const replay of replayLibrary.replays){
   const row=element('article');row.className='replay-card';
-  row.append(element('strong',replay.p1+' vs '+replay.p2),element('small',new Date(replay.date).toLocaleString()+' · '+teamFormatLabel(replay.format)+' · '+(replay.mode==='challenge'?'Nuzlocke':replay.mode==='frontier'?'Frontier':replay.mode==='royale'?'Z-A Royale':replay.mode==='pwt'?'PWT':replay.mode==='multi'?'Multi Battle':replay.mode==='spectate'?'AI vs AI':'Practice')+' · '+replay.outcome+(replay.truncated?' · Partial recording':'')));
+  row.append(element('strong',replay.p1+' vs '+replay.p2),element('small',new Date(replay.date).toLocaleString()+' · '+(replay.format==='multi'?'Multi':teamFormatLabel(replay.format))+' · '+(replay.mode==='challenge'?'Nuzlocke':replay.mode==='frontier'?'Frontier':replay.mode==='royale'?'Z-A Royale':replay.mode==='pwt'?'PWT':replay.mode==='multi'?'Multi Battle':replay.mode==='spectate'?'AI vs AI':'Practice')+' · '+replay.outcome+(replay.truncated?' · Partial recording':'')));
   const actions=element('div');actions.className='toolbar';
   actions.append(button('Watch',()=>openReplay(replay)),button('Save to device',()=>downloadText('mega-arena-replay-'+replay.id.replace(/[^a-zA-Z0-9-]/g,'')+'.json',exportReplay(replay),'application/json')),button('Delete',()=>{if(!confirm('Delete this local replay? Exported files will not be affected.'))return;if(viewingReplay?.id===replay.id)closeReplayViewer();replayLibrary=removeReplay(replayLibrary,replay.id);persistReplays();renderReplayLibrary();}));row.append(actions);list.append(row);
  }
@@ -966,7 +966,7 @@ function renderReplayFrame(){
  for(const key of ['p2','p2b','p1','p1b']){
   if(key.endsWith('b')&&viewingReplay.format!=='doubles')continue;
   const card=element('div');card.className='replay-slot';const slot=frame.slots[key];
-  card.append(element('small',(key.startsWith('p1')?'Side 1':'Side 2')+(viewingReplay.format==='doubles'?(key.endsWith('b')?' · B':' · A'):'')));
+  card.append(element('small',(key.startsWith('p1')?'Side 1':'Side 2')+(['doubles','multi'].includes(viewingReplay.format)?(key.endsWith('b')?' · B':' · A'):'')));
   if(slot){const [species,hp,status,shiny]=slot;if(dex.species.get(species).exists)card.append(pokemonImage(species,'replay-sprite',shiny));card.append(element('strong',(shiny?'★ ':'')+displaySpecies(species)));const bar=element('div');bar.className='hp'+(hp<25?' low':'');const fill=element('i');fill.style.width=hp+'%';bar.append(fill);card.append(bar,element('small',hp+'%'+(status?' · '+status.toUpperCase():'')));}else card.append(element('span','Empty'));
   board.append(card);
  }
