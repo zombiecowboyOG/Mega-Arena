@@ -112,6 +112,15 @@ export function choosePair(left,right,{rng=Math.random,level='hard',foes=[],own=
     if(total>=hp&&Math.max(a.damage,b.damage)<hp)score+=65;
     else if(Math.max(a.damage,b.damage)>=hp)score-=Math.min(95,Math.min(a.damage,b.damage)*100);
    }
+   if(a.damageByTarget||b.damageByTarget){
+    for(let i=0;i<foes.length;i++){
+     if(!foes[i])continue;
+     const da=a.damageByTarget?.[i]??(a.target===i+1?a.damage||0:0),db=b.damageByTarget?.[i]??(b.target===i+1?b.damage||0:0),hp=foes[i].hp??1;
+     if(da<=0||db<=0)continue;
+     if(da+db>=hp&&Math.max(da,db)<hp)score+=45;
+     else if(Math.max(da,db)>=hp)score-=Math.min(75,Math.min(da,db)*90);
+    }
+   }
    score+=coordinatedSetupBonus(a,b)+coordinatedSetupBonus(b,a);
    // Fake Out can buy a free setup turn or prevent the other foe from acting
    // while the partner attacks. Avoid spending it on a target already KO'd
