@@ -1,4 +1,4 @@
-import {legendaryBosses,legendaryForms,legendaryEncounter,legendaryOpponentTeam,finishLegendary,installLegendaryBattle} from './legendary-battles.js';
+import {legendaryBosses,legendaryForms,legendaryGate,legendaryEncounter,legendaryOpponentTeam,finishLegendary,installLegendaryBattle} from './legendary-battles.js';
 import {infiniteStatus} from './infinite-royale.js';
 import {ROYALE_KEY,royaleTrainers,loadRoyale,royaleEncounter,royaleOpponentTeam,finishRoyale,ROYALE_MILESTONES} from './royale.js';
 import {royalOpponents,freshRoyal,finishRoyal} from './battle-royal.js';
@@ -1002,7 +1002,7 @@ function initStats(){
  renderStats();
 }
 let achievementRows=null;
-function dailyContext(){const modes=['practice','frontier','royale','pwt','multi','battleroyal'];if(legendaryBosses.some(b=>legendaryForms(catalog,b.id).base))modes.push('legendary');if(regions.some(r=>regionalMegaReadiness(r.id,catalog).unlocked))modes.push('challenge');return dailyEligibility(dex,[...personalBuilds('singles'),...personalBuilds('doubles')],pokemonCollection,modes);}
+function dailyContext(){const modes=['practice','frontier','royale','pwt','multi','battleroyal'];if(legendaryBosses.some(b=>legendaryForms(catalog,b.id).base&&legendaryGate(b.id,legendaryContext()).unlocked))modes.push('legendary');if(regions.some(r=>regionalMegaReadiness(r.id,catalog).unlocked))modes.push('challenge');return dailyEligibility(dex,[...personalBuilds('singles'),...personalBuilds('doubles')],pokemonCollection,modes);}
 function dailyState(){const now=new Date(),old=shinyCollection.daily;if(validDaily(old)&&old.day>=dailyDay(now))return old;const next=currentDaily(old,now,dailyContext());if(next!==shinyCollection.daily){try{localStorage.setItem(SHINY_STORAGE_KEY,JSON.stringify({...shinyCollection,daily:next}));shinyCollection.daily=next;}catch{$('daily-status').textContent='Browser storage unavailable; daily progress may not persist.';}}return next;}
 function renderDaily(){
  const panel=$('daily-tasks');if(!panel||!catalog)return;
@@ -1428,18 +1428,20 @@ function renderRoyale(){
 function saveRoyale(next){
  royaleProgress=next=bankInfiniteCredits(next,catalog);try{localStorage.setItem(ROYALE_KEY,JSON.stringify(next));royaleStorageError=false;}catch{royaleStorageError=true;}renderRoyale();refreshAchievements();renderCollection();
 }
+function legendaryContext(){return {challenge:challengeProgress,legendary:pwtProgress.legendary,collection:pokemonCollection};}
 function renderLegendary(){
  const panel=$('legendary');if(!panel||!catalog)return;
  const sel=$('legendary-boss'),old=sel.value;sel.replaceChildren();
- for(const b of legendaryBosses){const f=legendaryForms(catalog,b.id),o=element('option',b.name+(f.base?'':' — Unavailable'));o.value=b.id;o.disabled=!f.base;sel.append(o);}
- if([...sel.options].some(o=>o.value===old&&!o.disabled))sel.value=old;
+ for(const b of legendaryBosses){const f=legendaryForms(catalog,b.id),gate=legendaryGate(b.id,legendaryContext()),o=element('option',b.name+(!f.base?' — Unavailable':gate.unlocked?'':' — Locked'));o.value=b.id;o.disabled=!f.base;sel.append(o);}
+ if([...sel.options].some(o=>o.value===old&&!o.disabled))sel.value=old;else {const available=legendaryBosses.find(b=>legendaryForms(catalog,b.id).base&&legendaryGate(b.id,legendaryContext()).unlocked);if(available)sel.value=available.id;}
  const b=legendaryBosses.find(x=>x.id===sel.value),f=b?legendaryForms(catalog,b.id):null;
- $('legendary-detail').textContent=b?b.description+' · '+(pwtProgress.legendary?.records?.[b.id]?.win||0)+' victories.':'No released bosses.';
+ const gate=b?legendaryGate(b.id,legendaryContext()):null;
+ $('legendary-detail').textContent=b?(gate?.unlocked?b.description:gate?.reason)+' · '+(pwtProgress.legendary?.records?.[b.id]?.win||0)+' victories.':'No released bosses.';
  $('legendary-forms').replaceChildren(...(f?[f.base,...f.megas,...f.alternates].filter(Boolean).map(p=>element('li',displaySpecies(p.label)+' · '+(ownedBuild(pokemonCollection,p)?'Unlocked':'Locked'))):[]));
  const team=$('legendary-team-source'),prev=team.value;team.replaceChildren();const current=element('option','Current Singles team');current.value='current';team.append(current);
  for(const t of teamsFor(teamLibrary,'singles')){const o=element('option',t.name);o.value=t.id;team.append(o);}
  if([...team.options].some(o=>o.value===prev))team.value=prev;
- $('legendary-start').disabled=!!session||!!multiLive||!f?.base;
+ $('legendary-start').disabled=!!session||!!multiLive||!f?.base||!gate?.unlocked;
  $('legendary-records').replaceChildren(...legendaryBosses.map(x=>{const r=pwtProgress.legendary?.records?.[x.id]||{};return element('li',x.name+' · '+(r.win||0)+' W / '+(r.loss||0)+' L / '+(r.draw||0)+' D / '+(r.forfeit||0)+' forfeits');}));
 }
 function initLegendary(){
@@ -1451,7 +1453,7 @@ function initLegendary(){
   if(key==='current'&&editorFormat!=='singles'||key!=='current'&&saved?.format!=='singles')throw Error('Choose an owned Singles team.');
   const team=Teams.import(key==='current'?$('team1').value:saved.text)||[];
   requireValidTeam(Dex,dex,team);requireOwned(team,'singles');
-  pendingChallenge=null;pendingFrontier=null;pendingRoyale=legendaryEncounter(catalog,pwtProgress.legendary,$('legendary-boss').value,team);
+  pendingChallenge=null;pendingFrontier=null;pendingRoyale=legendaryEncounter(catalog,pwtProgress.legendary,$('legendary-boss').value,team,legendaryContext());
   $('match-settings').hidden=true;$('start').disabled=false;$('stop').disabled=true;
   setStatus('Ready to challenge '+pendingRoyale.trainer.name);clearActions('Choose Start battle');openTab('battle');$('challenge-battle').hidden=true;$('frontier-battle').hidden=true;$('royale-battle').hidden=true;$('pwt-battle').hidden=true;
  }catch(e){$('legendary-status').textContent=e.message;}};
