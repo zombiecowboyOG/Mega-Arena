@@ -5,6 +5,7 @@ import {validCarriedStatuses} from './carried-status.js';
 // Never merge counters or duplicate Hall clears on repeated restores.
 import {loadLibrary} from './team-library.js';
 import {loadPersonalPresets,PERSONAL_PRESETS_KEY} from './personal-presets.js';
+import {validDaily} from './daily-challenges.js';
 import {loadShinies,SHINY_STORAGE_KEY} from './shinies.js';
 import {validLeague} from './specialized-leagues.js';
 import {loadProgress,getRegion,routeFor,trainerVictoryKeys,validFaintedSlots,challengeSurvivors,minimumSurvivors} from './nuzlocke.js';
@@ -76,6 +77,7 @@ function validatePayload(d){
  assert(teams.teams.every(t=>obj(t)&&str(t.id)&&str(t.name)&&formats.includes(t.format)&&str(t.text))&&new Set(teams.teams.map(t=>t.id)).size===teams.teams.length,'saved teams');
  for(const f of formats)assert(teams.selected[f]===null||teams.teams.some(t=>t.id===teams.selected[f]&&t.format===f),'selected team');
  assert(version(presets)&&formats.every(f=>obj(presets[f])&&Object.entries(presets[f]).every(([k,v])=>safeId(k)&&setShape(v))),'personal presets');
+ assert(shinies?.daily===undefined||validDaily(shinies.daily),'daily shiny progression');
  assert(version(shinies)&&obj(shinies.unlocked)&&Object.entries(shinies.unlocked).every(([k,v])=>safeId(k)&&typeof v==='boolean'),'shiny collection');
  validateProgress(nuzlocke);
  assert(version(stats)&&obj(stats.rows)&&Object.values(stats.rows).every(r=>obj(r)&&str(r.mode)&&count(r.battles)),'battle statistics');
