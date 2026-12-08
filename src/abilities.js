@@ -40,10 +40,43 @@ export function makeCustomAbilities(Dex){
   name:'Sand Song',num:-134,gen:9,desc:'Sound-based moves become Ground-type without changing their base power.',shortDesc:'Sound moves become Ground-type.',flags:{},
   onModifyType(move){if(move.flags?.sound)move.type='Ground';}
  },
+ solarcycle:{
+  name:'Solar Cycle',num:-136,gen:9,desc:'Starts in Blazing Sun; swaps Attack and Defense at the end of each turn. Resets on switch-in.',shortDesc:'Alternates 155/105 and 105/155 Attack/Defense each turn.',flags:{failroleplay:1,noreceiver:1,noentrain:1,notrace:1,failskillswap:1},
+  onStart(pokemon){this.effectState.setting=false;for(const stat of ['atk','def'])pokemon.storedStats[stat]=this.statModify(pokemon.species.baseStats,pokemon.set,stat);this.add('-activate',pokemon,'ability: Solar Cycle','Blazing Sun');},
+  onResidualOrder:29,onResidual(pokemon){if(!pokemon.hp)return;this.effectState.setting=!this.effectState.setting;const base=pokemon.species.baseStats,stats={...base,atk:this.effectState.setting?base.def:base.atk,def:this.effectState.setting?base.atk:base.def};for(const stat of ['atk','def'])pokemon.storedStats[stat]=this.statModify(stats,pokemon.set,stat);this.add('-activate',pokemon,'ability: Solar Cycle',this.effectState.setting?'Setting Sun':'Blazing Sun');}
+ },
+ tremorsense:{
+  name:'Tremor Sense',num:-137,gen:9,desc:'Moves used against grounded targets never miss, even during Dig.',shortDesc:'Attacks on grounded targets never miss, including Dig.',flags:{},
+  onAnyAccuracy(accuracy,target,source,move){if(move&&source===this.effectState.target&&target.isGrounded())return true;return accuracy;},
+  onAnyInvulnerabilityPriority:1,onAnyInvulnerability(target,source,move){if(move&&source===this.effectState.target&&target.volatiles?.dig&&target.isGrounded())return 0;}
+ },
+ holdfast:{
+  name:'Holdfast',num:-138,gen:9,desc:'Cannot be forcibly switched out. At full HP, takes 25% less attack damage.',shortDesc:'Cannot be phazed; 0.75x damage at full HP.',flags:{breakable:1},
+  onDragOutPriority:1,onDragOut(pokemon){this.add('-activate',pokemon,'ability: Holdfast');return null;},
+  onSourceModifyDamage(damage,source,target,move){if(move.category!=='Status'&&target.hp>=target.maxhp)return this.chainModify(.75);}
+ },
+ ancienthunter:{
+  name:'Ancient Hunter',num:-139,gen:9,desc:'Damaging an opponent that has not yet moved this turn lowers its Speed by one stage.',shortDesc:'Damaging foes before their move lowers Speed.',flags:{},
+  onSourceDamagingHit(damage,target,source,move){if(damage>0&&target.hp&&target.side!==source.side&&this.queue.willMove(target))this.boost({spe:-1},target,source);}
+ },
+ weatherlock:{
+  name:'Weatherlock',num:-140,gen:9,desc:'Changes type with weather: sun Fire, rain Water, snow Ice, sand Rock, otherwise Normal. Opposing abilities cannot replace active weather.',shortDesc:'Weather changes type; blocks opposing ability weather changes.',flags:{failroleplay:1,noreceiver:1,noentrain:1,notrace:1,failskillswap:1},
+  onStart(pokemon){this.singleEvent('WeatherChange',this.effect,this.effectState,pokemon);},
+  onWeatherChange(pokemon){if(!pokemon.isActive||pokemon.transformed)return;const type=({sunnyday:'Fire',desolateland:'Fire',raindance:'Water',primordialsea:'Water',hail:'Ice',snowscape:'Ice',sandstorm:'Rock'})[pokemon.effectiveWeather()]||'Normal';if(!pokemon.hasType(type)&&pokemon.setType(type))this.add('-start',pokemon,'typechange',type,'[from] ability: Weatherlock');},
+  onAnySetWeather(target,source,weather){const holder=this.effectState.target;if(!source||source.side===holder.side||!this.field.weather||this.field.weather===weather.id)return;const weatherAbilities={drought:'sunnyday',orichalcumpulse:'sunnyday',drizzle:'raindance',sandstream:'sandstorm',sandspit:'sandstorm',snowwarning:'snowscape',desolateland:'desolateland',primordialsea:'primordialsea',deltastream:'deltastream',stormfront:'raindance'};if(this.activePokemon===source&&this.activeMove?.weather===weather.id)return;if(weatherAbilities[source.getAbility().id]===weather.id||source.getAbility().id==='snowwarning'&&weather.id==='hail'){this.add('-activate',holder,'ability: Weatherlock');return false;}}
+ },
+ chromatophore:{
+  name:'Chromatophore',num:-141,gen:9,desc:'Once per turn, changes to a type that resists the first incoming damaging move before damage is dealt. Fixed type order, never chooses immunity.',shortDesc:'Once per turn, changes type to resist an incoming attack.',flags:{breakable:1},
+  onTryHitPriority:-1,onTryHit(target,source,move){if(!source||source===target||move.category==='Status'||this.effectState.usedTurn===this.turn)return;this.effectState.usedTurn=this.turn;const types=['Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Psychic','Bug','Rock','Ghost','Dragon','Dark','Steel','Fairy'];const type=types.find(t=>this.dex.getImmunity(move.type,[t])&&this.dex.getEffectiveness(move.type,[t])<0);if(type&&!target.hasType(type)&&target.setType(type))this.add('-start',target,'typechange',type,'[from] ability: Chromatophore');}
+ },
+ verdantbounty:{
+  name:'Verdant Bounty',num:-142,gen:9,desc:'Restores 12.5% of maximum HP at the end of each turn.',shortDesc:'Heals 1/8 maximum HP each turn.',flags:{},
+  onResidualOrder:28,onResidual(pokemon){if(pokemon.hp<pokemon.maxhp)this.heal(pokemon.baseMaxhp/8,pokemon,pokemon);}
+ },
  lunarphase:{
-  name:'Lunar Phase',num:-135,gen:9,desc:'Starts in Full Moon (155 Sp. Atk, 105 Sp. Def); alternates with New Moon (105 Sp. Atk, 155 Sp. Def) at the end of each turn. Resets upon switching in.',shortDesc:'Alternates Full Moon and New Moon each turn.',flags:{failroleplay:1,noreceiver:1,noentrain:1,notrace:1,failskillswap:1},
+  name:'Lunar Phase',num:-135,gen:9,desc:'Starts in Full Moon (145 Sp. Atk, 105 Sp. Def); alternates with New Moon (105 Sp. Atk, 145 Sp. Def) at the end of each turn. Resets upon switching in.',shortDesc:'Alternates Full Moon and New Moon each turn.',flags:{failroleplay:1,noreceiver:1,noentrain:1,notrace:1,failskillswap:1},
   onStart(pokemon){this.effectState.newMoon=false;for(const stat of ['spa','spd'])pokemon.storedStats[stat]=this.statModify(pokemon.species.baseStats,pokemon.set,stat);this.add('-activate',pokemon,'ability: Lunar Phase','Full Moon');},
-  onResidualOrder:29,onResidual(pokemon){if(!pokemon.hp)return;this.effectState.newMoon=!this.effectState.newMoon;const stats={...pokemon.species.baseStats,spa:this.effectState.newMoon?105:155,spd:this.effectState.newMoon?155:105};for(const stat of ['spa','spd'])pokemon.storedStats[stat]=this.statModify(stats,pokemon.set,stat);this.add('-activate',pokemon,'ability: Lunar Phase',this.effectState.newMoon?'New Moon':'Full Moon');}
+  onResidualOrder:29,onResidual(pokemon){if(!pokemon.hp)return;this.effectState.newMoon=!this.effectState.newMoon;const stats={...pokemon.species.baseStats,spa:this.effectState.newMoon?pokemon.species.baseStats.spd:pokemon.species.baseStats.spa,spd:this.effectState.newMoon?pokemon.species.baseStats.spa:pokemon.species.baseStats.spd};for(const stat of ['spa','spd'])pokemon.storedStats[stat]=this.statModify(stats,pokemon.set,stat);this.add('-activate',pokemon,'ability: Lunar Phase',this.effectState.newMoon?'New Moon':'Full Moon');}
  },
  positivecharge:{
   name:'Positive Charge',num:-130,gen:9,desc:'Increases the power of damaging moves used by itself and allies by 30%.',shortDesc:'Own and allies’ damaging moves have 1.3x power.',flags:{},

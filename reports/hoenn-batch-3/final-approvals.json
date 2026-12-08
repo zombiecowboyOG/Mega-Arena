@@ -1,0 +1,64 @@
+{
+  "approved": [
+    "swalot",
+    "wailord",
+    "torkoal",
+    "grumpig",
+    "spinda",
+    "flygon",
+    "cacturne",
+    "zangoose",
+    "seviper",
+    "lunatone"
+  ],
+  "revisions": {
+    "cacturne": {
+      "stats": [
+        70,
+        155,
+        110,
+        60,
+        130,
+        50
+      ],
+      "singles": 51,
+      "doubles": 51
+    },
+    "seviper": {
+      "stats": [
+        73,
+        60,
+        95,
+        140,
+        95,
+        95
+      ],
+      "ability": "Toxic Chain",
+      "singles": 47,
+      "doubles": 48
+    },
+    "lunatone": {
+      "stats": [
+        90,
+        35,
+        125,
+        145,
+        105,
+        60
+      ],
+      "newMoon": [
+        90,
+        35,
+        125,
+        105,
+        145,
+        60
+      ],
+      "singles": 59,
+      "doubles": 45
+    }
+  },
+  "policy": "No dedicated partners",
+  "reviewCommit": "658f713a03b8429075b83f398648333b55d28535",
+  "correctionCommit": "9414cea1c81940f17c8003a143ba4ebfc907aab2"
+}

@@ -106,6 +106,16 @@ rows.push(["Cacturne-Mega","Water Absorb","","Brave","bulkyPhysical","Seed Bomb|
 rows.push(["Zangoose-Mega","Toxic Boost","","Jolly","physical","Double-Edge|Close Combat|Knock Off|Quick Attack"]);
 rows.push(["Seviper-Mega","Infiltrator","","Quiet","bulkySpecial","Sludge Bomb|Flamethrower|Earthquake|Toxic"]);
 rows.push(["Lunatone-Mega","Levitate","","Modest","bulkySpecial","Power Gem|Psychic|Moonlight|Calm Mind"]);
+rows.push(["Solrock-Mega","Levitate","","Adamant","bulkyPhysical","Stone Edge|Flare Blitz|Earthquake|Morning Sun"]);
+rows.push(["Whiscash-Mega","Oblivious","","Adamant","bulkyPhysical","Aqua Tail|Earthquake|Stone Edge|Dragon Dance"]);
+rows.push(["Crawdaunt-Mega","Adaptability","","Adamant","bulkyPhysical","Crabhammer|Knock Off|Aqua Jet,Close Combat|Swords Dance"]);
+rows.push(["Claydol-Mega","Levitate","","Modest","bulkySpecial","Earth Power|Psychic|Ice Beam|Rapid Spin"]);
+rows.push(["Cradily-Mega","Storm Drain","","Bold","physicalwall","Giga Drain|Ancient Power|Recover,Rest|Toxic"]);
+rows.push(["Armaldo-Mega","Battle Armor","","Adamant","bulkyPhysical","Stone Edge|X-Scissor|Aqua Jet,Earthquake|Knock Off"]);
+rows.push(["Milotic-Mega","Competitive","","Modest","bulkySpecial","Scald|Alluring Voice,Draining Kiss,Disarming Voice|Recover|Ice Beam"]);
+rows.push(["Castform-Mega","Forecast","","Modest","bulkySpecial","Rain Dance|Weather Ball|Thunder|Ice Beam"]);
+rows.push(["Kecleon-Mega","Protean","","Adamant","bulkyPhysical","Knock Off|Drain Punch|Shadow Sneak|Recover"]);
+rows.push(["Tropius-Mega","Harvest","","Modest","bulkySpecial","Giga Drain|Dragon Pulse|Leech Seed|Roost"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

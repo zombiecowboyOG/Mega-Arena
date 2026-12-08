@@ -1374,7 +1374,7 @@ export const johtoBatchPresets={
  },
  "cacturnemega": {
   "ability": "Water Absorb",
-  "nature": "Brave",
+  "nature": "Adamant",
   "role": "bulkyPhysical",
   "evs": {
    "hp": 252,
@@ -1385,11 +1385,11 @@ export const johtoBatchPresets={
    "Seed Bomb",
    "Sucker Punch",
    "Drain Punch",
-   "Shadow Ball"
+   "Knock Off"
   ],
   "doubles": [
    "Seed Bomb",
-   "Shadow Ball",
+   "Drain Punch",
    "Sucker Punch",
    "Spiky Shield"
   ]
@@ -1418,23 +1418,23 @@ export const johtoBatchPresets={
  },
  "sevipermega": {
   "ability": "Infiltrator",
-  "nature": "Quiet",
+  "nature": "Timid",
   "role": "bulkySpecial",
   "evs": {
-   "hp": 252,
    "spa": 252,
-   "atk": 4
+   "spe": 252,
+   "hp": 4
   },
   "singles": [
    "Sludge Bomb",
    "Flamethrower",
-   "Earthquake",
-   "Toxic"
+   "Giga Drain",
+   "Glare"
   ],
   "doubles": [
    "Sludge Bomb",
    "Flamethrower",
-   "Glare",
+   "Giga Drain",
    "Protect"
   ]
  },
@@ -1450,13 +1450,259 @@ export const johtoBatchPresets={
   "singles": [
    "Power Gem",
    "Psychic",
-   "Moonlight",
-   "Calm Mind"
+   "Earth Power",
+   "Moonlight"
   ],
   "doubles": [
    "Power Gem",
    "Psychic",
    "Trick Room",
+   "Protect"
+  ]
+ },
+ "solrockmega": {
+  "ability": "Levitate",
+  "nature": "Adamant",
+  "role": "bulkyPhysical",
+  "evs": {
+   "hp": 252,
+   "atk": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Stone Edge",
+   "Flare Blitz",
+   "Earthquake",
+   "Morning Sun"
+  ],
+  "doubles": [
+   "Rock Slide",
+   "Flare Blitz",
+   "Will-O-Wisp",
+   "Protect"
+  ]
+ },
+ "whiscashmega": {
+  "ability": "Oblivious",
+  "nature": "Adamant",
+  "role": "bulkyPhysical",
+  "evs": {
+   "hp": 252,
+   "atk": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Aqua Tail",
+   "Earthquake",
+   "Stone Edge",
+   "Dragon Dance"
+  ],
+  "doubles": [
+   "Aqua Tail",
+   "High Horsepower",
+   "Stone Edge",
+   "Protect"
+  ]
+ },
+ "crawdauntmega": {
+  "ability": "Adaptability",
+  "nature": "Adamant",
+  "role": "bulkyPhysical",
+  "evs": {
+   "hp": 252,
+   "atk": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Crabhammer",
+   "Knock Off",
+   [
+    "Aqua Jet",
+    "Close Combat"
+   ],
+   "Swords Dance"
+  ],
+  "doubles": [
+   "Crabhammer",
+   "Knock Off",
+   [
+    "Aqua Jet",
+    "Close Combat"
+   ],
+   "Protect"
+  ]
+ },
+ "claydolmega": {
+  "ability": "Levitate",
+  "nature": "Modest",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Earth Power",
+   "Psychic",
+   "Ice Beam",
+   "Rapid Spin"
+  ],
+  "doubles": [
+   "Earth Power",
+   "Psychic",
+   "Trick Room",
+   "Protect"
+  ]
+ },
+ "cradilymega": {
+  "ability": "Storm Drain",
+  "nature": "Bold",
+  "role": "physicalwall",
+  "evs": {
+   "hp": 252,
+   "def": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Giga Drain",
+   "Ancient Power",
+   [
+    "Recover",
+    "Rest"
+   ],
+   "Toxic"
+  ],
+  "doubles": [
+   "Giga Drain",
+   "Ancient Power",
+   [
+    "Recover",
+    "Leech Seed"
+   ],
+   "Protect"
+  ]
+ },
+ "armaldomega": {
+  "ability": "Battle Armor",
+  "nature": "Adamant",
+  "role": "bulkyPhysical",
+  "evs": {
+   "hp": 252,
+   "atk": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Stone Edge",
+   "X-Scissor",
+   [
+    "Aqua Jet",
+    "Earthquake"
+   ],
+   "Knock Off"
+  ],
+  "doubles": [
+   "Rock Slide",
+   "X-Scissor",
+   [
+    "Aqua Jet",
+    "Knock Off"
+   ],
+   "Protect"
+  ]
+ },
+ "miloticmega": {
+  "ability": "Competitive",
+  "nature": "Modest",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Scald",
+   [
+    "Alluring Voice",
+    "Draining Kiss",
+    "Disarming Voice"
+   ],
+   "Recover",
+   "Ice Beam"
+  ],
+  "doubles": [
+   "Muddy Water",
+   [
+    "Alluring Voice",
+    "Draining Kiss",
+    "Disarming Voice"
+   ],
+   "Recover",
+   "Protect"
+  ]
+ },
+ "castformmega": {
+  "ability": "Forecast",
+  "nature": "Modest",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Rain Dance",
+   "Weather Ball",
+   "Thunder",
+   "Ice Beam"
+  ],
+  "doubles": [
+   "Rain Dance",
+   "Weather Ball",
+   "Thunder",
+   "Protect"
+  ]
+ },
+ "kecleonmega": {
+  "ability": "Protean",
+  "nature": "Adamant",
+  "role": "bulkyPhysical",
+  "evs": {
+   "hp": 252,
+   "atk": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Knock Off",
+   "Drain Punch",
+   "Shadow Sneak",
+   "Recover"
+  ],
+  "doubles": [
+   "Knock Off",
+   "Drain Punch",
+   "Fake Out",
+   "Protect"
+  ]
+ },
+ "tropiusmega": {
+  "ability": "Harvest",
+  "nature": "Modest",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Giga Drain",
+   "Dragon Pulse",
+   "Leech Seed",
+   "Roost"
+  ],
+  "doubles": [
+   "Giga Drain",
+   "Dragon Pulse",
+   "Tailwind",
    "Protect"
   ]
  }
