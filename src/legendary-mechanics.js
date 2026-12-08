@@ -112,6 +112,18 @@ export function installLegendaryMechanics(battle,key,multiplier,name,encounter){
   if(opposing(p)){blueFlame.delete(p);charged.delete(p);protectPoison(p);return;}
   if(p.side.id!=='p2'||mon)return;
   mon=p;stage10=key==='zygarde'&&p.species.id==='zygarde10';
+  // Multitype's native Type event reads the held Plate and otherwise returns
+  // Normal even after a forced setType. The boss's scripted phase takes
+  // precedence over that event; normal Arceus instances retain native typing.
+  if(key==='arceus'){
+   const nativeTypes=p.getTypes;
+   p.getTypes=function(excludeAdded,preterastallized){
+    if(!half)return nativeTypes.call(this,excludeAdded,preterastallized);
+    const types=[quarter?'Fairy':'Ghost'];
+    if(!excludeAdded&&this.addedType)types.push(this.addedType);
+    return types;
+   };
+  }
   if(stage10&&p.ability==='powerconstruct'){p.setAbility('Aura Break',p,effect);p.baseAbility='aurabreak';}
   if(key==='rayquaza'&&encounter?.bossPreset==='rayquaza'){p.canMegaEvo=null;p.canMegaEvoX=null;p.canMegaEvoY=null;}
   // Wrap actual HP recomputation: the native Tera Shift and Mega/Primal
