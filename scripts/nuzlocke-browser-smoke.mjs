@@ -47,6 +47,10 @@ try{
   await page.locator('#challenge-permanent-fainting').check();
   await page.locator('#challenge-start').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.permanentFainting),true);
+  const firstOwnedDraft=await page.evaluate(()=>({run:JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run,collection:JSON.parse(localStorage.getItem('mega.collection.v1'))}));
+  const initialOwned=firstOwnedDraft.collection||(await import('../src/collection.js')).freshCollection();
+  assert.ok(firstOwnedDraft.run.choices.every(k=>initialOwned.pokemon.includes(k)), 'Nuzlocke choices must be unlocked');
+
   assert.ok(await page.locator('#challenge-permanent-fainting').isDisabled());
   await page.locator('#challenge-draft').waitFor({state:'visible'});
   assert.equal(await page.locator('#challenge-choices .draft-card').count(),3,await page.locator('#challenge-status').textContent());
@@ -65,6 +69,10 @@ try{
   for(let i=1;i<6;i++)await page.locator('#challenge-choices .draft-card').first().getByRole('button',{name:'Choose',exact:true}).click();
   await page.locator('#challenge-mega-step').waitFor({state:'visible'});
   assert.ok(await page.locator('#challenge-mega option').count()>0);
+  const ownedDraft=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run);
+  assert.ok(ownedDraft.picks.every(k=>initialOwned.pokemon.includes(k)));
+  assert.ok(initialOwned.megas.includes(ownedDraft.draftLoadout.key.split(':').at(-1)));
+
   assert.equal(await page.locator('#challenge-loadout .team-slot').count(),6);
   const preview=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.draftLoadout);
   const nickname='DraftTest';
@@ -194,6 +202,7 @@ try{
   assert.deepEqual(await page.locator('#collection-source option').evaluateAll(options=>options.map(o=>o.value).sort()),['achievement:trainers-1','legacy:jolteonmega:kanto']);
   await page.selectOption('#collection-source','legacy:jolteonmega:kanto');
   assert.equal(await page.locator('#collection-choice option').count(),1);
+  assert.equal(await page.locator('#collection-choice').inputValue(),'random');
   const {displaySpecies}=await import('../src/protocol.js');
   async function claimAndReveal(kind){
    const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1'))||null);
@@ -534,6 +543,13 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'pwt');
   // Restricted drafts use the actual UI and stay separate from standard progress.
   await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.run=null;localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));});
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
+  await page.selectOption('#challenge-region','kanto');await page.selectOption('#challenge-format',format);
+  // With only starter ownership, a generation with no compatible Mega stays locked.
+  await page.selectOption('#challenge-league','generation');await page.selectOption('#challenge-league-value','9');
+  assert.ok(await page.locator('#challenge-start').isDisabled());
+  // Give the restricted Water league enough owned families, not temporary rentals.
+  await page.evaluate(({pokemon,megas})=>{const c=JSON.parse(localStorage.getItem('mega.collection.v1'))||{version:1,claimed:{}};localStorage.setItem('mega.collection.v1',JSON.stringify({...c,pokemon,megas}));},{pokemon:exchangeCatalog.filter(p=>!p.mega).map(p=>p.id),megas:exchangeCatalog.filter(p=>p.mega).map(p=>p.id)});
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
   await page.selectOption('#challenge-region','kanto');await page.selectOption('#challenge-format',format);
   await page.selectOption('#challenge-league','monotype');await page.selectOption('#challenge-league-value','Water');
