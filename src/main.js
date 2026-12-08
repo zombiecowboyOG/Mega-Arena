@@ -1032,14 +1032,14 @@ function refreshAchievements(){
  if(!achievementRows)return;
  try{
   const old=new Set(achievementRows.filter(a=>a.earned).map(a=>a.id));
-  achievementRows=achievements(challengeProgress,battleStats,shinyCollection,battleFeatProgress,frontierProgress);
+  achievementRows=achievements(challengeProgress,battleStats,shinyCollection,battleFeatProgress,frontierProgress,royaleProgress,pwtProgress);
   const unlocked=achievementRows.filter(a=>a.earned&&!old.has(a.id));
   if(unlocked.length){$('achievement-notice').hidden=false;$('achievement-message').textContent='Achievement unlocked: '+unlocked.map(a=>a.name).join(', ')+(unlocked.some(a=>achievementReward(a.id))?' · Collection rewards available.':'');}
   renderAchievements();renderCollection();
  }catch(e){console.error('Achievements:',e);}
 }
 function initAchievements(){
- achievementRows=achievements(challengeProgress,battleStats,shinyCollection,battleFeatProgress,frontierProgress);
+ achievementRows=achievements(challengeProgress,battleStats,shinyCollection,battleFeatProgress,frontierProgress,royaleProgress,pwtProgress);
  $('achievement-filter').onchange=renderAchievements;$('achievement-category').onchange=renderAchievements;
  $('achievement-dismiss').onclick=()=>{$('achievement-notice').hidden=true;};
  $('achievement-view').onclick=()=>{openTab('achievements');$('achievement-panel').open=true;$('achievement-panel').scrollIntoView({block:'start'});$('achievement-notice').hidden=true;};
@@ -1269,14 +1269,14 @@ function renderPwt(){
  $('pwt-opponent').textContent='';$('pwt-portrait').hidden=true;
  if(r?.status==='ready'){const e=pwtEncounter(pwtProgress),t=e.trainer;setTrainerPortrait($('pwt-portrait'),t);$('pwt-opponent').textContent=t.role+' '+t.name+' · Ace: '+(trainerAceMega(t,frontierBuilds(f))!=='none'?'Mega ':'')+t.ace;}
  $('pwt-records').replaceChildren(...pwtDivisions.map(x=>element('li',x.label+' · '+(pwtProgress.records[x.id+':'+f]?.wins||0)+' titles · '+(pwtUnlocked(pwtProgress,x.id,f,frontierProgress,royaleProgress,challengeProgress)?'Unlocked':'Locked'))));
- const audit=pwtAceAudit(catalog);const endgame=pwtEndgameStatus(challengeProgress,frontierProgress,royaleProgress,pwtProgress);
+ const audit=pwtAceAudit(catalog);
  $('pwt-endgame').textContent='Repeat championships count toward records and daily challenges, not permanent collection rewards.';
  $('pwt-ace-count').textContent=audit.released+' of '+audit.totalReleased+' released Mega/Primal forms assigned · '+audit.reserved+' distinct future/active Mega reservations';
  $('pwt-battle').hidden=!(session?.royale?.pwt||pendingRoyale?.pwt);
  $('pwt-battle-label').textContent='PWT · '+(r?pwtDivisions.find(x=>x.id===r.division).label:'')+' · '+teamFormatLabel(r?.format||f)+' · Round '+(Math.min(3,(r?.round||0)+1))+'/3';
  if(pwtStorageError)$('pwt-status').textContent='Progress could not be saved.';
 }
-function savePwt(next){pwtProgress=next;try{localStorage.setItem(PWT_KEY,JSON.stringify(next));pwtStorageError=false;}catch{pwtStorageError=true;}renderPwt();renderCollection();}
+function savePwt(next){pwtProgress=next;try{localStorage.setItem(PWT_KEY,JSON.stringify(next));pwtStorageError=false;}catch{pwtStorageError=true;}renderPwt();refreshAchievements();renderCollection();}
 function initPwt(){
  const division=$('pwt-division');for(const d of pwtDivisions){const o=element('option',d.label);o.value=d.id;division.append(o);}
  $('pwt-format').onchange=division.onchange=renderPwt;
