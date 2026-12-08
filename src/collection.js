@@ -33,12 +33,12 @@ export function requireOwnedTeam(dex,catalog,collection,team){
 export const clearReward=tier=>({pokeball:{pokemon:1,megas:1},greatball:{pokemon:2,megas:1},ultraball:{pokemon:3,megas:2},masterball:{pokemon:4,megas:3}}[tier]||{pokemon:1,megas:1});
 const recordKey=(mega,region,format)=>mega+':'+region+(format==='doubles'?':doubles':'');
 import {royaleRewardSources} from './royale.js';
-import {specializedRecords,leagueLabel} from './specialized-leagues.js';
+import {specializedRecords,leagueLabel,leagueKey} from './specialized-leagues.js';
 import {pwtRewardSources} from './pwt.js';
 import {frontierRewardSources} from './frontier.js';
 import {achievementRewardSources} from './achievement-rewards.js';
 export function rewardSources(progress,frontier=null,achievementRows=[],royale=null,pwt=null){
- const out=[],seen=new Set(),represented=new Map(),firstRegionFormats=new Set();
+ const out=[],seen=new Set(),represented=new Map(),firstRegionFormats=new Set(),firstSpecialized=new Set();
  for(const entry of progress?.hall||[]){
   if(!entry?.id||seen.has(entry.id)||!entry.mega||!Array.isArray(entry.team)||entry.team.length!==6)continue;
   seen.add(entry.id);const key=recordKey(entry.mega,entry.region,entry.format);
@@ -46,7 +46,7 @@ export function rewardSources(progress,frontier=null,achievementRows=[],royale=n
   const regionFormat=entry.region+':'+(entry.format==='doubles'?'doubles':'singles'),first=!firstRegionFormats.has(regionFormat);
   firstRegionFormats.add(regionFormat);
   const reward=clearReward(entry.tier);
-  out.push({key:'hall:'+entry.id,label:entry.region+' · '+entry.format+' · '+entry.difficulty+(first?'':' · Repeat clear'),team:[...new Set(entry.team.map(s=>id(s.species)))],mega:entry.mega,pokemon:first?reward.pokemon:0,megas:!first&&(entry.difficulty==='easy'||entry.tier==='pokeball')?0:reward.megas});
+  out.push({key:'hall:'+entry.id,label:entry.region+' · '+entry.format+' · '+entry.difficulty+(first?'':' · Repeat clear'),team:[...new Set(entry.team.map(s=>id(s.species)))],mega:entry.mega,pokemon:first?reward.pokemon:0,megas:first?reward.megas:0});
  }
  // A pre-Hall crest proves the number of clears, not the individual drafts
  // or every clear's difficulty. Preserve legacy credits when difficulty is unknown;
@@ -56,10 +56,10 @@ export function rewardSources(progress,frontier=null,achievementRows=[],royale=n
   if(missing){
    const [regionId,format='singles']=region.split(':'),regionFormat=regionId+':'+format,first=!firstRegionFormats.has(regionFormat);
    firstRegionFormats.add(regionFormat);
-   out.push({key:'legacy:'+key,label:'Earlier '+region.replace(':doubles',' doubles')+' clears ('+missing+')',team:[],mega:null,pokemon:first?1:0,megas:r.difficulty==='easy'?(first?1:0):missing});
+   out.push({key:'legacy:'+key,label:'Earlier '+region.replace(':doubles',' doubles')+' clears ('+missing+')',team:[],mega:null,pokemon:first?1:0,megas:first?1:0});
   }
  }
- for(const h of specializedRecords(progress)){if(!h.id||seen.has(h.id)||!h.mega||!Array.isArray(h.team)||h.team.length!==6||h.difficulty==='easy')continue;seen.add(h.id);out.push({key:'hall:'+h.id,label:leagueLabel(h.league)+' · '+h.region+' · '+h.format+' · '+h.difficulty,team:[],mega:h.mega,pokemon:0,megas:clearReward(h.tier).megas});}
+ for(const h of specializedRecords(progress)){if(!h.id||seen.has(h.id)||!h.mega||!Array.isArray(h.team)||h.team.length!==6)continue;seen.add(h.id);const key=[leagueKey(h.league),h.region,h.format].join(':');if(firstSpecialized.has(key))continue;firstSpecialized.add(key);out.push({key:'hall:'+h.id,label:leagueLabel(h.league)+' · '+h.region+' · '+h.format+' · '+h.difficulty,team:[...new Set(h.team.map(s=>id(s.species)))],mega:h.mega,...clearReward(h.tier)});}
  return [...out.reverse(),...frontierRewardSources(frontier),...achievementRewardSources(achievementRows),...royaleRewardSources(royale),...pwtRewardSources(pwt)];
 }
 export function pendingRewards(collection,progress,frontier=null,achievementRows=[],royale=null,pwt=null){
@@ -67,7 +67,7 @@ export function pendingRewards(collection,progress,frontier=null,achievementRows
 }
 export function rewardChoices(catalog,collection,reward,kind){
  if(!['pokemon','megas'].includes(kind))throw Error('Invalid reward type.');
- const pool=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p));
+ const pool=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p)&&(!p.mega||collection.pokemon.includes(id(p.set.species))));
  return {random:pool,drafted:pool.filter(p=>kind==='megas'?p.id===reward.mega:reward.team.includes(p.id))};
 }
 export function redeemReward(catalog,collection,progress,source,kind,choice='random',rng=Math.random,frontier=null,achievementRows=[],royale=null,pwt=null){
@@ -75,10 +75,9 @@ export function redeemReward(catalog,collection,progress,source,kind,choice='ran
  if(!reward||!['pokemon','megas'].includes(kind)||reward[kind]<1)throw Error('No unclaimed reward of this type.');
  const choices=rewardChoices(catalog,collection,reward,kind);
  const selected=choice==='random'?pickWeighted(choices.random,rng):choices.drafted.find(p=>p.id===choice);
- if(!selected)throw Error(choice==='random'?'All available forms of this type are already unlocked.':'Choose a locked Pokémon or Mega eligible for this reward.');
+ if(!selected)throw Error(choice==='random'?'No eligible locked forms remain. Mega rewards require an already-owned base Pokémon.':'Choose a locked Pokémon or Mega eligible for this reward.');
  const next={...collection,pokemon:[...collection.pokemon],megas:[...collection.megas],claimed:{...collection.claimed}};
  next[kind]=[...new Set([...next[kind],selected.id])].sort();
- if(selected.mega)next.pokemon=[...new Set([...next.pokemon,id(selected.set.species)])].sort();
  const previous=next.claimed[source]||{pokemon:0,megas:0};
  next.claimed[source]={...previous,[kind]:previous[kind]+1};
  return {collection:next,selected};
