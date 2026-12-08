@@ -23,9 +23,9 @@ export function leagueCatalog(dex,catalog,league){
 }
 export function leagueAvailability(dex,catalog,league){
  const builds=leagueCatalog(dex,catalog,league),regular=builds.filter(p=>!p.mega&&!occupiesMegaSlot(dex,p.set)),families=new Set(regular.map(p=>p.family||id(p.base))),megaBases=new Set(builds.filter(p=>p.mega).map(p=>id(p.set.species))),megaFamilies=new Set(regular.filter(p=>megaBases.has(id(p.set.species))).map(p=>p.family||id(p.base)));
- // Eight families permit six picks with three choices each. Three compatible
- // Mega families guarantee three final choices even if none was drafted earlier.
- return {available:families.size>=8&&megaFamilies.size>=3,families:families.size,megaFamilies:megaFamilies.size};
+ // Eight families permit six picks with three ordinary choices. A final
+ // Mega-required round can offer fewer choices when the pool is small.
+ return {available:families.size>=8&&megaFamilies.size>=1,families:families.size,megaFamilies:megaFamilies.size};
 }
 export function requireLeagueTeam(dex,catalog,league,team,mega){
  if(!league)return;
