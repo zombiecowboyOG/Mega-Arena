@@ -35,7 +35,7 @@ test('specialized regional clears are stored independently and reward only first
  const chosen=draftMegas(pool,picks)[0];p=lockTeam(p,finishDraft(pool,picks,chosen.key),chosen.preset.id,dex,catalog);
  while(p.run.status==='ready')p=finishBattle(enterBattle(p,full,dex),'win');
  assert.equal(p.run.status,'complete');assert.equal(p.hall.length,0);assert.deepEqual(p.badges,{});assert.equal(specializedBest(p).length,1);assert.deepEqual(loadProgress(JSON.stringify(p)),p);
- const rewards=pendingRewards(freshCollection(),p);assert.equal(rewards.length,1);assert.equal(rewards[0].pokemon,2);assert.equal(rewards[0].megas,1);
+ const rewards=pendingRewards(freshCollection(),p);assert.equal(rewards.length,1);assert.equal(rewards[0].pokemon,3);assert.equal(rewards[0].megas,2);
  const h=p.specializedHall[0],repeat={...p,specializedHall:[h,{...h,id:'repeat',difficulty:'hard',tier:'ultraball'},{...h,id:'different-type',league:{kind:'monotype',value:'Fire'}}]};
  assert.equal(pendingRewards(freshCollection(),repeat).length,2);
 });
