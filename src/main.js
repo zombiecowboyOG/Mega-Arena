@@ -1016,6 +1016,7 @@ function renderAchievements(){
  const earned=achievementRows.filter(a=>a.earned).length;
  $('achievement-count').textContent=earned+' / '+achievementRows.length+' earned';
  $('achievement-total').max=achievementRows.length;$('achievement-total').value=earned;
+ const pending=new Map(pendingRewards(pokemonCollection,challengeProgress,frontierProgress,achievementRows,royaleProgress,pwtProgress).map(r=>[r.key,r]));
  const filtered=achievementRows.filter(a=>(category==='all'||a.category===category)&&(status==='all'||(status==='earned')===a.earned));
  list.replaceChildren();
  for(const a of filtered){
@@ -1023,11 +1024,11 @@ function renderAchievements(){
   const head=element('div');head.className='achievement-head';head.append(element('strong',a.name),element('small',a.earned?'Earned':'Locked'));card.append(head,element('small',a.category),element('p',a.description));
   const reward=achievementReward(a.id);
   if(reward){
-   const claimed=pokemonCollection.claimed['achievement:'+a.id]||{pokemon:0,megas:0},remaining={pokemon:Math.max(0,reward.pokemon-claimed.pokemon),megas:Math.max(0,reward.megas-claimed.megas)};
+   const remaining=pending.get('achievement:'+a.id)||{pokemon:0,megas:0};
    const available=remaining.pokemon||remaining.megas;
    const summary=element('small',achievementRewardLabel(reward)+' · '+reward.tier+(a.earned?(available?' · Available: '+achievementRewardLabel(remaining):' · Claimed'):''));summary.className='achievement-reward';card.append(summary);
    if(a.earned&&available){const b=button('Claim reward',()=>{openTab('teams');$('collection-panel').open=true;renderCollection();$('collection-source').value='achievement:'+a.id;$('collection-kind').value=remaining.pokemon?'pokemon':'megas';renderCollection();$('collection-panel').scrollIntoView({block:'start'});},!!session);card.append(b);}
-  }else card.append(element('small','Reward included in the related clear or Symbol.'));
+  }else card.append(element('small',a.id.startsWith('specialized-')?'Counts toward collective league milestones.':'Reward included in the related clear or Symbol.'));
   const progress=element('progress');progress.max=a.target;progress.value=a.current;progress.setAttribute('aria-label',a.name+' progress');const line=element('div');line.className='achievement-progress';line.append(progress,element('small',a.current+' / '+a.target));card.append(line);list.append(card);
  }
  if(!filtered.length)list.append(element('p','No achievements match these filters.'));
