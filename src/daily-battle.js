@@ -3,10 +3,10 @@
 import {formGeneration} from './specialized-leagues.js';
 import {parseCondition} from './protocol.js';
 const id=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const side=x=>/^p([12])[a-d]?: /.exec(x||'')?.[1];
+const side=x=>{const n=/^p([1-4])[a-d]?: /.exec(x||'')?.[1];return n==='4'?'2':n;};
 const position=x=>/^p1([a-d])?: /.exec(x||'')?.[1]||'a';
-const name=x=>String(x||'').replace(/^p[12][a-d]?: /,'');
-const identity=x=>side(x)+':'+name(x);
+const name=x=>String(x||'').replace(/^p[1-4][a-d]?: /,'');
+const identity=x=>(/^p([1-4])/.exec(x||'')?.[1]||'')+':'+name(x);
 const weatherKeys={raindance:'rain',primordialsea:'rain',sunnyday:'sun',desolateland:'sun',sandstorm:'sand',snow:'snow',hail:'snow',snowscape:'snow'};
 export function createDailyBattle(dex,team,{difficulty='normal',named=false}={}){
  const members=team.map(s=>dex.species.get(s.species)).filter(s=>s.exists);
