@@ -598,7 +598,8 @@ try{
    await page.evaluate(team=>{const lib=JSON.parse(localStorage.getItem('mega.teams.v1'));lib.teams.push({id:'legendary-smoke',name:'Legendary smoke',format:'singles',text:team});localStorage.setItem('mega.teams.v1',JSON.stringify(lib));},legendaryTeam);
    await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="legendary"]').click();
    await page.selectOption('#legendary-team-source','legendary-smoke');await page.selectOption('#legendary-boss','mewtwo');await page.locator('#legendary-start').click();await page.locator('#start').click();
-   await page.waitForFunction(()=>document.querySelector('#stop')&&!document.querySelector('#stop').disabled);
+   await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
+   await page.locator('#actions button').first().click();await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your move');
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.pwt.v1')).legendary.records.mewtwo.forfeit),1);
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'legendary');
