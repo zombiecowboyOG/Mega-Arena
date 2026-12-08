@@ -48,7 +48,7 @@ test('every opponent has a legal team for both formats and only the reserved rel
  }
 });
 
-import {freshCollection,pendingRewards,redeemReward,validCollection} from './collection.js';
+import {freshCollection,pendingRewards,redeemReward,validCollection,infiniteBudget,otherRewardBudget,bankInfiniteCredits} from './collection.js';
 test('Royale claims are format-specific, one-time, and persisted in the collection ledger',()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);let p=freshRoyale();for(let i=0;i<5;i++)p=finishRoyale(p,royaleEncounter(p,'singles'),'win');
  const source='royale:singles:V',c=freshCollection();assert.equal(pendingRewards(c,null,null,[],p).length,1);const next=redeemReward(catalog,c,null,source,'pokemon','random',()=>0,null,[],p).collection;assert.ok(validCollection(next));assert.equal(pendingRewards(next,null,null,[],p)[0].pokemon,0);assert.throws(()=>redeemReward(catalog,next,null,source,'pokemon','random',()=>0,null,[],p),/No unclaimed/);
@@ -59,4 +59,21 @@ test('finite pool covers every remaining released Mega without duplicate reserva
  const reserved=new Set(old.flatMap(t=>[t.preferredMega||id(t.ace)+'mega',trainerAceMega(t,catalog).split(':').at(-1)]));
  assert.deepEqual(pool.map(t=>t.preferredMega).sort(),catalog.filter(p=>p.mega&&!reserved.has(p.id)).map(p=>p.id).sort());
  for(const t of pool)assert.equal(trainerAceMega(t,catalog).split(':').at(-1),t.preferredMega);
+});
+
+test('remaining collection budget covers the released catalogue and is earned only through unique Infinite wins',t=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),collection=freshCollection(),other=otherRewardBudget(),budget=infiniteBudget(catalog);
+ assert.deepEqual(other,{pokemon:314,megas:231});
+ for(const kind of ['pokemon','megas']){
+  const locked=catalog.filter(p=>p.mega===(kind==='megas')&&!collection[kind].includes(p.id)).length;
+  assert.equal(budget[kind],Math.max(0,locked-other[kind]));
+ }
+ t.diagnostic('COLLECTION_BUDGET '+JSON.stringify({regular:catalog.filter(p=>!p.mega).length,mega:catalog.filter(p=>p.mega).length,other,infinite:budget,challengers:infinitePool().length}));
+ let p=freshRoyale();for(let i=0;i<26;i++)p=finishRoyale(p,royaleEncounter(p,'singles'),'win',()=>.5);
+ const key='royale:infinite:collection',get=(c,p)=>pendingRewards(c,null,null,[],p,null,catalog).find(r=>r.key===key);
+ assert.equal(get(collection,p),undefined);
+ let last=0;while(!infiniteStatus(p).complete){const e=royaleEncounter(p,'singles');p=bankInfiniteCredits(finishRoyale(p,e,'win'),catalog);const n=get(collection,p)?.pokemon||0;assert.ok(n>=last);last=n;}
+ assert.deepEqual(p.infiniteCredits,budget);assert.equal(get(collection,p)?.pokemon||0,budget.pokemon);assert.equal(get(collection,p)?.megas||0,budget.megas);
+ assert.deepEqual(loadRoyale(JSON.stringify(p)),p);
+ if(budget.pokemon){const next=redeemReward(catalog,collection,null,key,'pokemon','random',()=>0,null,[],p).collection;assert.equal(get(next,p)?.pokemon||0,budget.pokemon-1);}
 });
