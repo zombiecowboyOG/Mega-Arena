@@ -8,7 +8,7 @@ import {trainers,trainerAceMega} from './trainers.js';
 import {frontierBrains,facilities,frontierFormatsFor} from './frontier.js';
 import {royaleTrainers} from './royale.js';
 import {freshCollection,pendingRewards,redeemReward,validCollection} from './collection.js';
-import {pwtNewTrainers,pwtDivisions,pwtPool,pwtSize,pwtAceAudit,pwtUnlocked,freshPwt,beginPwt,pwtBracket,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,validPwt,loadPwt,pwtRewardSources,abandonPwt} from './pwt.js';
+import {pwtNewTrainers,pwtDivisions,pwtPool,pwtEligiblePool,pwtSize,pwtAceAudit,pwtUnlocked,freshPwt,beginPwt,pwtBracket,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,validPwt,loadPwt,pwtRewardSources,abandonPwt} from './pwt.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 const buildsByFormat={singles:catalog,doubles:doublesCatalog(Dex,dex,catalog)};
 const playerTeam=f=>['jolteonmega','blastoise','nidoking','arcanine'].slice(0,pwtSize(f)).map(k=>buildsByFormat[f].find(p=>p.id===k).set);
@@ -34,9 +34,9 @@ test('all entrants can field a legal team, with only their assigned released Meg
   }
  }
 });
-test('all 36 division-format tournaments advance through three seeded battles; gates, retries, trophies, claims and saves',()=>{
+test('World Masters in both formats advances through three seeded battles; retries, trophies, claims and saves',()=>{
  let p=freshPwt();
- assert.equal(pwtUnlocked(p,'leaders','singles',null,null),false);assert.equal(pwtUnlocked(p,'brains','singles',null,null),false);assert.equal(pwtUnlocked(p,'royale','singles',null,null),false);
+ assert.deepEqual(pwtDivisions,[{id:'masters',label:'World Masters'}]);assert.equal(pwtUnlocked(p,'leaders','singles',null,null),false);assert.equal(pwtUnlocked(p,'masters','singles',null,null),true);
  for(const f of ['singles','doubles'])for(const d of pwtDivisions){
   assert.ok(pwtUnlocked(p,d.id,f,completeFrontier,completeRoyale),d.id);
   p=begin(p,d.id,f);assert.ok(validPwt(p));assert.equal(pwtBracket(p.run).rounds[0].length,4);
@@ -50,9 +50,25 @@ test('all 36 division-format tournaments advance through three seeded battles; g
  }
  assert.equal(pwtRewardSources(p).length,pwtDivisions.length*2);
  assert.equal(Object.values(p.battles).reduce((n,r)=>n+r.win,0),pwtDivisions.length*2*3);
- let c=freshCollection();const source='pwt:kanto:singles';
+ let c=freshCollection();const source='pwt:masters:singles';
  const result=redeemReward(catalog,c,null,source,'megas','random',()=>0,null,[],null,p);c=result.collection;assert.ok(validCollection(c));assert.equal(pendingRewards(c,null,null,[],null,p).find(r=>r.key===source).megas,0);
- p=begin(p,'kanto','singles');assert.equal(abandonPwt(p).run.status,'failed');
- p=begin(abandonPwt(p),'kanto','singles');let e=pwtEncounter(p);p=finishPwt(enterPwt(p,e),e,'loss');assert.equal(p.run.status,'failed');
+ p=begin(p,'masters','singles');assert.equal(abandonPwt(p).run.status,'failed');
+ p=begin(abandonPwt(p),'masters','singles');let e=pwtEncounter(p);p=finishPwt(enterPwt(p,e),e,'loss');assert.equal(p.run.status,'failed');
  assert.equal(pwtRewardSources(p).length,pwtDivisions.length*2);
+});
+
+test('PWT pool derives permanent boss eligibility from either format without granting collection rewards',()=>{
+ const initial=pwtEligiblePool(null,null,null);
+ assert.equal(initial.length,pwtNewTrainers.length);
+ assert.ok(!initial.some(t=>t.key==='brock'||t.key==='frontier-anabel-silver'||t.key==='za-zach'));
+ const progress={defeatedTrainers:['brock']},frontier={records:{'tower:doubles':{silver:{}}}},royale={singles:{cleared:1},doubles:{cleared:0}};
+ const eligible=pwtEligiblePool(progress,frontier,royale);
+ for(const k of ['brock','frontier-anabel-silver','za-zach'])assert.ok(eligible.some(t=>t.key===k),k);
+ assert.ok(!eligible.some(t=>t.key==='frontier-palmer-gold'||t.key==='za-yvon'));
+ assert.equal(pwtRewardSources(freshPwt()).length,0);
+ const fresh=beginPwt(freshPwt(),dex,catalog,{division:'masters',format:'singles',team:playerTeam('singles'),rng:()=>.4});
+ assert.ok(fresh.run.entrants.every(k=>initial.some(t=>t.key===k)));
+ assert.equal(new Set(fresh.run.entrants).size,7);
+ const both=pwtEligiblePool(null,null,{singles:{cleared:26},doubles:{cleared:26}});
+ assert.ok(both.some(t=>t.key==='za-taunie')&&both.some(t=>t.key==='za-urbain'));
 });
