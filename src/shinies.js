@@ -1,4 +1,5 @@
 // Cosmetic progression, independent of battle stats and regional challenge saves.
+import {validDaily} from './daily-challenges.js';
 export const SHINY_STORAGE_KEY='mega.shinies.v1';
 export const SHINY_ODDS=256;
 const normalize=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -12,14 +13,14 @@ export function shinyKey(dex,species){
  return s.id||normalize(s.name);
 }
 export function loadShinies(raw){
- const unlocked=Object.create(null);
+ const unlocked=Object.create(null);let daily;
  try{
-  const data=JSON.parse(raw);
+  const data=JSON.parse(raw);if(data?.version===1&&validDaily(data.daily))daily=data.daily;
   if(data?.version===1&&data.unlocked&&typeof data.unlocked==='object'){
    for(const [key,enabled] of Object.entries(data.unlocked))if(/^[a-z0-9]+$/.test(key)&&typeof enabled==='boolean')unlocked[key]=enabled;
   }
  }catch{}
- return {version:1,unlocked};
+ return {version:1,unlocked,...(daily?{daily}:{})};
 }
 export const hasShiny=(collection,key)=>Object.hasOwn(collection.unlocked,key);
 export const shinyEnabled=(collection,key)=>hasShiny(collection,key)&&collection.unlocked[key]===true;
