@@ -6,6 +6,7 @@ import {buildCatalog,doublesCatalog} from './builds.js';
 import {validateTeam} from './validation.js';
 import {trainers,trainerAceMega} from './trainers.js';
 import {frontierBrains} from './frontier.js';
+import {isLegendaryExclusive} from './legendary-battles.js';
 import {infinitePool,infiniteStatus} from './infinite-royale.js';
 import {pwtEligiblePool,pwtPool} from './pwt.js';
 import {freshRoyale,loadRoyale,validRoyale,royaleTrainers,royaleEncounter,royaleOpponentTeam,finishRoyale,royaleRewardSources,ROYALE_RANKS} from './royale.js';
@@ -57,7 +58,7 @@ test('Royale claims are format-specific, one-time, and persisted in the collecti
 test('finite pool covers every remaining released Mega without duplicate reservations',()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),pool=infinitePool(),old=pwtPool('masters').filter(t=>!t.key.startsWith('infinite-'));
  const reserved=new Set(old.flatMap(t=>[t.preferredMega||id(t.ace)+'mega',trainerAceMega(t,catalog).split(':').at(-1)]));
- assert.deepEqual(pool.map(t=>t.preferredMega).sort(),catalog.filter(p=>p.mega&&!reserved.has(p.id)).map(p=>p.id).sort());
+ assert.deepEqual(pool.map(t=>t.preferredMega).sort(),catalog.filter(p=>p.mega&&!reserved.has(p.id)&&!isLegendaryExclusive(p)).map(p=>p.id).sort());
  for(const t of pool)assert.equal(trainerAceMega(t,catalog).split(':').at(-1),t.preferredMega);
 });
 
@@ -65,7 +66,7 @@ test('remaining collection budget covers the released catalogue and is earned on
  const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),collection=freshCollection(),other=otherRewardBudget(),budget=infiniteBudget(catalog);
  assert.deepEqual(other,{pokemon:314,megas:231});
  for(const kind of ['pokemon','megas']){
-  const locked=catalog.filter(p=>p.mega===(kind==='megas')&&!collection[kind].includes(p.id)).length;
+  const locked=catalog.filter(p=>p.mega===(kind==='megas')&&!collection[kind].includes(p.id)&&!isLegendaryExclusive(p)).length;
   assert.equal(budget[kind],Math.max(0,locked-other[kind]));
  }
  t.diagnostic('COLLECTION_BUDGET '+JSON.stringify({regular:catalog.filter(p=>!p.mega).length,mega:catalog.filter(p=>p.mega).length,other,infinite:budget,challengers:infinitePool().length}));
