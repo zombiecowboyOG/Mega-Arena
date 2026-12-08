@@ -1,0 +1,81 @@
+name: Corsola replacement ability trials
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/corsola-ability-trials.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: corsola, format: singles, variant: control}
+          - {focus: corsola, format: singles, variant: solid-rock}
+          - {focus: corsola, format: singles, variant: regenerator}
+          - {focus: corsola, format: singles, variant: purifying-salt}
+          - {focus: corsola, format: singles, variant: sap-sipper}
+          - {focus: corsola, format: singles, variant: solid-rock-special}
+          - {focus: corsola, format: singles, variant: regenerator-special}
+          - {focus: corsola, format: singles, variant: purifying-salt-special}
+          - {focus: corsola, format: singles, variant: sap-sipper-special}
+          - {focus: corsola, format: doubles, variant: control}
+          - {focus: corsola, format: doubles, variant: solid-rock}
+          - {focus: corsola, format: doubles, variant: regenerator}
+          - {focus: corsola, format: doubles, variant: purifying-salt}
+          - {focus: corsola, format: doubles, variant: sap-sipper}
+    runs-on: ubuntu-latest
+    env:
+      CORSOLA_ABILITY_FOCUS: ${{ matrix.focus }}
+      CORSOLA_ABILITY_FORMAT: ${{ matrix.format }}
+      CORSOLA_ABILITY_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/corsola-ability-trials.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corsola-ability-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: corsola-ability-*
+          merge-multiple: true
+          path: reports/corsola-ability-trials
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[["corsola","singles","control"],["corsola","singles","solid-rock"],["corsola","singles","regenerator"],["corsola","singles","purifying-salt"],["corsola","singles","sap-sipper"],["corsola","singles","solid-rock-special"],["corsola","singles","regenerator-special"],["corsola","singles","purifying-salt-special"],["corsola","singles","sap-sipper-special"],["corsola","doubles","control"],["corsola","doubles","solid-rock"],["corsola","doubles","regenerator"],["corsola","doubles","purifying-salt"],["corsola","doubles","sap-sipper"]],summary=[],missing=[];
+          for(const [name,format,variant] of variants){
+           const file='reports/corsola-ability-trials/'+name+'-'+format+'-'+variant+'.json';
+           if(!existsSync(file)){missing.push({name,format,variant});continue;}
+           const r=JSON.parse(readFileSync(file,'utf8'));
+           const {rows,focusTeamSets,opponentTeamSets,...rest}=r;
+           summary.push(rest);
+          }
+          writeFileSync('reports/corsola-ability-trials/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/corsola-ability-trials
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Corsola replacement ability trials'
+            git push origin main
+          fi

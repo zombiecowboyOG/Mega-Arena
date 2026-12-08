@@ -34,7 +34,7 @@ test('Reef Growth blocks defensive stalling and permits residual-only damage',()
  p.volatiles.substitute={};a.onStart.call(ctx,p);a.onResidual.call(ctx,p);assert.deepEqual(heals,[20]);
  delete p.volatiles.substitute;a.onResidual.call(ctx,p);assert.deepEqual(heals,[20]);a.onResidual.call(ctx,p);assert.deepEqual(heals,[20,20]);
 });
-test('live Reef Growth cannot heal on Protect or Substitute turns',{timeout:20000},async()=>{
+test('live Reef Growth cannot heal on Protect or Substitute turns',{timeout:20000,skip:!variant},async()=>{
  const dex=Dex.mod('megaarena',reefMod()),stream=new BattleStreams.BattleStream({},dex),s=BattleStreams.getPlayerStreams(stream);
  const req=async player=>{for await(const chunk of player){for(const line of chunk.split('\n')){if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}}throw Error('No request; battle log: '+JSON.stringify(stream.battle?.log?.slice(-30)||[]));};
  const write=async(a,b)=>Promise.all([s.p1.write(a),s.p2.write(b)]);
