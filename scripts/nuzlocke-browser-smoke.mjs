@@ -143,7 +143,8 @@ try{
   await page.locator('[data-tab="achievements"]').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   assert.equal(await page.locator('[data-achievement="clears-1"]').getAttribute('data-earned'),'false');
-  assert.equal(await page.locator('#achievement-list .achievement-card').count(),133);
+  assert.equal(await page.locator('#achievement-list .achievement-card').count(),149);
+  await page.selectOption('#achievement-category','Specialized Leagues');assert.equal(await page.locator('#achievement-list .achievement-card').count(),43);assert.equal(await page.locator('[data-achievement="specialized-all-monotype-singles-masterball"] progress').getAttribute('max'),'18');assert.equal(await page.locator('[data-achievement="specialized-all-generation-doubles-pokeball"] progress').getAttribute('max'),'9');
   await page.selectOption('#achievement-category','Battle Feats');assert.equal(await page.locator('#achievement-list .achievement-card').count(),25);
   assert.equal(await page.locator('[data-achievement="feat-horn-to-horn"]').getAttribute('data-earned'),'false');
   assert.equal(await page.locator('[data-achievement="feat-positive-negative"]').getAttribute('data-earned'),'false');
