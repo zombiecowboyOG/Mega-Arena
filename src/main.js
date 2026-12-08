@@ -3,7 +3,7 @@ import {infiniteStatus} from './infinite-royale.js';
 import {ROYALE_KEY,royaleTrainers,loadRoyale,royaleEncounter,royaleOpponentTeam,finishRoyale,ROYALE_MILESTONES} from './royale.js';
 import {royalOpponents,freshRoyal,finishRoyal} from './battle-royal.js';
 import {multiPartners,multiOpponents,multiTrainerTeam,requireMultiPlayer,freshMulti,finishMulti,multiChoices,createMultiBattle,multiIdentity} from './multi-battle.js';
-import {PWT_KEY,pwtDivisions,pwtEligiblePool,pwtSize,loadPwt,pwtActive,pwtUnlocked,beginPwt,pwtBracket,pwtName,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,abandonPwt,pwtAceAudit} from './pwt.js';
+import {PWT_KEY,pwtDivisions,pwtEligiblePool,unlockedTrainerCount,pwtSize,loadPwt,pwtActive,pwtUnlocked,beginPwt,pwtBracket,pwtName,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,abandonPwt,pwtAceAudit} from './pwt.js';
 import {applyCarriedStatuses,captureCarriedStatuses,carriedStatusLabel} from './carried-status.js';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {customMegas,makeMod,id,releasedMegas,checkReleaseSet,canonicalForm} from './roster.js';
@@ -1002,7 +1002,7 @@ function initStats(){
  renderStats();
 }
 let achievementRows=null;
-function dailyContext(){const modes=['practice','frontier','royale','pwt','multi','battleroyal'];if(legendaryBosses.some(b=>legendaryForms(catalog,b.id).base&&legendaryGate(b.id,legendaryContext()).unlocked))modes.push('legendary');if(regions.some(r=>regionalMegaReadiness(r.id,catalog).unlocked))modes.push('challenge');return dailyEligibility(dex,[...personalBuilds('singles'),...personalBuilds('doubles')],pokemonCollection,modes);}
+function dailyContext(){const modes=['practice','frontier','royale'];const count=unlockedTrainerCount(challengeProgress,frontierProgress,royaleProgress,pwtProgress);if(count>=7)modes.push('pwt');if(count>=3)modes.push('multi','battleroyal');if(legendaryBosses.some(b=>legendaryForms(catalog,b.id).base&&legendaryGate(b.id,legendaryContext()).unlocked))modes.push('legendary');if(regions.some(r=>regionalMegaReadiness(r.id,catalog).unlocked))modes.push('challenge');return dailyEligibility(dex,[...personalBuilds('singles'),...personalBuilds('doubles')],pokemonCollection,modes);}
 function dailyState(){const now=new Date(),old=shinyCollection.daily;if(validDaily(old)&&old.day>=dailyDay(now))return old;const next=currentDaily(old,now,dailyContext());if(next!==shinyCollection.daily){try{localStorage.setItem(SHINY_STORAGE_KEY,JSON.stringify({...shinyCollection,daily:next}));shinyCollection.daily=next;}catch{$('daily-status').textContent='Browser storage unavailable; daily progress may not persist.';}}return next;}
 function renderDaily(){
  const panel=$('daily-tasks');if(!panel||!catalog)return;
@@ -1266,14 +1266,14 @@ function renderPwt(){
  const r=pwtProgress.run,live=pwtActive(pwtProgress),busy=!!session;
  const format=$('pwt-format'),division=$('pwt-division');
  if(live){format.value=r.format;division.value=r.division;}
- const f=format.value,d=division.value,allowed=pwtUnlocked(pwtProgress,d,f,frontierProgress,royaleProgress,challengeProgress),eligible=pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress);
+ const f=format.value,d=division.value,allowed=pwtUnlocked(pwtProgress,d,f,frontierProgress,royaleProgress,challengeProgress),eligible=pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress,pwtProgress);
  const sel=$('pwt-team-source'),prev=sel.value;sel.replaceChildren();const current=element('option','Current team builder');current.value='current';sel.append(current);
  for(const team of teamsFor(teamLibrary,f)){const o=element('option',team.name);o.value=team.id;sel.append(o);}
  if(Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;
  format.disabled=division.disabled=sel.disabled=busy||live;
  $('pwt-start').disabled=busy||live||!allowed;$('pwt-next').hidden=r?.status!=='ready';$('pwt-next').disabled=busy;$('pwt-abandon').hidden=!live;$('pwt-abandon').disabled=busy;
  const record=pwtProgress.records[d+':'+f];$('pwt-progress').textContent=(live?'Round '+(r.round+1)+'/3':r?.status==='complete'?'Last tournament won':r?.status==='failed'?'Last tournament ended':'No active tournament')+' · '+(record?.wins||0)+' World Masters championships';
- $('pwt-unlock').textContent=eligible.length+' eligible trainer lineups · Defeat named opponents in other modes to expand the pool.';
+ $('pwt-unlock').textContent=unlockedTrainerCount(challengeProgress,frontierProgress,royaleProgress,pwtProgress)+' distinct trainers unlocked · '+(allowed?'World Masters available.':'Defeat at least seven trainers to unlock World Masters.')+' · '+eligible.length+' eligible lineups.';
  const bracket=$('pwt-bracket');bracket.replaceChildren();
  if(r){const b=pwtBracket(r);for(let i=0;i<3;i++){const box=element('div');box.className='panel';box.append(element('strong',['Quarterfinal','Semifinal','Final'][i]));if(!b.rounds[i].length)box.append(element('p','To be decided'));for(const match of b.rounds[i])box.append(element('p',pwtName(match.a)+' vs '+pwtName(match.b)+(match.winner?' · Winner: '+pwtName(match.winner):'')));bracket.append(box);}}
  $('pwt-opponent').textContent='';$('pwt-portrait').hidden=true;
@@ -1290,7 +1290,7 @@ function savePwt(next){pwtProgress=next;try{localStorage.setItem(PWT_KEY,JSON.st
 let multiLive=null,multiField={},multiTurn=0,multiMega=false,fourMode='multi';
 const multiSides=['p1','p3','p2','p4'],multiReplayKeys={p1:'p1',p3:'p1b',p2:'p2',p4:'p2b'};
 function selectFourMode(mode){if(fourMode===mode)return;fourMode=mode;$(mode).append($('four-trainer-content'));multiField={};$('multi-log').replaceChildren();$('multi-own-party').replaceChildren();$('multi-actions').replaceChildren();$('royal-scores').replaceChildren();$('multi-status').textContent='';$('multi-matchup').textContent=mode==='battleroyal'?'Battle Royal arena':'Multi Battle arena';paintMulti();}
-function multiPool(){return multiPartners(pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress));}
+function multiPool(){return multiPartners(pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress,pwtProgress));}
 function renderMulti(){
  const sel=$('multi-partner'),source=$('multi-team-source'),old=sel.value,previous=source.value,partners=multiPool();
  if(!multiLive){
@@ -1311,6 +1311,7 @@ function renderMulti(){
  const entries=royal?['normal','hard'].map(k=>({name:k==='hard'?'Hard':'Normal',win:0,loss:0,draw:0,forfeit:0,...royalRecord[k]})):Object.values(record).sort((a,b)=>b.win-a.win||a.name.localeCompare(b.name));
  $('multi-records').replaceChildren(...entries.map(r=>element('li',r.name+' · '+r.win+' wins / '+r.loss+' losses / '+r.draw+' draws / '+r.forfeit+' forfeits')));
  $('multi-completion').textContent=royal?Object.values(royalRecord).filter(r=>r.win>0).length+' / 2 difficulty first wins':Object.values(record).filter(r=>r.win>0).length+' / '+partners.length+' partners with a victory';
+ if(partners.length<3)$('multi-completion').textContent+=' · '+partners.length+'/3 distinct trainers unlocked. Defeat more named trainers to play.';
  $('multi-start').disabled=!!multiLive||!!session||!!testController||partners.length<3;
  for(const key of ['multi-partner','multi-team-source','multi-difficulty'])$(key).disabled=!!multiLive;
  $('multi-stop').hidden=!multiLive;
@@ -1416,9 +1417,9 @@ function renderRoyale(){
  for(const team of teamsFor(teamLibrary,format)){const o=element('option',team.name);o.value=team.id;sel.append(o);}
  if(Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;
  $('royale-format').disabled=busy;$('royale-team-source').disabled=busy;$('royale-next').disabled=busy||!!e.complete;
- $('royale-progress').textContent=r.cleared+'/26 rank clears · '+(e.infinite?'Infinite Royale · '+status.cleared+'/'+status.total+' unique aces defeated'+(e.complete?' · Complete':'')+' · Streak '+r.streak+' · Best '+r.best:'Next rank '+t.rank);
+ $('royale-progress').textContent=r.cleared+'/26 rank clears · '+(e.infinite?'Infinite Royale · '+status.cleared+'/'+status.total+' unique trainers defeated'+(e.complete?' · Complete':'')+' · Streak '+r.streak+' · Best '+r.best:'Next rank '+t.rank);
  const mega=t&&trainerAceMega(t,frontierBuilds(format))!=='none';
- $('royale-opponent').textContent=t?t.role+' '+t.name+' · '+e.size+' Pokémon · '+e.difficulty+' AI · Ace: '+(mega?'Mega ':'')+t.ace:'All available unassigned Mega aces defeated. Complete other modes and claim collection credits.';
+ $('royale-opponent').textContent=t?t.role+' '+t.name+' · '+e.size+' Pokémon · '+e.difficulty+' AI · Ace: '+(mega?'Mega ':'')+t.ace:'All Infinite Royale challengers defeated. Complete other modes and claim collection credits.';
  const asset=setTrainerPortrait($('royale-portrait'),t);if(status){const budget=infiniteBudget(catalog);$('royale-opponent').textContent+=' · Collection budget: '+budget.pokemon+' Pokémon / '+budget.megas+' Mega credits.';}
  $('royale-status').textContent=(asset?.sourceLabel||(!asset?'Named portrait unavailable. ':''))+(royaleStorageError?' Progress could not be saved.':'');
  $('royale-ranks').replaceChildren(...royaleTrainers.map((trainer,i)=>element('li',trainer.rank+' — '+(i===25?'Urbain / Taunie':trainer.name)+' · '+trainer.ace+(ROYALE_MILESTONES.includes(trainer.rank)?' · Reward':'')+' · '+(i<r.cleared?'Cleared':i===r.cleared?'Next':'Locked'))));
