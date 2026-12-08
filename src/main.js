@@ -351,7 +351,7 @@ function renderDraft(){
   $('draft-status').textContent='Six Pokémon selected. Choose their Mega form.';return;
  }
  $('draft-status').textContent='Round '+(draftPicks.length+1)+' of 6 — select one Pokémon.';
- for(const p of draftChoices){choices.append(renderDraftCard(p,()=>{draftPicks.push(p);draftChoices=draftOptions(dex,draftBuilds(),draftPicks);renderDraft()}))}
+ for(const p of draftChoices){choices.append(renderDraftCard(p,()=>{draftPicks.push(p);draftChoices=draftOptions(dex,draftBuilds(),draftPicks,Math.random,{restricted:!!draftLeague});renderDraft()}))}
 
 }
 function readLeague(prefix){const kind=$(prefix+'-league').value;return kind==='standard'?null:{kind,value:kind==='generation'?Number($(prefix+'-league-value').value):$(prefix+'-league-value').value};}
@@ -359,7 +359,7 @@ function setupLeague(prefix,callback=()=>{}){const kind=$(prefix+'-league'),valu
 function initDraft(){
  setupLeague('draft');
  draftProgress('draft-progress',0);
- $('start-draft').onclick=()=>{try{const format=$('build-format').value,league=readLeague('draft');const pool=playerBuilds(format);if(league&&!leagueAvailability(dex,pool,league).available)throw Error('Not enough unlocked eligible Pokémon or compatible Megas for a six-Pokémon draft.');draftFormat=format;draftLeague=league;draftPicks=[];draftChoices=draftOptions(dex,draftBuilds());renderDraft()}catch(e){$('draft-status').textContent=e.message}};
+ $('start-draft').onclick=()=>{try{const format=$('build-format').value,league=readLeague('draft');const pool=playerBuilds(format);if(league&&!leagueAvailability(dex,pool,league).available)throw Error('Not enough unlocked eligible Pokémon or compatible Megas for a six-Pokémon draft.');draftFormat=format;draftLeague=league;draftPicks=[];draftChoices=draftOptions(dex,draftBuilds(),[],Math.random,{restricted:!!draftLeague});renderDraft()}catch(e){$('draft-status').textContent=e.message}};
  $('finish-draft').onclick=()=>{try{if(!confirmDiscard())return;const builds=draftBuilds(),picks=draftPicks.map(p=>builds.find(x=>x.id===p.id));const next=finishDraft(builds,picks,$('draft-mega').value);requireValidTeam(Dex,dex,next);requireOwned(next,draftFormat);beginEditor(draftFormat,null,draftLeague?leagueLabel(draftLeague)+' draft':'Drafted team');currentTeam=next;syncTeam();$('draft-status').textContent='Drafted team loaded into your team slots.';$('draft-final').hidden=true}catch(e){$('draft-status').textContent=e.message}};
 }
 let teamLibrary=loadLibrary(localStorageSafe('mega.teams.v1'),localStorageSafe('mega.team1')||''),editorId=null,editorFormat='singles',editorBaseline={name:'',text:''};
@@ -1370,7 +1370,7 @@ function initChallenge(){
  const legacy=challengeProgress.run;if(legacy?.status==='draft'){
   const available=challengeBuilds(legacy);const oldPicks=legacy.picks.map(x=>available.find(p=>p.id===x)||available.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));
   if(oldPicks.some(p=>!p)||new Set(oldPicks.map(p=>p.family)).size!==oldPicks.length){challengeProgress=abandonRun(challengeProgress);challengeProgress.run.reason='Draft contained a removed cosmetic form. Start a new draft; earned crests are retained.';}
-  else{const picks=oldPicks.map(p=>p.id);const existing=legacy.choices.map(x=>available.find(p=>p.id===x)||available.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));const ok=(existing.length===(oldPicks.length===6?0:3)||legacy.league&&oldPicks.length===5&&existing.length>=1&&existing.length<=3)&&existing.every(Boolean)&&new Set([...oldPicks,...existing].map(p=>p.family)).size===oldPicks.length+existing.length;
+  else{const picks=oldPicks.map(p=>p.id);const existing=legacy.choices.map(x=>available.find(p=>p.id===x)||available.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));const ok=(existing.length===(oldPicks.length===6?0:3)||legacy.league&&oldPicks.length<6&&existing.length>=1&&existing.length<=3)&&existing.every(Boolean)&&new Set([...oldPicks,...existing].map(p=>p.family)).size===oldPicks.length+existing.length;
    challengeProgress={...challengeProgress,run:{...legacy,picks,choices:ok?existing.map(p=>p.id):challengeDraftOptions(dex,challengeBuilds(legacy),oldPicks,challengeProgress,legacy).map(p=>p.id)}};}
  }
  // Preserve previously earned cosmetic Mega Magearna crests on the retained form.
