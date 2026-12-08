@@ -4,6 +4,7 @@
 // Duplicate source species are replaced to respect Arena's species clause; short parties are expanded.
 import {id} from './roster.js';
 import {makeTrainerTeam} from './trainers.js';
+import {infinitePool,infiniteStatus,infiniteEncounter} from './infinite-royale.js';
 export const ROYALE_KEY='mega.royale.v1';
 export const ROYALE_FORMATS=Object.freeze(['singles','doubles']);
 export const ROYALE_RANKS='ZYXWVUTSRQPONMLKJIHGFEDCBA';
@@ -220,13 +221,11 @@ const rows=[
 ];
 export const royaleTrainers=Object.freeze(rows.map(([slug,name,role,ace,source,party],i)=>Object.freeze({key:'za-'+slug,name,role,ace,rank:ROYALE_RANKS[i],preferredMega:id(ace)+'mega',sourceParty:source.split('|'),party:party.split('|'),version:'Legends: Z-A — Arena competitive adaptation',adapted:true})));
 export const royaleRival=Object.freeze({...royaleTrainers[25],key:'za-taunie',name:'Taunie'});
-const firstInfinite=['zach','griselle','lida','tarragon','xavi','gwynn','lebanne','naveen','yvon','rintaro','canari','mani','emma','corbeau','urbain','ivor','philippe','jacinthe','grisham','vinnie'];
-const infiniteOrder=[...firstInfinite,...rows.map(r=>r[0]).filter(k=>!firstInfinite.includes(k))];
 const mode=()=>({cleared:0,infiniteWins:0,streak:0,best:0});
 export const freshRoyale=()=>({version:1,singles:mode(),doubles:mode()});
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 export function validRoyale(p){
- return !!p&&p.version===1&&ROYALE_FORMATS.every(f=>{const r=p[f];return !!r&&['cleared','infiniteWins','streak','best'].every(k=>count(r[k]))&&r.cleared<=26&&r.streak<=r.best&&r.best<=r.infiniteWins&&(r.cleared===26||r.infiniteWins===0);});
+ return !!p&&p.version===1&&(p.infiniteDefeated===undefined||Array.isArray(p.infiniteDefeated)&&new Set(p.infiniteDefeated).size===p.infiniteDefeated.length&&p.infiniteDefeated.every(k=>typeof k==='string'&&/^infinite-[a-z0-9]+$/.test(k))&&ROYALE_FORMATS.some(f=>p[f]?.cleared===26))&&ROYALE_FORMATS.every(f=>{const r=p[f];return !!r&&['cleared','infiniteWins','streak','best'].every(k=>count(r[k]))&&r.cleared<=26&&(r.infiniteSeed===undefined||count(r.infiniteSeed)&&r.infiniteSeed<=0xffffffff)&&r.streak<=r.best&&r.best<=r.infiniteWins&&(r.cleared===26||r.infiniteWins===0);});
 }
 export function loadRoyale(raw){try{const p=JSON.parse(raw);if(validRoyale(p))return p;}catch{}return freshRoyale();}
 export function royaleBattleSize(stage){return stage>=20?6:stage>=10?5:stage>=4?4:3;}
@@ -234,8 +233,9 @@ export function royaleDifficulty(stage){return 'hard';}
 export function royaleEncounter(p,format){
  if(!validRoyale(p)||!ROYALE_FORMATS.includes(format))throw Error('Invalid Royale progression.');
  const r=p[format],infinite=r.cleared===26;
- const stage=r.cleared,slug=infinite?infiniteOrder[r.infiniteWins%infiniteOrder.length]:null;
- let t=infinite?royaleTrainers.find(t=>t.key==='za-'+slug):royaleTrainers[stage];
+ const stage=r.cleared;
+ let t=infinite?infiniteEncounter(p,format):royaleTrainers[stage];
+ if(!t)return {format,stage,infinite:true,complete:true,infiniteWins:r.infiniteWins,trainer:null,size:6,difficulty:'hard'};
  if(t.key==='za-urbain'&&format==='doubles')t=royaleRival;
  const size=royaleBattleSize(stage),party=[...t.party.slice(0,size-1),t.ace];
  return {format,stage,infinite,infiniteWins:r.infiniteWins,trainer:{...t,party},size,difficulty:royaleDifficulty(stage)};
@@ -244,12 +244,12 @@ export function royaleOpponentTeam(Dex,dex,catalog,encounter){
  return makeTrainerTeam(Dex,dex,catalog,encounter.trainer,{ai:true});
 }
 // Commit only a completed battle against the same encounter. Reload/abort never advances a rank.
-export function finishRoyale(p,encounter,outcome){
+export function finishRoyale(p,encounter,outcome,rng=Math.random){
  if(!encounter||!validRoyale(p)||!ROYALE_FORMATS.includes(encounter.format))throw Error('Invalid Royale battle.');
  const current=royaleEncounter(p,encounter.format);
- if(current.stage!==encounter.stage||current.infiniteWins!==encounter.infiniteWins||current.trainer.key!==encounter.trainer.key)return p;
+ if(current.stage!==encounter.stage||current.infiniteWins!==encounter.infiniteWins||!current.trainer||current.trainer.key!==encounter.trainer?.key)return p;
  const r={...p[encounter.format]};
- if(outcome==='win'){if(r.cleared<26)r.cleared++;else{r.infiniteWins++;r.streak++;r.best=Math.max(r.streak,r.best);}}
+ if(outcome==='win'){if(r.cleared<26){r.cleared++;if(r.cleared===26)r.infiniteSeed=Math.floor(rng()*0x100000000)>>>0;}else{r.infiniteWins++;r.streak++;r.best=Math.max(r.streak,r.best);return {...p,[encounter.format]:r,infiniteDefeated:[...(p.infiniteDefeated||[]),current.trainer.key]};}}
  else if(encounter.infinite&&['loss','draw','forfeit'].includes(outcome))r.streak=0;
  return {...p,[encounter.format]:r};
 }
