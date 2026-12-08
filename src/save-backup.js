@@ -58,7 +58,7 @@ function validateProgress(p){
  if(r.status==='ready')assert(r.stage<r.route.length&&challengeSurvivors(r).length>=minimumSurvivors(r.format),'ready run stage');
  if(r.status==='complete')assert(r.stage===r.route.length,'completed run stage');
  if(r.status==='draft'){
-  assert(r.stage===0&&r.team===null&&(r.picks.length===6?r.choices.length===0:r.choices.length===3||!!r.league&&r.picks.length===5&&r.choices.length>=1&&r.choices.length<=3),'unfinished draft');
+  assert(r.stage===0&&r.team===null&&(r.picks.length===6?r.choices.length===0:r.choices.length===3||!!r.league&&r.choices.length>=1&&r.choices.length<=3),'unfinished draft');
   if(r.draftLoadout!=null)assert(r.picks.length===6&&obj(r.draftLoadout)&&/^([0-5]):[a-z0-9]+$/.test(r.draftLoadout.key)&&teamShape(r.draftLoadout.team),'edited draft');
  }
  if(r.team!=null)assert(teamShape(r.team),'saved regional team');
