@@ -1,5 +1,5 @@
 // Specialized leagues constrain the starting Pokémon and selected Mega, not opponents.
-import {id,occupiesMegaSlot} from './roster.js';
+import {id,occupiesMegaSlot,rayquazaMegaSet,isMegaEquivalentItem} from './roster.js';
 export const leagueTypes=Object.freeze('Normal Fire Water Electric Grass Ice Fighting Poison Ground Flying Psychic Bug Rock Ghost Dragon Dark Steel Fairy'.split(' '));
 export const leagueGenerations=Object.freeze([1,2,3,4,5,6,7,8,9]);
 export const validLeague=l=>l===undefined||l===null||!!l&&typeof l==='object'&&!Array.isArray(l)&&(l.kind==='monotype'&&leagueTypes.includes(l.value)||l.kind==='generation'&&leagueGenerations.includes(l.value));
@@ -23,15 +23,14 @@ export function leagueCatalog(dex,catalog,league){
 }
 export function leagueAvailability(dex,catalog,league){
  const builds=leagueCatalog(dex,catalog,league),regular=builds.filter(p=>!p.mega&&!occupiesMegaSlot(dex,p.set)),families=new Set(regular.map(p=>p.family||id(p.base))),megaBases=new Set(builds.filter(p=>p.mega).map(p=>id(p.set.species))),megaFamilies=new Set(regular.filter(p=>megaBases.has(id(p.set.species))).map(p=>p.family||id(p.base)));
- // Eight families permit six picks with three ordinary choices. A final
- // Mega-required round can offer fewer choices when the pool is small.
- return {available:families.size>=8&&megaFamilies.size>=1,families:families.size,megaFamilies:megaFamilies.size};
+ // Restricted drafts allow fewer offers when the pool is small.
+ return {available:families.size>=6&&megaFamilies.size>=1,families:families.size,megaFamilies:megaFamilies.size};
 }
 export function requireLeagueTeam(dex,catalog,league,team,mega){
  if(!league)return;
  const builds=leagueCatalog(dex,catalog,league);
  const chosen=builds.find(p=>p.mega&&p.id===mega);
- if(!chosen||team.length!==6||team.filter(s=>occupiesMegaSlot(dex,s)).length!==1||!team.some(s=>id(s.species)===id(chosen.set.species)&&occupiesMegaSlot(dex,s)&&id(s.item||'')===id(chosen.set.item||'')))throw Error('The selected Mega is not eligible for this league.');
+ if(!chosen||team.length!==6||team.filter(s=>occupiesMegaSlot(dex,s)).length!==1||!team.some(s=>id(s.species)===id(chosen.set.species)&&occupiesMegaSlot(dex,s)&&(rayquazaMegaSet(chosen.set)?rayquazaMegaSet(s)&&!isMegaEquivalentItem(dex.items.get(s.item||'')):id(s.item||'')===id(chosen.set.item||''))))throw Error('The selected Mega is not eligible for this league.');
  for(const s of team){
   if(!builds.some(p=>!p.mega&&id(p.set.species)===id(s.species)))throw Error(s.species+' is not eligible for '+leagueLabel(league)+'.');
  }
