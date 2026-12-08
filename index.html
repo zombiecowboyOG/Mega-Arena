@@ -230,6 +230,7 @@
 <div class="panel starter-draft">
 <div class="toolbar">
 <h2>Choose your starter</h2>
+<label>Draft restriction<select id="draft-league"><option value="standard">Standard</option><option value="monotype">Monotype</option><option value="generation">Generational</option></select></label><label hidden>Type / generation<select id="draft-league-value"></select></label>
 <button id="start-draft">Start new draft</button>
 </div>
 <p>Pick one of three Pokémon in each round. Choose your Mega after round six.</p>
@@ -404,6 +405,8 @@
 </select>
 </label>
 <label class="permanent-fainting-option"><input id="challenge-permanent-fainting" type="checkbox"> Permanent fainting and persistent status (Hard clear earns Master Ball)</label>
+<label>Draft restriction<select id="challenge-league"><option value="standard">Standard</option><option value="monotype">Monotype</option><option value="generation">Generational</option></select></label><label hidden>Type / generation<select id="challenge-league-value"></select></label>
+<p id="challenge-league-status"></p>
 <button id="challenge-start">Start regional draft</button>
 <button id="challenge-resume-draft" hidden>Resume draft</button>
 <button id="challenge-abandon" hidden>Abandon challenge</button>
@@ -447,6 +450,7 @@
 <div class="toolbar"><h3>Earned regional crests</h3><button id="challenge-hall">Hall of Fame</button></div>
 <p>Earn separate Singles and Doubles crests for each Mega. Your highest rank is retained.</p>
 <div class="ball-legend"><span>Poké Ball · Easy</span><span>Great Ball · Normal</span><span>Ultra Ball · Hard</span><span>Master Ball · Hard, permanent fainting</span></div>
+<h3>Specialized league records</h3><div id="challenge-specialized-records"></div>
 <div id="challenge-badges">
 </div>
 </div>
