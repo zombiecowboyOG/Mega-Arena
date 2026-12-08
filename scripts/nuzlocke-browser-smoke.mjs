@@ -538,6 +538,25 @@ try{
   assert.match(await page.locator('#arena-message').textContent(),/wants to battle/);
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();assert.ok(await page.locator('#pwt').isVisible());assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.pwt.v1')).run.status),'failed');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'pwt');
+  // Restricted drafts use the actual UI and stay separate from standard progress.
+  await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.run=null;localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));});
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
+  await page.selectOption('#challenge-region','kanto');await page.selectOption('#challenge-format',format);
+  await page.selectOption('#challenge-league','monotype');await page.selectOption('#challenge-league-value','Water');
+  assert.ok(await page.locator('#challenge-start').isEnabled());await page.locator('#challenge-start').click();
+  for(let i=0;i<6;i++)await page.locator('#challenge-choices .draft-card').first().getByRole('button',{name:'Choose',exact:true}).click();
+  const restricted=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run);
+  assert.deepEqual(restricted.league,{kind:'monotype',value:'Water'});assert.ok(restricted.draftLoadout.team.every(s=>exchangeDex.species.get(s.species).types.includes('Water')));
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
+  assert.equal(await page.locator('#challenge-league-value').inputValue(),'Water');assert.equal(await page.locator('#challenge-loadout .team-slot').count(),6);
+  // Give the browser test a complete collection to test a restricted owned draft.
+  await page.evaluate(({pokemon,megas})=>{const c=JSON.parse(localStorage.getItem('mega.collection.v1'))||{version:1,claimed:{}};localStorage.setItem('mega.collection.v1',JSON.stringify({...c,pokemon,megas}));},{pokemon:exchangeCatalog.filter(p=>!p.mega).map(p=>p.id),megas:exchangeCatalog.filter(p=>p.mega).map(p=>p.id)});
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();
+  await page.locator('#start-draft').evaluate(b=>{for(let p=b.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+  await page.selectOption('#draft-league','generation');await page.selectOption('#draft-league-value','1');
+  await page.locator('#start-draft').click();
+  for(let i=0;i<6;i++)await page.locator('#draft-options .draft-card').first().getByRole('button',{name:'Choose',exact:true}).click();
+  assert.ok(await page.locator('#draft-mega option').count()>0);assert.equal(await page.locator('#draft-picked button').count(),6);
   assert.deepEqual(errors,[]);console.log('Browser regional, collection, Factory, Dome, Pike, Pyramid and lone-survivor Doubles tests passed:',format);
   await context.close();
  }
