@@ -73,7 +73,7 @@ test('PWT pool derives permanent boss eligibility from either format without gra
  assert.ok(both.some(t=>t.key==='za-taunie')&&both.some(t=>t.key==='za-urbain'));
 });
 
-test('endgame repeat credits require every mode in both formats and are never retroactive',()=>{
+test('repeat titles award no collection credits even after completing every mode',()=>{
  const challenge={badges:{jolteonmega:Object.fromEntries(['kanto','johto','hoenn','sinnoh','unova','kalos','alola','galar','paldea'].flatMap(r=>[[r,{clears:1}],[r+':doubles',{clears:1}]]))}};
  const frontier={records:Object.fromEntries(facilities.flatMap(f=>frontierFormatsFor(f.id).map(format=>[f.id+':'+format,{silver:{},gold:{}}])))};
  const royale={singles:{cleared:26},doubles:{cleared:26}},progression={challenge,frontier,royale};
@@ -93,11 +93,11 @@ test('endgame repeat credits require every mode in both formats and are never re
  assert.equal(pwtEndgameStatus(challenge,{records:{}},royale,p).unlocked,false);
  assert.equal(pwtRewardSources(p).reduce((n,r)=>n+r.pokemon,0),6);
  p=win(p,'singles',progression);p=win(p,'doubles',progression);
- assert.equal(pwtRewardSources(p).reduce((n,r)=>n+r.pokemon,0),12);
+ assert.equal(pwtRewardSources(p).reduce((n,r)=>n+r.pokemon,0),6);
  assert.equal(pwtRewardSources(p).reduce((n,r)=>n+r.megas,0),2);
  assert.ok(validPwt(p));assert.deepEqual(loadPwt(JSON.stringify(p)),p);
  const claimed={...freshCollection(),claimed:{'pwt:masters:singles':{pokemon:3,megas:1}}};
- assert.equal(pendingRewards(claimed,challenge,null,[],null,p).find(r=>r.key==='pwt:masters:singles').pokemon,3);
+ assert.ok(!pendingRewards(claimed,challenge,null,[],null,p).some(r=>r.key==='pwt:masters:singles'));
  assert.equal(validPwt({...p,records:{...p.records,'masters:singles':{...p.records['masters:singles'],endgameWins:99}}}),false);
 });
 
