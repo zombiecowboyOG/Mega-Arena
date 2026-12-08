@@ -534,6 +534,17 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'royale');
   await page.locator('#royale-rewards').click();assert.ok(await page.locator('#collection-source option[value="royale:'+format+':V"]').count());
   for(let i=5;i<26;i++)royale=finishRoyale(royale,royaleEncounter(royale,format),'win');await page.evaluate(p=>localStorage.setItem('mega.royale.v1',JSON.stringify(p)),royale);await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="royale"]').click();await page.locator('#royale-format').selectOption(format);assert.match(await page.locator('#royale-progress').textContent(),/Infinite Royale/);
+  // PWT: locked team, bracket, actual trainer preview, forfeit and isolated replay.
+  const pwtTeam=Teams.export(['jolteonmega','blastoise','nidoking','arcanine'].slice(0,format==='doubles'?4:3).map(id=>starterBuilds.find(p=>p.id===id).set));
+  await page.evaluate(({format,pwtTeam})=>{const lib=JSON.parse(localStorage.getItem('mega.teams.v1'));lib.teams.push({id:'pwt-smoke',name:'PWT smoke',format,text:pwtTeam});localStorage.setItem('mega.teams.v1',JSON.stringify(lib));},{format,pwtTeam});
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="pwt"]').click();await page.locator('#pwt-format').selectOption(format);
+  assert.equal(await page.locator('#pwt-division option').count(),18);await page.locator('#pwt-division').selectOption('leaders');assert.ok(await page.locator('#pwt-start').isDisabled());
+  await page.locator('#pwt-division').selectOption('rivals');await page.locator('#pwt-team-source').selectOption('pwt-smoke');await page.locator('#pwt-start').click();
+  assert.match(await page.locator('#pwt-progress').textContent(),/Round 1\/3/);assert.equal(await page.locator('#pwt-bracket .panel').count(),3);
+  await page.locator('#pwt-next').click();await page.locator('#start').click();await page.waitForFunction(()=>['Choose your lead','Choose two leads'].includes(document.getElementById('prompt').textContent));
+  assert.match(await page.locator('#arena-message').textContent(),/wants to battle/);
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();assert.ok(await page.locator('#pwt').isVisible());assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.pwt.v1')).run.status),'failed');
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'pwt');
   assert.deepEqual(errors,[]);console.log('Browser regional, collection, Factory, Dome, Pike, Pyramid and lone-survivor Doubles tests passed:',format);
   await context.close();
  }
