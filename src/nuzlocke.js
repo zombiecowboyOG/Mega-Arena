@@ -94,10 +94,10 @@ export function recoverDraftOffers(dex,catalog,progress,run=progress.run,rng=Mat
  const family=p=>p.family||id(p.base);
  const choices=(run.choices||[]).map(key=>byId.get(key));
  const finalNeedsMega=picks.length===5&&!draftMegas(catalog,picks).length;
- const valid=choices.length===3&&choices.every(p=>p&&!p.mega&&!occupiesMegaSlot(dex,p.set)&&(!finalNeedsMega||draftMegas(catalog,[p]).length))&&new Set([...picks,...choices].map(family)).size===picks.length+3;
+ const valid=(choices.length===3||run.league&&finalNeedsMega&&choices.length>=1&&choices.length<=3)&&choices.every(p=>p&&!p.mega&&!occupiesMegaSlot(dex,p.set)&&(!finalNeedsMega||draftMegas(catalog,[p]).length))&&new Set([...picks,...choices].map(family)).size===picks.length+choices.length;
  if(valid)return run.choices;
  const next=challengeDraftOptions(dex,catalog,picks,progress,run,rng).map(p=>p.id);
- if(next.length!==3)throw Error('Unable to generate three legal draft choices.');
+ if(next.length!==3&&!(run.league&&finalNeedsMega&&next.length>=1&&next.length<=3))throw Error('Unable to generate legal draft choices.');
  return next;
 }
 export const potentialBall=run=>ballTier({difficulty:run?.difficulty,permanentFainting:run?.permanentFainting??(run?.status==='complete'?undefined:false),flawless:run?.faintTracking===true&&run?.faints===0});
@@ -212,7 +212,7 @@ export function beginRun(progress,region,difficulty,options,rng=Math.random,form
 export function pickPokemon(progress,pick,nextOptions){
  const r=progress.run;if(r?.status!=='draft'||r.picks.length>=6||!r.choices.includes(pick)||r.picks.includes(pick))throw Error('Choose one of the offered Pokémon.');
  const picks=[...r.picks,pick];
- if(picks.length<6&&(nextOptions.length!==3||new Set(nextOptions).size!==3||nextOptions.some(n=>picks.includes(n))))throw Error('Invalid next draft options.');
+ if(picks.length<6&&((nextOptions.length!==3&&!(r.league&&picks.length===5&&nextOptions.length>=1&&nextOptions.length<=3))||new Set(nextOptions).size!==nextOptions.length||nextOptions.some(n=>picks.includes(n))))throw Error('Invalid next draft options.');
  return {...progress,run:{...r,picks,choices:picks.length===6?[]:[...nextOptions]}};
 }
 export function lockTeam(progress,team,megaId,dex,catalog){
