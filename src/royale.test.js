@@ -41,3 +41,9 @@ test('every opponent has a legal team for both formats and only the reserved rel
   }
  }
 });
+
+import {freshCollection,pendingRewards,redeemReward,validCollection} from './collection.js';
+test('Royale claims are format-specific, one-time, and persisted in the collection ledger',()=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);let p=freshRoyale();for(let i=0;i<5;i++)p=finishRoyale(p,royaleEncounter(p,'singles'),'win');
+ const source='royale:singles:V',c=freshCollection();assert.equal(pendingRewards(c,null,null,[],p).length,1);const next=redeemReward(catalog,c,null,source,'pokemon','random',()=>0,null,[],p).collection;assert.ok(validCollection(next));assert.equal(pendingRewards(next,null,null,[],p)[0].pokemon,0);assert.throws(()=>redeemReward(catalog,next,null,source,'pokemon','random',()=>0,null,[],p),/No unclaimed/);
+});

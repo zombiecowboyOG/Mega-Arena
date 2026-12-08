@@ -1,7 +1,8 @@
 // Run against the production bundle, not just draft engine functions.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-import {Dex} from '@pkmn/sim';
+import {Dex,Teams} from '@pkmn/sim';
+import {freshRoyale,royaleEncounter,finishRoyale} from '../src/royale.js';
 import {makeMod} from '../src/roster.js';
 import {buildCatalog,doublesCatalog} from '../src/builds.js';
 import {frontierOpponentTeam,beginFrontier,enterFrontier,finishFrontier,pikeRoomChoices,choosePikeDoor,movePyramid,pyramidFloor,spinArcade,arcadeEvent,castlePurchase,chooseHallType,hallTypes} from '../src/frontier.js';
@@ -517,6 +518,22 @@ try{
    assert.ok(await page.locator('#p2sprite').isVisible());assert.ok(await page.locator('#p2bsprite').isVisible());
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   }
+  // Separate Royale ladder, actual battle preview, forfeit, collection and reload.
+  const starterBuilds=format==='doubles'?doublesCatalog(Dex,exchangeDex,exchangeCatalog):exchangeCatalog;
+  const royaleTeam=Teams.export(['jolteonmega','blastoise','nidoking'].map(id=>starterBuilds.find(p=>p.id===id).set));
+  let royale=freshRoyale();for(let i=0;i<5;i++)royale=finishRoyale(royale,royaleEncounter(royale,format),'win');
+  await page.evaluate(({royale,format,royaleTeam})=>{localStorage.setItem('mega.royale.v1',JSON.stringify(royale));const lib=JSON.parse(localStorage.getItem('mega.teams.v1'))||{version:1,teams:[],selected:{singles:null,doubles:null},format};lib.teams.push({id:'royale-smoke',name:'Royale smoke',format,text:royaleTeam});localStorage.setItem('mega.teams.v1',JSON.stringify(lib));},{royale,format,royaleTeam});
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="royale"]').click();await page.locator('#royale-format').selectOption(format);
+  assert.equal(await page.locator('#royale-ranks li').count(),26);assert.match(await page.locator('#royale-progress').textContent(),/5\/26 rank clears/);
+  await page.locator('#royale-format').selectOption(format==='singles'?'doubles':'singles');assert.match(await page.locator('#royale-progress').textContent(),/0\/26 rank clears/);await page.locator('#royale-format').selectOption(format);
+  await page.locator('#royale-team-source').selectOption('royale-smoke');await page.locator('#royale-next').click();await page.locator('#start').click();
+  await page.waitForFunction(()=>['Choose your lead','Choose two leads'].includes(document.getElementById('prompt').textContent));
+  assert.equal(await page.locator('#arena-message').textContent(),'Grade-Schooler Hugo wants to battle');
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  assert.equal(await page.locator('#royale').isVisible(),true);assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.royale.v1'))),royale);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'royale');
+  await page.locator('#royale-rewards').click();assert.ok(await page.locator('#collection-source option[value="royale:'+format+':V"]').count());
+  for(let i=5;i<26;i++)royale=finishRoyale(royale,royaleEncounter(royale,format),'win');await page.evaluate(p=>localStorage.setItem('mega.royale.v1',JSON.stringify(p)),royale);await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="royale"]').click();await page.locator('#royale-format').selectOption(format);assert.match(await page.locator('#royale-progress').textContent(),/Infinite Royale/);
   assert.deepEqual(errors,[]);console.log('Browser regional, collection, Factory, Dome, Pike, Pyramid and lone-survivor Doubles tests passed:',format);
   await context.close();
  }

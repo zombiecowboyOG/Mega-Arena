@@ -15,7 +15,7 @@ const rows=[
   "Driver",
   "Slowbro",
   "Slowpoke|Pidgey|Pikachu",
-  "Pidgeot|Raichu|Slowbro|Dodrio|Tauros|Golduck"
+  "Pidgeot|Raichu|Dodrio|Tauros|Golduck|Slowbro"
  ],
  [
   "yvon",
