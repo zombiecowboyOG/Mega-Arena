@@ -450,7 +450,7 @@ export function frontierRewardSources(p){
   const key=frontierRecordKey(f.id,format),record=p?.records?.[key];
   for(const rank of ['silver','gold']){
    const entry=record?.[rank];if(!entry)continue;
-   out.push({key:'frontier:'+key+':'+rank,label:f.name+' · '+format+' · '+(rank==='silver'?'Silver':'Gold')+' Symbol',team:[...entry.team],mega:entry.mega,pokemon:rank==='silver'?3:7,megas:rank==='silver'?1:3});
+   out.push({key:'frontier:'+key+':'+rank,label:f.name+' · '+format+' · '+(rank==='silver'?'Silver':'Gold')+' Symbol',team:[...entry.team],mega:entry.mega,pokemon:rank==='silver'?1:2,megas:1});
   }
  }
  return out;
