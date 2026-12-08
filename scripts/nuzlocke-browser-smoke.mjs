@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {Dex,Teams} from '@pkmn/sim';
 import {freshRoyale,royaleEncounter,finishRoyale} from '../src/royale.js';
+import {infinitePool} from '../src/infinite-royale.js';
 import {makeMod} from '../src/roster.js';
 import {buildCatalog,doublesCatalog} from '../src/builds.js';
 import {frontierOpponentTeam,beginFrontier,enterFrontier,finishFrontier,pikeRoomChoices,choosePikeDoor,movePyramid,pyramidFloor,spinArcade,arcadeEvent,castlePurchase,chooseHallType,hallTypes} from '../src/frontier.js';
 const exchangeDex=Dex.mod('megaarena',makeMod(Dex)),exchangeCatalog=buildCatalog(Dex,exchangeDex);
 import {trainerSpriteData} from '../src/trainer-sprite-data.generated.js';
 for(const key of ['frontier-anabel','frontier-palmer','frontier-noland','frontier-thorton','frontier-tucker','frontier-lucy','frontier-brandon','frontier-greta','frontier-spenser','frontier-dahlia','frontier-darach','frontier-argenta'])assert.match(trainerSpriteData[key]?.src||'',/^data:image\/png;base64,/,key+' portrait must be bundled');
+for(const t of infinitePool())assert.match(trainerSpriteData[t.portraitKey||t.key]?.src||'',/^data:image\/png;base64,/,t.name+' Infinite portrait must be bundled');
 import {createServer} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
@@ -25,6 +27,10 @@ try{
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('Browser exception:',e.message)});page.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource'))console.error('Browser console:',m.text())});
   const url='http://127.0.0.1:'+server.address().port+'/';
   await page.goto(url,{waitUntil:'domcontentloaded'});
+  await page.locator('[data-tab="pwt"]').click();assert.ok(await page.locator('#pwt-start').isDisabled());assert.match(await page.locator('#pwt-unlock').textContent(),/seven trainers/);
+  await page.locator('[data-tab="multi"]').click();assert.ok(await page.locator('#multi-start').isDisabled());assert.match(await page.locator('#multi-completion').textContent(),/\/3 distinct trainers unlocked/);
+  await page.locator('[data-tab="battleroyal"]').click();assert.ok(await page.locator('#multi-start').isDisabled());
+
   await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
   assert.match(await page.locator('#collection-count').textContent(),/^36 \/ \d+ Pokémon · 6 \/ \d+ Megas$/);
   assert.equal(await page.locator('#build-choice option').count(),42);
