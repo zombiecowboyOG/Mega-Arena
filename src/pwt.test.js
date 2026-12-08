@@ -8,7 +8,7 @@ import {trainers,trainerAceMega} from './trainers.js';
 import {frontierBrains,facilities,frontierFormatsFor} from './frontier.js';
 import {royaleTrainers} from './royale.js';
 import {freshCollection,pendingRewards,redeemReward,validCollection} from './collection.js';
-import {pwtNewTrainers,pwtDivisions,pwtPool,pwtEligiblePool,pwtSize,pwtAceAudit,pwtUnlocked,freshPwt,beginPwt,pwtBracket,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,validPwt,loadPwt,pwtRewardSources,abandonPwt} from './pwt.js';
+import {pwtNewTrainers,pwtDivisions,pwtPool,pwtEligiblePool,pwtSize,pwtAceAudit,pwtUnlocked,freshPwt,beginPwt,pwtBracket,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,validPwt,loadPwt,pwtRewardSources,abandonPwt,pwtEndgameStatus} from './pwt.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 const buildsByFormat={singles:catalog,doubles:doublesCatalog(Dex,dex,catalog)};
 const playerTeam=f=>['jolteonmega','blastoise','nidoking','arcanine'].slice(0,pwtSize(f)).map(k=>buildsByFormat[f].find(p=>p.id===k).set);
@@ -71,4 +71,32 @@ test('PWT pool derives permanent boss eligibility from either format without gra
  assert.equal(new Set(fresh.run.entrants).size,7);
  const both=pwtEligiblePool(null,null,{singles:{cleared:26},doubles:{cleared:26}});
  assert.ok(both.some(t=>t.key==='za-taunie')&&both.some(t=>t.key==='za-urbain'));
+});
+
+test('endgame repeat credits require every mode in both formats and are never retroactive',()=>{
+ const challenge={badges:{jolteonmega:Object.fromEntries(['kanto','johto','hoenn','sinnoh','unova','kalos','alola','galar','paldea'].flatMap(r=>[[r,{clears:1}],[r+':doubles',{clears:1}]]))}};
+ const frontier={records:Object.fromEntries(facilities.flatMap(f=>frontierFormatsFor(f.id).map(format=>[f.id+':'+format,{silver:{},gold:{}}])))};
+ const royale={singles:{cleared:26},doubles:{cleared:26}},progression={challenge,frontier,royale};
+ let p=freshPwt();
+ const win=(state,format,pr={})=>{
+  state=begin(state,'masters',format);
+  for(let i=0;i<3;i++){const e=pwtEncounter(state);state=finishPwt(enterPwt(state,e),e,'win',undefined,pr);}
+  return state;
+ };
+ p=win(p,'singles',progression);p=win(p,'singles',progression);
+ assert.equal(pwtEndgameStatus(challenge,frontier,royale,p).unlocked,false);
+ assert.equal(pwtRewardSources(p)[0].pokemon,3);
+ p=win(p,'doubles',progression);
+ assert.equal(pwtEndgameStatus(challenge,frontier,royale,p).unlocked,true);
+ assert.equal(pwtEndgameStatus(challenge,frontier,{...royale,doubles:{cleared:25}},p).unlocked,false);
+ assert.equal(pwtEndgameStatus({badges:{}},frontier,royale,p).unlocked,false);
+ assert.equal(pwtEndgameStatus(challenge,{records:{}},royale,p).unlocked,false);
+ assert.equal(pwtRewardSources(p).reduce((n,r)=>n+r.pokemon,0),6);
+ p=win(p,'singles',progression);p=win(p,'doubles',progression);
+ assert.equal(pwtRewardSources(p).reduce((n,r)=>n+r.pokemon,0),12);
+ assert.equal(pwtRewardSources(p).reduce((n,r)=>n+r.megas,0),2);
+ assert.ok(validPwt(p));assert.deepEqual(loadPwt(JSON.stringify(p)),p);
+ const claimed={...freshCollection(),claimed:{'pwt:masters:singles':{pokemon:3,megas:1}}};
+ assert.equal(pendingRewards(claimed,challenge,frontier,[],null,p).find(r=>r.key==='pwt:masters:singles').pokemon,3);
+ assert.equal(validPwt({...p,records:{...p.records,'masters:singles':{...p.records['masters:singles'],endgameWins:99}}}),false);
 });
