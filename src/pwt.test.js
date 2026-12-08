@@ -41,7 +41,7 @@ test('World Masters in both formats advances through three seeded battles; retri
   assert.ok(pwtUnlocked(p,d.id,f,completeFrontier,completeRoyale),d.id);
   p=begin(p,d.id,f);assert.ok(validPwt(p));assert.equal(pwtBracket(p.run).rounds[0].length,4);
   for(let i=0;i<3;i++){
-   const encounter=pwtEncounter(p);assert.ok(encounter.trainer);assert.deepEqual(loadPwt(JSON.stringify(p)),p);
+   const encounter=pwtEncounter(p);assert.equal(encounter.difficulty,i===0?'normal':'hard');assert.ok(encounter.trainer);assert.deepEqual(loadPwt(JSON.stringify(p)),p);
    const playing=enterPwt(p,encounter);assert.equal(loadPwt(JSON.stringify(playing)).run.status,'failed');
    assert.deepEqual(pwtEncounter(finishPwt(playing,encounter,'error')),encounter);
    p=finishPwt(playing,encounter,'win');assert.ok(validPwt(p));assert.equal(finishPwt(p,encounter,'win'),p);
@@ -99,4 +99,11 @@ test('endgame repeat credits require every mode in both formats and are never re
  const claimed={...freshCollection(),claimed:{'pwt:masters:singles':{pokemon:3,megas:1}}};
  assert.equal(pendingRewards(claimed,challenge,null,[],null,p).find(r=>r.key==='pwt:masters:singles').pokemon,3);
  assert.equal(validPwt({...p,records:{...p.records,'masters:singles':{...p.records['masters:singles'],endgameWins:99}}}),false);
+});
+
+test('Royale opponents follow PWT round difficulty, including quarterfinals',()=>{
+ const p=begin(freshPwt(),'masters','singles');
+ const others=pwtNewTrainers.slice(0,6).map(t=>t.key);
+ const staged={...p,run:{...p.run,entrants:['za-zach',...others]}};
+ const e=pwtEncounter(staged);assert.equal(e.trainer.key,'za-zach');assert.equal(e.difficulty,'normal');
 });
