@@ -36,7 +36,7 @@ test('all entrants can field a legal team, with only their assigned released Meg
 });
 test('World Masters in both formats advances through three seeded battles; retries, trophies, claims and saves',()=>{
  let p=freshPwt();
- assert.deepEqual(pwtDivisions,[{id:'masters',label:'World Masters'}]);assert.equal(pwtUnlocked(p,'leaders','singles',null,null),false);assert.equal(pwtUnlocked(p,'masters','singles',null,null),true);
+ assert.deepEqual(pwtDivisions,[{id:'masters',label:'World Masters'}]);assert.equal(pwtUnlocked(p,'leaders','singles',null,null),false);assert.equal(pwtUnlocked(p,'masters','singles',null,null),false);
  for(const f of ['singles','doubles'])for(const d of pwtDivisions){
   assert.ok(pwtUnlocked(p,d.id,f,completeFrontier,completeRoyale),d.id);
   p=begin(p,d.id,f);assert.ok(validPwt(p));assert.equal(pwtBracket(p.run).rounds[0].length,4);
@@ -59,16 +59,23 @@ test('World Masters in both formats advances through three seeded battles; retri
 
 test('PWT pool derives permanent boss eligibility from either format without granting collection rewards',()=>{
  const initial=pwtEligiblePool(null,null,null);
- assert.equal(initial.length,pwtNewTrainers.length);
+ assert.equal(initial.length,0);
  assert.ok(!initial.some(t=>t.key==='brock'||t.key==='frontier-anabel-silver'||t.key==='za-zach'));
  const progress={defeatedTrainers:['brock']},frontier={records:{'tower:doubles':{silver:{}}}},royale={singles:{cleared:1},doubles:{cleared:0}};
  const eligible=pwtEligiblePool(progress,frontier,royale);
  for(const k of ['brock','frontier-anabel-silver','za-zach'])assert.ok(eligible.some(t=>t.key===k),k);
  assert.ok(!eligible.some(t=>t.key==='frontier-palmer-gold'||t.key==='za-yvon'));
  assert.equal(pwtRewardSources(freshPwt()).length,0);
- const fresh=beginPwt(freshPwt(),dex,catalog,{division:'masters',format:'singles',team:playerTeam('singles'),rng:()=>.4});
- assert.ok(fresh.run.entrants.every(k=>initial.some(t=>t.key===k)));
+ assert.throws(()=>beginPwt(freshPwt(),dex,catalog,{division:'masters',format:'singles',team:playerTeam('singles'),rng:()=>.4}),/seven distinct trainers/);
+ const six={singles:{cleared:6},doubles:{cleared:0}},seven={singles:{cleared:7},doubles:{cleared:0}};
+ assert.equal(pwtUnlocked(freshPwt(),'masters','singles',null,six),false);
+ assert.equal(pwtUnlocked(freshPwt(),'masters','doubles',null,seven),true);
+ const unlocked=pwtEligiblePool(null,null,seven);
+ const fresh=beginPwt(freshPwt(),dex,catalog,{division:'masters',format:'singles',team:playerTeam('singles'),royale:seven,rng:()=>.4});
+ assert.ok(fresh.run.entrants.every(k=>unlocked.some(t=>t.key===k)));
  assert.equal(new Set(fresh.run.entrants).size,7);
+ const prior={...freshPwt(),battles:{'singles:pwt-chase':{win:1,loss:0,draw:0,forfeit:0},'singles:pwt-elaine':{win:0,loss:1,draw:0,forfeit:0}}};
+ assert.deepEqual(pwtEligiblePool(null,null,null,prior).map(t=>t.key),['pwt-chase']);
  const both=pwtEligiblePool(null,null,{singles:{cleared:26},doubles:{cleared:26}});
  assert.ok(both.some(t=>t.key==='za-taunie')&&both.some(t=>t.key==='za-urbain'));
 });
