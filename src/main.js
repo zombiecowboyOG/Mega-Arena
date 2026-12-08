@@ -1,5 +1,5 @@
 import {ROYALE_KEY,royaleTrainers,loadRoyale,royaleEncounter,royaleOpponentTeam,finishRoyale,ROYALE_MILESTONES} from './royale.js';
-import {PWT_KEY,pwtDivisions,pwtEligiblePool,pwtSize,loadPwt,pwtActive,pwtUnlocked,beginPwt,pwtBracket,pwtName,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,abandonPwt,pwtAceAudit,pwtEndgameStatus} from './pwt.js';
+import {PWT_KEY,pwtDivisions,pwtEligiblePool,pwtSize,loadPwt,pwtActive,pwtUnlocked,beginPwt,pwtBracket,pwtName,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,abandonPwt,pwtAceAudit} from './pwt.js';
 import {applyCarriedStatuses,captureCarriedStatuses,carriedStatusLabel} from './carried-status.js';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {customMegas,makeMod,id,releasedMegas,checkReleaseSet,canonicalForm} from './roster.js';
@@ -1315,7 +1315,7 @@ function renderRoyale(){
  $('royale-battle-label').textContent='Z-A Royale · '+teamFormatLabel(format)+' · '+(e.infinite?'Infinite':'Rank '+t.rank);
 }
 function saveRoyale(next){
- royaleProgress=next;try{localStorage.setItem(ROYALE_KEY,JSON.stringify(next));royaleStorageError=false;}catch{royaleStorageError=true;}renderRoyale();renderCollection();
+ royaleProgress=next;try{localStorage.setItem(ROYALE_KEY,JSON.stringify(next));royaleStorageError=false;}catch{royaleStorageError=true;}renderRoyale();refreshAchievements();renderCollection();
 }
 function initRoyale(){
  $('royale-format').onchange=renderRoyale;
