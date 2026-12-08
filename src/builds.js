@@ -91,7 +91,7 @@ rows.push(["Ninjask-Mega","Speed Boost","","Adamant","physical","U-turn|Dual Win
 rows.push(["Shedinja-Mega","Wonder Guard","","Adamant","physical","Poltergeist|X-Scissor|Shadow Sneak|Will-O-Wisp"]);
 rows.push(["Exploud-Mega","Scrappy","","Timid","special","Boomburst|Flamethrower|Focus Blast|Shadow Ball"]);
 rows.push(["Hariyama-Mega","Guts","","Brave","bulkyPhysical","Drain Punch|Knock Off|Heavy Slam|Bullet Punch"]);
-rows.push(["Delcatty-Mega","Normalize","","Timid","special","Boomburst|Thunder Wave|Encore|Calm Mind"]);
+rows.push(["Delcatty-Mega","Normalize","","Timid","special","Boomburst|Thunder Wave|Sing|Calm Mind"]);
 rows.push(["Plusle-Mega","Lightning Rod","","Timid","special","Thunderbolt|Volt Switch|Grass Knot|Nasty Plot"]);
 rows.push(["Minun-Mega","Volt Absorb","","Bold","bulkySpecial","Thunderbolt|Volt Switch|Encore|Thunder Wave"]);
 rows.push(["Volbeat-Mega","Prankster","","Timid","special","Tail Glow|Bug Buzz|Thunderbolt|Roost"]);

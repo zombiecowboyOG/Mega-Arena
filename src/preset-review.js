@@ -1106,7 +1106,7 @@ export const johtoBatchPresets={
   "singles": [
    "Boomburst",
    "Thunder Wave",
-   "Encore",
+   "Sing",
    [
     "Calm Mind",
     "Wish",
