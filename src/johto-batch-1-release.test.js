@@ -37,7 +37,7 @@ test('Collective Mind and Inflatable activate in actual battle engine',{timeout:
  const dex=Dex.mod('megaarena',makeMod(Dex));
  const start=async(one,two,run)=>{
   const stream=new BattleStreams.BattleStream({},dex),s=BattleStreams.getPlayerStreams(stream);
-  const req=async player=>{for await(const chunk of player){for(const line of chunk.split('\n')){if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}}throw Error('No request');};
+  const req=async player=>{for await(const chunk of player){for(const line of chunk.split('\n')){if(line.startsWith('|error|'))throw Error(line);if(line.startsWith('|request|')&&line.length>9){const r=JSON.parse(line.slice(9));if(r&&!r.wait)return r;}}}throw Error('No request; battle log: '+JSON.stringify(stream.battle?.log?.slice(-30)||[]));};
   const write=async(a,b)=>Promise.all([s.p1.write(a),s.p2.write(b)]);
   try{
    await s.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena',seed:[12,34,56,78]})+'\n>player p1 '+JSON.stringify({name:'Focus',team:Teams.pack([one])})+'\n>player p2 '+JSON.stringify({name:'Target',team:Teams.pack([two])}));
@@ -50,7 +50,7 @@ test('Collective Mind and Inflatable activate in actual battle engine',{timeout:
   }finally{await s.omniscient.writeEnd();}
  };
  const set=(species,item,ability,moves)=>({species,item,ability,moves,nature:'Serious',level:100});
- await start(set('Unown','Unownite','Levitate',['Hidden Power']),set('Toxapex','Leftovers','Regenerator',['Splash']),battle=>{
+ await start(set('Unown','Unownite','Levitate',['Hidden Power']),{...set('Toxapex','Focus Sash','Regenerator',['Splash']),nature:'Calm',evs:{hp:252,spd:252},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31}},battle=>{
   assert.equal(battle.p1.active[0].ability,'collectivemind');
   assert.ok(battle.log.some(l=>l.includes('ability: Collective Mind')),'Hidden Power type hook must run');
   assert.ok(battle.log.some(l=>l.includes('|-supereffective|p2')),'Hidden Power must hit Poison super-effectively');

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/johto-batch-1-benchmark.yml'
+      - 'src/johto-batch-1-release.test.js'
 permissions:
   contents: read
 jobs:
