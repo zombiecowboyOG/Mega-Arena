@@ -31,38 +31,65 @@ export function requireOwnedTeam(dex,catalog,collection,team){
  return team;
 }
 export const clearReward=tier=>({pokeball:{pokemon:1,megas:1},greatball:{pokemon:2,megas:1},ultraball:{pokemon:3,megas:2},masterball:{pokemon:4,megas:3}}[tier]||{pokemon:1,megas:1});
-const recordKey=(mega,region,format)=>mega+':'+region+(format==='doubles'?':doubles':'');
 import {royaleRewardSources} from './royale.js';
 import {specializedRecords,leagueLabel,leagueKey} from './specialized-leagues.js';
 import {pwtRewardSources} from './pwt.js';
 import {frontierRewardSources} from './frontier.js';
 import {achievementRewardSources} from './achievement-rewards.js';
+// Award each tier once per region/format/restriction, using the first run
+// that reached that tier as its redemption source. Existing hall and legacy
+// claim keys remain valid, even for players who claimed under older rules.
+const tiers=['pokeball','greatball','ultraball','masterball'];
+const tierNames=['Poké Ball','Great Ball','Ultra Ball','Master Ball'];
+const tierIndex=t=>Math.max(0,tiers.indexOf(t));
+export function cumulativeClearReward(tier){
+ return tiers.slice(0,tierIndex(tier)+1).reduce((sum,t)=>{const r=clearReward(t);return {pokemon:sum.pokemon+r.pokemon,megas:sum.megas+r.megas};},{pokemon:0,megas:0});
+}
+function legacyTier(r){return r?.difficulty==='hard'?(r.permanentFainting===true||r.permanentFainting===undefined&&r.flawless===true?'masterball':'ultraball'):r?.difficulty==='normal'?'greatball':'pokeball';}
 export function rewardSources(progress,frontier=null,achievementRows=[],royale=null,pwt=null){
- const out=[],seen=new Set(),represented=new Map(),firstRegionFormats=new Set(),firstSpecialized=new Set();
+ const out=[],seen=new Set(),best=new Map();
+ function add(key,group,label,team,mega,tier){
+  const previous=best.get(group)??-1,rank=tierIndex(tier),reward={pokemon:0,megas:0};
+  for(let i=previous+1;i<=rank;i++){const r=clearReward(tiers[i]);reward.pokemon+=r.pokemon;reward.megas+=r.megas;}
+  best.set(group,Math.max(previous,rank));
+  const earned=rank>previous?tierNames.slice(previous+1,rank+1).join(' + '):'Previously earned tiers';
+  out.push({key,group,label:label+' · '+earned,team,mega,...reward});
+ }
  for(const entry of progress?.hall||[]){
   if(!entry?.id||seen.has(entry.id)||!entry.mega||!Array.isArray(entry.team)||entry.team.length!==6)continue;
-  seen.add(entry.id);const key=recordKey(entry.mega,entry.region,entry.format);
-  represented.set(key,(represented.get(key)||0)+1);
-  const regionFormat=entry.region+':'+(entry.format==='doubles'?'doubles':'singles'),first=!firstRegionFormats.has(regionFormat);
-  firstRegionFormats.add(regionFormat);
-  const reward=clearReward(entry.tier);
-  out.push({key:'hall:'+entry.id,label:entry.region+' · '+entry.format+' · '+entry.difficulty+(first?'':' · Repeat clear'),team:[...new Set(entry.team.map(s=>id(s.species)))],mega:entry.mega,pokemon:first?reward.pokemon:0,megas:first?reward.megas:0});
+  seen.add(entry.id);
+  const format=entry.format==='doubles'?'doubles':'singles',group='standard:'+entry.region+':'+format;
+  add('hall:'+entry.id,group,entry.region+' · '+format,[...new Set(entry.team.map(s=>id(s.species)))],entry.mega,entry.tier||legacyTier(entry));
  }
- // A pre-Hall crest proves the number of clears, not the individual drafts
- // or every clear's difficulty. Grant one minimum first-clear credit of each type; no repeats.
+ // Aggregate-only crests establish their highest recorded tier, not a
+ // reward for every recorded clear. Retain all legacy keys for claim offsets.
  for(const [mega,records] of Object.entries(progress?.badges||{}))for(const [region,r] of Object.entries(records||{})){
-  const key=mega+':'+region,missing=Math.max(0,(count(r?.clears)?r.clears:0)-(represented.get(key)||0));
-  if(missing){
-   const [regionId,format='singles']=region.split(':'),regionFormat=regionId+':'+format,first=!firstRegionFormats.has(regionFormat);
-   firstRegionFormats.add(regionFormat);
-   out.push({key:'legacy:'+key,label:'Earlier '+region.replace(':doubles',' doubles')+' clears ('+missing+')',team:[],mega:null,pokemon:first?1:0,megas:first?1:0});
-  }
+  if(!count(r?.clears)||!r.clears)continue;
+  const key=mega+':'+region,[regionId,format='singles']=region.split(':'),group='standard:'+regionId+':'+format;
+  add('legacy:'+key,group,'Earlier '+region.replace(':doubles',' doubles')+' crest',[],null,legacyTier(r));
  }
- for(const h of specializedRecords(progress)){if(!h.id||seen.has(h.id)||!h.mega||!Array.isArray(h.team)||h.team.length!==6)continue;seen.add(h.id);const key=[leagueKey(h.league),h.region,h.format].join(':');if(firstSpecialized.has(key))continue;firstSpecialized.add(key);out.push({key:'hall:'+h.id,label:leagueLabel(h.league)+' · '+h.region+' · '+h.format+' · '+h.difficulty,team:[...new Set(h.team.map(s=>id(s.species)))],mega:h.mega,...clearReward(h.tier)});}
+ for(const h of specializedRecords(progress)){
+  if(!h.id||seen.has(h.id)||!h.mega||!Array.isArray(h.team)||h.team.length!==6)continue;
+  seen.add(h.id);const format=h.format==='doubles'?'doubles':'singles',group=[leagueKey(h.league),h.region,format].join(':');
+  add('hall:'+h.id,group,leagueLabel(h.league)+' · '+h.region+' · '+format,[...new Set(h.team.map(s=>id(s.species)))],h.mega,h.tier||legacyTier(h));
+ }
  return [...out.reverse(),...frontierRewardSources(frontier),...achievementRewardSources(achievementRows),...royaleRewardSources(royale),...pwtRewardSources(pwt)];
 }
 export function pendingRewards(collection,progress,frontier=null,achievementRows=[],royale=null,pwt=null){
- return rewardSources(progress,frontier,achievementRows,royale,pwt).map(r=>({...r,pokemon:Math.max(0,r.pokemon-(collection.claimed[r.key]?.pokemon||0)),megas:Math.max(0,r.megas-(collection.claimed[r.key]?.megas||0))})).filter(r=>r.pokemon||r.megas);
+ const sources=rewardSources(progress,frontier,achievementRows,royale,pwt),overflow=new Map();
+ const rows=sources.map(r=>{
+  const used=collection.claimed[r.key]||{},extra=overflow.get(r.group)||{pokemon:0,megas:0},next={...r};
+  for(const kind of ['pokemon','megas']){
+   next[kind]=Math.max(0,r[kind]-(used[kind]||0));
+   if(r.group)extra[kind]+=Math.max(0,(used[kind]||0)-r[kind]);
+  }
+  if(r.group)overflow.set(r.group,extra);
+  return next;
+ });
+ // Older repeat-clear claims can exceed that run's new tier entitlement.
+ // Offset them against other unclaimed tiers in the same progression track.
+ for(const r of rows)if(r.group){const extra=overflow.get(r.group);for(const kind of ['pokemon','megas']){const n=Math.min(extra[kind],r[kind]);r[kind]-=n;extra[kind]-=n;}}
+ return rows.filter(r=>r.pokemon||r.megas);
 }
 export function rewardChoices(catalog,collection,reward,kind){
  if(!['pokemon','megas'].includes(kind))throw Error('Invalid reward type.');
