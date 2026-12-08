@@ -1,7 +1,7 @@
 {
   "method": "Global national species exclusivity by named trainer; different official Mega forms allowed only with explicit assignments. Same-person alternate parties/rematches and Tate & Liza joint encounter may reuse their own ace. Party members preserved; region-native replacements preferred.",
   "totalTrainerEntries": 156,
-  "changedEntries": 21,
+  "changedEntries": 22,
   "changed": [
     {
       "key": "red",
@@ -191,6 +191,15 @@
       "previousMega": "charizardmegax",
       "ace": "Charizard",
       "preferredMega": "charizardmegay"
+    },
+    {
+      "key": "unova-roxie",
+      "name": "Roxie",
+      "region": "unova",
+      "ace": "Weezing",
+      "preferredMega": "weezingmega",
+      "previousAce": "Scolipede",
+      "previousMega": null
     }
   ],
   "assignments": [
@@ -611,8 +620,8 @@
       "key": "unova-roxie",
       "name": "Roxie",
       "region": "unova",
-      "ace": "Scolipede",
-      "preferredMega": null
+      "ace": "Weezing",
+      "preferredMega": "weezingmega"
     },
     {
       "key": "unova-burgh",
@@ -1285,6 +1294,16 @@
       "region": "hoenn",
       "ace": "Solrock",
       "preferredMega": null
+    }
+  ],
+  "reservedZAAces": [
+    {
+      "key": "za-corbeau",
+      "name": "Corbeau",
+      "rank": "D",
+      "ace": "Scolipede",
+      "preferredMega": "scolipedemega",
+      "status": "reserved for Z-A Royale"
     }
   ]
 }
