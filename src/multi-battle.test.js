@@ -4,7 +4,7 @@ import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {makeMod,occupiesMegaSlot,id} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
 import {pwtPool,pwtEligiblePool,freshPwt,loadPwt,pwtRewardSources} from './pwt.js';
-import {multiPartners,multiOpponents,multiTrainerTeam,requireMultiPlayer,freshMulti,finishMulti,multiRewards,multiTargets,multiChoices,createMultiBattle} from './multi-battle.js';
+import {multiPartners,multiOpponents,multiTrainerTeam,requireMultiPlayer,freshMulti,finishMulti,multiRewards,multiTargets,multiChoices,createMultiBattle,chooseMultiAI} from './multi-battle.js';
 import {recordDailyWin} from './daily-challenges.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),builds=doublesCatalog(Dex,dex,catalog);
 test('Multi Battles require three distinct defeated trainers',()=>{
@@ -42,6 +42,11 @@ test('native four-stream battle exposes both foes and independent Mega choices',
   await Promise.all(Object.keys(teams).map(k=>streams[k].write('team 123')));
   const requests=await Promise.all(Object.keys(teams).map(req));
   assert.ok(requests.every(r=>r.active.length===1&&r.active[0].canMegaEvo));
+  for(const [i,k] of Object.keys(teams).entries())for(const difficulty of ['easy','normal','hard']){
+   const choice=chooseMultiAI(dex,stream.battle,k,requests[i],difficulty,()=>.2);
+   const legal=[...multiChoices(stream.battle,k,requests[i],{mega:true}),...multiChoices(stream.battle,k,requests[i],{mega:false})];
+   assert.ok(legal.some(c=>c.command===choice),k+' '+difficulty+' '+choice);
+  }
   assert.deepEqual(multiTargets(stream.battle,'p1','adjacentFoe').map(t=>t.loc).sort(),[1,2]);
   assert.deepEqual(multiTargets(stream.battle,'p1','adjacentAlly').map(t=>t.loc),[-2]);
   assert.deepEqual(multiTargets(stream.battle,'p3','adjacentAlly').map(t=>t.loc),[-1]);
