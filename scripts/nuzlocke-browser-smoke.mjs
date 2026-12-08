@@ -143,7 +143,7 @@ try{
   await page.locator('[data-tab="achievements"]').click();
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   assert.equal(await page.locator('[data-achievement="clears-1"]').getAttribute('data-earned'),'false');
-  assert.equal(await page.locator('#achievement-list .achievement-card').count(),175);
+  assert.equal(await page.locator('#achievement-list .achievement-card').count(),181);
   await page.selectOption('#achievement-category','Specialized Leagues');assert.equal(await page.locator('#achievement-list .achievement-card').count(),43);assert.equal(await page.locator('[data-achievement="specialized-all-monotype-singles-masterball"] progress').getAttribute('max'),'18');assert.equal(await page.locator('[data-achievement="specialized-all-generation-doubles-pokeball"] progress').getAttribute('max'),'9');
   await page.selectOption('#achievement-category','Battle Feats');assert.equal(await page.locator('#achievement-list .achievement-card').count(),25);
   assert.equal(await page.locator('[data-achievement="feat-horn-to-horn"]').getAttribute('data-earned'),'false');
@@ -593,7 +593,9 @@ try{
   assert.equal(await page.locator('#multi-records li').count(),2);
   await page.locator('[data-tab="multi"]').click();assert.ok(await page.locator('#multi-partner-label').isVisible());
   // Legendary battles use the normal battle interface with a distinct save and replay.
-   await page.locator('[data-tab="legendary"]').click();assert.equal(await page.locator('#legendary-boss option').count(),26);
+   await page.locator('[data-tab="legendary"]').click();assert.equal(await page.locator('#legendary-boss option').count(),32);
+    await page.selectOption('#legendary-boss','mewtwo');assert.ok(await page.locator('#legendary-start').isDisabled());assert.match(await page.locator('#legendary-detail').textContent(),/Normal or Hard/);
+    await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.badges={...p.badges,jolteonmega:{...p.badges.jolteonmega,kanto:{difficulty:'normal',flawless:false,clears:1}}};localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));});
    const legendaryTeam=Teams.export(['jolteonmega','blastoise','nidoking'].map(k=>exchangeCatalog.find(p=>p.id===k).set));
    await page.evaluate(team=>{const lib=JSON.parse(localStorage.getItem('mega.teams.v1'));lib.teams.push({id:'legendary-smoke',name:'Legendary smoke',format:'singles',text:team});localStorage.setItem('mega.teams.v1',JSON.stringify(lib));},legendaryTeam);
    await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="legendary"]').click();
