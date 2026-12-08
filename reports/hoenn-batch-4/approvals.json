@@ -1,0 +1,37 @@
+{
+  "sourceCommit": "d676272f819f46e3692ce616612556daaea2849b",
+  "workflowRun": "47979218728",
+  "approved": {
+    "solrock": [
+      "singles",
+      "doubles"
+    ],
+    "whiscash": [
+      "singles",
+      "doubles"
+    ],
+    "crawdaunt": [
+      "singles",
+      "doubles"
+    ],
+    "cradily": [
+      "singles",
+      "doubles"
+    ],
+    "kecleon": [
+      "singles",
+      "doubles"
+    ],
+    "tropius": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "pending": [
+    "claydol",
+    "armaldo",
+    "milotic",
+    "castform"
+  ],
+  "policy": "Matched independent builds; no mandatory partners; HP and BST unchanged; trial revisions not released."
+}

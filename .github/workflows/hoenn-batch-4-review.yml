@@ -1,0 +1,95 @@
+name: Hoenn batch 4 matched independent balance review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hoenn-batch-4-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: claydol, format: singles, variant: control}
+          - {focus: claydol, format: singles, variant: coverage}
+          - {focus: claydol, format: singles, variant: room}
+          - {focus: claydol, format: singles, variant: slow-bulk}
+          - {focus: claydol, format: doubles, variant: control}
+          - {focus: claydol, format: doubles, variant: coverage}
+          - {focus: claydol, format: doubles, variant: room}
+          - {focus: claydol, format: doubles, variant: slow-bulk}
+          - {focus: armaldo, format: singles, variant: control}
+          - {focus: armaldo, format: singles, variant: special-bulk}
+          - {focus: armaldo, format: singles, variant: fast-bulk}
+          - {focus: armaldo, format: doubles, variant: control}
+          - {focus: armaldo, format: doubles, variant: special-bulk}
+          - {focus: armaldo, format: doubles, variant: fast-bulk}
+          - {focus: milotic, format: singles, variant: control}
+          - {focus: milotic, format: singles, variant: moderate-nerf}
+          - {focus: milotic, format: singles, variant: strong-nerf}
+          - {focus: milotic, format: doubles, variant: control}
+          - {focus: milotic, format: doubles, variant: moderate-nerf}
+          - {focus: milotic, format: doubles, variant: strong-nerf}
+          - {focus: castform, format: singles, variant: control}
+          - {focus: castform, format: singles, variant: offense}
+          - {focus: castform, format: singles, variant: sun}
+          - {focus: castform, format: singles, variant: rain-start}
+          - {focus: castform, format: doubles, variant: control}
+          - {focus: castform, format: doubles, variant: offense}
+          - {focus: castform, format: doubles, variant: sun}
+          - {focus: castform, format: doubles, variant: rain-start}
+    runs-on: ubuntu-latest
+    env:
+      HOENN4_REVIEW_FOCUS: ${{ matrix.focus }}
+      HOENN4_REVIEW_FORMAT: ${{ matrix.format }}
+      HOENN4_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/hoenn-batch-4-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoenn4-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hoenn4-review-*
+          merge-multiple: true
+          path: reports/hoenn-batch-4-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"claydol","format":"singles","variant":"control"},{"focus":"claydol","format":"singles","variant":"coverage"},{"focus":"claydol","format":"singles","variant":"room"},{"focus":"claydol","format":"singles","variant":"slow-bulk"},{"focus":"claydol","format":"doubles","variant":"control"},{"focus":"claydol","format":"doubles","variant":"coverage"},{"focus":"claydol","format":"doubles","variant":"room"},{"focus":"claydol","format":"doubles","variant":"slow-bulk"},{"focus":"armaldo","format":"singles","variant":"control"},{"focus":"armaldo","format":"singles","variant":"special-bulk"},{"focus":"armaldo","format":"singles","variant":"fast-bulk"},{"focus":"armaldo","format":"doubles","variant":"control"},{"focus":"armaldo","format":"doubles","variant":"special-bulk"},{"focus":"armaldo","format":"doubles","variant":"fast-bulk"},{"focus":"milotic","format":"singles","variant":"control"},{"focus":"milotic","format":"singles","variant":"moderate-nerf"},{"focus":"milotic","format":"singles","variant":"strong-nerf"},{"focus":"milotic","format":"doubles","variant":"control"},{"focus":"milotic","format":"doubles","variant":"moderate-nerf"},{"focus":"milotic","format":"doubles","variant":"strong-nerf"},{"focus":"castform","format":"singles","variant":"control"},{"focus":"castform","format":"singles","variant":"offense"},{"focus":"castform","format":"singles","variant":"sun"},{"focus":"castform","format":"singles","variant":"rain-start"},{"focus":"castform","format":"doubles","variant":"control"},{"focus":"castform","format":"doubles","variant":"offense"},{"focus":"castform","format":"doubles","variant":"sun"},{"focus":"castform","format":"doubles","variant":"rain-start"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/hoenn-batch-4-review/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/hoenn-batch-4-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/hoenn-batch-4-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Hoenn batch 4 matched reviews'
+            git push origin main
+          fi
