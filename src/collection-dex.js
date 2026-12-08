@@ -1,6 +1,7 @@
 import {id,canonicalForm} from './roster.js';
 import {formGeneration} from './specialized-leagues.js';
 import {shinyKey,hasShiny} from './shinies.js';
+import {displaySpecies} from './protocol.js';
 export const dexRegions=['Kanto','Johto','Hoenn','Sinnoh','Unova','Kalos','Alola','Galar','Hisui','Paldea'];
 const generationRegions=['','Kanto','Johto','Hoenn','Sinnoh','Unova','Kalos','Alola','Galar','Paldea'];
 const hisui=new Set(['wyrdeer','kleavor','ursaluna','basculegion','sneasler','overqwil','enamorus']);
@@ -41,7 +42,7 @@ export function dexTotals(entries){
 // entries and all battle data for encountered-but-unowned entries.
 export function dexPage(entries,{region='all',state='all',form='all',query='',page=0,size=36}={}){
  const q=id(query);
- const rows=entries.filter(x=>(region==='all'||x.region===region)&&(state==='all'||state==='locked'&&x.state!=='owned'||state==='shiny'&&x.shiny||state===x.state)&&(form==='all'||(form==='mega')===x.p.mega)&&(!q||x.state!=='unseen'&&id(x.p.label).includes(q)));
+ const rows=entries.filter(x=>(region==='all'||x.region===region)&&(state==='all'||state==='locked'&&x.state!=='owned'||state==='shiny'&&x.shiny||state===x.state)&&(form==='all'||(form==='mega')===x.p.mega)&&(!q||x.state!=='unseen'&&(id(x.p.label).includes(q)||id(displaySpecies(x.p.label)).includes(q))));
  const pages=Math.max(1,Math.ceil(rows.length/size)),index=Math.max(0,Math.min(page,pages-1));
  return {total:rows.length,pages,page:index,rows:rows.slice(index*size,(index+1)*size).map(x=>x.state==='unseen'?{state:'unseen'}:x.state==='encountered'?{state:'encountered',name:x.p.label}:{state:'owned',name:x.p.label,key:x.p.id,shiny:x.shiny})};
 }
