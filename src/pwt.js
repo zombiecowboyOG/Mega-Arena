@@ -6,6 +6,7 @@ import {frontierBrains,facilities,frontierFormatsFor} from './frontier.js';
 import {royaleTrainers,royaleRival} from './royale.js';
 import {trainerVictoryKeys,regions} from './nuzlocke.js';
 import {pwtNewTrainers} from './pwt-trainers.js';
+import {validMulti,multiRewards} from './multi-battle.js';
 export {pwtNewTrainers};
 export const PWT_KEY='mega.pwt.v1';
 export const pwtFormats=['singles','doubles'];
@@ -37,6 +38,7 @@ export function validPwt(p){
  if(!p||p.version!==1||!p.records||Array.isArray(p.records)||typeof p.records!=='object')return false;
  for(const [k,v] of Object.entries(p.records)){const [d,f,...rest]=k.split(':');if(rest.length||!validDivision(d)||!validFormat(f)||!v||!count(v.wins)||v.wins<1||(v.endgameWins!==undefined&&(!count(v.endgameWins)||v.endgameWins>=v.wins))||!Array.isArray(v.team)||v.team.length!==pwtSize(f)||!v.team.every(x=>typeof x==='string'&&/^[a-z0-9]+$/.test(x))||typeof v.mega!=='string'||!v.mega||typeof v.date!=='string'||!Number.isFinite(Date.parse(v.date)))return false;}
  if(p.battles!==undefined&&(!p.battles||Array.isArray(p.battles)||Object.entries(p.battles).some(([k,v])=>{const [f,trainer,...rest]=k.split(':');return rest.length||!validFormat(f)||!byKey.has(trainer)||!v||!['win','loss','draw','forfeit'].every(x=>count(v[x]));})))return false;
+ if(p.multi!==undefined&&!validMulti(p.multi))return false;
  if(p.run===null)return true;
  const r=p.run;
  return !!r&&typeof r.id==='string'&&r.id.length>0&&validDivision(r.division)&&validFormat(r.format)&&validTeam(r.team,r.format)&&typeof r.mega==='string'&&!!r.mega&&Array.isArray(r.entrants)&&r.entrants.length===7&&r.entrants.every(k=>byKey.has(k)&&pwtPool(r.division).some(t=>t.key===k))&&new Set(r.entrants.map(k=>owner(byKey.get(k)))).size===7&&count(r.seed)&&r.seed<=0xffffffff&&count(r.round)&&r.round<=3&&['ready','battle','failed','complete'].includes(r.status)&&(r.status==='complete'?r.round===3:r.round<3);
@@ -115,7 +117,7 @@ export function finishPwt(p,e,outcome,date=new Date().toISOString(),progression=
 export function abandonPwt(p){if(p.run?.status!=='ready')throw Error('No idle tournament.');return {...p,run:{...p.run,status:'failed'}};}
 export function pwtRewardSources(p){
  if(!validPwt(p))return [];
- return Object.entries(p.records).map(([k,r])=>({key:'pwt:'+k,label:'PWT · '+pwtDivisions.find(d=>d.id===k.split(':')[0]).label+' · '+k.split(':')[1],team:r.team,mega:r.mega,pokemon:3,megas:1}));
+ return [...Object.entries(p.records).map(([k,r])=>({key:'pwt:'+k,label:'PWT · '+pwtDivisions.find(d=>d.id===k.split(':')[0]).label+' · '+k.split(':')[1],team:r.team,mega:r.mega,pokemon:3,megas:1})),...multiRewards(p.multi)];
 }
 export function pwtAceAudit(catalog){
  const rows=[...trainers,...frontierBrains,...royaleTrainers,...pwtNewTrainers],reserved=new Set(rows.filter(t=>t.preferredMega!=='none').map(t=>t.preferredMega||id(t.ace)+'mega'));
