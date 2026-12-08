@@ -45,16 +45,17 @@ export function rewardSources(progress,frontier=null,achievementRows=[],royale=n
   const regionFormat=entry.region+':'+(entry.format==='doubles'?'doubles':'singles'),first=!firstRegionFormats.has(regionFormat);
   firstRegionFormats.add(regionFormat);
   const reward=clearReward(entry.tier);
-  out.push({key:'hall:'+entry.id,label:entry.region+' · '+entry.format+' · '+entry.difficulty+(first?'':' · Repeat clear'),team:[...new Set(entry.team.map(s=>id(s.species)))],mega:entry.mega,pokemon:first?reward.pokemon:0,megas:reward.megas});
+  out.push({key:'hall:'+entry.id,label:entry.region+' · '+entry.format+' · '+entry.difficulty+(first?'':' · Repeat clear'),team:[...new Set(entry.team.map(s=>id(s.species)))],mega:entry.mega,pokemon:first?reward.pokemon:0,megas:!first&&(entry.difficulty==='easy'||entry.tier==='pokeball')?0:reward.megas});
  }
  // A pre-Hall crest proves the number of clears, not the individual drafts
- // or every clear's difficulty. Give the minimum reward per missing clear.
+ // or every clear's difficulty. Preserve legacy credits when difficulty is unknown;
+ // a known Easy-only crest cannot generate repeat credits.
  for(const [mega,records] of Object.entries(progress?.badges||{}))for(const [region,r] of Object.entries(records||{})){
   const key=mega+':'+region,missing=Math.max(0,(count(r?.clears)?r.clears:0)-(represented.get(key)||0));
   if(missing){
    const [regionId,format='singles']=region.split(':'),regionFormat=regionId+':'+format,first=!firstRegionFormats.has(regionFormat);
    firstRegionFormats.add(regionFormat);
-   out.push({key:'legacy:'+key,label:'Earlier '+region.replace(':doubles',' doubles')+' clears ('+missing+')',team:[],mega:null,pokemon:first?1:0,megas:missing});
+   out.push({key:'legacy:'+key,label:'Earlier '+region.replace(':doubles',' doubles')+' clears ('+missing+')',team:[],mega:null,pokemon:first?1:0,megas:r.difficulty==='easy'?(first?1:0):missing});
   }
  }
  return [...out.reverse(),...frontierRewardSources(frontier),...achievementRewardSources(achievementRows),...royaleRewardSources(royale),...pwtRewardSources(pwt)];
