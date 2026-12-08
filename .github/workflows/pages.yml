@@ -1,7 +1,7 @@
 name: Build and deploy
 on:
   push:
-    branches: [main, 'staging/za-royale', 'staging/pwt', 'staging/specialized-leagues', 'staging/multi-battles']
+    branches: [main, 'staging/za-royale', 'staging/pwt', 'staging/specialized-leagues', 'staging/multi-battles', 'staging/battle-royal']
   workflow_dispatch:
 permissions:
   contents: read
