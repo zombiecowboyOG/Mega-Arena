@@ -1,4 +1,5 @@
 // Stable generated Arena trainers for released, genuinely unassigned Mega aces.
+import {namedInfiniteTrainers} from './named-infinite-trainers.js';
 import {isLegendaryExclusive} from './legendary-battles.js';
 import {Dex} from '@pkmn/sim';
 import {id,makeMod} from './roster.js';
@@ -22,7 +23,8 @@ export function infinitePool(){
   const offset=hash%pool.length;
   for(const q of [...pool.slice(offset),...pool.slice(0,offset)]){const s=dex.species.get(q.set.species),family=id(s.baseSpecies||s.name);if(used.has(family))continue;used.add(family);party.push(q.set.species);if(party.length===5)break;}
   if(party.length<5)throw Error('Incomplete Infinite Royale party for '+p.id);
-  return {key:'infinite-'+p.id,name:'Ace of '+p.label,role:'Royale Challenger',ace,preferredMega:p.id,party:[...party,ace],version:'Mega Arena original trainer',adapted:true};
+  const named=namedInfiniteTrainers[p.id];
+  return {key:'infinite-'+p.id,name:named?.name||'Ace of '+p.label,role:named?.role||'Royale Challenger',...(named?{region:named.region,portraitKey:'infinite-'+p.id}:{}),ace,preferredMega:p.id,party:[...party,ace],version:named?'Infinite Royale — Arena competitive adaptation':'Mega Arena original trainer',adapted:true};
  }).sort((a,b)=>a.key.localeCompare(b.key));
  return cached;
 }
