@@ -23,7 +23,7 @@ test('clear rewards are separate, duplicate-free, and drafted Mega also grants i
  assert.deepEqual(loadCollection(JSON.stringify(a.collection)),a.collection);assert.ok(validCollection(a.collection));
 });
 test('legacy clears count only once, incomplete runs grant no rewards, and locked forms cannot be imported for practice',()=>{
- const p={...progress,badges:{charizardmegax:{kanto:{clears:3,difficulty:'hard',flawless:true}}}};const c=freshCollection(),r=pendingRewards(c,p);assert.equal(r.find(x=>x.key.startsWith('legacy:')).pokemon,2);assert.equal(r.find(x=>x.key.startsWith('legacy:')).team.length,0);
+ const p={...progress,badges:{charizardmegax:{kanto:{clears:3,difficulty:'hard',flawless:true}}}};const c=freshCollection(),r=pendingRewards(c,p);assert.equal(r.find(x=>x.key.startsWith('legacy:')).pokemon,0);assert.equal(r.find(x=>x.key.startsWith('legacy:')).team.length,0);
  assert.equal(pendingRewards(c,{run:{status:'failed'},hall:[],badges:{}}).length,0);
  for(const k of ['charizard','charizardmegax','rayquazamega']){const build=catalog.find(x=>x.id===k);assert.ok(build,k);assert.throws(()=>requireOwnedTeam(dex,catalog,c,[build.set]),/locked/);}
  const unlock=redeemReward(catalog,c,progress,'hall:clear-1','megas','charizardmegax').collection;
@@ -44,4 +44,19 @@ test('achievement reward claims support specific Pokémon, random weighted unloc
  assert.throws(()=>redeemReward(catalog,c,p,'achievement:feat-horn-to-horn','pokemon','random',Math.random,null,rows),/No unclaimed/);
  const b=redeemReward(catalog,a,p,'achievement:feat-mega-vs-mega','megas','random',()=>0,null,rows);
  assert.ok(b.collection.megas.includes(b.selected.id));assert.ok(b.collection.pokemon.includes(b.selected.set.species.toLowerCase().replace(/[^a-z0-9]/g,'')));assert.equal(pendingRewards(b.collection,p,null,rows).length,0);
+});
+
+test('repeat regional clears award only Megas across different aces and preserve claimed ownership',()=>{
+ const original=progress.hall[0],repeat={...original,id:'clear-2',mega:'venusaurmega'},doubles={...original,id:'clear-3',format:'doubles'};
+ const p={hall:[original,repeat,doubles],badges:{charizardmegax:{kanto:{clears:1},'kanto:doubles':{clears:1}},venusaurmega:{kanto:{clears:1}}}};
+ const c=freshCollection(),r=pendingRewards(c,p),get=id=>r.find(x=>x.key==='hall:'+id);
+ assert.deepEqual([get('clear-1').pokemon,get('clear-1').megas],[4,3]);
+ assert.deepEqual([get('clear-2').pokemon,get('clear-2').megas],[0,3]);
+ assert.deepEqual([get('clear-3').pokemon,get('clear-3').megas],[4,3]);
+ const saved={...c,pokemon:[...c.pokemon,'venusaur'],claimed:{'hall:clear-2':{pokemon:4,megas:1}}};
+ assert.deepEqual(loadCollection(JSON.stringify(saved)).pokemon,[...saved.pokemon].sort());
+ assert.equal(pendingRewards(saved,p).find(x=>x.key==='hall:clear-2').megas,2);
+ assert.throws(()=>redeemReward(catalog,c,p,'hall:clear-2','pokemon','random'),/No unclaimed/);
+ const legacy={hall:[],badges:{jolteonmega:{kanto:{clears:3}},venusaurmega:{kanto:{clears:2},'kanto:doubles':{clears:1}}}};
+ const l=pendingRewards(c,legacy);assert.equal(l.reduce((n,x)=>n+x.pokemon,0),2);assert.equal(l.reduce((n,x)=>n+x.megas,0),6);
 });
