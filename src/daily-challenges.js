@@ -12,7 +12,7 @@ const types=leagueTypes,gens=leagueGenerations;
 const definitions=[
  task('wins-2','Easy','Win two battles',2),task('wins-3','Easy','Win three battles',3),
  ...['singles','doubles'].map(f=>task('format-'+f,'Easy','Win a '+(f==='singles'?'Singles':'Doubles')+' battle',1,{format:f})),
- ...[...modes,['multi','Multi Battle'],['battleroyal','Battle Royal']].map(([mode,name])=>task('mode-'+mode,'Easy','Win a '+name+' battle',1,{mode})),
+ ...[...modes,['multi','Multi Battle'],['battleroyal','Battle Royal'],['legendary','Legendary Boss']].map(([mode,name])=>task('mode-'+mode,'Easy','Win a '+name+' battle',1,{mode})),
  ...types.map(type=>task('type-'+type,'Intermediate','Win using a '+type+'-type Pokémon',1,{metric:'types',value:type})),
  ...gens.map(gen=>task('gen-'+gen,'Intermediate','Win using a Generation '+gen+' Pokémon',1,{metric:'generations',value:gen})),
  task('team-win','Intermediate','Win a battle using at least two different Pokémon',1,{metric:'teamUse'}),
@@ -78,7 +78,7 @@ function progressFor(t,result){
 }
 export function recordDailyWin(d,result,now=new Date(),eligibility){
  d=currentDaily(d,now,eligibility);
- if(result.watch||result.outcome!=='win'||!(result.mode==='battleroyal'&&result.format==='battleroyal'||result.mode==='multi'&&result.format==='multi'||['singles','doubles'].includes(result.format)&&modes.some(m=>m[0]===result.mode))||dailyDay(now)<d.day)return d;
+ if(result.watch||result.outcome!=='win'||!(result.mode==='battleroyal'&&result.format==='battleroyal'||result.mode==='multi'&&result.format==='multi'||['singles','doubles'].includes(result.format)&&(modes.some(m=>m[0]===result.mode)||result.mode==='legendary'&&result.format==='singles'))||dailyDay(now)<d.day)return d;
  let credits=d.credits;
  const counts=dailyTasks(d.day,d.tasks).map((t,i)=>{
   const old=d.counts[i],next=Math.min(t.target,old+progressFor(t,result));if(old<t.target&&next===t.target)credits++;return next;
