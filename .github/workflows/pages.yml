@@ -1,14 +1,14 @@
 name: Build and deploy
 on:
   push:
-    branches: [main]
+    branches: [main, 'staging/za-royale']
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
@@ -28,10 +28,13 @@ jobs:
       - name: Verify regional draft in production browser bundle
         run: node scripts/nuzlocke-browser-smoke.mjs
       - uses: actions/configure-pages@v5
+        if: github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
         with:
           path: dist
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

@@ -1,3 +1,4 @@
+import {ROYALE_KEY,freshRoyale,validRoyale,loadRoyale} from './royale.js';
 import {validCarriedStatuses} from './carried-status.js';
 // Versioned, explicit full-save snapshot. Only known Arena save keys are written.
 // Never merge counters or duplicate Hall clears on repeated restores.
@@ -59,8 +60,9 @@ function validateProgress(p){
 }
 function validatePayload(d){
  assert(obj(d),'missing save data');noUnsafeKeys(d);
- const {teams,presets,shinies,nuzlocke,stats,preferences,replays=emptyReplays(),feats=emptyFeats(),collection=freshCollection(),frontier=freshFrontier()}=d;
+ const {teams,presets,shinies,nuzlocke,stats,preferences,replays=emptyReplays(),feats=emptyFeats(),collection=freshCollection(),frontier=freshFrontier(),royale=freshRoyale()}=d;
  assert(validFrontier(frontier),'Frontier progression');
+ assert(validRoyale(royale),'Royale progression');
  assert(validCollection(collection),'Pokémon collection');
  assert(validFeats(feats),'battle feats');
  assert(version(replays)&&Array.isArray(replays.replays)&&replays.replays.length<=REPLAY_LIMIT&&replays.replays.every(validReplay)&&new Set(replays.replays.map(r=>r.id)).size===replays.replays.length,'recent replays');
@@ -76,7 +78,7 @@ function validatePayload(d){
  }
  assert(obj(preferences)&&difficulties.includes(preferences.difficulty)&&difficulties.includes(preferences.difficulty1)&&speeds.includes(preferences['battle-speed']),'battle preferences');
  // Use the existing schema loaders for compatibility and filter obsolete practice rows.
- return {teams:loadLibrary(JSON.stringify(teams)),presets:loadPersonalPresets(JSON.stringify(presets)),shinies:loadShinies(JSON.stringify(shinies)),nuzlocke:{...loadProgress(JSON.stringify(nuzlocke)),defeatedTrainers:trainerVictoryKeys(nuzlocke,stats)},stats:loadStats(JSON.stringify(stats)),replays:loadReplays(JSON.stringify(replays)),feats:loadFeats(JSON.stringify(feats)),collection:loadCollection(JSON.stringify(collection)),frontier:loadFrontier(JSON.stringify(frontier)),preferences:{difficulty:preferences.difficulty,difficulty1:preferences.difficulty1,'battle-speed':preferences['battle-speed']}};
+ return {teams:loadLibrary(JSON.stringify(teams)),presets:loadPersonalPresets(JSON.stringify(presets)),shinies:loadShinies(JSON.stringify(shinies)),nuzlocke:{...loadProgress(JSON.stringify(nuzlocke)),defeatedTrainers:trainerVictoryKeys(nuzlocke,stats)},stats:loadStats(JSON.stringify(stats)),replays:loadReplays(JSON.stringify(replays)),feats:loadFeats(JSON.stringify(feats)),collection:loadCollection(JSON.stringify(collection)),frontier:loadFrontier(JSON.stringify(frontier)),royale:loadRoyale(JSON.stringify(royale)),preferences:{difficulty:preferences.difficulty,difficulty1:preferences.difficulty1,'battle-speed':preferences['battle-speed']}};
 }
 export function makeBackup(data,createdAt=new Date().toISOString()){
  return {format:BACKUP_FORMAT,version:1,createdAt,data:validatePayload(data)};
@@ -90,12 +92,12 @@ export function parseBackup(text){
 }
 export function backupSummary(doc){
  const d=doc.data;
- return {teams:d.teams.teams.length,presets:formats.reduce((n,f)=>n+Object.keys(d.presets[f]).length,0),shinies:Object.keys(d.shinies.unlocked).length,crests:Object.values(d.nuzlocke.badges).reduce((n,r)=>n+Object.keys(r).length,0),hall:d.nuzlocke.hall.length,replays:d.replays.replays.length,feats:d.feats.earned.length,pokemon:d.collection.pokemon.length,megas:d.collection.megas.length,frontierSymbols:frontierSymbolCount(d.frontier),battles:Object.values(d.stats.rows).reduce((n,r)=>n+r.battles,0),run:d.nuzlocke.run?d.nuzlocke.run.region+' · '+d.nuzlocke.run.status+' · '+d.nuzlocke.run.picks.length+'/6 picks · '+d.nuzlocke.run.stage+' victories':'None'};
+ return {teams:d.teams.teams.length,presets:formats.reduce((n,f)=>n+Object.keys(d.presets[f]).length,0),shinies:Object.keys(d.shinies.unlocked).length,crests:Object.values(d.nuzlocke.badges).reduce((n,r)=>n+Object.keys(r).length,0),hall:d.nuzlocke.hall.length,replays:d.replays.replays.length,feats:d.feats.earned.length,pokemon:d.collection.pokemon.length,megas:d.collection.megas.length,frontierSymbols:frontierSymbolCount(d.frontier),royaleClears:d.royale.singles.cleared+d.royale.doubles.cleared,battles:Object.values(d.stats.rows).reduce((n,r)=>n+r.battles,0),run:d.nuzlocke.run?d.nuzlocke.run.region+' · '+d.nuzlocke.run.status+' · '+d.nuzlocke.run.picks.length+'/6 picks · '+d.nuzlocke.run.stage+' victories':'None'};
 }
 // Validate before any mutation. Roll back in reverse order if storage is full or unavailable.
 export function restoreBackup(storage,doc){
  const d=parseBackup(JSON.stringify(doc)).data;
- const writes=[['mega.teams.v1',JSON.stringify(d.teams)],[PERSONAL_PRESETS_KEY,JSON.stringify(d.presets)],[SHINY_STORAGE_KEY,JSON.stringify(d.shinies)],['mega.nuzlocke.v1',JSON.stringify(d.nuzlocke)],['mega.stats.v1',JSON.stringify(d.stats)],[REPLAY_KEY,JSON.stringify(d.replays)],[FEAT_KEY,JSON.stringify(d.feats)],[COLLECTION_KEY,JSON.stringify(d.collection)],[FRONTIER_KEY,JSON.stringify(d.frontier)],...Object.entries(d.preferences).map(([k,v])=>['mega.'+k,v]),['mega.team1',null]];
+ const writes=[['mega.teams.v1',JSON.stringify(d.teams)],[PERSONAL_PRESETS_KEY,JSON.stringify(d.presets)],[SHINY_STORAGE_KEY,JSON.stringify(d.shinies)],['mega.nuzlocke.v1',JSON.stringify(d.nuzlocke)],['mega.stats.v1',JSON.stringify(d.stats)],[REPLAY_KEY,JSON.stringify(d.replays)],[FEAT_KEY,JSON.stringify(d.feats)],[COLLECTION_KEY,JSON.stringify(d.collection)],[FRONTIER_KEY,JSON.stringify(d.frontier)],[ROYALE_KEY,JSON.stringify(d.royale)],...Object.entries(d.preferences).map(([k,v])=>['mega.'+k,v]),['mega.team1',null]];
  const previous=writes.map(([k])=>[k,storage.getItem(k)]),changed=[];
  try{
   for(let i=0;i<writes.length;i++){const [key,value]=writes[i];if(value===null)storage.removeItem(key);else storage.setItem(key,value);changed.push(i);}

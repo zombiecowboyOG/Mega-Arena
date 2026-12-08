@@ -2978,3 +2978,139 @@ export const trainerSpriteCandidates={
   }
  ]
 };
+
+// Royale portraits: named assets where available, explicitly marked class substitutes otherwise.
+Object.assign(trainerSpriteCandidates,{
+  "za-jacinthe": [
+    {
+      "file": "jacinthe.png",
+      "artist": "Brumirage"
+    }
+  ],
+  "za-urbain": [
+    {
+      "file": "urbain.png",
+      "artist": "kyledove"
+    }
+  ],
+  "za-taunie": [
+    {
+      "file": "taunie.png",
+      "artist": "kyledove"
+    }
+  ],
+  "za-tarragon": [
+    {
+      "file": "tarragon.png",
+      "artist": "kyledove"
+    }
+  ],
+  "za-philippe": [
+    {
+      "file": "phillipe.png",
+      "artist": "kyledove"
+    }
+  ],
+  "za-lebanne": [
+    {
+      "file": "lebanne.png",
+      "artist": "kyledove"
+    }
+  ],
+  "za-ivor": [
+    {
+      "file": "ivor.png",
+      "artist": "kyledove"
+    }
+  ],
+  "za-gwynn": [
+    {
+      "file": "gwynn.png",
+      "artist": "kyledove"
+    }
+  ],
+  "za-grisham": [
+    {
+      "file": "grisham.png",
+      "artist": "kyledove"
+    }
+  ],
+  "za-corbeau": [
+    {
+      "file": "corbeau.png",
+      "artist": "kyledove"
+    }
+  ],
+  "za-canari": [
+    {
+      "file": "canari.png",
+      "artist": "kyledove"
+    }
+  ],
+  "za-naveen": [
+    {
+      "file": "naveen.png",
+      "artist": "Horo"
+    }
+  ],
+  "za-lida": [
+    {
+      "file": "lida.png",
+      "artist": "Horo"
+    }
+  ],
+  "za-emma": [
+    {
+      "file": "emma-lza.png",
+      "artist": "Horo"
+    }
+  ],
+  "za-zach": [
+    {
+      "file": "cabbie-gen9.png",
+      "artist": "kyledove",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cabbie-gen9.png",
+      "sourceLabel": "Class portrait fallback · Pokémon Showdown · kyledove"
+    }
+  ],
+  "za-yvon": [
+    {
+      "file": "worker-gen9.png",
+      "artist": "kyledove",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/worker-gen9.png",
+      "sourceLabel": "Class portrait fallback · Pokémon Showdown · kyledove"
+    }
+  ],
+  "za-andi": [
+    {
+      "file": "backpacker-gen9.png",
+      "artist": "kyledove",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/backpacker-gen9.png",
+      "sourceLabel": "Class portrait fallback · Pokémon Showdown · kyledove"
+    }
+  ],
+  "za-jean": [
+    {
+      "file": "worker-gen9.png",
+      "artist": "kyledove",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/worker-gen9.png",
+      "sourceLabel": "Class portrait fallback · Pokémon Showdown · kyledove"
+    }
+  ],
+  "za-erica": [
+    {
+      "file": "worker-gen9.png",
+      "artist": "kyledove",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/worker-gen9.png",
+      "sourceLabel": "Class portrait fallback · Pokémon Showdown · kyledove"
+    }
+  ],
+  "za-josee": [
+    {
+      "file": "blackbelt-gen9.png",
+      "artist": "kyledove",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/blackbelt-gen9.png",
+      "sourceLabel": "Class portrait fallback · Pokémon Showdown · kyledove"
+    }
+  ]
+});
