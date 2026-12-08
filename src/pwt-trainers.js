@@ -10,7 +10,7 @@ const rows=[
  ['ethan','Ethan','johto','rivals','Typhlosion','Togekiss|Ampharos|Sudowoodo'],
  ['lyra','Lyra','johto','rivals','Meganium','Azumarill|Togekiss|Ampharos'],
  ['kris','Kris','johto','rivals','Wigglytuff','Feraligatr|Suicune|Jolteon'],
- ['wally','Wally','hoenn','rivals','Gallade','Altaria|Delcatty|Roselia'],
+ ['wally','Wally','hoenn','rivals','Gallade','Altaria|Delcatty|Roserade'],
  ['brendan','Brendan','hoenn','rivals','Sceptile','Swellow|Camerupt|Wailord'],
  ['may','May','hoenn','rivals','Blaziken','Ludicolo|Swellow|Wailord'],
  ['barry','Barry','sinnoh','rivals','Rapidash','Staraptor|Heracross|Snorlax'],
