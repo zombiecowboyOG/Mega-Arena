@@ -37,7 +37,37 @@ try{
   assert.equal(await page.locator('#build-choice option[value="charizardmegax"]').count(),0);
   assert.equal(await page.locator('#build-choice option[value="jolteonmega"]').count(),1);
   assert.equal(await page.locator('#build-choice option[value="gigalith"]').count(),1);
-  assert.equal(await page.locator('#collection-list option').count()>42,true);
+  assert.equal(await page.locator('#collection-list').count(),0,'Duplicate collection browser must not leak names');
+  await page.locator('#collection-browse').click();
+  await page.locator('#dex').waitFor({state:'visible'});
+  assert.match(await page.locator('#dex-overview').textContent(),/36 \/ \d+/);
+  assert.ok(await page.locator('#dex-regions .dex-progress-row').count()>=9);
+  await page.selectOption('#roster-filter','unseen');
+  assert.ok(await page.locator('#roster .dex-card').count()>0);
+  assert.equal(await page.locator('#roster .dex-card img').count(),0);
+  assert.equal(await page.locator('#roster .dex-card button').count(),0);
+  assert.ok((await page.locator('#roster .dex-card h3').allTextContents()).every(x=>x==='Unknown'));
+  await page.selectOption('#roster-filter','all');await page.locator('#roster-search').fill('Charizard');
+  assert.equal(await page.locator('#roster .dex-card').count(),0);
+  await page.locator('#roster-search').fill('Jolteon');await page.selectOption('#dex-form','normal');
+  await page.locator('#roster .dex-card button').first().click();
+  await page.locator('#dex-entry').waitFor({state:'visible'});
+  assert.match(await page.locator('#dex-entry-body').textContent(),/Pokédex entry/);
+  assert.match(await page.locator('#dex-entry-body').textContent(),/Height:.*Weight:/s);
+  assert.match(await page.locator('#dex-entry-body').textContent(),/Abilities.*Volt Absorb/s);
+  await page.locator('#dex-entry-body details').first().locator('summary').click();
+  await page.locator('#dex-entry-body .dex-move').first().waitFor({state:'visible'});
+  assert.ok((await page.locator('#dex-entry-body .dex-move').allTextContents()).some(x=>x.includes('Thunderbolt')));
+  await page.locator('#dex-entry-close').click();
+  // Simulate a persisted encountered form; its identity is visible, battle data is not.
+  await page.evaluate(()=>{const c=JSON.parse(localStorage.getItem('mega.collection.v1'));localStorage.setItem('mega.collection.v1',JSON.stringify({...c,seen:['charizard']}));});
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="dex"]').click();
+  await page.selectOption('#roster-filter','encountered');await page.locator('#roster-search').fill('Charizard');
+  assert.equal(await page.locator('#roster .dex-card').count(),1);
+  assert.equal(await page.locator('#roster .dex-card h3').textContent(),'Charizard');
+  assert.equal(await page.locator('#roster .dex-card img').count(),1);
+  assert.equal(await page.locator('#roster .dex-card button').count(),0);
+  await page.locator('[data-tab="teams"]').click();if(!await page.locator('#collection-panel').evaluate(el=>el.open))await page.locator('#collection-panel > summary').click();
   assert.match(await page.locator('#collection-pending').textContent(),/^1 Pokémon and 0 Mega unlocks available$/);
   await page.locator('[data-tab="nuzlocke"]').click();
   await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
@@ -118,6 +148,9 @@ try{
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status==='battle');
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
   assert.equal(await page.locator('#arena-message').textContent(),'Gym Leader Brock wants to battle');
+  const previewSeen=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1')).seen||[]);
+  assert.deepEqual(previewSeen,['charizard'],'Team preview must not count as an encounter');
+
   assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'failed');
@@ -133,6 +166,11 @@ try{
   await page.waitForFunction(()=>/Choose (your move|actions for both Pokémon)/.test(document.getElementById('prompt').textContent));
   assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
   assert.ok(!(await page.locator('#arena-message').textContent()).includes('wants to battle'));
+  const actualSeen=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1')).seen||[]);
+  assert.ok(actualSeen.includes('charizard'));
+  // The actual active opposing Pokémon is now either already owned or encountered.
+  assert.ok(actualSeen.length>=previewSeen.length);
+
   await page.locator('#damage-calculator > summary').click();
   await page.locator('#damage-calc-controls').waitFor({state:'visible'});
   assert.ok(await page.locator('#damage-calc-attacker option').count()>0);
