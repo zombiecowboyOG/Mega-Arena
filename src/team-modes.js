@@ -121,10 +121,11 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  return team.map(p=>copy(p.set));
 }
 export const draftMegas=(catalog,picks)=>picks.flatMap((p,index)=>catalog.filter(m=>m.mega&&id(m.set.species)===id(p.set.species)).map(m=>({key:index+':'+m.id,index,preset:m})));
-export function draftOptions(dex,catalog,picks=[],rng=Math.random,{preferredMega}={}){
+export function draftOptions(dex,catalog,picks=[],rng=Math.random,{preferredMega,restricted=false}={}){
  if(picks.length>=6)return [];
  let pool=regulars(dex,catalog).filter(p=>!picks.some(x=>family(x)===family(p)));
  const selected=draftMegas(catalog,picks);
+ if(restricted&&!selected.length){const compatible=new Set(pool.filter(p=>draftMegas(catalog,[p]).length).map(family));if(compatible.size===1)pool=pool.filter(p=>!compatible.has(family(p))||draftMegas(catalog,[p]).length);}
  // Preserve the original guarantee that every final choice can complete
  // a legal one-Mega team if the first five picks have no Mega.
  if(picks.length===5&&!selected.length)pool=pool.filter(p=>draftMegas(catalog,[p]).length);
