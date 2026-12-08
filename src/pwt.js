@@ -8,6 +8,7 @@ import {trainerVictoryKeys,regions} from './nuzlocke.js';
 import {pwtNewTrainers} from './pwt-trainers.js';
 import {validMulti,multiRewards} from './multi-battle.js';
 import {validRoyal,royalRewards} from './battle-royal.js';
+import {infinitePool,infiniteDefeated} from './infinite-royale.js';
 export {pwtNewTrainers};
 export const PWT_KEY='mega.pwt.v1';
 export const pwtFormats=['singles','doubles'];
@@ -17,7 +18,8 @@ const royale=[...royaleTrainers,royaleRival];
 const all=[...trainers,...frontier,...royale,...pwtNewTrainers];
 const byKey=new Map(all.map(t=>[t.key,t]));
 const owner=t=>t.name.startsWith('Trace (')?'Trace':t.name==='Tate & Liza'?'Tate':['Urbain','Taunie'].includes(t.name)?'Royale rival':t.name;
-export function pwtPool(division){return division==='masters'?all:[];}
+const lookup=k=>byKey.get(k)||infinitePool().find(t=>t.key===k);
+export function pwtPool(division){return division==='masters'?[...all,...infinitePool()]:[];}
 // PWT-exclusive trainers start available. Named bosses join from durable
 // victories in either format; only the bracket draw is random.
 export function pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress){
@@ -25,7 +27,7 @@ export function pwtEligiblePool(challengeProgress,frontierProgress,royaleProgres
  const cleared=frontier.filter(t=>pwtFormats.some(f=>!!frontierProgress?.records?.[t.facility+':'+f]?.[t.rank]));
  const ranked=royaleTrainers.filter((t,i)=>i===25?royaleProgress?.singles?.cleared>i:pwtFormats.some(f=>(royaleProgress?.[f]?.cleared||0)>i));
  if(royaleProgress?.doubles?.cleared===26)ranked.push(royaleRival);
- return [...pwtNewTrainers,...trainers.filter(t=>beaten.has(t.key)),...cleared,...ranked];
+ return [...pwtNewTrainers,...trainers.filter(t=>beaten.has(t.key)),...cleared,...ranked,...infinitePool().filter(t=>infiniteDefeated(royaleProgress).has(t.key))];
 }
 export const freshPwt=()=>({version:1,run:null,records:{},battles:{}});
 const clone=x=>JSON.parse(JSON.stringify(x)),count=x=>Number.isSafeInteger(x)&&x>=0,validFormat=f=>pwtFormats.includes(f),validDivision=d=>pwtDivisions.some(x=>x.id===d);
@@ -38,11 +40,11 @@ const validTeam=(t,f)=>Array.isArray(t)&&t.length===pwtSize(f)&&t.every(s=>s&&ty
 export function validPwt(p){
  if(!p||p.version!==1||!p.records||Array.isArray(p.records)||typeof p.records!=='object')return false;
  for(const [k,v] of Object.entries(p.records)){const [d,f,...rest]=k.split(':');if(rest.length||!validDivision(d)||!validFormat(f)||!v||!count(v.wins)||v.wins<1||(v.endgameWins!==undefined&&(!count(v.endgameWins)||v.endgameWins>=v.wins))||!Array.isArray(v.team)||v.team.length!==pwtSize(f)||!v.team.every(x=>typeof x==='string'&&/^[a-z0-9]+$/.test(x))||typeof v.mega!=='string'||!v.mega||typeof v.date!=='string'||!Number.isFinite(Date.parse(v.date)))return false;}
- if(p.battles!==undefined&&(!p.battles||Array.isArray(p.battles)||Object.entries(p.battles).some(([k,v])=>{const [f,trainer,...rest]=k.split(':');return rest.length||!validFormat(f)||!byKey.has(trainer)||!v||!['win','loss','draw','forfeit'].every(x=>count(v[x]));})))return false;
+ if(p.battles!==undefined&&(!p.battles||Array.isArray(p.battles)||Object.entries(p.battles).some(([k,v])=>{const [f,trainer,...rest]=k.split(':');return rest.length||!validFormat(f)||!lookup(trainer)||!v||!['win','loss','draw','forfeit'].every(x=>count(v[x]));})))return false;
  if(p.multi!==undefined&&!validMulti(p.multi)||p.battleRoyal!==undefined&&!validRoyal(p.battleRoyal))return false;
  if(p.run===null)return true;
  const r=p.run;
- return !!r&&typeof r.id==='string'&&r.id.length>0&&validDivision(r.division)&&validFormat(r.format)&&validTeam(r.team,r.format)&&typeof r.mega==='string'&&!!r.mega&&Array.isArray(r.entrants)&&r.entrants.length===7&&r.entrants.every(k=>byKey.has(k)&&pwtPool(r.division).some(t=>t.key===k))&&new Set(r.entrants.map(k=>owner(byKey.get(k)))).size===7&&count(r.seed)&&r.seed<=0xffffffff&&count(r.round)&&r.round<=3&&['ready','battle','failed','complete'].includes(r.status)&&(r.status==='complete'?r.round===3:r.round<3);
+ return !!r&&typeof r.id==='string'&&r.id.length>0&&validDivision(r.division)&&validFormat(r.format)&&validTeam(r.team,r.format)&&typeof r.mega==='string'&&!!r.mega&&Array.isArray(r.entrants)&&r.entrants.length===7&&r.entrants.every(k=>!!lookup(k)&&pwtPool(r.division).some(t=>t.key===k))&&new Set(r.entrants.map(k=>owner(lookup(k)))).size===7&&count(r.seed)&&r.seed<=0xffffffff&&count(r.round)&&r.round<=3&&['ready','battle','failed','complete'].includes(r.status)&&(r.status==='complete'?r.round===3:r.round<3);
 }
 export function loadPwt(raw){try{const p=JSON.parse(raw);if(validPwt(p)){if(p.run?.status==='battle')p.run={...p.run,status:'failed'};return p;}}catch{}return freshPwt();}
 // The endgame collection loop requires both formats of every major mode.
@@ -91,10 +93,10 @@ export function pwtBracket(r){
  }
  return {rounds,opponent,champion:r.status==='complete'?'player':null};
 }
-export const pwtName=k=>k==='player'?'Player':byKey.get(k)?.name||'TBD';
+export const pwtName=k=>k==='player'?'Player':lookup(k)?.name||'TBD';
 export function pwtEncounter(p){
  const r=p.run;if(!r||r.status!=='ready')throw Error('No PWT battle is ready.');
- const t=byKey.get(pwtBracket(r).opponent);
+ const t=lookup(pwtBracket(r).opponent);
  const party=[...t.party.filter(s=>id(s)!==id(t.ace)).slice(0,pwtSize(r.format)-1),t.ace];
  return {pwt:true,id:r.id,round:r.round,format:r.format,division:r.division,team:r.team,trainer:{...t,key:t.portraitKey||t.key,party},size:party.length,difficulty:r.round===0?'normal':'hard'};
 }
