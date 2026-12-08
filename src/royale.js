@@ -5,6 +5,8 @@
 import {id} from './roster.js';
 import {makeTrainerTeam} from './trainers.js';
 import {infinitePool,infiniteStatus,infiniteEncounter} from './infinite-royale.js';
+import {pwtNewTrainers} from './pwt-trainers.js';
+const formerPwtKeys=new Set(pwtNewTrainers.map(t=>t.key));
 export const ROYALE_KEY='mega.royale.v1';
 export const ROYALE_FORMATS=Object.freeze(['singles','doubles']);
 export const ROYALE_RANKS='ZYXWVUTSRQPONMLKJIHGFEDCBA';
@@ -225,7 +227,7 @@ const mode=()=>({cleared:0,infiniteWins:0,streak:0,best:0});
 export const freshRoyale=()=>({version:1,singles:mode(),doubles:mode()});
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 export function validRoyale(p){
- return !!p&&p.version===1&&(p.infiniteCredits===undefined||p.infiniteCredits&&count(p.infiniteCredits.pokemon)&&count(p.infiniteCredits.megas))&&(p.infiniteDefeated===undefined||Array.isArray(p.infiniteDefeated)&&new Set(p.infiniteDefeated).size===p.infiniteDefeated.length&&p.infiniteDefeated.every(k=>typeof k==='string'&&/^infinite-[a-z0-9]+$/.test(k))&&ROYALE_FORMATS.some(f=>p[f]?.cleared===26))&&ROYALE_FORMATS.every(f=>{const r=p[f];return !!r&&['cleared','infiniteWins','streak','best'].every(k=>count(r[k]))&&r.cleared<=26&&(r.infiniteSeed===undefined||count(r.infiniteSeed)&&r.infiniteSeed<=0xffffffff)&&r.streak<=r.best&&r.best<=r.infiniteWins&&(r.cleared===26||r.infiniteWins===0);});
+ return !!p&&p.version===1&&(p.infiniteCredits===undefined||p.infiniteCredits&&count(p.infiniteCredits.pokemon)&&count(p.infiniteCredits.megas))&&(p.infiniteDefeated===undefined||Array.isArray(p.infiniteDefeated)&&new Set(p.infiniteDefeated).size===p.infiniteDefeated.length&&p.infiniteDefeated.every(k=>typeof k==='string'&&(/^infinite-[a-z0-9]+$/.test(k)||formerPwtKeys.has(k)))&&ROYALE_FORMATS.some(f=>p[f]?.cleared===26))&&ROYALE_FORMATS.every(f=>{const r=p[f];return !!r&&['cleared','infiniteWins','streak','best'].every(k=>count(r[k]))&&r.cleared<=26&&(r.infiniteSeed===undefined||count(r.infiniteSeed)&&r.infiniteSeed<=0xffffffff)&&r.streak<=r.best&&r.best<=r.infiniteWins&&(r.cleared===26||r.infiniteWins===0);});
 }
 export function loadRoyale(raw){try{const p=JSON.parse(raw);if(validRoyale(p))return p;}catch{}return freshRoyale();}
 export function royaleBattleSize(stage){return stage>=20?6:stage>=10?5:stage>=4?4:3;}
