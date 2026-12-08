@@ -1,6 +1,7 @@
 // Achievements are projections of durable progression, not a second counter
 // store. Older saves and restored backups receive credit automatically.
 import {regions,getRegion,ballTier,defeatedTrainerCount} from './nuzlocke.js';
+import {leagueTypes,leagueGenerations,leagueKey,leagueLabel,specializedRecords} from './specialized-leagues.js';
 import {battleFeats,emptyFeats} from './battle-feats.js';
 import {facilities,frontierFormatsFor,frontierRecordKey} from './frontier.js';
 const positive=v=>Number.isFinite(Number(v))&&Number(v)>0;
@@ -37,7 +38,7 @@ export function achievementProgress(progress,stats,shinies){
  const shinyCount=Object.entries(shinies?.unlocked||{}).filter(([k,v])=>/^[a-z0-9]+$/.test(k)&&typeof v==='boolean').length;
  return {trainers:defeatedTrainerCount(progress,stats),clears,megas:megaClears.size,crests:crests.size,hard:hardClears.size,master:masterClears.size,completedRegions,bothFormats,shinies:shinyCount,regionFormats};
 }
-export function achievements(progress,stats,shinies,feats=emptyFeats(),frontier=null){
+export function achievements(progress,stats,shinies,feats=emptyFeats(),frontier=null,royale=null,pwt=null){
  const p=achievementProgress(progress,stats,shinies),rows=[];
  const add=(id,category,name,description,current,target)=>rows.push({id,category,name,description,current:Math.min(current,target),target,earned:current>=target});
  for(const [target,name] of [[1,'First Victory'],[10,'Rising Challenger'],[25,'Seasoned Trainer'],[50,'League Veteran']])add('trainers-'+target,'Trainers',name,'Defeat '+target+' distinct trainer'+(target===1?'':'s')+' in regional Nuzlockes.',p.trainers,target);
@@ -56,5 +57,14 @@ export function achievements(progress,stats,shinies,feats=emptyFeats(),frontier=
  const earned=new Set(feats.earned);
  for(const f of battleFeats)add(f.id,'Battle Feats',f.name,f.description,earned.has(f.id)?1:0,1);
  for(const f of facilities)for(const mode of frontierFormatsFor(f.id))for(const rank of ['silver','gold']){const label=mode==='doubles'?'Doubles':'Singles',symbol=rank==='silver'?'Silver':'Gold';add('frontier-'+f.id+'-'+mode+'-'+rank,'Frontier',f.name+' '+label+' '+symbol,'Earn the '+symbol+' Symbol in '+f.name+' '+label+'.',frontier?.records?.[frontierRecordKey(f.id,mode)]?.[rank]?1:0,1);}
+ for(const league of [...leagueTypes.map(value=>({kind:'monotype',value})),...leagueGenerations.map(value=>({kind:'generation',value}))]){
+  const key=leagueKey(league),earned=specializedRecords(progress).some(h=>leagueKey(h.league)===key);
+  add('specialized-'+key,'Specialized Leagues',leagueLabel(league)+' Champion','Clear a regional league with this restriction in either format.',earned?1:0,1);
+ }
+ for(const format of formats){
+  const label=format==='singles'?'Singles':'Doubles';
+  add('royale-'+format+'-a','Z-A Royale',label+' Rank A','Reach Rank A in '+label+' Royale.',count(royale?.[format]?.cleared),26);
+  add('pwt-'+format,'World Masters',label+' World Master','Win World Masters in '+label+'.',count(pwt?.records?.['masters:'+format]?.wins),1);
+ }
  return rows;
 }
