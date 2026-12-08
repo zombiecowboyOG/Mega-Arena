@@ -2,8 +2,8 @@
   "version": 2,
   "benchmark": "league-v2",
   "focus": "registeelmega",
-  "sourceCommit": "79cd67c5835c8d2986688e2d52ed1307630574e9",
-  "workflowRun": "47988505949",
+  "sourceCommit": "8a46a22b523b6d5246fdb32ed38b1051db7fc728",
+  "workflowRun": "47989504555",
   "panel": {
     "focus": "registeelmega",
     "roster": 238,
