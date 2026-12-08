@@ -230,7 +230,7 @@ export function validRoyale(p){
 }
 export function loadRoyale(raw){try{const p=JSON.parse(raw);if(validRoyale(p))return p;}catch{}return freshRoyale();}
 export function royaleBattleSize(stage){return stage>=20?6:stage>=10?5:stage>=4?4:3;}
-export function royaleDifficulty(stage){return stage>=16?'hard':stage>=5?'normal':'easy';}
+export function royaleDifficulty(stage){return 'hard';}
 export function royaleEncounter(p,format){
  if(!validRoyale(p)||!ROYALE_FORMATS.includes(format))throw Error('Invalid Royale progression.');
  const r=p[format],infinite=r.cleared===26;
