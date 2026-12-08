@@ -82,3 +82,14 @@ test('all trainer aces are globally exclusive except independently assigned offi
  assert.equal(getTrainer('sinnoh-maylene').preferredMega,'lucariomegaz');assert.equal(getTrainer('kalos-korrina').preferredMega,'lucariomega');
  assert.equal(trainerAceMega(getTrainer('red'),catalog.filter(p=>p.id!=='charizardmegax')),'none');
 });
+
+test('Roxie uses released Mega Weezing and Scolipede is reserved exclusively for Corbeau',()=>{
+ const roxie=getTrainer('unova-roxie');
+ assert.equal(roxie.ace,'Weezing');
+ assert.equal(trainerAceMega(roxie,catalog),'5:weezingmega');
+ assert.ok(roxie.party.includes('Scolipede'));
+ const team=makeTrainerTeam(Dex,dex,catalog,roxie);
+ assert.equal(team[5].item,'Weezingite');
+ assert.ok(!isMegaEquivalentItem(dex.items.get(team[0].item)));
+ assert.ok(!trainers.some(t=>id(t.ace)==='scolipede'));
+});
