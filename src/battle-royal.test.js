@@ -8,6 +8,11 @@ import {multiTargets,multiChoices,createMultiBattle} from './multi-battle.js';
 import {royalOpponents,createRoyalScoring,royalResult,freshRoyal,finishRoyal,royalRewards} from './battle-royal.js';
 import {recordDailyWin} from './daily-challenges.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),builds=doublesCatalog(Dex,dex,catalog);
+test('Battle Royal requires three distinct defeated trainers',()=>{
+ const roster=n=>pwtEligiblePool(null,null,{singles:{cleared:n},doubles:{cleared:0}});
+ assert.throws(()=>royalOpponents(roster(2),()=>0));
+ assert.equal(royalOpponents(roster(3),()=>0).length,3);
+});
 test('Battle Royal opponents are distinct and first wins reward each difficulty once',()=>{
  const pool=pwtEligiblePool(null,null,{singles:{cleared:7},doubles:{cleared:0}}),opponents=royalOpponents(pool,()=>0);
  assert.equal(new Set(opponents.map(t=>t.name)).size,3);
