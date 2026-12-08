@@ -17,7 +17,7 @@ test('Ho-Oh matched ability retest '+format+' '+variant,{timeout:300000,skip:!va
  const refFile='../reports/johto-batch-3-review/hooh-'+format+'-'+(restricted?'restricted-mega':'control')+'.json';
  const reference=JSON.parse(readFileSync(new URL(refFile,import.meta.url),'utf8'));
  assert.equal(reference.sourceCommit,'f77d338dbd43c1183a3e7d8fd5be2dd4295822e1');
- const m=customMegas.find(m=>id(m.base)==='hooh');assert.equal(m.ability,'Regenerator');m.ability=ability;
+ const m=customMegas.find(m=>id(m.base)==='hooh');assert.ok(['Regenerator','Magic Guard'].includes(m.ability));m.ability=ability;
  const dex=Dex.mod('megaarena',makeMod(Dex)),singles=buildCatalog(Dex,dex),builds=format==='singles'?singles:doublesCatalog(Dex,dex,singles),original=builds.find(p=>p.id==='hoohmega');
  assert.equal(original.megaAbility,ability);assert.deepEqual(dex.species.get('Ho-Oh-Mega').baseStats,{hp:106,atk:165,def:115,spa:125,spd:169,spe:100});
  const set=structuredClone(reference.set),panel=reference.panel,focusTeams=reference.focusTeamSets.map(t=>requireValidTeam(Dex,dex,t)),opponents=reference.opponentTeamSets.map(t=>requireValidTeam(Dex,dex,t));

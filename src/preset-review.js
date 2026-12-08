@@ -689,6 +689,276 @@ export const johtoBatchPresets={
    ],
    "Protect"
   ]
+ },
+ "mightyenamega": {
+  "ability": "Intimidate",
+  "nature": "Jolly",
+  "role": "physical",
+  "evs": {
+   "atk": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Crunch",
+   [
+    "Play Rough",
+    "Fire Fang"
+   ],
+   "Sucker Punch",
+   [
+    "Howl",
+    "Taunt",
+    "Substitute"
+   ]
+  ],
+  "doubles": [
+   "Crunch",
+   "Sucker Punch",
+   [
+    "Play Rough",
+    "Fire Fang"
+   ],
+   "Protect"
+  ]
+ },
+ "linoonemega": {
+  "ability": "Gluttony",
+  "nature": "Adamant",
+  "role": "physical",
+  "evs": {
+   "atk": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   [
+    "Extreme Speed",
+    "Quick Attack"
+   ],
+   [
+    "Double-Edge",
+    "Return",
+    "Headbutt"
+   ],
+   "Shadow Claw",
+   "Belly Drum"
+  ],
+  "doubles": [
+   [
+    "Double-Edge",
+    "Return",
+    "Headbutt"
+   ],
+   "Shadow Claw",
+   [
+    "Extreme Speed",
+    "Quick Attack"
+   ],
+   "Protect"
+  ]
+ },
+ "beautiflymega": {
+  "ability": "Swarm",
+  "nature": "Timid",
+  "role": "special",
+  "evs": {
+   "spa": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Quiver Dance",
+   "Giga Drain",
+   "Bug Buzz",
+   "Draining Kiss"
+  ],
+  "doubles": [
+   "Giga Drain",
+   "Bug Buzz",
+   "Draining Kiss",
+   "Protect"
+  ]
+ },
+ "dustoxmega": {
+  "ability": "Shield Dust",
+  "nature": "Bold",
+  "role": "physicalwall",
+  "evs": {
+   "hp": 252,
+   "def": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Spore",
+   "Sludge Bomb",
+   [
+    "Roost",
+    "Moonlight"
+   ],
+   "Quiver Dance"
+  ],
+  "doubles": [
+   "Spore",
+   "Rage Powder",
+   "Pollen Puff",
+   "Protect"
+  ]
+ },
+ "ludicolomega": {
+  "ability": "Swift Swim",
+  "nature": "Modest",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Rain Dance",
+   "Surf",
+   "Giga Drain",
+   "Ice Beam"
+  ],
+  "doubles": [
+   "Rain Dance",
+   [
+    "Muddy Water",
+    "Surf",
+    "Hydro Pump"
+   ],
+   "Giga Drain",
+   "Fake Out"
+  ]
+ },
+ "shiftrymega": {
+  "ability": "Wind Rider",
+  "nature": "Adamant",
+  "role": "physical",
+  "evs": {
+   "atk": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Leaf Blade",
+   "Knock Off",
+   "Swords Dance",
+   "Sucker Punch"
+  ],
+  "doubles": [
+   [
+    "Leaf Storm",
+    "Leaf Blade"
+   ],
+   "Knock Off",
+   "Tailwind",
+   "Protect"
+  ],
+  "doublesNature": "Naughty",
+  "doublesEvs": {
+   "atk": 252,
+   "spa": 4,
+   "spe": 252
+  }
+ },
+ "swellowmega": {
+  "ability": "Guts",
+  "nature": "Jolly",
+  "role": "physical",
+  "evs": {
+   "atk": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Double-Edge",
+   "Quick Attack",
+   "U-turn",
+   [
+    "Facade",
+    "Boomburst"
+   ]
+  ],
+  "doubles": [
+   "Double-Edge",
+   "Quick Attack",
+   "Tailwind",
+   "Protect"
+  ]
+ },
+ "pelippermega": {
+  "ability": "Drizzle",
+  "nature": "Bold",
+  "role": "physicalwall",
+  "evs": {
+   "hp": 252,
+   "def": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Hurricane",
+   "Surf",
+   "Roost",
+   "U-turn"
+  ],
+  "doubles": [
+   "Hurricane",
+   [
+    "Muddy Water",
+    "Surf",
+    "Hydro Pump"
+   ],
+   "Tailwind",
+   "Protect"
+  ]
+ },
+ "masquerainmega": {
+  "ability": "Intimidate",
+  "nature": "Timid",
+  "role": "special",
+  "evs": {
+   "spa": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Quiver Dance",
+   "Bug Buzz",
+   "Air Slash",
+   [
+    "Roost",
+    "Giga Drain"
+   ]
+  ],
+  "doubles": [
+   "Quiver Dance",
+   "Bug Buzz",
+   "Air Slash",
+   "Protect"
+  ]
+ },
+ "breloommega": {
+  "ability": "Technician",
+  "nature": "Jolly",
+  "role": "physical",
+  "evs": {
+   "atk": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Spore",
+   "Bullet Seed",
+   "Mach Punch",
+   "Swords Dance"
+  ],
+  "doubles": [
+   "Spore",
+   "Bullet Seed",
+   "Mach Punch",
+   "Protect"
+  ]
  }
 };
 export function refinePreset(dex,p,form,pool,format='singles'){

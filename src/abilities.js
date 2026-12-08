@@ -31,6 +31,38 @@ export const rollingForceMoves=new Set(['rollout','iceball','rapidspin','icespin
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ straightaway:{
+  name:'Straightaway',num:-123,gen:9,desc:'Repeating a damaging move on the next turn grants +1 priority. Cannot activate on consecutive turns.',shortDesc:'Repeated damaging moves gain +1 priority every other turn.',flags:{},
+  onStart(){this.effectState.lastMove='';this.effectState.lastTurn=-100;this.effectState.boostTurn=-100;},
+  onModifyPriority(priority,pokemon,target,move){if(move?.category!=='Status'&&move?.id===this.effectState.lastMove&&this.effectState.lastTurn===this.turn-1&&this.effectState.boostTurn!==this.turn-1)return priority+1;},
+  onAfterMove(pokemon,target,move){if(move.category!=='Status'&&move.id===this.effectState.lastMove&&this.effectState.lastTurn===this.turn-1&&this.effectState.boostTurn!==this.turn-1){this.effectState.boostTurn=this.turn;this.add('-activate',pokemon,'ability: Straightaway');}this.effectState.lastMove=move.category==='Status'?'':move.id;this.effectState.lastTurn=this.turn;}
+ },
+ bloodsucker:{
+  name:'Bloodsucker',num:-124,gen:9,desc:'HP-draining moves restore 100% of damage dealt.',shortDesc:'Draining attacks heal 100% of damage dealt.',flags:{},
+  onModifyMove(move){if(move.drain&&move.category!=='Status')move.drain=[1,1];}
+ },
+ toxicdust:{
+  name:'Toxic Dust',num:-125,gen:9,desc:'Powder moves that successfully affect foes lower their Special Attack by one stage. Rage Powder applies once per redirected foe per turn.',shortDesc:'Successful powder moves lower foe Sp. Atk by 1.',flags:{},
+  onAfterMove(pokemon,target,move){if(!move.flags?.powder||move.id==='ragepowder'||pokemon.moveThisTurnResult!==true)return;for(const foe of move.hitTargets||[target])if(foe?.hp&&foe.side!==pokemon.side){this.add('-activate',pokemon,'ability: Toxic Dust');this.boost({spa:-1},foe,pokemon);}}
+ },
+ rainrhythm:{
+  name:'Rain Rhythm',num:-126,gen:9,desc:'In rain, heals 1/8 maximum HP each turn and increases Speed by 50%.',shortDesc:'Rain heals 1/8 HP each turn and grants 1.5x Speed.',flags:{},
+  onModifySpe(spe,pokemon){if(['raindance','primordialsea'].includes(pokemon.effectiveWeather()))return this.chainModify(1.5);},
+  onResidualOrder:28,onResidual(pokemon){if(['raindance','primordialsea'].includes(pokemon.effectiveWeather()))this.heal(pokemon.baseMaxhp/8,pokemon,pokemon);}
+ },
+ galefan:{
+  name:'Gale Fan',num:-127,gen:9,desc:'Increases the priority of wind moves by one stage.',shortDesc:'Wind moves gain +1 priority.',flags:{},
+  onModifyPriority(priority,pokemon,target,move){if(move?.flags?.wind)return priority+1;}
+ },
+ stormfront:{
+  name:'Storm Front',num:-128,gen:9,desc:'Summons rain for five turns on entry and the first time HP falls below half per switch-in.',shortDesc:'Sets rain on entry and once when HP falls below half.',flags:{},
+  onStart(pokemon){this.effectState.used=false;this.effectState.wasAbove=pokemon.hp>=pokemon.maxhp/2;if(this.field.weather==='raindance'){this.field.weatherState.duration=5;this.add('-weather','RainDance','[from] ability: Storm Front','[of] '+pokemon);}else this.field.setWeather('raindance');},
+  onUpdate(pokemon){const above=pokemon.hp>=pokemon.maxhp/2;if(!this.effectState.used&&this.effectState.wasAbove&&!above&&pokemon.hp){this.effectState.used=true;this.add('-activate',pokemon,'ability: Storm Front');if(this.field.weather==='raindance'){this.field.weatherState.duration=5;this.add('-weather','RainDance','[from] ability: Storm Front','[of] '+pokemon);}else this.field.setWeather('raindance');}this.effectState.wasAbove=above;}
+ },
+ startle:{
+  name:'Startle',num:-129,gen:9,desc:'Lowers the Special Attack of opposing Pokémon by one stage upon entering battle.',shortDesc:'Lowers adjacent foes’ Sp. Atk by 1 on entry.',flags:{},
+  onStart(pokemon){const foes=pokemon.adjacentFoes();if(foes.length)this.add('-ability',pokemon,'Startle','boost');for(const foe of foes){if(foe.volatiles.substitute)this.add('-immune',foe);else this.boost({spa:-1},foe,pokemon);}}
+ },
  volcanic:{
   name:'Volcanic',num:-121,gen:9,desc:'After successfully using a damaging Fire-type move, removes all entry hazards from both sides.',shortDesc:'Successful damaging Fire moves clear all entry hazards.',flags:{},
   onAfterMove(pokemon,target,move){
@@ -170,9 +202,18 @@ export function makeCustomAbilities(Dex){
 }
 export function makeCustomMoves(Dex){
  const present=Dex.data.Moves.present;
+ const rage=Dex.data.Moves.ragepowder.condition;
  const raw=Dex.data.Moves.imprison;
  const original=raw.condition;
  return {
+ ragepowder:{inherit:true,condition:{...rage,onFoeRedirectTarget(target,source,source2,move){
+  const user=this.effectState.target,result=rage.onFoeRedirectTarget.call(this,target,source,source2,move);
+  if(result===user&&target!==user&&source.side!==user.side&&user.hasAbility('toxicdust')){
+   if(this.effectState.toxicTurn!==this.turn){this.effectState.toxicTurn=this.turn;this.effectState.toxicFoes=[];}
+   if(!this.effectState.toxicFoes.includes(source)){this.effectState.toxicFoes.push(source);this.add('-activate',user,'ability: Toxic Dust');this.boost({spa:-1},source,user);}
+  }
+  return result;
+ }}},
  present:{inherit:true,onModifyMove(move,pokemon,target){if(pokemon.hasAbility('specialdelivery')){move.type='Ice';move.basePower=150;move.accuracy=100;delete move.heal;delete move.infiltrates;return;}return present.onModifyMove.call(this,move,pokemon,target);}},
  gravebone:{name:'Gravebone',num:-201,gen:9,type:'Ghost',category:'Physical',basePower:80,accuracy:100,pp:10,priority:0,flags:{protect:1,mirror:1,metronome:1},target:'normal',desc:'Deals damage with no secondary effect.',shortDesc:'No additional effect.'},
  imprison:{inherit:true,condition:{...original,onFoeDisableMove(pokemon){if(pokemon.hasAbility('deadhost'))return;return original.onFoeDisableMove.call(this,pokemon);},onFoeBeforeMove(attacker,defender,move){if(attacker.hasAbility('deadhost'))return;return original.onFoeBeforeMove.call(this,attacker,defender,move);}}}};

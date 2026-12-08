@@ -76,6 +76,16 @@ rows.push(["Suicune-Mega","Pressure","","Bold","physicalwall","Scald|Ice Beam|Ca
 rows.push(["Lugia-Mega","Multiscale","","Bold","physicalwall","Aeroblast|Psyshock|Roost|Calm Mind"]);
 rows.push(["Ho-Oh-Mega","Regenerator","","Adamant","bulkyPhysical","Sacred Fire|Brave Bird|Earthquake|Recover"]);
 rows.push(["Celebi-Mega","Natural Cure","","Timid","special","Psychic|Giga Drain|Nasty Plot|Recover"]);
+rows.push(["Mightyena-Mega","Intimidate","","Jolly","physical","Crunch|Play Rough|Sucker Punch|Howl"]);
+rows.push(["Linoone-Mega","Gluttony","","Adamant","physical","Extreme Speed|Double-Edge|Shadow Claw|Belly Drum"]);
+rows.push(["Beautifly-Mega","Swarm","","Timid","special","Quiver Dance|Giga Drain|Bug Buzz|Draining Kiss"]);
+rows.push(["Dustox-Mega","Shield Dust","","Bold","physicalwall","Spore|Sludge Bomb|Roost|Quiver Dance"]);
+rows.push(["Ludicolo-Mega","Swift Swim","","Modest","bulkySpecial","Rain Dance|Surf|Giga Drain|Ice Beam"]);
+rows.push(["Shiftry-Mega","Wind Rider","","Adamant","physical","Leaf Blade|Knock Off|Swords Dance|Sucker Punch"]);
+rows.push(["Swellow-Mega","Guts","","Jolly","physical","Double-Edge|Quick Attack|U-turn|Facade"]);
+rows.push(["Pelipper-Mega","Drizzle","","Bold","physicalwall","Hurricane|Surf|Roost|U-turn"]);
+rows.push(["Masquerain-Mega","Intimidate","","Timid","special","Quiver Dance|Bug Buzz|Air Slash|Roost"]);
+rows.push(["Breloom-Mega","Technician","","Jolly","physical","Spore|Bullet Seed|Mach Punch|Swords Dance"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
