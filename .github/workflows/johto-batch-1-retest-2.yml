@@ -1,0 +1,83 @@
+name: Johto batch 1 second targeted matched retests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/johto-batch-1-retest-2.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: sunflora, format: doubles, variant: ai}
+          - {focus: sunflora, format: doubles, variant: drought-ai}
+          - {focus: sunflora, format: doubles, variant: drought-coverage}
+          - {focus: sunflora, format: doubles, variant: sun-room-ai}
+          - {focus: sunflora, format: singles, variant: ai}
+          - {focus: unown, format: doubles, variant: ai}
+          - {focus: unown, format: doubles, variant: lead-ai}
+          - {focus: unown, format: doubles, variant: speed}
+          - {focus: unown, format: doubles, variant: speed-lead}
+          - {focus: unown, format: singles, variant: ai}
+          - {focus: wobbuffet, format: singles, variant: counter-ai}
+          - {focus: wobbuffet, format: singles, variant: special-nature}
+          - {focus: wobbuffet, format: singles, variant: mixed-hp}
+          - {focus: wobbuffet, format: doubles, variant: counter-ai}
+          - {focus: wobbuffet, format: doubles, variant: special-nature}
+          - {focus: wobbuffet, format: doubles, variant: mixed-hp}
+    runs-on: ubuntu-latest
+    env:
+      JOHTO_RETEST_2_FOCUS: ${{ matrix.focus }}
+      JOHTO_RETEST_2_FORMAT: ${{ matrix.format }}
+      JOHTO_RETEST_2_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/johto-batch-1-retest-2.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: johto-retest-2-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: johto-retest-2-*
+          merge-multiple: true
+          path: reports/johto-batch-1-retest-2s
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[["sunflora","doubles","ai"],["sunflora","doubles","drought-ai"],["sunflora","doubles","drought-coverage"],["sunflora","doubles","sun-room-ai"],["sunflora","singles","ai"],["unown","doubles","ai"],["unown","doubles","lead-ai"],["unown","doubles","speed"],["unown","doubles","speed-lead"],["unown","singles","ai"],["wobbuffet","singles","counter-ai"],["wobbuffet","singles","special-nature"],["wobbuffet","singles","mixed-hp"],["wobbuffet","doubles","counter-ai"],["wobbuffet","doubles","special-nature"],["wobbuffet","doubles","mixed-hp"]],summary=[],missing=[];
+          for(const [name,format,variant] of variants){
+           const file='reports/johto-batch-1-retest-2s/'+name+'-'+format+'-'+variant+'.json';
+           if(!existsSync(file)){missing.push({name,format,variant});continue;}
+           const r=JSON.parse(readFileSync(file,'utf8'));
+           const {rows,focusTeamSets,opponentTeamSets,...rest}=r;
+           summary.push(rest);
+          }
+          writeFileSync('reports/johto-batch-1-retest-2s/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/johto-batch-1-retest-2s
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Johto batch 1 targeted matched retests'
+            git push origin main
+          fi
