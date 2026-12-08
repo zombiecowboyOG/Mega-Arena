@@ -1,0 +1,81 @@
+name: Hoenn batch 5 matched independent balance review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hoenn-batch-5-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: luvdisc, format: singles, variant: control}
+          - {focus: luvdisc, format: singles, variant: enhanced}
+          - {focus: luvdisc, format: singles, variant: independent}
+          - {focus: luvdisc, format: singles, variant: bulk}
+          - {focus: luvdisc, format: singles, variant: bulk-enhanced}
+          - {focus: luvdisc, format: singles, variant: bulk-independent}
+          - {focus: luvdisc, format: singles, variant: bulk-independent-utility}
+          - {focus: luvdisc, format: doubles, variant: control}
+          - {focus: luvdisc, format: doubles, variant: enhanced}
+          - {focus: luvdisc, format: doubles, variant: independent}
+          - {focus: luvdisc, format: doubles, variant: bulk}
+          - {focus: luvdisc, format: doubles, variant: bulk-enhanced}
+          - {focus: luvdisc, format: doubles, variant: bulk-independent}
+          - {focus: luvdisc, format: doubles, variant: bulk-independent-utility}
+    runs-on: ubuntu-latest
+    env:
+      HOENN5_REVIEW_FOCUS: ${{ matrix.focus }}
+      HOENN5_REVIEW_FORMAT: ${{ matrix.format }}
+      HOENN5_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/hoenn-batch-5-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoenn5-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hoenn5-review-*
+          merge-multiple: true
+          path: reports/hoenn-batch-5-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"luvdisc","format":"singles","variant":"control"},{"focus":"luvdisc","format":"singles","variant":"enhanced"},{"focus":"luvdisc","format":"singles","variant":"independent"},{"focus":"luvdisc","format":"singles","variant":"bulk"},{"focus":"luvdisc","format":"singles","variant":"bulk-enhanced"},{"focus":"luvdisc","format":"singles","variant":"bulk-independent"},{"focus":"luvdisc","format":"singles","variant":"bulk-independent-utility"},{"focus":"luvdisc","format":"doubles","variant":"control"},{"focus":"luvdisc","format":"doubles","variant":"enhanced"},{"focus":"luvdisc","format":"doubles","variant":"independent"},{"focus":"luvdisc","format":"doubles","variant":"bulk"},{"focus":"luvdisc","format":"doubles","variant":"bulk-enhanced"},{"focus":"luvdisc","format":"doubles","variant":"bulk-independent"},{"focus":"luvdisc","format":"doubles","variant":"bulk-independent-utility"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/hoenn-batch-5-review/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/hoenn-batch-5-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/hoenn-batch-5-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Hoenn batch 5 matched reviews'
+            git push origin main
+          fi

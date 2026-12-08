@@ -1,0 +1,18 @@
+{
+  "approved": [
+    "walrein",
+    "huntail",
+    "gorebyss",
+    "relicanth",
+    "regirock",
+    "regice",
+    "registeel",
+    "jirachi"
+  ],
+  "pending": [
+    "luvdisc",
+    "deoxys"
+  ],
+  "benchmarkWorkflow": "47983064997",
+  "policy": "Matched baseline teams and seeds; Luvdisc is a dedicated support Mega."
+}
