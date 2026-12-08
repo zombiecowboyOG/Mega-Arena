@@ -136,11 +136,12 @@ export function infiniteBudget(catalog){
 export function rewardChoices(catalog,collection,reward,kind){
  if(!['pokemon','megas'].includes(kind))throw Error('Invalid reward type.');
  const pool=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p)&&(reward.exclusive?reward.exclusive.includes(p.id):!isLegendaryExclusive(p))&&(!p.mega||collection.pokemon.includes(id(p.set.species))));
- return {random:pool,drafted:pool.filter(p=>reward.exclusive?reward.exclusive.includes(p.id):kind==='megas'?p.id===reward.mega:reward.team.includes(p.id))};
+ return {random:pool,drafted:reward.exclusive?pool:[]};
 }
 export function redeemReward(catalog,collection,progress,source,kind,choice='random',rng=Math.random,frontier=null,achievementRows=[],royale=null,pwt=null){
  const reward=pendingRewards(collection,progress,frontier,achievementRows,royale,pwt,catalog).find(r=>r.key===source);
  if(!reward||!['pokemon','megas'].includes(kind)||reward[kind]<1)throw Error('No unclaimed reward of this type.');
+ if(!reward.exclusive&&choice!=='random')throw Error('Collection credits only unlock random eligible forms.');
  const choices=rewardChoices(catalog,collection,reward,kind);
  const selected=choice==='random'?pickWeighted(choices.random,rng,legendaryUnlockWeight):choices.drafted.find(p=>p.id===choice);
  if(!selected)throw Error(choice==='random'?'No eligible locked forms remain. Mega rewards require an already-owned base Pokémon.':'Choose a locked Pokémon or Mega eligible for this reward.');
