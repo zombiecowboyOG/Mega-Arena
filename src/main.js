@@ -1,3 +1,5 @@
+import {dexEntries,dexTotals,dexPage,recordEncounter,encounterFromLine} from './collection-dex.js';
+import {pokemonFlavor} from './pokedex-flavor.generated.js';
 import {legendaryBosses,legendaryForms,legendaryGate,legendaryEncounter,legendaryOpponentTeam,finishLegendary,installLegendaryBattle} from './legendary-battles.js';
 import {infiniteStatus} from './infinite-royale.js';
 import {ROYALE_KEY,royaleTrainers,loadRoyale,royaleEncounter,royaleOpponentTeam,finishRoyale,ROYALE_MILESTONES} from './royale.js';
@@ -29,7 +31,7 @@ import {palaceSlotChoice,palaceWeights} from './palace.js';
 import {ArenaAI} from './arena-ai.js';
 import {createPlayback} from './playback.js';
 import {buildCatalog,randomTeam,doublesCatalog} from './builds.js';
-import {cloneSet,parseTeamText,replaceTeamSlot,sampleForSet,megaFormForSet,calculatedStats} from './team-builder.js';
+import {cloneSet,parseTeamText,replaceTeamSlot,sampleForSet,megaFormForSet,calculatedStats,legalMoves} from './team-builder.js';
 import {openSetEditor} from './set-editor.js';
 import {estimateDamage} from './damage-calculator.js';
 import {achievements} from './achievements.js';
@@ -498,7 +500,7 @@ function initBuilder(){
  $('import-library').onchange=async()=>{const input=$('import-library'),file=input.files?.[0];if(!file)return;try{teamLibrary=importLibrary(teamLibrary,await file.text());renderTeamCollection();const ok=persistLibrary();refreshBattleSources();if(ok)$('saveinfo').textContent='Team collection merged. Existing teams preserved.';}catch(e){$('saveinfo').textContent=e.message}finally{input.value='';}};
  updatePicker();
 }
-function openTab(key){if(multiLive&&key!==fourMode)return;if(['multi','battleroyal'].includes(key)){selectFourMode(key);renderMulti();}if(key!=='battle'&&(pendingChallenge||pendingFrontier||pendingRoyale)&&!session){pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;$('start').textContent='Start battle';}for(const tab of document.querySelectorAll('[data-tab]')){const selected=tab.dataset.tab===key;tab.classList.toggle('selected',selected);if(selected)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=!selected}if(key==='battle'&&!session)showOpponentPreview();if(key==='legendary')renderLegendary();if(key==='royale')renderRoyale();else if(key!=='battle'&&!session)$('royale-battle').hidden=true;if(key==='pwt')renderPwt();else if(key!=='battle'&&!session)$('pwt-battle').hidden=true;if(key==='frontier')renderFrontier();else if(key!=='battle'&&!session)$('frontier-battle').hidden=true;if(key==='achievements'){renderAchievements();renderDaily();}window.scrollTo({top:0,behavior:'instant'})}
+function openTab(key){if(multiLive&&key!==fourMode)return;if(['multi','battleroyal'].includes(key)){selectFourMode(key);renderMulti();}if(key!=='battle'&&(pendingChallenge||pendingFrontier||pendingRoyale)&&!session){pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;$('start').textContent='Start battle';}for(const tab of document.querySelectorAll('[data-tab]')){const selected=tab.dataset.tab===key;tab.classList.toggle('selected',selected);if(selected)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=!selected}if(key==='battle'&&!session)showOpponentPreview();if(key==='dex')filterRoster();if(key==='legendary')renderLegendary();if(key==='royale')renderRoyale();else if(key!=='battle'&&!session)$('royale-battle').hidden=true;if(key==='pwt')renderPwt();else if(key!=='battle'&&!session)$('pwt-battle').hidden=true;if(key==='frontier')renderFrontier();else if(key!=='battle'&&!session)$('frontier-battle').hidden=true;if(key==='achievements'){renderAchievements();renderDaily();}window.scrollTo({top:0,behavior:'instant'})}
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>openTab(b.dataset.tab);
 $('team-to-battle').onclick=()=>{if(!session){$('battle-format').value=$('build-format').value;$('battle-mode').value='human';refreshBattleSources();$('side1-source').value='current';updateBattleSetup()}openTab('battle')};
 function renderParties(){
@@ -576,6 +578,7 @@ function announceShinies(key,side){
  log(message);return message;
 }
 function event(line){
+ if(session&&!session.watch)observeDexEncounter(line);
  if(line.startsWith('|message|Arena judging: ')){$('arena-judging').hidden=false;$('arena-judging').textContent=line.slice('|message|Arena judging: '.length);}
  recordBattleFeats(line);
  session?.daily?.event(line);
@@ -1076,12 +1079,7 @@ function renderCollection(){
   $('collection-claim').disabled=!r[kind]||!options.random.length;
   $('collection-reward-note').textContent=r[kind]&&!options.random.length?(kind==='megas'?'No eligible Mega: unlock its base Pokémon first. Unspent credits are retained.':'All regular forms are unlocked.'):r[kind]?r.exclusive?'Claim an eligible signature boss reward.':kind==='megas'?'Unlock a random locked Mega or Primal whose regular Pokémon you already own.':'Unlock a random locked Pokémon.':'No rewards of this type remain for this source.';
  }
- const filter=$('collection-filter').value,form=$('collection-form').value,query=id($('collection-search').value),list=$('collection-list');
- const shown=catalog.filter(p=>(form==='all'||(form==='mega')===p.mega)&&(filter==='all'||(filter==='owned')===ownedBuild(pokemonCollection,p))&&(!query||id(displaySpecies(p.label)).includes(query)));
- list.replaceChildren();
- for(const p of shown){const o=element('option',displaySpecies(p.label)+' — '+(ownedBuild(pokemonCollection,p)?'Unlocked':'Locked'));o.value=p.id;list.append(o);}
- $('collection-results').textContent=shown.length+' matching forms';
- for(const card of $('roster').children){const isOwned=pokemonCollection.megas.includes(card.dataset.mega);const label=card.querySelector('.collection-mega-status'),btn=card.querySelector('.roster-build');if(label)label.textContent=isOwned?'Unlocked':'Locked';if(btn)btn.disabled=!isOwned;}
+ if(!$('dex').hidden)filterRoster();
 }
 function revealRandomUnlock(selected,baseWasLocked){
  const dialog=$('unlock-reveal'),label=displaySpecies(selected.label);
@@ -1095,8 +1093,8 @@ function revealRandomUnlock(selected,baseWasLocked){
 }
 function initCollection(){
  $('unlock-reveal-close').onclick=()=>$('unlock-reveal').close();
- for(const key of ['collection-source','collection-kind','collection-filter','collection-form'])$(key).onchange=renderCollection;
- $('collection-search').oninput=renderCollection;
+ for(const key of ['collection-source','collection-kind'])$(key).onchange=renderCollection;
+ $('collection-browse').onclick=()=>openTab('dex');
  $('collection-claim').onclick=()=>{try{
   if(session)throw Error('Finish the current battle before claiming rewards.');
   const key=$('collection-source').value,kind=$('collection-kind').value,choice=$('collection-choice').value;
@@ -1326,7 +1324,7 @@ function paintMulti(){
 }
 function multiLog(message){if(!message)return;const box=$('multi-log');box.append(element('div',message));while(box.children.length>200)box.firstChild.remove();box.scrollTop=box.scrollHeight;}
 function observeMulti(line){
- const game=multiLive;if(!game)return;game.daily.event(line);
+ const game=multiLive;if(!game)return;observeDexEncounter(line);game.daily.event(line);
  const [,kind,a='',b='',c='']=line.split('|'),side=/^(p[1-4])[a-d]?: /.exec(a)?.[1];
  if(kind==='turn')multiTurn=Number(a)||0;
  if(side){
@@ -1658,31 +1656,95 @@ async function start(challenge=false,frontier=false,royale=null){
 }
 $('start').onclick=()=>start(!!pendingTrainer(),!!pendingFrontier,pendingRoyale);$('stop').onclick=()=>{const old=session;if((old?.challenge||old?.frontier||old?.royale)&&!confirm(old.royale?.legendary?'Forfeit this legendary boss battle?':old.royale?.pwt?'Forfeit this battle and end the PWT tournament?':old.royale?'Forfeit this Royale battle? Rank clears are retained.':old.frontier?'Forfeit this battle and end the Frontier streak?':'Forfeit this battle and end the regional challenge?'))return;finish('Battle ended','forfeit');try{old?.streams.omniscient.write('>forcewin p2')}catch{}};
 $('exportlog').onclick=()=>{const url=URL.createObjectURL(new Blob([$('log').innerText],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='mega-arena-battle.txt';a.click();URL.revokeObjectURL(url)};
+let dexPageIndex=0;
+function observeDexEncounter(line){
+ const key=encounterFromLine(Dex,dex,catalog,line),next=recordEncounter(pokemonCollection,key);
+ if(next===pokemonCollection)return;
+ pokemonCollection=next;
+ try{localStorage.setItem(COLLECTION_KEY,JSON.stringify(next));}catch(e){console.error('Pokédex encounter could not be saved:',e);}
+ if(!$('dex').hidden)filterRoster();
+}
+function dexProgressBlock(row,compact=false){
+ const box=element('section');box.className='dex-progress-row';
+ if(!compact)box.append(element('strong',row.region));
+ for(const [label,data] of [['Pokémon',row.pokemon],['Mega / Primal',row.megas],['Shiny',row.shinies]]){
+  const cell=element('div'),percent=data.total?(100*data.owned/data.total).toFixed(1)+'%':'—';
+  cell.className='dex-progress-cell';
+  cell.append(element('span',label),element('strong',data.owned+' / '+data.total+' · '+percent));
+  const meter=element('progress');meter.max=Math.max(1,data.total);meter.value=data.owned;meter.setAttribute('aria-label',row.region+' '+label+' completion');cell.append(meter);box.append(cell);
+ }
+ return box;
+}
+function showDexEntry(key){
+ const p=catalog.find(x=>x.id===key);
+ if(!p||!ownedBuild(pokemonCollection,p))return;
+ const form=dex.species.get(p.label),base=dex.species.get(p.set.species),body=$('dex-entry-body'),dialog=$('dex-entry');
+ $('dex-entry-title').textContent=displaySpecies(p.label);body.replaceChildren();
+ const head=element('div');head.className='roster-heading';
+ const title=element('div');title.append(element('strong','Owned · #'+String(form.num).padStart(4,'0')),typeRow(form.types));
+ head.append(pokemonImage(p.label,'roster-sprite',collectionShiny(p.set.species)),title);body.append(head);
+ const height=Number(form.heightm),weight=Number(form.weightkg);
+ const custom=customMegas.find(m=>id(m.name)===key);
+ const profile=element('p','Height: '+(height>0?height+' m':'Not recorded')+' · Weight: '+(weight>0?weight+' kg':'Not recorded')+(custom?' (current Arena data uses base-form measurements)':''));
+ body.append(profile);
+ if(p.mega){
+  body.append(element('h3','Form entry'));
+  const stats=form.baseStats,highest=Object.entries(stats).sort((a,b)=>b[1]-a[1])[0],names={hp:'HP',atk:'Attack',def:'Defense',spa:'Special Attack',spd:'Special Defense',spe:'Speed'};
+  body.append(element('p',displaySpecies(p.label)+' is a '+form.types.join('/')+' '+(form.forme==='Primal'?'Primal Reversion':'Mega Evolution')+' of '+displaySpecies(base.name)+'. Its highest base stat is '+names[highest[0]]+' ('+highest[1]+'), and its ability is '+form.abilities[0]+'.'));
+  body.append(element('p','Evolution requirement: '+(form.requiredItem||form.requiredItems?.join(' / ')||form.requiredMove||p.set.item||'Special battle requirement')));
+ }
+ body.append(element('h3',p.mega||base.forme?'Species Pokédex entry':'Pokédex entry'));
+ body.append(element('p',pokemonFlavor[base.num]||'No English species description is available in the current source.'));
+ body.append(element('small','Species descriptions: PokéAPI; form metadata and custom battle data: Mega Arena Dex.'));
+ body.append(element('h3','Abilities'));
+ for(const name of [...new Set(Object.values(form.abilities||{}))]){const ab=dex.abilities.get(name),row=element('div');row.className='dex-ability';row.append(refButton('abilities',name),element('p',ab.desc||ab.shortDesc||'No description available.'));body.append(row);}
+ body.append(element('h3','Base stats · BST '+Object.values(form.baseStats).reduce((a,b)=>a+b,0)));
+ for(const [k,v] of Object.entries(form.baseStats)){const row=element('div');row.className='stat';const bar=element('div');bar.className='bar';const fill=element('i');fill.style.width=Math.min(100,v/180*100)+'%';bar.append(fill);row.append(element('span',k.toUpperCase()),element('strong',v),bar);body.append(row);}
+ body.append(element('h3','Shiny'),shinyToggle(p.set.species));
+ if(p.mega){const crests=element('div');crests.append(crestList(p.id));body.append(crests);}
+ // Legal moves come from the same National Dex pool as the set editor.
+ const moves=element('details');moves.className='roster-details';moves.append(element('summary','Legal moves and battle properties'));
+ const moveList=element('div');moves.append(moveList);
+ moves.ontoggle=()=>{if(!moves.open||moveList.childElementCount)return;for(const m of legalMoves(Dex,dex,p.set.species)){const row=element('div');row.className='dex-move';row.append(refButton('moves',m.name),element('small',[m.type,m.category,m.basePower?m.basePower+' BP':'',m.accuracy===true?'Always hits':m.accuracy+'% accuracy',m.pp+' PP'].filter(Boolean).join(' · ')));moveList.append(row);}};
+ body.append(moves);
+ const sample=element('details');sample.className='roster-details';sample.append(element('summary','Sample Singles build'),describeSet(p.set,p.megaAbility));body.append(sample);
+ body.append(button('View team build',()=>{dialog.close();$('build-filter').value=p.mega?'mega':'normal';$('build-search').value='';updatePicker();$('build-choice').value=p.id;updatePreview();openTab('teams');$('build-preview').scrollIntoView({block:'center',behavior:'instant'});}));
+ if(!dialog.open)dialog.showModal();
+}
 function filterRoster(){
- const search=id($('roster-search').value),filter=$('roster-filter').value;let n=0,total=0;
- for(const card of $('roster').children){total++;const match=(!search||card.dataset.search.includes(search))&&(filter==='all'||filter==='earned'&&badgesFor(challengeProgress,card.dataset.mega).length>0||filter===card.dataset.category);card.hidden=!match;if(match)n++}
- $('roster-count').textContent=n+' of '+total+' Mega forms';
+ if(!catalog||!$('roster')||$('dex').hidden)return;
+ const entries=dexEntries(dex,catalog,pokemonCollection,shinyCollection),totals=dexTotals(entries),all=totals[0];
+ const overview=$('dex-overview');overview.replaceChildren(dexProgressBlock(all,true),element('p',(all.pokemon.encountered+all.megas.encountered)+' encountered but unowned · '+(all.pokemon.unseen+all.megas.unseen)+' unseen · '+(all.pokemon.total+all.megas.total-all.pokemon.owned-all.megas.owned)+' total unowned'));
+ const region=$('dex-region'),old=region.value;region.replaceChildren();const allOption=element('option','All regions');allOption.value='all';region.append(allOption);for(const t of totals.slice(1)){const o=element('option',t.region);o.value=t.region;region.append(o);}if([...region.options].some(o=>o.value===old))region.value=old;
+ $('dex-regions').replaceChildren(...totals.slice(1).map(row=>dexProgressBlock(row)));
+ const page=dexPage(entries,{region:region.value,state:$('roster-filter').value,form:$('dex-form').value,query:$('roster-search').value,page:dexPageIndex});
+ dexPageIndex=page.page;
+ const list=$('roster');list.replaceChildren();
+ for(const row of page.rows){
+  const card=element('article');card.className='roster-card dex-card';card.dataset.state=row.state;
+  if(row.state==='unseen'){
+   const mark=element('div','?');mark.className='dex-unknown';mark.setAttribute('aria-hidden','true');
+   card.append(mark,element('h3','Unknown'),element('small','Not encountered'));
+  }else{
+   card.append(pokemonImage(row.name,'roster-sprite',row.state==='owned'&&row.shiny&&collectionShiny(row.name)),element('h3',displaySpecies(row.name)));
+   if(row.state==='encountered')card.append(element('small','Encountered · Not owned'));
+   else{card.append(element('small','Owned'+(row.shiny?' · Shiny unlocked':'')),button('View entry',()=>showDexEntry(row.key)));}
+  }
+  list.append(card);
+ }
+ if(!page.total)list.append(element('p','No matching discovered forms.'));
+ $('roster-count').textContent=page.total+' matching entries';
+ $('dex-page-label').textContent='Page '+(page.page+1)+' / '+page.pages;
+ $('dex-prev').disabled=page.page===0;$('dex-next').disabled=page.page+1>=page.pages;
 }
 function initRoster(){
- for(const m of releasedMegas(Dex,dex)){
-  const card=element('article');card.className='roster-card';card.dataset.mega=id(m.name);card.dataset.category=m.official?'official':'custom';card.dataset.search=id([m.name,displaySpecies(m.name),m.base,m.ability,m.stone,...m.types,...m.addedMoves,m.num].join(' '));
-  const heading=element('div');heading.className='roster-heading';const title=element('div');const sub=element('small','#'+String(m.num).padStart(3,'0')+' · '+(m.official?'Official':'Custom'));sub.className='eyebrow';const h=element('h3',displaySpecies(m.name));const ownership=element('small',pokemonCollection.megas.includes(id(m.name))?'Unlocked':'Locked');ownership.className='collection-mega-status';title.append(sub,h,typeRow(m.types),ownership);heading.append(pokemonImage(m.name,'roster-sprite'),title);card.append(heading);
-  const info=element('div');info.className='roster-summary';const ability=element('div');ability.append(element('small','Ability'),refButton('abilities',m.ability));const bst=element('div');bst.append(element('small','Base stat total'),element('strong',Object.values(m.stats).reduce((a,b)=>a+b,0)));info.append(ability,bst);card.append(info);
-  const crests=element('div');crests.dataset.megaCrests=id(m.name);crests.append(crestList(id(m.name)));card.append(crests);
-  if(m.addedMoves.length){
-   const added=element('div');added.className='roster-added-moves';added.append(element('h4','Added Moves'));
-   const list=element('ul');for(const move of m.addedMoves){const li=element('li');li.append(refButton('moves',move));list.append(li);}added.append(list);card.append(added);
-  }
-  const details=element('details');details.className='roster-details';details.append(element('summary','Stats & ability details'));
-  const abilityText=element('p',dex.abilities.get(m.ability).desc||dex.abilities.get(m.ability).shortDesc||'');details.append(abilityText);
-  details.append(element('p','Evolution: '+(m.stone||'Special requirement')));
-  if(m.removedMoves.length)details.append(element('p','Removed moves: '+m.removedMoves.join(', ')));
-  for(const [k,v] of Object.entries(m.stats)){const row=element('div');row.className='stat';const bar=element('div');bar.className='bar';const fill=element('i');fill.style.width=Math.min(100,v/180*100)+'%';bar.append(fill);row.append(element('span',k.toUpperCase()),element('strong',v),bar);details.append(row)}
-  card.append(details);
-  const p=catalog.find(p=>p.id===id(m.name));
-  if(p){const btn=button('View team build',()=>{$('build-filter').value='mega';$('build-search').value='';updatePicker();$('build-choice').value=p.id;updatePreview();openTab('teams');$('build-preview').scrollIntoView({block:'center',behavior:'instant'})});btn.className='roster-build';btn.disabled=!pokemonCollection.megas.includes(p.id);card.append(btn,button('View statistics',()=>{$('stats-mega').value=p.id;renderStats();openTab('stats')}))}
-  $('roster').append(card);
- }
- $('roster-search').oninput=filterRoster;$('roster-filter').onchange=filterRoster;filterRoster();
+ for(const key of ['dex-region','roster-filter','dex-form'])$(key).onchange=()=>{dexPageIndex=0;filterRoster();};
+ $('roster-search').oninput=()=>{dexPageIndex=0;filterRoster();};
+ $('dex-prev').onclick=()=>{dexPageIndex--;filterRoster();};
+ $('dex-next').onclick=()=>{dexPageIndex++;filterRoster();};
+ $('dex-entry-close').onclick=()=>$('dex-entry').close();
+ $('dex-rewards').onclick=()=>{openTab('teams');$('collection-panel').open=true;renderCollection();$('collection-panel').scrollIntoView({block:'start'});};
+ filterRoster();
 }
+
 try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();initReplays();initAchievements();initCollection();initFrontier();initRoyale();initPwt();initDaily();initMulti();initLegendary();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
