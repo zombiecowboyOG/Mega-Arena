@@ -7,7 +7,7 @@ export const legendaryBosses=Object.freeze([
  {id:'rayquaza',name:'Rayquaza',species:'Rayquaza',hp:2,description:'Mega Evolution, strong winds and escalating Speed.'},
  {id:'eternatus',name:'Eternatus',species:'Eternatus',hp:3,description:'Eternamax-inspired raid HP and defensive phases.'},
  {id:'necrozma',name:'Necrozma',species:'Necrozma',hp:2,description:'Ultra-inspired offensive phases and intense light.'},
- {id:'arceus',name:'Arceus',species:'Arceus',hp:2,description:'Changes type as HP falls, adapting to its opponent.'},
+ {id:'arceus',name:'Arceus',species:'Arceus',hp:2,description:'Changes to Ghost, then Fairy as HP falls.'},
  {id:'zygarde',name:'Zygarde',species:'Zygarde',hp:2,description:'Power Construct-inspired defensive and offensive phases.'}
 ]);
 const bossIds=new Set(legendaryBosses.map(b=>b.id));
@@ -78,7 +78,7 @@ export function installLegendaryBattle(battle,key){
   while(phase<next){
    phase++;
    const boosts=key==='groudon'?{atk:1}:key==='kyogre'?{spa:1}:key==='rayquaza'?{spe:1,atk:1}:key==='eternatus'?{def:1,spd:1}:key==='zygarde'?phase===1?{def:1,spd:1}:{atk:1,spa:1}:key==='arceus'?{spe:1}:{atk:1,spa:1};
-   if(key==='arceus'){const type=phase===1?'Ghost':'Fairy';if(mon.setType(type))battle.add('-start',mon,'typechange',type);}
+   if(key==='arceus'){const type=phase===1?'Ghost':'Fairy';if(mon.setType(type,true))battle.add('-start',mon,'typechange',type);}
    battle.boost(boosts,mon,mon);
    battle.add('message',boss.name+' enters phase '+(phase+1)+'!');
   }
