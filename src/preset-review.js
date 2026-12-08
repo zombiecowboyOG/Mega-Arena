@@ -152,9 +152,9 @@ export const johtoBatchPresets={
   "nature": "Bold",
   "role": "physicalwall",
   "evs": {
-   "def": 252,
-   "spd": 252,
-   "hp": 4
+   "hp": 252,
+   "def": 128,
+   "spd": 128
   },
   "singles": [
    "Counter",
@@ -231,7 +231,7 @@ export const johtoBatchPresets={
   "doubles": [
    "Liquidation",
    "Poison Jab",
-   "Icy Wind",
+   "Thunder Wave",
    "Protect"
   ]
  }

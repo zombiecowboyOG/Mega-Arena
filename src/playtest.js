@@ -37,7 +37,7 @@ export function createMetrics(focus,dex,side='p1'){
  }
  return {tracked,event};
 }
-export async function simulateBattle(dex,team1,team2,focus,{difficulty='normal',turnLimit=150,signal,format='singles',onEvent=()=>{},seed,rng1=Math.random,rng2=Math.random,previewLeads1=null,counterAware1=false,dynamicAware1=false}={}){
+export async function simulateBattle(dex,team1,team2,focus,{difficulty='normal',turnLimit=150,signal,format='singles',onEvent=()=>{},seed,rng1=Math.random,rng2=Math.random,previewLeads1=null,counterAware1=true,dynamicAware1=true}={}){
  if(!['singles','doubles'].includes(format))throw Error('Invalid playtest format.');
  if(format==='doubles'&&(team1.length<2||team2.length<2))throw Error('Doubles requires at least two Pokémon per team.');
  const battle=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battle);

@@ -62,3 +62,8 @@ test('Collective Mind and Inflatable activate in actual battle engine',{timeout:
   assert.equal(battle.p1.active[0].boosts.def,2);
  });
 });
+
+test('Approved Johto batch 1 adjustments are retained',()=>{
+ assert.deepEqual(johtoBatchPresets.wobbuffetmega.evs,{hp:252,def:128,spd:128});
+ assert.deepEqual(johtoBatchPresets.qwilfishmega.doubles,['Liquidation','Poison Jab','Thunder Wave','Protect']);
+});

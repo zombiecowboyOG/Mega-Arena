@@ -211,6 +211,8 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
  // Approved Butterfree setup partnership: reserve both lead slots when the
  // AI owns Mega Butterfree and its tested Amoonguss redirection partner.
  if(doubles){
+  const unown=info.find(x=>x.form.id==='unownmega');
+  if(unown){const partner=info.find(x=>x.index!==unown.index);if(partner)return [unown.index,partner.index];}
   const steelix=info.find(x=>x.form.id==='steelixmega'&&x.has('heavyslam')&&x.has('highhorsepower')&&x.has('wideguard')&&x.has('protect'));
   const tyranitar=info.find(x=>x.form.id==='tyranitar'&&x.ability==='sandstream'&&x.has('rockslide')&&x.has('crunch')&&x.has('icepunch')&&x.has('protect'));
   if(steelix&&tyranitar)return [steelix.index,tyranitar.index];
@@ -258,7 +260,7 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
 // Uses only the AI's own request and the publicly observable opposing active species,
 // HP percentage, status, typing, stat stages, and field conditions. No opponent movesets.
 export class ArenaAI extends RandomPlayerAI {
- constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=false,dynamicAware=false}={}){
+ constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true}={}){
   super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;
  }
  observe(line){
