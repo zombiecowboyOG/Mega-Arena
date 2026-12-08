@@ -1,5 +1,6 @@
 // Dedicated legendary encounters; boss modifiers exist only in the live battle.
 import {id} from './roster.js';
+import {installLegendaryMechanics} from './legendary-mechanics.js';
 import {bossHP,fusionBosses,fusionBossIds,requireLegendaryGate} from './legendary-progression.js';
 export {legendaryGate} from './legendary-progression.js';
 const familyBosses=[
@@ -30,7 +31,8 @@ const familyBosses=[
  {"id":"miraidon","name":"Miraidon","species":"Miraidon","hp":2,"description":"Future electric terrain-inspired special offense; Special Attack and Speed rise.","phases":[{"spa":1,"spd":1},{"spa":1,"spe":1}]},
  {"id":"terapagos","name":"Terapagos","species":"Terapagos","hp":3,"description":"Stellar-inspired raid endurance; builds defenses, then mixed offense without enabling Terastallization.","phases":[{"def":1,"spd":1},{"atk":1,"spa":1}]}
 ];
-export const legendaryBosses=Object.freeze([...familyBosses,...fusionBosses].map(b=>({...b,hp:bossHP[b.id],name:b.id==='necrozma'?'Ultra Necrozma':b.name,description:b.description||'Dedicated fusion encounter.'})));
+const descriptions={"mewtwo":"Psychic Adaptation; Psychic Overload below half HP.","lugia":"Storm Unleashed at half HP; empowered Aeroblast.","hooh":"Phoenix Rebirth once; Sacred Flames only after rebirth.","groudon":"Extreme Heat in sun; Continental Rupture.","kyogre":"Rising Tide; Oceanic Power.","rayquaza":"Eternal Winds; Dragon Ascent forces switches.","dialga":"Alternating Trick Room; no Roar of Time recharge.","palkia":"Every third turn reverses incoming type matchups; Dimensional Rend.","giratina":"Distortion World; immediate Shadow Force; form change at half HP.","arceus":"Changes to Ghost then Fairy as HP falls.","reshiram":"Unyielding Truth; Blue Inferno.","zekrom":"Unbreakable Resolve; Black Thunder charges targets.","kyurem":"Permanent snow, Glaciate and PP depletion.","kyuremblack":"Frozen Voltage, immediate Freeze Shock, Fusion Overdrive.","kyuremwhite":"Thermal Shock, immediate Ice Burn, Fusion Overdrive.","xerneas":"Life Aura, one immediate Geomancy, Life's Renewal.","yveltal":"Death Aura, Life Theft, Final Destruction.","zygarde":"10% to 50% to Complete Forme; Order Restored and Core Judgment.","necrozma":"Ultra Necrozma: Blinding Aura, Light Devourer, Photon Overload.","solgaleo":"Solar Awakening and Solar Radiance.","lunala":"Moongeist Beam summons Lunar Field.","necrozmaduskmane":"Solar Absorption, Stolen Radiance, Prismatic Awakening.","necrozmadawnwings":"Lunar Absorption, Stolen Moonlight, Prismatic Awakening.","zacian":"Crowned Sword: Heroic Blade, Relentless Assault, Final Stand.","zamazenta":"Crowned Shield: Heroic Shield, Shield Bash, Last Bastion.","eternatus":"Eternamax: Eternal Poison, Dynamax Overload, Unstable Core.","calyrex":"Royal Harvest, Royal Command, King's Blessing.","calyrexice":"Frozen Kingdom, Glacial Conquest, Trick Room at half HP.","calyrexshadow":"Permanent Lunar Field, Astral Conquest, Psychic Terrain at half HP.","koraidon":"Ancient Dominion, Primal Collision, Survival Instinct.","miraidon":"Future Dominion, Overcharged Engine, Emergency Reboot.","terapagos":"Terastal Awakening, Stellar Ascension, Stellar Dominion."};
+export const legendaryBosses=Object.freeze([...familyBosses,...fusionBosses].map(b=>({...b,hp:bossHP[b.id],name:b.id==='necrozma'?'Ultra Necrozma':b.name,description:descriptions[b.id]})));
 const familyIds=new Set(familyBosses.map(b=>b.id));
 const bossIds=new Set(legendaryBosses.map(b=>b.id));
 export const getLegendaryBoss=key=>legendaryBosses.find(b=>b.id===key);
@@ -62,13 +64,19 @@ export function legendaryEncounter(catalog,state,key,team,context){
  const wins=state?.records?.[key]?.win||0;
  // Reward-form rematches begin only after the first base encounter.
  const origin=['dialga','palkia','giratina'].includes(key)&&wins>0?f.alternates.find(p=>p.id===key+'origin'):null;
- const preset=origin||(wins>0&&f.megas.length?f.megas[(wins-1)%f.megas.length]:f.base);
+ const preset=origin||(wins>0&&f.megas.length?f.megas[(wins-1)%f.megas.length]:key==='zygarde'?f.alternates.find(p=>p.id==='zygarde10')||f.base:f.base);
  return {legendary:key,trainer:{key:'legendary-'+key,name:b.name,role:'Legendary Boss',ace:b.species,party:[b.species],preferredMega:preset.mega?preset.id:'none'},format:'singles',difficulty:'hard',team,bossPreset:preset.id};
 }
+const signatureMoves={"mewtwo":[],"lugia":["Aeroblast"],"hooh":["Sacred Fire"],"groudon":["Precipice Blades"],"kyogre":["Origin Pulse","Water Spout"],"rayquaza":["Dragon Ascent"],"dialga":["Roar of Time"],"palkia":["Spacial Rend"],"giratina":["Shadow Force"],"reshiram":["Blue Flare"],"zekrom":["Bolt Strike"],"kyurem":["Glaciate"],"kyuremblack":["Freeze Shock","Fusion Bolt"],"kyuremwhite":["Ice Burn","Fusion Flare"],"xerneas":["Geomancy"],"yveltal":["Oblivion Wing"],"zygarde":["Core Enforcer"],"necrozma":["Photon Geyser"],"solgaleo":["Sunsteel Strike"],"lunala":["Moongeist Beam"],"necrozmaduskmane":["Sunsteel Strike"],"necrozmadawnwings":["Moongeist Beam"],"zacian":["Iron Head"],"zamazenta":["Iron Head"],"eternatus":["Dynamax Cannon"],"calyrex":["Calm Mind"],"calyrexice":["Glacial Lance"],"calyrexshadow":["Astral Barrage"],"koraidon":["Collision Course"],"miraidon":["Electro Drift"],"terapagos":["Tera Starstorm"]};
 export function legendaryOpponentTeam(catalog,encounter){
  const p=catalog.find(x=>x.id===encounter.bossPreset&&(fusionBossIds.has(encounter.legendary)?x.id===encounter.legendary:legendaryOwner(x)===encounter.legendary&&!fusionBossIds.has(x.id)));
  if(!p)throw Error('Legendary boss preset unavailable.');
- return [{...p.set,moves:[...p.set.moves],evs:{...p.set.evs},level:100}];
+ const key=encounter.legendary,required=signatureMoves[key]||[],set={...p.set,moves:[...new Set([...required,...p.set.moves])].slice(0,4),evs:{...p.set.evs},level:100};
+ if(key==='zacian')set.item='Rusted Sword';
+ if(key==='zamazenta')set.item='Rusted Shield';
+ if(key==='zygarde'&&p.id==='zygarde10')set.ability='Aura Break';
+ if(['xerneas','calyrex'].includes(key)&&['Choice Band','Choice Specs','Choice Scarf','Assault Vest'].includes(set.item))set.item='Leftovers';
+ return [set];
 }
 // Separate reward keys are deterministic. A victory earns one dedicated
 // form credit: base first, then Mega/Primal forms, then alternate starting
@@ -90,25 +98,11 @@ export function legendaryRewardSources(state,catalog){
  }
  return rows;
 }
-// HP and phase changes are instance-local, never changes to Dex or presets.
-export function installLegendaryBattle(battle,key){
+// All approved battle effects are applied on the battle instance only.
+export function installLegendaryBattle(battle,key,encounter){
  const boss=getLegendaryBoss(key);if(!boss)throw Error('Unknown legendary boss.');
- let mon=null,phase=0;
- battle.megaArenaBossSwitch=p=>{
-  if(p.side.id!=='p2'||mon)return;
-  mon=p;const old=p.maxhp;p.baseMaxhp=Math.floor(p.baseMaxhp*boss.hp);p.maxhp=Math.floor(old*boss.hp);p.hp=Math.min(p.maxhp,Math.floor(p.hp*boss.hp));
-  battle.add('-heal',p,p.getHealth,'[silent]');battle.add('message',boss.name+' has empowered boss HP!');
- };
- battle.megaArenaBossTurn=()=>{
-  if(!mon||mon.fainted||mon.hp<=0)return;
-  const next=mon.hp*4<=mon.maxhp?2:mon.hp*2<=mon.maxhp?1:0;
-  if(next<=phase)return;
-  while(phase<next){
-   phase++;
-   const boosts=boss.phases?.[phase-1]??(key==='groudon'?{atk:1}:key==='kyogre'?{spa:1}:key==='rayquaza'?{spe:1,atk:1}:key==='eternatus'?{def:1,spd:1}:key==='zygarde'?phase===1?{def:1,spd:1}:{atk:1,spa:1}:key==='arceus'?{spe:1}:{atk:1,spa:1});
-   if(key==='arceus'){const type=phase===1?'Ghost':'Fairy';if(mon.setType(type,true))battle.add('-start',mon,'typechange',type);}
-   battle.boost(boosts,mon,mon);
-   battle.add('message',boss.name+' enters phase '+(phase+1)+'!');
-  }
- };
+ const controller=installLegendaryMechanics(battle,key,boss.hp,boss.name,encounter);
+ battle.megaArenaLegendary=controller;
+ battle.megaArenaBossSwitch=controller.switchIn;
+ battle.megaArenaBossTurn=controller.beforeTurn;
 }
