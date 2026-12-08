@@ -116,6 +116,15 @@ rows.push(["Milotic-Mega","Competitive","","Modest","bulkySpecial","Scald|Alluri
 rows.push(["Castform-Mega","Forecast","","Modest","bulkySpecial","Rain Dance|Weather Ball|Thunder|Ice Beam"]);
 rows.push(["Kecleon-Mega","Protean","","Adamant","bulkyPhysical","Knock Off|Drain Punch|Shadow Sneak|Recover"]);
 rows.push(["Tropius-Mega","Harvest","","Modest","bulkySpecial","Giga Drain|Dragon Pulse|Leech Seed|Roost"]);
+rows.push(["Walrein-Mega","Thick Fat","","Quiet","bulkySpecial","Surf,Scald|Ice Beam|Earthquake|Rest"]);
+rows.push(["Huntail-Mega","Swift Swim","","Brave","bulkyPhysical","Fishious Rend|Crunch|Ice Fang|Shell Smash"]);
+rows.push(["Gorebyss-Mega","Swift Swim","","Quiet","bulkySpecial","Psychic Noise|Surf|Ice Beam|Shell Smash"]);
+rows.push(["Relicanth-Mega","Rock Head","","Adamant","bulkyPhysical","Head Smash|Liquidation,Waterfall|Earthquake|Stealth Rock"]);
+rows.push(["Luvdisc-Mega","Swift Swim","","Timid","fastSupport","Scald,Surf|Draining Kiss,Sweet Kiss,Ice Beam|Encore,Charm,Thunder Wave|Wish,Protect,Aqua Ring"]);
+rows.push(["Regirock-Mega","Clear Body","","Brave","bulkyPhysical","Stone Edge|Body Press|Earthquake|Stealth Rock"]);
+rows.push(["Regice-Mega","Clear Body","","Quiet","bulkySpecial","Ice Beam|Thunderbolt|Focus Blast|Rest"]);
+rows.push(["Registeel-Mega","Clear Body","","Relaxed","physicalwall","Body Press|Iron Head|Stealth Rock|Rest"]);
+rows.push(["Jirachi-Mega","Serene Grace","","Timid","special","Psychic|Flash Cannon|Calm Mind|Wish"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

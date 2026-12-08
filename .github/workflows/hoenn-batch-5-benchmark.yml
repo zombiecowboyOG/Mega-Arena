@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/hoenn-batch-5-benchmark.yml'
       - 'src/hoenn-batch-5-release.test.js'
+      - 'src/builds.js'
+      - 'src/protocol.test.js'
 permissions:
   contents: read
 jobs:
