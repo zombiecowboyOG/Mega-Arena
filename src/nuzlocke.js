@@ -5,6 +5,7 @@ import {regionalRoutes} from './regional-trainers.js';
 import {getTrainer,trainerAceMega} from './trainers.js';
 import {draftOptions,draftMegas} from './team-modes.js';
 import {occupiesMegaSlot,id} from './roster.js';
+import {validLeague,leagueKey,leagueAvailability,leagueCatalog,requireLeagueTeam,specializedRecords} from './specialized-leagues.js';
 export const regions=[
  {id:'kanto',name:'Kanto',badge:'Kanto League Crest',symbol:'K',trainers:['brock','misty','surge','erika','koga','sabrina','blaine','giovanni','lorelei','bruno','agatha','lance','blue']},
  ...regionalRoutes
@@ -77,7 +78,7 @@ export function mergeCrestRecords(old,next){
 const difficultyRank={easy:0,normal:1,hard:2};
 export function hasCrestAtDifficulty(progress,megaId,run=progress.run){
  const key=formatFor(run)==='doubles'?run?.region+':doubles':run?.region;
- const record=progress.badges?.[megaId]?.[key];
+ const record=run?.league?specializedRecords(progress).filter(h=>h.mega===megaId&&h.region===run.region&&h.format===formatFor(run)&&leagueKey(h.league)===leagueKey(run.league)).reduce((best,h)=>!best||ballRank(h)>ballRank(best)?h:best,null):progress.badges?.[megaId]?.[key];
  return !!record&&(run?.difficulty==='hard'&&run.permanentFainting?ballTier(record)==='masterball':(difficultyRank[record.difficulty]??-1)>=(difficultyRank[run?.difficulty]??Infinity));
 }
 export function challengeDraftOptions(dex,catalog,picks,progress,run=progress.run,rng=Math.random){
@@ -125,7 +126,7 @@ export function trainerVictoryKeys(progress,stats=null){
  const run=progress?.run;
  for(const event of Array.isArray(run?.history)?run.history:[])if(event?.outcome==='win')add(event.trainer);
  for(const k of routeFor(run).slice(0,Math.max(0,Number(run?.stage)||0)))add(k);
- for(const entry of Array.isArray(progress?.hall)?progress.hall:[]){
+ for(const entry of [...(Array.isArray(progress?.hall)?progress.hall:[]),...specializedRecords(progress)]){
   for(const k of Array.isArray(entry?.route)?entry.route:[])add(k);
   for(const event of Array.isArray(entry?.history)?entry.history:[])if(event?.outcome==='win')add(event.trainer);
  }
@@ -157,7 +158,7 @@ export function practiceTrainerUnlocked(progress,key,stats=null){
 function runID(){return globalThis.crypto?.randomUUID?.()||'run-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
 function hallEntry(r,completedAt){
  const champion=routeFor(r).at(-1),t=getTrainer(champion);
- return {id:r.id,region:r.region,format:formatFor(r),difficulty:r.difficulty,mega:r.mega,
+ return {id:r.id,region:r.region,format:formatFor(r),difficulty:r.difficulty,mega:r.mega,...(r.league?{league:{...r.league}}:{}),
   team:clone(r.team),champion,championName:t?.name||champion,championVersion:t?.version||'',championParty:t?.party?[...t.party]:[],
   route:[...routeFor(r)],history:clone(r.history||[]),victories:r.stage,faints:r.faintTracking===true?r.faints:null,
   flawless:r.faintTracking===true&&r.faints===0,...(r.permanentFainting===undefined?{}:{permanentFainting:r.permanentFainting,faintedSlots:[...(r.faintedSlots||[])]}),tier:potentialBall(r),startedAt:r.startedAt||null,completedAt:completedAt||null};
@@ -176,8 +177,9 @@ export function loadProgress(raw){
   const p=JSON.parse(raw);
   if(p?.version!==1||!p.badges||typeof p.badges!=='object')return freshProgress();
   if(!Array.isArray(p.hall))p.hall=[];
+  if(p.specializedHall!==undefined&&!Array.isArray(p.specializedHall))p.specializedHall=[];
   const r=p.run;
-  if(r&&(!getRegion(r.region)?.trainers.length||!['draft','ready','battle','failed','complete'].includes(r.status)||!Array.isArray(r.picks)||!Array.isArray(r.choices)))p.run=null;
+  if(r&&(!validLeague(r.league)||!getRegion(r.region)?.trainers.length||!['draft','ready','battle','failed','complete'].includes(r.status)||!Array.isArray(r.picks)||!Array.isArray(r.choices)))p.run=null;
   // Older runs keep their original, pre-randomization route.
   if(p.run&&!Array.isArray(p.run.route))p.run.route=[...getRegion(p.run.region).trainers];
   // A legacy run with earlier battles has no proof of a flawless clear.
@@ -186,7 +188,7 @@ export function loadProgress(raw){
   }
   // The one currently retained older completed run can be recovered exactly,
   // but older aggregate crest totals cannot reconstruct individual teams.
-  if(p.run){p.run.id=p.run.id||runID();if(p.run.status==='complete'&&Array.isArray(p.run.team)&&p.run.team.length===6&&p.run.mega&&p.run.stage===routeFor(p.run).length&&!p.hall.some(h=>h.id===p.run.id))p.hall.push(hallEntry(p.run,p.run.completedAt||null));}
+  if(p.run){p.run.id=p.run.id||runID();const entries=p.run.league?(p.specializedHall??=[]):p.hall;if(p.run.status==='complete'&&Array.isArray(p.run.team)&&p.run.team.length===6&&p.run.mega&&p.run.stage===routeFor(p.run).length&&!entries.some(h=>h.id===p.run.id))entries.push(hallEntry(p.run,p.run.completedAt||null));}
   if(p.run&&p.run.permanentFainting===true&&!validFaintedSlots(p.run.faintedSlots)){p.run.status='failed';p.run.reason='Invalid permanent-fainting record; start a new run.';p.run.faintedSlots=[];}
   if(p.run?.permanentFainting&&p.run.conditions!==undefined){if(!validCarriedStatuses(p.run.conditions,6)){p.run.status='failed';p.run.reason='Invalid persistent status record; start a new run.';delete p.run.conditions;}else p.run.conditions=carriedStatuses(p.run.conditions,6,p.run.faintedSlots||[]);}
   // No battle resumption is supported. Refreshing during a battle counts as forfeiting.
@@ -195,15 +197,17 @@ export function loadProgress(raw){
   return p;
  }catch{return freshProgress();}
 }
-export function beginRun(progress,region,difficulty,options,rng=Math.random,format='singles',catalog,permanentFainting=false){
+export function beginRun(progress,region,difficulty,options,rng=Math.random,format='singles',catalog,permanentFainting=false,league=undefined,dex=undefined){
  const r=getRegion(region);
  if(!r?.trainers.length)throw Error('This regional league is not available yet.');
  if(!['singles','doubles'].includes(format))throw Error('Choose Singles or Doubles.');
  if(!['easy','normal','hard'].includes(difficulty))throw Error('Choose a difficulty.');
  if(progress.run&&['draft','ready','battle'].includes(progress.run.status))throw Error('Finish or abandon your active challenge first.');
  requireRegionalMegas(region,catalog);
+ if(!validLeague(league))throw Error('Choose a valid league restriction.');
+ if(league){if(!dex||!leagueAvailability(dex,catalog,league).available)throw Error('Not enough eligible Pokémon or released Megas for this league.');const allowed=leagueCatalog(dex,catalog,league);if(!options.every(k=>allowed.some(p=>!p.mega&&p.id===k)))throw Error('Invalid specialized draft options.');}
  if(options.length!==3||new Set(options).size!==3)throw Error('Draft requires three different choices.');
- return {...progress,run:{id:runID(),startedAt:new Date().toISOString(),region,difficulty,format,permanentFainting:permanentFainting===true,faintedSlots:[],faints:0,faintTracking:true,route:createRoute(region,rng,format),status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
+ return {...progress,run:{id:runID(),startedAt:new Date().toISOString(),region,difficulty,format,...(league?{league:{...league}}:{}),permanentFainting:permanentFainting===true,faintedSlots:[],faints:0,faintTracking:true,route:createRoute(region,rng,format),status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
 }
 export function pickPokemon(progress,pick,nextOptions){
  const r=progress.run;if(r?.status!=='draft'||r.picks.length>=6||!r.choices.includes(pick)||r.picks.includes(pick))throw Error('Choose one of the offered Pokémon.');
@@ -211,16 +215,18 @@ export function pickPokemon(progress,pick,nextOptions){
  if(picks.length<6&&(nextOptions.length!==3||new Set(nextOptions).size!==3||nextOptions.some(n=>picks.includes(n))))throw Error('Invalid next draft options.');
  return {...progress,run:{...r,picks,choices:picks.length===6?[]:[...nextOptions]}};
 }
-export function lockTeam(progress,team,megaId){
+export function lockTeam(progress,team,megaId,dex,catalog){
  const r=progress.run;
  if(r?.status!=='draft'||r.picks.length!==6||team.length!==6||!megaId)throw Error('Complete the draft and select your Mega first.');
+ if(r.league){requireLeagueTeam(dex,catalog,r.league,team,megaId);const builds=leagueCatalog(dex,catalog,r.league);if(team.some((s,i)=>!builds.some(p=>!p.mega&&p.id===r.picks[i]&&id(p.set.species)===id(s.species))))throw Error('The locked team must match the draft.');}
  const {draftLoadout,...locked}=r;
  return {...progress,run:{...locked,team:clone(team),mega:megaId,status:'ready',...(r.permanentFainting?{conditions:Array(6).fill(null)}:{})}};
 }
 export function nextTrainer(run){return routeFor(run)[run?.stage]||null;}
-export function enterBattle(progress,catalog){
+export function enterBattle(progress,catalog,dex){
  const r=progress.run;if(r?.status!=='ready'||!nextTrainer(r)||!r.team)throw Error('No challenge battle is ready.');
  requireRegionalMegas(r.region,catalog);
+ if(r.league)requireLeagueTeam(dex,catalog,r.league,r.team,r.mega);
  if(challengeSurvivors(r).length<minimumSurvivors(formatFor(r)))throw Error('Too few surviving Pokémon for this battle format.');
  return {...progress,run:{...r,status:'battle'}};
 }
@@ -238,9 +244,10 @@ export function finishBattle(progress,outcome,casualties=[],conditions=undefined
   const key=formatFor(r)==='doubles'?r.region+':doubles':r.region;
   const previous=progress.badges[r.mega]||{},old=previous[key];
   const record={difficulty:r.difficulty,permanentFainting:r.permanentFainting===true,flawless:r.faintTracking===true&&r.faints===0,clears:1,earnedAt:new Date().toISOString()};
-  next.badges={...progress.badges,[r.mega]:{...previous,[key]:mergeCrestRecords(old,record)}};
+  if(!r.league)next.badges={...progress.badges,[r.mega]:{...previous,[key]:mergeCrestRecords(old,record)}};
   next.run.id=next.run.id||runID();next.run.completedAt=record.earnedAt;next.run.permanentFainting=record.permanentFainting;next.run.faintedSlots=faintedSlots;
-  next.hall=[...(progress.hall||[]),hallEntry(next.run,record.earnedAt)];
+  if(r.league)next.specializedHall=[...specializedRecords(progress),hallEntry(next.run,record.earnedAt)];
+  else next.hall=[...(progress.hall||[]),hallEntry(next.run,record.earnedAt)];
  }
  return next;
 }
