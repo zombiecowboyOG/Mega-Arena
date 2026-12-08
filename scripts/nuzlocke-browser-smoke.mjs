@@ -557,6 +557,13 @@ try{
   await page.locator('#start-draft').click();
   for(let i=0;i<6;i++)await page.locator('#draft-options .draft-card').first().getByRole('button',{name:'Choose',exact:true}).click();
   assert.ok(await page.locator('#draft-mega option').count()>0);assert.equal(await page.locator('#draft-picked button').count(),6);
+  // New daily objectives are fixed, categorized and survive browser reload.
+  await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mega.shinies.v1'))||{version:1,unlocked:{}};delete s.daily;localStorage.setItem('mega.shinies.v1',JSON.stringify(s));});
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="achievements"]').click();
+  const selectedDaily=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.shinies.v1')).daily);
+  assert.equal(selectedDaily.tasks.length,3);assert.deepEqual(await page.locator('#daily-tasks .achievement-card > small:first-child').allTextContents(),['Easy','Intermediate','Advanced']);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="achievements"]').click();
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.shinies.v1')).daily),selectedDaily);
   // Daily credit claim is persisted with the shiny collection and restricted to owned forms.
   await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mega.shinies.v1'))||{version:1,unlocked:{}};s.daily={day:new Date().toISOString().slice(0,10),counts:[0,0,0],credits:1};delete s.unlocked.jolteon;localStorage.setItem('mega.shinies.v1',JSON.stringify(s));});
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="achievements"]').click();
