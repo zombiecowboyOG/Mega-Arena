@@ -9,9 +9,10 @@ import {freshCollection,pendingRewards,rewardChoices,redeemReward,infiniteBudget
 import {freshPwt,loadPwt} from './pwt.js';
 import {infinitePool} from './infinite-royale.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
+test('expanded legendary roster retains all original bosses and includes the 18 additional species',()=>{assert.equal(legendaryBosses.length,26);assert.equal(new Set(legendaryBosses.map(b=>b.id)).size,26);for(const k of ['lugia','hooh','dialga','palkia','giratina','reshiram','zekrom','kyurem','xerneas','yveltal','solgaleo','lunala','zacian','zamazenta','calyrex','koraidon','miraidon','terapagos'])assert.ok(legendaryBosses.some(b=>b.id===k),k);});
 const get=(c,s)=>pendingRewards(c,null,null,[],null,{...freshPwt(),legendary:s},catalog);
 const claim=(c,s,key,kind,choice)=>redeemReward(catalog,c,null,key,kind,choice,()=>0,null,[],null,{...freshPwt(),legendary:s}).collection;
-test('all eight signature bosses have legal released teams, and are excluded from generic rewards and Infinite encounters',()=>{
+test('all 26 signature bosses have legal released teams, and are excluded from generic rewards and Infinite encounters',()=>{
  const all={...freshCollection(),pokemon:catalog.filter(p=>!p.mega).map(p=>p.id),megas:[]};
  const generic={team:catalog.filter(p=>!p.mega).map(p=>p.id),mega:'mewtwomegax'};
  for(const b of legendaryBosses){
