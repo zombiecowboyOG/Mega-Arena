@@ -586,6 +586,24 @@ try{
   const multiRecord=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.pwt.v1')).multi);
   assert.equal(Object.values(multiRecord.records).reduce((n,r)=>n+r.win+r.loss+r.draw+r.forfeit,0),1);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'multi');
+  // Battle Royal shares the controls but not the alliances, score or records.
+  await page.locator('[data-tab="battleroyal"]').click();
+  assert.equal(await page.locator('#battleroyal #four-title').textContent(),'Battle Royal');assert.ok(await page.locator('#multi-partner-label').isHidden());
+  await page.selectOption('#multi-team-source','multi-smoke');await page.locator('#multi-start').click();
+  await page.locator('#multi-actions button').first().waitFor({state:'visible'});assert.match(await page.locator('#multi-status').textContent(),/Choose your lead/);
+  await page.locator('#multi-actions button').first().click();await page.waitForFunction(()=>document.querySelector('#multi-status').textContent==='Choose your move or switch.');
+  assert.equal(await page.locator('#royal-scores li').count(),4);
+  assert.equal(await page.locator('#multi-p1 progress,#multi-p2 progress,#multi-p3 progress,#multi-p4 progress').count(),4);
+  assert.equal((await page.locator('#multi-actions button').allTextContents()).some(s=>s.includes('(ally)')),false);
+  await page.locator('#multi-actions button').filter({hasText:'→'}).first().click();
+  await page.waitForFunction(()=>document.querySelector('#multi-actions button')||document.querySelector('#multi-stop').hidden);
+  if(await page.locator('#multi-stop').isVisible()){page.once('dialog',d=>d.accept());await page.locator('#multi-stop').click();}
+  const royalRecord=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.pwt.v1')).battleRoyal);
+  assert.equal(Object.values(royalRecord.records).reduce((n,r)=>n+r.win+r.loss+r.draw+r.forfeit,0),1);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'battleroyal');
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="battleroyal"]').click();
+  assert.equal(await page.locator('#multi-records li').count(),2);
+  await page.locator('[data-tab="multi"]').click();assert.ok(await page.locator('#multi-partner-label').isVisible());
   assert.deepEqual(errors,[]);console.log('Browser regional, collection, Factory, Dome, Pike, Pyramid and lone-survivor Doubles tests passed:',format);
   await context.close();
  }
