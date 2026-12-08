@@ -14,7 +14,7 @@ test('Third Hoenn batch matched balance review '+name+' '+format+' '+variant,{ti
  const restricted=variant==='restricted-mega',regular=variant.startsWith('base-'),focus=restrictedPanel.includes(name)?name:name+'mega',offset=format==='doubles'?100000:0;
  const m=customMegas.find(m=>id(m.name)===focus);assert.ok(m);
  const trialStats={
-  zangoose:{balanced:[73,140,90,60,75,125],bulk:[73,140,95,60,85,110]},
+  zangoose:{balanced:[73,140,90,60,75,120],bulk:[73,140,95,60,85,105]},
   cacturne:{'mixed-bulk':[70,145,105,100,105,50],'physical-bulk':[70,145,110,80,120,50],'max-physical':[70,155,110,60,130,50]},
   seviper:{'fast-mixed':[73,120,80,120,75,90],'physical-bulk':[73,150,115,65,110,45],'special-bulk':[73,65,115,150,110,45],'fast-physical':[73,140,95,60,95,95],'fast-special':[73,60,95,140,95,95]},
   lunatone:{'physical-bulk':[90,35,125,145,105,60],'slow-bulk':[90,35,135,145,105,50]}

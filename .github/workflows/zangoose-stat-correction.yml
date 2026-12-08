@@ -1,0 +1,71 @@
+name: Zangoose corrected stat redistribution review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zangoose-stat-correction.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: zangoose, format: singles, variant: balanced}
+          - {focus: zangoose, format: singles, variant: bulk}
+          - {focus: zangoose, format: doubles, variant: balanced}
+          - {focus: zangoose, format: doubles, variant: bulk}
+    runs-on: ubuntu-latest
+    env:
+      HOENN3_REVIEW_FOCUS: ${{ matrix.focus }}
+      HOENN3_REVIEW_FORMAT: ${{ matrix.format }}
+      HOENN3_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/hoenn-batch-3-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zangoose-correction-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: zangoose-correction-*
+          merge-multiple: true
+          path: reports/zangoose-stat-correction
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[["zangoose","singles","balanced"],["zangoose","singles","bulk"],["zangoose","doubles","balanced"],["zangoose","doubles","bulk"]],summary=[],missing=[];
+          for(const [name,format,variant] of variants){
+           const file='reports/zangoose-stat-correction/'+name+'-'+format+'-'+variant+'.json';
+           if(!existsSync(file)){missing.push({name,format,variant});continue;}
+           const r=JSON.parse(readFileSync(file,'utf8'));
+           const {rows,focusTeamSets,opponentTeamSets,...rest}=r;
+           summary.push(rest);
+          }
+          writeFileSync('reports/zangoose-stat-correction/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/zangoose-stat-correction
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save corrected Zangoose reviews'
+            git push origin main
+          fi
