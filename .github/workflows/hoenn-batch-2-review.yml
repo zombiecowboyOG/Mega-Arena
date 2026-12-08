@@ -1,0 +1,105 @@
+name: Hoenn batch 2 matched and restricted review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hoenn-batch-2-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: slaking, format: doubles, variant: control}
+          - {focus: slaking, format: doubles, variant: restricted-mega}
+          - {focus: slaking, format: singles, variant: restricted-mega}
+          - {focus: hariyama, format: singles, variant: control}
+          - {focus: hariyama, format: singles, variant: base-guts}
+          - {focus: hariyama, format: singles, variant: mega-offense}
+          - {focus: hariyama, format: doubles, variant: base-guts}
+          - {focus: shedinja, format: doubles, variant: control}
+          - {focus: shedinja, format: doubles, variant: base-sash}
+          - {focus: shedinja, format: doubles, variant: rain}
+          - {focus: shedinja, format: doubles, variant: redirection}
+          - {focus: shedinja, format: doubles, variant: hazard-control}
+          - {focus: shedinja, format: doubles, variant: rain-redirection}
+          - {focus: plusle, format: doubles, variant: control}
+          - {focus: plusle, format: doubles, variant: coverage}
+          - {focus: plusle, format: doubles, variant: offensive-partner}
+          - {focus: plusle, format: doubles, variant: coverage-partner}
+          - {focus: plusle, format: doubles, variant: bulk}
+          - {focus: minun, format: doubles, variant: control}
+          - {focus: minun, format: doubles, variant: disruption}
+          - {focus: minun, format: doubles, variant: offensive-partner}
+          - {focus: minun, format: doubles, variant: disruption-partner}
+          - {focus: minun, format: doubles, variant: special-bulk}
+          - {focus: volbeat, format: doubles, variant: control}
+          - {focus: volbeat, format: doubles, variant: bulk}
+          - {focus: volbeat, format: doubles, variant: encore}
+          - {focus: volbeat, format: doubles, variant: disruption}
+          - {focus: volbeat, format: doubles, variant: tail-glow}
+          - {focus: mewtwomegax, format: singles, variant: restricted-mega}
+          - {focus: mewtwomegay, format: singles, variant: restricted-mega}
+          - {focus: rayquazamega, format: singles, variant: restricted-mega}
+          - {focus: groudonprimal, format: singles, variant: restricted-mega}
+          - {focus: kyogreprimal, format: singles, variant: restricted-mega}
+          - {focus: mewtwomegax, format: doubles, variant: restricted-mega}
+          - {focus: mewtwomegay, format: doubles, variant: restricted-mega}
+          - {focus: rayquazamega, format: doubles, variant: restricted-mega}
+          - {focus: groudonprimal, format: doubles, variant: restricted-mega}
+          - {focus: kyogreprimal, format: doubles, variant: restricted-mega}
+    runs-on: ubuntu-latest
+    env:
+      HOENN2_REVIEW_FOCUS: ${{ matrix.focus }}
+      HOENN2_REVIEW_FORMAT: ${{ matrix.format }}
+      HOENN2_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/hoenn-batch-2-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoenn2-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hoenn2-review-*
+          merge-multiple: true
+          path: reports/hoenn-batch-2-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[["slaking","doubles","control"],["slaking","doubles","restricted-mega"],["slaking","singles","restricted-mega"],["hariyama","singles","control"],["hariyama","singles","base-guts"],["hariyama","singles","mega-offense"],["hariyama","doubles","base-guts"],["shedinja","doubles","control"],["shedinja","doubles","base-sash"],["shedinja","doubles","rain"],["shedinja","doubles","redirection"],["shedinja","doubles","hazard-control"],["shedinja","doubles","rain-redirection"],["plusle","doubles","control"],["plusle","doubles","coverage"],["plusle","doubles","offensive-partner"],["plusle","doubles","coverage-partner"],["plusle","doubles","bulk"],["minun","doubles","control"],["minun","doubles","disruption"],["minun","doubles","offensive-partner"],["minun","doubles","disruption-partner"],["minun","doubles","special-bulk"],["volbeat","doubles","control"],["volbeat","doubles","bulk"],["volbeat","doubles","encore"],["volbeat","doubles","disruption"],["volbeat","doubles","tail-glow"],["mewtwomegax","singles","restricted-mega"],["mewtwomegay","singles","restricted-mega"],["rayquazamega","singles","restricted-mega"],["groudonprimal","singles","restricted-mega"],["kyogreprimal","singles","restricted-mega"],["mewtwomegax","doubles","restricted-mega"],["mewtwomegay","doubles","restricted-mega"],["rayquazamega","doubles","restricted-mega"],["groudonprimal","doubles","restricted-mega"],["kyogreprimal","doubles","restricted-mega"]],summary=[],missing=[];
+          for(const [name,format,variant] of variants){
+           const file='reports/hoenn-batch-2-review/'+name+'-'+format+'-'+variant+'.json';
+           if(!existsSync(file)){missing.push({name,format,variant});continue;}
+           const r=JSON.parse(readFileSync(file,'utf8'));
+           const {rows,focusTeamSets,opponentTeamSets,...rest}=r;
+           summary.push(rest);
+          }
+          writeFileSync('reports/hoenn-batch-2-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/hoenn-batch-2-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Hoenn batch 2 matched reviews'
+            git push origin main
+          fi

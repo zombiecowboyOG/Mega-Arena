@@ -1,0 +1,47 @@
+{
+  "sourceCommit": "535f59ae2c3e069c3f43f72a84ceb6ba20669fdd",
+  "approved": {
+    "slaking": [
+      "singles"
+    ],
+    "ninjask": [
+      "singles",
+      "doubles"
+    ],
+    "shedinja": [
+      "singles"
+    ],
+    "exploud": [
+      "singles",
+      "doubles"
+    ],
+    "hariyama": [
+      "doubles"
+    ],
+    "delcatty": [
+      "singles",
+      "doubles"
+    ],
+    "plusle": [
+      "singles"
+    ],
+    "minun": [
+      "singles"
+    ],
+    "volbeat": [
+      "singles"
+    ],
+    "illumise": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "pending": [
+    "slaking doubles",
+    "shedinja doubles",
+    "hariyama singles",
+    "plusle doubles",
+    "minun doubles",
+    "volbeat doubles"
+  ]
+}
