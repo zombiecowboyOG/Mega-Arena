@@ -8,7 +8,25 @@ export const legendaryBosses=Object.freeze([
  {id:'eternatus',name:'Eternatus',species:'Eternatus',hp:3,description:'Eternamax-inspired raid HP and defensive phases.'},
  {id:'necrozma',name:'Necrozma',species:'Necrozma',hp:2,description:'Ultra-inspired offensive phases and intense light.'},
  {id:'arceus',name:'Arceus',species:'Arceus',hp:2,description:'Changes to Ghost, then Fairy as HP falls.'},
- {id:'zygarde',name:'Zygarde',species:'Zygarde',hp:2,description:'Power Construct-inspired defensive and offensive phases.'}
+ {id:'zygarde',name:'Zygarde',species:'Zygarde',hp:2,description:'Power Construct-inspired defensive and offensive phases.'},
+ {"id":"lugia","name":"Lugia","species":"Lugia","hp":3,"description":"Multiscale-inspired endurance; Defense and Special Defense rise at each phase.","phases":[{"def":1,"spd":1},{"def":1,"spd":1}]},
+ {"id":"hooh","name":"Ho-Oh","species":"Ho-Oh","hp":2,"description":"Sacred Fire-inspired physical offense; gains Attack and Special Defense, then Attack and Speed.","phases":[{"atk":1,"spd":1},{"atk":1,"spe":1}]},
+ {"id":"dialga","name":"Dialga","species":"Dialga","hp":2,"description":"Time-themed phases build Special Attack and Defense, then Speed.","phases":[{"spa":1,"def":1},{"spa":1,"spe":1}]},
+ {"id":"palkia","name":"Palkia","species":"Palkia","hp":2,"description":"Space-themed phases build Special Attack and Speed.","phases":[{"spa":1,"spe":1},{"spa":1,"spe":1}]},
+ {"id":"giratina","name":"Giratina","species":"Giratina","hp":3,"description":"Distortion World-inspired endurance; defensive phase followed by mixed offense.","phases":[{"def":1,"spd":1},{"atk":1,"spa":1}]},
+ {"id":"reshiram","name":"Reshiram","species":"Reshiram","hp":2,"description":"Blue Flare-inspired special offense; Special Attack and Special Defense rise.","phases":[{"spa":1,"spd":1},{"spa":1,"spe":1}]},
+ {"id":"zekrom","name":"Zekrom","species":"Zekrom","hp":2,"description":"Bolt Strike-inspired physical offense; Attack and Defense rise, then Speed.","phases":[{"atk":1,"def":1},{"atk":1,"spe":1}]},
+ {"id":"kyurem","name":"Kyurem","species":"Kyurem","hp":2,"description":"Frozen endurance; alternates defensive and mixed offensive phases.","phases":[{"def":1,"spd":1},{"atk":1,"spa":1}]},
+ {"id":"xerneas","name":"Xerneas","species":"Xerneas","hp":2,"description":"Geomancy-inspired phases raise Special Attack, Special Defense and Speed.","phases":[{"spa":1,"spd":1},{"spa":1,"spe":1}]},
+ {"id":"yveltal","name":"Yveltal","species":"Yveltal","hp":2,"description":"Destruction-inspired mixed offense; Attack and Special Attack rise, then Speed.","phases":[{"atk":1,"spa":1},{"atk":1,"spa":1,"spe":1}]},
+ {"id":"solgaleo","name":"Solgaleo","species":"Solgaleo","hp":2,"description":"Sunsteel-inspired physical offense and armor; Attack and Defense rise.","phases":[{"atk":1,"def":1},{"atk":1,"spe":1}]},
+ {"id":"lunala","name":"Lunala","species":"Lunala","hp":2,"description":"Moongeist-inspired special offense; Special Attack and Special Defense rise.","phases":[{"spa":1,"spd":1},{"spa":1,"spe":1}]},
+ {"id":"zacian","name":"Zacian","species":"Zacian","hp":2,"description":"Sword-inspired escalating Attack and Speed.","phases":[{"atk":1,"spe":1},{"atk":1,"spe":1}]},
+ {"id":"zamazenta","name":"Zamazenta","species":"Zamazenta","hp":3,"description":"Shield-inspired defense; Defense and Special Defense rise before a physical offensive phase.","phases":[{"def":1,"spd":1},{"atk":1,"def":1}]},
+ {"id":"calyrex","name":"Calyrex","species":"Calyrex","hp":2,"description":"Rider-inspired phases: defensive command followed by mixed offense and Speed.","phases":[{"def":1,"spd":1},{"atk":1,"spa":1,"spe":1}]},
+ {"id":"koraidon","name":"Koraidon","species":"Koraidon","hp":2,"description":"Ancient sun-inspired physical offense; Attack and Speed rise.","phases":[{"atk":1,"def":1},{"atk":1,"spe":1}]},
+ {"id":"miraidon","name":"Miraidon","species":"Miraidon","hp":2,"description":"Future electric terrain-inspired special offense; Special Attack and Speed rise.","phases":[{"spa":1,"spd":1},{"spa":1,"spe":1}]},
+ {"id":"terapagos","name":"Terapagos","species":"Terapagos","hp":3,"description":"Stellar-inspired raid endurance; builds defenses, then mixed offense without enabling Terastallization.","phases":[{"def":1,"spd":1},{"atk":1,"spa":1}]}
 ]);
 const bossIds=new Set(legendaryBosses.map(b=>b.id));
 export const getLegendaryBoss=key=>legendaryBosses.find(b=>b.id===key);
@@ -77,7 +95,7 @@ export function installLegendaryBattle(battle,key){
   if(next<=phase)return;
   while(phase<next){
    phase++;
-   const boosts=key==='groudon'?{atk:1}:key==='kyogre'?{spa:1}:key==='rayquaza'?{spe:1,atk:1}:key==='eternatus'?{def:1,spd:1}:key==='zygarde'?phase===1?{def:1,spd:1}:{atk:1,spa:1}:key==='arceus'?{spe:1}:{atk:1,spa:1};
+   const boosts=boss.phases?.[phase-1]??(key==='groudon'?{atk:1}:key==='kyogre'?{spa:1}:key==='rayquaza'?{spe:1,atk:1}:key==='eternatus'?{def:1,spd:1}:key==='zygarde'?phase===1?{def:1,spd:1}:{atk:1,spa:1}:key==='arceus'?{spe:1}:{atk:1,spa:1});
    if(key==='arceus'){const type=phase===1?'Ghost':'Fairy';if(mon.setType(type,true))battle.add('-start',mon,'typechange',type);}
    battle.boost(boosts,mon,mon);
    battle.add('message',boss.name+' enters phase '+(phase+1)+'!');
