@@ -16,26 +16,29 @@ export const pwtFormats=['singles','doubles'];
 export const pwtDivisions=[{id:'masters',label:'World Masters'}];
 const frontier=frontierBrains.map(t=>({...t,key:t.key+'-'+t.rank,portraitKey:t.key,party:t.facility==='hall'?['Corviknight','Magnezone','Bronzong',t.ace]:[...t.party.slice(0,-1),t.doublesExtra,t.ace]}));
 const royale=[...royaleTrainers,royaleRival];
-const all=[...trainers,...frontier,...royale,...pwtNewTrainers];
+const all=[...trainers,...frontier,...royale];
 const byKey=new Map(all.map(t=>[t.key,t]));
 const owner=t=>t.name.startsWith('Trace (')?'Trace':t.name==='Tate & Liza'?'Tate':['Urbain','Taunie'].includes(t.name)?'Royale rival':t.name;
 const lookup=k=>byKey.get(k)||infinitePool().find(t=>t.key===sharedInfiniteKey(k))||(k==='infinite-meowsticfmega'?byKey.get('kalos-olympia'):undefined);
 export function pwtPool(division){return division==='masters'?[...all,...infinitePool()]:[];}
-// PWT-exclusive trainers start available. Named bosses join from durable
-// victories in either format; only the bracket draw is random.
-export function pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress){
+// All new trainers must be defeated in their originating mode. Preserve access
+// for former PWT exclusives the player actually beat before this migration.
+export function pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress,pwtProgress){
  const beaten=new Set(trainerVictoryKeys(challengeProgress));
  const cleared=frontier.filter(t=>pwtFormats.some(f=>!!frontierProgress?.records?.[t.facility+':'+f]?.[t.rank]));
  const ranked=royaleTrainers.filter((t,i)=>i===25?royaleProgress?.singles?.cleared>i:pwtFormats.some(f=>(royaleProgress?.[f]?.cleared||0)>i));
  if(royaleProgress?.doubles?.cleared===26)ranked.push(royaleRival);
- return [...pwtNewTrainers,...trainers.filter(t=>beaten.has(t.key)),...cleared,...ranked,...infinitePool().filter(t=>infiniteDefeated(royaleProgress).has(t.key))];
+ const defeated=infiniteDefeated(royaleProgress);
+ const legacyWins=new Set(pwtNewTrainers.filter(t=>pwtFormats.some(f=>(pwtProgress?.battles?.[f+':'+t.key]?.win||0)>0)).map(t=>t.key));
+ return [...trainers.filter(t=>beaten.has(t.key)||t.key==='kalos-olympia'&&defeated.has('infinite-meowsticmega')),...cleared,...ranked,...infinitePool().filter(t=>defeated.has(t.key)||legacyWins.has(t.key))];
 }
 export const freshPwt=()=>({version:1,run:null,records:{},battles:{}});
 const clone=x=>JSON.parse(JSON.stringify(x)),count=x=>Number.isSafeInteger(x)&&x>=0,validFormat=f=>pwtFormats.includes(f),validDivision=d=>pwtDivisions.some(x=>x.id===d);
 export const pwtSize=format=>format==='doubles'?4:3;
 export const pwtRecordKey=(division,format)=>division+':'+format;
+export function unlockedTrainerCount(challengeProgress,frontierProgress,royaleProgress,pwtProgress){return new Set(pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress,pwtProgress).map(owner)).size;}
 export function pwtUnlocked(p,d,f,frontierProgress,royaleProgress,challengeProgress){
- return validDivision(d)&&validFormat(f)&&new Set(pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress).map(owner)).size>=7;
+ return validDivision(d)&&validFormat(f)&&new Set(pwtEligiblePool(challengeProgress,frontierProgress,royaleProgress,p).map(owner)).size>=7;
 }
 const validTeam=(t,f)=>Array.isArray(t)&&t.length===pwtSize(f)&&t.every(s=>s&&typeof s.species==='string'&&Array.isArray(s.moves)&&s.moves.length>=1&&s.moves.length<=4)&&new Set(t.map(s=>id(s.species))).size===t.length;
 export function validPwt(p){
@@ -67,12 +70,12 @@ function rngFor(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904
 function shuffle(xs,rng){const out=[...xs];for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 export function beginPwt(p,dex,catalog,{division,format,team,frontierProgress,royale,challengeProgress,rng=Math.random}){
  if(pwtActive(p))throw Error('Finish or abandon your current tournament first.');
- if(!pwtUnlocked(p,division,format,frontierProgress,royale,challengeProgress))throw Error('This tournament is locked.');
+ if(!pwtUnlocked(p,division,format,frontierProgress,royale,challengeProgress))throw Error('Defeat at least seven distinct trainers to unlock World Masters.');
  if(!validTeam(team,format)||team.filter(s=>occupiesMegaSlot(dex,s)).length!==1)throw Error('Use exactly '+pwtSize(format)+' distinct Pokémon and one Mega or Primal.');
  const mega=catalog.find(b=>b.mega&&team.some(s=>id(s.species)===id(b.set.species)&&id(s.item||'')===id(b.set.item||'')&&occupiesMegaSlot(dex,s)));
  if(!mega)throw Error('Assigned Mega is unavailable.');
  const seed=Math.floor(rng()*4294967296)>>>0,random=rngFor(seed),unique=new Map();
- for(const t of pwtEligiblePool(challengeProgress,frontierProgress,royale)){const k=owner(t);if(!unique.has(k))unique.set(k,[]);unique.get(k).push(t.key);}
+ for(const t of pwtEligiblePool(challengeProgress,frontierProgress,royale,p)){const k=owner(t);if(!unique.has(k))unique.set(k,[]);unique.get(k).push(t.key);}
  const entrants=shuffle([...unique.values()],random).slice(0,7).map(xs=>xs[Math.floor(random()*xs.length)]);
  if(entrants.length<7)throw Error('This division requires seven distinct opponents.');
  return {...p,run:{id:globalThis.crypto?.randomUUID?.()||'pwt-'+Date.now()+'-'+seed,division,format,team:clone(team).map(s=>({...s,level:100})),mega:mega.id,entrants,seed,round:0,status:'ready'}};
