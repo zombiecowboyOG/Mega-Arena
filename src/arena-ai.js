@@ -52,7 +52,7 @@ export function abilityFactor(move,form,foe,context={}){
  if(attack==='electromorphosis'&&context.charged&&type==='Electric')f*=2;
  if(attack==='rockhead'&&move.recoil)f*=1/.88;
  if(attack==='guts'&&context.status&&move.category==='Physical')f*=1.5;
- if(context.status==='brn'&&move.category==='Physical'&&attack!=='guts'&&move.id!=='facade'&&move.id!=='bodypress')f*=.5;
+ if(context.status==='brn'&&move.category==='Physical'&&attack!=='guts'&&move.id!=='facade')f*=.5;
  if(['raindance','primordialsea'].includes(context.weather)){if(type==='Water')f*=1.5;if(type==='Fire')f*=context.weather==='primordialsea'?0:.5;}
  if(['sunnyday','desolateland'].includes(context.weather)){if(type==='Fire')f*=1.5;if(type==='Water')f*=context.weather==='desolateland'?0:.5;}
  if(context.terrain==='electricterrain'&&type==='Electric'&&context.grounded)f*=1.3;
@@ -323,6 +323,10 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
    if(x.ms.some(redirectMove)&&y.ms.some(setupMove))score+=34;
    if(x.has('fakeout')&&y.ms.some(setupMove))score+=15;
    if(x.has('helpinghand')&&y.attacks.length)score+=8;
+   if(['friendguard','hospitality'].includes(x.ability)&&y.attacks.length)score+=12;
+   if(x.ability==='intimidate'&&y.ms.some(setupMove))score+=10;
+   if(x.attacks.some(allySpread)&&y.ability==='telepathy')score+=10;
+   if(x.has('wideguard')&&y.form.baseStats.def+y.form.baseStats.spd<170)score+=8;
    if(x.has('tailwind')&&y.form.baseStats.spe>=65)score+=9;
    if(x.has('trickroom'))score+=y.form.baseStats.spe<=60?15:-12;
    if(x.weather==='sunnyday'&&['chlorophyll','solarpower'].includes(y.ability)||x.weather==='raindance'&&['swiftswim','dryskin','raindish'].includes(y.ability)||x.weather==='sandstorm'&&['sandrush','sandforce','sandveil'].includes(y.ability)||['snow','snowscape'].includes(x.weather)&&y.ability==='slushrush')score+=20;
@@ -357,7 +361,7 @@ export class ArenaAI extends RandomPlayerAI {
   if(kind==='-ability'||kind==='-activate'&&String(value).startsWith('ability: '))this.observedAbilities.set(key,id(String(value).replace(/^ability: /,'')));
   if(['detailschange','-formechange','replace'].includes(kind)){this.observedAbilities.delete(key);this.observedTypes?.delete(key);}
   if(kind==='-start'&&value==='typechange'){const types=String(line).split('|')[4];if(types)this.observedTypes?.set(key,types.split('/'));}
-  if(['switch','drag'].includes(kind))this.observedTypes?.delete(key);
+  if(['switch','drag'].includes(kind)){this.observedTypes?.delete(key);const record=this.observedMoves.get(key);if(record)record.last='';}
  }
  receiveLine(line){this.observe(line);return super.receiveLine(line);}
  publicFoe(p,side){
@@ -370,7 +374,9 @@ export class ArenaAI extends RandomPlayerAI {
  }
  incoming(form,own,foe,ctx){
   if(!foe.types.length)return 0;
-  const possible=[...foe.moves.filter(damageCategory),...foe.types.flatMap(type=>['Physical','Special'].map(category=>({id:'inferredstab',type,category,basePower:80,accuracy:100,flags:{}})))];
+  const last=foe.moves.find(m=>id(m.name)===id(foe.lastMove||'')||m.id===id(foe.lastMove||''));
+  const choiceLocked=foe.itemKnown&&['choiceband','choicespecs','choicescarf'].includes(id(foe.item||''))&&last&&damageCategory(last)&&!['uturn','voltswitch','flipturn','struggle'].includes(last.id);
+  const possible=choiceLocked?[last]:[...foe.moves.filter(damageCategory),...foe.types.flatMap(type=>['Physical','Special'].map(category=>({id:'inferredstab',type,category,basePower:80,accuracy:100,flags:{}})))];
   const scores=possible.map(m=>offense(this.arenaDex,m,foe,{types:form.types,baseStats:form.baseStats,hp:hpFraction(own),ability:ctx.ability,grounded:ctx.grounded,boosts:ctx.boosts,item:ctx.item,conditions:ctx.ownConditions},{weather:ctx.weather,terrain:ctx.terrain,ability:foe.ability,item:foe.item,hp:foe.hp,status:foe.status,boosts:foe.boosts,grounded:foe.grounded,doubles:ctx.doubles}));
   return estimatedFraction(Math.max(0,...scores))*(foe.status==='slp' ? .25 : foe.status==='frz' ? .2 : 1);
  }
@@ -396,6 +402,23 @@ export class ArenaAI extends RandomPlayerAI {
   ctx.dnaCurrent=assess(form,false);ctx.dnaOptions=Object.fromEntries(Object.entries(targets).map(([k,n])=>[k,assess(dex.species.get(n),true)]));
   const last=self?.lastMove?.id;if(last?.startsWith('dnashift'))ctx.lastDNAChange=ctx.activeTurns-1;
  }
+ // Delay Mega Evolution for a single active turn only when its change
+ // would turn a safe position into a probable KO, or sacrifice a reliable
+ // first-action finish. This compares own known forms, never opponent sets.
+ megaTiming(p,request,self,foes,battle,ownSide,foeSide,party,doubles=false){
+  if(!megaSuffix(request))return false;
+  if(this.difficulty!=='hard'||(self?.activeTurns||0)>1||!foes.some(f=>f.types?.length))return true;
+  const dex=this.arenaDex,base=formFor(dex,p),mega=predictedForm(dex,p,request);
+  if(!mega.exists||mega.id===base.id)return true;
+  const before=this.contextFor(base,p,self,foes,battle,ownSide,foeSide,false,party,doubles);
+  const after=this.contextFor(mega,p,self,foes,battle,ownSide,foeSide,true,party,doubles);
+  const attacks=(request.moves||[]).filter(m=>!m.disabled&&m.pp!==0).map(m=>dex.moves.get(m.id||m.move)).filter(damageCategory);
+  const canFinish=(form,ctx)=>attacks.some(m=>foes.some(f=>movesFirst(ctx.self,f,ctx,m.priority||0)&&estimateAttack(dex,m,form,f,ctx)>=f.hp&&hitChance(m,form,f,ctx)>=.9&&!f.substitute));
+  const baseSafe=before.incoming<before.hp*.65,megaDanger=after.incoming>=after.hp*.95;
+  if(baseSafe&&megaDanger&&!canFinish(mega,after))return false;
+  if(canFinish(base,before)&&!canFinish(mega,after)&&after.incoming>=after.hp*.8)return false;
+  return true;
+ }
  rateSwitch(p,foes,battle,ownSide,foeSide,party){
   const form=formFor(this.arenaDex,p);if(!form.exists)return -1e6;
   const ctx=this.contextFor(form,p,null,foes,battle,ownSide,foeSide,false,party,foes.length>1);
@@ -416,16 +439,16 @@ export class ArenaAI extends RandomPlayerAI {
   if(r.teamPreview){this.choosePreview(r,true);return;}
   const party=r.side?.pokemon||[],dex=this.arenaDex,battle=this.arenaBattle.battle,ownSide=r.side.id,foeSide=ownSide==='p1'?'p2':'p1',level=this.difficulty,turn=battle?.turn||0;
   const own=party.slice(0,2),foes=battle?.[foeSide]?.active||[],publicFoes=foes.map(p=>alivePokemon(p)?this.publicFoe(p,battle?.[foeSide]):null),visible=publicFoes.filter(Boolean);
-  const rate=p=>this.rateSwitch(p,visible,battle,ownSide,foeSide,party);
+  const ratings=new Map(),rate=p=>{if(!ratings.has(p))ratings.set(p,this.rateSwitch(p,visible,battle,ownSide,foeSide,party));return ratings.get(p);};
   if(r.forceSwitch){this.choose(switchChoices(r.forceSwitch,party,xs=>level==='easy'?randomPick(xs,this.rng):[...xs].sort((a,b)=>rate(b.p)-rate(a.p))[0]));return;}
   const options=r.active.map((a,i)=>{
    const p=own[i];if(!a||!alivePokemon(p)||p.commanding)return [{choice:'pass',score:0}];
-   const suffix=megaSuffix(a),form=formFor(dex,p,suffix?(a.canMegaEvo||a.canMegaEvoX||a.canMegaEvoY):null),self=battle?.[ownSide]?.active?.[i];
+   const self=battle?.[ownSide]?.active?.[i],suffix=this.megaTiming(p,a,self,visible,battle,ownSide,foeSide,party,true)?megaSuffix(a):'',form=predictedForm(dex,p,suffix?a:null);
    const ctx=this.contextFor(form,p,self,visible,battle,ownSide,foeSide,!!suffix,party,true);
    const allyP=own[i^1],ally=alivePokemon(allyP)?formFor(dex,allyP):null;
    ctx.allyThreatened=ally&&visible.some(v=>danger(dex,ally,v)>=2);
    ctx.bestDamage=Math.max(0,...(a.moves||[]).filter(m=>!m.disabled&&damageCategory(dex.moves.get(m.id||m.move))).flatMap(m=>visible.map(v=>estimatedFraction(offense(dex,dex.moves.get(m.id||m.move),form,v,ctx)))));
-   const allySelf=battle?.[ownSide]?.active?.[i^1],allyReq=r.active[i^1],allyMega=allyReq&&(allyReq.canMegaEvo||allyReq.canMegaEvoX||allyReq.canMegaEvoY);
+   const allySelf=battle?.[ownSide]?.active?.[i^1],allyReq=r.active[i^1],allyMega=ally&&allyReq&&this.megaTiming(allyP,allyReq,allySelf,visible,battle,ownSide,foeSide,party,true)?(allyReq.canMegaEvo||allyReq.canMegaEvoX||allyReq.canMegaEvoY):null;
    const allyForm=ally&&formFor(dex,allyP,allyMega);
    const allyCtx=allyForm&&this.contextFor(allyForm,allyP,allySelf,visible,battle,ownSide,foeSide,!!allyMega,party,true);
    ctx.allyCanAttack=!!allyReq?.moves?.some(m=>!m.disabled&&damageCategory(dex.moves.get(m.id||m.move)));ctx.allySpeedDisadvantage=!!allyCtx?.speedDisadvantage;ctx.trickRoomAdvantage=trickRoomEdge([ctx.self,allyCtx?.self],visible,ctx);ctx.switchGain=Math.max(0,...availableSwitches(party).map(sw=>rate(sw.p)-rate(p)));
@@ -454,7 +477,7 @@ export class ArenaAI extends RandomPlayerAI {
     if(slot.disabled)continue;
     const m=dex.moves.get(slot.id||slot.move),targets=requestedTargets(slot,i,own,foes);
     const score=v=>scoreAction(dex,m,form,v,{...ctx,danger:danger(dex,form,v)});
-    const add=(loc,value,damage=0,friendlyFire=0)=>candidates.push({choice:moveChoice(j+1,loc,suffix),score:value,mega:!!suffix,target:loc,damage,friendlyFire,protect:guardMove(m),threatTarget,helping:m.id==='helpinghand',flinch:m.id==='fakeout'&&loc>0&&value>0?{target:loc,threat:publicFoes[loc-1]?this.incoming(allyForm||form,allyP||p,publicFoes[loc-1],allyCtx||ctx)*.65:0}:null,setup:setupMove(m)?{move:m.id,hp:ctx.hp,incoming:ctx.incoming,boost:Math.max(0,ctx.boosts.atk||0,ctx.boosts.spa||0,ctx.boosts.def||0,ctx.boosts.spd||0),speedBoost:ctx.boosts.spe||0,bestDamage:ctx.bestDamage,immediateKO:visible.some(v=>v.hp<.35&&ctx.bestDamage>=v.hp),speedGain:ctx.speedDisadvantage&&['quiverdance','dragondance','agility','rockpolish','shellsmash'].includes(m.id)}:null,redirection:redirectMove(m)?redirection(m):null,status:m.category==='Status'&&loc>0,supportKey:['tailwind','trickroom','reflect','lightscreen','auroraveil','wideguard','quickguard'].includes(m.id)?m.id:''});
+    const add=(loc,value,damage=0,friendlyFire=0,damageByTarget=undefined)=>candidates.push({damageByTarget,choice:moveChoice(j+1,loc,suffix),score:value,mega:!!suffix,target:loc,damage,friendlyFire,protect:guardMove(m),threatTarget,helping:m.id==='helpinghand',flinch:m.id==='fakeout'&&loc>0&&value>0?{target:loc,threat:publicFoes[loc-1]?this.incoming(allyForm||form,allyP||p,publicFoes[loc-1],allyCtx||ctx)*.65:0}:null,setup:setupMove(m)?{move:m.id,hp:ctx.hp,incoming:ctx.incoming,boost:Math.max(0,ctx.boosts.atk||0,ctx.boosts.spa||0,ctx.boosts.def||0,ctx.boosts.spd||0),speedBoost:ctx.boosts.spe||0,bestDamage:ctx.bestDamage,immediateKO:visible.some(v=>v.hp<.35&&ctx.bestDamage>=v.hp),speedGain:ctx.speedDisadvantage&&['quiverdance','dragondance','agility','rockpolish','shellsmash'].includes(m.id)}:null,redirection:redirectMove(m)?redirection(m):null,status:m.category==='Status'&&loc>0,supportKey:['tailwind','trickroom','reflect','lightscreen','auroraveil','wideguard','quickguard'].includes(m.id)?m.id:''});
     if(targets!==null){
      for(const t of targets){
       if(t.empty){add(t.loc,-950);continue;}
@@ -468,14 +491,15 @@ export class ArenaAI extends RandomPlayerAI {
      }
      if(!targets.length)add(0,-1000);
     }else{
-     let value=visible.length?Math.max(...visible.map(score)):0,damage=0,harm=0;
+     let value=visible.length?Math.max(...visible.map(score)):0,damage=0,harm=0,damageByTarget;
      if(damageCategory(m)&&spreadMove(m)){
       const factor=visible.length+(ally&&allySpread(m)?1:0)>1 ? .75 : 1;
-      damage=visible.reduce((sum,v)=>sum+estimatedFraction(offense(dex,m,form,v,ctx))*factor,0);
+      damageByTarget=publicFoes.map(v=>v?estimatedFraction(offense(dex,m,form,v,ctx))*factor:0);
+      damage=damageByTarget.reduce((sum,v)=>sum+v,0);
       value=visible.reduce((sum,v)=>sum+Math.max(0,score(v)),0)*factor;
       if(ally&&allySpread(m)){harm=offense(dex,m,form,{types:ally.types,baseStats:ally.baseStats,ability:allyP.ability,hp:hpFraction(allyP)},ctx)*1.35;value-=harm;}
      }
-     add(0,value,damage,harm);
+     add(0,value,damage,harm,damageByTarget);
     }
    }
    if(level!=='easy'&&!suffix&&!a.trapped&&turn-(this.switchTurns.get(i)??-100)>(level==='hard'?1:2)){
@@ -499,18 +523,18 @@ export class ArenaAI extends RandomPlayerAI {
   const battle=this.arenaBattle.battle,ownSide=r.side?.id||'p2',foeSide=ownSide==='p1'?'p2':'p1',opponent=battle?.[foeSide]?.active?.[0];
   const foe=this.publicFoe(opponent,battle?.[foeSide]);
   const candidates=party.map((p,i)=>({p,i})).filter(({p})=>!p.active&&!fainted(p));
-  const switchRating=({p})=>this.rateSwitch(p,[foe],battle,ownSide,foeSide,party);
+  const ratings=new Map(),switchRating=({p})=>{if(!ratings.has(p))ratings.set(p,this.rateSwitch(p,[foe],battle,ownSide,foeSide,party));return ratings.get(p);};
   const chooseSwitch=()=>level==='easy'||!foe.types.length?randomPick(candidates,this.rng):[...candidates].sort((a,b)=>switchRating(b)-switchRating(a))[0];
   if(r.teamPreview){this.choosePreview(r);return;}
   if(r.forceSwitch){const pick=chooseSwitch();this.choose(pick?'switch '+(pick.i+1):'pass');return;}
   const a=r.active?.[0],own=party.find(p=>p.active)||party[0];
   if(!a||!own)return;
-  const mega=a.canMegaEvo?' mega':a.canMegaEvoX?' megax':a.canMegaEvoY?' megay':'';
-  const form=formFor(dex,own,a.canMegaEvo||a.canMegaEvoX||a.canMegaEvoY);
+  const self=battle?.[ownSide]?.active?.[0],turn=battle?.turn||0;
+  const mega=this.megaTiming(own,a,self,[foe],battle,ownSide,foeSide,party)?megaSuffix(a):'';
+  const form=predictedForm(dex,own,mega?a:null);
   const moves=(a.moves||[]).map((slot,i)=>({slot,i,move:dex.moves.get(slot.id||slot.move)})).filter(x=>!x.slot.disabled);
   if(!moves.length){const pick=chooseSwitch();this.choose(pick?'switch '+(pick.i+1):'move 1'+mega);return;}
   if(level==='easy'){this.choose('move '+(randomPick(moves,this.rng).i+1)+mega);return;}
-  const self=battle?.[ownSide]?.active?.[0],turn=battle?.turn||0;
   const context=this.contextFor(form,own,self,[foe],battle,ownSide,foeSide,!!mega,party);
   context.danger=danger(dex,form,foe);context.bestDamage=Math.max(0,...moves.filter(x=>damageCategory(x.move)).map(x=>estimatedFraction(offense(dex,x.move,form,foe,context))));
   this.dnaContext(context,form,own,self,[foe],a.moves||[]);
