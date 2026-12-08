@@ -1,0 +1,85 @@
+name: Luvdisc offensive and Toxic Love review - League V2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/luvdisc-final-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: luvdisc, format: singles, variant: control}
+          - {focus: luvdisc, format: singles, variant: tank-redirect}
+          - {focus: luvdisc, format: singles, variant: tank-guarded}
+          - {focus: luvdisc, format: singles, variant: original-toxic}
+          - {focus: luvdisc, format: singles, variant: tank-toxic}
+          - {focus: luvdisc, format: singles, variant: offense-toxic}
+          - {focus: luvdisc, format: singles, variant: offense-control}
+          - {focus: luvdisc, format: singles, variant: offense-drain}
+          - {focus: luvdisc, format: singles, variant: offense-triage}
+          - {focus: luvdisc, format: doubles, variant: control}
+          - {focus: luvdisc, format: doubles, variant: tank-redirect}
+          - {focus: luvdisc, format: doubles, variant: tank-guarded}
+          - {focus: luvdisc, format: doubles, variant: original-toxic}
+          - {focus: luvdisc, format: doubles, variant: tank-toxic}
+          - {focus: luvdisc, format: doubles, variant: offense-toxic}
+          - {focus: luvdisc, format: doubles, variant: offense-control}
+          - {focus: luvdisc, format: doubles, variant: offense-drain}
+          - {focus: luvdisc, format: doubles, variant: offense-triage}
+    runs-on: ubuntu-latest
+    env:
+      LUVDISC_FINAL_FOCUS: ${{ matrix.focus }}
+      LUVDISC_FINAL_FORMAT: ${{ matrix.format }}
+      LUVDISC_FINAL_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/luvdisc-final-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luvdisc-final-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: luvdisc-final-review-*
+          merge-multiple: true
+          path: reports/luvdisc-final-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"luvdisc","format":"singles","variant":"control"},{"focus":"luvdisc","format":"singles","variant":"tank-redirect"},{"focus":"luvdisc","format":"singles","variant":"tank-guarded"},{"focus":"luvdisc","format":"singles","variant":"original-toxic"},{"focus":"luvdisc","format":"singles","variant":"tank-toxic"},{"focus":"luvdisc","format":"singles","variant":"offense-toxic"},{"focus":"luvdisc","format":"singles","variant":"offense-control"},{"focus":"luvdisc","format":"singles","variant":"offense-drain"},{"focus":"luvdisc","format":"singles","variant":"offense-triage"},{"focus":"luvdisc","format":"doubles","variant":"control"},{"focus":"luvdisc","format":"doubles","variant":"tank-redirect"},{"focus":"luvdisc","format":"doubles","variant":"tank-guarded"},{"focus":"luvdisc","format":"doubles","variant":"original-toxic"},{"focus":"luvdisc","format":"doubles","variant":"tank-toxic"},{"focus":"luvdisc","format":"doubles","variant":"offense-toxic"},{"focus":"luvdisc","format":"doubles","variant":"offense-control"},{"focus":"luvdisc","format":"doubles","variant":"offense-drain"},{"focus":"luvdisc","format":"doubles","variant":"offense-triage"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/luvdisc-final-review/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/luvdisc-final-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/luvdisc-final-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Luvdisc offensive and Toxic Love reports'
+            git push origin main
+          fi

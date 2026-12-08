@@ -1,0 +1,42 @@
+{
+  "spreads": {
+    "original": [
+      43,
+      30,
+      85,
+      70,
+      95,
+      107
+    ],
+    "tank": [
+      43,
+      20,
+      145,
+      30,
+      145,
+      47
+    ],
+    "offense": [
+      43,
+      20,
+      55,
+      130,
+      60,
+      122
+    ]
+  },
+  "toxicLove": "When a damaging opposing move would remove HP from Luvdisc, its active ally instead loses the calculated HP. Luvdisc remains target of move/status effects. No transfer of residual or self-inflicted damage. Spread moves can damage ally twice. No transfer without ally. Overkill does not spill back. Trial only.",
+  "guarded": "Always active Rage Powder and 25% reduction for redirected attacks only.",
+  "variants": [
+    "control",
+    "tank-redirect",
+    "tank-guarded",
+    "original-toxic",
+    "tank-toxic",
+    "offense-toxic",
+    "offense-control",
+    "offense-drain",
+    "offense-triage"
+  ],
+  "requestedBattles": 1800
+}
