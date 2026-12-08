@@ -1,0 +1,98 @@
+name: Johto final batch matched and restricted legendary review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/johto-batch-3-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: miltank, format: doubles, variant: control}
+          - {focus: miltank, format: doubles, variant: milk-drink}
+          - {focus: miltank, format: doubles, variant: thunder-wave}
+          - {focus: miltank, format: doubles, variant: support-bulk}
+          - {focus: miltank, format: doubles, variant: healing-support}
+          - {focus: lugia, format: singles, variant: control}
+          - {focus: lugia, format: singles, variant: base-boots}
+          - {focus: lugia, format: singles, variant: restricted-mega}
+          - {focus: lugia, format: singles, variant: restricted-base}
+          - {focus: lugia, format: doubles, variant: control}
+          - {focus: lugia, format: doubles, variant: base-boots}
+          - {focus: lugia, format: doubles, variant: restricted-mega}
+          - {focus: lugia, format: doubles, variant: restricted-base}
+          - {focus: hooh, format: singles, variant: control}
+          - {focus: hooh, format: singles, variant: base-boots}
+          - {focus: hooh, format: singles, variant: restricted-mega}
+          - {focus: hooh, format: singles, variant: restricted-base}
+          - {focus: hooh, format: doubles, variant: control}
+          - {focus: hooh, format: doubles, variant: base-boots}
+          - {focus: hooh, format: doubles, variant: restricted-mega}
+          - {focus: hooh, format: doubles, variant: restricted-base}
+          - {focus: mewtwomegax, format: singles, variant: restricted-mega}
+          - {focus: mewtwomegax, format: doubles, variant: restricted-mega}
+          - {focus: mewtwomegay, format: singles, variant: restricted-mega}
+          - {focus: mewtwomegay, format: doubles, variant: restricted-mega}
+          - {focus: rayquazamega, format: singles, variant: restricted-mega}
+          - {focus: rayquazamega, format: doubles, variant: restricted-mega}
+          - {focus: groudonprimal, format: singles, variant: restricted-mega}
+          - {focus: groudonprimal, format: doubles, variant: restricted-mega}
+          - {focus: kyogreprimal, format: singles, variant: restricted-mega}
+          - {focus: kyogreprimal, format: doubles, variant: restricted-mega}
+    runs-on: ubuntu-latest
+    env:
+      JOHTO3_REVIEW_FOCUS: ${{ matrix.focus }}
+      JOHTO3_REVIEW_FORMAT: ${{ matrix.format }}
+      JOHTO3_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/johto-batch-3-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: johto3-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: johto3-review-*
+          merge-multiple: true
+          path: reports/johto-batch-3-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[["miltank","doubles","control"],["miltank","doubles","milk-drink"],["miltank","doubles","thunder-wave"],["miltank","doubles","support-bulk"],["miltank","doubles","healing-support"],["lugia","singles","control"],["lugia","singles","base-boots"],["lugia","singles","restricted-mega"],["lugia","singles","restricted-base"],["lugia","doubles","control"],["lugia","doubles","base-boots"],["lugia","doubles","restricted-mega"],["lugia","doubles","restricted-base"],["hooh","singles","control"],["hooh","singles","base-boots"],["hooh","singles","restricted-mega"],["hooh","singles","restricted-base"],["hooh","doubles","control"],["hooh","doubles","base-boots"],["hooh","doubles","restricted-mega"],["hooh","doubles","restricted-base"],["mewtwomegax","singles","restricted-mega"],["mewtwomegax","doubles","restricted-mega"],["mewtwomegay","singles","restricted-mega"],["mewtwomegay","doubles","restricted-mega"],["rayquazamega","singles","restricted-mega"],["rayquazamega","doubles","restricted-mega"],["groudonprimal","singles","restricted-mega"],["groudonprimal","doubles","restricted-mega"],["kyogreprimal","singles","restricted-mega"],["kyogreprimal","doubles","restricted-mega"]],summary=[],missing=[];
+          for(const [name,format,variant] of variants){
+           const file='reports/johto-batch-3-review/'+name+'-'+format+'-'+variant+'.json';
+           if(!existsSync(file)){missing.push({name,format,variant});continue;}
+           const r=JSON.parse(readFileSync(file,'utf8'));
+           const {rows,focusTeamSets,opponentTeamSets,...rest}=r;
+           summary.push(rest);
+          }
+          writeFileSync('reports/johto-batch-3-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/johto-batch-3-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Johto final batch review'
+            git push origin main
+          fi
