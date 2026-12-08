@@ -1,0 +1,99 @@
+name: Mega Deoxys matched DNA Shift AI review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deoxys-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: deoxysmega, format: singles, variant: control}
+          - {focus: deoxysmega, format: singles, variant: cautious}
+          - {focus: deoxysmega, format: singles, variant: active}
+          - {focus: deoxysmega, format: singles, variant: active-flex}
+          - {focus: deoxysmega, format: doubles, variant: control}
+          - {focus: deoxysmega, format: doubles, variant: cautious}
+          - {focus: deoxysmega, format: doubles, variant: active}
+          - {focus: deoxysmega, format: doubles, variant: active-flex}
+          - {focus: deoxysattackmega, format: singles, variant: control}
+          - {focus: deoxysattackmega, format: singles, variant: cautious}
+          - {focus: deoxysattackmega, format: singles, variant: active}
+          - {focus: deoxysattackmega, format: singles, variant: active-flex}
+          - {focus: deoxysattackmega, format: doubles, variant: control}
+          - {focus: deoxysattackmega, format: doubles, variant: cautious}
+          - {focus: deoxysattackmega, format: doubles, variant: active}
+          - {focus: deoxysattackmega, format: doubles, variant: active-flex}
+          - {focus: deoxysdefensemega, format: singles, variant: control}
+          - {focus: deoxysdefensemega, format: singles, variant: cautious}
+          - {focus: deoxysdefensemega, format: singles, variant: active}
+          - {focus: deoxysdefensemega, format: singles, variant: active-flex}
+          - {focus: deoxysdefensemega, format: doubles, variant: control}
+          - {focus: deoxysdefensemega, format: doubles, variant: cautious}
+          - {focus: deoxysdefensemega, format: doubles, variant: active}
+          - {focus: deoxysdefensemega, format: doubles, variant: active-flex}
+          - {focus: deoxysspeedmega, format: singles, variant: control}
+          - {focus: deoxysspeedmega, format: singles, variant: cautious}
+          - {focus: deoxysspeedmega, format: singles, variant: active}
+          - {focus: deoxysspeedmega, format: singles, variant: active-flex}
+          - {focus: deoxysspeedmega, format: doubles, variant: control}
+          - {focus: deoxysspeedmega, format: doubles, variant: cautious}
+          - {focus: deoxysspeedmega, format: doubles, variant: active}
+          - {focus: deoxysspeedmega, format: doubles, variant: active-flex}
+    runs-on: ubuntu-latest
+    env:
+      DEOXYS_REVIEW_FOCUS: ${{ matrix.focus }}
+      DEOXYS_REVIEW_FORMAT: ${{ matrix.format }}
+      DEOXYS_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/deoxys-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deoxys-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: deoxys-review-*
+          merge-multiple: true
+          path: reports/deoxys-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"deoxysmega","format":"singles","variant":"control"},{"focus":"deoxysmega","format":"singles","variant":"cautious"},{"focus":"deoxysmega","format":"singles","variant":"active"},{"focus":"deoxysmega","format":"singles","variant":"active-flex"},{"focus":"deoxysmega","format":"doubles","variant":"control"},{"focus":"deoxysmega","format":"doubles","variant":"cautious"},{"focus":"deoxysmega","format":"doubles","variant":"active"},{"focus":"deoxysmega","format":"doubles","variant":"active-flex"},{"focus":"deoxysattackmega","format":"singles","variant":"control"},{"focus":"deoxysattackmega","format":"singles","variant":"cautious"},{"focus":"deoxysattackmega","format":"singles","variant":"active"},{"focus":"deoxysattackmega","format":"singles","variant":"active-flex"},{"focus":"deoxysattackmega","format":"doubles","variant":"control"},{"focus":"deoxysattackmega","format":"doubles","variant":"cautious"},{"focus":"deoxysattackmega","format":"doubles","variant":"active"},{"focus":"deoxysattackmega","format":"doubles","variant":"active-flex"},{"focus":"deoxysdefensemega","format":"singles","variant":"control"},{"focus":"deoxysdefensemega","format":"singles","variant":"cautious"},{"focus":"deoxysdefensemega","format":"singles","variant":"active"},{"focus":"deoxysdefensemega","format":"singles","variant":"active-flex"},{"focus":"deoxysdefensemega","format":"doubles","variant":"control"},{"focus":"deoxysdefensemega","format":"doubles","variant":"cautious"},{"focus":"deoxysdefensemega","format":"doubles","variant":"active"},{"focus":"deoxysdefensemega","format":"doubles","variant":"active-flex"},{"focus":"deoxysspeedmega","format":"singles","variant":"control"},{"focus":"deoxysspeedmega","format":"singles","variant":"cautious"},{"focus":"deoxysspeedmega","format":"singles","variant":"active"},{"focus":"deoxysspeedmega","format":"singles","variant":"active-flex"},{"focus":"deoxysspeedmega","format":"doubles","variant":"control"},{"focus":"deoxysspeedmega","format":"doubles","variant":"cautious"},{"focus":"deoxysspeedmega","format":"doubles","variant":"active"},{"focus":"deoxysspeedmega","format":"doubles","variant":"active-flex"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/deoxys-review/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/deoxys-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/deoxys-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Deoxys matched DNA Shift AI reports'
+            git push origin main
+          fi

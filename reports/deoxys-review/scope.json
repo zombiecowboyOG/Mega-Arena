@@ -1,0 +1,11 @@
+{
+  "variants": [
+    "control",
+    "cautious",
+    "active",
+    "active-flex"
+  ],
+  "games": 3200,
+  "source": "fd6f223c4af4c8651f4e5320b1f23dcc59297870",
+  "decision": "New logic opt-in only for benchmarks; live AI unchanged. Active-flex uses HP and special attack investment and shared moves; exact stats unchanged."
+}

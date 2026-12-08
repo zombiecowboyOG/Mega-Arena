@@ -143,6 +143,21 @@ export function scoreMove(dex,move,form,foe,context={}){
   if(!target||target===form.name)return -1000;
   const next=dex.species.get(target).baseStats,now=form.baseStats,incoming=context.incoming||0,damage=context.bestDamage||0;
   const futureIncoming=incoming*(now.def+now.spd)/(next.def+next.spd);
+  if(context.dnaTrial&&context.dnaTrial!=='control'&&context.dnaOptions?.[move.id]){
+   const x=context.dnaOptions[move.id],cur=context.dnaCurrent,aggressive=context.dnaTrial==='active';
+   // A shift uses the current Forme's action speed and consumes the turn.
+   // Value the next action only after surviving the transition; avoid immediate KOs and needless cycling.
+   if(cur&&context.lastDNAChange!==undefined&&context.activeTurns-context.lastDNAChange<2)return -180;
+   if(cur&&cur.bestKO&&cur.first&&incoming<hp*.80)return -180;
+   const survived=hp-(cur?.first?x.incoming:incoming);
+   const dangerPenalty=survived<=0?170:survived<hp*.20?55:0;
+   const defensiveGain=Math.max(0,incoming-x.incoming),offensiveGain=x.damage-(cur?.damage||0),speedGain=x.first&&!cur?.first;
+   if(move.id==='dnashiftdefense'&&defensiveGain>.16&&x.incoming<hp*.75&&(cur?.first||incoming<hp*.85))return 85+Math.min(100,defensiveGain*125)-dangerPenalty;
+   if(survived<=0)return -180;
+   const futureGain=offensiveGain*155+(speedGain?44:0)+(x.bestKO&&!cur?.bestKO?30:0)-Math.max(0,x.incoming-incoming)*100;
+   if(futureGain>(aggressive?22:42)&&hp>(aggressive?.30:.45)&&x.incoming<survived*(aggressive?.95:.72))return (aggressive?88:72)+futureGain*.65-dangerPenalty;
+   return -100;
+  }
   if(move.id==='dnashiftdefense'&&incoming>hp*.40&&futureIncoming<hp*.60&&incoming<hp*.95&&damage<foeHP*.85)return 105+Math.min(55,100*(incoming-futureIncoming));
   if(move.id==='dnashiftattack'&&incoming<hp*.18&&hp>.60&&Math.max(next.atk,next.spa)>Math.max(now.atk,now.spa)*1.15&&damage<foeHP*.75)return 95;
   if(move.id==='dnashiftspeed'&&context.speedDisadvantage&&incoming<hp*.25&&next.spe>now.spe*1.4&&damage<foeHP)return 85;
@@ -299,8 +314,8 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
 // Uses only the AI's own request and the publicly observable opposing active species,
 // HP percentage, status, typing, stat stages, and field conditions. No opponent movesets.
 export class ArenaAI extends RandomPlayerAI {
- constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true,supportAware=false}={}){
-  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;this.supportAware=supportAware;
+ constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true,supportAware=false,dnaTrial='control'}={}){
+  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;this.supportAware=supportAware;this.dnaTrial=dnaTrial;
  }
  observe(line){
   const [,kind,ident,value]=String(line).split('|');
@@ -331,9 +346,24 @@ export class ArenaAI extends RandomPlayerAI {
  contextFor(form,p,self,foes,battle,ownSide,foeSide,mega,party,doubles=false){
   const ctx={difficulty:this.difficulty,item:p.item,stats:mega?undefined:p.stats,substitute:!!self?.volatiles?.substitute,wish:!!battle?.[ownSide]?.sideConditions?.wish,canRest:(p.moves||[]).some(n=>['sleeptalk','snore'].includes(id(n)))||['chestoberry','lumberry'].includes(id(p.item||''))||['naturalcure','hydration','shedskin','earlybird'].includes(id(p.ability||'')),teamAbilities:party.filter(alivePokemon).map(x=>x.ability),ability:mega?form.abilities?.[0]:p.ability,status:self?.status||String(p.condition||'').split(' ')[1],charged:!!self?.volatiles?.charge,weather:mega&&id(form.abilities?.[0])==='snowwarning'?'snowscape':mega&&id(form.abilities?.[0])==='desolateland'?'desolateland':battle?.field?.weather,terrain:battle?.field?.terrain,trickRoom:!!battle?.field?.pseudoWeather?.trickroom,grounded:!form.types.includes('Flying')&&id(mega?form.abilities?.[0]:p.ability)!=='levitate',hp:hpFraction(p),boosts:self?.boosts||{},activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,hasBench:availableSwitches(party).length>0,foeRemaining:battle?.[foeSide]?.pokemonLeft||1,foeConditions:battle?.[foeSide]?.sideConditions||{},ownConditions:battle?.[ownSide]?.sideConditions||{},doubles};
   const me={baseStats:form.baseStats,speed:mega?undefined:p.stats?.spe,boosts:ctx.boosts,ability:ctx.ability,status:ctx.status,item:p.item,hp:ctx.hp,tailwind:!!ctx.ownConditions.tailwind};
-  ctx.supportAware=this.supportAware;ctx.focusEnergy=!!self?.volatiles?.focusenergy;ctx.counterAware=this.counterAware;ctx.dynamicAware=this.dynamicAware;ctx.destinyBondLast=!!self?.volatiles?.destinybond;ctx.self=me;ctx.speedDisadvantage=foes.some(f=>!movesFirst(me,f,ctx));ctx.revealedSpread=foes.some(f=>f.moves.some(spreadMove));ctx.incoming=foes.reduce((sum,f)=>sum+this.incoming(form,p,f,ctx),0)*(doubles ? .65 : 1);
+  ctx.supportAware=this.supportAware;ctx.dnaTrial=this.dnaTrial;ctx.focusEnergy=!!self?.volatiles?.focusenergy;ctx.counterAware=this.counterAware;ctx.dynamicAware=this.dynamicAware;ctx.destinyBondLast=!!self?.volatiles?.destinybond;ctx.self=me;ctx.speedDisadvantage=foes.some(f=>!movesFirst(me,f,ctx));ctx.revealedSpread=foes.some(f=>f.moves.some(spreadMove));ctx.incoming=foes.reduce((sum,f)=>sum+this.incoming(form,p,f,ctx),0)*(doubles ? .65 : 1);
   ctx.residualBenefit=foes.some(f=>['tox','brn','psn'].includes(f.status)||f.seeded)&&!['tox','brn','psn'].includes(ctx.status)&&ctx.incoming>.15;
   return ctx;
+ }
+ dnaContext(ctx,form,p,self,foes,slots){
+  if(this.dnaTrial==='control'||!form.id.startsWith('deoxys')||!form.id.endsWith('mega')||!slots.some(s=>s.id?.startsWith('dnashift')))return;
+  const moves=slots.filter(s=>!s.disabled&&!s.id?.startsWith('dnashift')).map(s=>this.arenaDex.moves.get(s.id||s.move)).filter(damageCategory);
+  const dex=this.arenaDex,targets={dnashiftnormal:'Deoxys-Mega',dnashiftattack:'Deoxys-Attack-Mega',dnashiftdefense:'Deoxys-Defense-Mega',dnashiftspeed:'Deoxys-Speed-Mega'};
+  const assess=(f,changed)=>{
+   const stats=changed&&ctx.stats?Object.fromEntries(Object.entries(ctx.stats).map(([k,v])=>[k,Math.max(1,v+2*((f.baseStats[k]||0)-(form.baseStats[k]||0)))])):ctx.stats;
+   const c={...ctx,stats},me={...ctx.self,baseStats:f.baseStats,speed:stats?.spe};
+   const damage=Math.max(0,...moves.flatMap(m=>foes.map(v=>estimatedFraction(offense(dex,m,f,v,c)))));
+   const bestKO=moves.some(m=>foes.some(v=>estimatedFraction(offense(dex,m,f,v,c))>=v.hp));
+   const first=foes.every(v=>movesFirst(me,v,c));
+   return {damage,bestKO,first,incoming:foes.reduce((sum,v)=>sum+this.incoming(f,p,v,c),0)*(ctx.doubles?.65:1)};
+  };
+  ctx.dnaCurrent=assess(form,false);ctx.dnaOptions=Object.fromEntries(Object.entries(targets).map(([k,n])=>[k,assess(dex.species.get(n),true)]));
+  const last=self?.lastMove?.id;if(last?.startsWith('dnashift'))ctx.lastDNAChange=ctx.activeTurns-1;
  }
  rateSwitch(p,foes,battle,ownSide,foeSide,party){
   const form=formFor(this.arenaDex,p);if(!form.exists)return -1e6;
@@ -386,6 +416,7 @@ export class ArenaAI extends RandomPlayerAI {
     return {eligible:redirectable>.12,residual,redirectable};
    };
    const threatTarget=publicFoes.reduce((best,f,index)=>f&&this.incoming(form,p,f,ctx)>best.value?{index:index+1,value:this.incoming(form,p,f,ctx)}:best,{index:0,value:0}).index;
+   this.dnaContext(ctx,form,p,self,visible,a.moves||[]);
    const candidates=[];
    for(const [j,slot] of (a.moves||[]).entries()){
     if(slot.disabled)continue;
@@ -450,6 +481,7 @@ export class ArenaAI extends RandomPlayerAI {
   const self=battle?.[ownSide]?.active?.[0],turn=battle?.turn||0;
   const context=this.contextFor(form,own,self,[foe],battle,ownSide,foeSide,!!mega,party);
   context.danger=danger(dex,form,foe);context.bestDamage=Math.max(0,...moves.filter(x=>damageCategory(x.move)).map(x=>estimatedFraction(offense(dex,x.move,form,foe,context))));
+  this.dnaContext(context,form,own,self,[foe],a.moves||[]);
   context.trickRoomAdvantage=trickRoomEdge([context.self],[foe],context);context.switchGain=Math.max(0,...candidates.map(sw=>switchRating(sw)-switchRating({p:own})));const ranked=moves.map(x=>{const base=scoreMove(dex,x.move,form,foe,context);if(context.supportAware&&supportTrialScore(x.move,form,foe,context)!==null)return {...x,score:base+this.rng()*4};if(context.counterAware&&['wobbuffet','wobbuffetmega'].includes(form.id)&&['counter','mirrorcoat','destinybond'].includes(x.move.id))return {...x,score:base+this.rng()*4};return {...x,score:strategicMoveScore(x.move,tacticalScore(x.move,base,context.self,foe,context),context.self,foe,context)+(level==='normal'?this.rng()*18:this.rng()*4)}}).sort((a,b)=>b.score-a.score);
   if(level!=='easy'&&!mega&&!a.trapped&&candidates.length&&turn-this.lastSwitchTurn>(level==='hard'?1:2)&&foe.types.length){
    const next=chooseSwitch(),currentRating=switchRating({p:own});
