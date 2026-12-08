@@ -138,6 +138,17 @@ export function supportTrialScore(move,form,foe,ctx={}){
 }
 export function scoreMove(dex,move,form,foe,context={}){
  const hp=context.hp??1,foeHP=foe.hp??1,hard=context.difficulty==='hard';
+ if(move.id.startsWith('dnashift')){
+  const target=({dnashiftnormal:'Deoxys-Mega',dnashiftattack:'Deoxys-Attack-Mega',dnashiftdefense:'Deoxys-Defense-Mega',dnashiftspeed:'Deoxys-Speed-Mega'})[move.id];
+  if(!target||target===form.name)return -1000;
+  const next=dex.species.get(target).baseStats,now=form.baseStats,incoming=context.incoming||0,damage=context.bestDamage||0;
+  const futureIncoming=incoming*(now.def+now.spd)/(next.def+next.spd);
+  if(move.id==='dnashiftdefense'&&incoming>hp*.40&&futureIncoming<hp*.60&&incoming<hp*.95&&damage<foeHP*.85)return 105+Math.min(55,100*(incoming-futureIncoming));
+  if(move.id==='dnashiftattack'&&incoming<hp*.18&&hp>.60&&Math.max(next.atk,next.spa)>Math.max(now.atk,now.spa)*1.15&&damage<foeHP*.75)return 95;
+  if(move.id==='dnashiftspeed'&&context.speedDisadvantage&&incoming<hp*.25&&next.spe>now.spe*1.4&&damage<foeHP)return 85;
+  if(move.id==='dnashiftnormal'&&incoming<hp*.28&&hp>.55&&Math.max(next.atk,next.spa)>Math.max(now.atk,now.spa)*1.25)return 90;
+  return -60;
+ }
  if(context.supportAware){const score=supportTrialScore(move,form,foe,context);if(score!==null)return score;}
  if(context.counterAware&&['wobbuffet','wobbuffetmega'].includes(form.id)){const score=counterattackScore(dex,move,form,foe,context);if(score!==null)return score;}
  if(damageCategory(move)){

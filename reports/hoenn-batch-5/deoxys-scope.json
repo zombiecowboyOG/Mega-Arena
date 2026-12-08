@@ -1,0 +1,12 @@
+{
+  "source": "Master Megas - Arena Sync 2026-12-07.pdf",
+  "forms": [
+    "deoxysmega",
+    "deoxysattackmega",
+    "deoxysdefensemega",
+    "deoxysspeedmega"
+  ],
+  "ability": "DNA Shift",
+  "implementation": "Runtime self-target actions appended after Mega Evolution; do not occupy four learned move slots. Forme changes are normal-priority actions, preserve state and persist across switches. Native action prevention such as full paralysis still applies.",
+  "verification": "Integration tests and matched standard League V2 per starting Forme."
+}
