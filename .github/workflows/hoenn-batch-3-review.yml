@@ -1,0 +1,119 @@
+name: Hoenn batch 3 matched independent balance review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hoenn-batch-3-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: wailord, format: doubles, variant: control}
+          - {focus: wailord, format: doubles, variant: base-specs}
+          - {focus: wailord, format: doubles, variant: bubble-physical}
+          - {focus: wailord, format: doubles, variant: adaptability}
+          - {focus: wailord, format: singles, variant: control}
+          - {focus: wailord, format: singles, variant: adaptability}
+          - {focus: zangoose, format: singles, variant: control}
+          - {focus: zangoose, format: singles, variant: base-toxic}
+          - {focus: zangoose, format: singles, variant: balanced}
+          - {focus: zangoose, format: singles, variant: bulk}
+          - {focus: zangoose, format: doubles, variant: control}
+          - {focus: zangoose, format: doubles, variant: base-toxic}
+          - {focus: zangoose, format: doubles, variant: balanced}
+          - {focus: zangoose, format: doubles, variant: bulk}
+          - {focus: cacturne, format: singles, variant: control}
+          - {focus: cacturne, format: singles, variant: mixed-bulk}
+          - {focus: cacturne, format: singles, variant: physical-bulk}
+          - {focus: cacturne, format: singles, variant: max-physical}
+          - {focus: cacturne, format: doubles, variant: control}
+          - {focus: cacturne, format: doubles, variant: mixed-bulk}
+          - {focus: cacturne, format: doubles, variant: physical-bulk}
+          - {focus: cacturne, format: doubles, variant: max-physical}
+          - {focus: seviper, format: singles, variant: control}
+          - {focus: seviper, format: singles, variant: fast-mixed}
+          - {focus: seviper, format: singles, variant: physical-bulk}
+          - {focus: seviper, format: singles, variant: special-bulk}
+          - {focus: seviper, format: singles, variant: fast-physical}
+          - {focus: seviper, format: singles, variant: fast-special}
+          - {focus: seviper, format: singles, variant: fast-special-toxic-chain}
+          - {focus: seviper, format: singles, variant: fast-physical-toxic-chain}
+          - {focus: seviper, format: singles, variant: fast-special-venom}
+          - {focus: seviper, format: singles, variant: fast-physical-venom}
+          - {focus: seviper, format: doubles, variant: control}
+          - {focus: seviper, format: doubles, variant: fast-mixed}
+          - {focus: seviper, format: doubles, variant: physical-bulk}
+          - {focus: seviper, format: doubles, variant: special-bulk}
+          - {focus: seviper, format: doubles, variant: fast-physical}
+          - {focus: seviper, format: doubles, variant: fast-special}
+          - {focus: seviper, format: doubles, variant: fast-special-toxic-chain}
+          - {focus: seviper, format: doubles, variant: fast-physical-toxic-chain}
+          - {focus: seviper, format: doubles, variant: fast-special-venom}
+          - {focus: seviper, format: doubles, variant: fast-physical-venom}
+          - {focus: lunatone, format: singles, variant: control}
+          - {focus: lunatone, format: singles, variant: physical-bulk}
+          - {focus: lunatone, format: singles, variant: slow-bulk}
+          - {focus: lunatone, format: singles, variant: coverage}
+          - {focus: lunatone, format: singles, variant: physical-bulk-coverage}
+          - {focus: lunatone, format: doubles, variant: control}
+          - {focus: lunatone, format: doubles, variant: physical-bulk}
+          - {focus: lunatone, format: doubles, variant: slow-bulk}
+          - {focus: lunatone, format: doubles, variant: coverage}
+          - {focus: lunatone, format: doubles, variant: physical-bulk-coverage}
+    runs-on: ubuntu-latest
+    env:
+      HOENN3_REVIEW_FOCUS: ${{ matrix.focus }}
+      HOENN3_REVIEW_FORMAT: ${{ matrix.format }}
+      HOENN3_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/hoenn-batch-3-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoenn3-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hoenn3-review-*
+          merge-multiple: true
+          path: reports/hoenn-batch-3-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[["wailord","doubles","control"],["wailord","doubles","base-specs"],["wailord","doubles","bubble-physical"],["wailord","doubles","adaptability"],["wailord","singles","control"],["wailord","singles","adaptability"],["zangoose","singles","control"],["zangoose","singles","base-toxic"],["zangoose","singles","balanced"],["zangoose","singles","bulk"],["zangoose","doubles","control"],["zangoose","doubles","base-toxic"],["zangoose","doubles","balanced"],["zangoose","doubles","bulk"],["cacturne","singles","control"],["cacturne","singles","mixed-bulk"],["cacturne","singles","physical-bulk"],["cacturne","singles","max-physical"],["cacturne","doubles","control"],["cacturne","doubles","mixed-bulk"],["cacturne","doubles","physical-bulk"],["cacturne","doubles","max-physical"],["seviper","singles","control"],["seviper","singles","fast-mixed"],["seviper","singles","physical-bulk"],["seviper","singles","special-bulk"],["seviper","singles","fast-physical"],["seviper","singles","fast-special"],["seviper","singles","fast-special-toxic-chain"],["seviper","singles","fast-physical-toxic-chain"],["seviper","singles","fast-special-venom"],["seviper","singles","fast-physical-venom"],["seviper","doubles","control"],["seviper","doubles","fast-mixed"],["seviper","doubles","physical-bulk"],["seviper","doubles","special-bulk"],["seviper","doubles","fast-physical"],["seviper","doubles","fast-special"],["seviper","doubles","fast-special-toxic-chain"],["seviper","doubles","fast-physical-toxic-chain"],["seviper","doubles","fast-special-venom"],["seviper","doubles","fast-physical-venom"],["lunatone","singles","control"],["lunatone","singles","physical-bulk"],["lunatone","singles","slow-bulk"],["lunatone","singles","coverage"],["lunatone","singles","physical-bulk-coverage"],["lunatone","doubles","control"],["lunatone","doubles","physical-bulk"],["lunatone","doubles","slow-bulk"],["lunatone","doubles","coverage"],["lunatone","doubles","physical-bulk-coverage"]],summary=[],missing=[];
+          for(const [name,format,variant] of variants){
+           const file='reports/hoenn-batch-3-review/'+name+'-'+format+'-'+variant+'.json';
+           if(!existsSync(file)){missing.push({name,format,variant});continue;}
+           const r=JSON.parse(readFileSync(file,'utf8'));
+           const {rows,focusTeamSets,opponentTeamSets,...rest}=r;
+           summary.push(rest);
+          }
+          writeFileSync('reports/hoenn-batch-3-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/hoenn-batch-3-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Hoenn batch 3 matched reviews'
+            git push origin main
+          fi

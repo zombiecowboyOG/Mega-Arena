@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "7c148bd1a87d82e9c0ee3da06c871f50adcd6225",
+  "approved": {
+    "swalot": [
+      "singles",
+      "doubles"
+    ],
+    "wailord": [
+      "singles"
+    ],
+    "torkoal": [
+      "singles",
+      "doubles"
+    ],
+    "grumpig": [
+      "singles",
+      "doubles"
+    ],
+    "spinda": [
+      "singles",
+      "doubles"
+    ],
+    "flygon": [
+      "singles",
+      "doubles"
+    ],
+    "cacturne": [
+      "singles"
+    ],
+    "zangoose": [
+      "doubles"
+    ],
+    "lunatone": [
+      "singles"
+    ]
+  },
+  "pending": [
+    "wailord doubles",
+    "cacturne doubles",
+    "zangoose singles",
+    "seviper singles",
+    "seviper doubles",
+    "lunatone doubles"
+  ],
+  "policy": "Independent builds; no dedicated partners in these trials."
+}
