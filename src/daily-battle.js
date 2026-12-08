@@ -13,9 +13,10 @@ export function createDailyBattle(dex,team,{difficulty='normal',named=false}={})
  const common=members.length>=3?members[0].types.filter(t=>members.every(s=>s.types.includes(t))):[];
  const gen=members.length>=3?formGeneration(dex,members[0].name):0;
  const metrics={types:new Set(),generations:new Set(),monotype:new Set(common),teamGenerations:gen&&members.every(s=>formGeneration(dex,s.name)===gen)?[gen]:[],mega:false,recovery:false,weather:new Set(),statuses:0,noFaint:true,hard:difficulty==='hard',underdog:false,superKOs:0,switches:0,doubleKO:false,named:!!named};
- let weather='',action=null,voluntary=new Map();
+ let weather='',action=null,voluntary=new Map();const used=new Set();
  function enter(species){
   const s=dex.species.get(species);if(!s.exists)return;
+  used.add(s.id);
   for(const t of s.types)metrics.types.add(t);
   const g=formGeneration(dex,s.name);if(g)metrics.generations.add(g);
   if(Object.values(s.baseStats||{}).reduce((a,b)=>a+b,0)<450)metrics.underdog=true;
@@ -57,6 +58,6 @@ export function createDailyBattle(dex,team,{difficulty='normal',named=false}={})
    if(actor==='2'&&action?.lethal.has(key)){action.lethal.delete(key);action.kos++;if(action.effective.has(key))metrics.superKOs++;if(action.kos>=2)metrics.doubleKO=true;}
   }
  }
- function summary(){return {...metrics,types:[...metrics.types],generations:[...metrics.generations],monotype:[...metrics.monotype],weather:[...metrics.weather],hardNoFaint:metrics.hard&&metrics.noFaint};}
+ function summary(){return {...metrics,types:[...metrics.types],generations:[...metrics.generations],monotype:[...metrics.monotype],weather:[...metrics.weather],hardNoFaint:metrics.hard&&metrics.noFaint,teamUse:used.size>=2};}
  return {event,enter,choice,summary};
 }
