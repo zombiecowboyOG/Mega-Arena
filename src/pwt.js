@@ -9,7 +9,7 @@ import {pwtNewTrainers} from './pwt-trainers.js';
 import {validLegendary} from './legendary-battles.js';
 import {validMulti,multiRewards} from './multi-battle.js';
 import {validRoyal,royalRewards} from './battle-royal.js';
-import {infinitePool,infiniteDefeated} from './infinite-royale.js';
+import {infinitePool,infiniteDefeated,sharedInfiniteKey} from './infinite-royale.js';
 export {pwtNewTrainers};
 export const PWT_KEY='mega.pwt.v1';
 export const pwtFormats=['singles','doubles'];
@@ -19,7 +19,7 @@ const royale=[...royaleTrainers,royaleRival];
 const all=[...trainers,...frontier,...royale,...pwtNewTrainers];
 const byKey=new Map(all.map(t=>[t.key,t]));
 const owner=t=>t.name.startsWith('Trace (')?'Trace':t.name==='Tate & Liza'?'Tate':['Urbain','Taunie'].includes(t.name)?'Royale rival':t.name;
-const lookup=k=>byKey.get(k)||infinitePool().find(t=>t.key===k);
+const lookup=k=>byKey.get(k)||infinitePool().find(t=>t.key===sharedInfiniteKey(k))||(k==='infinite-meowsticfmega'?byKey.get('kalos-olympia'):undefined);
 export function pwtPool(division){return division==='masters'?[...all,...infinitePool()]:[];}
 // PWT-exclusive trainers start available. Named bosses join from durable
 // victories in either format; only the bracket draw is random.
@@ -45,7 +45,7 @@ export function validPwt(p){
  if(p.multi!==undefined&&!validMulti(p.multi)||p.battleRoyal!==undefined&&!validRoyal(p.battleRoyal)||p.legendary!==undefined&&!validLegendary(p.legendary))return false;
  if(p.run===null)return true;
  const r=p.run;
- return !!r&&typeof r.id==='string'&&r.id.length>0&&validDivision(r.division)&&validFormat(r.format)&&validTeam(r.team,r.format)&&typeof r.mega==='string'&&!!r.mega&&Array.isArray(r.entrants)&&r.entrants.length===7&&r.entrants.every(k=>!!lookup(k)&&pwtPool(r.division).some(t=>t.key===k))&&new Set(r.entrants.map(k=>owner(lookup(k)))).size===7&&count(r.seed)&&r.seed<=0xffffffff&&count(r.round)&&r.round<=3&&['ready','battle','failed','complete'].includes(r.status)&&(r.status==='complete'?r.round===3:r.round<3);
+ return !!r&&typeof r.id==='string'&&r.id.length>0&&validDivision(r.division)&&validFormat(r.format)&&validTeam(r.team,r.format)&&typeof r.mega==='string'&&!!r.mega&&Array.isArray(r.entrants)&&r.entrants.length===7&&r.entrants.every(k=>!!lookup(k)&&pwtPool(r.division).some(t=>t.key===lookup(k).key))&&new Set(r.entrants.map(k=>owner(lookup(k)))).size===7&&count(r.seed)&&r.seed<=0xffffffff&&count(r.round)&&r.round<=3&&['ready','battle','failed','complete'].includes(r.status)&&(r.status==='complete'?r.round===3:r.round<3);
 }
 export function loadPwt(raw){try{const p=JSON.parse(raw);if(validPwt(p)){if(p.run?.status==='battle')p.run={...p.run,status:'failed'};return p;}}catch{}return freshPwt();}
 // The endgame collection loop requires both formats of every major mode.
