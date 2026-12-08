@@ -21,7 +21,7 @@ import {loadStats,identifyMega,recordBattle,selectStats,aggregateStats,groupStat
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
 import {marowakRoomTeam} from './marowak-room.js';
 import {leagueTypes,leagueGenerations,leagueCatalog,leagueAvailability,leagueLabel,specializedBest} from './specialized-leagues.js';
-import {regions,getRegion,regionalMegaReadiness,requireRegionalMegas,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,challengeSurvivors,minimumSurvivors,mergeCrestRecords,recordFaint,hallRecords,hallSummary,trainerVictoryKeys,practiceTrainerUnlocked,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
+import {regions,getRegion,regionalMegaReadiness,requireRegionalMegas,ownedChallengeCatalog,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,routeFor,formatFor,crestName,crestGames,ballNames,ballTier,potentialBall,challengeSurvivors,minimumSurvivors,mergeCrestRecords,recordFaint,hallRecords,hallSummary,trainerVictoryKeys,practiceTrainerUnlocked,loadProgress,beginRun,pickPokemon,lockTeam,nextTrainer,enterBattle,finishBattle,abandonRun,badgesFor} from './nuzlocke.js';
 import {alivePokemon,activePosition,availableSwitches,megaSuffix,requestedTargets,moveChoice,leadChoice} from './doubles.js';
 import {loneDoublesTeam,initLoneDoubles} from './lone-doubles.js';
 import {createArenaJudge} from './arena-judging.js';
@@ -82,7 +82,7 @@ function pickerCatalog(){return playerBuilds($('build-format').value);}
 function writePersonalPresets(next){try{localStorage.setItem(PERSONAL_PRESETS_KEY,JSON.stringify(next));}catch{throw Error('Browser storage is unavailable; the personal default was not saved.');}personalPresets=next;}
 function storeDefault(format,set,expectedId=null){writePersonalPresets(savePersonalPreset(Dex,dex,originalBuilds(format),personalPresets,format,set,expectedId));}
 function defaultEditorOptions(format){const builds=originalBuilds(format);return {defaultLabel:teamFormatLabel(format),onClearDefault:set=>{const p=personalPresetForSet(dex,builds,set);if(!p)throw Error('No supported default for this form.');if(!personalPresets[format]?.[p.id])return false;writePersonalPresets(clearPersonalPreset(personalPresets,format,p.id));updatePreview();return true;},hasDefault:set=>{const p=personalPresetForSet(dex,builds,set);return !!(p&&personalPresets[format]?.[p.id]);}};}
-function challengeBuilds(run=challengeProgress.run){return leagueCatalog(dex,originalBuilds(formatFor(run)),run?.league)}
+function challengeBuilds(run=challengeProgress.run){return leagueCatalog(dex,ownedChallengeCatalog(originalBuilds(formatFor(run)),pokemonCollection),run?.league)}
 function adaptDoubleTeam(team){const presets=doubleBuilds();return team.map(set=>{const source=catalog.find(p=>id(p.set.species)===id(set.species)&&id(p.set.item)===id(set.item)&&(!p.mega||p.set.moves.every(m=>set.moves.some(n=>id(n)===id(m)))));return source?presets.find(p=>p.id===source.id)?.set||set:set})}
 const button=(label,fn,disabled=false)=>{const b=document.createElement('button');b.textContent=label;b.disabled=disabled;b.onclick=fn;return b};
 function log(s){if(!s)return;const d=document.createElement('div');d.textContent=s;if(/^Turn \d+$/.test(s))d.className='log-turn';else if(/Mega Evolved|Electromorphosis|ability,/.test(s))d.className='log-effect';$('log').append(d);$('log').scrollTop=$('log').scrollHeight;}
@@ -754,8 +754,8 @@ function renderChallenge(){
  const r=challengeProgress.run,region=getRegion(r?.region),routeKeys=routeFor(r),format=formatFor(r),builds=r?challengeBuilds(r):catalog,mode=format==='doubles'?'Doubles':'Singles',live=r&&['draft','ready','battle'].includes(r.status),draft=r?.status==='draft';
  if(r&&live){$('challenge-league').value=r.league?.kind||'standard';syncChallengeLeague?.();if(r.league)$('challenge-league-value').value=r.league.value;$('challenge-region').value=r.region;$('challenge-difficulty').value=r.difficulty;$('challenge-format').value=format;$('challenge-permanent-fainting').checked=r.permanentFainting===true;}
  const readiness=renderRegionReadiness($('challenge-region').value),paused=!!live&&!readiness.unlocked;
- const league=live?r.league:readLeague('challenge'),availability=leagueAvailability(dex,originalBuilds($('challenge-format').value),league);$('challenge-league').disabled=!!live||!!session;$('challenge-league-value').disabled=!!live||!!session;$('challenge-league-status').textContent=league?leagueLabel(league)+' · '+availability.families+' eligible families · '+availability.megaFamilies+' compatible Mega families'+(availability.available?'':' · Locked until enough Pokémon and Megas are released'):'';
- $('challenge-start').disabled=!!live||!!session||!readiness.unlocked||!!league&&!availability.available;$('challenge-region').disabled=!!live||!!session;$('challenge-difficulty').disabled=!!live||!!session;$('challenge-format').disabled=!!live||!!session;$('challenge-permanent-fainting').disabled=!!live||!!session;
+ const league=live?r.league:readLeague('challenge'),availability=leagueAvailability(dex,ownedChallengeCatalog(originalBuilds($('challenge-format').value),pokemonCollection),league);$('challenge-league').disabled=!!live||!!session;$('challenge-league-value').disabled=!!live||!!session;$('challenge-league-status').textContent=leagueLabel(league)+' · '+availability.families+' unlocked eligible families · '+availability.megaFamilies+' unlocked compatible Mega families'+(availability.available?'':' · Unlock at least six eligible families and one compatible Mega.');
+ $('challenge-start').disabled=!!live||!!session||!readiness.unlocked||!availability.available;$('challenge-region').disabled=!!live||!!session;$('challenge-difficulty').disabled=!!live||!!session;$('challenge-format').disabled=!!live||!!session;$('challenge-permanent-fainting').disabled=!!live||!!session;
  $('challenge-abandon').hidden=!live;$('challenge-abandon').disabled=!!session;
  $('challenge-resume-draft').hidden=!draft||paused;$('challenge-resume-draft').disabled=!!session;
  $('challenge-draft').hidden=!draft||paused;$('challenge-run').hidden=!r?.team;
@@ -788,7 +788,7 @@ function renderChallenge(){
   }else for(const key of r.choices){
    const p=builds.find(x=>x.id===key);if(!p)continue;
    choices.append(renderDraftCard(playerPreset(Dex,dex,builds,personalPresets,format,p),()=>{
-    try{const next=[...picks,p];saveChallenge(pickPokemon(challengeProgress,key,challengeDraftOptions(dex,builds,next,challengeProgress).map(x=>x.id)))}catch(e){$('challenge-status').textContent=e.message}
+    try{const next=[...picks,p];saveChallenge(pickPokemon(challengeProgress,key,challengeDraftOptions(dex,builds,next,challengeProgress).map(x=>x.id),builds,pokemonCollection))}catch(e){$('challenge-status').textContent=e.message}
    }));
 
   }
@@ -1074,7 +1074,7 @@ function renderCollection(){
   for(const p of options.drafted){const o=element('option',displaySpecies(p.label)+(r.exclusive?' — signature reward':r.key.startsWith('achievement:')?' — achievement Pokémon':' — team member'));o.value=p.id;choice.append(o);}
   if([...choice.options].some(o=>o.value===previous))choice.value=previous;
   $('collection-claim').disabled=!r[kind]||!options.random.length;
-  $('collection-reward-note').textContent=r[kind]&&!options.random.length?(kind==='megas'?'No eligible Mega: unlock its base Pokémon first. Unspent credits are retained.':'All regular forms are unlocked.'):r[kind]?options.drafted.length?'Choose an eligible Pokémon from this reward, or a random locked form.':'No eligible specific form for this reward; random unlock available.':'No rewards of this type remain for this source.';
+  $('collection-reward-note').textContent=r[kind]&&!options.random.length?(kind==='megas'?'No eligible Mega: unlock its base Pokémon first. Unspent credits are retained.':'All regular forms are unlocked.'):r[kind]?r.exclusive?'Claim an eligible signature boss reward.':kind==='megas'?'Unlock a random locked Mega or Primal whose regular Pokémon you already own.':'Unlock a random locked Pokémon.':'No rewards of this type remain for this source.';
  }
  const filter=$('collection-filter').value,form=$('collection-form').value,query=id($('collection-search').value),list=$('collection-list');
  const shown=catalog.filter(p=>(form==='all'||(form==='mega')===p.mega)&&(filter==='all'||(filter==='owned')===ownedBuild(pokemonCollection,p))&&(!query||id(displaySpecies(p.label)).includes(query)));
@@ -1106,7 +1106,7 @@ function initCollection(){
   pokemonCollection=result.collection;
   $('collection-status').textContent=displaySpecies(result.selected.label)+' unlocked!';
   if(choice==='random')revealRandomUnlock(result.selected,baseWasLocked);
-  updatePicker();renderTeamSlots();refreshBattleSources();renderCollection();renderAchievements();renderDaily();
+  updatePicker();renderTeamSlots();refreshBattleSources();renderCollection();renderAchievements();renderDaily();renderChallenge();
  }catch(e){$('collection-status').textContent=e.message;}};
  $('collection-from-hall').onclick=()=>{openTab('teams');$('collection-panel').open=true;renderCollection();$('collection-panel').scrollIntoView({block:'start'});};
  renderCollection();
@@ -1520,10 +1520,20 @@ let syncChallengeLeague;
 function initChallenge(){
  syncChallengeLeague=setupLeague('challenge',renderChallenge);
  const legacy=challengeProgress.run;if(legacy?.status==='draft'){
-  const available=challengeBuilds(legacy);const oldPicks=legacy.picks.map(x=>available.find(p=>p.id===x)||available.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));
-  if(oldPicks.some(p=>!p)||new Set(oldPicks.map(p=>p.family)).size!==oldPicks.length){challengeProgress=abandonRun(challengeProgress);challengeProgress.run.reason='Draft contained a removed cosmetic form. Start a new draft; earned crests are retained.';}
-  else{const picks=oldPicks.map(p=>p.id);const existing=legacy.choices.map(x=>available.find(p=>p.id===x)||available.find(p=>p.id===canonicalForm(Dex,Dex.species.get(x))?.id&&!p.mega));const ok=(existing.length===(oldPicks.length===6?0:3)||legacy.league&&oldPicks.length<6&&existing.length>=1&&existing.length<=3)&&existing.every(Boolean)&&new Set([...oldPicks,...existing].map(p=>p.family)).size===oldPicks.length+existing.length;
-   challengeProgress={...challengeProgress,run:{...legacy,picks,choices:ok?existing.map(p=>p.id):challengeDraftOptions(dex,challengeBuilds(legacy),oldPicks,challengeProgress,legacy).map(p=>p.id)}};}
+  const available=challengeBuilds(legacy),availability=leagueAvailability(dex,ownedChallengeCatalog(originalBuilds(formatFor(legacy)),pokemonCollection),legacy.league);
+  if(!availability.available){challengeProgress=abandonRun(challengeProgress);challengeProgress.run.reason='This unfinished draft needs six unlocked eligible families and a compatible Mega. Your earned crests and victories are retained.';}
+  else{
+   const find=k=>available.find(p=>p.id===k&&!p.mega)||available.find(p=>p.id===canonicalForm(Dex,Dex.species.get(k))?.id&&!p.mega);
+   const oldPicks=legacy.picks.map(find),family=p=>p.family||id(p.base),used=new Set(oldPicks.filter(Boolean).map(family));
+   const incompatible=oldPicks.some(p=>!p)||used.size!==oldPicks.length||(!draftMegas(available,oldPicks.filter(Boolean)).length&&(oldPicks.length===6||!available.some(p=>!p.mega&&!used.has(family(p))&&draftMegas(available,[p]).length)));
+   if(incompatible){const {draftLoadout,...run}=legacy;challengeProgress={...challengeProgress,run:{...run,picks:[],choices:challengeDraftOptions(dex,available,[],challengeProgress,legacy).map(p=>p.id)}};}
+   else{
+    const picks=oldPicks.map(p=>p.id),existing=legacy.choices.map(find),ok=(oldPicks.length===6?existing.length===0:existing.length>=1&&existing.length<=3)&&existing.every(Boolean)&&new Set([...oldPicks,...existing].map(family)).size===oldPicks.length+existing.length;
+    const run={...legacy,picks,choices:ok?existing.map(p=>p.id):challengeDraftOptions(dex,available,oldPicks,challengeProgress,legacy).map(p=>p.id)};
+    if(run.draftLoadout){try{validateDraftLoadout(Dex,dex,available,run,run.draftLoadout);requireOwned(run.draftLoadout.team,formatFor(run));}catch{delete run.draftLoadout;}}
+    challengeProgress={...challengeProgress,run};
+   }
+  }
  }
  // Preserve previously earned cosmetic Mega Magearna crests on the retained form.
  const records=challengeProgress.badges.magearnaoriginalmega;if(records){const current=challengeProgress.badges.magearnamega||{};for(const [region,record] of Object.entries(records))current[region]=mergeCrestRecords(current[region],record);challengeProgress.badges.magearnamega=current;delete challengeProgress.badges.magearnaoriginalmega;}
@@ -1535,9 +1545,10 @@ function initChallenge(){
   try{
    const format=$('challenge-format').value,builds=format==='doubles'?doubleBuilds():catalog;
    const region=$('challenge-region').value,difficulty=$('challenge-difficulty').value,permanentFainting=$('challenge-permanent-fainting').checked;
-   const league=readLeague('challenge'),filtered=leagueCatalog(dex,builds,league);
+   const league=readLeague('challenge'),owned=ownedChallengeCatalog(builds,pokemonCollection),filtered=leagueCatalog(dex,owned,league);
+   if(!leagueAvailability(dex,owned,league).available)throw Error('Unlock at least six eligible Pokémon families and one compatible Mega first.');
    const choices=challengeDraftOptions(dex,filtered,[],challengeProgress,{region,difficulty,format,permanentFainting,league}).map(x=>x.id);
-   saveChallenge(beginRun(challengeProgress,region,difficulty,choices,Math.random,format,catalog,permanentFainting,league,dex));
+   saveChallenge(beginRun(challengeProgress,region,difficulty,choices,Math.random,format,catalog,permanentFainting,league,dex,pokemonCollection));
    revealChallengeDraft();
   }catch(e){$('challenge-status').textContent='Unable to start draft: '+e.message;console.error('Start regional draft:',e);}
  };
@@ -1555,8 +1566,9 @@ function initChallenge(){
   const r=challengeProgress.run;if(session)throw Error('Finish the current battle first.');
   requireRegionalMegas(r?.region,catalog);
   const mega=validateDraftLoadout(Dex,dex,challengeBuilds(r),r,r.draftLoadout);
+  requireOwned(r.draftLoadout.team,formatFor(r));
   if(!confirm('Lock these six Pokémon and their current sets for the entire league?'))return;
-  saveChallenge(lockTeam(challengeProgress,r.draftLoadout.team,mega.preset.id,dex,catalog));
+  saveChallenge(lockTeam(challengeProgress,r.draftLoadout.team,mega.preset.id,dex,catalog,pokemonCollection));
  }catch(e){$('challenge-status').textContent=e.message}};
  $('challenge-next').onclick=()=>{const r=challengeProgress.run;if(session||r?.status!=='ready')return;try{requireRegionalMegas(r.region,catalog);pendingRoyale=null;pendingFrontier=null;pendingChallenge={id:r.id,stage:r.stage};$('match-settings').hidden=true;$('start').textContent='Start battle';$('start').disabled=false;$('stop').disabled=true;setStatus('Ready to challenge '+(getTrainer(nextTrainer(r))?.name||'next trainer'));arenaMessage('Ready for battle');clearActions('Choose Start battle');document.querySelector('[data-tab="battle"]').click();}catch(e){$('challenge-status').textContent=e.message;}};
  $('challenge-return').onclick=()=>document.querySelector('[data-tab="nuzlocke"]').click();
