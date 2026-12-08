@@ -964,7 +964,7 @@ function renderReplayFrame(){
  $('replay-prev').disabled=replayIndex===0;$('replay-next').disabled=replayIndex>=replayFrames.length-1;
  const board=$('replay-board');board.replaceChildren();
  for(const key of ['p2','p2b','p1','p1b']){
-  if(key.endsWith('b')&&viewingReplay.format!=='doubles')continue;
+  if(key.endsWith('b')&&!['doubles','multi'].includes(viewingReplay.format))continue;
   const card=element('div');card.className='replay-slot';const slot=frame.slots[key];
   card.append(element('small',(key.startsWith('p1')?'Side 1':'Side 2')+(['doubles','multi'].includes(viewingReplay.format)?(key.endsWith('b')?' · B':' · A'):'')));
   if(slot){const [species,hp,status,shiny]=slot;if(dex.species.get(species).exists)card.append(pokemonImage(species,'replay-sprite',shiny));card.append(element('strong',(shiny?'★ ':'')+displaySpecies(species)));const bar=element('div');bar.className='hp'+(hp<25?' low':'');const fill=element('i');fill.style.width=hp+'%';bar.append(fill);card.append(bar,element('small',hp+'%'+(status?' · '+status.toUpperCase():'')));}else card.append(element('span','Empty'));
