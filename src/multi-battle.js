@@ -71,7 +71,7 @@ export function multiChoices(battle,side,request,{mega=false}={}){
 export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.random,observer=null){
  const ai=observer||new ArenaAI({},dex,{battle},{difficulty,rng});
  const party=r.side?.pokemon||[],own=battle?.sides?.find(s=>s.id===side),self=own?.active?.[0];
- const opponents=(battle?.sides||[]).filter(s=>s&&s!==own&&(battle.gameType==='freeforall'||!self||!s.active.some(p=>p&&self.isAlly(p))));
+ const opponents=(battle?.sides||[]).filter(s=>s&&s!==own&&(battle.gameType==='freeforall'||Number(s.id.slice(1))%2!==Number(side.slice(1))%2));
  const preview=opponents.flatMap(s=>ai.previewSpecies.get(s.id)||[]);
  if(r.teamPreview){const picks=chooseLeads(dex,party,preview,{difficulty,rng});return picks.length?leadChoice(picks,party.length):'default';}
  const targets=multiTargets(battle,side,'adjacentFoe')||[],ally=(multiTargets(battle,side,'adjacentAlly')||[])[0];
