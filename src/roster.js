@@ -3,6 +3,7 @@
 // Mega Stone names are provisional. Custom species stats, abilities and moves are source-derived.
 import {makeCustomAbilities, makeCustomMoves} from './abilities.js';
 import {arenaRestrictedMove} from './arena-judging.js';
+import {summonLunarField,lunarResidual} from './legendary-mechanics.js';
 const entries=[
  [
   "Butterfree",
@@ -611,6 +612,7 @@ export function allowedMega(Dex,s){return customMegas.some(m=>id(m.name)===s.id)
 export function makeMod(Dex){
  const Pokedex={},Items={},Learnsets={};
  const Abilities=makeCustomAbilities(Dex),Moves=makeCustomMoves(Dex);
+ Abilities.lunarsurge={name:'Lunar Surge',num:-3001,rating:4,shortDesc:'Summons Lunar Field for five turns on entry or Mega Evolution.',onStart(pokemon){summonLunarField(this,pokemon);}};
  for(const [key,ability] of Object.entries(officialAbilityUpdates)){
   if(!Dex.species.get(key).exists)throw Error('Missing official Mega: '+key);
   Pokedex[key]={inherit:true,abilities:{0:ability}};
@@ -631,7 +633,27 @@ export function makeMod(Dex){
   if(m.addedMoves.length){const raw=Dex.data?.Learnsets?.[id(m.base)];if(raw?.learnset)Learnsets[id(m.base)]={...raw,learnset:{...raw.learnset,...Object.fromEntries(m.addedMoves.map(move=>[id(move),['9M']]))}};}
  }
  for(const name of ['machop','machoke','machamp']){const raw=Dex.data?.Learnsets?.[name];if(raw?.learnset){const learnset={...raw.learnset};delete learnset.poweruppunch;Learnsets[name]={...raw,learnset};}}
- const shinyEntry={onBegin(){this.megaArenaLoneSetup?.(this);this.megaArenaPikeSetup?.(this);this.megaArenaArcadeSetup?.(this);this.megaArenaPyramidSetup?.(this);this.megaArenaCastleSetup?.(this);this.megaArenaChallengeSetup?.(this);this.megaArenaJudgingSetup?.(this);},onBeforeTurn(){this.megaArenaJudge?.beforeTurn();this.megaArenaBossTurn?.();},onBeforeMovePriority:100,onBeforeMove(pokemon,target,move){this.megaArenaJudge?.attack(pokemon,move);},onDamagingHit(damage,target,source,move){this.megaArenaJudge?.hit(damage,target,source,move);},onResidualOrder:100,onResidual(){this.megaArenaJudge?.residual();},onTrapPokemon(pokemon){if(this.megaArenaJudge)pokemon.trapped=true;},onDisableMove(pokemon){if(this.megaArenaJudge)for(const slot of pokemon.moveSlots)if(arenaRestrictedMove(this.dex.moves.get(slot.id)))pokemon.disableMove(slot.id);},onFaint(pokemon,source,effect){this.megaArenaChallengeFaint?.(pokemon);this.megaArenaRoyalFaint?.(pokemon,source,effect);},onTryMove(pokemon,target,move){if(this.megaArenaVacantSlot&&pokemon.side.id==='p1'&&move.id==='revivalblessing'||this.megaArenaJudge&&arenaRestrictedMove(move))return false;},onSwitchInPriority:100,onSwitchIn(pokemon){this.megaArenaBossSwitch?.(pokemon);this.megaArenaShinyEntry?.(pokemon);}};
+ const shinyEntry={
+ onBegin(){this.megaArenaLoneSetup?.(this);this.megaArenaPikeSetup?.(this);this.megaArenaArcadeSetup?.(this);this.megaArenaPyramidSetup?.(this);this.megaArenaCastleSetup?.(this);this.megaArenaChallengeSetup?.(this);this.megaArenaJudgingSetup?.(this);},
+ onBeforeTurn(){this.megaArenaJudge?.beforeTurn();this.megaArenaBossTurn?.();},
+ onBeforeMovePriority:100,onBeforeMove(pokemon,target,move){this.megaArenaJudge?.attack(pokemon,move);this.megaArenaLegendary?.beforeMove(pokemon,target,move);},
+ onDamagingHit(damage,target,source,move){this.megaArenaJudge?.hit(damage,target,source,move);this.megaArenaLegendary?.hit(damage,target,source,move);},
+ onResidualOrder:100,onResidual(){this.megaArenaJudge?.residual();this.megaArenaLegendary?.residual();lunarResidual(this);},
+ onTrapPokemon(pokemon){if(this.megaArenaJudge)pokemon.trapped=true;},
+ onDisableMove(pokemon){if(this.megaArenaJudge)for(const slot of pokemon.moveSlots)if(arenaRestrictedMove(this.dex.moves.get(slot.id)))pokemon.disableMove(slot.id);this.megaArenaLegendary?.disable(pokemon);},
+ onFaint(pokemon,source,effect){this.megaArenaChallengeFaint?.(pokemon);this.megaArenaRoyalFaint?.(pokemon,source,effect);this.megaArenaLegendary?.faint(pokemon,source,effect);},
+ onTryMove(pokemon,target,move){if(this.megaArenaVacantSlot&&pokemon.side.id==='p1'&&move.id==='revivalblessing'||this.megaArenaJudge&&arenaRestrictedMove(move))return false;return this.megaArenaLegendary?.tryMove(pokemon,target,move);},
+ onSwitchInPriority:100,onSwitchIn(pokemon){this.megaArenaBossSwitch?.(pokemon);this.megaArenaShinyEntry?.(pokemon);},
+ onModifyMove(move,source,target){this.megaArenaLegendary?.modifyMove(move,source,target);},
+ onBasePower(power,source,target,move){if(this.megaArenaLegendary)return this.megaArenaLegendary.basePower(power,source,target,move);if(this.megaArenaLunarField&&move.type==='Ghost')return this.chainModify(1.3);},
+ onModifyDamage(damage,source,target,move){return this.megaArenaLegendary?.modifyDamage(damage,source,target,move);},
+ onAfterMove(pokemon,target,move){this.megaArenaLegendary?.afterMove(pokemon,target,move);},
+ onBoost(changes,target){this.megaArenaLegendary?.onBoost(changes,target);},
+ onTryHeal(amount,target){return this.megaArenaLegendary?.onTryHeal(amount,target);},
+ onSetStatus(status,target){return this.megaArenaLegendary?.onSetStatus(status,target);},
+ onCriticalHit(target){return this.megaArenaLegendary?.critical(target);},
+ onEffectiveness(mod,target,type,move){return this.megaArenaLegendary?.effectiveness(mod,target,type,move);}
+ };
  return {Scripts:{inherit:'gen9'},Pokedex,Items,Abilities,Moves,Learnsets,Formats:[{...shinyEntry,name:'[Gen 9] Mega Arena',mod:'megaarena',gameType:'singles',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Max Team Size = 6','Max Level = 100'],debug:true},{...shinyEntry,name:'[Gen 9] Mega Arena Doubles',mod:'megaarena',gameType:'doubles',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Min Team Size = 2','Max Team Size = 6','Max Level = 100'],debug:true},{...shinyEntry,name:'[Gen 9] Mega Arena Multi',mod:'megaarena',gameType:'multi',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Min Team Size = 3','Max Team Size = 3','Max Level = 100'],debug:true},{...shinyEntry,name:'[Gen 9] Mega Arena Battle Royal',mod:'megaarena',gameType:'freeforall',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Min Team Size = 3','Max Team Size = 3','Max Level = 100'],debug:true}]};
 }
 export function checkReleaseSet(Dex,dex,set){
