@@ -86,15 +86,15 @@ export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.ran
 // no opponent sets or private requests are used in its scoring.
 export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest=()=>{},onLine=()=>{},onEnd=()=>{},onError=()=>{},onEntry=()=>{},onChoice=()=>{}}){
  const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
- let live=true,request=null,ended=false;
+ let live=true,request=null,lastRequest=null,ended=false;
  const close=()=>{live=false;Promise.resolve(streams.omniscient.writeEnd()).catch(()=>{});};
  function done(outcome){if(ended)return;ended=true;close();onEnd(outcome);}
  const fail=e=>{if(!live)return;close();onError(e);};
  async function write(side,command){if(live)await streams[side].write(command);}
  async function read(side){for await(const chunk of streams[side]){if(!live)return;for(const line of String(chunk).split('\n')){
   if(!live)return;
-  if(line.startsWith('|error|')){if(side==='p1'){onError(Error(line.slice(7)),true);if(request)onRequest(request,stream.battle);}else throw Error(side+' '+line);continue;}
-  if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(!r||r.wait)continue;if(side==='p1'){request=r;onRequest(r,stream.battle);}else{const command=chooseMultiAI(dex,stream.battle,side,r,difficulty);if(command)await write(side,command);}continue;}
+  if(line.startsWith('|error|')){if(side==='p1'){onError(Error(line.slice(7)),true);request=lastRequest;if(request)onRequest(request,stream.battle);}else throw Error(side+' '+line);continue;}
+  if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(!r||r.wait)continue;if(side==='p1'){request=lastRequest=r;onRequest(r,stream.battle);}else{const command=chooseMultiAI(dex,stream.battle,side,r,difficulty);if(command)await write(side,command);}continue;}
   if(side!=='p1'||!line.startsWith('|'))continue;
   onLine(line,stream.battle);
   if(line.startsWith('|win|')){const winner=line.slice(5);done(winner===names.p1||winner===names.p3||winner.includes(names.p1+' &')?'win':'loss');return;}
