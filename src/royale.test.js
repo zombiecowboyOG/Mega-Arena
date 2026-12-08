@@ -10,7 +10,7 @@ import {isLegendaryExclusive} from './legendary-battles.js';
 import {infinitePool,infiniteStatus,sharedMegaAce,infiniteDefeated} from './infinite-royale.js';
 import {namedInfiniteRows,namedInfiniteTrainers} from './named-infinite-trainers.js';
 import {trainerSpriteCandidates} from './trainer-sprites.js';
-import {pwtEligiblePool,pwtPool} from './pwt.js';
+import {pwtEligiblePool,pwtPool,pwtNewTrainers} from './pwt.js';
 import {freshRoyale,loadRoyale,validRoyale,royaleTrainers,royaleEncounter,royaleOpponentTeam,finishRoyale,royaleRewardSources,ROYALE_RANKS} from './royale.js';
 test('26 approved ranks and distinct national ace reservations',()=>{
  assert.equal(royaleTrainers.map(t=>t.rank).join(''),ROYALE_RANKS);
@@ -30,7 +30,7 @@ test('progression is independent, only wins advance, first-clear credits are not
  const retry=finishRoyale(p,firstInfinite,'loss');assert.equal(royaleEncounter(retry,'singles').trainer.key,firstInfinite.trainer.key);
  for(let i=0;i<pool.length;i++){const e=royaleEncounter(p,'singles');assert.equal(e.infinite,true);assert.ok(e.trainer);p=finishRoyale(p,e,'win');assert.deepEqual(finishRoyale(p,e,'win'),p);}
  assert.equal(p.singles.best,pool.length);assert.equal(royaleRewardSources(p).length,5);assert.ok(infiniteStatus(p).complete);assert.equal(royaleEncounter(p,'singles').complete,true);
- assert.equal(pwtEligiblePool(null,null,p).filter(t=>t.key.startsWith('infinite-')).length,pool.length);
+ assert.equal(pwtEligiblePool(null,null,p).filter(t=>pool.some(q=>q.key===t.key)).length,pool.length);
  assert.deepEqual(loadRoyale(JSON.stringify(p)),p);
  assert.equal(validRoyale({...p,doubles:{...p.doubles,cleared:27}}),false);
 });
@@ -58,18 +58,18 @@ test('Royale claims are format-specific, one-time, and persisted in the collecti
 });
 
 test('finite pool covers every remaining released Mega without duplicate reservations',()=>{
- const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),pool=infinitePool(),old=pwtPool('masters').filter(t=>!t.key.startsWith('infinite-'));
+ const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),pool=infinitePool().filter(t=>t.key.startsWith('infinite-')),old=pwtPool('masters').filter(t=>!t.key.startsWith('infinite-'));
  const reserved=new Set(old.flatMap(t=>[t.preferredMega||id(t.ace)+'mega',trainerAceMega(t,catalog).split(':').at(-1)]).map(sharedMegaAce));
  assert.deepEqual(pool.map(t=>t.preferredMega).sort(),catalog.filter(p=>p.mega&&sharedMegaAce(p.id)===p.id&&!reserved.has(p.id)&&!isLegendaryExclusive(p)).map(p=>p.id).sort());
  for(const t of pool)assert.equal(trainerAceMega(t,catalog).split(':').at(-1),t.preferredMega);
 });
 
 test('named Infinite opponents preserve Mega-based saves, unique identities and credited portraits',t=>{
- const pool=infinitePool(),existing=pwtPool('masters').filter(x=>!x.key.startsWith('infinite-'));
+ const all=infinitePool(),pool=all.filter(t=>t.key.startsWith('infinite-')),existing=pwtPool('masters').filter(x=>!x.key.startsWith('infinite-'));
  const existingNames=new Set(existing.map(x=>id(x.name))),named=pool.filter(x=>namedInfiniteTrainers[x.preferredMega]);
  const missing=pool.filter(x=>!namedInfiniteTrainers[x.preferredMega]).map(x=>x.preferredMega);
  const inactive=namedInfiniteRows.filter(([key])=>!pool.some(t=>t.preferredMega===key)).map(x=>x[0]);
- t.diagnostic('INFINITE_NAMES '+JSON.stringify({total:pool.length,named:named.length,missing,inactive}));
+ t.diagnostic('INFINITE_NAMES '+JSON.stringify({total:all.length,named:named.length,formerWorldMasters:all.length-pool.length,missing,inactive}));
  assert.equal(new Set(namedInfiniteRows.map(x=>x[0])).size,namedInfiniteRows.length);
  assert.equal(new Set(namedInfiniteRows.map(x=>id(x[1]))).size,namedInfiniteRows.length);
  assert.equal(new Set(namedInfiniteRows.map(x=>x[4])).size,namedInfiniteRows.length);
@@ -84,6 +84,23 @@ test('named Infinite opponents preserve Mega-based saves, unique identities and 
   const progress={...freshRoyale(),singles:{cleared:26,infiniteWins:1,streak:1,best:1},infiniteDefeated:[t.key]};
   assert.ok(!pwtEligiblePool(null,null,freshRoyale()).some(x=>x.key===t.key));
   assert.deepEqual(pwtEligiblePool(null,null,loadRoyale(JSON.stringify(progress))).find(x=>x.key===t.key),t);
+ }
+});
+test('former World Masters exclusives join the finite Infinite roster with their original IDs and aces',()=>{
+ const pool=infinitePool();
+ assert.equal(pool.length,179);
+ assert.equal(new Set(pool.map(t=>t.key)).size,179);
+ assert.equal(new Set(pool.map(t=>t.name)).size,179);
+ for(const previous of pwtNewTrainers){
+  const t=pool.find(q=>q.key===previous.key);
+  assert.ok(t,previous.name);assert.equal(t.ace,previous.ace);assert.equal(t.preferredMega,previous.preferredMega);
+  assert.equal(t.party.length,6);assert.ok(previous.party.every(s=>t.party.includes(s)));
+  assert.ok(trainerSpriteCandidates[t.key],t.name);
+  assert.ok(!pwtEligiblePool(null,null,freshRoyale()).some(q=>q.key===t.key));
+  const p={...freshRoyale(),doubles:{cleared:26,infiniteWins:1,streak:1,best:1},infiniteDefeated:[t.key]};
+  assert.ok(validRoyale(p));assert.deepEqual(loadRoyale(JSON.stringify(p)),p);
+  assert.equal(infiniteStatus(p).cleared,1);
+  assert.deepEqual(pwtEligiblePool(null,null,p).find(q=>q.key===t.key),t);
  }
 });
 test('shared Mega forms require only one trainer and preserve previous Tatsugiri wins',()=>{
