@@ -40,7 +40,8 @@ import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,dr
 import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,createBattleLog,displaySpecies} from './protocol.js';
 import {bundledSpriteData} from './bundled-sprite-data.generated.js';
 import {trainerSpriteData} from './trainer-sprite-data.generated.js';
-import {currentDaily,dailyTasks,recordDailyWin,dailyShinyChoices,redeemDailyShiny} from './daily-challenges.js';
+import {createDailyBattle} from './daily-battle.js';
+import {currentDaily,dailyTasks,dailyEligibility,recordDailyWin,dailyShinyChoices,redeemDailyShiny} from './daily-challenges.js';
 import {SHINY_STORAGE_KEY,loadShinies,shinyKey,hasShiny,shinyEnabled,toggleShiny,createShinyBattle} from './shinies.js';
 // Embedded PNGs avoid separate asset requests and stale/missing public paths.
 function spriteURL(species,back=false,options){const url=resolveSpriteURL(species,back,{...options,dexSpecies:dex?.species.get(species)});return bundledSpriteData[url]||url;}
@@ -573,6 +574,7 @@ function announceShinies(key,side){
 function event(line){
  if(line.startsWith('|message|Arena judging: ')){$('arena-judging').hidden=false;$('arena-judging').textContent=line.slice('|message|Arena judging: '.length);}
  recordBattleFeats(line);
+ session?.daily?.event(line);
  for(const tracked of session?.tracked||[])tracked.metrics.event(line);
  if(session?.challenge){const next=recordFaint(challengeProgress,line);if(next!==challengeProgress){challengeProgress=next;persistChallenge();renderFaintStatus();}}
  if(partyTracker?.event(line))renderParties();
@@ -590,7 +592,7 @@ function event(line){
 }
 let calcRequest=null;
 function clearActions(text){$('double-selection').hidden=true;$('double-selection').replaceChildren();$('prompt').textContent=text;$('actions').replaceChildren();$('mega').replaceChildren();$('switches').replaceChildren()}
-function send(choice){if(!session)return;if(calcRequest?.teamPreview){clearTrainerPreview();if(!active.p2)$('p2health').textContent='Opponent';}calcRequest=null;renderDamageCalculator();clearActions('Resolving turn…');session.streams.p1.write(choice)}
+function send(choice){if(!session)return;session.daily?.choice(choice,calcRequest);if(calcRequest?.teamPreview){clearTrainerPreview();if(!active.p2)$('p2health').textContent='Opponent';}calcRequest=null;renderDamageCalculator();clearActions('Resolving turn…');session.streams.p1.write(choice)}
 function doubleRequest(r){
  const party=r.side?.pokemon||[],chosenLeads=[],leadCount=Math.min(2,party.filter(alivePokemon).length);
  clearActions(r.teamPreview?(leadCount===1?'Choose your lead':'Choose two leads'):r.forceSwitch?'Choose replacements':session?.loneDoubles?'Choose your move':session?.palace?'Your Pokémon choose their moves':'Choose actions for both Pokémon');
@@ -996,14 +998,16 @@ function initStats(){
  renderStats();
 }
 let achievementRows=null;
+function dailyContext(){const modes=['practice','frontier','royale','pwt'];if(regions.some(r=>regionalMegaReadiness(r.id,catalog).unlocked))modes.push('challenge');return dailyEligibility(dex,[...personalBuilds('singles'),...personalBuilds('doubles')],pokemonCollection,modes);}
+function dailyState(){const next=currentDaily(shinyCollection.daily,new Date(),dailyContext());if(next!==shinyCollection.daily){try{localStorage.setItem(SHINY_STORAGE_KEY,JSON.stringify({...shinyCollection,daily:next}));shinyCollection.daily=next;}catch{$('daily-status').textContent='Browser storage unavailable; daily progress may not persist.';}}return next;}
 function renderDaily(){
  const panel=$('daily-tasks');if(!panel||!catalog)return;
- const d=currentDaily(shinyCollection.daily),tasks=dailyTasks(d.day);panel.replaceChildren();
- for(const [i,t] of tasks.entries()){const row=element('article');row.className='achievement-card'+(d.counts[i]===t.target?' achievement-earned':'');const progress=element('progress');progress.max=t.target;progress.value=d.counts[i];row.append(element('strong',t.label),progress,element('small',d.counts[i]+' / '+t.target+(d.counts[i]===t.target?' · Completed':' · 1 shiny credit')));panel.append(row);}
+ const d=dailyState(),tasks=dailyTasks(d.day,d.tasks);panel.replaceChildren();
+ for(const [i,t] of tasks.entries()){const row=element('article');row.className='achievement-card'+(d.counts[i]===t.target?' achievement-earned':'');const progress=element('progress');progress.max=t.target;progress.value=d.counts[i];row.append(element('small',t.tier),element('strong',t.label),progress,element('small',d.counts[i]+' / '+t.target+(d.counts[i]===t.target?' · Completed':' · 1 shiny credit')));panel.append(row);}
  $('daily-date').textContent=d.day+' UTC · resets at 00:00 UTC';$('daily-credits').textContent=d.credits+' shiny unlock credit(s)';const select=$('daily-shiny-choice'),old=select.value;select.replaceChildren();for(const p of dailyShinyChoices(catalog,pokemonCollection,shinyCollection)){const o=element('option',displaySpecies(p.label));o.value=p.id;select.append(o);}if([...select.options].some(o=>o.value===old))select.value=old;$('daily-claim').disabled=!d.credits||!select.options.length||!!session;
 }
 function initDaily(){ $('daily-claim').onclick=()=>{try{if(session)throw Error('Finish the current battle first.');const key=$('daily-shiny-choice').value,next=redeemDailyShiny(shinyCollection,catalog,pokemonCollection,key);localStorage.setItem(SHINY_STORAGE_KEY,JSON.stringify(next));shinyCollection.unlocked=next.unlocked;shinyCollection.daily=next.daily;$('daily-status').textContent='Shiny '+displaySpecies(dex.species.get(key).name)+' unlocked!';renderTeamSlots();refreshAchievements();renderDaily();}catch(e){$('daily-status').textContent=e.message;}};renderDaily();}
-function awardDaily(outcome){if(!session||session.watch||outcome!=='win')return;const old=currentDaily(shinyCollection.daily),next=recordDailyWin(old,{outcome,format:session.doubles?'doubles':'singles',mode:session.challenge?'challenge':session.frontier?'frontier':session.royale?(session.royale.pwt?'pwt':'royale'):'practice'});shinyCollection.daily=next;persistShinies();if(next.credits>old.credits)$('daily-status').textContent='Daily challenge completed: '+(next.credits-old.credits)+' shiny credit(s) earned.';}
+function awardDaily(outcome){if(!session||session.watch||outcome!=='win')return;const old=dailyState(),next=recordDailyWin(old,{outcome,format:session.doubles?'doubles':'singles',mode:session.challenge?'challenge':session.frontier?'frontier':session.royale?(session.royale.pwt?'pwt':'royale'):'practice',metrics:session.daily?.summary()});shinyCollection.daily=next;persistShinies();if(next.credits>old.credits)$('daily-status').textContent='Daily challenge completed: '+(next.credits-old.credits)+' shiny credit(s) earned.';}
 function renderAchievements(){
  if(!achievementRows)return;
  const list=$('achievement-list'),status=$('achievement-filter').value,category=$('achievement-category').value;
@@ -1451,7 +1455,7 @@ async function start(challenge=false,frontier=false,royale=null){
   const format=doubles?'doubles':'singles',mode=challenge?'challenge':watch?'spectate':'human',difficulty=challenge?run.difficulty:royale?royale.difficulty:frontier?frontierDifficulty(run):$('difficulty').value;
   const tracked=challenge?[{side:'p1',sets:side1,opponentSets:side2,opponentKey:key2,opponent:label2,difficulty,selfDifficulty:''}]:[];
   for(const x of tracked){const focus=identifyMega(dex,builds,challenge?run.team:x.sets);x.metrics=createMetrics(focus,dex,x.side);x.meta={mega:focus?.id||'none',format,mode,difficulty:x.difficulty,selfDifficulty:x.selfDifficulty,opponentKey:x.opponentKey,opponent:x.opponent,size:x.sets.length};}
-  session={streams,battleStream,palace:!!(frontier&&run.facility==='palace'),challenge,frontier,royale,doubles,loneDoubles,watch,tracked,factoryOpponent:frontier&&run.facility==='factory'?JSON.parse(JSON.stringify(side2)):null,shinyTeam:side1,feats:createBattleFeatTracker(dex,{doubles,enabled:!watch}),replay:createReplayRecorder({format,mode:challenge?'challenge':royale?(royale.pwt?'pwt':'royale'):frontier?'frontier':watch?'spectate':'practice',p1:label1,p2:label2}),shinies:createShinyBattle(shinyCollection,{enabled:!watch&&(!frontier||run.facility!=='factory'),onUnlock:persistShinies})};renderParties();if(challenge)saveChallenge(enterBattle(challengeProgress,catalog,dex));else renderChallenge();if(frontier){saveFrontier(enterFrontier(frontierProgress));$('challenge-battle').hidden=true;}else renderFrontier();if(royale?.pwt)savePwt(enterPwt(pwtProgress,royale));else renderPwt();renderRoyale();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
+  session={streams,battleStream,palace:!!(frontier&&run.facility==='palace'),challenge,frontier,royale,doubles,loneDoubles,watch,tracked,factoryOpponent:frontier&&run.facility==='factory'?JSON.parse(JSON.stringify(side2)):null,shinyTeam:side1,daily:watch?null:createDailyBattle(dex,side1,{difficulty,named:!!opponentTrainer}),feats:createBattleFeatTracker(dex,{doubles,enabled:!watch}),replay:createReplayRecorder({format,mode:challenge?'challenge':royale?(royale.pwt?'pwt':'royale'):frontier?'frontier':watch?'spectate':'practice',p1:label1,p2:label2}),shinies:createShinyBattle(shinyCollection,{enabled:!watch&&(!frontier||run.facility!=='factory'),onUnlock:persistShinies})};renderParties();if(challenge)saveChallenge(enterBattle(challengeProgress,catalog,dex));else renderChallenge();if(frontier){saveFrontier(enterFrontier(frontierProgress));$('challenge-battle').hidden=true;}else renderFrontier();if(royale?.pwt)savePwt(enterPwt(pwtProgress,royale));else renderPwt();renderRoyale();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
   clearActions(watch?'Watching AI battle…':'Preparing battle…');setStatus('Battle in progress');$('matchup').scrollIntoView({block:'start',behavior:'instant'});
   const ai2=new ArenaAI(streams.p2,dex,battleStream,{difficulty,palace:session.palace});
   const ai1=watch?new ArenaAI(streams.p1,dex,battleStream,{difficulty:$('difficulty1').value}):null;
@@ -1492,6 +1496,7 @@ async function start(challenge=false,frontier=false,royale=null){
     battleStream.battle.megaArenaChallengeFaint=mon=>{const i=originals.indexOf(mon);if(i>=0)session?.challengeCasualties?.add(slots[i]);};
    }
    battleStream.battle.megaArenaShinyEntry=pokemon=>{
+    if(pokemon.side.id==='p1')session?.daily?.enter(pokemon.set.species);
     if(token!==serial||pokemon.side.id!=='p1'||watch)return;
     const species=pokemon.set.species;
     shinyBattle.enter(shinyKey(dex,species),species,pokemon.side.id);
