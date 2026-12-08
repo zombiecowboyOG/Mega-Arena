@@ -32,7 +32,7 @@ import {createDailyBattle} from './daily-battle.js';
 const dex=Dex.mod('megaarena',makeMod(Dex));
 test('expanded objectives freeze for the day, use eligible owned forms and rotate one of each tier',()=>{
  const catalog=buildCatalog(Dex,dex),e=dailyEligibility(dex,catalog,freshCollection(),['practice','frontier','royale','pwt']);
- let d=currentDaily(null,today,e);assert.equal(d.tasks.length,3);assert.equal(dailyObjectivePool.length,80);
+ let d=currentDaily(null,today,e);assert.equal(d.tasks.length,3);assert.equal(dailyObjectivePool.length,81);
  assert.deepEqual(dailyTasks(d.day,d.tasks).map(t=>t.tier),['Easy','Intermediate','Advanced']);
  assert.deepEqual(currentDaily(d,today,{...e,types:[]}),d);
  assert.equal(dailyTasks(d.day,d.tasks).some(t=>t.mode==='challenge'),false);
