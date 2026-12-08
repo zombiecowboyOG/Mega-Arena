@@ -60,3 +60,16 @@ test('repeat regional clears award only Megas across different aces and preserve
  const legacy={hall:[],badges:{jolteonmega:{kanto:{clears:3}},venusaurmega:{kanto:{clears:2},'kanto:doubles':{clears:1}}}};
  const l=pendingRewards(c,legacy);assert.equal(l.reduce((n,x)=>n+x.pokemon,0),2);assert.equal(l.reduce((n,x)=>n+x.megas,0),6);
 });
+
+test('Easy Nuzlocke clears reward only the first regional clear; Normal and Hard repeats grant Megas',()=>{
+ const base=progress.hall[0],entry=(id,difficulty,tier,format='singles')=>({...base,id,difficulty,tier,format});
+ const p={hall:[entry('easy-first','easy','pokeball'),entry('easy-repeat','easy','pokeball'),entry('normal-repeat','normal','greatball'),entry('hard-repeat','hard','ultraball'),entry('perma-repeat','hard','masterball'),entry('easy-doubles','easy','pokeball','doubles')],badges:{}};
+ const c=freshCollection(),r=pendingRewards(c,p),get=id=>r.find(x=>x.key==='hall:'+id);
+ assert.deepEqual([get('easy-first').pokemon,get('easy-first').megas],[1,1]);
+ assert.equal(get('easy-repeat'),undefined);
+ assert.throws(()=>redeemReward(catalog,c,p,'hall:easy-repeat','megas'),/No unclaimed/);
+ for(const [key,n] of [['normal-repeat',1],['hard-repeat',2],['perma-repeat',3]])assert.deepEqual([get(key).pokemon,get(key).megas],[0,n]);
+ assert.deepEqual([get('easy-doubles').pokemon,get('easy-doubles').megas],[1,1]);
+ const legacy={hall:[],badges:{jolteonmega:{kanto:{difficulty:'easy',clears:5}},venusaurmega:{kanto:{difficulty:'easy',clears:3}}}};
+ assert.equal(pendingRewards(c,legacy).reduce((n,x)=>n+x.megas,0),1);
+});
