@@ -23,7 +23,7 @@ export function lunarResidual(battle){
  for(const side of battle.sides)for(const p of side.active)if(live(p)&&p.hasType('Ghost'))battle.heal(Math.max(1,Math.floor(p.maxhp/16)),p,p,{id:'lunarfield',name:'Lunar Field',effectType:'Condition'});
  if(!state.permanent&&--state.remaining<=0)removeLunarField(battle);
 }
-export function installLegendaryMechanics(battle,key,multiplier,name){
+export function installLegendaryMechanics(battle,key,multiplier,name,encounter){
  let mon=null,half=false,quarter=false,reborn=false,stage10=false,adaptTurn=-1,geomancyUsed=false,internalField=false,lastMove=new Map(),charged=new Set(),blueFlame=new Set(),lockedWeather='',lockedTerrain='',invertedAnnounced=0;
  const effect={id:'megaarenaboss',name:'Boss mechanic',effectType:'Condition'};
  const opposing=p=>p&&p.side.id==='p1',isBoss=p=>p===mon&&live(mon);
@@ -35,7 +35,7 @@ export function installLegendaryMechanics(battle,key,multiplier,name){
  const weather=()=>battle.field.weather,terrain=()=>battle.field.terrain;
  const setWeather=(w,lock=false)=>{internalField=true;try{battle.field.setWeather(w,mon,effect);if(lock&&weather()===w){lockedWeather=w;battle.field.weatherState.duration=0;}}finally{internalField=false;}};
  const setTerrain=(t,lock=false)=>{internalField=true;try{battle.field.setTerrain(t,mon,effect);if(lock&&terrain()===t){lockedTerrain=t;battle.field.terrainState.duration=0;}}finally{internalField=false;}};
- const clearFields=(lunar=false)=>{let removed=false;if(weather())removed=battle.field.clearWeather()||removed;if(terrain())removed=battle.field.clearTerrain()||removed;if(lunar)removed=removeLunarField(battle)||removed;return removed;};
+ const clearFields=(lunar=false)=>{const w=weather(),t=terrain();if(w)battle.field.clearWeather();if(t)battle.field.clearTerrain();const removed=!!(w&&!weather()||t&&!terrain());return (lunar&&removeLunarField(battle))||removed;};
  const room=on=>{internalField=true;try{const exists=!!battle.field.getPseudoWeather('trickroom');if(on&&!exists)battle.field.addPseudoWeather('trickroom',mon,effect);else if(!on&&exists)battle.field.removePseudoWeather('trickroom');if(on&&key==='dialga'&&battle.field.pseudoWeather.trickroom)battle.field.pseudoWeather.trickroom.duration=0;}finally{internalField=false;}};
  // Locks block weather/terrain setters including native abilities, without modifying
  // global field conditions. Distortion World prevents weather, terrain and hazards.
@@ -56,10 +56,10 @@ export function installLegendaryMechanics(battle,key,multiplier,name){
   const original=field.suppressingWeather;
   field.suppressingWeather=function(){if(!live(mon)||mon.ability!=='airlock')return original.call(this);return battle.sides.some(s=>s.active.some(p=>live(p)&&p!==mon&&!p.ignoringAbility()&&p.getAbility().suppressWeather));};
  }
- if(key==='giratina')for(const side of battle.sides){
+ const lockHazards=()=>{if(key==='giratina')for(const side of battle.sides.filter(Boolean)){
   const add=side.addSideCondition;
   if(typeof add==='function')side.addSideCondition=function(status,...args){if(live(mon)&&hazards.includes(String(status?.id||status).toLowerCase()))return false;return add.call(this,status,...args);};
- }
+ }};
  const rawHP=p=>p.species.maxHP||Math.floor((2*p.species.baseStats.hp+(p.set.ivs?.hp??31)+Math.floor((p.set.evs?.hp||0)/4))*p.level/100)+p.level+10;
  const factor=p=>key==='zygarde'&&p.species.id==='zygarde10'?1:multiplier;
  const scale=(p,fraction=null,absoluteMissing=null)=>{const max=Math.max(1,Math.floor(rawHP(p)*factor(p)));p.baseMaxhp=max;p.maxhp=max;p.hp=fraction===null?Math.max(1,max-(absoluteMissing||0)):Math.max(1,Math.min(max,Math.floor(max*fraction)));battle.add('-heal',p,p.getHealth,'[silent]');};
@@ -71,7 +71,7 @@ export function installLegendaryMechanics(battle,key,multiplier,name){
  };
  const phases=()=>{
   if(!live(mon)||stage10)return;
-  if(!half&&mon.hp*2<=mon.maxhp){
+  if(!half&&(mon.hp*2<=mon.maxhp||key==='zygarde'&&mon.species.id==='zygardecomplete')){
    half=true;
    switch(key){
     case 'lugia':message('Storm Unleashed!');break;
@@ -112,6 +112,8 @@ export function installLegendaryMechanics(battle,key,multiplier,name){
   if(opposing(p)){blueFlame.delete(p);charged.delete(p);protectPoison(p);return;}
   if(p.side.id!=='p2'||mon)return;
   mon=p;stage10=key==='zygarde'&&p.species.id==='zygarde10';
+  if(stage10&&p.ability==='powerconstruct'){p.setAbility('Aura Break',p,effect);p.baseAbility='aurabreak';}
+  if(key==='rayquaza'&&encounter?.bossPreset==='rayquaza'){p.canMegaEvo=null;p.canMegaEvoX=null;p.canMegaEvoY=null;}
   // Wrap actual HP recomputation: the native Tera Shift and Mega/Primal
   // paths call updateMaxHp on formeChange. Scale from natural stats, not
   // the already-multiplied HP, and preserve missing HP by default.
@@ -126,13 +128,15 @@ export function installLegendaryMechanics(battle,key,multiplier,name){
   // Transform prohibited starting forms only inside this boss instance.
   if(key==='necrozma'){transform('Necrozma-Ultra','full');boost({atk:1,def:1,spa:1,spd:1,spe:1});message('Blinding Aura!');}
   if(key==='eternatus')transform('Eternatus-Eternamax','full');
-  if(key==='terapagos'&&p.species.id!=='terapagosterastal')transform('Terapagos-Terastal','full');
+  if(key==='zacian'&&p.species.id!=='zaciancrowned')transform('Zacian-Crowned','full');
+  if(key==='zamazenta'&&p.species.id!=='zamazentacrowned')transform('Zamazenta-Crowned','full');
+  if(key==='terapagos'&&p.species.id!=='terapagosterastal'){battle.add('-activate',p,'ability: Tera Shift');transform('Terapagos-Terastal','full');}
   if(key==='rayquaza')setWeather('deltastream',true);
   if(key==='kyurem'||key==='calyrexice')setWeather('snowscape',true);
   if(key==='calyrex')setTerrain('grassyterrain',true);
   if(key==='calyrexshadow')summonLunarField(battle,p,true);
   if(key==='dialga')room(true);
-  if(key==='giratina'){internalField=true;try{clearFields();}finally{internalField=false;}for(const side of battle.sides)for(const h of hazards)side.removeSideCondition(h);}
+  if(key==='giratina'){lockHazards();internalField=true;try{clearFields();}finally{internalField=false;}for(const side of battle.sides)for(const h of hazards)side.removeSideCondition(h);}
   // Rebirth must occur BEFORE faint is queued. The original method is
   // retained for the final defeat; no player Pokémon is modified.
   if(key==='hooh'||key==='zygarde'){
