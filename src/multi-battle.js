@@ -6,6 +6,7 @@ import {requireValidTeam} from './validation.js';
 import {alivePokemon,leadChoice,megaSuffix,moveChoice} from './doubles.js';
 import {scoreMove} from './arena-ai.js';
 import {parseCondition,speciesOf} from './protocol.js';
+import {createRoyalScoring,royalResult} from './battle-royal.js';
 const keys=['p1','p2','p3','p4'];
 export const multiIdentity=t=>id(t.name.startsWith('Trace (')?'Trace':t.name==='Tate & Liza'?'Tate':['Urbain','Taunie'].includes(t.name)?'Royale rival':t.name);
 export function multiPartners(pool){return [...new Map(pool.map(t=>[multiIdentity(t),t])).values()].sort((a,b)=>a.name.localeCompare(b.name));}
@@ -41,7 +42,7 @@ const targeted=new Set(['normal','any','adjacentFoe','adjacentAlly','adjacentAll
 export function multiTargets(battle,side,target){
  if(!targeted.has(target))return null;
  const own=battle.sides.find(s=>s.id===side)?.active[0];if(!own)return [];
- const candidates=battle.sides.flatMap(s=>s.active.filter(Boolean)).filter(p=>!p.fainted&&p.hp>0).map(p=>({p,loc:own.getLocOf(p),ally:own.isAlly(p),self:p===own}));
+ const candidates=battle.sides.flatMap(s=>s.active.filter(Boolean)).filter(p=>!p.fainted&&p.hp>0).map(p=>({p,loc:own.getLocOf(p),ally:battle.gameType==='freeforall'?p.side.id===side:own.isAlly(p),self:p===own}));
  return candidates.filter(x=>target==='adjacentFoe'?!x.ally:target==='adjacentAlly'?x.ally&&!x.self:target==='adjacentAllyOrSelf'?x.ally:!x.self).map(({p,loc,ally,self})=>({loc,ally,self,side:p.side.id,name:(p.illusion||p).species.name,hp:Math.ceil(100*p.hp/p.maxhp)}));
 }
 export function multiChoices(battle,side,request,{mega=false}={}){
@@ -84,27 +85,29 @@ export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.ran
 }
 // Own stream requests are authoritative. AI sees public active species/HP only;
 // no opponent sets or private requests are used in its scoring.
-export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest=()=>{},onLine=()=>{},onEnd=()=>{},onError=()=>{},onEntry=()=>{},onChoice=()=>{}}){
+export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest=()=>{},onLine=()=>{},onEnd=()=>{},onError=()=>{},onEntry=()=>{},onChoice=()=>{},royal=false,onStandings=()=>{}}){
  const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
- let live=true,request=null,lastRequest=null,ended=false;
+ let live=true,request=null,lastRequest=null,ended=false;const scoring=royal?createRoyalScoring():null;let hasFaint=false;
  const close=()=>{live=false;Promise.resolve(streams.omniscient.writeEnd()).catch(()=>{});};
- function done(outcome){if(ended)return;ended=true;close();onEnd(outcome);}
+ function done(outcome,result=null){if(ended)return;ended=true;close();onEnd(outcome,result);}
+ function checkRoyal(){if(!royal||!hasFaint||!stream.battle)return false;const rows=scoring.standings(stream.battle);onStandings(rows);const result=royalResult(rows);if(!result)return false;done(result.outcome,result);return true;}
  const fail=e=>{if(!live)return;close();onError(e);};
  async function write(side,command){if(live)await streams[side].write(command);}
  async function read(side){for await(const chunk of streams[side]){if(!live)return;for(const line of String(chunk).split('\n')){
   if(!live)return;
   if(line.startsWith('|error|')){if(side==='p1'){onError(Error(line.slice(7)),true);request=lastRequest;if(request)onRequest(request,stream.battle);}else throw Error(side+' '+line);continue;}
-  if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(!r||r.wait)continue;if(side==='p1'){request=lastRequest=r;onRequest(r,stream.battle);}else{const command=chooseMultiAI(dex,stream.battle,side,r,difficulty);if(command)await write(side,command);}continue;}
+  if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(checkRoyal())return;if(!r||r.wait)continue;if(side==='p1'){request=lastRequest=r;onRequest(r,stream.battle);}else{const command=chooseMultiAI(dex,stream.battle,side,r,difficulty);if(command)await write(side,command);}continue;}
   if(side!=='p1'||!line.startsWith('|'))continue;
   onLine(line,stream.battle);
-  if(line.startsWith('|win|')){const winner=line.slice(5);done(winner===names.p1||winner===names.p3||winner.includes(names.p1+' &')?'win':'loss');return;}
-  if(line.startsWith('|tie|')){done('draw');return;}
+  if(line.startsWith('|win|')){if(checkRoyal())return;const winner=line.slice(5);done(winner===names.p1||winner===names.p3||winner.includes(names.p1+' &')?'win':'loss');return;}
+  if(line.startsWith('|tie|')){if(checkRoyal())return;done('draw');return;}
  }}}
  return {get battle(){return stream.battle;},get request(){return request;},async start(){
   try{if(keys.some(k=>!streams[k]))throw Error('The installed simulator does not expose all four player streams.');
    for(const k of keys)read(k).catch(fail);
-   await streams.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarenamulti'}));
+   await streams.omniscient.write('>start '+JSON.stringify({formatid:royal?'gen9megaarenabattleroyal':'gen9megaarenamulti'}));
    stream.battle.megaArenaShinyEntry=p=>{if(p.side.id==='p1')onEntry(p.set.species);};
+   if(royal)stream.battle.megaArenaRoyalFaint=(p,source)=>{hasFaint=true;scoring.faint(p,source);};
    await streams.omniscient.write(keys.map(k=>'>player '+k+' '+JSON.stringify({name:names[k],team:Teams.pack(teams[k])})).join('\n'));
   }catch(e){fail(e);}
  },async choose(command){if(!live||!request)return;const r=request;request=null;onChoice(command,r);try{await write('p1',command);}catch(e){fail(e);}},forfeit(){done('forfeit');},close};
