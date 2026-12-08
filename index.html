@@ -40,7 +40,7 @@
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="m12 2 8 10-8 10-8-10zM8 12h8"/>
 </svg>
-<span>Megas</span>
+<span>Pokédex</span>
 </button>
 <button data-tab="nuzlocke">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -218,7 +218,7 @@
 <details id="collection-panel" class="panel collection-panel"><summary>Pokémon collection <span id="collection-count"></span></summary>
 <p>Begin with 36 Pokémon and six Mega forms. Clear regional Nuzlockes, earn Frontier Symbols, complete Royale and World Masters, and complete Infinite Royale for unlocks. Achievements are completion records. Standard Nuzlocke rewards are earned once per Ball tier, separately for each region and format (cumulative Poké 1/1, Great 3/2, Ultra 6/4, Master 10/7 Pokémon/Mega). Specialized rewards require all 18 types or all nine generations at the same tier or higher in either format independently; any region counts. Claim collective milestones from Achievements. Repeat clears of already-earned tiers and repeat titles grant no additional Pokémon or Mega rewards. Credits unlock random locked Pokémon or random locked Mega / Primal forms whose corresponding regular Pokémon you already own. Unspent credits are retained if no eligible form remains. Legendary Boss victories retain their signature rewards. Nuzlocke drafts and practice teams use only your unlocked collection; AI opponents and Frontier Factory rentals retain their full eligible rosters.</p>
 <p id="collection-pending" role="status"></p><div id="collection-redeem" hidden><label>Reward source<select id="collection-source"></select></label><div class="collection-grid"><label>Reward type<select id="collection-kind"><option value="pokemon">Pokémon</option><option value="megas">Mega / Primal</option></select></label><label>Unlock choice<select id="collection-choice"></select></label></div><p id="collection-reward-note"></p><button id="collection-claim" type="button">Claim unlock</button></div><p id="collection-status" role="status"></p>
-<details><summary>Browse collection</summary><div class="collection-grid"><label>Ownership<select id="collection-filter"><option value="all">All</option><option value="owned">Unlocked</option><option value="locked">Locked</option></select></label><label>Form<select id="collection-form"><option value="all">All</option><option value="normal">Regular</option><option value="mega">Mega / Primal</option></select></label></div><label>Search<input id="collection-search" type="search" placeholder="Pokémon name"></label><p id="collection-results"></p><select id="collection-list" size="8" aria-label="Collection forms"></select></details></details>
+<button type="button" id="collection-browse">Browse Collection Pokédex</button></details>
 <div class="panel team-library">
 <div class="toolbar"><h2>Saved teams</h2><span id="team-collection-count" class="result-count"></span></div>
 <div class="team-library-fields">
@@ -306,29 +306,19 @@
 </div>
 </section>
 <section id="dex" class="page" hidden>
-<div class="page-heading">
-<div>
-<span class="eyebrow">NATIONAL POKÉDEX</span>
-<h2>Mega roster</h2>
-
-</div>
-</div>
-
-<div class="panel roster-filters">
-<label>Search Megas<input id="roster-search" type="search" placeholder="Name, type, ability, stone or move" autocomplete="off">
-</label>
-<label>Category<select id="roster-filter">
-<option value="all">All Megas &amp; Primals</option>
-<option value="official">Official</option>
-<option value="custom">Custom</option>
-<option value="earned">Crests earned</option>
-</select>
-</label>
-<p id="roster-count" class="result-count" role="status">
-</p>
-</div>
-<div id="roster">
-</div>
+ <div class="page-heading"><div><span class="eyebrow">COLLECTION</span><h2>Collection Pokédex</h2><p>Encounter Pokémon in battle to reveal their names and sprites. Unlock them to reveal their complete battle data.</p></div><button id="dex-rewards" type="button">Claim collection rewards</button></div>
+ <div id="dex-overview" class="panel"></div>
+ <details class="panel" id="dex-region-progress"><summary>Regional completion</summary><p>Each collectible form counts once in its origin region. Mega and Primal forms follow their regular form's region. Shiny completion counts owned regular forms with a shiny unlock.</p><div id="dex-regions"></div></details>
+ <div class="panel roster-filters">
+  <label>Region<select id="dex-region"><option value="all">All regions</option></select></label>
+  <label>Discovery<select id="roster-filter"><option value="all">All</option><option value="owned">Owned</option><option value="locked">Unowned</option><option value="encountered">Encountered, unowned</option><option value="unseen">Unseen</option><option value="shiny">Shiny unlocked</option></select></label>
+  <label>Form<select id="dex-form"><option value="all">All forms</option><option value="normal">Pokémon</option><option value="mega">Mega / Primal</option></select></label>
+  <label>Search discovered Pokémon<input id="roster-search" type="search" placeholder="Encountered or owned name" autocomplete="off"></label>
+  <p id="roster-count" class="result-count" role="status"></p>
+ </div>
+ <div id="roster"></div>
+ <div class="toolbar dex-pagination"><button type="button" id="dex-prev">Previous</button><span id="dex-page-label"></span><button type="button" id="dex-next">Next</button></div>
+ <dialog id="dex-entry"><div class="toolbar"><h2 id="dex-entry-title"></h2><button id="dex-entry-close" type="button">Close</button></div><div id="dex-entry-body"></div></dialog>
 </section>
 <section id="multi" class="page" hidden><div id="four-trainer-content">
 <div class="page-heading"><div><span class="eyebrow">FOUR TRAINERS</span><h2 id="four-title">Multi Battles</h2><p id="four-description">Fight alongside an AI partner against two AI trainers. Each trainer commands three Pokémon and one independent Mega slot.</p></div><button id="multi-rewards" type="button">Claim rewards</button></div>
