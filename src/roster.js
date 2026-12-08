@@ -518,7 +518,7 @@ const entries=[
  ["Registeel","Registeelite","Steel","Perfect Alloy",[80,100,190,100,190,20],185,[]],
  ["Jirachi","Jirachite","Steel/Psychic","Prankster",[100,110,110,140,110,130],191,[]],
  ["Deoxys","Deoxysite","Psychic","DNA Shift",[50,175,75,175,75,150],192,[]],
- ["Deoxys-Attack","Deoxysite","Psychic","DNA Shift",[50,210,30,210,30,170],192,[]],
+ ["Deoxys-Attack","Deoxysite","Psychic","DNA Shift",[50,190,50,190,50,170],192,[]],
  ["Deoxys-Defense","Deoxysite","Psychic","DNA Shift",[50,70,210,70,210,90],192,[]],
  ["Deoxys-Speed","Deoxysite","Psychic","DNA Shift",[50,105,100,105,100,240],192,[]]
 ];

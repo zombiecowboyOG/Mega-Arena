@@ -125,10 +125,10 @@ rows.push(["Regirock-Mega","Clear Body","","Brave","bulkyPhysical","Stone Edge|B
 rows.push(["Regice-Mega","Clear Body","","Quiet","bulkySpecial","Ice Beam|Thunderbolt|Focus Blast|Rest"]);
 rows.push(["Registeel-Mega","Clear Body","","Relaxed","physicalwall","Body Press|Iron Head|Stealth Rock|Rest"]);
 rows.push(["Jirachi-Mega","Serene Grace","","Timid","special","Psychic|Flash Cannon|Calm Mind|Wish"]);
-rows.push(["Deoxys-Mega","Pressure","","Naive","special","Psycho Boost|Superpower|Ice Beam|Recover"]);
-rows.push(["Deoxys-Attack-Mega","Pressure","","Naive","special","Psycho Boost|Superpower|Shadow Ball|Ice Beam"]);
-rows.push(["Deoxys-Defense-Mega","Pressure","","Bold","physicalwall","Psychic|Recover|Taunt|Stealth Rock"]);
-rows.push(["Deoxys-Speed-Mega","Pressure","","Timid","fastSupport","Psychic|Recover|Taunt|Ice Beam"]);
+rows.push(["Deoxys-Mega","Pressure","","Timid","special","Psychic|Ice Beam|Recover|Nasty Plot"]);
+rows.push(["Deoxys-Attack-Mega","Pressure","","Timid","special","Psychic|Ice Beam|Recover|Nasty Plot"]);
+rows.push(["Deoxys-Defense-Mega","Pressure","","Timid","special","Psychic|Ice Beam|Recover|Nasty Plot"]);
+rows.push(["Deoxys-Speed-Mega","Pressure","","Timid","special","Psychic|Ice Beam|Recover|Nasty Plot"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

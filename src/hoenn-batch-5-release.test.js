@@ -23,7 +23,8 @@ test('Final Hoenn custom ability mechanics',()=>{const a=makeCustomAbilities(Dex
  p.isActive=true;p.isSkyDropped=()=>false;foe.runStatusImmunity=()=>true;ctx.effectState={target:p};ctx.validTarget=()=>true;ctx.debug=()=>{};
  const redirect=(target,move)=>a.soulmate.onFoeRedirectTarget.call(ctx,target,foe,null,move);
  assert.equal(redirect(ally,{target:'normal'}),p);assert.equal(redirect(p,{target:'normal'}),undefined);assert.equal(redirect(ally,{target:'allAdjacentFoes'}),undefined);
- foe.runStatusImmunity=()=>false;assert.equal(redirect(ally,{target:'normal'}),undefined);
+ foe.runStatusImmunity=()=>false;assert.equal(redirect(ally,{target:'normal',flags:{powder:1}}),p);assert.equal(redirect(ally,{target:'normal',tracksTarget:true}),undefined);assert.equal(redirect(ally,{target:'normal',smartTarget:true}),undefined);
+ foe.hasAbility=x=>x==='stalwart';assert.equal(redirect(ally,{target:'normal'}),undefined);foe.hasAbility=x=>x==='propellertail';assert.equal(redirect(ally,{target:'normal'}),undefined);foe.hasAbility=()=>false;assert.equal(redirect(ally,{target:'normal'}),p);
  assert.equal(a.permafrost.onSetStatus.call(ctx,{id:'brn'},p),false);assert.equal(a.permafrost.onEffectiveness.call(ctx,1,p,'Ice',{type:'Fire'}),0);
  assert.equal(a.perfectalloy.onSourceModifyDamage.call(ctx,50,foe,p,{category:'Physical'}),.75);p.boosts.atk=1;assert.equal(a.perfectalloy.onSourceModifyDamage.call(ctx,50,foe,p,{category:'Physical'}),undefined);
 });

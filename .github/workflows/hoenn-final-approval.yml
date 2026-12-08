@@ -1,0 +1,21 @@
+name: Final Hoenn approval verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hoenn-final-approval.yml'
+      - 'src/soulmate-release.test.js'
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run sprites:za
+      - run: node --test src/soulmate-release.test.js src/deoxys-release.test.js src/hoenn-batch-5-release.test.js src/builds.test.js src/arena-ai.test.js

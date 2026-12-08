@@ -8,11 +8,10 @@
     "regirock",
     "regice",
     "registeel",
-    "jirachi"
-  ],
-  "pending": [
+    "jirachi",
     "deoxys"
   ],
+  "pending": [],
   "luvdisc": {
     "stats": [
       43,
@@ -23,11 +22,26 @@
       47
     ],
     "ability": "Soulmate",
-    "effect": "Constant Rage Powder; standard immunities, no mitigation.",
+    "effect": "Constant redirection of opposing single-target moves, including powder moves; spread attacks and explicit redirection bypasses unaffected.",
     "singles": 50,
     "doubles": 45,
     "workflowRun": "47986814465",
-    "sourceCommit": "29863b53ade5ad85f43c65fe2b45aaf41207c23d"
+    "sourceCommit": "29863b53ade5ad85f43c65fe2b45aaf41207c23d",
+    "postBenchmarkChange": "Powder immunity no longer bypasses redirection; normal immunity to the move itself is retained."
   },
-  "deoxysReview": "47987735751"
+  "deoxysReview": "47987735751",
+  "deoxys": {
+    "attackStats": [
+      50,
+      190,
+      50,
+      190,
+      50,
+      170
+    ],
+    "build": "Timid, HP252 SpA252 Spe4; Psychic/Ice Beam/Recover/Nasty Plot singles; Protect instead of Nasty Plot doubles",
+    "ai": "active",
+    "reviewRun": "47987735751",
+    "postBenchmarkChange": "Attack Forme stat redistribution approved but not yet benchmarked."
+  }
 }

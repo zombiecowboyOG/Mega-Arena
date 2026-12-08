@@ -8,7 +8,7 @@ import {dnaForms} from './abilities.js';
 const names=Object.values(dnaForms);
 test('Deoxys legal builds and same-stone mapping for all four Formes',()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex)),singles=buildCatalog(Dex,dex),stone=dex.items.get('Deoxysite');
- for(const catalog of [singles,doublesCatalog(Dex,dex,singles)])for(const name of names){const p=catalog.find(x=>x.label===name);assert.ok(p?.curated,name);assert.equal(p.megaAbility,'DNA Shift');assert.equal(stone.megaStone[p.set.species],name);assert.equal(Object.values(dex.species.get(name).baseStats).reduce((a,b)=>a+b,0),700);assert.equal(p.set.moves.length,4);requireValidTeam(Dex,dex,[p.set]);}
+ for(const catalog of [singles,doublesCatalog(Dex,dex,singles)])for(const name of names){const p=catalog.find(x=>x.label===name);assert.ok(p?.curated,name);assert.equal(p.megaAbility,'DNA Shift');assert.equal(stone.megaStone[p.set.species],name);assert.equal(Object.values(dex.species.get(name).baseStats).reduce((a,b)=>a+b,0),700);assert.equal(p.set.moves.length,4);assert.equal(p.set.nature,'Timid');assert.deepEqual(p.set.evs,{hp:252,spa:252,spe:4});assert.deepEqual(p.set.moves,catalog===singles?['Psychic','Ice Beam','Recover','Nasty Plot']:['Psychic','Ice Beam','Recover','Protect']);if(name==='Deoxys-Attack-Mega')assert.deepEqual(dex.species.get(name).baseStats,{hp:50,atk:190,def:50,spa:190,spd:50,spe:170});requireValidTeam(Dex,dex,[p.set]);}
 });
 for(const name of names)test('DNA Shift retains starting Forme, consumes action and preserves battle state: '+name,{timeout:20000},async()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex)),bs=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(bs),entry=customMegas.find(x=>x.name===name);

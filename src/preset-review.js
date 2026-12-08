@@ -1716,10 +1716,10 @@ export const johtoBatchPresets={
  "regicemega": {"ability":"Clear Body","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"def":4},"singles":["Ice Beam","Thunderbolt","Focus Blast","Rest"],"doubles":["Ice Beam","Thunderbolt","Focus Blast","Protect"]},
  "registeelmega": {"ability":"Clear Body","nature":"Relaxed","role":"physicalwall","evs":{"hp":252,"def":252,"spd":4},"singles":["Body Press","Iron Head","Stealth Rock","Rest"],"doubles":["Body Press","Iron Head",["Thunder Wave","Icy Wind"],"Protect"]},
  "jirachimega": {"ability":"Serene Grace","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Psychic","Flash Cannon","Calm Mind","Wish"],"doubles":["Psychic","Flash Cannon","Helping Hand","Protect"]},
- "deoxysmega": {"ability":"Pressure","nature":"Naive","role":"special","evs":{"spa":252,"spe":252,"atk":4},"singles":["Psycho Boost","Superpower","Ice Beam","Recover"],"doubles":["Psychic","Ice Beam","Superpower","Protect"]},
- "deoxysattackmega": {"ability":"Pressure","nature":"Naive","role":"special","evs":{"spa":252,"spe":252,"atk":4},"singles":["Psycho Boost","Superpower","Shadow Ball","Ice Beam"],"doubles":["Psychic","Ice Beam","Superpower","Protect"]},
- "deoxysdefensemega": {"ability":"Pressure","nature":"Bold","role":"physicalwall","evs":{"hp":252,"def":252,"spd":4},"singles":["Psychic","Recover","Taunt","Stealth Rock"],"doubles":["Psychic","Recover",["Thunder Wave","Taunt","Reflect","Light Screen"],"Protect"]},
- "deoxysspeedmega": {"ability":"Pressure","nature":"Timid","role":"fastSupport","evs":{"hp":252,"spe":252,"spa":4},"singles":["Psychic","Recover","Taunt","Ice Beam"],"doubles":["Psychic","Ice Beam",["Thunder Wave","Taunt","Reflect","Light Screen"],"Protect"]}
+ "deoxysmega": {"ability":"Pressure","nature":"Timid","role":"special","evs":{"hp":252,"spa":252,"spe":4},"singles":["Psychic","Ice Beam","Recover","Nasty Plot"],"doubles":["Psychic","Ice Beam","Recover","Protect"]},
+ "deoxysattackmega": {"ability":"Pressure","nature":"Timid","role":"special","evs":{"hp":252,"spa":252,"spe":4},"singles":["Psychic","Ice Beam","Recover","Nasty Plot"],"doubles":["Psychic","Ice Beam","Recover","Protect"]},
+ "deoxysdefensemega": {"ability":"Pressure","nature":"Timid","role":"special","evs":{"hp":252,"spa":252,"spe":4},"singles":["Psychic","Ice Beam","Recover","Nasty Plot"],"doubles":["Psychic","Ice Beam","Recover","Protect"]},
+ "deoxysspeedmega": {"ability":"Pressure","nature":"Timid","role":"special","evs":{"hp":252,"spa":252,"spe":4},"singles":["Psychic","Ice Beam","Recover","Nasty Plot"],"doubles":["Psychic","Ice Beam","Recover","Protect"]}
 };
 export function refinePreset(dex,p,form,pool,format='singles'){
  const s={...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},bs=form.baseStats;
