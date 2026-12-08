@@ -1615,7 +1615,7 @@ async function start(challenge=false,frontier=false,royale=null){
   (async()=>{for await(const chunk of streams.p1){if(token!==serial)return;playback.push(chunk)}})().catch(failed);
   await streams.omniscient.write('>start '+JSON.stringify({formatid:doubles?'gen9megaarenadoubles':'gen9megaarena'}));
    const shinyBattle=session.shinies;
-   if(royale?.legendary)installLegendaryBattle(battleStream.battle,royale.legendary);
+   if(royale?.legendary)installLegendaryBattle(battleStream.battle,royale.legendary,royale);
    if(slots&&(challenge&&run.permanentFainting||frontier&&['pyramid','castle'].includes(run.facility))){session.carriedSlots=[...slots];session.carriedSize=run.team.length;}
    if(loneDoubles)battleStream.battle.megaArenaLoneSetup=initLoneDoubles;
    if(frontier&&run.facility==='arena'){
