@@ -8,6 +8,8 @@ import {trainers,trainerAceMega} from './trainers.js';
 import {frontierBrains} from './frontier.js';
 import {isLegendaryExclusive} from './legendary-battles.js';
 import {infinitePool,infiniteStatus} from './infinite-royale.js';
+import {namedInfiniteRows,namedInfiniteTrainers} from './named-infinite-trainers.js';
+import {trainerSpriteCandidates} from './trainer-sprites.js';
 import {pwtEligiblePool,pwtPool} from './pwt.js';
 import {freshRoyale,loadRoyale,validRoyale,royaleTrainers,royaleEncounter,royaleOpponentTeam,finishRoyale,royaleRewardSources,ROYALE_RANKS} from './royale.js';
 test('26 approved ranks and distinct national ace reservations',()=>{
@@ -62,6 +64,27 @@ test('finite pool covers every remaining released Mega without duplicate reserva
  for(const t of pool)assert.equal(trainerAceMega(t,catalog).split(':').at(-1),t.preferredMega);
 });
 
+test('named Infinite opponents preserve Mega-based saves, unique identities and credited portraits',t=>{
+ const pool=infinitePool(),existing=pwtPool('masters').filter(x=>!x.key.startsWith('infinite-'));
+ const existingNames=new Set(existing.map(x=>id(x.name))),named=pool.filter(x=>namedInfiniteTrainers[x.preferredMega]);
+ const missing=pool.filter(x=>!namedInfiniteTrainers[x.preferredMega]).map(x=>x.preferredMega);
+ const inactive=namedInfiniteRows.filter(([key])=>!pool.some(t=>t.preferredMega===key)).map(x=>x[0]);
+ t.diagnostic('INFINITE_NAMES '+JSON.stringify({total:pool.length,named:named.length,missing,inactive}));
+ assert.equal(new Set(namedInfiniteRows.map(x=>x[0])).size,namedInfiniteRows.length);
+ assert.equal(new Set(namedInfiniteRows.map(x=>id(x[1]))).size,namedInfiniteRows.length);
+ assert.equal(new Set(namedInfiniteRows.map(x=>x[4])).size,namedInfiniteRows.length);
+ assert.deepEqual(inactive,[],'Named assignments must match a genuinely unreserved released Mega');
+ for(const t of named){
+  const row=namedInfiniteTrainers[t.preferredMega];
+  assert.equal(t.key,'infinite-'+t.preferredMega);
+  assert.equal(t.name,row.name);assert.equal(t.role,row.role);assert.ok(!existingNames.has(id(t.name)),t.name);
+  assert.deepEqual(trainerSpriteCandidates[t.key],[row.portrait]);
+  assert.ok(row.portrait.artist,t.name);
+  const progress={...freshRoyale(),singles:{cleared:26,infiniteWins:1,streak:1,best:1},infiniteDefeated:[t.key]};
+  assert.ok(!pwtEligiblePool(null,null,freshRoyale()).some(x=>x.key===t.key));
+  assert.deepEqual(pwtEligiblePool(null,null,loadRoyale(JSON.stringify(progress))).find(x=>x.key===t.key),t);
+ }
+});
 test('remaining collection budget covers the released catalogue and is earned only through unique Infinite wins',t=>{
  const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),collection=freshCollection(),other=otherRewardBudget(),budget=infiniteBudget(catalog);
  assert.deepEqual(other,{pokemon:314,megas:231});
