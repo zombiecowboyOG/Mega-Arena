@@ -97,6 +97,6 @@ test('endgame repeat credits require every mode in both formats and are never re
  assert.equal(pwtRewardSources(p).reduce((n,r)=>n+r.megas,0),2);
  assert.ok(validPwt(p));assert.deepEqual(loadPwt(JSON.stringify(p)),p);
  const claimed={...freshCollection(),claimed:{'pwt:masters:singles':{pokemon:3,megas:1}}};
- assert.equal(pendingRewards(claimed,challenge,frontier,[],null,p).find(r=>r.key==='pwt:masters:singles').pokemon,3);
+ assert.equal(pendingRewards(claimed,challenge,null,[],null,p).find(r=>r.key==='pwt:masters:singles').pokemon,3);
  assert.equal(validPwt({...p,records:{...p.records,'masters:singles':{...p.records['masters:singles'],endgameWins:99}}}),false);
 });
