@@ -25,7 +25,7 @@ test('all available restricted pools can complete legal drafts in both formats',
   requireLeagueTeam(dex,builds,league,team,chosen.preset.id);assert.deepEqual(validateTeam(Dex,dex,team),[]);
  }
 });
-test('specialized regional clears are stored independently and reward only first completion',()=>{
+test('specialized regional clears are stored independently and reward each newly attained tier once',()=>{
  const league={kind:'monotype',value:'Water'},gate=[...catalog,...trainers.map(t=>({mega:true,id:t.preferredMega||'testmega-'+t.ace,base:t.ace}))],pool=leagueCatalog(dex,catalog,league);
  // Gate-only entries are not draft presets; use a test catalogue with complete trainer ace metadata.
  const full=gate.map(p=>p.set?p:{...p,set:{species:p.base},types:dex.species.get(p.base).types});
@@ -37,5 +37,7 @@ test('specialized regional clears are stored independently and reward only first
  assert.equal(p.run.status,'complete');assert.equal(p.hall.length,0);assert.deepEqual(p.badges,{});assert.equal(specializedBest(p).length,1);assert.deepEqual(loadProgress(JSON.stringify(p)),p);
  const rewards=pendingRewards(freshCollection(),p);assert.equal(rewards.length,1);assert.equal(rewards[0].pokemon,3);assert.equal(rewards[0].megas,2);
  const h=p.specializedHall[0],repeat={...p,specializedHall:[h,{...h,id:'repeat',difficulty:'hard',tier:'ultraball'},{...h,id:'different-type',league:{kind:'monotype',value:'Fire'}}]};
- assert.equal(pendingRewards(freshCollection(),repeat).length,2);
+ const rows=pendingRewards(freshCollection(),repeat);assert.equal(rows.length,3);
+ assert.deepEqual(rows.map(r=>[r.key,r.pokemon,r.megas]),[['hall:different-type',3,2],['hall:repeat',3,2],['hall:'+h.id,3,2]]);
+ const again={...repeat,specializedHall:[...repeat.specializedHall,{...h,id:'same-ultra',difficulty:'hard',tier:'ultraball'}]};assert.deepEqual(pendingRewards(freshCollection(),again),rows);
 });
