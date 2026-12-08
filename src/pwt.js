@@ -6,6 +6,7 @@ import {frontierBrains,facilities,frontierFormatsFor} from './frontier.js';
 import {royaleTrainers,royaleRival} from './royale.js';
 import {trainerVictoryKeys,regions} from './nuzlocke.js';
 import {pwtNewTrainers} from './pwt-trainers.js';
+import {validLegendary} from './legendary-battles.js';
 import {validMulti,multiRewards} from './multi-battle.js';
 import {validRoyal,royalRewards} from './battle-royal.js';
 import {infinitePool,infiniteDefeated} from './infinite-royale.js';
@@ -41,7 +42,7 @@ export function validPwt(p){
  if(!p||p.version!==1||!p.records||Array.isArray(p.records)||typeof p.records!=='object')return false;
  for(const [k,v] of Object.entries(p.records)){const [d,f,...rest]=k.split(':');if(rest.length||!validDivision(d)||!validFormat(f)||!v||!count(v.wins)||v.wins<1||(v.endgameWins!==undefined&&(!count(v.endgameWins)||v.endgameWins>=v.wins))||!Array.isArray(v.team)||v.team.length!==pwtSize(f)||!v.team.every(x=>typeof x==='string'&&/^[a-z0-9]+$/.test(x))||typeof v.mega!=='string'||!v.mega||typeof v.date!=='string'||!Number.isFinite(Date.parse(v.date)))return false;}
  if(p.battles!==undefined&&(!p.battles||Array.isArray(p.battles)||Object.entries(p.battles).some(([k,v])=>{const [f,trainer,...rest]=k.split(':');return rest.length||!validFormat(f)||!lookup(trainer)||!v||!['win','loss','draw','forfeit'].every(x=>count(v[x]));})))return false;
- if(p.multi!==undefined&&!validMulti(p.multi)||p.battleRoyal!==undefined&&!validRoyal(p.battleRoyal))return false;
+ if(p.multi!==undefined&&!validMulti(p.multi)||p.battleRoyal!==undefined&&!validRoyal(p.battleRoyal)||p.legendary!==undefined&&!validLegendary(p.legendary))return false;
  if(p.run===null)return true;
  const r=p.run;
  return !!r&&typeof r.id==='string'&&r.id.length>0&&validDivision(r.division)&&validFormat(r.format)&&validTeam(r.team,r.format)&&typeof r.mega==='string'&&!!r.mega&&Array.isArray(r.entrants)&&r.entrants.length===7&&r.entrants.every(k=>!!lookup(k)&&pwtPool(r.division).some(t=>t.key===k))&&new Set(r.entrants.map(k=>owner(lookup(k)))).size===7&&count(r.seed)&&r.seed<=0xffffffff&&count(r.round)&&r.round<=3&&['ready','battle','failed','complete'].includes(r.status)&&(r.status==='complete'?r.round===3:r.round<3);
