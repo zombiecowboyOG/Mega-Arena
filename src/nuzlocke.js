@@ -81,8 +81,12 @@ export function hasCrestAtDifficulty(progress,megaId,run=progress.run){
  const record=run?.league?specializedRecords(progress).filter(h=>h.mega===megaId&&h.region===run.region&&h.format===formatFor(run)&&leagueKey(h.league)===leagueKey(run.league)).reduce((best,h)=>!best||ballRank(h)>ballRank(best)?h:best,null):progress.badges?.[megaId]?.[key];
  return !!record&&(run?.difficulty==='hard'&&run.permanentFainting?ballTier(record)==='masterball':(difficultyRank[record.difficulty]??-1)>=(difficultyRank[run?.difficulty]??Infinity));
 }
+export function ownedChallengeCatalog(catalog,collection){
+ const pokemon=new Set(collection.pokemon),megas=new Set(collection.megas);
+ return catalog.filter(p=>p.mega?megas.has(p.id)&&pokemon.has(id(p.set.species)):pokemon.has(p.id));
+}
 export function challengeDraftOptions(dex,catalog,picks,progress,run=progress.run,rng=Math.random){
- return draftOptions(dex,catalog,picks,rng,{preferredMega:mega=>!hasCrestAtDifficulty(progress,mega.id,run),restricted:!!run?.league});
+ return draftOptions(dex,catalog,picks,rng,{preferredMega:mega=>!hasCrestAtDifficulty(progress,mega.id,run),restricted:true});
 }
 // Recover incomplete/obsolete offer lists without changing the route, selected
 // Pokémon, earned crests or other saved progress. A valid list stays intact.
@@ -94,10 +98,10 @@ export function recoverDraftOffers(dex,catalog,progress,run=progress.run,rng=Mat
  const family=p=>p.family||id(p.base);
  const choices=(run.choices||[]).map(key=>byId.get(key));
  const finalNeedsMega=picks.length===5&&!draftMegas(catalog,picks).length;
- const valid=(choices.length===3||run.league&&choices.length>=1&&choices.length<=3)&&choices.every(p=>p&&!p.mega&&!occupiesMegaSlot(dex,p.set)&&(!finalNeedsMega||draftMegas(catalog,[p]).length))&&new Set([...picks,...choices].map(family)).size===picks.length+choices.length;
+ const valid=(choices.length>=1&&choices.length<=3)&&choices.every(p=>p&&!p.mega&&!occupiesMegaSlot(dex,p.set)&&(!finalNeedsMega||draftMegas(catalog,[p]).length))&&new Set([...picks,...choices].map(family)).size===picks.length+choices.length;
  if(valid)return run.choices;
  const next=challengeDraftOptions(dex,catalog,picks,progress,run,rng).map(p=>p.id);
- if(next.length!==3&&!(run.league&&next.length>=1&&next.length<=3))throw Error('Unable to generate legal draft choices.');
+ if(next.length<1||next.length>3)throw Error('Unable to generate legal draft choices.');
  return next;
 }
 export const potentialBall=run=>ballTier({difficulty:run?.difficulty,permanentFainting:run?.permanentFainting??(run?.status==='complete'?undefined:false),flawless:run?.faintTracking===true&&run?.faints===0});
@@ -197,7 +201,7 @@ export function loadProgress(raw){
   return p;
  }catch{return freshProgress();}
 }
-export function beginRun(progress,region,difficulty,options,rng=Math.random,format='singles',catalog,permanentFainting=false,league=undefined,dex=undefined){
+export function beginRun(progress,region,difficulty,options,rng=Math.random,format='singles',catalog,permanentFainting=false,league=undefined,dex=undefined,collection=undefined){
  const r=getRegion(region);
  if(!r?.trainers.length)throw Error('This regional league is not available yet.');
  if(!['singles','doubles'].includes(format))throw Error('Choose Singles or Doubles.');
@@ -206,18 +210,21 @@ export function beginRun(progress,region,difficulty,options,rng=Math.random,form
  requireRegionalMegas(region,catalog);
  if(!validLeague(league))throw Error('Choose a valid league restriction.');
  if(league){if(!dex||!leagueAvailability(dex,catalog,league).available)throw Error('Not enough eligible Pokémon or released Megas for this league.');const allowed=leagueCatalog(dex,catalog,league);if(!options.every(k=>allowed.some(p=>!p.mega&&p.id===k)))throw Error('Invalid specialized draft options.');}
- if((options.length!==3&&!(league&&options.length>=1&&options.length<=3))||new Set(options).size!==options.length)throw Error('Draft requires three different choices.');
+ if(collection){const owned=ownedChallengeCatalog(catalog,collection);if(!dex||!leagueAvailability(dex,owned,league).available)throw Error('Unlock at least six eligible Pokémon families and one compatible Mega before drafting.');const allowed=leagueCatalog(dex,owned,league);if(!options.every(k=>allowed.some(p=>!p.mega&&p.id===k)))throw Error('Draft choices must be unlocked Pokémon.');}
+ if(options.length<1||options.length>3||new Set(options).size!==options.length)throw Error('Draft requires one to three distinct choices.');
  return {...progress,run:{id:runID(),startedAt:new Date().toISOString(),region,difficulty,format,...(league?{league:{...league}}:{}),permanentFainting:permanentFainting===true,faintedSlots:[],faints:0,faintTracking:true,route:createRoute(region,rng,format),status:'draft',picks:[],choices:[...options],stage:0,mega:null,team:null,history:[]}};
 }
-export function pickPokemon(progress,pick,nextOptions){
+export function pickPokemon(progress,pick,nextOptions,catalog=undefined,collection=undefined){
  const r=progress.run;if(r?.status!=='draft'||r.picks.length>=6||!r.choices.includes(pick)||r.picks.includes(pick))throw Error('Choose one of the offered Pokémon.');
+ if(collection){const allowed=new Set(ownedChallengeCatalog(catalog,collection).filter(p=>!p.mega).map(p=>p.id));if(![...r.picks,pick,...nextOptions].every(k=>allowed.has(k)))throw Error('Draft choices must be unlocked Pokémon.');}
  const picks=[...r.picks,pick];
- if(picks.length<6&&((nextOptions.length!==3&&!(r.league&&nextOptions.length>=1&&nextOptions.length<=3))||new Set(nextOptions).size!==nextOptions.length||nextOptions.some(n=>picks.includes(n))))throw Error('Invalid next draft options.');
+ if(picks.length<6&&((nextOptions.length<1||nextOptions.length>3)||new Set(nextOptions).size!==nextOptions.length||nextOptions.some(n=>picks.includes(n))))throw Error('Invalid next draft options.');
  return {...progress,run:{...r,picks,choices:picks.length===6?[]:[...nextOptions]}};
 }
-export function lockTeam(progress,team,megaId,dex,catalog){
+export function lockTeam(progress,team,megaId,dex,catalog,collection=undefined){
  const r=progress.run;
  if(r?.status!=='draft'||r.picks.length!==6||team.length!==6||!megaId)throw Error('Complete the draft and select your Mega first.');
+ if(collection){const owned=ownedChallengeCatalog(catalog,collection);const chosen=owned.find(p=>p.mega&&p.id===megaId);if(!chosen||team.some((set,i)=>!owned.some(p=>!p.mega&&p.id===r.picks[i]&&id(p.set.species)===id(set.species))))throw Error('The locked draft must use unlocked Pokémon and an unlocked Mega.');if(team.filter(set=>occupiesMegaSlot(dex,set)).length!==1||!team.some(set=>id(set.species)===id(chosen.set.species)&&occupiesMegaSlot(dex,set)))throw Error('Select your unlocked Mega.');}
  if(r.league){requireLeagueTeam(dex,catalog,r.league,team,megaId);const builds=leagueCatalog(dex,catalog,r.league);if(team.some((s,i)=>!builds.some(p=>!p.mega&&p.id===r.picks[i]&&id(p.set.species)===id(s.species))))throw Error('The locked team must match the draft.');}
  const {draftLoadout,...locked}=r;
  return {...progress,run:{...locked,team:clone(team),mega:megaId,status:'ready',...(r.permanentFainting?{conditions:Array(6).fill(null)}:{})}};
