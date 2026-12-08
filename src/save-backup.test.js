@@ -44,3 +44,12 @@ test('Royale progress and claimed rewards survive backup and old backups default
 
 import {freshPwt} from './pwt.js';
 test('PWT trophies, trainer outcomes and reward ledger survive old and new save backups',()=>{const pwt={...freshPwt(),records:{'masters:singles':{wins:1,date:'2026-12-08T00:00:00Z',team:['jolteon','blastoise','nidoking'],mega:'jolteonmega'}},battles:{'singles:brock':{win:1,loss:0,draw:0,forfeit:0}}};const old=makeBackup(data());assert.deepEqual(old.data.pwt,freshPwt());const collection=old.data.collection;collection.claimed['pwt:masters:singles']={pokemon:1,megas:0};const doc=makeBackup({...data(),pwt,collection}),storage=store();restoreBackup(storage,doc);assert.deepEqual(JSON.parse(storage.getItem('mega.pwt.v1')),pwt);assert.equal(backupSummary(doc).pwtWins,1);assert.deepEqual(JSON.parse(storage.getItem('mega.collection.v1')).claimed,collection.claimed);});
+
+test('Pokédex encounters are preserved in full saves and old saves remain compatible',()=>{
+ const raw=data(),old=makeBackup(raw);assert.equal(old.data.collection.seen,undefined);
+ const collection={...old.data.collection,seen:['charizard','charizardmegax']};
+ const doc=makeBackup({...raw,collection}),storage=store();restoreBackup(storage,doc);
+ assert.deepEqual(JSON.parse(storage.getItem('mega.collection.v1')).seen,collection.seen);
+ assert.deepEqual(parseBackup(JSON.stringify(doc)).data.collection.seen,collection.seen);
+ assert.throws(()=>makeBackup({...raw,collection:{...collection,seen:['bad id']}}),/collection/);
+});
