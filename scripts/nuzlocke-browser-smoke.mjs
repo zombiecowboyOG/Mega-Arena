@@ -91,17 +91,12 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'ready');
   await page.locator('#challenge-return').click();
   await page.locator('[data-tab="battle"]').click();
-  // Native option.disabled is the actual selection gate; Playwright's actionability checks are not reliable for hidden option elements on mobile.
-  assert.equal(await page.locator('#side2-source option[value="sinnoh-cynthia"]').evaluate(el=>el.disabled),true);
-  assert.equal(await page.locator('#side2-source option[value="unova-marshall"]').evaluate(el=>el.disabled),true);
-  assert.equal(await page.locator('#side1-source option[value="sinnoh-cynthia"]').evaluate(el=>el.disabled),true);
-  assert.equal(await page.locator('#side2-source option[value="brock"]').evaluate(el=>el.disabled),false);
-  await page.selectOption('#side2-source','brock');
-  assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Brock trainer sprite');
-  assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
+  assert.equal(await page.locator('#side2-source option').count(),1);
+  assert.equal(await page.locator('#side2-source option[value="random"]').count(),1);
+  assert.equal(await page.locator('#side1-source option[value="brock"]').count(),0);
+  assert.equal(await page.locator('#side1-source option[value="sinnoh-cynthia"]').count(),0);
   // Development playtests intentionally remain unrestricted.
   assert.equal(await page.locator('#test-opponent option[value="sinnoh-cynthia"]').evaluate(el=>el.disabled),false);
-  await page.selectOption('#side2-source','random');
   assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
   // Reopen the preview and start a real regional battle. Merely opening it must not forfeit or advance the run.
   await page.locator('[data-tab="nuzlocke"]').click();await page.locator('#challenge-next').click();
@@ -114,15 +109,13 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'failed');
   const recorded=await page.evaluate(()=>localStorage.getItem('mega.stats.v1'));
   assert.ok(Object.values(JSON.parse(recorded).rows).some(row=>row.mode==='challenge'&&row.forfeits===1));
-  // A normal Battle-tab match is practice, even if the player forfeits.
-  // Starting a battle intentionally collapses the settings panel; reopen it as a player would.
+  // A normal Battle-tab match is randomized practice, even if the player forfeits.
   if(!await page.locator('#match-settings').evaluate(el=>el.open))await page.locator('#match-settings > summary').click();
-  await page.selectOption('#battle-mode','human');await page.selectOption('#battle-format',format);await page.selectOption('#side1-source','random');await page.selectOption('#side2-source','brock');
+  await page.selectOption('#battle-mode','human');await page.selectOption('#battle-format',format);await page.selectOption('#side1-source','random');await page.selectOption('#side2-source','random');
   await page.locator('#start').click();await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
-  assert.equal(await page.locator('#arena-message').textContent(),'Gym Leader Brock wants to battle');
-  assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
+  assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
   assert.equal(await page.locator('#damage-calculator').evaluate(el=>el.open),false);
-  if(format==='singles'){await page.locator('#actions button').first().click();}else{await page.locator('#double-selection .double-options button').first().click();assert.equal(await page.locator('#arena-message').textContent(),'Gym Leader Brock wants to battle');assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());await page.locator('#double-selection .double-options button').first().click();}
+  if(format==='singles'){await page.locator('#actions button').first().click();}else{await page.locator('#double-selection .double-options button').first().click();await page.locator('#double-selection .double-options button').first().click();}
   await page.waitForFunction(()=>/Choose (your move|actions for both Pokémon)/.test(document.getElementById('prompt').textContent));
   assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
   assert.ok(!(await page.locator('#arena-message').textContent()).includes('wants to battle'));
@@ -538,8 +531,8 @@ try{
   const pwtTeam=Teams.export(['jolteonmega','blastoise','nidoking','arcanine'].slice(0,format==='doubles'?4:3).map(id=>starterBuilds.find(p=>p.id===id).set));
   await page.evaluate(({format,pwtTeam})=>{const lib=JSON.parse(localStorage.getItem('mega.teams.v1'));lib.teams.push({id:'pwt-smoke',name:'PWT smoke',format,text:pwtTeam});localStorage.setItem('mega.teams.v1',JSON.stringify(lib));},{format,pwtTeam});
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="pwt"]').click();await page.locator('#pwt-format').selectOption(format);
-  assert.equal(await page.locator('#pwt-division option').count(),18);await page.locator('#pwt-division').selectOption('leaders');assert.ok(await page.locator('#pwt-start').isDisabled());
-  await page.locator('#pwt-division').selectOption('rivals');await page.locator('#pwt-team-source').selectOption('pwt-smoke');await page.locator('#pwt-start').click();
+  assert.equal(await page.locator('#pwt-division option').count(),1);assert.equal(await page.locator('#pwt-division').inputValue(),'masters');
+  await page.locator('#pwt-team-source').selectOption('pwt-smoke');await page.locator('#pwt-start').click();
   assert.match(await page.locator('#pwt-progress').textContent(),/Round 1\/3/);assert.equal(await page.locator('#pwt-bracket .panel').count(),3);
   await page.locator('#pwt-next').click();await page.locator('#start').click();await page.waitForFunction(()=>['Choose your lead','Choose two leads'].includes(document.getElementById('prompt').textContent));
   assert.match(await page.locator('#arena-message').textContent(),/wants to battle/);
