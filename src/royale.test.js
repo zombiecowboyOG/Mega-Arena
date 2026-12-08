@@ -7,7 +7,7 @@ import {validateTeam} from './validation.js';
 import {trainers,trainerAceMega} from './trainers.js';
 import {frontierBrains} from './frontier.js';
 import {isLegendaryExclusive} from './legendary-battles.js';
-import {infinitePool,infiniteStatus} from './infinite-royale.js';
+import {infinitePool,infiniteStatus,sharedMegaAce,infiniteDefeated} from './infinite-royale.js';
 import {namedInfiniteRows,namedInfiniteTrainers} from './named-infinite-trainers.js';
 import {trainerSpriteCandidates} from './trainer-sprites.js';
 import {pwtEligiblePool,pwtPool} from './pwt.js';
@@ -59,8 +59,8 @@ test('Royale claims are format-specific, one-time, and persisted in the collecti
 
 test('finite pool covers every remaining released Mega without duplicate reservations',()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),pool=infinitePool(),old=pwtPool('masters').filter(t=>!t.key.startsWith('infinite-'));
- const reserved=new Set(old.flatMap(t=>[t.preferredMega||id(t.ace)+'mega',trainerAceMega(t,catalog).split(':').at(-1)]));
- assert.deepEqual(pool.map(t=>t.preferredMega).sort(),catalog.filter(p=>p.mega&&!reserved.has(p.id)&&!isLegendaryExclusive(p)).map(p=>p.id).sort());
+ const reserved=new Set(old.flatMap(t=>[t.preferredMega||id(t.ace)+'mega',trainerAceMega(t,catalog).split(':').at(-1)]).map(sharedMegaAce));
+ assert.deepEqual(pool.map(t=>t.preferredMega).sort(),catalog.filter(p=>p.mega&&sharedMegaAce(p.id)===p.id&&!reserved.has(p.id)&&!isLegendaryExclusive(p)).map(p=>p.id).sort());
  for(const t of pool)assert.equal(trainerAceMega(t,catalog).split(':').at(-1),t.preferredMega);
 });
 
@@ -74,6 +74,7 @@ test('named Infinite opponents preserve Mega-based saves, unique identities and 
  assert.equal(new Set(namedInfiniteRows.map(x=>id(x[1]))).size,namedInfiniteRows.length);
  assert.equal(new Set(namedInfiniteRows.map(x=>x[4])).size,namedInfiniteRows.length);
  assert.deepEqual(inactive,[],'Named assignments must match a genuinely unreserved released Mega');
+ assert.deepEqual(missing,[],'Every distinct released Infinite ace has a named trainer');
  for(const t of named){
   const row=namedInfiniteTrainers[t.preferredMega];
   assert.equal(t.key,'infinite-'+t.preferredMega);
@@ -83,6 +84,17 @@ test('named Infinite opponents preserve Mega-based saves, unique identities and 
   const progress={...freshRoyale(),singles:{cleared:26,infiniteWins:1,streak:1,best:1},infiniteDefeated:[t.key]};
   assert.ok(!pwtEligiblePool(null,null,freshRoyale()).some(x=>x.key===t.key));
   assert.deepEqual(pwtEligiblePool(null,null,loadRoyale(JSON.stringify(progress))).find(x=>x.key===t.key),t);
+ }
+});
+test('shared Mega forms require only one trainer and preserve previous Tatsugiri wins',()=>{
+ const pool=infinitePool(),t=pool.find(t=>t.preferredMega==='tatsugiricurlymega');
+ assert.equal(t.name,'Salvatore');assert.ok(t.party.includes('Dondozo'));
+ assert.equal(pool.filter(t=>t.preferredMega.startsWith('tatsugiri')).length,1);
+ assert.equal(pool.filter(t=>t.preferredMega.startsWith('meowstic')).length,0);
+ for(const form of ['curly','droopy','stretchy']){
+  const p={...freshRoyale(),singles:{cleared:26,infiniteWins:1,streak:1,best:1},infiniteDefeated:['infinite-tatsugiri'+form+'mega']};
+  assert.ok(infiniteDefeated(p).has(t.key));assert.equal(infiniteStatus(p).cleared,1);
+  assert.ok(pwtEligiblePool(null,null,p).some(q=>q.key===t.key));
  }
 });
 test('remaining collection budget covers the released catalogue and is earned only through unique Infinite wins',t=>{
