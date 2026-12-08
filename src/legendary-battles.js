@@ -1,6 +1,8 @@
 // Dedicated legendary encounters; boss modifiers exist only in the live battle.
 import {id} from './roster.js';
-export const legendaryBosses=Object.freeze([
+import {bossHP,fusionBosses,fusionBossIds,requireLegendaryGate} from './legendary-progression.js';
+export {legendaryGate} from './legendary-progression.js';
+const familyBosses=[
  {id:'mewtwo',name:'Mewtwo',species:'Mewtwo',hp:2,description:'Alternates physical and special Mega forms; gains offensive boosts below half HP.'},
  {id:'groudon',name:'Groudon',species:'Groudon',hp:2,description:'Primal Reversion and harsh sunlight; Attack rises as HP falls.'},
  {id:'kyogre',name:'Kyogre',species:'Kyogre',hp:2,description:'Primal Reversion and heavy rain; Special Attack rises as HP falls.'},
@@ -27,18 +29,21 @@ export const legendaryBosses=Object.freeze([
  {"id":"koraidon","name":"Koraidon","species":"Koraidon","hp":2,"description":"Ancient sun-inspired physical offense; Attack and Speed rise.","phases":[{"atk":1,"def":1},{"atk":1,"spe":1}]},
  {"id":"miraidon","name":"Miraidon","species":"Miraidon","hp":2,"description":"Future electric terrain-inspired special offense; Special Attack and Speed rise.","phases":[{"spa":1,"spd":1},{"spa":1,"spe":1}]},
  {"id":"terapagos","name":"Terapagos","species":"Terapagos","hp":3,"description":"Stellar-inspired raid endurance; builds defenses, then mixed offense without enabling Terastallization.","phases":[{"def":1,"spd":1},{"atk":1,"spa":1}]}
-]);
+];
+export const legendaryBosses=Object.freeze([...familyBosses,...fusionBosses].map(b=>({...b,hp:bossHP[b.id],name:b.id==='necrozma'?'Ultra Necrozma':b.name,description:b.description||'Dedicated fusion encounter.'})));
+const familyIds=new Set(familyBosses.map(b=>b.id));
 const bossIds=new Set(legendaryBosses.map(b=>b.id));
 export const getLegendaryBoss=key=>legendaryBosses.find(b=>b.id===key);
 export function legendaryOwner(p){
  const base=id(p?.family||p?.base||p?.set?.species||'');
- if(bossIds.has(base))return base;
+ if(familyIds.has(base))return base;
  const species=id(p?.set?.species||p?.base||'');
- return legendaryBosses.find(b=>species===b.id||species.startsWith(b.id))?.id||null;
+ return familyBosses.find(b=>species===b.id||species.startsWith(b.id))?.id||null;
 }
 export const isLegendaryExclusive=p=>!!legendaryOwner(p);
 export function legendaryForms(catalog,key){
- const forms=catalog.filter(p=>legendaryOwner(p)===key);
+ if(fusionBossIds.has(key))return {base:catalog.find(p=>!p.mega&&p.id===key),megas:[],alternates:[]};
+ const forms=catalog.filter(p=>legendaryOwner(p)===key&&!fusionBossIds.has(p.id));
  const base=forms.find(p=>!p.mega&&p.id===key);
  return {base,megas:forms.filter(p=>p.mega).sort((a,b)=>a.id.localeCompare(b.id)),alternates:forms.filter(p=>!p.mega&&p.id!==key).sort((a,b)=>a.id.localeCompare(b.id))};
 }
@@ -50,18 +55,18 @@ export function finishLegendary(s,key,outcome){
  const state=validLegendary(s)?s:freshLegendary(),r=state.records[key]||{win:0,loss:0,draw:0,forfeit:0};
  return {...state,records:{...state.records,[key]:{...r,[outcome]:r[outcome]+1}}};
 }
-export function legendaryEncounter(catalog,state,key,team){
+export function legendaryEncounter(catalog,state,key,team,context){
+ requireLegendaryGate(key,{...context,legendary:state});
  const b=getLegendaryBoss(key),f=legendaryForms(catalog,key);
  if(!b||!f.base)throw Error('This legendary encounter is not released.');
  const wins=state?.records?.[key]?.win||0;
- // First encounter is a base form except the weather/sky bosses, which
- // demonstrate their signature transformation immediately.
- const useMega=wins>0||['groudon','kyogre','rayquaza','zygarde'].includes(key);
- const preset=useMega&&f.megas.length?f.megas[wins%f.megas.length]:f.base;
+ // Reward-form rematches begin only after the first base encounter.
+ const origin=['dialga','palkia','giratina'].includes(key)&&wins>0?f.alternates.find(p=>p.id===key+'origin'):null;
+ const preset=origin||(wins>0&&f.megas.length?f.megas[(wins-1)%f.megas.length]:f.base);
  return {legendary:key,trainer:{key:'legendary-'+key,name:b.name,role:'Legendary Boss',ace:b.species,party:[b.species],preferredMega:preset.mega?preset.id:'none'},format:'singles',difficulty:'hard',team,bossPreset:preset.id};
 }
 export function legendaryOpponentTeam(catalog,encounter){
- const p=catalog.find(x=>x.id===encounter.bossPreset&&legendaryOwner(x)===encounter.legendary);
+ const p=catalog.find(x=>x.id===encounter.bossPreset&&(fusionBossIds.has(encounter.legendary)?x.id===encounter.legendary:legendaryOwner(x)===encounter.legendary&&!fusionBossIds.has(x.id)));
  if(!p)throw Error('Legendary boss preset unavailable.');
  return [{...p.set,moves:[...p.set.moves],evs:{...p.set.evs},level:100}];
 }
@@ -74,9 +79,14 @@ export function legendaryRewardSources(state,catalog){
  for(const b of legendaryBosses){
   const wins=state.records[b.id]?.win||0;if(!wins)continue;
   const f=legendaryForms(catalog,b.id);if(!f.base)continue;
+  // Zygarde's first victory grants both regular forms. Use a separate
+  // deterministic source for 10% so previous base claims cannot consume it.
   rows.push({key:'pwt:legendary:'+b.id+':base',label:b.name+' · First victory',team:[f.base.id],mega:null,exclusive:[f.base.id],pokemon:1,megas:0});
+  const ten=b.id==='zygarde'?f.alternates.find(p=>p.id==='zygarde10'):null;
+  if(ten)rows.push({key:'pwt:legendary:zygarde:ten',label:'Zygarde · 10% Forme',team:[ten.id],mega:null,exclusive:[ten.id],pokemon:1,megas:0});
+  const alternates=f.alternates.filter(p=>p!==ten);
   if(wins>1&&f.megas.length)rows.push({key:'pwt:legendary:'+b.id+':mega',label:b.name+' · Special form rewards',team:[],mega:null,exclusive:f.megas.map(p=>p.id),pokemon:0,megas:Math.min(wins-1,f.megas.length)});
-  if(wins>1+f.megas.length&&f.alternates.length)rows.push({key:'pwt:legendary:'+b.id+':forms',label:b.name+' · Alternate forms',team:f.alternates.map(p=>p.id),mega:null,exclusive:f.alternates.map(p=>p.id),pokemon:Math.min(wins-1-f.megas.length,f.alternates.length),megas:0});
+  if(wins>1+f.megas.length&&alternates.length)rows.push({key:'pwt:legendary:'+b.id+':forms',label:b.name+' · Alternate forms',team:alternates.map(p=>p.id),mega:null,exclusive:alternates.map(p=>p.id),pokemon:Math.min(wins-1-f.megas.length,alternates.length),megas:0});
  }
  return rows;
 }
@@ -86,7 +96,7 @@ export function installLegendaryBattle(battle,key){
  let mon=null,phase=0;
  battle.megaArenaBossSwitch=p=>{
   if(p.side.id!=='p2'||mon)return;
-  mon=p;const old=p.maxhp;p.baseMaxhp*=boss.hp;p.maxhp=old*boss.hp;p.hp=Math.min(p.maxhp,p.hp*boss.hp);
+  mon=p;const old=p.maxhp;p.baseMaxhp=Math.floor(p.baseMaxhp*boss.hp);p.maxhp=Math.floor(old*boss.hp);p.hp=Math.min(p.maxhp,Math.floor(p.hp*boss.hp));
   battle.add('-heal',p,p.getHealth,'[silent]');battle.add('message',boss.name+' has empowered boss HP!');
  };
  battle.megaArenaBossTurn=()=>{
