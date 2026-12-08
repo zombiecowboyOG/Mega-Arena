@@ -1,5 +1,6 @@
 // Achievements are projections of durable progression, not a second counter
 // store. Older saves and restored backups receive credit automatically.
+import {legendaryBosses} from './legendary-battles.js';
 import {regions,getRegion,ballTier,defeatedTrainerCount} from './nuzlocke.js';
 import {leagueTypes,leagueGenerations,leagueKey,leagueLabel,specializedRecords,specializedMilestones} from './specialized-leagues.js';
 import {battleFeats,emptyFeats} from './battle-feats.js';
@@ -68,5 +69,6 @@ export function achievements(progress,stats,shinies,feats=emptyFeats(),frontier=
   add('pwt-'+format,'World Masters',label+' World Master','Win World Masters in '+label+'.',count(pwt?.records?.['masters:'+format]?.wins),1);
  }
  for(const difficulty of ['normal','hard'])add('battle-royal-'+difficulty,'Battle Royal',difficulty==='hard'?'Royal Master':'Royal Victor','Win a Battle Royal on '+(difficulty==='hard'?'Hard':'Normal')+' difficulty.',count(pwt?.battleRoyal?.records?.[difficulty]?.win),1);
+ for(const b of legendaryBosses)add('legendary-'+b.id,'Legendary Bosses',b.name+' Conqueror','Defeat '+b.name+' in Legendary Boss Battles.',count(pwt?.legendary?.records?.[b.id]?.win),1);
  return rows;
 }
