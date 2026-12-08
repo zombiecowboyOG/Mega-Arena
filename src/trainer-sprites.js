@@ -3490,3 +3490,7 @@ Object.assign(trainerSpriteCandidates,{
     }
   ]
 });
+
+// Infinite trainer identities retain the stable Mega-based save and portrait keys.
+import {namedInfiniteRows} from './named-infinite-trainers.js';
+Object.assign(trainerSpriteCandidates,Object.fromEntries(namedInfiniteRows.map(([mega,name,role,region,file,artist])=>['infinite-'+mega,[{file,artist}]])));
