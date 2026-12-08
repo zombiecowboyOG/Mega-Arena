@@ -15,12 +15,13 @@ const definitions=[
  ...modes.map(([mode,name])=>task('mode-'+mode,'Easy','Win a '+name+' battle',1,{mode})),
  ...types.map(type=>task('type-'+type,'Intermediate','Win using a '+type+'-type Pokémon',1,{metric:'types',value:type})),
  ...gens.map(gen=>task('gen-'+gen,'Intermediate','Win using a Generation '+gen+' Pokémon',1,{metric:'generations',value:gen})),
+ task('team-win','Intermediate','Win a battle using at least two different Pokémon',1,{metric:'teamUse'}),
  task('mega','Intermediate','Win after Mega Evolving or Primal Reverting',1,{metric:'mega'}),
  task('recovery','Intermediate','Win after successfully using a recovery move',1,{metric:'recovery'}),
  ...Object.entries(weatherNames).map(([value,label])=>task('weather-'+value,'Intermediate','Win after using a move in '+label,1,{metric:'weather',value})),
  task('status','Intermediate','Inflict three major status conditions in winning battles',3,{metric:'statuses'}),
- ...types.map(type=>task('mono-'+type,'Advanced','Win with at least three Pokémon sharing '+type+' type',1,{metric:'monotype',value:type})),
- ...gens.map(gen=>task('team-gen-'+gen,'Advanced','Win with at least three Pokémon from Generation '+gen,1,{metric:'teamGenerations',value:gen})),
+ ...types.map(type=>task('mono-'+type,'Advanced','Win with a team of at least three Pokémon, all sharing '+type+' type',1,{metric:'monotype',value:type})),
+ ...gens.map(gen=>task('team-gen-'+gen,'Advanced','Win with a team of at least three Pokémon, all from Generation '+gen,1,{metric:'teamGenerations',value:gen})),
  task('no-faint','Advanced','Win without any of your Pokémon fainting',1,{metric:'noFaint'}),
  task('hard','Advanced','Win a battle against Hard AI',1,{metric:'hard'}),
  task('hard-no-faint','Advanced','Win a Hard battle without any Pokémon fainting',1,{metric:'hardNoFaint'}),
@@ -44,6 +45,7 @@ export function dailyEligibility(dex,catalog,collection,availableModes=modes.map
  return {modes:availableModes,types:types.filter(t=>species.some(s=>s.types.includes(t))),generations:gens.filter(g=>species.some(s=>formGeneration(dex,s.name)===g)),monotype:types.filter(t=>distinct(species.filter(s=>s.types.includes(t)))>=3),teamGenerations:gens.filter(g=>distinct(species.filter(s=>formGeneration(dex,s.name)===g))>=3),mega:ownedMegas.length>0,underdog:species.some(s=>Object.values(s.baseStats).reduce((a,b)=>a+b,0)<450),recovery:moves.some(m=>m.category==='Status'&&(m.heal||m.id==='rest'||m.flags?.heal)),statuses:moves.some(m=>m.status||m.secondary?.status||m.secondaries?.some(x=>x.status)),weather:Object.keys(weatherNames).filter(w=>weatherMoves[w].some(m=>moveIds.has(m))||weatherAbilities[w].some(a=>abilities.includes(a))),doubleKO:distinct(species)>=2&&moves.some(m=>m.category!=='Status'&&['allAdjacentFoes','allAdjacent','all'].includes(m.target)),switches:distinct(species)>=3,named:availableModes.some(m=>['challenge','royale','pwt'].includes(m))};
 }
 function eligible(t,e){
+ if(t.metric==='teamUse')return e.switches;
  if(t.mode)return e.modes.includes(t.mode);
  if(['types','generations','monotype','teamGenerations','weather'].includes(t.metric))return e[t.metric]?.includes(t.value);
  if(['mega','underdog','recovery','statuses','doubleKO','switches','named'].includes(t.metric))return !!e[t.metric];
@@ -54,7 +56,7 @@ export function selectDaily(day,e){return ['Easy','Intermediate','Advanced'].map
  const choices=definitions.filter(t=>t.tier===tier&&eligible(t,e));
  // Every player starts with suitable Pokémon; keep a safe intermediate
  // fallback even for an incomplete or unusual imported collection.
- if(!choices.length)return tier==='Intermediate'?'mega':tier==='Advanced'?'hard':'wins-2';
+ if(!choices.length)return tier==='Intermediate'?'team-win':tier==='Advanced'?'hard':'wins-2';
  return choices[hash(day+':'+tier)%choices.length].id;
 });}
 export function validDaily(d){
