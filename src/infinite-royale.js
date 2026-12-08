@@ -17,7 +17,7 @@ export function infinitePool(){
  const existing=[...trainers,...frontierBrains,...royaleTrainers,royaleRival,...pwtNewTrainers];
  const reserved=new Set(existing.flatMap(t=>[t.preferredMega||id(t.ace)+'mega',trainerAceMega(t,catalog).split(':').at(-1)]).map(sharedMegaAce));
  const regular=catalog.filter(p=>!p.mega),fallback=['Blastoise','Arcanine','Nidoking','Skarmory','Jolteon','Clefable'];
- cached=catalog.filter(p=>p.mega&&sharedMegaAce(p.id)===p.id&&!reserved.has(p.id)&&!isLegendaryExclusive(p)).map(p=>{
+ const generated=catalog.filter(p=>p.mega&&sharedMegaAce(p.id)===p.id&&!reserved.has(p.id)&&!isLegendaryExclusive(p)).map(p=>{
   const ace=p.set.species,base=dex.species.get(ace),used=new Set([id(base.baseSpecies||ace)]),party=[];
   if(p.id==='tatsugiricurlymega'){party.push('Dondozo');used.add('dondozo');}
   const pool=[...regular.filter(x=>x.types.some(t=>base.types.includes(t))).sort((a,b)=>a.id.localeCompare(b.id)),...fallback.map(s=>regular.find(x=>x.id===id(s))).filter(Boolean)];
@@ -28,7 +28,22 @@ export function infinitePool(){
   if(party.length<5)throw Error('Incomplete Infinite Royale party for '+p.id);
   const named=namedInfiniteTrainers[p.id];
   return {key:'infinite-'+p.id,name:named?.name||'Ace of '+p.label,role:named?.role||'Royale Challenger',...(named?{region:named.region,portraitKey:'infinite-'+p.id}:{}),ace,preferredMega:p.id,party:[...party,ace],version:named?'Infinite Royale — Arena competitive adaptation':'Mega Arena original trainer',adapted:true};
- }).sort((a,b)=>a.key.localeCompare(b.key));
+ });
+ // Former PWT-exclusive challengers keep their original stable trainer IDs,
+ // portraits, ace and original supporting members. Fill only the two missing
+ // party slots with legal, thematic, non-Mega builds.
+ const moved=pwtNewTrainers.map(t=>{
+  const base=dex.species.get(t.ace),party=t.party.filter(s=>id(s)!==id(t.ace)),used=new Set([...party,t.ace].map(s=>{const form=dex.species.get(s);return id(form.baseSpecies||s);}));
+  const candidates=regular.filter(p=>!isLegendaryExclusive(p)&&p.types.some(type=>base.types.includes(type))).sort((a,b)=>a.id.localeCompare(b.id));
+  let hash=0;for(const c of t.key)hash=(Math.imul(hash,31)+c.charCodeAt(0))>>>0;
+  const offset=hash%Math.max(1,candidates.length);
+  for(const q of [...candidates.slice(offset),...candidates.slice(0,offset),...regular.filter(p=>!isLegendaryExclusive(p))]){
+   if(party.length>=5)break;const form=dex.species.get(q.set.species),family=id(form.baseSpecies||form.name);if(used.has(family))continue;used.add(family);party.push(q.set.species);
+  }
+  if(party.length!==5)throw Error('Incomplete Infinite Royale party for '+t.key);
+  return {...t,party:[...party,t.ace],version:'Infinite Royale — Arena competitive adaptation'};
+ });
+ cached=[...generated,...moved].sort((a,b)=>a.key.localeCompare(b.key));
  return cached;
 }
 export const infiniteDefeated=p=>new Set((p?.infiniteDefeated||[]).map(sharedInfiniteKey));
