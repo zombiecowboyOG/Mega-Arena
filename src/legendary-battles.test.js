@@ -155,6 +155,19 @@ test('approved half-HP and quarter-HP changes are distinct and not generic boost
   b.destroy();
  }
 });
+test('Arceus boss phases change actual type immunities without changing ordinary Multitype',()=>{
+ const b=start('arceus'),p=b.p2.active[0];
+ assert.deepEqual(p.getTypes(),['Normal']);assert.equal(p.runImmunity('Ghost'),false);
+ p.hp=Math.floor(p.maxhp/2);b.megaArenaLegendary.phases();
+ assert.deepEqual(p.getTypes(),['Ghost']);assert.equal(p.runImmunity('Normal'),false);assert.equal(p.runImmunity('Fighting'),false);
+ p.hp=Math.floor(p.maxhp/4);b.megaArenaLegendary.phases();
+ assert.deepEqual(p.getTypes(),['Fairy']);assert.equal(p.runImmunity('Dragon'),false);assert.equal(p.runImmunity('Normal'),true);b.destroy();
+ const ordinary=new Battle({formatid:'gen9megaarena',send:()=>{}},dex);
+ ordinary.setPlayer('p1',{name:'Player',team:[set('Snorlax','Thick Fat')]});
+ ordinary.setPlayer('p2',{name:'Opponent',team:[set('Arceus','Multitype')]});
+ ordinary.choose('p1','team 1');ordinary.choose('p2','team 1');
+ const q=ordinary.p2.active[0];q.hp=Math.floor(q.maxhp/4);assert.deepEqual(q.getTypes(),['Normal']);assert.equal(q.runImmunity('Ghost'),false);ordinary.destroy();
+});
 test('ordinary battles have unchanged HP and Lunar Field heals both Ghost sides for five turns',()=>{
  const b=new Battle({formatid:'gen9megaarena',send:()=>{}},dex);
  b.setPlayer('p1',{name:'Player',team:[set('Gengar','Cursed Body')]});b.setPlayer('p2',{name:'Opponent',team:[set('Mismagius','Levitate')]});
