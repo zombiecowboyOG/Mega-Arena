@@ -5,6 +5,7 @@ import {movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMo
 import {strategicMoveScore,hazardCost,trickRoomEdge} from './strategy.js';
 import {alivePokemon,availableSwitches,megaSuffix,requestedTargets,moveChoice,switchChoices,leadChoice} from './doubles.js';
 import {palaceTurnChoice} from './palace.js';
+import {hitChance,conditionalPower,attackBlocked,finishValue,usefulSwitch} from './ai-combat.js';
 const recovery=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest']);
 const setup=new Set(['bellydrum','dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
 const hazards=new Set(['stealthrock','spikes','toxicspikes','stickyweb']);
@@ -27,7 +28,7 @@ const stage=n=>n>=0?(2+n)/2:2/(2-n);
 export function abilityFactor(move,form,foe,context={}){
  const attack=id(context.ability||''),defense=id(foe.ability||''),type=move.type;
  let f=1;
- if(!['moldbreaker','teravolt','turboblaze'].includes(attack)){
+ if(!['moldbreaker','teravolt','turboblaze'].includes(attack)&&!move.ignoreAbility){
   if(immunities[defense]?.includes(type)||defense==='soundproof'&&move.flags?.sound||defense==='bulletproof'&&move.flags?.bullet||defense==='wonderguard'&&context.typeFactor<=1)return 0;
   if(defense==='thickfat'&&['Fire','Ice'].includes(type)||defense==='purifyingsalt'&&type==='Ghost'||defense==='waterbubble'&&type==='Fire')f*=.5;
  }
@@ -40,7 +41,10 @@ export function abilityFactor(move,form,foe,context={}){
  if(attack==='strongjaw'&&move.flags?.bite)f*=1.5;
  if(attack==='ironfist'&&move.flags?.punch)f*=1.2;
  if(attack==='toughclaws'&&move.flags?.contact)f*=1.3;
- if(attack==='technician'&&move.basePower>0&&move.basePower<=60)f*=1.5;
+ if(attack==='technician'&&(context.effectivePower??move.basePower)>0&&(context.effectivePower??move.basePower)<=60)f*=1.5;
+ if(attack==='hustle'&&move.category==='Physical')f*=1.5;
+ if(attack==='waterbubble'&&type==='Water')f*=2;
+ if(attack==='steelworker'&&type==='Steel')f*=1.5;
  if(attack==='tintedlens'&&context.typeFactor<1)f*=2;
  if(attack==='ambush'&&foe.hp>=.999)f*=1.5;
  if(attack==='triplethreat'&&['Physical','Special'].includes(move.category)&&['normal','adjacentFoe','any','randomNormal'].includes(move.target)&&!move.multihit&&!move.ohko)f*=1.2;
@@ -48,7 +52,7 @@ export function abilityFactor(move,form,foe,context={}){
  if(attack==='electromorphosis'&&context.charged&&type==='Electric')f*=2;
  if(attack==='rockhead'&&move.recoil)f*=1/.88;
  if(attack==='guts'&&context.status&&move.category==='Physical')f*=1.5;
- if(context.status==='brn'&&move.category==='Physical'&&attack!=='guts'&&move.id!=='facade')f*=.5;
+ if(context.status==='brn'&&move.category==='Physical'&&attack!=='guts'&&move.id!=='facade'&&move.id!=='bodypress')f*=.5;
  if(['raindance','primordialsea'].includes(context.weather)){if(type==='Water')f*=1.5;if(type==='Fire')f*=context.weather==='primordialsea'?0:.5;}
  if(['sunnyday','desolateland'].includes(context.weather)){if(type==='Fire')f*=1.5;if(type==='Water')f*=context.weather==='desolateland'?0:.5;}
  if(context.terrain==='electricterrain'&&type==='Electric'&&context.grounded)f*=1.3;
@@ -89,23 +93,26 @@ function offense(dex,original,form,foe,context={}){
  if(m.type==='Normal'&&convert[ability])m={...m,type:convert[ability],basePower:m.basePower*1.2};
  if(m.id==='judgment'&&item.onPlate)m={...m,type:item.onPlate};
  if(m.id==='multiattack'&&item.onMemory)m={...m,type:item.onMemory};
- const factor=effectiveness(dex,m,foe.types);
+ if(attackBlocked(m,foe,context))return 0;
+ if(m.id==='weatherball'&&context.weather){const type={sunnyday:'Fire',desolateland:'Fire',raindance:'Water',primordialsea:'Water',sandstorm:'Rock',hail:'Ice',snow:'Ice',snowscape:'Ice'}[context.weather];if(type)m={...m,type,basePower:100};}
+ if(m.id==='terrainpulse'&&context.grounded&&context.terrain){const type={electricterrain:'Electric',grassyterrain:'Grass',psychicterrain:'Psychic',mistyterrain:'Fairy'}[context.terrain];if(type)m={...m,type};}
+ let factor=effectiveness(dex,m,foe.types);
+ if(!factor&&['scrappy','mindseye'].includes(ability)&&['Normal','Fighting'].includes(m.type)&&foe.types?.includes('Ghost'))factor=effectiveness(dex,m,foe.types.filter(t=>t!=='Ghost'));
  if(!factor)return 0;
  const physical=m.category==='Physical',atkKey=m.id==='bodypress'?'def':physical?'atk':'spa',defKey=physical||['psyshock','psystrike','secretsword'].includes(m.id)?'def':'spd';
  const maxHP=Math.max(1,(foe.baseStats?.hp||85)*2+204);
  if(['seismictoss','nightshade'].includes(m.id))return 100/maxHP/.0035;
  if(['superfang','naturesmadness','ruination'].includes(m.id))return (foe.hp??1)*.5/.0035;
- if(!movePower(m))return 0;
- let power=movePower(m);
+ let power=conditionalPower(m,form,foe,context)||movePower(m);
+ if(!power)return 0;
  if(m.multihit)power*=Array.isArray(m.multihit)?ability==='skilllink'?m.multihit[1]:3:Number(m.multihit);
- if(['eruption','waterspout','dragonenergy'].includes(m.id))power*=Math.max(.01,context.hp??1);
- if(m.id==='hex'&&foe.status||m.id==='venoshock'&&['psn','tox'].includes(foe.status)||m.id==='brine'&&foe.hp<=.5)power*=2;
- if(m.id==='facade'&&context.status)power*=2;
+ if(m.id==='populationbomb')power=20*(ability==='skilllink'?10:Math.min(10,Array.from({length:10},(_,i)=>hitChance(m,form,foe,context)**i).reduce((a,b)=>a+b,0)));
+ if(context.lunarField&&m.type==='Ghost')power*=1.3;
  const attack=m.id==='foulplay'?(foe.baseStats?.atk||85)*2+68:context.stats?.[atkKey]||((form.baseStats[atkKey]||80)*2+68);
  const defense=((foe.baseStats?.[defKey]||85)*2+68)*(defKey==='def'&&['snow','snowscape'].includes(context.weather)&&foe.types?.includes('Ice')?1.5:1);
- let value=(42*power*attack/Math.max(40,defense)/50+2)*.925/maxHP/.0035*(m.accuracy===true||m.id==='blizzard'&&['snow','snowscape','hail'].includes(context.weather)?1:(m.accuracy||100)/100)*(form.types.includes(m.type)?1.5:1)*factor;
+ let value=(42*power*attack/Math.max(40,defense)/50+2)*.925/maxHP/.0035*hitChance(m,form,foe,context)*(form.types.includes(m.type)?1.5:1)*factor;
  if(m.flags?.charge&&id(context.item||'')!=='powerherb'&&!(['solarbeam','solarblade'].includes(m.id)&&['sunnyday','desolateland'].includes(context.weather))&&!(m.id==='electroshot'&&['raindance','primordialsea'].includes(context.weather))||m.flags?.recharge)value*=.55;
- return value*abilityFactor(m,form,foe,{...context,typeFactor:factor});
+ return value*abilityFactor(m,form,foe,{...context,typeFactor:factor,effectivePower:conditionalPower(m,form,foe,context)||m.basePower});
 }
 // Counterattacks depend on expected incoming damage, not listed base power.
 export function counterattackScore(dex,move,form,foe,ctx={}){
@@ -176,7 +183,7 @@ export function scoreMove(dex,move,form,foe,context={}){
   if(move.id==='fakeout'&&context.activeTurns>1)return -1000;
   if(['explosion','selfdestruct','mistyexplosion','finalgambit'].includes(move.id)&&hp>.3)total*=.22;
   if(['suckerpunch','thunderclap'].includes(move.id))total*=.82;
-  if(move.id==='lastresort')return -1000;
+  if(move.id==='lastresort'&&!context.lastResortReady)return -1000;
   return total;
  }
  if(move.id==='focusenergy'&&id(context.ability)==='sniper')return context.focusEnergy?-150:hp>.55&&(context.incoming||0)<.4?110:10;
@@ -194,6 +201,28 @@ export function scoreMove(dex,move,form,foe,context={}){
  if(['rapidspin','defog','tidyup','mortalspin'].includes(move.id)&&Object.keys(context.ownConditions||{}).some(x=>hazards.has(x)))return 100;
  return 12;
 }
+// Shared action evaluator used by two-side and four-side Arena formats.
+export const estimateAttack=(dex,move,form,foe,ctx={})=>offense(dex,move,form,foe,ctx)*.0035;
+export function scoreAction(dex,move,form,foe,ctx={}){
+ const base=scoreMove(dex,move,form,foe,ctx);
+ if(ctx.difficulty==='easy')return base;
+ if(ctx.supportAware&&supportTrialScore(move,form,foe,ctx)!==null)return base;
+ if(ctx.counterAware&&['wobbuffet','wobbuffetmega'].includes(form.id)&&['counter','mirrorcoat','destinybond'].includes(move.id))return base;
+ const self=ctx.self||{...form,hp:ctx.hp??1,boosts:ctx.boosts,ability:ctx.ability,item:ctx.item};
+ let score=tacticalScore(move,base,self,foe,ctx);
+ if(damageCategory(move)&&base>-500&&ctx.difficulty==='hard'){
+  const raw=offense(dex,move,form,foe,ctx);
+  if(raw>0){
+   // Keep tactical utility (flinch, speed control, pivots); correct the
+   // KO component using expected hit chance and survival mechanics.
+   const accurate=finishValue(move,raw*.0035,self,foe,ctx);
+   const previous=tacticalScore(move,raw,self,foe,ctx);
+   score+=Math.max(-150,Math.min(120,accurate-previous));
+  }
+ }
+ return strategicMoveScore(move,score,self,foe,ctx);
+}
+export function predictedForm(dex,p,request){return formFor(dex,p,request&&(request.canMegaEvo||request.canMegaEvoX||request.canMegaEvoY));}
 function danger(dex,form,foe){
  return Math.max(1,...foe.types.map(type=>effectiveness(dex,{type},form.types)));
 }
@@ -315,27 +344,29 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
 // HP percentage, status, typing, stat stages, and field conditions. No opponent movesets.
 export class ArenaAI extends RandomPlayerAI {
  constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true,supportAware=false,dnaTrial='active'}={}){
-  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;this.supportAware=supportAware;this.dnaTrial=dnaTrial;
+  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.observedTypes=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;this.supportAware=supportAware;this.dnaTrial=dnaTrial;
  }
  observe(line){
   const [,kind,ident,value]=String(line).split('|');
   if(kind==='clearpoke'){this.previewSpecies.clear();return;}
-  if(kind==='poke'&&/^p[12]$/.test(ident)){const list=this.previewSpecies.get(ident)||[];list.push(value);this.previewSpecies.set(ident,list);return;}
-  if(!ident||!/^p[12][a-z]?: /.test(ident))return;
-  const key=ident.replace(/^(p[12])[a-z]?: /,'$1: ');
+  if(kind==='poke'&&/^p[1-4]$/.test(ident)){const list=this.previewSpecies.get(ident)||[];list.push(value);this.previewSpecies.set(ident,list);return;}
+  if(!ident||!/^p[1-4][a-z]?: /.test(ident))return;
+  const key=ident.replace(/^(p[1-4])[a-z]?: /,'$1: ');
   if(kind==='move'){const record=this.observedMoves.get(key)||{moves:new Set(),last:''};record.moves.add(value);record.last=value;this.observedMoves.set(key,record);}
   if(kind==='-item')this.observedItems.set(key,value);if(kind==='-enditem')this.observedItems.set(key,'');
-  if(kind==='-ability'||kind==='-activate'&&String(value).startsWith('ability: '))this.observedAbilities.set(ident,id(String(value).replace(/^ability: /,'')));
-  if(['detailschange','-formechange','replace'].includes(kind))this.observedAbilities.delete(ident);
+  if(kind==='-ability'||kind==='-activate'&&String(value).startsWith('ability: '))this.observedAbilities.set(key,id(String(value).replace(/^ability: /,'')));
+  if(['detailschange','-formechange','replace'].includes(kind)){this.observedAbilities.delete(key);this.observedTypes?.delete(key);}
+  if(kind==='-start'&&value==='typechange'){const types=String(line).split('|')[4];if(types)this.observedTypes?.set(key,types.split('/'));}
+  if(['switch','drag'].includes(kind))this.observedTypes?.delete(key);
  }
  receiveLine(line){this.observe(line);return super.receiveLine(line);}
  publicFoe(p,side){
   if(!p)return {types:[],baseStats:{hp:85,atk:85,def:85,spa:85,spd:85,spe:85},hp:1,boosts:{},moves:[]};
-  const s=(p.illusion||p).species,abilities=Object.values(s?.abilities||{}),ident=p.toString?.()||'',key=ident.replace(/^(p[12])[a-z]?: /,'$1: ');
-  const known=this.observedAbilities.get(ident)||(new Set(abilities).size===1?abilities[0]:'');
+  const s=(p.illusion||p).species,abilities=Object.values(s?.abilities||{}),ident=p.toString?.()||'',key=ident.replace(/^(p[1-4])[a-z]?: /,'$1: ');
+  const known=this.observedAbilities.get(key)||(new Set(abilities).size===1?abilities[0]:'');
   const record=this.observedMoves.get(key),item=this.observedItems.get(key);
   // Public health is a percentage, not the opposing exact HP or EV spread.
-  return {types:s?.types||[],baseStats:s?.baseStats||{hp:85,atk:85,def:85,spa:85,spd:85,spe:85},hp:p.maxhp?Math.ceil(100*p.hp/p.maxhp)/100:1,status:p.status||'',boosts:p.boosts||{},ability:known,grounded:!s?.types?.includes('Flying')&&id(known)!=='levitate',item,itemKnown:this.observedItems.has(key),moves:[...(record?.moves||[])].map(n=>this.arenaDex.moves.get(n)),lastMove:record?.last||'',lastMoveCategory:record?.last?this.arenaDex.moves.get(record.last).category:'',powerSplit:!!p.volatiles?.powersplit,substitute:!!p.volatiles?.substitute,taunt:!!p.volatiles?.taunt,encore:!!p.volatiles?.encore,seeded:!!p.volatiles?.leechseed,yawn:!!p.volatiles?.yawn,protectLast:!!p.volatiles?.stall,conditions:side?.sideConditions||{},tailwind:!!side?.sideConditions?.tailwind};
+  return {types:this.observedTypes?.get(key)||s?.types||[],weightkg:s?.weightkg,mega:!!s?.isMega,baseStats:s?.baseStats||{hp:85,atk:85,def:85,spa:85,spd:85,spe:85},hp:p.maxhp?Math.ceil(100*p.hp/p.maxhp)/100:1,status:p.status||'',boosts:p.boosts||{},ability:known,grounded:!(this.observedTypes?.get(key)||s?.types||[]).includes('Flying')&&id(known)!=='levitate'&&id(item||'')!=='airballoon',item,itemKnown:this.observedItems.has(key),moves:[...(record?.moves||[])].map(n=>this.arenaDex.moves.get(n)),lastMove:record?.last||'',lastMoveCategory:record?.last?this.arenaDex.moves.get(record.last).category:'',powerSplit:!!p.volatiles?.powersplit,substitute:!!p.volatiles?.substitute,taunt:!!p.volatiles?.taunt,encore:!!p.volatiles?.encore,seeded:!!p.volatiles?.leechseed,yawn:!!p.volatiles?.yawn,protectLast:!!p.volatiles?.stall,conditions:side?.sideConditions||{},tailwind:!!side?.sideConditions?.tailwind};
  }
  incoming(form,own,foe,ctx){
   if(!foe.types.length)return 0;
@@ -344,9 +375,9 @@ export class ArenaAI extends RandomPlayerAI {
   return estimatedFraction(Math.max(0,...scores))*(foe.status==='slp' ? .25 : foe.status==='frz' ? .2 : 1);
  }
  contextFor(form,p,self,foes,battle,ownSide,foeSide,mega,party,doubles=false){
-  const ctx={difficulty:this.difficulty,item:p.item,stats:mega?undefined:p.stats,substitute:!!self?.volatiles?.substitute,wish:!!battle?.[ownSide]?.sideConditions?.wish,canRest:(p.moves||[]).some(n=>['sleeptalk','snore'].includes(id(n)))||['chestoberry','lumberry'].includes(id(p.item||''))||['naturalcure','hydration','shedskin','earlybird'].includes(id(p.ability||'')),teamAbilities:party.filter(alivePokemon).map(x=>x.ability),ability:mega?form.abilities?.[0]:p.ability,status:self?.status||String(p.condition||'').split(' ')[1],charged:!!self?.volatiles?.charge,weather:mega&&id(form.abilities?.[0])==='snowwarning'?'snowscape':mega&&id(form.abilities?.[0])==='desolateland'?'desolateland':battle?.field?.weather,terrain:battle?.field?.terrain,trickRoom:!!battle?.field?.pseudoWeather?.trickroom,grounded:!form.types.includes('Flying')&&id(mega?form.abilities?.[0]:p.ability)!=='levitate',hp:hpFraction(p),boosts:self?.boosts||{},activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,hasBench:availableSwitches(party).length>0,foeRemaining:battle?.[foeSide]?.pokemonLeft||1,foeConditions:battle?.[foeSide]?.sideConditions||{},ownConditions:battle?.[ownSide]?.sideConditions||{},doubles};
+  const ctx={difficulty:this.difficulty,item:p.item,stats:mega?undefined:p.stats,substitute:!!self?.volatiles?.substitute,wish:!!battle?.[ownSide]?.sideConditions?.wish,canRest:(p.moves||[]).some(n=>['sleeptalk','snore'].includes(id(n)))||['chestoberry','lumberry'].includes(id(p.item||''))||['naturalcure','hydration','shedskin','earlybird'].includes(id(p.ability||'')),teamAbilities:party.filter(alivePokemon).map(x=>x.ability),ability:mega?form.abilities?.[0]:p.ability,status:self?.status||String(p.condition||'').split(' ')[1],charged:!!self?.volatiles?.charge,weather:mega&&leadWeather[id(form.abilities?.[0])]?leadWeather[id(form.abilities?.[0])]:battle?.field?.weather,terrain:mega&&({electricsurge:'electricterrain',grassysurge:'grassyterrain',psychicsurge:'psychicterrain',mistysurge:'mistyterrain'})[id(form.abilities?.[0])]?({electricsurge:'electricterrain',grassysurge:'grassyterrain',psychicsurge:'psychicterrain',mistysurge:'mistyterrain'})[id(form.abilities?.[0])]:battle?.field?.terrain,lunarField:!!battle?.megaArenaLunarField||mega&&id(form.abilities?.[0])==='lunarsurge',trickRoom:!!battle?.field?.pseudoWeather?.trickroom,grounded:!form.types.includes('Flying')&&id(mega?form.abilities?.[0]:p.ability)!=='levitate',hp:hpFraction(p),boosts:self?.boosts||{},activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,hasBench:availableSwitches(party).length>0,foeRemaining:battle?.[foeSide]?.pokemonLeft||1,foeConditions:battle?.[foeSide]?.sideConditions||{},ownConditions:battle?.[ownSide]?.sideConditions||{},doubles};
   const me={baseStats:form.baseStats,speed:mega?undefined:p.stats?.spe,boosts:ctx.boosts,ability:ctx.ability,status:ctx.status,item:p.item,hp:ctx.hp,tailwind:!!ctx.ownConditions.tailwind};
-  ctx.supportAware=this.supportAware;ctx.dnaTrial=this.dnaTrial;ctx.focusEnergy=!!self?.volatiles?.focusenergy;ctx.counterAware=this.counterAware;ctx.dynamicAware=this.dynamicAware;ctx.destinyBondLast=!!self?.volatiles?.destinybond;ctx.self=me;ctx.speedDisadvantage=foes.some(f=>!movesFirst(me,f,ctx));ctx.revealedSpread=foes.some(f=>f.moves.some(spreadMove));ctx.incoming=foes.reduce((sum,f)=>sum+this.incoming(form,p,f,ctx),0)*(doubles ? .65 : 1);
+  ctx.lastResortReady=!!self?.moveSlots?.filter(x=>x.id!=='lastresort').length&&self.moveSlots.filter(x=>x.id!=='lastresort').every(x=>x.used);ctx.supportAware=this.supportAware;ctx.dnaTrial=this.dnaTrial;ctx.focusEnergy=!!self?.volatiles?.focusenergy;ctx.counterAware=this.counterAware;ctx.dynamicAware=this.dynamicAware;ctx.destinyBondLast=!!self?.volatiles?.destinybond;ctx.self=me;ctx.speedDisadvantage=foes.some(f=>!movesFirst(me,f,ctx));ctx.revealedSpread=foes.some(f=>f.moves.some(spreadMove));ctx.incoming=foes.reduce((sum,f)=>sum+this.incoming(form,p,f,ctx),0)*(doubles ? .65 : 1);
   ctx.residualBenefit=foes.some(f=>['tox','brn','psn'].includes(f.status)||f.seeded)&&!['tox','brn','psn'].includes(ctx.status)&&ctx.incoming>.15;
   return ctx;
  }
@@ -371,7 +402,8 @@ export class ArenaAI extends RandomPlayerAI {
   const best=Math.max(0,...(p.moves||[]).map(n=>this.arenaDex.moves.get(n)).filter(damageCategory).flatMap(m=>foes.map(f=>offense(this.arenaDex,m,form,f,ctx))));
   const entry=hazardCost(this.arenaDex,{types:form.types,ability:p.ability,item:p.item,grounded:ctx.grounded},ctx.ownConditions);
   if(ctx.hp<=entry)return -900;
-  return Math.min(240,best)*.55+ctx.hp*65-ctx.incoming*155-entry*180+(ctx.speedDisadvantage?-18:18)+(id(p.ability)==='intimidate'&&foes.some(f=>f.baseStats?.atk>f.baseStats?.spa)?22:0);
+  const entryDanger=ctx.incoming>=ctx.hp-entry?85:0;
+  return Math.min(240,best)*.55+ctx.hp*65-ctx.incoming*155-entry*180-entryDanger+(ctx.speedDisadvantage?-18:18)+(id(p.ability)==='intimidate'&&foes.some(f=>f.baseStats?.atk>f.baseStats?.spa)?22:0);
  }
  choosePreview(r,doubles=false){
   const party=r.side?.pokemon||[],foeSide=r.side?.id==='p1'?'p2':'p1';
@@ -421,7 +453,7 @@ export class ArenaAI extends RandomPlayerAI {
    for(const [j,slot] of (a.moves||[]).entries()){
     if(slot.disabled)continue;
     const m=dex.moves.get(slot.id||slot.move),targets=requestedTargets(slot,i,own,foes);
-    const score=v=>{const context={...ctx,danger:danger(dex,form,v)},base=scoreMove(dex,m,form,v,context);if(ctx.supportAware&&supportTrialScore(m,form,v,context)!==null)return base;if(ctx.counterAware&&['wobbuffet','wobbuffetmega'].includes(form.id)&&['counter','mirrorcoat','destinybond'].includes(m.id))return base;return level==='easy'?base:strategicMoveScore(m,tacticalScore(m,base,ctx.self,v,context),ctx.self,v,context);};
+    const score=v=>scoreAction(dex,m,form,v,{...ctx,danger:danger(dex,form,v)});
     const add=(loc,value,damage=0,friendlyFire=0)=>candidates.push({choice:moveChoice(j+1,loc,suffix),score:value,mega:!!suffix,target:loc,damage,friendlyFire,protect:guardMove(m),threatTarget,helping:m.id==='helpinghand',flinch:m.id==='fakeout'&&loc>0&&value>0?{target:loc,threat:publicFoes[loc-1]?this.incoming(allyForm||form,allyP||p,publicFoes[loc-1],allyCtx||ctx)*.65:0}:null,setup:setupMove(m)?{move:m.id,hp:ctx.hp,incoming:ctx.incoming,boost:Math.max(0,ctx.boosts.atk||0,ctx.boosts.spa||0,ctx.boosts.def||0,ctx.boosts.spd||0),speedBoost:ctx.boosts.spe||0,bestDamage:ctx.bestDamage,immediateKO:visible.some(v=>v.hp<.35&&ctx.bestDamage>=v.hp),speedGain:ctx.speedDisadvantage&&['quiverdance','dragondance','agility','rockpolish','shellsmash'].includes(m.id)}:null,redirection:redirectMove(m)?redirection(m):null,status:m.category==='Status'&&loc>0,supportKey:['tailwind','trickroom','reflect','lightscreen','auroraveil','wideguard','quickguard'].includes(m.id)?m.id:''});
     if(targets!==null){
      for(const t of targets){
@@ -482,10 +514,11 @@ export class ArenaAI extends RandomPlayerAI {
   const context=this.contextFor(form,own,self,[foe],battle,ownSide,foeSide,!!mega,party);
   context.danger=danger(dex,form,foe);context.bestDamage=Math.max(0,...moves.filter(x=>damageCategory(x.move)).map(x=>estimatedFraction(offense(dex,x.move,form,foe,context))));
   this.dnaContext(context,form,own,self,[foe],a.moves||[]);
-  context.trickRoomAdvantage=trickRoomEdge([context.self],[foe],context);context.switchGain=Math.max(0,...candidates.map(sw=>switchRating(sw)-switchRating({p:own})));const ranked=moves.map(x=>{const base=scoreMove(dex,x.move,form,foe,context);if(context.supportAware&&supportTrialScore(x.move,form,foe,context)!==null)return {...x,score:base+this.rng()*4};if(context.counterAware&&['wobbuffet','wobbuffetmega'].includes(form.id)&&['counter','mirrorcoat','destinybond'].includes(x.move.id))return {...x,score:base+this.rng()*4};return {...x,score:strategicMoveScore(x.move,tacticalScore(x.move,base,context.self,foe,context),context.self,foe,context)+(level==='normal'?this.rng()*18:this.rng()*4)}}).sort((a,b)=>b.score-a.score);
+  context.trickRoomAdvantage=trickRoomEdge([context.self],[foe],context);context.switchGain=Math.max(0,...candidates.map(sw=>switchRating(sw)-switchRating({p:own})));const ranked=moves.map(x=>({...x,score:scoreAction(dex,x.move,form,foe,context)+(level==='normal'?this.rng()*18:this.rng()*4)})).sort((a,b)=>b.score-a.score);
   if(level!=='easy'&&!mega&&!a.trapped&&candidates.length&&turn-this.lastSwitchTurn>(level==='hard'?1:2)&&foe.types.length){
    const next=chooseSwitch(),currentRating=switchRating({p:own});
-   if(next&&switchRating(next)>currentRating+(level==='hard'?40:70)&&(context.incoming>=context.hp*(level==='hard' ? .7 : .95)||ranked[0].score<15)&&Math.max(0,...Object.values(context.boosts))<2){
+   const canFinishFirst=moves.some(x=>damageCategory(x.move)&&estimateAttack(dex,x.move,form,foe,context)>=foe.hp&&movesFirst(context.self,foe,context,x.move.priority||0)&&hitChance(x.move,form,foe,context)>=.9);
+   if(next&&usefulSwitch({gain:switchRating(next)-currentRating,currentHP:context.hp,incoming:context.incoming,bestScore:ranked[0].score,canFinishFirst,boosts:context.boosts,difficulty:level})){
     this.lastSwitchTurn=turn;this.choose('switch '+(next.i+1));return;
    }
   }
