@@ -6,6 +6,16 @@ import {parseCondition} from './protocol.js';
 export const roleFields=['activeTurns','switchIns','attackAttempts','damagingActions','directKOs','setupKOs','revengeKOs','priorityKOs','physicalTaken','specialTaken','healing','allyHealing','friendlyDamage','selfBoostStages','allyBoostStages','foeDebuffStages','foeStatuses','protectionEvents','pivotExits','hazardsSet','hazardsRemoved','hazardDamage','damage','multiKOBattles'];
 export const blankRole=()=>Object.fromEntries(roleFields.map(k=>[k,0]));
 const roles={
+ slakingmega:["Defeatist bulkyPhysical","Defeatist doubles utility/offense"],
+ ninjaskmega:["Tinted Lens physical","Tinted Lens doubles utility/offense"],
+ shedinjamega:["Wonder Guard physical","Wonder Guard doubles utility/offense"],
+ exploudmega:["Punk Rock special","Punk Rock doubles utility/offense"],
+ hariyamamega:["Thick Fat bulkyPhysical","Thick Fat doubles utility/offense"],
+ delcattymega:["Normalize special","Normalize doubles utility/offense"],
+ pluslemega:["Positive Charge special","Positive Charge doubles utility/offense"],
+ minunmega:["Negative Charge bulkySpecial","Negative Charge doubles utility/offense"],
+ volbeatmega:["Prankster special","Prankster doubles utility/offense"],
+ illumisemega:["Dance Master bulkySpecial","Dance Master doubles utility/offense"],
  mightyenamega:['Moxie physical sweeper','Moxie physical offense'],
  linoonemega:['Straightaway priority offense','Straightaway fast offense'],
  beautiflymega:['Bloodsucker draining setup','Bloodsucker draining offense'],

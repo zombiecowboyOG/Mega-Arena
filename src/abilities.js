@@ -31,6 +31,19 @@ export const rollingForceMoves=new Set(['rollout','iceball','rapidspin','icespin
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ positivecharge:{
+  name:'Positive Charge',num:-130,gen:9,desc:'Increases the power of damaging moves used by itself and allies by 30%.',shortDesc:'Own and allies’ damaging moves have 1.3x power.',flags:{},
+  onBasePowerPriority:22,onBasePower(bp,attacker,defender,move){if(move.category!=='Status')return this.chainModify([5325,4096]);},
+  onAllyBasePowerPriority:22,onAllyBasePower(bp,attacker,defender,move){if(attacker!==this.effectState.target&&move.category!=='Status')return this.chainModify([5325,4096]);}
+ },
+ negativecharge:{
+  name:'Negative Charge',num:-131,gen:9,desc:'Reduces damage received from damaging moves by itself and its allies by 25%.',shortDesc:'Own and allies’ incoming attack damage is reduced by 25%.',flags:{breakable:1},
+  onAnyModifyDamage(damage,source,target,move){if(move.category!=='Status'&&(target===this.effectState.target||target.isAlly(this.effectState.target)))return this.chainModify(0.75);}
+ },
+ dancemaster:{
+  name:'Dance Master',num:-132,gen:9,desc:'Increases the priority of dance moves by one stage.',shortDesc:'Dance moves gain +1 priority.',flags:{},
+  onModifyPriority(priority,pokemon,target,move){if(move?.flags?.dance)return priority+1;}
+ },
  straightaway:{
   name:'Straightaway',num:-123,gen:9,desc:'Repeating a damaging move on the next turn grants +1 priority. Cannot activate on consecutive turns.',shortDesc:'Repeated damaging moves gain +1 priority every other turn.',flags:{},
   onStart(){this.effectState.lastMove='';this.effectState.lastTurn=-100;this.effectState.boostTurn=-100;},
@@ -38,8 +51,10 @@ export function makeCustomAbilities(Dex){
   onAfterMove(pokemon,target,move){if(move.category!=='Status'&&move.id===this.effectState.lastMove&&this.effectState.lastTurn===this.turn-1&&this.effectState.boostTurn!==this.turn-1){this.effectState.boostTurn=this.turn;this.add('-activate',pokemon,'ability: Straightaway');}this.effectState.lastMove=move.category==='Status'?'':move.id;this.effectState.lastTurn=this.turn;}
  },
  bloodsucker:{
-  name:'Bloodsucker',num:-124,gen:9,desc:'HP-draining moves restore 100% of damage dealt.',shortDesc:'Draining attacks heal 100% of damage dealt.',flags:{},
-  onModifyMove(move){if(move.drain&&move.category!=='Status')move.drain=[1,1];}
+  name:'Bloodsucker',num:-124,gen:9,desc:'HP-draining attacks gain +1 priority, deal 50% more damage and restore 100% of damage dealt.',shortDesc:'Draining attacks: +1 priority, 1.5x power, 100% drain.',flags:{},
+  onModifyMove(move){if(move.drain&&move.category!=='Status')move.drain=[1,1];},
+  onModifyPriority(priority,pokemon,target,move){if(move?.drain&&move.category!=='Status')return priority+1;},
+  onBasePowerPriority:23,onBasePower(bp,pokemon,target,move){if(move.drain&&move.category!=='Status')return this.chainModify(1.5);}
  },
  toxicdust:{
   name:'Toxic Dust',num:-125,gen:9,desc:'Powder moves that successfully affect foes lower their Special Attack by one stage. Rage Powder applies once per redirected foe per turn.',shortDesc:'Successful powder moves lower foe Sp. Atk by 1.',flags:{},

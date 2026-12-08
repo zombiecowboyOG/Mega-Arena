@@ -86,6 +86,16 @@ rows.push(["Swellow-Mega","Guts","","Jolly","physical","Double-Edge|Quick Attack
 rows.push(["Pelipper-Mega","Drizzle","","Bold","physicalwall","Hurricane|Surf|Roost|U-turn"]);
 rows.push(["Masquerain-Mega","Intimidate","","Timid","special","Quiver Dance|Bug Buzz|Air Slash|Roost"]);
 rows.push(["Breloom-Mega","Technician","","Jolly","physical","Spore|Bullet Seed|Mach Punch|Swords Dance"]);
+rows.push(["Slaking-Mega","Truant","","Adamant","bulkyPhysical","Double-Edge|Earthquake|Slack Off|Sucker Punch"]);
+rows.push(["Ninjask-Mega","Speed Boost","","Adamant","physical","U-turn|Dual Wingbeat|Leech Life|Swords Dance"]);
+rows.push(["Shedinja-Mega","Wonder Guard","","Adamant","physical","Poltergeist|X-Scissor|Shadow Sneak|Will-O-Wisp"]);
+rows.push(["Exploud-Mega","Scrappy","","Timid","special","Boomburst|Flamethrower|Focus Blast|Shadow Ball"]);
+rows.push(["Hariyama-Mega","Guts","","Brave","bulkyPhysical","Drain Punch|Knock Off|Heavy Slam|Bullet Punch"]);
+rows.push(["Delcatty-Mega","Normalize","","Timid","special","Boomburst|Thunder Wave|Encore|Calm Mind"]);
+rows.push(["Plusle-Mega","Lightning Rod","","Timid","special","Thunderbolt|Volt Switch|Grass Knot|Nasty Plot"]);
+rows.push(["Minun-Mega","Volt Absorb","","Bold","bulkySpecial","Thunderbolt|Volt Switch|Encore|Thunder Wave"]);
+rows.push(["Volbeat-Mega","Prankster","","Timid","special","Tail Glow|Bug Buzz|Thunderbolt|Roost"]);
+rows.push(["Illumise-Mega","Prankster","","Modest","bulkySpecial","Quiver Dance|Bug Buzz|Thunderbolt|Roost"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

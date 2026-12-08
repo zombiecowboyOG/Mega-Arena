@@ -771,7 +771,13 @@ export const johtoBatchPresets={
    "Bug Buzz",
    "Draining Kiss",
    "Protect"
-  ]
+  ],
+  "doublesNature": "Modest",
+  "doublesEvs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  }
  },
  "dustoxmega": {
   "ability": "Shield Dust",
@@ -941,6 +947,284 @@ export const johtoBatchPresets={
    "Spore",
    "Bullet Seed",
    "Mach Punch",
+   "Protect"
+  ]
+ },
+ "slakingmega": {
+  "ability": "Truant",
+  "nature": "Adamant",
+  "role": "bulkyPhysical",
+  "evs": {
+   "hp": 252,
+   "atk": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Double-Edge",
+   "Earthquake",
+   "Slack Off",
+   [
+    "Sucker Punch",
+    "Play Rough",
+    "Shadow Claw"
+   ]
+  ],
+  "doubles": [
+   "Double-Edge",
+   [
+    "High Horsepower",
+    "Stomping Tantrum",
+    "Earthquake"
+   ],
+   "Slack Off",
+   "Protect"
+  ]
+ },
+ "ninjaskmega": {
+  "ability": "Speed Boost",
+  "nature": "Adamant",
+  "role": "physical",
+  "evs": {
+   "atk": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "U-turn",
+   [
+    "Dual Wingbeat",
+    "Aerial Ace",
+    "Acrobatics"
+   ],
+   "Leech Life",
+   "Swords Dance"
+  ],
+  "doubles": [
+   "Leech Life",
+   [
+    "Dual Wingbeat",
+    "Aerial Ace",
+    "Acrobatics"
+   ],
+   [
+    "Tailwind",
+    "Swords Dance"
+   ],
+   "Protect"
+  ]
+ },
+ "shedinjamega": {
+  "ability": "Wonder Guard",
+  "nature": "Adamant",
+  "role": "physical",
+  "evs": {
+   "atk": 252,
+   "spe": 252,
+   "def": 4
+  },
+  "singles": [
+   [
+    "Poltergeist",
+    "Shadow Claw"
+   ],
+   "X-Scissor",
+   "Shadow Sneak",
+   "Will-O-Wisp"
+  ],
+  "doubles": [
+   [
+    "Poltergeist",
+    "Shadow Claw"
+   ],
+   "X-Scissor",
+   "Shadow Sneak",
+   "Protect"
+  ]
+ },
+ "exploudmega": {
+  "ability": "Scrappy",
+  "nature": "Timid",
+  "role": "special",
+  "evs": {
+   "spa": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Boomburst",
+   "Flamethrower",
+   "Focus Blast",
+   "Shadow Ball"
+  ],
+  "doubles": [
+   [
+    "Hyper Voice",
+    "Boomburst"
+   ],
+   "Flamethrower",
+   "Shadow Ball",
+   "Protect"
+  ]
+ },
+ "hariyamamega": {
+  "ability": "Guts",
+  "nature": "Brave",
+  "role": "bulkyPhysical",
+  "evs": {
+   "atk": 252,
+   "def": 128,
+   "spd": 128
+  },
+  "singles": [
+   "Drain Punch",
+   "Knock Off",
+   "Heavy Slam",
+   [
+    "Bullet Punch",
+    "Ice Punch"
+   ]
+  ],
+  "doubles": [
+   "Drain Punch",
+   [
+    "Knock Off",
+    "Heavy Slam"
+   ],
+   "Fake Out",
+   "Protect"
+  ]
+ },
+ "delcattymega": {
+  "ability": "Normalize",
+  "nature": "Timid",
+  "role": "special",
+  "evs": {
+   "spa": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Boomburst",
+   "Thunder Wave",
+   "Encore",
+   [
+    "Calm Mind",
+    "Wish",
+    "Protect"
+   ]
+  ],
+  "doubles": [
+   [
+    "Hyper Voice",
+    "Boomburst"
+   ],
+   "Thunder Wave",
+   "Fake Out",
+   "Protect"
+  ]
+ },
+ "pluslemega": {
+  "ability": "Lightning Rod",
+  "nature": "Timid",
+  "role": "special",
+  "evs": {
+   "spa": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Thunderbolt",
+   "Volt Switch",
+   "Grass Knot",
+   [
+    "Nasty Plot",
+    "Encore",
+    "Thunder Wave"
+   ]
+  ],
+  "doubles": [
+   "Thunderbolt",
+   "Electroweb",
+   "Helping Hand",
+   "Protect"
+  ]
+ },
+ "minunmega": {
+  "ability": "Volt Absorb",
+  "nature": "Bold",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "def": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Thunderbolt",
+   "Volt Switch",
+   "Encore",
+   "Thunder Wave"
+  ],
+  "doubles": [
+   "Thunderbolt",
+   "Electroweb",
+   "Helping Hand",
+   "Protect"
+  ]
+ },
+ "volbeatmega": {
+  "ability": "Prankster",
+  "nature": "Timid",
+  "role": "special",
+  "evs": {
+   "spa": 252,
+   "spe": 252,
+   "hp": 4
+  },
+  "singles": [
+   "Tail Glow",
+   "Bug Buzz",
+   "Thunderbolt",
+   [
+    "Roost",
+    "Moonlight"
+   ]
+  ],
+  "doubles": [
+   [
+    "Tailwind",
+    "Thunder Wave",
+    "Encore"
+   ],
+   "Bug Buzz",
+   "Helping Hand",
+   "Protect"
+  ]
+ },
+ "illumisemega": {
+  "ability": "Prankster",
+  "nature": "Modest",
+  "role": "bulkySpecial",
+  "evs": {
+   "hp": 252,
+   "spa": 252,
+   "spd": 4
+  },
+  "singles": [
+   "Quiver Dance",
+   "Bug Buzz",
+   "Thunderbolt",
+   [
+    "Roost",
+    "Moonlight"
+   ]
+  ],
+  "doubles": [
+   "Quiver Dance",
+   "Bug Buzz",
+   [
+    "Dazzling Gleam",
+    "Thunderbolt"
+   ],
    "Protect"
   ]
  }
