@@ -215,6 +215,10 @@ try{
   assert.equal(secondClaim.megas.length,7);assert.equal(secondClaim.pokemon.length,37);
   assert.equal(secondClaim.claimed['legacy:jolteonmega:kanto'].megas,1);
   assert.equal(new Set(secondClaim.pokemon).size,secondClaim.pokemon.length);
+  assert.deepEqual(secondClaim.history.map(e=>e.kind),['pokemon','megas']);
+  await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#acquisition-list [data-acquisition]').count(),2);
+  await page.selectOption('#acquisition-kind','megas');assert.equal(await page.locator('#acquisition-list [data-acquisition]').count(),1);assert.equal(await page.locator('#acquisition-list [data-acquisition]').getAttribute('data-acquisition'),'2');
+  await page.selectOption('#acquisition-kind','all');await page.selectOption('#acquisition-order','newest');assert.equal(await page.locator('#acquisition-list [data-acquisition]').first().getAttribute('data-acquisition'),'2');
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
   assert.match(await page.locator('#collection-pending').textContent(),/^3 Pokémon and 0 Mega unlocks available$/);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1'))),secondClaim);

@@ -33,7 +33,7 @@ import {estimateDamage} from './damage-calculator.js';
 import {achievements} from './achievements.js';
 import {achievementReward,achievementRewardLabel} from './achievement-rewards.js';
 import {FRONTIER_KEY,facilities,frontierFormats,frontierFormatsFor,frontierSize,hallTypes,chooseHallType,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,CASTLE_COSTS,castlePurchase,castleSurvivors,applyCastleHealth,castleHealthSnapshot,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
-import {COLLECTION_KEY,loadCollection,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward} from './collection.js';
+import {COLLECTION_KEY,loadCollection,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward,acquisitionHistory,STARTER_POKEMON,STARTER_MEGAS} from './collection.js';
 import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
 import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
 import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
@@ -856,6 +856,27 @@ function persistStats(){
 const pct=n=>n===null?'—':n.toFixed(1)+'%';
 const decimal=n=>n===null?'—':n.toFixed(1);
 function statMegaName(key){return key==='none'?'No Mega':pokemonCollection.megas.includes(key)?displaySpecies(catalog.find(p=>p.id===key)?.label||key):'Locked Mega'}
+function renderAcquisitions(){
+ const kind=$('acquisition-kind').value,order=$('acquisition-order').value,history=acquisitionHistory(pokemonCollection,kind);
+ const known=new Map(ownedCatalog(pokemonCollection,catalog).map(p=>[p.id,p]));
+ const list=$('acquisition-list');list.replaceChildren();
+ const rows=order==='newest'?[...history].reverse():history;
+ for(const e of rows){
+  const p=known.get(e.id);if(!p)continue;
+  const row=element('li');row.className='acquisition-row';row.dataset.acquisition=String(e.number);
+  const n=element('span','#'+e.number);n.className='acquisition-number';
+  const info=element('div');info.append(element('strong',displaySpecies(p.label)),element('small',(e.kind==='megas'?'Mega / Primal':'Pokémon')+' · '+e.label),element('small',new Date(e.date).toLocaleString()));
+  row.append(n,pokemonImage(p.label),info);list.append(row);
+ }
+ $('acquisition-count').textContent=history.length+' recorded unlock'+(history.length===1?'':'s');
+ if(!list.children.length){const row=element('li','No recorded unlocks yet. Claim a Pokémon or Mega reward to begin.');row.className='builder-help';list.append(row);}
+ const starters=$('acquisition-starters');starters.replaceChildren();
+ for(const [k,ids] of [['pokemon',STARTER_POKEMON],['megas',STARTER_MEGAS]]){
+  if(kind!=='all'&&kind!==k)continue;
+  const group=element('div');group.append(element('strong',k==='pokemon'?'Starting Pokémon':'Starting Megas'));
+  const names=ids.map(id=>known.get(id)).filter(Boolean).map(p=>displaySpecies(p.label));group.append(element('p',names.join(', ')));starters.append(group);
+ }
+}
 function renderExpandedRecords(){
  const data=expandedRecords(battleStats),mode=$('records-mode').value,format=$('records-format').value,difficulty=$('records-difficulty').value,facility=$('records-facility').value,region=$('records-region').value,filters={mode,format,difficulty,facility};
  const rows=Object.values(data.battles).filter(r=>matchesRecord(r,filters)),sum=summarizeRecords(rows),box=$('records-summary');box.replaceChildren();
@@ -895,7 +916,7 @@ function renderExpandedRecords(){
  if(!best.children.length)best.append(element('p','No personal bests yet.'));
 }
 function renderStats(){
- renderExpandedRecords();
+ renderExpandedRecords();renderAcquisitions();
  const format=$('stats-format').value,difficulty=$('stats-difficulty').value,mega=$('stats-mega').value;
  const records=competitiveStats(battleStats);
  const base=selectStats(records,{format,difficulty,mega});
@@ -908,7 +929,7 @@ function renderStats(){
   const card=element('div');card.className='hall-stat';card.append(element('strong',String(value)),element('small',label));summary.append(card);
  }
  $('stats-status').textContent=statsStorageError?'Browser storage unavailable; export records to retain this session’s results.':rows.length?'':'No recorded battles match these filters.';
- $('stats-export').disabled=!Object.keys(records.rows).length&&!Object.keys(expandedRecords(battleStats).battles).length;
+ $('stats-export').disabled=!Object.keys(records.rows).length&&!Object.keys(expandedRecords(battleStats).battles).length&&!acquisitionHistory(pokemonCollection).length;
  const renderGroup=(target,groups,name)=>{
   const box=$(target);box.replaceChildren();
   for(const g of groups){const row=element('div');row.className='stats-row';
@@ -1033,10 +1054,11 @@ function initDamageCalculator(){
  for(const k of ['damage-calc-attacker','damage-calc-target','damage-calc-hp','damage-calc-def','damage-calc-spd','damage-calc-nature','damage-calc-ability'])$(k).addEventListener('change',renderDamageCalculator);
 }
 function initStats(){
+ for(const k of ['acquisition-kind','acquisition-order'])$(k).onchange=renderAcquisitions;
  for(const k of ['records-mode','records-format','records-difficulty','records-region','records-facility','records-pokemon'])$(k).onchange=renderExpandedRecords;
  const sel=$('stats-mega');for(const p of catalog.filter(p=>p.mega&&ownedBuild(pokemonCollection,p))){const o=element('option',displaySpecies(p.label));o.value=p.id;sel.append(o);}
  for(const key of ['stats-format','stats-difficulty','stats-mega','stats-opponent'])$(key).onchange=renderStats;
- $('stats-export').onclick=()=>downloadText('mega-arena-statistics.json',JSON.stringify(competitiveStats(battleStats),null,2),'application/json');
+ $('stats-export').onclick=()=>downloadText('mega-arena-statistics.json',JSON.stringify({...competitiveStats(battleStats),acquisitionHistory:acquisitionHistory(pokemonCollection)},null,2),'application/json');
  renderStats();
 }
 let achievementRows=null;
