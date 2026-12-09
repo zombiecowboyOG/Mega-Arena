@@ -1,0 +1,83 @@
+name: Mega Drapion critical-hit retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/drapion-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: drapionmega, format: singles, variant: control}
+          - {focus: drapionmega, format: singles, variant: immediate}
+          - {focus: drapionmega, format: singles, variant: revised-setup}
+          - {focus: drapionmega, format: singles, variant: revised-immediate}
+          - {focus: drapionmega, format: singles, variant: perfectluck}
+          - {focus: drapionmega, format: singles, variant: perfectluck-revised}
+          - {focus: drapionmega, format: singles, variant: combined}
+          - {focus: drapionmega, format: singles, variant: combined-revised}
+          - {focus: drapionmega, format: doubles, variant: control}
+          - {focus: drapionmega, format: doubles, variant: immediate}
+          - {focus: drapionmega, format: doubles, variant: revised-setup}
+          - {focus: drapionmega, format: doubles, variant: revised-immediate}
+          - {focus: drapionmega, format: doubles, variant: perfectluck}
+          - {focus: drapionmega, format: doubles, variant: perfectluck-revised}
+          - {focus: drapionmega, format: doubles, variant: combined}
+          - {focus: drapionmega, format: doubles, variant: combined-revised}
+    runs-on: ubuntu-latest
+    env:
+      DRAPION_REVIEW_FOCUS: ${{ matrix.focus }}
+      DRAPION_REVIEW_FORMAT: ${{ matrix.format }}
+      DRAPION_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/drapion-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drapion-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: drapion-review-*
+          merge-multiple: true
+          path: reports/drapion-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"drapionmega","format":"singles","variant":"control"},{"focus":"drapionmega","format":"singles","variant":"immediate"},{"focus":"drapionmega","format":"singles","variant":"revised-setup"},{"focus":"drapionmega","format":"singles","variant":"revised-immediate"},{"focus":"drapionmega","format":"singles","variant":"perfectluck"},{"focus":"drapionmega","format":"singles","variant":"perfectluck-revised"},{"focus":"drapionmega","format":"singles","variant":"combined"},{"focus":"drapionmega","format":"singles","variant":"combined-revised"},{"focus":"drapionmega","format":"doubles","variant":"control"},{"focus":"drapionmega","format":"doubles","variant":"immediate"},{"focus":"drapionmega","format":"doubles","variant":"revised-setup"},{"focus":"drapionmega","format":"doubles","variant":"revised-immediate"},{"focus":"drapionmega","format":"doubles","variant":"perfectluck"},{"focus":"drapionmega","format":"doubles","variant":"perfectluck-revised"},{"focus":"drapionmega","format":"doubles","variant":"combined"},{"focus":"drapionmega","format":"doubles","variant":"combined-revised"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/drapion-review/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/drapion-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/drapion-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Mega Drapion critical-hit reports'
+            git push origin main
+          fi

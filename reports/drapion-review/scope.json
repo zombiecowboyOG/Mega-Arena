@@ -1,0 +1,96 @@
+{
+  "sourceCommit": "2fa78332459a779fd52646b62f128b731f4d5600",
+  "entries": [
+    {
+      "focus": "drapionmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "singles",
+      "variant": "immediate"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "singles",
+      "variant": "revised-setup"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "singles",
+      "variant": "revised-immediate"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "singles",
+      "variant": "perfectluck"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "singles",
+      "variant": "perfectluck-revised"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "singles",
+      "variant": "combined"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "singles",
+      "variant": "combined-revised"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "doubles",
+      "variant": "immediate"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "doubles",
+      "variant": "revised-setup"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "doubles",
+      "variant": "revised-immediate"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "doubles",
+      "variant": "perfectluck"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "doubles",
+      "variant": "perfectluck-revised"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "doubles",
+      "variant": "combined"
+    },
+    {
+      "focus": "drapionmega",
+      "format": "doubles",
+      "variant": "combined-revised"
+    }
+  ],
+  "requestedBattles": 1600,
+  "revisedStats": [
+    70,
+    145,
+    120,
+    50,
+    95,
+    120
+  ],
+  "combinedAbility": "Precision Strike (provisional name): Sniper +1 critical-hit stage.",
+  "notes": "Same opponents, supporting teams and battle seeds. Perfect Luck and combined ability compared with immediate attacks, original and revised stats. No experimental production changes."
+}

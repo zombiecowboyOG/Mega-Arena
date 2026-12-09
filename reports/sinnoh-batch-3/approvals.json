@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "2fa78332459a779fd52646b62f128b731f4d5600",
+  "workflowRun": "48217215052",
+  "approved": [
+    "puruglymega",
+    "skuntankmega",
+    "bronzongmega",
+    "chatotmega",
+    "spiritombmega",
+    "hippowdonmega",
+    "toxicroakmega",
+    "carnivinemega",
+    "lumineonmega"
+  ],
+  "pending": [
+    "drapionmega"
+  ],
+  "retainsOriginalCanon": true
+}
