@@ -1,0 +1,89 @@
+name: Plant Cloak Wormadam ability retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/wormadam-plant-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: wormadammega, format: singles, variant: control}
+          - {focus: wormadammega, format: singles, variant: regenerator-utility}
+          - {focus: wormadammega, format: singles, variant: thickfat-utility}
+          - {focus: wormadammega, format: singles, variant: eartheater-offense}
+          - {focus: wormadammega, format: singles, variant: eartheater-utility}
+          - {focus: wormadammega, format: singles, variant: triage-offense}
+          - {focus: wormadammega, format: singles, variant: triage-utility}
+          - {focus: wormadammega, format: singles, variant: fluffy-offense}
+          - {focus: wormadammega, format: singles, variant: fluffy-utility}
+          - {focus: wormadammega, format: singles, variant: grassysurge-offense}
+          - {focus: wormadammega, format: singles, variant: grassysurge-utility}
+          - {focus: wormadammega, format: doubles, variant: control}
+          - {focus: wormadammega, format: doubles, variant: regenerator-utility}
+          - {focus: wormadammega, format: doubles, variant: thickfat-utility}
+          - {focus: wormadammega, format: doubles, variant: eartheater-offense}
+          - {focus: wormadammega, format: doubles, variant: eartheater-utility}
+          - {focus: wormadammega, format: doubles, variant: triage-offense}
+          - {focus: wormadammega, format: doubles, variant: triage-utility}
+          - {focus: wormadammega, format: doubles, variant: fluffy-offense}
+          - {focus: wormadammega, format: doubles, variant: fluffy-utility}
+          - {focus: wormadammega, format: doubles, variant: grassysurge-offense}
+          - {focus: wormadammega, format: doubles, variant: grassysurge-utility}
+    runs-on: ubuntu-latest
+    env:
+      WORMADAM_REVIEW_FOCUS: ${{ matrix.focus }}
+      WORMADAM_REVIEW_FORMAT: ${{ matrix.format }}
+      WORMADAM_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/wormadam-plant-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wormadam-plant-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wormadam-plant-review-*
+          merge-multiple: true
+          path: reports/wormadam-plant-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"wormadammega","format":"singles","variant":"control"},{"focus":"wormadammega","format":"singles","variant":"regenerator-utility"},{"focus":"wormadammega","format":"singles","variant":"thickfat-utility"},{"focus":"wormadammega","format":"singles","variant":"eartheater-offense"},{"focus":"wormadammega","format":"singles","variant":"eartheater-utility"},{"focus":"wormadammega","format":"singles","variant":"triage-offense"},{"focus":"wormadammega","format":"singles","variant":"triage-utility"},{"focus":"wormadammega","format":"singles","variant":"fluffy-offense"},{"focus":"wormadammega","format":"singles","variant":"fluffy-utility"},{"focus":"wormadammega","format":"singles","variant":"grassysurge-offense"},{"focus":"wormadammega","format":"singles","variant":"grassysurge-utility"},{"focus":"wormadammega","format":"doubles","variant":"control"},{"focus":"wormadammega","format":"doubles","variant":"regenerator-utility"},{"focus":"wormadammega","format":"doubles","variant":"thickfat-utility"},{"focus":"wormadammega","format":"doubles","variant":"eartheater-offense"},{"focus":"wormadammega","format":"doubles","variant":"eartheater-utility"},{"focus":"wormadammega","format":"doubles","variant":"triage-offense"},{"focus":"wormadammega","format":"doubles","variant":"triage-utility"},{"focus":"wormadammega","format":"doubles","variant":"fluffy-offense"},{"focus":"wormadammega","format":"doubles","variant":"fluffy-utility"},{"focus":"wormadammega","format":"doubles","variant":"grassysurge-offense"},{"focus":"wormadammega","format":"doubles","variant":"grassysurge-utility"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/wormadam-plant-review/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/wormadam-plant-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/wormadam-plant-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Plant Cloak Wormadam ability reports'
+            git push origin main
+          fi

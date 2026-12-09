@@ -526,7 +526,7 @@ const entries=[
  ["Infernape","Infernapite","Fire/Fighting","Fighting Spirit",[76,134,91,134,91,108],null,[]],
  ["Empoleon","Empoleonite","Water/Steel","Competitive",[84,96,108,141,121,80],null,[]],
  ["Bibarel","Bibarelite","Normal/Water","Simple",[79,105,95,65,95,71],null,[]],
- ["Kricketune","Kricketunite","Bug/Normal","Punk Rock",[77,85,61,100,61,100],null,["Boomburst"]],
+ ["Kricketune","Kricketunite","Bug/Normal","Punk Rock",[77,55,61,115,61,115],null,["Boomburst"]],
  ["Luxray","Luxrayite","Electric/Dark","X-Ray Vision",[80,155,99,105,99,85],null,[]],
  ["Roserade","Roseradite","Grass/Poison","Technician",[60,70,85,155,125,120],null,[]],
  ["Rampardos","Rampardosite","Rock","Headlong",[97,185,85,65,95,68],null,[]],

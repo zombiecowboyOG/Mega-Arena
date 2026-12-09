@@ -10,12 +10,32 @@
     "rampardosmega",
     "bastiodonmega",
     "wormadamsandymega",
-    "wormadamtrashmega"
+    "wormadamtrashmega",
+    "kricketunemega",
+    "roserademega"
   ],
   "pending": [
-    "kricketunemega",
-    "roserademega",
     "wormadammega"
   ],
-  "retainsOriginalCanon": true
+  "retainsOriginalCanon": false,
+  "retestRun": "48212544633",
+  "kricketune": {
+    "stats": [
+      77,
+      55,
+      61,
+      115,
+      61,
+      115
+    ],
+    "ability": "Punk Rock",
+    "singles": 60,
+    "doubles": 38,
+    "change": "Helping Hand replaces Taunt in doubles"
+  },
+  "roserade": {
+    "singles": 59,
+    "doubles": 38,
+    "change": "Original build retained"
+  }
 }
