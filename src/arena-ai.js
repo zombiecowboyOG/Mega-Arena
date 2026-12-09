@@ -285,6 +285,9 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
   }
   return {...x,ability,weather,ms,attacks,has,ctx,score};
  });
+ const stoutland=info.find(x=>x.form.id==='stoutlandmega'&&x.ability==='slushrush');
+ const snowPartner=info.find(x=>x.form.id==='ninetalesalola'&&x.ability==='snowwarning'&&x.has('auroraveil')&&x.has('blizzard')&&x.has('moonblast')&&x.has(doubles?'protect':'encore'));
+ if(stoutland&&snowPartner)return doubles?[stoutland.index,snowPartner.index]:[snowPartner.index];
  // Approved Butterfree setup partnership: reserve both lead slots when the
  // AI owns Mega Butterfree and its tested Amoonguss redirection partner.
  if(!doubles){const delibird=info.find(x=>x.form.id==='delibirdmega');if(delibird)return [delibird.index];}

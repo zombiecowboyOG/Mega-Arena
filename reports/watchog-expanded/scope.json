@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "focus": "watchogmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "singles",
+      "variant": "expanded"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "doubles",
+      "variant": "expanded"
+    }
+  ],
+  "requestedBattles": 600,
+  "referenceRun": "48385966872",
+  "control": "30% on entry only",
+  "experimental": "50% on entry only",
+  "expanded": "50% on entry plus new foes entering while active",
+  "method": "Original exact teams, opponents and seeds for all variants"
+}

@@ -91,6 +91,15 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
   const bestByFamily=new Map();for(const x of ranked)if(!bestByFamily.has(family(x.p)))bestByFamily.set(family(x.p),x.p);
   const shortlist=[...bestByFamily.values()].slice(0,8);team.push(pickSpeciesFirst(shortlist,rng));
  }
+ // Approved Stoutland snow partnership: preserve the tested replacement and format-specific moves.
+ if(megaId==='stoutlandmega'&&size>=2){
+  const partner=pool.find(p=>p.id==='ninetalesalola');
+  if(partner){
+   const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
+   team.splice(existing<0?1:existing,1);
+   team.splice(1,0,{...partner,set:{species:'Ninetales-Alola',ability:'Snow Warning',item:'Light Clay',nature:'Timid',evs:{hp:252,spe:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Blizzard','Moonblast','Aurora Veil',format==='doubles'?'Protect':'Encore'],level:100}});
+  }
+ }
  // The Ariados retest replaced one existing partner after building each team.
  if(format==='doubles'&&megaId==='ariadosmega'&&size>=2){
   const partner=pool.find(p=>p.id==='cresselia');
