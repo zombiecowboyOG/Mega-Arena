@@ -1,0 +1,93 @@
+name: Sinnoh batch 5 matched balance retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sinnoh-batch-5-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: probopassmega, format: singles, variant: control}
+          - {focus: probopassmega, format: singles, variant: bodypress}
+          - {focus: probopassmega, format: singles, variant: support}
+          - {focus: probopassmega, format: singles, variant: trickroom}
+          - {focus: probopassmega, format: singles, variant: trickroom-bodypress}
+          - {focus: dusknoirmega, format: singles, variant: control}
+          - {focus: dusknoirmega, format: singles, variant: offense}
+          - {focus: dusknoirmega, format: singles, variant: frisk}
+          - {focus: dusknoirmega, format: singles, variant: frisk-offense}
+          - {focus: dusknoirmega, format: singles, variant: pressure}
+          - {focus: dusknoirmega, format: singles, variant: pressure-offense}
+          - {focus: dusknoirmega, format: singles, variant: trickroom}
+          - {focus: dusknoirmega, format: singles, variant: trickroom-offense}
+          - {focus: probopassmega, format: doubles, variant: control}
+          - {focus: probopassmega, format: doubles, variant: bodypress}
+          - {focus: probopassmega, format: doubles, variant: support}
+          - {focus: probopassmega, format: doubles, variant: trickroom}
+          - {focus: probopassmega, format: doubles, variant: trickroom-bodypress}
+          - {focus: dusknoirmega, format: doubles, variant: control}
+          - {focus: dusknoirmega, format: doubles, variant: offense}
+          - {focus: dusknoirmega, format: doubles, variant: frisk}
+          - {focus: dusknoirmega, format: doubles, variant: frisk-offense}
+          - {focus: dusknoirmega, format: doubles, variant: pressure}
+          - {focus: dusknoirmega, format: doubles, variant: pressure-offense}
+          - {focus: dusknoirmega, format: doubles, variant: trickroom}
+          - {focus: dusknoirmega, format: doubles, variant: trickroom-offense}
+    runs-on: ubuntu-latest
+    env:
+      SINNOH5_REVIEW_FOCUS: ${{ matrix.focus }}
+      SINNOH5_REVIEW_FORMAT: ${{ matrix.format }}
+      SINNOH5_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/sinnoh-batch-5-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sinnoh-batch-5-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sinnoh-batch-5-review-*
+          merge-multiple: true
+          path: reports/sinnoh-batch-5-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"probopassmega","format":"singles","variant":"control"},{"focus":"probopassmega","format":"singles","variant":"bodypress"},{"focus":"probopassmega","format":"singles","variant":"support"},{"focus":"probopassmega","format":"singles","variant":"trickroom"},{"focus":"probopassmega","format":"singles","variant":"trickroom-bodypress"},{"focus":"dusknoirmega","format":"singles","variant":"control"},{"focus":"dusknoirmega","format":"singles","variant":"offense"},{"focus":"dusknoirmega","format":"singles","variant":"frisk"},{"focus":"dusknoirmega","format":"singles","variant":"frisk-offense"},{"focus":"dusknoirmega","format":"singles","variant":"pressure"},{"focus":"dusknoirmega","format":"singles","variant":"pressure-offense"},{"focus":"dusknoirmega","format":"singles","variant":"trickroom"},{"focus":"dusknoirmega","format":"singles","variant":"trickroom-offense"},{"focus":"probopassmega","format":"doubles","variant":"control"},{"focus":"probopassmega","format":"doubles","variant":"bodypress"},{"focus":"probopassmega","format":"doubles","variant":"support"},{"focus":"probopassmega","format":"doubles","variant":"trickroom"},{"focus":"probopassmega","format":"doubles","variant":"trickroom-bodypress"},{"focus":"dusknoirmega","format":"doubles","variant":"control"},{"focus":"dusknoirmega","format":"doubles","variant":"offense"},{"focus":"dusknoirmega","format":"doubles","variant":"frisk"},{"focus":"dusknoirmega","format":"doubles","variant":"frisk-offense"},{"focus":"dusknoirmega","format":"doubles","variant":"pressure"},{"focus":"dusknoirmega","format":"doubles","variant":"pressure-offense"},{"focus":"dusknoirmega","format":"doubles","variant":"trickroom"},{"focus":"dusknoirmega","format":"doubles","variant":"trickroom-offense"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/sinnoh-batch-5-review/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/sinnoh-batch-5-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/sinnoh-batch-5-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Sinnoh batch 5 matched balance reports'
+            git push origin main
+          fi

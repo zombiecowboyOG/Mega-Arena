@@ -1,0 +1,137 @@
+{
+  "sourceCommit": "31c13eab064a29410b1d86dd5497bb0c39c5005b",
+  "entries": [
+    {
+      "focus": "probopassmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "probopassmega",
+      "format": "singles",
+      "variant": "bodypress"
+    },
+    {
+      "focus": "probopassmega",
+      "format": "singles",
+      "variant": "support"
+    },
+    {
+      "focus": "probopassmega",
+      "format": "singles",
+      "variant": "trickroom"
+    },
+    {
+      "focus": "probopassmega",
+      "format": "singles",
+      "variant": "trickroom-bodypress"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "singles",
+      "variant": "offense"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "singles",
+      "variant": "frisk"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "singles",
+      "variant": "frisk-offense"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "singles",
+      "variant": "pressure"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "singles",
+      "variant": "pressure-offense"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "singles",
+      "variant": "trickroom"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "singles",
+      "variant": "trickroom-offense"
+    },
+    {
+      "focus": "probopassmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "probopassmega",
+      "format": "doubles",
+      "variant": "bodypress"
+    },
+    {
+      "focus": "probopassmega",
+      "format": "doubles",
+      "variant": "support"
+    },
+    {
+      "focus": "probopassmega",
+      "format": "doubles",
+      "variant": "trickroom"
+    },
+    {
+      "focus": "probopassmega",
+      "format": "doubles",
+      "variant": "trickroom-bodypress"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "doubles",
+      "variant": "offense"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "doubles",
+      "variant": "frisk"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "doubles",
+      "variant": "frisk-offense"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "doubles",
+      "variant": "pressure"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "doubles",
+      "variant": "pressure-offense"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "doubles",
+      "variant": "trickroom"
+    },
+    {
+      "focus": "dusknoirmega",
+      "format": "doubles",
+      "variant": "trickroom-offense"
+    }
+  ],
+  "requestedBattles": 2600,
+  "notes": "Matched opponents, seeds, lineups and stats. Trick Room variants replace one teammate with regular Bronzong and minimize focus Speed IV. Other variants retain teammates. No experimental production changes."
+}

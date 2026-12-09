@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "31c13eab064a29410b1d86dd5497bb0c39c5005b",
+  "workflowRun": "48294696152",
+  "approved": [
+    "glaceonmega",
+    "gliscormega",
+    "mamoswinemega",
+    "porygonzmega",
+    "rotommega",
+    "rotomheatmega",
+    "rotomwashmega",
+    "rotomfrostmega",
+    "rotomfanmega",
+    "rotommowmega"
+  ],
+  "pending": [
+    "probopassmega",
+    "dusknoirmega"
+  ],
+  "retainsOriginalCanon": true
+}
