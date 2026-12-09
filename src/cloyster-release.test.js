@@ -7,12 +7,12 @@ import {validateTeam} from './validation.js';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 import {complementaryTeam} from './team-modes.js';
 const dex=Dex.mod('megaarena',makeMod(Dex));
-test('Mega Cloyster release preserves the established design',()=>{
+test('Mega Cloyster release preserves the approved Ice/Steel design',()=>{
  const m=customMegas.find(x=>x.base==='Cloyster');assert.ok(m);
- assert.deepEqual(m.types,['Water','Ice']);assert.equal(m.ability,'Skill Link');assert.equal(m.stone,'Cloysterite');
+ assert.deepEqual(m.types,['Ice','Steel']);assert.equal(m.ability,'Skill Link');assert.equal(m.stone,'Cloysterite');
  assert.deepEqual(m.stats,{hp:50,atk:130,def:215,spa:105,spd:70,spe:55});
  assert.deepEqual(m.addedMoves,[]);assert.deepEqual(m.removedMoves,[]);
- const form=dex.species.get('cloystermega');assert.equal(form.battleOnly,'Cloyster');assert.deepEqual(form.baseStats,m.stats);
+ const form=dex.species.get('cloystermega');assert.equal(form.battleOnly,'Cloyster');assert.deepEqual(form.baseStats,m.stats);assert.deepEqual(form.types,['Ice','Steel']);
  assert.equal(form.requiredItem,m.stone);assert.equal(form.abilities[0],'Skill Link');
  assert.ok(releasedMegas(Dex,dex).some(x=>x.name===m.name));
  const singles=buildCatalog(Dex,dex),doubles=doublesCatalog(Dex,dex,singles);
