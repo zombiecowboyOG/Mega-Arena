@@ -30,7 +30,8 @@ jobs:
       - name: Run matched current and experimental configurations
         run: |
           node --test src/unova-batch-1-release.test.js
-          EXPERIMENT_VARIANT=control node --test src/unova-batch-1-retest-benchmark.test.js
+          EXPERIMENT_VARIANT=control node --test src/unova-batch-1-retest.test.js
+          EXPERIMENT_VARIANT=experimental node --test src/unova-batch-1-retest.test.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:
