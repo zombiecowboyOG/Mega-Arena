@@ -21,8 +21,12 @@ export function validateTeam(Dex,dex,sets){
    const targets=typeof item.megaStone==='string'?[item.megaStone]:Object.values(item.megaStone||{});
    if(targets.length&&!targets.some(n=>id(megaBase(dex.species.get(n)))===base.id||Array.isArray(dex.species.get(n).battleOnly)&&dex.species.get(n).battleOnly.some(x=>id(x)===base.id)))fail(item.name+' does not match this Pokémon.');
   }
-  if(base.requiredItems?.length&&!base.requiredItems.some(n=>id(n)===id(s.item)))fail('Requires '+base.requiredItems.join(' or ')+'.');
-  else if(base.requiredItem&&id(base.requiredItem)!==id(s.item))fail('Requires '+base.requiredItem+'.');
+  // The Creation Trio's matching Mega Stone replaces only its Origin-form item requirement.
+  const originMega=['dialgaorigin','palkiaorigin','giratinaorigin'].includes(base.id)&&typeof item.megaStone==='object'&&id(item.megaStone[base.name]||'')===base.id+'mega';
+  if(!originMega){
+   if(base.requiredItems?.length&&!base.requiredItems.some(n=>id(n)===id(s.item)))fail('Requires '+base.requiredItems.join(' or ')+'.');
+   else if(base.requiredItem&&id(base.requiredItem)!==id(s.item))fail('Requires '+base.requiredItem+'.');
+  }
   if(family==='meowstic'&&s.gender&&s.gender!==(base.id==='meowsticf'?'F':'M'))fail('Gender must match the selected Meowstic form.');
   if(!s.ability||!Object.values(base.abilities||{}).some(a=>id(a)===id(s.ability)))fail('Ability must belong to the starting form: '+Object.values(base.abilities||{}).join(', ')+'.');
   if(s.nature&&!dex.natures.get(s.nature).exists)fail('Unknown nature.');

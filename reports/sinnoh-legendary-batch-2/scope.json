@@ -1,0 +1,67 @@
+{
+  "source": "Master Megas - Alola Creativity Review 6, pages 259–262, 265–266",
+  "entries": [
+    {
+      "focus": "dialgamega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "dialgamega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "dialgaoriginmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "dialgaoriginmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "palkiamega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "palkiamega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "palkiaoriginmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "palkiaoriginmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "giratinamega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "giratinamega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "giratinaoriginmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "giratinaoriginmega",
+      "format": "doubles",
+      "variant": "control"
+    }
+  ],
+  "requestedBattles": 1200,
+  "method": "Six Creation Trio forms; matching stones preserve Origin formes and replace their required origin items only for Mega builds. Legendary boss encounters rotate Mega forms after initial Origin rematch. Arceus elemental attunement remains separate."
+}

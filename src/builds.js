@@ -192,6 +192,12 @@ rows.push(["Phione-Mega","Hydration","","Modest","bulkySpecial","Surf|Ice Beam,D
 rows.push(["Manaphy-Mega","Hydration","","Modest","bulkySpecial","Surf|Dazzling Gleam,Alluring Voice|Tail Glow|Ice Beam"]);
 rows.push(["Shaymin-Mega","Natural Cure","","Bold","physicalwall","Seed Flare|Dazzling Gleam,Earth Power|Synthesis,Rest|Leech Seed,Protect"]);
 rows.push(["Shaymin-Sky-Mega","Serene Grace","","Timid","special","Seed Flare|Air Slash|Earth Power|Synthesis,Growth"]);
+rows.push(["Dialga-Mega","Pressure","","Modest","bulkySpecial","Draco Meteor|Flash Cannon|Thunderbolt|Stealth Rock,Earth Power"]);
+rows.push(["Dialga-Origin-Mega","Pressure","","Timid","special","Dragon Pulse|Flash Cannon|Earth Power|Stealth Rock"]);
+rows.push(["Palkia-Mega","Pressure","","Timid","special","Spacial Rend|Hydro Pump|Thunderbolt|Earth Power"]);
+rows.push(["Palkia-Origin-Mega","Pressure","","Timid","special","Spacial Rend|Hydro Pump|Thunderbolt|Earth Power"]);
+rows.push(["Giratina-Mega","Pressure","","Impish","physicalwall","Poltergeist|Dragon Tail|Will-O-Wisp|Pain Split,Defog"]);
+rows.push(["Giratina-Origin-Mega","Levitate","","Modest","bulkySpecial","Shadow Ball|Draco Meteor|Aura Sphere|Will-O-Wisp"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
