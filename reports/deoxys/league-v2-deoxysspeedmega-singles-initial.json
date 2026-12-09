@@ -2,11 +2,11 @@
   "version": 2,
   "benchmark": "league-v2",
   "focus": "deoxysspeedmega",
-  "sourceCommit": "a0f90497bf82a90969ce69d1425540a91ec7f1bd",
-  "workflowRun": "48379559051",
+  "sourceCommit": "2f8cfb16d919300d3fa48ae09e2aea4fd88c1ce6",
+  "workflowRun": "48385966994",
   "panel": {
     "focus": "deoxysspeedmega",
-    "roster": 308,
+    "roster": 318,
     "panel": [
       "pidgeotmega",
       "blazikenmega",
