@@ -20,9 +20,11 @@ test('Matched creativity comparison '+focus+' '+format+' '+variant,{timeout:3000
  const ref=JSON.parse(readFileSync('reports/experimental-batch-6/'+focus+'-'+format+'-'+(toxic?'toxic-control':'control')+'.json','utf8'));
  assert.deepEqual(ref.panel,panel);
  const abilities={control:'Technician',puppeteer:'Poison Puppeteer',revised:'Toxic Puppeteer'};
- assert.ok(abilities[which]);m.ability=abilities[which];
- // Test-only custom ability; do not add it to the production dex before approval.
+ assert.ok(abilities[which]);
+ // Construct the validated canonical mod before registering the experimental ability.
  const mod=makeMod(Dex);
+ m.ability=abilities[which];
+ mod.Pokedex[focus].abilities={0:m.ability};
  mod.Abilities.toxicpuppeteer={...Dex.data.Abilities.poisonpuppeteer,name:'Toxic Puppeteer',num:-990,gen:9,desc:'Opponents poisoned by this Pokemon’s moves become confused. Damaging Poison moves have twice their usual chance to poison.',shortDesc:'Poison Puppeteer; doubles poison chance on damaging Poison moves.',
  onModifyMove(move){if(move.category==='Status'||move.type!=='Poison')return;for(const secondary of move.secondaries||[]){if(['psn','tox'].includes(secondary.status)&&typeof secondary.chance==='number')secondary.chance=Math.min(100,secondary.chance*2);}},
  };
