@@ -2,8 +2,8 @@
   "version": 2,
   "benchmark": "league-v2",
   "focus": "deoxysmega",
-  "sourceCommit": "8f395f669b50f3d2828ab7a8d4580140cd4d1ae5",
-  "workflowRun": "48372812312",
+  "sourceCommit": "a2bab0900ebc8006c97df908ffce56f4c2932a3c",
+  "workflowRun": "48373268237",
   "panel": {
     "focus": "deoxysmega",
     "roster": 292,
