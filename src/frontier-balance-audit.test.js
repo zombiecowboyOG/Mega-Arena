@@ -82,4 +82,5 @@ test('Frontier balance audit: bounded real AI battles in all 19 facility/format 
  // Report errors explicitly; mechanical regression tests separately gate
  // the facilities. A small AI-only sample must not enforce arbitrary win rates.
  assert.equal(rows.length,57);
+ assert.equal(totals.error,0,'Every Frontier encounter must accept its AI choices: '+JSON.stringify(rows.filter(r=>r.error)));
 });

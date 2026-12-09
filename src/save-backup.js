@@ -9,7 +9,8 @@ import {validDaily} from './daily-challenges.js';
 import {loadShinies,SHINY_STORAGE_KEY} from './shinies.js';
 import {validLeague} from './specialized-leagues.js';
 import {loadProgress,getRegion,routeFor,trainerVictoryKeys,validFaintedSlots,challengeSurvivors,minimumSurvivors} from './nuzlocke.js';
-import {loadStats} from './statistics.js';
+import {loadStats,serializeStats} from './statistics.js';
+import {validExpandedRecords,expandedRecords,summarizeRecords} from './expanded-records.js';
 import {getTrainer} from './trainers.js';
 import {REPLAY_KEY,REPLAY_LIMIT,emptyReplays,validReplay,loadReplays} from './replays.js';
 import {FEAT_KEY,emptyFeats,validFeats,loadFeats} from './battle-feats.js';
@@ -81,6 +82,7 @@ function validatePayload(d){
  assert(version(shinies)&&obj(shinies.unlocked)&&Object.entries(shinies.unlocked).every(([k,v])=>safeId(k)&&typeof v==='boolean'),'shiny collection');
  validateProgress(nuzlocke);
  assert(version(stats)&&obj(stats.rows)&&Object.values(stats.rows).every(r=>obj(r)&&str(r.mode)&&count(r.battles)),'battle statistics');
+ assert(stats.expandedPacked===undefined&& (stats.expanded===undefined||validExpandedRecords(stats.expanded)),'expanded battle records');
  for(const r of Object.values(stats.rows).filter(r=>r.mode==='challenge')){
   assert(formats.includes(r.format)&&difficulties.includes(r.difficulty)&&safeId(r.mega||'none')&&str(r.opponentKey)&&str(r.opponent)&&['wins','losses','draws','forfeits','transformed','survived'].every(k=>r[k]===undefined||count(r[k])),'Nuzlocke statistics row');
  }
@@ -100,12 +102,12 @@ export function parseBackup(text){
 }
 export function backupSummary(doc){
  const d=doc.data;
- return {teams:d.teams.teams.length,presets:formats.reduce((n,f)=>n+Object.keys(d.presets[f]).length,0),shinies:Object.keys(d.shinies.unlocked).length,crests:Object.values(d.nuzlocke.badges).reduce((n,r)=>n+Object.keys(r).length,0),hall:d.nuzlocke.hall.length,replays:d.replays.replays.length,feats:d.feats.earned.length,pokemon:d.collection.pokemon.length,megas:d.collection.megas.length,frontierSymbols:frontierSymbolCount(d.frontier),royaleClears:d.royale.singles.cleared+d.royale.doubles.cleared,pwtWins:Object.values(d.pwt.records).reduce((n,r)=>n+r.wins,0),battles:Object.values(d.stats.rows).reduce((n,r)=>n+r.battles,0),run:d.nuzlocke.run?d.nuzlocke.run.region+' · '+d.nuzlocke.run.status+' · '+d.nuzlocke.run.picks.length+'/6 picks · '+d.nuzlocke.run.stage+' victories':'None'};
+ return {teams:d.teams.teams.length,presets:formats.reduce((n,f)=>n+Object.keys(d.presets[f]).length,0),shinies:Object.keys(d.shinies.unlocked).length,crests:Object.values(d.nuzlocke.badges).reduce((n,r)=>n+Object.keys(r).length,0),hall:d.nuzlocke.hall.length,replays:d.replays.replays.length,feats:d.feats.earned.length,pokemon:d.collection.pokemon.length,megas:d.collection.megas.length,frontierSymbols:frontierSymbolCount(d.frontier),royaleClears:d.royale.singles.cleared+d.royale.doubles.cleared,pwtWins:Object.values(d.pwt.records).reduce((n,r)=>n+r.wins,0),battles:summarizeRecords(Object.values(expandedRecords(d.stats).battles)).battles,run:d.nuzlocke.run?d.nuzlocke.run.region+' · '+d.nuzlocke.run.status+' · '+d.nuzlocke.run.picks.length+'/6 picks · '+d.nuzlocke.run.stage+' victories':'None'};
 }
 // Validate before any mutation. Roll back in reverse order if storage is full or unavailable.
 export function restoreBackup(storage,doc){
  const d=parseBackup(JSON.stringify(doc)).data;
- const writes=[['mega.teams.v1',JSON.stringify(d.teams)],[PERSONAL_PRESETS_KEY,JSON.stringify(d.presets)],[SHINY_STORAGE_KEY,JSON.stringify(d.shinies)],['mega.nuzlocke.v1',JSON.stringify(d.nuzlocke)],['mega.stats.v1',JSON.stringify(d.stats)],[REPLAY_KEY,JSON.stringify(d.replays)],[FEAT_KEY,JSON.stringify(d.feats)],[COLLECTION_KEY,JSON.stringify(d.collection)],[FRONTIER_KEY,JSON.stringify(d.frontier)],[ROYALE_KEY,JSON.stringify(d.royale)],[PWT_KEY,JSON.stringify(d.pwt)],...Object.entries(d.preferences).map(([k,v])=>['mega.'+k,v]),['mega.team1',null]];
+ const writes=[['mega.teams.v1',JSON.stringify(d.teams)],[PERSONAL_PRESETS_KEY,JSON.stringify(d.presets)],[SHINY_STORAGE_KEY,JSON.stringify(d.shinies)],['mega.nuzlocke.v1',JSON.stringify(d.nuzlocke)],['mega.stats.v1',serializeStats(d.stats)],[REPLAY_KEY,JSON.stringify(d.replays)],[FEAT_KEY,JSON.stringify(d.feats)],[COLLECTION_KEY,JSON.stringify(d.collection)],[FRONTIER_KEY,JSON.stringify(d.frontier)],[ROYALE_KEY,JSON.stringify(d.royale)],[PWT_KEY,JSON.stringify(d.pwt)],...Object.entries(d.preferences).map(([k,v])=>['mega.'+k,v]),['mega.team1',null]];
  const previous=writes.map(([k])=>[k,storage.getItem(k)]),changed=[];
  try{
   for(let i=0;i<writes.length;i++){const [key,value]=writes[i];if(value===null)storage.removeItem(key);else storage.setItem(key,value);changed.push(i);}

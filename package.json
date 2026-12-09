@@ -14,8 +14,7 @@
     "sprites:trainers": "node scripts/import-trainer-sprites.mjs",
     "sprites:za": "node scripts/import-za-sprites.mjs",
     "sprites:embed": "node scripts/embed-sprites.mjs",
-    "pretest": "npm run sprites:za",
-    "pokedex:flavor": "node scripts/import-pokedex-flavor.mjs"
+    "pretest": "npm run sprites:za"
   },
   "dependencies": {
     "@pkmn/sim": "0.11.0"

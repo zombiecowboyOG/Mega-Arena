@@ -130,3 +130,13 @@ test('remaining collection budget covers the released catalogue and is earned on
  assert.deepEqual(loadRoyale(JSON.stringify(p)),p);
  if(budget.pokemon){const next=redeemReward(catalog,collection,null,key,'pokemon','random',()=>0,null,[],p).collection;assert.equal(get(next,p)?.pokemon||0,budget.pokemon-1);}
 });
+
+test('future Mega expansions increase the Infinite reward budget without reducing earned credits',()=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),starter=freshCollection(),other=otherRewardBudget();
+ const future=[...catalog,...catalog.filter(p=>!p.mega).map((p,i)=>({id:'futuremega'+i,mega:true,set:{species:p.set.species}}))];
+ const budget=infiniteBudget(future),general=future.filter(p=>p.mega&&!starter.megas.includes(p.id)&&!isLegendaryExclusive(p)).length;
+ assert.equal(budget.megas,Math.max(0,general-other.megas));assert.ok(budget.megas>infiniteBudget(catalog).megas);
+ const complete={...freshRoyale(),singles:{cleared:26,infiniteWins:infinitePool().length,streak:1,best:1},infiniteDefeated:infinitePool().map(t=>t.key)};
+ const earned=bankInfiniteCredits(complete,future);assert.equal(earned.infiniteCredits.megas,budget.megas);
+ assert.equal(bankInfiniteCredits(earned,catalog).infiniteCredits.megas,budget.megas);
+});

@@ -60,3 +60,38 @@ test('acquisition history is preserved in a full backup and restore',()=>{
  const doc=parseBackup(JSON.stringify(makeBackup({...data(),collection}))),storage=store();restoreBackup(storage,doc);
  assert.deepEqual(JSON.parse(storage.getItem('mega.collection.v1')).history,collection.history);
 });
+
+
+test('expanded records are validated, counted once and preserved through full backups',async()=>{
+ const {recordExpanded,createRecordTelemetry}=await import('./expanded-records.js');
+ const raw=data(),t=createRecordTelemetry();t.event('|switch|p1a: Jolteon|Jolteon|100/100');
+ raw.stats=recordExpanded(raw.stats,{mode:'practice',format:'singles',difficulty:'normal'},'win',t.data);
+ const doc=makeBackup(raw);assert.equal(backupSummary(doc).battles,4);
+ assert.deepEqual(parseBackup(JSON.stringify(doc)).data.stats,doc.data.stats);
+ const bad=structuredClone(doc);Object.values(bad.data.stats.expanded.pokemon)[0].dealt=-1;
+ assert.throws(()=>parseBackup(JSON.stringify(bad)),/expanded battle records/);
+ const malformed=structuredClone(doc);malformed.data.stats.expanded.battles=[];assert.throws(()=>parseBackup(JSON.stringify(malformed)),/expanded battle records/);
+});
+test('large future collection and extensive records survive compact browser storage and quota-safe restore',async t=>{
+ const {freshCollection}=await import('./collection.js'),{serializeStats,loadStats}=await import('./statistics.js');
+ const {validExpandedRecords}=await import('./expanded-records.js');
+ const raw=data(),collection=freshCollection(),date='2026-12-08T00:00:00Z';
+ for(let i=0;i<1000;i++)for(const [kind,id] of [['pokemon','futurebase'+i],['megas','futuremega'+i]]){
+  collection[kind].push(id);collection.history.push({kind,id,date,source:'royale:infinite:collection',label:'Infinite Royale'});
+ }
+ collection.seen=[...collection.pokemon,...collection.megas];raw.collection=collection;
+ const expanded={version:1,battles:{},pokemon:{},streaks:{}};
+ const contexts=[['practice','singles',''],['practice','doubles',''],['challenge','singles',''],['challenge','doubles',''],['frontier','singles','tower'],['frontier','doubles','factory'],['royale','singles',''],['royale','doubles',''],['pwt','singles',''],['multi','multi',''],['battleroyal','battleroyal',''],['legendary','singles','']];
+ for(const [mode,format,facility] of contexts){
+  const meta={mode,format,facility,difficulty:'hard'},key=JSON.stringify([mode,format,'hard',facility]),counts={battles:4000,wins:3000,losses:1000,draws:0,forfeits:0};
+  expanded.battles[key]={...meta,...counts};
+  for(const species of [...collection.pokemon,...collection.megas])expanded.pokemon[JSON.stringify([key,species])]={...meta,species,battles:4,wins:3,losses:1,draws:0,forfeits:0,kos:2,fainted:1,dealt:180,received:100,megaUses:0};
+ }
+ raw.stats={...raw.stats,expanded};assert.ok(validExpandedRecords(expanded));
+ const packed=serializeStats(raw.stats);assert.ok(packed.length<1500000,'Compact record size: '+packed.length);
+ const doc=makeBackup(raw),restored=store(),write=restored.setItem;
+ // Conservative 5 MiB per-origin budget, counting UTF-16 bytes.
+ restored.setItem=(k,v)=>{const next=new Map(restored.map);next.set(k,v);const bytes=[...next].reduce((n,[key,value])=>n+2*(key.length+value.length),0);if(bytes>5*1024*1024)throw Error('quota');write(k,v);};
+ restoreBackup(restored,doc);assert.deepEqual(loadStats(restored.getItem('mega.stats.v1')).expanded,expanded);assert.deepEqual(JSON.parse(restored.getItem('mega.collection.v1')),doc.data.collection);
+ t.diagnostic('LARGE_SAVE_AUDIT '+JSON.stringify({forms:collection.pokemon.length+collection.megas.length,recordRows:Object.keys(expanded.pokemon).length,packedCharacters:packed.length,storageBytes:[...restored.map].reduce((n,[k,v])=>n+2*(k.length+v.length),0)}));
+});

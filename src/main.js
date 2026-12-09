@@ -18,7 +18,7 @@ const effects=createEffectTracker();
 import {validateTeam,requireValidTeam} from './validation.js';
 import {runPlaytest,createMetrics} from './playtest.js';
 import {intendedRole,roleDisplay} from './role-metrics.js';
-import {loadStats,identifyMega,recordBattle,selectStats,aggregateStats,groupStats,competitiveStats} from './statistics.js';
+import {loadStats,serializeStats,identifyMega,recordBattle,selectStats,aggregateStats,groupStats,competitiveStats} from './statistics.js';
 import {createRecordTelemetry,recordExpanded,expandedRecords,matchesRecord,summarizeRecords,modeLabel,modes} from './expanded-records.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
 import {marowakRoomTeam} from './marowak-room.js';
@@ -44,13 +44,12 @@ import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} fro
 import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,personalPresetForSet,playerPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
 import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
 import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,createBattleLog,displaySpecies} from './protocol.js';
-import {bundledSpriteData} from './bundled-sprite-data.generated.js';
-import {trainerSpriteData} from './trainer-sprite-data.generated.js';
+import {trainerSpriteManifest as trainerSpriteData} from './trainer-sprite-manifest.generated.js';
 import {createDailyBattle} from './daily-battle.js';
 import {currentDaily,dailyDay,validDaily,dailyTasks,dailyEligibility,recordDailyWin,dailyShinyChoices,redeemDailyShiny} from './daily-challenges.js';
 import {SHINY_STORAGE_KEY,loadShinies,shinyKey,hasShiny,shinyEnabled,toggleShiny,createShinyBattle} from './shinies.js';
-// Embedded PNGs avoid separate asset requests and stale/missing public paths.
-function spriteURL(species,back=false,options){const url=resolveSpriteURL(species,back,{...options,dexSpecies:dex?.species.get(species)});return bundledSpriteData[url]||url;}
+// Static sprites load on demand; the approved embedded originals remain an error fallback.
+function spriteURL(species,back=false,options){return resolveSpriteURL(species,back,{...options,dexSpecies:dex?.species.get(species)});}
 const shinyCollection=loadShinies(localStorageSafe(SHINY_STORAGE_KEY));
 let shinyStorageError=false;
 function persistShinies(){try{localStorage.setItem(SHINY_STORAGE_KEY,JSON.stringify(shinyCollection));shinyStorageError=false}catch{shinyStorageError=true}refreshAchievements();}
@@ -205,9 +204,18 @@ function applySprite(img,species,back=false,shiny=false){
   img.dataset.megaFallback=candidate.marked?'true':'false';
   if(candidate.marked)img.parentElement.title='Mega Evolution (base sprite)';
   else img.parentElement.removeAttribute('title');
-  img.src=candidate.url;
+  const failed=()=>{
+   if(img.onerror!==failed)return;
+   if(!candidate.url.startsWith('./sprites/')){advance();return;}
+   import('./bundled-sprite-data.generated.js').then(({bundledSpriteData})=>{
+    if(img.onerror!==failed)return;
+    const fallback=bundledSpriteData[candidate.url];
+    if(fallback){img.onerror=advance;img.src=fallback;}else advance();
+   }).catch(()=>{if(img.onerror===failed)advance();});
+  };
+  img.onerror=failed;img.src=candidate.url;
  };
- img.onerror=advance;advance();
+ img.onerror=null;advance();
 }
 function pokemonImage(species,klass='pokemon-thumb',shiny=false){
  const frame=element('span');frame.className='sprite-frame '+klass+'-frame';
@@ -265,13 +273,13 @@ let frontierProgress=loadFrontier(localStorageSafe(FRONTIER_KEY)),frontierStorag
 function setTrainerPortrait(img,trainer){
  const asset=trainer&&trainerSpriteData[trainer.key];
  img.hidden=!asset;
- if(asset){img.src=asset.src;img.alt=trainer.name+' trainer sprite';img.title=asset.sourceLabel||(asset.artist?'Sprite by '+asset.artist:'Trainer sprite from Pokémon Showdown');}
- else{img.removeAttribute('src');img.alt='';img.removeAttribute('title');}
+ if(asset){const failed=()=>{import('./trainer-sprite-data.generated.js').then(({trainerSpriteData})=>{if(img.onerror!==failed||img.hidden)return;img.onerror=null;const fallback=trainerSpriteData[trainer.key]?.src;if(fallback)img.src=fallback;else img.hidden=true;}).catch(()=>{if(img.onerror===failed)img.hidden=true;});};img.onerror=failed;img.src=asset.src;img.alt=trainer.name+' trainer sprite';img.title=asset.sourceLabel||(asset.artist?'Sprite by '+asset.artist:'Trainer sprite from Pokémon Showdown');}
+ else{img.onerror=null;img.removeAttribute('src');img.alt='';img.removeAttribute('title');}
  return asset;
 }
 function clearTrainerPreview(){
  const frame=$('opponent-trainer-frame'),img=$('opponent-trainer-sprite');
- frame.hidden=true;delete frame.dataset.trainer;img.hidden=true;img.removeAttribute('src');img.alt='';
+ frame.hidden=true;delete frame.dataset.trainer;img.hidden=true;img.onerror=null;img.removeAttribute('src');img.alt='';
 }
 function trainerIntroduction(trainer){
  if(!trainer)return '';
@@ -855,7 +863,7 @@ function renderHall(){
  if(!rows.length)list.append(element('p',summary.recorded?'No clears match these filters.':'Complete a regional Nuzlocke to enter the Hall of Fame.'));
 }
 function persistStats(){
- try{localStorage.setItem('mega.stats.v1',JSON.stringify(battleStats));statsStorageError=false;}
+ try{localStorage.setItem('mega.stats.v1',serializeStats(battleStats));statsStorageError=false;}
  catch{statsStorageError=true;}
 }
 const pct=n=>n===null?'—':n.toFixed(1)+'%';

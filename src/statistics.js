@@ -2,10 +2,17 @@
  // opponent / difficulty combination. No unbounded raw battle log storage.
 import {id,primalTarget,rayquazaMegaSet} from './roster.js';
 import {blankRole,roleFields,roleSummary} from './role-metrics.js';
+import {validExpandedRecords,packExpandedRecords,unpackExpandedRecords} from './expanded-records.js';
 export const emptyStats=()=>({version:1,rows:{}});
 export function loadStats(raw){
- try{const s=JSON.parse(raw);if(s?.version===1&&s.rows&&typeof s.rows==='object'&&!Array.isArray(s.rows))return competitiveStats(s);}catch{}
+ try{const s=JSON.parse(raw);if(s?.version===1&&s.rows&&typeof s.rows==='object'&&!Array.isArray(s.rows)){const result=competitiveStats(s);if(result.expandedPacked!==undefined){const unpacked=unpackExpandedRecords(result.expandedPacked);delete result.expandedPacked;if(unpacked)result.expanded=unpacked;}if(result.expanded!==undefined&&!validExpandedRecords(result.expanded))delete result.expanded;return result;}}catch{}
  return emptyStats();
+}
+export function serializeStats(stats){
+ const ordinary=JSON.stringify(stats);
+ if(ordinary.length<128*1024||!stats.expanded||!validExpandedRecords(stats.expanded))return ordinary;
+ const {expanded,...rest}=stats;
+ return JSON.stringify({...rest,expandedPacked:packExpandedRecords(expanded)});
 }
 export function identifyMega(dex,catalog,sets){
  for(const s of sets){
