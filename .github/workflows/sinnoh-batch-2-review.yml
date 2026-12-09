@@ -1,0 +1,97 @@
+name: Sinnoh batch 2 matched balance retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sinnoh-batch-2-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: pachirisumega, format: singles, variant: control}
+          - {focus: pachirisumega, format: singles, variant: lightningrod-bulk}
+          - {focus: pachirisumega, format: singles, variant: friendguard}
+          - {focus: pachirisumega, format: singles, variant: friendguard-bulk}
+          - {focus: pachirisumega, format: singles, variant: furcoat}
+          - {focus: pachirisumega, format: singles, variant: furcoat-bulk}
+          - {focus: pachirisumega, format: singles, variant: prankster}
+          - {focus: pachirisumega, format: singles, variant: prankster-bulk}
+          - {focus: pachirisumega, format: singles, variant: hospitality}
+          - {focus: pachirisumega, format: singles, variant: hospitality-bulk}
+          - {focus: pachirisumega, format: singles, variant: prankster-bulk-utility}
+          - {focus: pachirisumega, format: doubles, variant: control}
+          - {focus: pachirisumega, format: doubles, variant: lightningrod-bulk}
+          - {focus: pachirisumega, format: doubles, variant: friendguard}
+          - {focus: pachirisumega, format: doubles, variant: friendguard-bulk}
+          - {focus: pachirisumega, format: doubles, variant: furcoat}
+          - {focus: pachirisumega, format: doubles, variant: furcoat-bulk}
+          - {focus: pachirisumega, format: doubles, variant: prankster}
+          - {focus: pachirisumega, format: doubles, variant: prankster-bulk}
+          - {focus: pachirisumega, format: doubles, variant: hospitality}
+          - {focus: pachirisumega, format: doubles, variant: hospitality-bulk}
+          - {focus: pachirisumega, format: doubles, variant: prankster-bulk-utility}
+          - {focus: cherrimmega, format: doubles, variant: control}
+          - {focus: cherrimmega, format: doubles, variant: support}
+          - {focus: cherrimmega, format: doubles, variant: sun-team}
+          - {focus: cherrimmega, format: doubles, variant: sun-support}
+          - {focus: cherrimmega, format: doubles, variant: combined}
+          - {focus: cherrimmega, format: doubles, variant: combined-support}
+          - {focus: cherrimmega, format: singles, variant: control}
+          - {focus: cherrimmega, format: singles, variant: combined}
+    runs-on: ubuntu-latest
+    env:
+      SINNOH2_REVIEW_FOCUS: ${{ matrix.focus }}
+      SINNOH2_REVIEW_FORMAT: ${{ matrix.format }}
+      SINNOH2_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/sinnoh-batch-2-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sinnoh-batch-2-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sinnoh-batch-2-review-*
+          merge-multiple: true
+          path: reports/sinnoh-batch-2-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"pachirisumega","format":"singles","variant":"control"},{"focus":"pachirisumega","format":"singles","variant":"lightningrod-bulk"},{"focus":"pachirisumega","format":"singles","variant":"friendguard"},{"focus":"pachirisumega","format":"singles","variant":"friendguard-bulk"},{"focus":"pachirisumega","format":"singles","variant":"furcoat"},{"focus":"pachirisumega","format":"singles","variant":"furcoat-bulk"},{"focus":"pachirisumega","format":"singles","variant":"prankster"},{"focus":"pachirisumega","format":"singles","variant":"prankster-bulk"},{"focus":"pachirisumega","format":"singles","variant":"hospitality"},{"focus":"pachirisumega","format":"singles","variant":"hospitality-bulk"},{"focus":"pachirisumega","format":"singles","variant":"prankster-bulk-utility"},{"focus":"pachirisumega","format":"doubles","variant":"control"},{"focus":"pachirisumega","format":"doubles","variant":"lightningrod-bulk"},{"focus":"pachirisumega","format":"doubles","variant":"friendguard"},{"focus":"pachirisumega","format":"doubles","variant":"friendguard-bulk"},{"focus":"pachirisumega","format":"doubles","variant":"furcoat"},{"focus":"pachirisumega","format":"doubles","variant":"furcoat-bulk"},{"focus":"pachirisumega","format":"doubles","variant":"prankster"},{"focus":"pachirisumega","format":"doubles","variant":"prankster-bulk"},{"focus":"pachirisumega","format":"doubles","variant":"hospitality"},{"focus":"pachirisumega","format":"doubles","variant":"hospitality-bulk"},{"focus":"pachirisumega","format":"doubles","variant":"prankster-bulk-utility"},{"focus":"cherrimmega","format":"doubles","variant":"control"},{"focus":"cherrimmega","format":"doubles","variant":"support"},{"focus":"cherrimmega","format":"doubles","variant":"sun-team"},{"focus":"cherrimmega","format":"doubles","variant":"sun-support"},{"focus":"cherrimmega","format":"doubles","variant":"combined"},{"focus":"cherrimmega","format":"doubles","variant":"combined-support"},{"focus":"cherrimmega","format":"singles","variant":"control"},{"focus":"cherrimmega","format":"singles","variant":"combined"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/sinnoh-batch-2-review/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/sinnoh-batch-2-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/sinnoh-batch-2-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Sinnoh batch 2 matched balance reports'
+            git push origin main
+          fi
