@@ -128,7 +128,7 @@ export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.ran
 }
 // Own stream requests are authoritative. AI sees public active species/HP only;
 // no opponent sets or private requests are used in its scoring.
-export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest=()=>{},onLine=()=>{},onEnd=()=>{},onError=()=>{},onEntry=()=>{},onChoice=()=>{},royal=false,onStandings=()=>{}}){
+export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest=()=>{},onLine=()=>{},onEnd=()=>{},onError=()=>{},onEntry=()=>{},onChoice=()=>{},royal=false,onStandings=()=>{},chooseAI=chooseMultiAI}){
  const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
  const observers=Object.fromEntries(keys.filter(k=>k!=='p1').map(k=>[k,new ArenaAI(streams[k],dex,stream,{difficulty})]));
  const lastAIChoice=new Map(),aiRecovery=new Map();
@@ -157,7 +157,7 @@ export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest
   if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(checkRoyal(side))return;if(!r||r.wait)continue;if(side==='p1'){request=lastRequest=r;onRequest(r,stream.battle);}else{
    let command;
    if(aiRecovery.get(side)==='await-request'){aiRecovery.set(side,'default-sent');command='default';}
-   else{aiRecovery.delete(side);command=chooseMultiAI(dex,stream.battle,side,r,difficulty,Math.random,observers[side])||'default';}
+   else{aiRecovery.delete(side);command=chooseAI(dex,stream.battle,side,r,difficulty,Math.random,observers[side])||'default';}
    lastAIChoice.set(side,command);await write(side,command);
   }continue;}
   if(side!=='p1'||!line.startsWith('|'))continue;
