@@ -31,6 +31,7 @@ export const rollingForceMoves=new Set(['rollout','iceball','rapidspin','icespin
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ grassypelt:{name:'Grassy Pelt',num:179,gen:6,desc:'In Grassy Terrain, this Pokemon’s Defense is multiplied by 1.5.',shortDesc:'Defense is multiplied by 1.5 in Grassy Terrain.',flags:{breakable:1},onModifyDef(def,pokemon){if(this.field.isTerrain('grassyterrain'))return this.chainModify(1.5);}},
  precisionstrike:{...Dex.data.Abilities.sniper,name:'Precision Strike',num:-159,gen:9,desc:'Raises critical-hit ratio by one stage and increases critical-hit damage to 2.25x.',shortDesc:'Sniper plus one critical-hit stage.',onModifyCritRatio(ratio){return ratio+1;}},
  solarbloom:{...Dex.data.Abilities.flowergift,name:'Solar Bloom',num:-157,gen:9,desc:'Sets sunlight upon entry or Mega Evolution; in sunlight, boosts its and its allies’ Attack and Special Defense by 50%.',shortDesc:'Drought plus Flower Gift.',onStart(pokemon){this.field.setWeather('sunnyday');},onWeatherChange(){}},
  echo:{...parental,name:'Echo',num:-158,gen:9,desc:'Damaging sound moves strike twice; the second hit deals 25% damage. Secondary effects are checked independently.',shortDesc:'Sound attacks hit twice, second hit 25% damage.',onPrepareHit(source,target,move){if(move.category==='Status'||!move.flags?.sound||move.multihit||move.flags.noparentalbond||move.flags.charge||move.flags.futuremove||move.ohko||move.isZ||move.isMax)return;move.multihit=2;move.multihitType='parentalbond';}},

@@ -16,3 +16,11 @@ test('Restored Wish and added Hurricane are legal Mega moves',()=>{
   const p=catalog.find(p=>p.id===key);assert.ok(p.set.moves.includes(move));requireValidTeam(Dex,dex,[p.set]);
  }
 });
+
+test('Restored Grassy Pelt raises Defense only during Grassy Terrain',()=>{
+ const a=makeCustomAbilities(Dex).grassypelt;
+ for(const terrain of ['grassyterrain','electricterrain','']){
+  const context={field:{isTerrain:id=>terrain===id},chainModify:n=>n};
+  assert.equal(a.onModifyDef.call(context,100,{}),terrain==='grassyterrain'?1.5:undefined);
+ }
+});
