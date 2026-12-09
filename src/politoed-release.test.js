@@ -9,7 +9,7 @@ test('Mega Politoed rain presets are legal',()=>{
  for(const [format,builds] of [['singles',singles],['doubles',doublesCatalog(Dex,dex,singles)]]){
   const p=builds.find(p=>p.id==='politoedmega');
   assert.equal(p.megaAbility,'Drizzle');assert.equal(p.set.ability,'Drizzle');
-  assert.deepEqual(p.set.moves,format==='singles'?['Scald','Ice Beam','Encore','Toxic']:['Muddy Water','Icy Wind','Helping Hand','Protect']);
+  assert.deepEqual(p.set.moves,format==='singles'?['Scald','Ice Beam','Encore','Toxic']:['Muddy Water','Hyper Voice','Helping Hand','Protect']);
   requireValidTeam(Dex,dex,[p.set]);
  }
 });

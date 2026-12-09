@@ -1,0 +1,55 @@
+{
+  "sourceCommit": "276ff7c8d008ce44379ecd829f62b1657d5e04f8",
+  "workflowRun": "48359038398",
+  "approved": [
+    {
+      "focus": "moltresmega",
+      "decision": "experimental",
+      "ability": "Regenerator",
+      "singles": 68,
+      "doubles": 54
+    },
+    {
+      "focus": "noctowlmega",
+      "decision": "retain",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "singles": 58,
+      "doubles": 65
+    },
+    {
+      "focus": "crobatmega",
+      "decision": "experimental",
+      "ability": "Merciless",
+      "singles": 47,
+      "doubles": 44
+    },
+    {
+      "focus": "azumarillmega",
+      "decision": "experimental",
+      "ability": "Water Bubble",
+      "singles": 64,
+      "doubles": 52,
+      "notes": "retain original mixed STAB movesets; water-focused alternative 66/55 but lower damage and redundant attacks"
+    },
+    {
+      "focus": "politoedmega",
+      "decision": "experimental",
+      "types": [
+        "Water",
+        "Normal"
+      ],
+      "singles": 62,
+      "doubles": 66,
+      "doublesMoves": [
+        "Muddy Water",
+        "Hyper Voice",
+        "Helping Hand",
+        "Protect"
+      ]
+    }
+  ],
+  "pending": []
+}

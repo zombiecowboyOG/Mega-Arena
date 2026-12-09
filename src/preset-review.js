@@ -1834,7 +1834,7 @@ export function refinePreset(dex,p,form,pool,format='singles'){
  }
  if(p.id==='politoedmega'){
   const doubles=format==='doubles';
-  const moves=doubles?['Muddy Water','Icy Wind','Helping Hand','Protect']:['Scald','Ice Beam','Encore','Toxic'];
+  const moves=doubles?['Muddy Water','Hyper Voice','Helping Hand','Protect']:['Scald','Ice Beam','Encore','Toxic'];
   if(!install(moves,{nature:'Modest',evs:{hp:252,spa:252,def:4}},'Mega Politoed Drizzle bulky special attacker / rain support'))throw Error('Invalid Mega Politoed '+format+' preset');
   s.ability='Drizzle';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'bulkySpecial',review:changes};
@@ -1849,7 +1849,7 @@ export function refinePreset(dex,p,form,pool,format='singles'){
  if(p.id==='azumarillmega'){
   const doubles=format==='doubles';
   const moves=doubles?['Liquidation','Play Rough','Aqua Jet','Protect']:['Liquidation','Play Rough','Aqua Jet','Knock Off'];
-  if(!install(moves,{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Mega Azumarill Huge Power bulky physical attacker'))throw Error('Invalid Mega Azumarill '+format+' preset');
+  if(!install(moves,{nature:'Adamant',evs:{hp:252,atk:252,spd:4}},'Mega Azumarill Water Bubble bulky physical attacker'))throw Error('Invalid Mega Azumarill '+format+' preset');
   s.ability='Huge Power';s.ivs={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'bulkyPhysical',review:changes};
  }
@@ -1875,7 +1875,7 @@ export function refinePreset(dex,p,form,pool,format='singles'){
  }
  if(p.id==='crobatmega'){
   const moves=format==='doubles'?['Brave Bird','Cross Poison','Tailwind','Protect']:['Brave Bird','Cross Poison','U-turn','Roost'];
-  if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Crobat Infiltrator attacker'))throw Error('Invalid Mega Crobat '+format+' preset');
+  if(!install(moves,{nature:'Jolly',evs:{atk:252,spe:252,spd:4}},'Mega Crobat Merciless attacker'))throw Error('Invalid Mega Crobat '+format+' preset');
   s.ability='Inner Focus';
   return {...p,set:s,role:'physical',review:changes};
  }
@@ -1922,7 +1922,7 @@ export function refinePreset(dex,p,form,pool,format='singles'){
  }
  if(p.id==='moltresmega'){
   const moves=format==='doubles'?['Heat Wave','Air Slash','Scorching Sands','Protect']:['Flamethrower','Hurricane','Scorching Sands','Roost'];
-  if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Mega Moltres Flame Body attacker'))throw Error('Invalid Mega Moltres '+format+' preset');
+  if(!install(moves,{nature:'Timid',evs:{spa:252,spe:252,spd:4}},'Mega Moltres Regenerator attacker'))throw Error('Invalid Mega Moltres '+format+' preset');
   s.ability='Flame Body';s.ivs={hp:31,atk:0,def:31,spa:31,spd:31,spe:31};
   return {...p,set:s,role:'special',review:changes};
  }

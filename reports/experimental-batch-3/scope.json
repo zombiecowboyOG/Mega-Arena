@@ -1,0 +1,144 @@
+{
+  "source": "Experimental Builds.docx completed register",
+  "groups": [
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "entries": [
+    {
+      "focus": "quagsiremega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "quagsiremega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "quagsiremega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "quagsiremega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "espeonmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "espeonmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "espeonmega",
+      "format": "singles",
+      "variant": "fairy-stab"
+    },
+    {
+      "focus": "espeonmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "espeonmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "espeonmega",
+      "format": "doubles",
+      "variant": "fairy-stab"
+    },
+    {
+      "focus": "kingdramega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "kingdramega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "kingdramega",
+      "format": "singles",
+      "variant": "pulse-stab"
+    },
+    {
+      "focus": "kingdramega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "kingdramega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "kingdramega",
+      "format": "doubles",
+      "variant": "pulse-stab"
+    },
+    {
+      "focus": "hitmontopmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "hitmontopmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "hitmontopmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "hitmontopmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "lugiamega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "lugiamega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "lugiamega",
+      "format": "singles",
+      "variant": "water-stab"
+    },
+    {
+      "focus": "lugiamega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "lugiamega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "lugiamega",
+      "format": "doubles",
+      "variant": "water-stab"
+    }
+  ],
+  "requestedBattles": 2600,
+  "method": "Matched current and experimental configurations, additional Fairy STAB for Espeon, pulse-focused offense for Kingdra, Water STAB for Lugia. No experimental production changes."
+}
