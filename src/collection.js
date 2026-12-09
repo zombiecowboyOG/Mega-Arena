@@ -7,12 +7,27 @@ export const STARTER_MEGAS=Object.freeze('butterfreemega blastoisemega arcaninem
 const validId=k=>typeof k==='string'&&/^[a-z0-9]+$/.test(k);
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
-export const freshCollection=()=>({version:1,pokemon:[...STARTER_POKEMON].sort(),megas:[...STARTER_MEGAS].sort(),claimed:{}});
+const starterFor=kind=>kind==='pokemon'?STARTER_POKEMON:STARTER_MEGAS;
+function validHistory(x){
+ if(x.history===undefined)return true;
+ if(!Array.isArray(x.history)||x.history.length>8000)return false;
+ const seen=new Set();
+ for(const e of x.history){
+  if(!obj(e)||!['pokemon','megas'].includes(e.kind)||!validId(e.id)||!x[e.kind].includes(e.id)||starterFor(e.kind).includes(e.id)||typeof e.date!=='string'||!Number.isFinite(Date.parse(e.date))||typeof e.source!=='string'||!/^(hall|legacy|frontier|achievement|royale|pwt):[a-zA-Z0-9:_-]{1,150}$/.test(e.source)||typeof e.label!=='string'||e.label.length>300)return false;
+  const k=e.kind+':'+e.id;if(seen.has(k))return false;seen.add(k);
+ }return true;
+}
+export const freshCollection=()=>({version:1,pokemon:[...STARTER_POKEMON].sort(),megas:[...STARTER_MEGAS].sort(),claimed:{},history:[]});
+// Preserve append order even when multiple claims share a timestamp or the clock changes.
+export function acquisitionHistory(collection,kind='all'){
+ return (collection.history||[]).map((entry,index)=>({...entry,number:index+1})).filter(e=>kind==='all'||e.kind===kind);
+}
+
 export function validCollection(x){
- return obj(x)&&x.version===1&&['pokemon','megas'].every(k=>Array.isArray(x[k])&&x[k].length<=4000&&x[k].every(validId)&&new Set(x[k]).size===x[k].length)&&(x.seen===undefined||Array.isArray(x.seen)&&x.seen.length<=4000&&x.seen.every(validId)&&new Set(x.seen).size===x.seen.length)&&(x.retiredRewards===undefined||Array.isArray(x.retiredRewards)&&x.retiredRewards.length<=4000&&new Set(x.retiredRewards.map(r=>r?.key)).size===x.retiredRewards.length&&x.retiredRewards.every(r=>obj(r)&&typeof r.key==='string'&&/^(achievement:|pwt:multi:)[a-zA-Z0-9:_-]{1,150}$/.test(r.key)&&typeof r.label==='string'&&Array.isArray(r.team)&&r.team.every(validId)&&(r.mega===null||validId(r.mega))&&count(r.pokemon)&&count(r.megas)))&&obj(x.claimed)&&Object.entries(x.claimed).every(([k,v])=>/^(hall|legacy|frontier|achievement|royale|pwt):[a-zA-Z0-9:_-]{1,150}$/.test(k)&&obj(v)&&count(v.pokemon)&&count(v.megas));
+ return obj(x)&&x.version===1&&['pokemon','megas'].every(k=>Array.isArray(x[k])&&x[k].length<=4000&&x[k].every(validId)&&new Set(x[k]).size===x[k].length)&&(x.seen===undefined||Array.isArray(x.seen)&&x.seen.length<=4000&&x.seen.every(validId)&&new Set(x.seen).size===x.seen.length)&&(x.retiredRewards===undefined||Array.isArray(x.retiredRewards)&&x.retiredRewards.length<=4000&&new Set(x.retiredRewards.map(r=>r?.key)).size===x.retiredRewards.length&&x.retiredRewards.every(r=>obj(r)&&typeof r.key==='string'&&/^(achievement:|pwt:multi:)[a-zA-Z0-9:_-]{1,150}$/.test(r.key)&&typeof r.label==='string'&&Array.isArray(r.team)&&r.team.every(validId)&&(r.mega===null||validId(r.mega))&&count(r.pokemon)&&count(r.megas)))&&obj(x.claimed)&&Object.entries(x.claimed).every(([k,v])=>/^(hall|legacy|frontier|achievement|royale|pwt):[a-zA-Z0-9:_-]{1,150}$/.test(k)&&obj(v)&&count(v.pokemon)&&count(v.megas))&&validHistory(x);
 }
 export function loadCollection(raw){
- try{const x=JSON.parse(raw);if(validCollection(x))return {...x,pokemon:[...new Set([...STARTER_POKEMON,...x.pokemon])].sort(),megas:[...new Set([...STARTER_MEGAS,...x.megas])].sort()};}catch{}
+ try{const x=JSON.parse(raw);if(validCollection(x))return {...x,pokemon:[...new Set([...STARTER_POKEMON,...x.pokemon])].sort(),megas:[...new Set([...STARTER_MEGAS,...x.megas])].sort(),history:x.history||[]};}catch{}
  return freshCollection();
 }
 // One-time migration of already-earned bonuses, including unspent credits.
@@ -149,6 +164,7 @@ export function redeemReward(catalog,collection,progress,source,kind,choice='ran
  next[kind]=[...new Set([...next[kind],selected.id])].sort();
  const previous=next.claimed[source]||{pokemon:0,megas:0};
  next.claimed[source]={...previous,[kind]:previous[kind]+1};
+ next.history=[...(collection.history||[]),{kind,id:selected.id,date:new Date().toISOString(),source,label:String(reward.label||source).slice(0,300)}];
  return {collection:next,selected};
 }
 

@@ -1,4 +1,4 @@
-import {dexEntries,dexTotals,dexPage,recordEncounter,encounterFromLine} from './collection-dex.js';
+import {dexRegion,dexEntries,dexTotals,dexPage,recordEncounter,encounterFromLine} from './collection-dex.js';
 import {pokemonFlavor} from './pokedex-flavor.generated.js';
 import {legendaryBosses,legendaryForms,legendaryGate,legendaryEncounter,legendaryOpponentTeam,finishLegendary,installLegendaryBattle} from './legendary-battles.js';
 import {infiniteStatus} from './infinite-royale.js';
@@ -20,6 +20,7 @@ import {validateTeam,requireValidTeam} from './validation.js';
 import {runPlaytest,createMetrics} from './playtest.js';
 import {intendedRole,roleDisplay} from './role-metrics.js';
 import {loadStats,identifyMega,recordBattle,selectStats,aggregateStats,groupStats,competitiveStats} from './statistics.js';
+import {createRecordTelemetry,recordExpanded,expandedRecords,matchesRecord,summarizeRecords,modeLabel,modes} from './expanded-records.js';
 import {complementaryTeam,draftOptions,draftMegas,finishDraft} from './team-modes.js';
 import {marowakRoomTeam} from './marowak-room.js';
 import {leagueTypes,leagueGenerations,leagueCatalog,leagueAvailability,leagueLabel,specializedBest} from './specialized-leagues.js';
@@ -37,7 +38,7 @@ import {estimateDamage} from './damage-calculator.js';
 import {achievements} from './achievements.js';
 import {achievementReward,achievementRewardLabel} from './achievement-rewards.js';
 import {FRONTIER_KEY,facilities,frontierFormats,frontierFormatsFor,frontierSize,hallTypes,chooseHallType,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,CASTLE_COSTS,castlePurchase,castleSurvivors,applyCastleHealth,castleHealthSnapshot,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
-import {COLLECTION_KEY,loadCollection,grandfatherRewards,infiniteBudget,bankInfiniteCredits,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward} from './collection.js';
+import {COLLECTION_KEY,loadCollection,grandfatherRewards,infiniteBudget,bankInfiniteCredits,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward,acquisitionHistory,STARTER_POKEMON,STARTER_MEGAS} from './collection.js';
 import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
 import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
 import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
@@ -500,7 +501,7 @@ function initBuilder(){
  $('import-library').onchange=async()=>{const input=$('import-library'),file=input.files?.[0];if(!file)return;try{teamLibrary=importLibrary(teamLibrary,await file.text());renderTeamCollection();const ok=persistLibrary();refreshBattleSources();if(ok)$('saveinfo').textContent='Team collection merged. Existing teams preserved.';}catch(e){$('saveinfo').textContent=e.message}finally{input.value='';}};
  updatePicker();
 }
-function openTab(key){if(multiLive&&key!==fourMode)return;if(['multi','battleroyal'].includes(key)){selectFourMode(key);renderMulti();}if(key!=='battle'&&(pendingChallenge||pendingFrontier||pendingRoyale)&&!session){pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;$('start').textContent='Start battle';}for(const tab of document.querySelectorAll('[data-tab]')){const selected=tab.dataset.tab===key;tab.classList.toggle('selected',selected);if(selected)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=!selected}if(key==='battle'&&!session)showOpponentPreview();if(key==='dex')filterRoster();if(key==='legendary')renderLegendary();if(key==='royale')renderRoyale();else if(key!=='battle'&&!session)$('royale-battle').hidden=true;if(key==='pwt')renderPwt();else if(key!=='battle'&&!session)$('pwt-battle').hidden=true;if(key==='frontier')renderFrontier();else if(key!=='battle'&&!session)$('frontier-battle').hidden=true;if(key==='achievements'){renderAchievements();renderDaily();}window.scrollTo({top:0,behavior:'instant'})}
+function openTab(key){if(multiLive&&key!==fourMode)return;if(['multi','battleroyal'].includes(key)){selectFourMode(key);renderMulti();}if(key!=='battle'&&(pendingChallenge||pendingFrontier||pendingRoyale)&&!session){pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;$('start').textContent='Start battle';}for(const tab of document.querySelectorAll('[data-tab]')){const selected=tab.dataset.tab===key;tab.classList.toggle('selected',selected);if(selected)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=!selected}if(key==='battle'&&!session)showOpponentPreview();if(key==='dex')filterRoster();if(key==='stats')renderStats();if(key==='legendary')renderLegendary();if(key==='royale')renderRoyale();else if(key!=='battle'&&!session)$('royale-battle').hidden=true;if(key==='pwt')renderPwt();else if(key!=='battle'&&!session)$('pwt-battle').hidden=true;if(key==='frontier')renderFrontier();else if(key!=='battle'&&!session)$('frontier-battle').hidden=true;if(key==='achievements'){renderAchievements();renderDaily();}window.scrollTo({top:0,behavior:'instant'})}
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>openTab(b.dataset.tab);
 $('team-to-battle').onclick=()=>{if(!session){$('battle-format').value=$('build-format').value;$('battle-mode').value='human';refreshBattleSources();$('side1-source').value='current';updateBattleSetup()}openTab('battle')};
 function renderParties(){
@@ -581,7 +582,7 @@ function event(line){
  if(session&&!session.watch)observeDexEncounter(line);
  if(line.startsWith('|message|Arena judging: ')){$('arena-judging').hidden=false;$('arena-judging').textContent=line.slice('|message|Arena judging: '.length);}
  recordBattleFeats(line);
- session?.daily?.event(line);
+ session?.daily?.event(line);session?.recordTelemetry?.event(line);
  for(const tracked of session?.tracked||[])tracked.metrics.event(line);
  if(session?.challenge){const next=recordFaint(challengeProgress,line);if(next!==challengeProgress){challengeProgress=next;persistChallenge();renderFaintStatus();}}
  if(partyTracker?.event(line))renderParties();
@@ -860,8 +861,69 @@ function persistStats(){
 }
 const pct=n=>n===null?'—':n.toFixed(1)+'%';
 const decimal=n=>n===null?'—':n.toFixed(1);
-function statMegaName(key){return key==='none'?'No Mega':displaySpecies(catalog.find(p=>p.id===key)?.label||key)}
+function statMegaName(key){return key==='none'?'No Mega':pokemonCollection.megas.includes(key)?displaySpecies(catalog.find(p=>p.id===key)?.label||key):'Locked Mega'}
+function renderAcquisitions(){
+ const kind=$('acquisition-kind').value,order=$('acquisition-order').value,history=acquisitionHistory(pokemonCollection,kind);
+ const known=new Map(ownedCatalog(pokemonCollection,catalog).map(p=>[p.id,p]));
+ const list=$('acquisition-list');list.replaceChildren();
+ const rows=order==='newest'?[...history].reverse():history;
+ for(const e of rows){
+  const p=known.get(e.id);if(!p)continue;
+  const row=element('li');row.className='acquisition-row';row.dataset.acquisition=String(e.number);
+  const n=element('span','#'+e.number);n.className='acquisition-number';
+  const info=element('div');info.append(element('strong',displaySpecies(p.label)),element('small',(e.kind==='megas'?'Mega / Primal':'Pokémon')+' · '+e.label),element('small',new Date(e.date).toLocaleString()));
+  row.append(n,pokemonImage(p.label),info);list.append(row);
+ }
+ $('acquisition-count').textContent=history.length+' recorded unlock'+(history.length===1?'':'s');
+ if(!list.children.length){const row=element('li','No recorded unlocks yet. Claim a Pokémon or Mega reward to begin.');row.className='builder-help';list.append(row);}
+ const starters=$('acquisition-starters');starters.replaceChildren();
+ for(const [k,ids] of [['pokemon',STARTER_POKEMON],['megas',STARTER_MEGAS]]){
+  if(kind!=='all'&&kind!==k)continue;
+  const group=element('div');group.append(element('strong',k==='pokemon'?'Starting Pokémon':'Starting Megas'));
+  const names=ids.map(id=>known.get(id)).filter(Boolean).map(p=>displaySpecies(p.label));group.append(element('p',names.join(', ')));starters.append(group);
+ }
+}
+function renderExpandedRecords(){
+ const data=expandedRecords(battleStats),mode=$('records-mode').value,format=$('records-format').value,difficulty=$('records-difficulty').value,facility=$('records-facility').value,region=$('records-region').value,filters={mode,format,difficulty,facility};
+ const rows=Object.values(data.battles).filter(r=>matchesRecord(r,filters)),sum=summarizeRecords(rows),box=$('records-summary');box.replaceChildren();
+ const scope=mode==='all'||mode==='competitive'?mode:format==='all'?mode:facility==='all'?mode+':'+format:mode+':'+format+':'+facility;
+ const streak=data.streaks[scope],showStreak=difficulty==='all'&&(facility==='all'&&(format==='all'||!['all','competitive'].includes(mode))||mode==='frontier'&&format!=='all');
+ for(const [label,value] of [['Battles',sum.battles],['Wins',sum.wins],['Losses',sum.losses],['Draws',sum.draws],['Forfeits',sum.forfeits],['Win rate',pct(sum.winRate)],['Longest win streak',showStreak?(streak?.best||0):'—'],['Current win streak',showStreak?(streak?.current||0):'—']]){
+  const card=element('div');card.className='hall-stat';card.append(element('strong',String(value)),element('small',label));box.append(card);
+ }
+ const known=new Map(ownedCatalog(pokemonCollection,catalog).map(p=>[p.id,p])),groups=new Map();
+ for(const row of Object.values(data.pokemon)){
+  const p=known.get(row.species);if(!p||!matchesRecord(row,filters)||region!=='all'&&dexRegion(dex,p)!==region)continue;
+  const g=groups.get(row.species)||{species:row.species,battles:0,wins:0,losses:0,draws:0,forfeits:0,kos:0,fainted:0,dealt:0,received:0,megaUses:0};
+  for(const k of Object.keys(g))if(k!=='species')g[k]+=Number(row[k])||0;groups.set(row.species,g);
+ }
+ const sel=$('records-pokemon'),previous=sel.value;sel.replaceChildren();const all=element('option','All owned Pokémon');all.value='all';sel.append(all);
+ for(const [key] of [...groups].sort((a,b)=>known.get(a[0]).label.localeCompare(known.get(b[0]).label))){const o=element('option',displaySpecies(known.get(key).label));o.value=key;sel.append(o);}
+ if([...sel.options].some(o=>o.value===previous))sel.value=previous;
+ const list=$('records-by-pokemon');list.replaceChildren();
+ for(const g of [...groups.values()].filter(g=>sel.value==='all'||sel.value===g.species).sort((a,b)=>b.battles-a.battles)){
+  const row=element('div');row.className='stats-row';const info=element('div'),detail=element('div');detail.className='stats-rate';
+  info.append(element('strong',displaySpecies(known.get(g.species).label)),element('small',g.battles+' appearances · '+g.wins+' W / '+g.losses+' L / '+g.draws+' D / '+g.forfeits+' F'),element('small',g.kos+' direct KOs · '+g.fainted+' faints · '+g.megaUses+' transformations'));
+  detail.append(element('strong',pct(summarizeRecords([g]).winRate)),element('small','Damage dealt '+g.dealt.toFixed(1)+'% HP · received '+g.received.toFixed(1)+'% HP'));row.append(info,detail);list.append(row);
+ }
+ if(!list.children.length)list.append(element('p','No matching owned Pokémon with recorded appearances.'));
+ const byMode=$('records-by-mode');byMode.replaceChildren();
+ for(const m of modes){const r=summarizeRecords(rows.filter(x=>x.mode===m));if(!r.battles)continue;const row=element('div');row.className='stats-row';row.append(element('strong',modeLabel(m)),element('small',r.battles+' battles · '+r.wins+' W / '+r.losses+' L / '+r.draws+' D / '+r.forfeits+' F · '+pct(r.winRate)));byMode.append(row);}
+ if(!byMode.children.length)byMode.append(element('p','No matching results.'));
+ const best=$('records-bests');best.replaceChildren();
+ const add=(label,value)=>{const row=element('div');row.className='stats-row';row.append(element('strong',label),element('small',String(value)));best.append(row);};
+ for(const f of ['singles','doubles']){
+  if(format!=='all'&&format!==f)continue;
+  if(['all','competitive','frontier'].includes(mode))for(const x of facilities){if(facility!=='all'&&facility!==x.id)continue;const r=frontierProgress.records[frontierRecordKey(x.id,f)];if(r?.best)add(x.name+' · '+teamFormatLabel(f),r.best+' best run wins');}
+  if(['all','competitive','royale'].includes(mode)&&facility==='all'){const r=royaleProgress[f];add('Royale · '+teamFormatLabel(f),r.cleared+'/26 ranks · '+r.best+' best Infinite streak');}
+  if(['all','competitive','pwt'].includes(mode)&&facility==='all')for(const x of pwtDivisions){const r=pwtProgress.records[x.id+':'+f];if(r?.wins)add(x.label+' · '+teamFormatLabel(f),r.wins+' titles');}
+ }
+ if(['all','competitive','challenge'].includes(mode)&&facility==='all')add('Regional Hall of Fame',(challengeProgress.hall||[]).filter(r=>format==='all'||(r.format||'singles')===format).length+' clears');
+ if(!best.children.length)best.append(element('p','No personal bests yet.'));
+}
 function renderStats(){
+ const megaFilter=$('stats-mega'),lastMega=megaFilter.value;megaFilter.replaceChildren();for(const [value,label] of [['all','All Megas'],['none','No Mega'],...catalog.filter(p=>p.mega&&ownedBuild(pokemonCollection,p)).map(p=>[p.id,displaySpecies(p.label)])]){const o=element('option',label);o.value=value;megaFilter.append(o);}if([...megaFilter.options].some(o=>o.value===lastMega))megaFilter.value=lastMega;
+ renderExpandedRecords();renderAcquisitions();
  const format=$('stats-format').value,difficulty=$('stats-difficulty').value,mega=$('stats-mega').value;
  const records=competitiveStats(battleStats);
  const base=selectStats(records,{format,difficulty,mega});
@@ -874,7 +936,7 @@ function renderStats(){
   const card=element('div');card.className='hall-stat';card.append(element('strong',String(value)),element('small',label));summary.append(card);
  }
  $('stats-status').textContent=statsStorageError?'Browser storage unavailable; export records to retain this session’s results.':rows.length?'':'No recorded battles match these filters.';
- $('stats-export').disabled=!Object.keys(records.rows).length;
+ $('stats-export').disabled=!Object.keys(records.rows).length&&!Object.keys(expandedRecords(battleStats).battles).length&&!acquisitionHistory(pokemonCollection).length;
  const renderGroup=(target,groups,name)=>{
   const box=$(target);box.replaceChildren();
   for(const g of groups){const row=element('div');row.className='stats-row';
@@ -999,9 +1061,10 @@ function initDamageCalculator(){
  for(const k of ['damage-calc-attacker','damage-calc-target','damage-calc-hp','damage-calc-def','damage-calc-spd','damage-calc-nature','damage-calc-ability'])$(k).addEventListener('change',renderDamageCalculator);
 }
 function initStats(){
- const sel=$('stats-mega');for(const p of catalog.filter(p=>p.mega)){const o=element('option',displaySpecies(p.label));o.value=p.id;sel.append(o);}
+ for(const k of ['acquisition-kind','acquisition-order'])$(k).onchange=renderAcquisitions;
+ for(const k of ['records-mode','records-format','records-difficulty','records-region','records-facility','records-pokemon'])$(k).onchange=renderExpandedRecords;
  for(const key of ['stats-format','stats-difficulty','stats-mega','stats-opponent'])$(key).onchange=renderStats;
- $('stats-export').onclick=()=>downloadText('mega-arena-statistics.json',JSON.stringify(competitiveStats(battleStats),null,2),'application/json');
+ $('stats-export').onclick=()=>downloadText('mega-arena-statistics.json',JSON.stringify({...competitiveStats(battleStats),acquisitionHistory:acquisitionHistory(pokemonCollection)},null,2),'application/json');
  renderStats();
 }
 let achievementRows=null;
@@ -1324,7 +1387,7 @@ function paintMulti(){
 }
 function multiLog(message){if(!message)return;const box=$('multi-log');box.append(element('div',message));while(box.children.length>200)box.firstChild.remove();box.scrollTop=box.scrollHeight;}
 function observeMulti(line){
- const game=multiLive;if(!game)return;observeDexEncounter(line);game.daily.event(line);
+ const game=multiLive;if(!game)return;observeDexEncounter(line);game.daily.event(line);game.recordTelemetry.event(line);
  const [,kind,a='',b='',c='']=line.split('|'),side=/^(p[1-4])[a-d]?: /.exec(a)?.[1];
  if(kind==='turn')multiTurn=Number(a)||0;
  if(side){
@@ -1356,6 +1419,7 @@ function endMulti(outcome,resultOrError){
  if(result){renderRoyalScores(result.rows,game.names);multiLog('Final standings: '+result.rows.map(r=>game.names[r.side]+' '+r.score).join(' · '));}
  multiLive=null;game.controller?.close();
  if(['win','loss','draw','forfeit'].includes(outcome)){
+  battleStats=recordExpanded(battleStats,{mode,format:mode,difficulty:game.difficulty},outcome,game.recordTelemetry.data);persistStats();renderStats();
   const next=game.royal?{battleRoyal:finishRoyal(pwtProgress.battleRoyal||freshRoyal(),game.difficulty,outcome,game.team,game.mega)}:{multi:finishMulti(pwtProgress.multi||freshMulti(),game.partner,outcome,game.team,game.mega)};
   try{savePwt({...pwtProgress,...next});}catch(e){console.error(e);}
   if(outcome==='win'){const old=dailyState(),d=recordDailyWin(old,{outcome,format:mode,mode,metrics:game.daily.summary()});shinyCollection.daily=d;persistShinies();}
@@ -1380,7 +1444,7 @@ function initMulti(){
    const [op1,op2,op3]=royal?royalOpponents(pool):[...multiOpponents(pool,partner),partner],names={p1:'Player',p2:op1.name,p3:op3.name,p4:op2.name},teams={p1:team,p2:multiTrainerTeam(Dex,dex,builds,op1),p3:multiTrainerTeam(Dex,dex,builds,op3),p4:multiTrainerTeam(Dex,dex,builds,op2)},difficulty=$('multi-difficulty').value;
    multiField={};multiTurn=0;multiMega=false;$('multi-log').replaceChildren();$('multi-own-party').replaceChildren();$('multi-actions').replaceChildren();
    const shiny=createShinyBattle(shinyCollection,{onUnlock:persistShinies}),daily=createDailyBattle(dex,team,{difficulty,named:true,freeforall:royal});
-   const mode=royal?'battleroyal':'multi';multiLive={partner,team,mega,names,daily,royal,difficulty,replay:createReplayRecorder({format:mode,mode,p1:royal?'Player':'Player + '+partner.name,p2:royal?[op1.name,op3.name,op2.name].join(' / '):op1.name+' + '+op2.name})};
+   const mode=royal?'battleroyal':'multi';multiLive={partner,team,mega,names,daily,royal,difficulty,recordTelemetry:createRecordTelemetry({multi:true,freeforall:royal}),replay:createReplayRecorder({format:mode,mode,p1:royal?'Player':'Player + '+partner.name,p2:royal?[op1.name,op3.name,op2.name].join(' / '):op1.name+' + '+op2.name})};
    multiLive.controller=createMultiBattle(dex,{teams,names,difficulty,royal,onStandings:rows=>renderRoyalScores(rows,names),onRequest:renderMultiRequest,onLine:observeMulti,onEnd:endMulti,onError:(e,retry)=>{if(retry){$('multi-status').textContent=e.message;return;}endMulti('error',e);},onEntry:species=>{daily.enter(species);if(shiny.enter(shinyKey(dex,species),species,'p1'))multiLog('Shiny '+displaySpecies(species)+' unlocked!');},onChoice:(command,r)=>daily.choice(command,r)});
    $('multi-status').textContent=[op1,op2,...(royal?[op3]:[])].map(trainerIntroduction).join(' ');$('multi-matchup').textContent=royal?Object.values(names).join(' vs '):'Player & '+partner.name+' vs '+op1.name+' & '+op2.name;if(royal)renderRoyalScores(multiSides.map(side=>({side,kos:0,remaining:3,score:3})),names);paintMulti();renderMulti();multiLive.controller.start();
   }catch(e){$('multi-status').textContent=e.message;if(multiLive)endMulti('error',e);}
@@ -1578,7 +1642,9 @@ function finish(message,outcome='error',winner=null){const challenge=session?.ch
  announceShinies();
  awardDaily(outcome);
  storeFinishedReplay(outcome,message);
- if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});persistStats();renderStats();}
+ if(session?.recordTelemetry)battleStats=recordExpanded(battleStats,session.recordMeta,outcome,session.recordTelemetry.data);
+ if(session?.challenge){for(const tracked of session.tracked||[])battleStats=recordBattle(battleStats,tracked.meta,{...tracked.metrics.tracked,outcome});}
+ if(session&&!session.watch){persistStats();renderStats();}
  serial++;session=null;calcRequest=null;$('arena-judging').hidden=true;$('arcade-modifier').hidden=true;clearTrainerPreview();effects.reset();renderEffects();renderDamageCalculator();pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;lockSetup(false);refreshBattleSources();arenaMessage(message);$('start').disabled=false;$('stop').disabled=true;clearActions(message);setStatus(message);if(challenge)saveChallenge(finishBattle(challengeProgress,outcome,casualties,conditions));else renderChallenge();if(frontier){saveFrontier(finishFrontier(frontierProgress,outcome,undefined,defeatedTeam,pyramidHP,conditions));if(frontierProgress.run?.status==='exchange'||['dome','pike','pyramid','arcade','castle','hall'].includes(frontierProgress.run?.facility)&&outcome==='win')openTab('frontier');}else renderFrontier();if(royale?.legendary){savePwt({...pwtProgress,legendary:finishLegendary(pwtProgress.legendary,royale.legendary,outcome)});if(outcome==='win'){const rows=pendingRewards(pokemonCollection,challengeProgress,frontierProgress,achievementRows||[],royaleProgress,pwtProgress,catalog).filter(r=>r.key.startsWith('pwt:legendary:'+royale.legendary+':'));for(const r of rows){for(const kind of ['pokemon','megas']){const choices=rewardChoices(catalog,pokemonCollection,r,kind).drafted;if(r[kind]&&choices.length===1){try{const result=redeemReward(catalog,pokemonCollection,challengeProgress,r.key,kind,choices[0].id,Math.random,frontierProgress,achievementRows||[],royaleProgress,pwtProgress);localStorage.setItem(COLLECTION_KEY,JSON.stringify(result.collection));pokemonCollection=result.collection;revealRandomUnlock(result.selected,false);updatePicker();renderTeamSlots();}catch(e){console.error('Legendary reward remains claimable:',e);}}}}}openTab('legendary');$('legendary-status').textContent=message+(outcome==='win'?' · Signature rewards available in Collection.':'');renderCollection();}else if(royale?.pwt){savePwt(finishPwt(pwtProgress,royale,outcome,undefined,{challenge:challengeProgress,frontier:frontierProgress,royale:royaleProgress}));openTab('pwt');$('pwt-status').textContent=message;}else if(royale){saveRoyale(finishRoyale(royaleProgress,royale,outcome));openTab('royale');$('royale-status').textContent=message+' · '+$('royale-status').textContent;}else{renderRoyale();renderPwt();}renderDaily();}
 async function start(challenge=false,frontier=false,royale=null){
  if(session||multiLive)return;
@@ -1604,7 +1670,7 @@ async function start(challenge=false,frontier=false,royale=null){
   const format=doubles?'doubles':'singles',mode=challenge?'challenge':watch?'spectate':'human',difficulty=challenge?run.difficulty:royale?royale.difficulty:frontier?frontierDifficulty(run):$('difficulty').value;
   const tracked=challenge?[{side:'p1',sets:side1,opponentSets:side2,opponentKey:key2,opponent:label2,difficulty,selfDifficulty:''}]:[];
   for(const x of tracked){const focus=identifyMega(dex,builds,challenge?run.team:x.sets);x.metrics=createMetrics(focus,dex,x.side);x.meta={mega:focus?.id||'none',format,mode,difficulty:x.difficulty,selfDifficulty:x.selfDifficulty,opponentKey:x.opponentKey,opponent:x.opponent,size:x.sets.length};}
-  session={streams,battleStream,palace:!!(frontier&&run.facility==='palace'),challenge,frontier,royale,doubles,loneDoubles,watch,tracked,factoryOpponent:frontier&&run.facility==='factory'?JSON.parse(JSON.stringify(side2)):null,shinyTeam:side1,daily:watch?null:createDailyBattle(dex,side1,{difficulty,named:!!opponentTrainer&&!royale?.legendary}),feats:createBattleFeatTracker(dex,{doubles,enabled:!watch}),replay:createReplayRecorder({format,mode:challenge?'challenge':royale?(royale.legendary?'legendary':royale.pwt?'pwt':'royale'):frontier?'frontier':watch?'spectate':'practice',p1:label1,p2:label2}),shinies:createShinyBattle(shinyCollection,{enabled:!watch&&(!frontier||run.facility!=='factory'),onUnlock:persistShinies})};renderParties();if(challenge)saveChallenge(enterBattle(challengeProgress,catalog,dex));else renderChallenge();if(frontier){saveFrontier(enterFrontier(frontierProgress));$('challenge-battle').hidden=true;}else renderFrontier();if(royale?.pwt)savePwt(enterPwt(pwtProgress,royale));else renderPwt();renderRoyale();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
+  session={streams,battleStream,recordTelemetry:watch?null:createRecordTelemetry(),recordMeta:{format,difficulty,mode:challenge?'challenge':royale?(royale.legendary?'legendary':royale.pwt?'pwt':'royale'):frontier?'frontier':'practice',facility:frontier?run.facility:''},palace:!!(frontier&&run.facility==='palace'),challenge,frontier,royale,doubles,loneDoubles,watch,tracked,factoryOpponent:frontier&&run.facility==='factory'?JSON.parse(JSON.stringify(side2)):null,shinyTeam:side1,daily:watch?null:createDailyBattle(dex,side1,{difficulty,named:!!opponentTrainer&&!royale?.legendary}),feats:createBattleFeatTracker(dex,{doubles,enabled:!watch}),replay:createReplayRecorder({format,mode:challenge?'challenge':royale?(royale.legendary?'legendary':royale.pwt?'pwt':'royale'):frontier?'frontier':watch?'spectate':'practice',p1:label1,p2:label2}),shinies:createShinyBattle(shinyCollection,{enabled:!watch&&(!frontier||run.facility!=='factory'),onUnlock:persistShinies})};renderParties();if(challenge)saveChallenge(enterBattle(challengeProgress,catalog,dex));else renderChallenge();if(frontier){saveFrontier(enterFrontier(frontierProgress));$('challenge-battle').hidden=true;}else renderFrontier();if(royale?.pwt)savePwt(enterPwt(pwtProgress,royale));else renderPwt();renderRoyale();$('match-settings').open=false;lockSetup(true);arenaMessage('Preparing battle…');$('start').disabled=true;$('stop').disabled=false;
   clearActions(watch?'Watching AI battle…':'Preparing battle…');setStatus('Battle in progress');$('matchup').scrollIntoView({block:'start',behavior:'instant'});
   const ai2=new ArenaAI(streams.p2,dex,battleStream,{difficulty,palace:session.palace});
   const ai1=watch?new ArenaAI(streams.p1,dex,battleStream,{difficulty:$('difficulty1').value}):null;

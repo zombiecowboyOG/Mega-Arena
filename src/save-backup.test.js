@@ -53,3 +53,10 @@ test('Pokédex encounters are preserved in full saves and old saves remain compa
  assert.deepEqual(parseBackup(JSON.stringify(doc)).data.collection.seen,collection.seen);
  assert.throws(()=>makeBackup({...raw,collection:{...collection,seen:['bad id']}}),/collection/);
 });
+
+test('acquisition history is preserved in a full backup and restore',()=>{
+ const collection=makeBackup(data()).data.collection;collection.pokemon.push('charizard');
+ collection.history=[{kind:'pokemon',id:'charizard',date:'2026-12-08T00:00:00Z',source:'hall:clear-1',label:'Kanto clear'}];
+ const doc=parseBackup(JSON.stringify(makeBackup({...data(),collection}))),storage=store();restoreBackup(storage,doc);
+ assert.deepEqual(JSON.parse(storage.getItem('mega.collection.v1')).history,collection.history);
+});

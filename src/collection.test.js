@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {Dex} from '@pkmn/sim';import {makeMod,legendaryUnlockWeight} from './roster.js';import {buildCatalog,randomTeam} from './builds.js';import {draftOptions,draftMegas,finishDraft} from './team-modes.js';import {freshCollection,grandfatherRewards,STARTER_POKEMON,STARTER_MEGAS,loadCollection,ownedCatalog,requireOwnedTeam,clearReward,cumulativeClearReward,pendingRewards,redeemReward,rewardChoices,validCollection} from './collection.js';
+import {Dex} from '@pkmn/sim';import {makeMod,legendaryUnlockWeight} from './roster.js';import {buildCatalog,randomTeam} from './builds.js';import {draftOptions,draftMegas,finishDraft} from './team-modes.js';import {freshCollection,grandfatherRewards,STARTER_POKEMON,STARTER_MEGAS,loadCollection,ownedCatalog,requireOwnedTeam,clearReward,cumulativeClearReward,pendingRewards,redeemReward,rewardChoices,validCollection,acquisitionHistory} from './collection.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 test('36 starters and six distinct Mega forms exist, cover all 18 types and form legal practice drafts',()=>{
  const c=freshCollection(),owned=ownedCatalog(c,catalog);assert.equal(STARTER_POKEMON.length,36);assert.equal(STARTER_MEGAS.length,6);
@@ -123,4 +123,18 @@ test('random collection rewards use Legendary and Mythical classification, not B
  assert.equal(redeemReward(pool,c,progress,'hall:clear-1','pokemon','random',()=>.19).selected.id,'mew');
  assert.equal(redeemReward(pool,c,progress,'hall:clear-1','pokemon','random',()=>.21).selected.id,'dragonite');
  assert.throws(()=>redeemReward([find('dragonitemega'),find('mewtwo')],c,progress,'hall:clear-1','pokemon','random',()=>0),/No eligible locked/);
+});
+
+test('acquisition timeline retains mixed unlock order, original numbering and reloads without inventing legacy history',()=>{
+ const legacy=freshCollection();delete legacy.history;legacy.pokemon.push('venusaur');
+ let c=loadCollection(JSON.stringify(legacy));assert.deepEqual(acquisitionHistory(c),[]);
+ c=randomClaim(c,'hall:clear-1','pokemon','charizard');
+ c=randomClaim(c,'hall:clear-1','megas','charizardmegax');
+ const all=acquisitionHistory(c);assert.deepEqual(all.map(e=>[e.number,e.kind,e.id]),[[1,'pokemon','charizard'],[2,'megas','charizardmegax']]);
+ assert.equal(all[0].source,'hall:clear-1');assert.ok(Number.isFinite(Date.parse(all[0].date)));
+ assert.deepEqual(acquisitionHistory(c,'megas').map(e=>e.number),[2]);
+ assert.deepEqual(acquisitionHistory(loadCollection(JSON.stringify(c))),all);
+ assert.equal(validCollection({...c,history:[...c.history,c.history[0]]}),false);
+ assert.equal(validCollection({...c,history:[{...c.history[0],id:'lockedmon'}]}),false);
+ assert.deepEqual(acquisitionHistory(freshCollection()),[]);
 });

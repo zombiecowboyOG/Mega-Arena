@@ -154,7 +154,7 @@ try{
   assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.nuzlocke.v1')).run.status),'failed');
-  const recorded=await page.evaluate(()=>localStorage.getItem('mega.stats.v1'));
+  let recorded=await page.evaluate(()=>localStorage.getItem('mega.stats.v1'));
   assert.ok(Object.values(JSON.parse(recorded).rows).some(row=>row.mode==='challenge'&&row.forfeits===1));
   // A normal Battle-tab match is randomized practice, even if the player forfeits.
   if(!await page.locator('#match-settings').evaluate(el=>el.open))await page.locator('#match-settings > summary').click();
@@ -177,7 +177,7 @@ try{
   assert.ok(await page.locator('#damage-calc-target option').count()>0);
   assert.ok(await page.locator('#damage-calc-results h3').count()>0,await page.locator('#damage-calc-results').textContent());
   await page.locator('#damage-calculator > summary').click();
-  await page.locator('#stop').click();assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
+  await page.locator('#stop').click();const afterPractice=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')));assert.deepEqual(afterPractice.rows,JSON.parse(recorded).rows);assert.ok(Object.values(afterPractice.expanded.battles).some(r=>r.mode==='practice'&&r.forfeits===1));recorded=JSON.stringify(afterPractice);
   const replays=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')));assert.ok(replays.replays.length>=1&&replays.replays.length<=5);assert.equal(replays.replays[0].mode,'practice');
   await page.locator('#open-replays').click();await page.locator('#replay-dialog').waitFor({state:'visible'});
   await page.locator('#replay-list .replay-card').first().getByRole('button',{name:'Watch',exact:true}).click();
@@ -188,7 +188,7 @@ try{
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1'))),replays);
   await page.locator('#close-replays').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
-  await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#stats-mode').count(),0);
+  await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#records-mode').count(),1);
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),recorded);
   // Achievements are retroactive: legacy Brock wins earn First Victory,
   // not a full league clear. Filtered cards and reload must preserve this.
@@ -269,6 +269,10 @@ try{
   assert.equal(secondClaim.megas.length,7);assert.equal(secondClaim.pokemon.length,37);
   assert.equal(secondClaim.claimed['legacy:jolteonmega:kanto'].megas,1);
   assert.equal(new Set(secondClaim.pokemon).size,secondClaim.pokemon.length);
+  assert.deepEqual(secondClaim.history.map(e=>e.kind),['pokemon','megas']);
+  await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#acquisition-list [data-acquisition]').count(),2);
+  await page.selectOption('#acquisition-kind','megas');assert.equal(await page.locator('#acquisition-list [data-acquisition]').count(),1);assert.equal(await page.locator('#acquisition-list [data-acquisition]').getAttribute('data-acquisition'),'2');
+  await page.selectOption('#acquisition-kind','all');await page.selectOption('#acquisition-order','newest');assert.equal(await page.locator('#acquisition-list [data-acquisition]').first().getAttribute('data-acquisition'),'2');
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
   assert.match(await page.locator('#collection-pending').textContent(),/^1 Pokémon and 0 Mega unlocks available$/);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.collection.v1'))),secondClaim);
@@ -297,7 +301,7 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')).run.status),'battle');
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')).run.status),'failed');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'frontier');
   // Generate a legal post-victory fixture with the same engine transition as
   // a real win, then exercise exchange UI, reload, skip and collection isolation.
@@ -323,7 +327,7 @@ try{
   const kept=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')));
   assert.equal(kept.run.status,'ready');assert.equal(kept.run.wins,2);assert.deepEqual(kept.run.team,swapped.run.team);assert.equal(kept.run.exchange,undefined);
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.collection.v1')),beforeExchange);
-  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   // Advance a test-only rental fixture to each boss threshold. Preview,
   // actual battle and replay must identify the same fixed named opponent.
   for(const [wins,name,rank] of [[6,'Noland','Silver'],[13,'Thorton','Gold']]){
@@ -344,7 +348,7 @@ try{
    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0]);
    assert.equal(saved.mode,'frontier');assert.equal(saved.p2,name);
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')).run.status),'failed');
-   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   }
   // Test the Dome bracket and named final using a valid owned-team fixture.
   // Use the starter collection to generate the same legal player-facing team.
@@ -362,7 +366,7 @@ try{
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.frontier.v1')).run.status),'failed');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Tucker');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   // Exercise a genuine Pike hazard in the production battle engine.
   const pike=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'pike',format,team:dome.run.team,rng:()=>.47});
   let hazardDoor=pikeRoomChoices(pike.run).findIndex(r=>r.hazard),fixture=pike;
@@ -398,7 +402,7 @@ try{
   assert.equal(await page.locator('#arena-message').textContent(),'Pike Queen Lucy wants to battle');assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Lucy');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   let pyramid=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'pyramid',format,team:dome.run.team,rng:()=>.47});
   pyramid={...pyramid,run:{...pyramid.run,pyramid:{...pyramid.run.pyramid,hp:pyramid.run.team.map((_,i)=>i===0?0:50)}}};
   await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),pyramid);
@@ -423,7 +427,7 @@ try{
   assert.equal(await page.locator('#arena-message').textContent(),'Pyramid King Brandon wants to battle');assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Brandon');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   let arena=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'arena',format,team:dome.run.team});
   for(let i=0;i<6;i++)arena=finishFrontier(enterFrontier(arena),'win');
   await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),arena);
@@ -441,7 +445,7 @@ try{
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.ok(await page.locator('#arena-judging').isHidden());
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Greta');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   let palace=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'palace',format,team:dome.run.team});
   for(let i=0;i<6;i++)palace=finishFrontier(enterFrontier(palace),'win');
   await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),palace);
@@ -460,7 +464,7 @@ try{
   await page.waitForFunction(()=>/Your Pokémon choose|Choose a replacement|Choose replacements/.test(document.getElementById('prompt').textContent));
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Spenser');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   let arcade=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'arcade',format,team:dome.run.team,rng:()=>.47});
   for(let i=0;i<6;i++)arcade=finishFrontier(enterFrontier(spinArcade(arcade)),'win');
   await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),arcade);
@@ -480,7 +484,7 @@ try{
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.ok(await page.locator('#arcade-modifier').isHidden());
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Dahlia');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   let castle=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'castle',format,team:dome.run.team,rng:()=>.47});
   for(let i=0;i<6;i++)castle=finishFrontier(enterFrontier(castle),'win');
   castle={...castle,run:{...castle.run,castle:{...castle.run.castle,hp:castle.run.team.map((_,i)=>i===0?0:50),conditions:castle.run.team.map((_,i)=>i===1?{id:'par'}:null)}}};
@@ -499,7 +503,7 @@ try{
   if(trainerSpriteData['frontier-darach'])assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].p2),'Darach');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   if(format==='singles'){
    let hall=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'hall',format,team:[dome.run.team[0]],rng:()=>.47});
    await page.evaluate(p=>localStorage.setItem('mega.frontier.v1',JSON.stringify(p)),hall);
@@ -538,7 +542,7 @@ try{
    assert.ok(await page.locator('#p2sprite').isVisible());assert.ok(await page.locator('#p2bsprite').isVisible());
    assert.equal(await page.locator('#p1bhealth').textContent(),'Empty position');assert.match(await page.locator('#p1health').textContent(),/brn/i);
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();
-   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.stats.v1')),beforeFrontier);
+   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
    // Use the actual locked six-member draft; five slots are permanently fainted.
    await page.evaluate(run=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.run={...run,permanentFainting:true,faintedSlots:[1,2,3,4,5],conditions:[{id:'tox'},null,null,null,null,null],faints:5,status:'ready'};localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));},locked);
    await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
