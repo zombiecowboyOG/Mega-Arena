@@ -1,0 +1,145 @@
+{
+  "source": "3a70e763968902e1f91041e1e2713e91a92e0e35",
+  "entries": [
+    {
+      "focus": "kricketunemega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "kricketunemega",
+      "format": "singles",
+      "variant": "offense"
+    },
+    {
+      "focus": "kricketunemega",
+      "format": "singles",
+      "variant": "utility"
+    },
+    {
+      "focus": "kricketunemega",
+      "format": "singles",
+      "variant": "offense-utility"
+    },
+    {
+      "focus": "kricketunemega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "kricketunemega",
+      "format": "doubles",
+      "variant": "offense"
+    },
+    {
+      "focus": "kricketunemega",
+      "format": "doubles",
+      "variant": "utility"
+    },
+    {
+      "focus": "kricketunemega",
+      "format": "doubles",
+      "variant": "offense-utility"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "speedcontrol"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "offense"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "bulk-support"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "singles",
+      "variant": "bulk"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "singles",
+      "variant": "thickfat"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "singles",
+      "variant": "bulk-thickfat"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "singles",
+      "variant": "bulk-utility"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "singles",
+      "variant": "bulk-thickfat-utility"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "doubles",
+      "variant": "bulk"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "doubles",
+      "variant": "thickfat"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "doubles",
+      "variant": "bulk-thickfat"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "doubles",
+      "variant": "bulk-utility"
+    },
+    {
+      "focus": "wormadammega",
+      "format": "doubles",
+      "variant": "bulk-thickfat-utility"
+    }
+  ],
+  "requestedBattles": 2400,
+  "statVariants": {
+    "kricketune": [
+      77,
+      55,
+      61,
+      115,
+      61,
+      115
+    ],
+    "wormadamPlant": [
+      60,
+      49,
+      130,
+      114,
+      125,
+      46
+    ]
+  },
+  "notes": "Matched original teams and seeds. Roserade doubles only. Test-only changes, no production balance changes. Named trainer assignments are Arena adaptations with pinned Showdown portrait credits."
+}

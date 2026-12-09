@@ -88,9 +88,9 @@ test('named Infinite opponents preserve Mega-based saves, unique identities and 
 });
 test('former World Masters exclusives join the finite Infinite roster with their original IDs and aces',()=>{
  const pool=infinitePool();
- assert.equal(pool.length,179);
- assert.equal(new Set(pool.map(t=>t.key)).size,179);
- assert.equal(new Set(pool.map(t=>t.name)).size,179);
+ assert.equal(pool.length,namedInfiniteRows.length+pwtNewTrainers.length);
+ assert.equal(new Set(pool.map(t=>t.key)).size,pool.length);
+ assert.equal(new Set(pool.map(t=>t.name)).size,pool.length);
  for(const previous of pwtNewTrainers){
   const t=pool.find(q=>q.key===previous.key);
   assert.ok(t,previous.name);assert.equal(t.ace,previous.ace);assert.equal(t.preferredMega,previous.preferredMega);

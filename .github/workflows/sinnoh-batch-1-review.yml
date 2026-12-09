@@ -1,0 +1,91 @@
+name: Sinnoh batch 1 matched balance retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sinnoh-batch-1-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: kricketunemega, format: singles, variant: control}
+          - {focus: kricketunemega, format: singles, variant: offense}
+          - {focus: kricketunemega, format: singles, variant: utility}
+          - {focus: kricketunemega, format: singles, variant: offense-utility}
+          - {focus: kricketunemega, format: doubles, variant: control}
+          - {focus: kricketunemega, format: doubles, variant: offense}
+          - {focus: kricketunemega, format: doubles, variant: utility}
+          - {focus: kricketunemega, format: doubles, variant: offense-utility}
+          - {focus: roserademega, format: doubles, variant: control}
+          - {focus: roserademega, format: doubles, variant: speedcontrol}
+          - {focus: roserademega, format: doubles, variant: offense}
+          - {focus: roserademega, format: doubles, variant: bulk-support}
+          - {focus: wormadammega, format: singles, variant: control}
+          - {focus: wormadammega, format: singles, variant: bulk}
+          - {focus: wormadammega, format: singles, variant: thickfat}
+          - {focus: wormadammega, format: singles, variant: bulk-thickfat}
+          - {focus: wormadammega, format: singles, variant: bulk-utility}
+          - {focus: wormadammega, format: singles, variant: bulk-thickfat-utility}
+          - {focus: wormadammega, format: doubles, variant: control}
+          - {focus: wormadammega, format: doubles, variant: bulk}
+          - {focus: wormadammega, format: doubles, variant: thickfat}
+          - {focus: wormadammega, format: doubles, variant: bulk-thickfat}
+          - {focus: wormadammega, format: doubles, variant: bulk-utility}
+          - {focus: wormadammega, format: doubles, variant: bulk-thickfat-utility}
+    runs-on: ubuntu-latest
+    env:
+      SINNOH1_REVIEW_FOCUS: ${{ matrix.focus }}
+      SINNOH1_REVIEW_FORMAT: ${{ matrix.format }}
+      SINNOH1_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/sinnoh-batch-1-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sinnoh-batch-1-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sinnoh-batch-1-review-*
+          merge-multiple: true
+          path: reports/sinnoh-batch-1-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"kricketunemega","format":"singles","variant":"control"},{"focus":"kricketunemega","format":"singles","variant":"offense"},{"focus":"kricketunemega","format":"singles","variant":"utility"},{"focus":"kricketunemega","format":"singles","variant":"offense-utility"},{"focus":"kricketunemega","format":"doubles","variant":"control"},{"focus":"kricketunemega","format":"doubles","variant":"offense"},{"focus":"kricketunemega","format":"doubles","variant":"utility"},{"focus":"kricketunemega","format":"doubles","variant":"offense-utility"},{"focus":"roserademega","format":"doubles","variant":"control"},{"focus":"roserademega","format":"doubles","variant":"speedcontrol"},{"focus":"roserademega","format":"doubles","variant":"offense"},{"focus":"roserademega","format":"doubles","variant":"bulk-support"},{"focus":"wormadammega","format":"singles","variant":"control"},{"focus":"wormadammega","format":"singles","variant":"bulk"},{"focus":"wormadammega","format":"singles","variant":"thickfat"},{"focus":"wormadammega","format":"singles","variant":"bulk-thickfat"},{"focus":"wormadammega","format":"singles","variant":"bulk-utility"},{"focus":"wormadammega","format":"singles","variant":"bulk-thickfat-utility"},{"focus":"wormadammega","format":"doubles","variant":"control"},{"focus":"wormadammega","format":"doubles","variant":"bulk"},{"focus":"wormadammega","format":"doubles","variant":"thickfat"},{"focus":"wormadammega","format":"doubles","variant":"bulk-thickfat"},{"focus":"wormadammega","format":"doubles","variant":"bulk-utility"},{"focus":"wormadammega","format":"doubles","variant":"bulk-thickfat-utility"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/sinnoh-batch-1-review/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/sinnoh-batch-1-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/sinnoh-batch-1-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Sinnoh batch 1 matched balance reports'
+            git push origin main
+          fi
