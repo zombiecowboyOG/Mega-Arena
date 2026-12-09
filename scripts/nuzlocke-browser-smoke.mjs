@@ -56,7 +56,7 @@ try{
   await page.locator('#roster-search').fill('Jolteon');await page.selectOption('#dex-form','normal');
   await page.locator('#roster .dex-card button').first().click();
   await page.locator('#dex-entry').waitFor({state:'visible'});
-  assert.match(await page.locator('#dex-entry-body').textContent(),/Pokédex entry/);
+  assert.doesNotMatch(await page.locator('#dex-entry-body').textContent(),/Pokédex entry|Species descriptions:|No English species description/);
   assert.match(await page.locator('#dex-entry-body').textContent(),/Height:.*Weight:/s);
   assert.match(await page.locator('#dex-entry-body').textContent(),/Abilities.*Volt Absorb/s);
   await page.locator('#dex-entry-body details').first().locator('summary').click();

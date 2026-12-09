@@ -1,5 +1,4 @@
 import {dexRegion,dexEntries,dexTotals,dexPage,recordEncounter,encounterFromLine} from './collection-dex.js';
-import {pokemonFlavor} from './pokedex-flavor.generated.js';
 import {legendaryBosses,legendaryForms,legendaryGate,legendaryEncounter,legendaryOpponentTeam,finishLegendary,installLegendaryBattle} from './legendary-battles.js';
 import {infiniteStatus} from './infinite-royale.js';
 import {ROYALE_KEY,royaleTrainers,loadRoyale,royaleEncounter,royaleOpponentTeam,finishRoyale,ROYALE_MILESTONES} from './royale.js';
@@ -1759,9 +1758,6 @@ function showDexEntry(key){
   body.append(element('p',displaySpecies(p.label)+' is a '+form.types.join('/')+' '+(form.forme==='Primal'?'Primal Reversion':'Mega Evolution')+' of '+displaySpecies(base.name)+'. Its highest base stat is '+names[highest[0]]+' ('+highest[1]+'), and its ability is '+form.abilities[0]+'.'));
   body.append(element('p','Evolution requirement: '+(form.requiredItem||form.requiredItems?.join(' / ')||form.requiredMove||p.set.item||'Special battle requirement')));
  }
- body.append(element('h3',p.mega||base.forme?'Species Pokédex entry':'Pokédex entry'));
- body.append(element('p',pokemonFlavor[base.num]||'No English species description is available in the current source.'));
- body.append(element('small','Species descriptions: PokéAPI; form metadata and custom battle data: Mega Arena Dex.'));
  body.append(element('h3','Abilities'));
  for(const name of [...new Set(Object.values(form.abilities||{}))]){const ab=dex.abilities.get(name),row=element('div');row.className='dex-ability';row.append(refButton('abilities',name),element('p',ab.desc||ab.shortDesc||'No description available.'));body.append(row);}
  body.append(element('h3','Base stats · BST '+Object.values(form.baseStats).reduce((a,b)=>a+b,0)));
