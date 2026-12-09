@@ -28,7 +28,7 @@
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 20 20 4M14 4h6v6M4 14v6h6M4 4l16 16M4 10V4h6M14 20h6v-6"/>
 </svg>
-<span>Battle</span>
+<span>Practice</span>
 </button>
 <button data-tab="teams">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -60,15 +60,15 @@
 </button>
 <button data-tab="achievements"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span>Achievements</span></button>
 <button data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span>Hall</span></button>
-<button data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-5M12 16V6M16 16v-8M20 16v-3"/></svg><span>Stats</span></button>
+<button data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-5M12 16V6M16 16v-8M20 16v-3"/></svg><span>Records</span></button>
 </nav>
 <div id="achievement-notice" class="panel achievement-notice" hidden><span id="achievement-message" role="status" aria-live="polite"></span><div class="toolbar"><button id="achievement-view" type="button">View</button><button id="achievement-dismiss" type="button">Dismiss</button></div></div>
 <section id="battle" class="page">
 <div class="page-heading">
 <div>
 <span class="eyebrow">BATTLE ARENA</span>
-<h2>Battle</h2>
-<p>Practice battles do not affect your statistics. Defeat named trainers in regional Nuzlockes to unlock their teams for practice. Random and saved teams are always available.</p>
+<h2>Practice</h2>
+<p>Test owned teams against randomized opponents in Singles or Doubles. Practice records are separate from progression. Named trainers compete in World Masters.</p>
 <p id="practice-trainer-count" class="setup-info"></p>
 
 </div>
@@ -484,15 +484,17 @@
 <p class="builder-help">Records are saved in this browser. Export to keep a backup.</p>
 </section>
 <section id="stats" class="page" hidden>
-<div class="page-heading"><div><span class="eyebrow">PERFORMANCE RECORDS</span><h2>Battle statistics</h2><p>Regional Nuzlocke performance only. Practice and automated playtests do not affect these statistics.</p></div><button id="stats-export">Export statistics</button></div>
-<div class="panel stats-filters">
-<label>Format<select id="stats-format"><option value="all">All formats</option><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
+<div class="page-heading"><div><span class="eyebrow">PERFORMANCE RECORDS</span><h2>Battle Records</h2><p>Track player performance across modes. Practice is separate from progression; spectator and automated tests never count.</p></div><button id="stats-export">Export statistics</button></div>
+<div class="panel stats-filters"><label>Mode<select id="records-mode"><option value="all">All modes</option><option value="competitive" selected>Progression modes</option><option value="practice">Practice</option><option value="challenge">Nuzlocke</option><option value="frontier">Battle Frontier</option><option value="royale">Z-A Royale</option><option value="pwt">Pokémon World Tournament</option><option value="multi">Multi Battle</option></select></label><label>Format<select id="records-format"><option value="all">All formats</option><option value="singles">Singles</option><option value="doubles">Doubles</option><option value="multi">Multi</option></select></label><label>Difficulty<select id="records-difficulty"><option value="all">All difficulties</option><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></label><label>Facility<select id="records-facility"><option value="all">All facilities</option><option value="tower">Tower</option><option value="factory">Factory</option><option value="dome">Dome</option><option value="pike">Pike</option><option value="pyramid">Pyramid</option><option value="arena">Arena</option><option value="palace">Palace</option><option value="arcade">Arcade</option><option value="castle">Castle</option><option value="hall">Hall</option></select></label></div><div id="records-summary" class="stats-summary"></div>
+<div class="stats-breakdowns"><div class="panel"><h3>By game mode</h3><div id="records-by-mode"></div></div><div class="panel"><h3>Personal bests</h3><div id="records-bests"></div></div></div>
+<div class="panel"><h3>Individual Pokémon and Mega forms</h3><div class="stats-filters"><label>Origin generation<select id="records-region"><option value="all">All regions</option><option value="1">Kanto</option><option value="2">Johto</option><option value="3">Hoenn</option><option value="4">Sinnoh</option><option value="5">Unova</option><option value="6">Kalos</option><option value="7">Alola</option><option value="8">Galar / Hisui</option><option value="9">Paldea</option></select></label><label>Pokémon<select id="records-pokemon"><option value="all">All owned Pokémon</option></select></label></div><div id="records-by-pokemon"></div><p class="builder-help">Appearances count once per entered form per battle. Base and Mega forms are separate. Damage is measured in percentage points of maximum HP; only directly attributable opposing damage and KOs are credited. Historical results lack individual telemetry and streak chronology. Personal bests use saved progression, not difficulty filters.</p></div>
+<h3>Regional Nuzlocke Mega performance</h3><div class="panel stats-filters"><label>Format<select id="stats-format"><option value="all">All formats</option><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
 <label>Difficulty (opponent)<select id="stats-difficulty"><option value="all">All difficulties</option><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></label>
 <label>Mega<select id="stats-mega"><option value="all">All Megas</option><option value="none">No Mega</option></select></label>
 <label>Opponent<select id="stats-opponent"><option value="all">All opponents</option></select></label>
 </div><p id="stats-status" role="status"></p><div id="stats-summary" class="stats-summary"></div>
 <div class="stats-breakdowns"><div class="panel"><h3>By Mega</h3><div id="stats-by-mega"></div></div><div class="panel"><h3>By opponent</h3><div id="stats-by-opponent"></div></div><div class="panel"><h3>By format</h3><div id="stats-by-format"></div></div><div class="panel"><h3>By difficulty</h3><div id="stats-by-difficulty"></div></div></div>
-<details class="rules-note"><summary>How statistics are measured</summary><p>Only regional Nuzlocke battles contribute to these records. Practice, spectator and automated playtest results are excluded, including historical results. Win rate excludes draws and unresolved battles but includes forfeits. Mega survival and direct damage are measured after evolution. Expanded role metrics use only battles with those measurements. Records are saved in this browser.</p></details>
+<details class="rules-note"><summary>How statistics are measured</summary><p>The detailed Mega role panel uses only regional Nuzlocke battles. Expanded records cover all player modes. Spectator and automated tests are excluded. Win rate excludes draws and unresolved battles but includes forfeits. Mega survival and direct damage are measured after evolution. Expanded role metrics use only battles with those measurements. Records are saved in this browser.</p></details>
 </section>
 </main>
 <dialog id="replay-dialog" aria-labelledby="replay-dialog-title">
