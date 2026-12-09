@@ -10,10 +10,36 @@
     "hippowdonmega",
     "toxicroakmega",
     "carnivinemega",
-    "lumineonmega"
-  ],
-  "pending": [
+    "lumineonmega",
     "drapionmega"
   ],
-  "retainsOriginalCanon": true
+  "pending": [],
+  "retainsOriginalCanon": false,
+  "retestRun": "48217796576",
+  "drapion": {
+    "stats": [
+      70,
+      145,
+      120,
+      50,
+      95,
+      120
+    ],
+    "ability": "Precision Strike",
+    "singles": 49,
+    "doubles": 57,
+    "singlesMoves": [
+      "Cross Poison",
+      "Night Slash",
+      "Earthquake",
+      "Ice Fang"
+    ],
+    "doublesMoves": [
+      "Cross Poison",
+      "Night Slash",
+      "Ice Fang",
+      "Protect"
+    ],
+    "notes": "Focus Energy retained in move access. Precision Strike retains Sniper critical damage and adds one critical-hit stage."
+  }
 }

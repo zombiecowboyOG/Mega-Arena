@@ -550,7 +550,7 @@ const entries=[
  ["Chatot","Chatotite","Normal/Flying","Echo",[76,65,65,142,62,101],220,[]],
  ["Spiritomb","Spiritombite","Ghost/Dark","Infiltrator",[50,112,128,132,128,35],221,["Recover"]],
  ["Hippowdon","Hippowdonite","Ground","Sand Stream",[108,142,158,68,102,47],226,[]],
- ["Drapion","Drapionite","Poison/Dark","Sniper",[70,130,135,60,100,105],227,["Focus Energy"]],
+ ["Drapion","Drapionite","Poison/Dark","Precision Strike",[70,145,120,50,95,120],227,["Focus Energy"]],
  ["Toxicroak","Toxicroakite","Poison/Fighting","Dry Skin",[83,136,95,96,85,95],228,[]],
  ["Carnivine","Carnivinite","Grass","Analytic",[74,135,105,100,100,40],229,["Strength Sap"]],
  ["Lumineon","Lumineonite","Water/Fairy","Dazzling",[69,79,96,109,116,91],230,["Moonblast"]]

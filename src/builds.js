@@ -157,7 +157,7 @@ rows.push(["Bronzong-Mega","Levitate","","Relaxed","physicalwall","Gyro Ball|Bod
 rows.push(["Chatot-Mega","Tangled Feet","","Timid","special","Boomburst|Chatter|Heat Wave|Nasty Plot,Encore"]);
 rows.push(["Spiritomb-Mega","Pressure","","Quiet","bulkySpecial","Shadow Ball|Dark Pulse|Recover|Will-O-Wisp,Calm Mind"]);
 rows.push(["Hippowdon-Mega","Sand Stream","","Impish","physicalwall","Earthquake|Slack Off|Stealth Rock|Whirlwind,Stone Edge"]);
-rows.push(["Drapion-Mega","Battle Armor","","Jolly","physical","Cross Poison|Night Slash|Focus Energy|Earthquake"]);
+rows.push(["Drapion-Mega","Battle Armor","","Jolly","physical","Cross Poison|Night Slash|Earthquake|Ice Fang"]);
 rows.push(["Toxicroak-Mega","Dry Skin","","Jolly","physical","Drain Punch|Poison Jab|Sucker Punch|Swords Dance"]);
 rows.push(["Carnivine-Mega","Levitate","","Brave","bulkyPhysical","Power Whip,Seed Bomb|Strength Sap|Crunch|Knock Off,Sleep Powder"]);
 rows.push(["Lumineon-Mega","Storm Drain","","Calm","bulkySpecial","Surf,Scald|Moonblast|U-turn,Flip Turn|Roost,Toxic,Ice Beam"]);
