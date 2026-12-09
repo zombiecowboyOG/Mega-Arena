@@ -1,0 +1,49 @@
+{
+  "sourceCommit": "911da07c8c089d6bea66ecd7b0cde530ae4e9fb5",
+  "workflowRun": "48360617950",
+  "approved": [
+    {
+      "focus": "quagsiremega",
+      "decision": "experimental",
+      "ability": "Sap Sipper",
+      "singles": 54,
+      "doubles": 51
+    },
+    {
+      "focus": "espeonmega",
+      "decision": "retain",
+      "types": [
+        "Psychic"
+      ],
+      "singles": 49,
+      "doubles": 58,
+      "reason": "All Eeveelutions retain their original monotypes; no secondary typing experiments."
+    },
+    {
+      "focus": "kingdramega",
+      "decision": "pulse-stab",
+      "ability": "Mega Launcher",
+      "singles": 63,
+      "doubles": 49
+    },
+    {
+      "focus": "hitmontopmega",
+      "decision": "experimental",
+      "ability": "Scrappy",
+      "singles": 66,
+      "doubles": 51
+    },
+    {
+      "focus": "lugiamega",
+      "decision": "water-stab",
+      "types": [
+        "Psychic",
+        "Water"
+      ],
+      "ability": "Multiscale",
+      "singles": 83,
+      "doubles": 63
+    }
+  ],
+  "pending": []
+}

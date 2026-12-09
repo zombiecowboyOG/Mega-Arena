@@ -382,28 +382,7 @@ export const johtoBatchPresets={
    "Protect"
   ]
  },
- "kingdramega": {
-  "ability": "Sniper",
-  "nature": "Timid",
-  "role": "special",
-  "evs": {
-   "spa": 252,
-   "spe": 252,
-   "hp": 4
-  },
-  "singles": [
-   "Hydro Pump",
-   "Draco Meteor",
-   "Focus Energy",
-   "Ice Beam"
-  ],
-  "doubles": [
-   "Muddy Water",
-   "Draco Meteor",
-   "Focus Energy",
-   "Protect"
-  ]
- },
+ "kingdramega": {"ability":"Sniper","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Water Pulse","Dragon Pulse","Ice Beam","Flash Cannon"],"doubles":["Water Pulse","Dragon Pulse","Ice Beam","Protect"]},
  "donphanmega": {
   "ability": "Sturdy",
   "nature": "Adamant",
@@ -612,34 +591,7 @@ export const johtoBatchPresets={
    "Protect"
   ]
  },
- "lugiamega": {
-  "ability": "Multiscale",
-  "nature": "Bold",
-  "role": "physicalwall",
-  "evs": {
-   "hp": 252,
-   "def": 252,
-   "spd": 4
-  },
-  "singles": [
-   "Aeroblast",
-   "Psyshock",
-   [
-    "Roost",
-    "Recover"
-   ],
-   "Calm Mind"
-  ],
-  "doubles": [
-   "Aeroblast",
-   "Psyshock",
-   "Tailwind",
-   [
-    "Roost",
-    "Recover"
-   ]
-  ]
- },
+ "lugiamega": {"ability":"Multiscale","nature":"Bold","role":"physicalwall","evs":{"hp":252,"def":252,"spd":4},"singles":["Surf","Psyshock","Roost","Calm Mind"],"doubles":["Hydro Pump","Psyshock","Tailwind","Protect"]},
  "hoohmega": {
   "ability": "Regenerator",
   "nature": "Adamant",

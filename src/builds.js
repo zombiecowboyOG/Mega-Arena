@@ -64,7 +64,7 @@ rows.push(["Corsola-Mega","Regenerator","","Bold","physicalwall","Scald|Power Ge
 rows.push(["Octillery-Mega","Sniper","","Quiet","bulkySpecial","Origin Pulse|Aura Sphere|Dragon Pulse|Ice Beam"]);
 rows.push(["Delibird-Mega","Vital Spirit","","Jolly","physical","Present|Brave Bird|Ice Shard|U-turn"]);
 rows.push(["Mantine-Mega","Water Absorb","","Bold","physicalwall","Scald|Air Slash|Roost|Defog"]);
-rows.push(["Kingdra-Mega","Sniper","","Timid","special","Hydro Pump|Draco Meteor|Focus Energy|Ice Beam"]);
+rows.push(["Kingdra-Mega","Sniper","","Timid","special","Water Pulse|Dragon Pulse|Ice Beam|Flash Cannon"]);
 rows.push(["Donphan-Mega","Sturdy","","Adamant","bulkyPhysical","Earthquake|Heavy Slam|Ice Spinner|Rapid Spin"]);
 rows.push(["Smeargle-Mega","Own Tempo","","Timid","fastSupport","Spore|Sticky Web|Stealth Rock|Memento"]);
 rows.push(["Hitmontop-Mega","Intimidate","","Jolly","physical","Close Combat|Triple Axel|Fake Out|Rapid Spin"]);
@@ -73,7 +73,7 @@ rows.push(["Blissey-Mega","Natural Cure","","Bold","physicalwall","Seismic Toss|
 rows.push(["Raikou-Mega","Pressure","","Timid","special","Thunderbolt|Volt Switch|Aura Sphere|Calm Mind"]);
 rows.push(["Entei-Mega","Pressure","","Jolly","physical","Sacred Fire|Extreme Speed|Stone Edge|Stomping Tantrum"]);
 rows.push(["Suicune-Mega","Pressure","","Bold","physicalwall","Scald|Ice Beam|Calm Mind|Rest"]);
-rows.push(["Lugia-Mega","Multiscale","","Bold","physicalwall","Aeroblast|Psyshock|Roost|Calm Mind"]);
+rows.push(["Lugia-Mega","Multiscale","","Bold","physicalwall","Surf|Psyshock|Roost|Calm Mind"]);
 rows.push(["Ho-Oh-Mega","Regenerator","","Adamant","bulkyPhysical","Sacred Fire|Brave Bird|Earthquake|Recover"]);
 rows.push(["Celebi-Mega","Natural Cure","","Timid","special","Psychic|Giga Drain|Nasty Plot|Recover"]);
 rows.push(["Mightyena-Mega","Intimidate","","Jolly","physical","Crunch|Play Rough|Sucker Punch|Howl"]);
