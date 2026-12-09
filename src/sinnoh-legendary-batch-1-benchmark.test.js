@@ -21,8 +21,8 @@ test('Matched creativity comparison '+focus+' '+format+' '+variant,{timeout:3000
  const ref=variant==='control'?null:JSON.parse(readFileSync(path,'utf8'));
  if(ref)assert.deepEqual(ref.panel,panel);
  if(['experimental','coverage-experimental'].includes(variant)){if(c.ability)m.ability=c.ability;if(c.types)m.types=c.types;}
- assert.ok(Dex.abilities.get(m.ability).exists,'Candidate ability is missing: '+m.ability);
  const dex=Dex.mod('megaarena',makeMod(Dex));let set,focusTeams,opponents,p;
+ assert.ok(dex.abilities.get(m.ability).exists,'Candidate ability is missing: '+m.ability);
  if(!ref){
   const singles=buildCatalog(Dex,dex),builds=format==='singles'?singles:doublesCatalog(Dex,dex,singles);
   const base=builds.find(x=>x.id===focus);assert.ok(base);
