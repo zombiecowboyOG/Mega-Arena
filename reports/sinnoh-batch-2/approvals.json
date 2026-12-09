@@ -9,11 +9,44 @@
     "ambipommega",
     "drifblimmega",
     "mismagiusmega",
-    "honchkrowmega"
-  ],
-  "pending": [
+    "honchkrowmega",
     "pachirisumega",
     "cherrimmega"
   ],
-  "retainsOriginalCanon": true
+  "pending": [],
+  "retainsOriginalCanon": false,
+  "retestRun": "48215976034",
+  "pachirisu": {
+    "stats": [
+      60,
+      45,
+      125,
+      45,
+      145,
+      85
+    ],
+    "ability": "Fur Coat",
+    "singles": 50,
+    "doubles": 43,
+    "nature": "Careful",
+    "evs": {
+      "hp": 252,
+      "spd": 252,
+      "def": 4
+    }
+  },
+  "cherrim": {
+    "stats": [
+      70,
+      100,
+      100,
+      87,
+      108,
+      85
+    ],
+    "ability": "Solar Bloom",
+    "singles": 55,
+    "doubles": 42,
+    "notes": "Original offensive builds retained for matched comparison; Solar Bloom automatically establishes sun."
+  }
 }

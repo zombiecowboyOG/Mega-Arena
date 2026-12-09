@@ -1,0 +1,19 @@
+{
+  "source": "Master Megas - Sinnoh Complete.pdf",
+  "species": 10,
+  "forms": 10,
+  "ids": [
+    "puruglymega",
+    "skuntankmega",
+    "bronzongmega",
+    "chatotmega",
+    "spiritombmega",
+    "hippowdonmega",
+    "drapionmega",
+    "toxicroakmega",
+    "carnivinemega",
+    "lumineonmega"
+  ],
+  "battles": 2000,
+  "notes": "Skip official Garchomp and Lucario variants. Original approved source entries; selected sample sets. Four new credited Infinite trainers, six existing reserved ace assignments, subject to regression validation."
+}

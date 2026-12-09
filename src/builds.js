@@ -151,6 +151,16 @@ rows.push(["Ambipom-Mega","Technician","","Jolly","physical","Tail Slap|Arm Thru
 rows.push(["Drifblim-Mega","Unburden","","Modest","bulkySpecial","Shadow Ball|Air Slash,Hurricane|Will-O-Wisp,Strength Sap|Memento,Destiny Bond"]);
 rows.push(["Mismagius-Mega","Levitate","","Timid","special","Shadow Ball|Nasty Plot|Mystical Fire,Dazzling Gleam|Taunt,Power Gem"]);
 rows.push(["Honchkrow-Mega","Super Luck","","Adamant","bulkyPhysical","Night Slash|Brave Bird|Sucker Punch|Roost,Superpower"]);
+rows.push(["Purugly-Mega","Thick Fat","","Jolly","physical","Body Slam,Double-Edge,Return|Knock Off|U-turn|Sucker Punch,Fake Out"]);
+rows.push(["Skuntank-Mega","Aftermath","","Adamant","bulkyPhysical","Poison Jab|Crunch,Sucker Punch|Toxic|Taunt,Sucker Punch"]);
+rows.push(["Bronzong-Mega","Levitate","","Relaxed","physicalwall","Gyro Ball|Body Press|Stealth Rock|Trick Room,Iron Defense"]);
+rows.push(["Chatot-Mega","Tangled Feet","","Timid","special","Boomburst|Chatter|Heat Wave|Nasty Plot,Encore"]);
+rows.push(["Spiritomb-Mega","Pressure","","Quiet","bulkySpecial","Shadow Ball|Dark Pulse|Recover|Will-O-Wisp,Calm Mind"]);
+rows.push(["Hippowdon-Mega","Sand Stream","","Impish","physicalwall","Earthquake|Slack Off|Stealth Rock|Whirlwind,Stone Edge"]);
+rows.push(["Drapion-Mega","Battle Armor","","Jolly","physical","Cross Poison|Night Slash|Focus Energy|Earthquake"]);
+rows.push(["Toxicroak-Mega","Dry Skin","","Jolly","physical","Drain Punch|Poison Jab|Sucker Punch|Swords Dance"]);
+rows.push(["Carnivine-Mega","Levitate","","Brave","bulkyPhysical","Power Whip,Seed Bomb|Strength Sap|Crunch|Knock Off,Sleep Powder"]);
+rows.push(["Lumineon-Mega","Storm Drain","","Calm","bulkySpecial","Surf,Scald|Moonblast|U-turn,Flip Turn|Roost,Toxic,Ice Beam"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
