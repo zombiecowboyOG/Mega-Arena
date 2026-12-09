@@ -1,0 +1,154 @@
+{
+  "source": "Experimental Builds.docx completed register",
+  "groups": [
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "entries": [
+    {
+      "focus": "torkoalmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "torkoalmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "torkoalmega",
+      "format": "singles",
+      "variant": "steel-stab"
+    },
+    {
+      "focus": "torkoalmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "torkoalmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "torkoalmega",
+      "format": "doubles",
+      "variant": "steel-stab"
+    },
+    {
+      "focus": "crawdauntmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "crawdauntmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "crawdauntmega",
+      "format": "singles",
+      "variant": "contact-focus"
+    },
+    {
+      "focus": "crawdauntmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "crawdauntmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "crawdauntmega",
+      "format": "doubles",
+      "variant": "contact-focus"
+    },
+    {
+      "focus": "claydolmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "claydolmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "claydolmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "claydolmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "walreinmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "walreinmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "walreinmega",
+      "format": "singles",
+      "variant": "snow-offense"
+    },
+    {
+      "focus": "walreinmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "walreinmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "walreinmega",
+      "format": "doubles",
+      "variant": "snow-offense"
+    },
+    {
+      "focus": "relicanthmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "relicanthmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "relicanthmega",
+      "format": "singles",
+      "variant": "no-recoil"
+    },
+    {
+      "focus": "relicanthmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "relicanthmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "relicanthmega",
+      "format": "doubles",
+      "variant": "no-recoil"
+    }
+  ],
+  "requestedBattles": 2800,
+  "method": "Matched current and experimental configurations, additional Steel STAB for Torkoal, contact coverage for Crawdaunt, Blizzard for Walrein, non-recoil Rock attacks for Relicanth. No experimental production changes."
+}

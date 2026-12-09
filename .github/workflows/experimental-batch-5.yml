@@ -1,0 +1,77 @@
+name: Experimental Builds batch 5 - Hoenn matched comparisons
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/experimental-batch-5.yml'
+      - 'src/experimental-batch-5.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        focus: [torkoalmega, crawdauntmega, claydolmega, walreinmega, relicanthmega]
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Run matched current and experimental configurations
+        run: |
+          EXPERIMENT_VARIANT=control node --test src/experimental-batch-5.test.js
+          EXPERIMENT_VARIANT=experimental node --test src/experimental-batch-5.test.js
+          if [ "$EXPERIMENT_FOCUS" = torkoalmega ]; then EXPERIMENT_VARIANT=steel-stab node --test src/experimental-batch-5.test.js; fi
+          if [ "$EXPERIMENT_FOCUS" = crawdauntmega ]; then EXPERIMENT_VARIANT=contact-focus node --test src/experimental-batch-5.test.js; fi
+          if [ "$EXPERIMENT_FOCUS" = walreinmega ]; then EXPERIMENT_VARIANT=snow-offense node --test src/experimental-batch-5.test.js; fi
+          if [ "$EXPERIMENT_FOCUS" = relicanthmega ]; then EXPERIMENT_VARIANT=no-recoil node --test src/experimental-batch-5.test.js; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experimental-batch-5-${{ matrix.focus }}-${{ matrix.format }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: experimental-batch-5-*
+          merge-multiple: true
+          path: reports/experimental-batch-5
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"torkoalmega","format":"singles","variant":"control"},{"focus":"torkoalmega","format":"singles","variant":"experimental"},{"focus":"torkoalmega","format":"singles","variant":"steel-stab"},{"focus":"torkoalmega","format":"doubles","variant":"control"},{"focus":"torkoalmega","format":"doubles","variant":"experimental"},{"focus":"torkoalmega","format":"doubles","variant":"steel-stab"},{"focus":"crawdauntmega","format":"singles","variant":"control"},{"focus":"crawdauntmega","format":"singles","variant":"experimental"},{"focus":"crawdauntmega","format":"singles","variant":"contact-focus"},{"focus":"crawdauntmega","format":"doubles","variant":"control"},{"focus":"crawdauntmega","format":"doubles","variant":"experimental"},{"focus":"crawdauntmega","format":"doubles","variant":"contact-focus"},{"focus":"claydolmega","format":"singles","variant":"control"},{"focus":"claydolmega","format":"singles","variant":"experimental"},{"focus":"claydolmega","format":"doubles","variant":"control"},{"focus":"claydolmega","format":"doubles","variant":"experimental"},{"focus":"walreinmega","format":"singles","variant":"control"},{"focus":"walreinmega","format":"singles","variant":"experimental"},{"focus":"walreinmega","format":"singles","variant":"snow-offense"},{"focus":"walreinmega","format":"doubles","variant":"control"},{"focus":"walreinmega","format":"doubles","variant":"experimental"},{"focus":"walreinmega","format":"doubles","variant":"snow-offense"},{"focus":"relicanthmega","format":"singles","variant":"control"},{"focus":"relicanthmega","format":"singles","variant":"experimental"},{"focus":"relicanthmega","format":"singles","variant":"no-recoil"},{"focus":"relicanthmega","format":"doubles","variant":"control"},{"focus":"relicanthmega","format":"doubles","variant":"experimental"},{"focus":"relicanthmega","format":"doubles","variant":"no-recoil"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/experimental-batch-5/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...result}=JSON.parse(readFileSync(file,'utf8'));summary.push(result);
+          }
+          writeFileSync('reports/experimental-batch-5/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/experimental-batch-5
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Experimental Builds batch 5 comparison reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi

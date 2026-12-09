@@ -85,7 +85,7 @@ rows.push(["Shiftry-Mega","Wind Rider","","Adamant","physical","Leaf Blade|Knock
 rows.push(["Swellow-Mega","Guts","","Jolly","physical","Double-Edge|Quick Attack|U-turn|Facade"]);
 rows.push(["Pelipper-Mega","Drizzle","","Bold","physicalwall","Hurricane|Surf|Roost|U-turn"]);
 rows.push(["Masquerain-Mega","Intimidate","","Timid","special","Quiver Dance|Bug Buzz|Air Slash|Roost"]);
-rows.push(["Breloom-Mega","Technician","","Jolly","physical","Spore|Bullet Seed|Mach Punch|Swords Dance"]);
+rows.push(["Breloom-Mega","Technician","","Jolly","physical","Spore|Seed Bomb|Close Combat|Swords Dance"]);
 rows.push(["Slaking-Mega","Truant","","Adamant","bulkyPhysical","Double-Edge|Earthquake|Slack Off|Sucker Punch"]);
 rows.push(["Ninjask-Mega","Speed Boost","","Adamant","physical","U-turn|Dual Wingbeat|Leech Life|Swords Dance"]);
 rows.push(["Shedinja-Mega","Wonder Guard","","Adamant","physical","Poltergeist|X-Scissor|Shadow Sneak|Will-O-Wisp"]);

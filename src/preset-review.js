@@ -880,28 +880,7 @@ export const johtoBatchPresets={
    "Protect"
   ]
  },
- "breloommega": {
-  "ability": "Technician",
-  "nature": "Jolly",
-  "role": "physical",
-  "evs": {
-   "atk": 252,
-   "spe": 252,
-   "hp": 4
-  },
-  "singles": [
-   "Spore",
-   "Bullet Seed",
-   "Mach Punch",
-   "Swords Dance"
-  ],
-  "doubles": [
-   "Spore",
-   "Bullet Seed",
-   "Mach Punch",
-   "Protect"
-  ]
- },
+ "breloommega": {"ability":"Technician","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"hp":4},"singles":["Spore","Seed Bomb","Close Combat","Swords Dance"],"doubles":["Spore","Seed Bomb","Close Combat","Protect"]},
  "slakingmega": {
   "ability": "Truant",
   "nature": "Adamant",
@@ -1123,35 +1102,7 @@ export const johtoBatchPresets={
    "Protect"
   ]
  },
- "volbeatmega": {
-  "ability": "Prankster",
-  "nature": "Timid",
-  "role": "special",
-  "evs": {
-   "spa": 252,
-   "spe": 252,
-   "hp": 4
-  },
-  "singles": [
-   "Tail Glow",
-   "Bug Buzz",
-   "Thunderbolt",
-   [
-    "Roost",
-    "Moonlight"
-   ]
-  ],
-  "doubles": [
-   [
-    "Tailwind",
-    "Thunder Wave",
-    "Encore"
-   ],
-   "Bug Buzz",
-   "Helping Hand",
-   "Protect"
-  ]
- },
+ "volbeatmega": {"ability":"Prankster","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Tail Glow","Bug Buzz","Thunderbolt",["Roost","Moonlight"]],"doubles":["Tailwind","Thunderbolt","Helping Hand","Protect"]},
  "illumisemega": {
   "ability": "Prankster",
   "nature": "Modest",

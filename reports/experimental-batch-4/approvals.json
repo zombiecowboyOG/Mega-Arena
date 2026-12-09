@@ -1,0 +1,45 @@
+{
+  "sourceCommit": "3be6e7c974163bcc7d09052315ae345f11a41f9c",
+  "workflowRun": "48361843942",
+  "approved": [
+    {
+      "focus": "celebimega",
+      "decision": "experimental",
+      "ability": "Triage",
+      "singles": 60,
+      "doubles": 57
+    },
+    {
+      "focus": "mightyenamega",
+      "decision": "experimental",
+      "ability": "Strong Jaw",
+      "singles": 51,
+      "doubles": 74
+    },
+    {
+      "focus": "breloommega",
+      "decision": "terrain-offense",
+      "ability": "Grassy Surge",
+      "singles": 62,
+      "doubles": 42
+    },
+    {
+      "focus": "hariyamamega",
+      "decision": "experimental",
+      "ability": "Stamina",
+      "singles": 66,
+      "doubles": 68
+    },
+    {
+      "focus": "volbeatmega",
+      "decision": "electric-stab",
+      "types": [
+        "Bug",
+        "Electric"
+      ],
+      "singles": 76,
+      "doubles": 51
+    }
+  ],
+  "pending": []
+}
