@@ -48,7 +48,7 @@ export function multiTargets(battle,side,target){
  if(!targeted.has(target))return null;
  const own=battle.sides.find(s=>s.id===side)?.active[0];if(!own)return [];
  const candidates=battle.sides.flatMap(s=>s.active.filter(Boolean)).filter(p=>!p.fainted&&p.hp>0).map(p=>({p,loc:own.getLocOf(p),ally:battle.gameType==='freeforall'?p.side.id===side:own.isAlly(p),self:p===own}));
- return candidates.filter(x=>target==='adjacentFoe'?!x.ally:target==='adjacentAlly'?x.ally&&!x.self:target==='adjacentAllyOrSelf'?x.ally:!x.self).map(({p,loc,ally,self})=>({loc,ally,self,side:p.side.id,name:(p.illusion||p).species.name,hp:Math.ceil(100*p.hp/p.maxhp)}));
+ return candidates.filter(x=>(target==='adjacentFoe'?!x.ally:target==='adjacentAlly'?x.ally&&!x.self:target==='adjacentAllyOrSelf'?x.ally:!x.self)&&(!battle.validTargetLoc||battle.validTargetLoc(x.loc,own,target))).map(({p,loc,ally,self})=>({loc,ally,self,side:p.side.id,name:(p.illusion||p).species.name,hp:Math.ceil(100*p.hp/p.maxhp)}));
 }
 export function multiChoices(battle,side,request,{mega=false}={}){
  if(!request||request.wait)return [];
@@ -64,7 +64,7 @@ export function multiChoices(battle,side,request,{mega=false}={}){
   const targets=multiTargets(battle,side,m.target),suffix=mega?megaSuffix(active):'';
   if(targets===null)out.push({command:moveChoice(i+1,null,suffix),label:m.move,move:m});
   else if(targets.length)for(const t of targets)out.push({command:moveChoice(i+1,t.loc,suffix),label:m.move+' → '+t.name+(t.ally?' (ally)':''),move:m,target:t});
-  else{const own=battle.sides.find(s=>s.id===side)?.active[0],self=own?.getLocOf(own)||-1,loc=m.target==='adjacentAlly'?self===-1?-2:-1:m.target==='adjacentAllyOrSelf'?self:1;out.push({command:moveChoice(i+1,loc,suffix),label:m.move+' (empty target)',move:m});}
+  else{const own=battle.sides.find(s=>s.id===side)?.active[0],self=own?.getLocOf(own)||-1,preferred=m.target==='adjacentAlly'?self===-1?-2:-1:m.target==='adjacentAllyOrSelf'?self:1,loc=own&&battle.validTargetLoc?[preferred,1,2,3,-1,-2,-3].find(n=>battle.validTargetLoc(n,own,m.target))||preferred:preferred;out.push({command:moveChoice(i+1,loc,suffix),label:m.move+' (empty target)',move:m});}
  }
  if(!active.trapped)out.push(...switches);
  return out;
@@ -131,17 +131,35 @@ export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.ran
 export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest=()=>{},onLine=()=>{},onEnd=()=>{},onError=()=>{},onEntry=()=>{},onChoice=()=>{},royal=false,onStandings=()=>{}}){
  const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
  const observers=Object.fromEntries(keys.filter(k=>k!=='p1').map(k=>[k,new ArenaAI(streams[k],dex,stream,{difficulty})]));
+ const lastAIChoice=new Map(),aiRecovery=new Map();
  let live=true,request=null,lastRequest=null,ended=false;const scoring=royal?createRoyalScoring():null;let hasFaint=false,royalPending=null,royalTimer=null;
  const close=()=>{live=false;if(royalTimer!==null)clearTimeout(royalTimer);Promise.resolve(streams.omniscient.writeEnd()).catch(()=>{});};
  function done(outcome,result=null){if(ended)return;ended=true;close();onEnd(outcome,result);}
  function checkRoyal(side='p1'){if(!royal||!hasFaint||!stream.battle)return false;const rows=scoring.standings(stream.battle);onStandings(rows);const result=royalPending||royalResult(rows);if(!result)return false;royalPending=result;if(side==='p1')done(result.outcome,result);else if(royalTimer===null)royalTimer=setTimeout(()=>{if(live)done(result.outcome,result);},0);return true;}
- const fail=e=>{if(!live)return;close();onError(e);};
+ const fail=e=>{if(!live)return;console.error('Four-trainer battle error:',e?.stack||String(e),'Last AI actions:',JSON.stringify(Object.fromEntries(lastAIChoice)));close();onError(e);};
  async function write(side,command){if(live)await streams[side].write(command);}
  async function read(side){for await(const chunk of streams[side]){if(!live)return;for(const line of String(chunk).split('\n')){
   if(!live)return;
   observers[side]?.observe(line);
-  if(line.startsWith('|error|')){if(side==='p1'){onError(Error(line.slice(7)),true);request=lastRequest;if(request)onRequest(request,stream.battle);}else throw Error(side+' '+line);continue;}
-  if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(checkRoyal(side))return;if(!r||r.wait)continue;if(side==='p1'){request=lastRequest=r;onRequest(r,stream.battle);}else{const command=chooseMultiAI(dex,stream.battle,side,r,difficulty,Math.random,observers[side]);if(command)await write(side,command);}continue;}
+  if(line.startsWith('|error|')){
+   if(side==='p1'){onError(Error(line.slice(7)),true);request=lastRequest;if(request)onRequest(request,stream.battle);}
+   else {
+    // A hidden trapping ability or newly disabled move can invalidate an
+    // otherwise legal public request. Let the simulator choose once rather
+    // than abort the player's battle or inspect hidden information.
+    if(aiRecovery.has(side)||!/^\|error\|\[(?:Unavailable|Invalid) choice\]/.test(line))throw Error(side+' '+line+' after '+lastAIChoice.get(side));
+    console.warn('Four-trainer AI choice rejected:',side,lastAIChoice.get(side),line);
+    if(line.includes('[Unavailable choice]'))aiRecovery.set(side,'await-request');
+    else{aiRecovery.set(side,'default-sent');lastAIChoice.set(side,'default');await write(side,'default');}
+   }
+   continue;
+  }
+  if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(checkRoyal(side))return;if(!r||r.wait)continue;if(side==='p1'){request=lastRequest=r;onRequest(r,stream.battle);}else{
+   let command;
+   if(aiRecovery.get(side)==='await-request'){aiRecovery.set(side,'default-sent');command='default';}
+   else{aiRecovery.delete(side);command=chooseMultiAI(dex,stream.battle,side,r,difficulty,Math.random,observers[side])||'default';}
+   lastAIChoice.set(side,command);await write(side,command);
+  }continue;}
   if(side!=='p1'||!line.startsWith('|'))continue;
   onLine(line,stream.battle);
   if(line.startsWith('|win|')){if(checkRoyal())return;const winner=line.slice(5);done(winner===names.p1||winner===names.p3||winner.includes(names.p1+' &')?'win':'loss');return;}
