@@ -1,0 +1,71 @@
+{
+  "sourceCommit": "b55a966cb76f4d0d6a730475f4522aa52433d882",
+  "workflowRun": "48375174117",
+  "approved": [
+    {
+      "focus": "uxiemega",
+      "singles": 54,
+      "doubles": 43
+    },
+    {
+      "focus": "mespritmega",
+      "singles": 59,
+      "doubles": 57
+    },
+    {
+      "focus": "azelfmega",
+      "singles": 61,
+      "doubles": 54
+    },
+    {
+      "focus": "regigigasmega",
+      "singles": 59,
+      "doubles": 53
+    },
+    {
+      "focus": "cresseliamega",
+      "singles": 75,
+      "doubles": 54
+    },
+    {
+      "focus": "phionemega",
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "singles": 47,
+      "doubles": 55
+    },
+    {
+      "focus": "manaphymega",
+      "singles": 77,
+      "doubles": 70
+    },
+    {
+      "focus": "shayminmega",
+      "singles": 62,
+      "doubles": 66
+    },
+    {
+      "focus": "shayminskymega",
+      "ability": "Serene Grace",
+      "singles": 59,
+      "doubles": 54
+    }
+  ],
+  "deploymentCorrections": {
+    "expectedCustomForms": 207,
+    "portraitAssignments": [
+      "uxiemega",
+      "mespritmega",
+      "azelfmega",
+      "regigigasmega",
+      "cresseliamega",
+      "phionemega",
+      "manaphymega",
+      "shayminmega",
+      "shayminskymega"
+    ],
+    "sprite": "Shaymin-Sky"
+  }
+}

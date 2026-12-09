@@ -578,7 +578,7 @@ const entries=[
  ["Azelf","Azelfite","Psychic/Fighting","Mold Breaker",[75,160,85,145,85,130],258,[]],
  ["Regigigas","Regigigasite","Normal","Slow Start",[110,190,150,80,130,110],264,[]],
  ["Cresselia","Cresselite","Psychic/Fairy","Lunar Veil",[120,70,145,100,155,90],267,[]],
- ["Phione","Phionite","Water","Hydration",[80,80,105,115,110,90],268,[]],
+ ["Phione","Phionite","Water/Fairy","Hydration",[80,80,105,115,110,90],268,[]],
  ["Manaphy","Manaphite","Water/Fairy","Heartwater",[100,100,125,135,135,105],269,[]],
  ["Shaymin","Shayminite","Grass/Fairy","Natural Cure",[100,100,140,120,140,100],271,[]],
  ["Shaymin-Sky","Shayminite","Grass/Flying","Serene Grace",[100,123,95,140,115,127],272,[]]
