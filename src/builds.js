@@ -161,6 +161,16 @@ rows.push(["Drapion-Mega","Battle Armor","","Jolly","physical","Cross Poison|Nig
 rows.push(["Toxicroak-Mega","Dry Skin","","Jolly","physical","Drain Punch|Poison Jab|Sucker Punch|Swords Dance"]);
 rows.push(["Carnivine-Mega","Levitate","","Brave","bulkyPhysical","Power Whip,Seed Bomb|Strength Sap|Crunch|Knock Off,Sleep Powder"]);
 rows.push(["Lumineon-Mega","Storm Drain","","Calm","bulkySpecial","Surf,Scald|Moonblast|U-turn,Flip Turn|Roost,Toxic,Ice Beam"]);
+rows.push(["Weavile-Mega","Pressure","","Jolly","physical","Knock Off|Triple Axel,Icicle Crash|Ice Shard|Swords Dance"]);
+rows.push(["Magnezone-Mega","Magnet Pull","","Modest","bulkySpecial","Thunderbolt|Flash Cannon|Volt Switch|Body Press,Iron Defense"]);
+rows.push(["Lickilicky-Mega","Own Tempo","","Careful","specialwall","Wish|Protect|Body Slam,Return|Knock Off,Dragon Tail"]);
+rows.push(["Rhyperior-Mega","Solid Rock","","Brave","bulkyPhysical","Earthquake|Stone Edge|Ice Punch,Megahorn|Stealth Rock,Swords Dance"]);
+rows.push(["Tangrowth-Mega","Regenerator","","Modest","bulkySpecial","Giga Drain|Sludge Bomb,Focus Blast|Knock Off,Ancient Power|Sleep Powder,Synthesis"]);
+rows.push(["Electivire-Mega","Motor Drive","","Jolly","physical","Wild Charge|Ice Punch|Earthquake|Cross Chop,Volt Switch"]);
+rows.push(["Magmortar-Mega","Flame Body","","Modest","bulkySpecial","Fire Blast|Focus Blast|Thunderbolt|Psychic,Scorching Sands"]);
+rows.push(["Togekiss-Mega","Serene Grace","","Modest","bulkySpecial","Air Slash|Dazzling Gleam|Thunder Wave,Nasty Plot|Roost"]);
+rows.push(["Yanmega-Mega","Speed Boost","","Timid","special","Bug Buzz|Hurricane|Hypnosis|Giga Drain,Psychic"]);
+rows.push(["Leafeon-Mega","Leaf Guard","","Jolly","physical","Leaf Blade|Swords Dance|Knock Off,X-Scissor|Synthesis"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
