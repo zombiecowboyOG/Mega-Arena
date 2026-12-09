@@ -209,6 +209,16 @@ rows.push(["Simisage-Mega","Overgrow","","Jolly","physical","Seed Bomb|Low Kick|
 rows.push(["Simisear-Mega","Blaze","","Timid","special","Flamethrower|Psychic|Focus Blast|Nasty Plot"]);
 rows.push(["Simipour-Mega","Torrent","","Timid","special","Surf|Ice Beam|Grass Knot|Nasty Plot"]);
 rows.push(["Musharna-Mega","Synchronize","","Quiet","bulkySpecial","Psychic|Moonlight|Calm Mind|Dazzling Gleam"]);
+rows.push(["Unfezant-Mega","Super Luck","","Jolly","physical","Brave Bird|U-turn|Roost,Quick Attack|Facade,Steel Wing,Taunt"]);
+rows.push(["Zebstrika-Mega","Lightning Rod","","Jolly","physical","Wild Charge|Flare Blitz|Double-Edge,Facade|Low Kick,Quick Attack,Stomp,Volt Switch"]);
+rows.push(["Gigalith-Mega","Sand Stream","","Brave","bulkyPhysical","Stone Edge|Earthquake|Stealth Rock|Heavy Slam,Iron Head"]);
+rows.push(["Swoobat-Mega","Simple","","Timid","special","Stored Power|Calm Mind|Air Slash|Roost,Substitute"]);
+rows.push(["Conkeldurr-Mega","Guts","","Brave","bulkyPhysical","Drain Punch|Mach Punch|Knock Off|Ice Punch,Stone Edge"]);
+rows.push(["Seismitoad-Mega","Water Absorb","","Modest","bulkySpecial","Boomburst|Earth Power|Sludge Bomb,Sludge Wave|Stealth Rock,Knock Off"]);
+rows.push(["Throh-Mega","Guts","","Adamant","bulkyPhysical","Circle Throw,Storm Throw|Knock Off|Stone Edge,Rock Slide|Bulk Up"]);
+rows.push(["Sawk-Mega","Sturdy","","Jolly","physical","Close Combat|Knock Off|Ice Punch,Stone Edge|Poison Jab,Earthquake"]);
+rows.push(["Leavanny-Mega","Swarm","","Adamant","physical","Horn Leech|X-Scissor|Swords Dance|Knock Off,Poison Jab,Shadow Claw"]);
+rows.push(["Whimsicott-Mega","Prankster","","Timid","fastSupport","Moonblast|Giga Drain|Encore|Leech Seed"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
