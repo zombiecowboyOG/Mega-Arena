@@ -176,7 +176,7 @@ rows.push(["Gliscor-Mega","Hyper Cutter","","Adamant","bulkyPhysical","Earthquak
 rows.push(["Mamoswine-Mega","Thick Fat","","Adamant","bulkyPhysical","Earthquake|Icicle Crash|Ice Shard|Knock Off,Stealth Rock"]);
 rows.push(["Porygon-Z-Mega","Adaptability","","Timid","special","Tri Attack|Shadow Ball|Thunderbolt|Nasty Plot"]);
 rows.push(["Probopass-Mega","Sturdy","","Quiet","bulkySpecial","Power Gem|Flash Cannon|Body Press|Stealth Rock,Volt Switch"]);
-rows.push(["Dusknoir-Mega","Pressure","","Brave","bulkyPhysical","Poltergeist,Shadow Punch|Shadow Sneak|Recover|Will-O-Wisp"]);
+rows.push(["Dusknoir-Mega","Pressure","","Brave","bulkyPhysical","Poltergeist|Shadow Sneak|Earthquake|Recover"]);
 rows.push(["Rotom-Mega","Levitate","","Timid","special","Thunderbolt|Shadow Ball|Volt Switch|Will-O-Wisp"]);
 rows.push(["Rotom-Heat-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Overheat|Volt Switch|Will-O-Wisp,Pain Split"]);
 rows.push(["Rotom-Wash-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Hydro Pump|Volt Switch|Will-O-Wisp,Pain Split"]);

@@ -1,0 +1,72 @@
+name: Experimental Builds batch 1 - Kanto matched comparisons
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/experimental-batch-1.yml'
+      - 'src/experimental-batch-1.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        focus: [nidokingmega, venomothmega, golemmega, cloystermega, hitmonleemega]
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Run matched current and experimental configurations
+        run: |
+          EXPERIMENT_VARIANT=control node --test src/experimental-batch-1.test.js
+          EXPERIMENT_VARIANT=experimental node --test src/experimental-batch-1.test.js
+          if [ "$EXPERIMENT_FOCUS" = golemmega ]; then EXPERIMENT_VARIANT=no-head-smash node --test src/experimental-batch-1.test.js; fi
+          if [ "$EXPERIMENT_FOCUS" = cloystermega ]; then EXPERIMENT_VARIANT=steel-stab node --test src/experimental-batch-1.test.js; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experimental-batch-1-${{ matrix.focus }}-${{ matrix.format }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: experimental-batch-1-*
+          merge-multiple: true
+          path: reports/experimental-batch-1
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"nidokingmega","format":"singles","variant":"control"},{"focus":"nidokingmega","format":"singles","variant":"experimental"},{"focus":"nidokingmega","format":"doubles","variant":"control"},{"focus":"nidokingmega","format":"doubles","variant":"experimental"},{"focus":"venomothmega","format":"singles","variant":"control"},{"focus":"venomothmega","format":"singles","variant":"experimental"},{"focus":"venomothmega","format":"doubles","variant":"control"},{"focus":"venomothmega","format":"doubles","variant":"experimental"},{"focus":"golemmega","format":"singles","variant":"control"},{"focus":"golemmega","format":"singles","variant":"experimental"},{"focus":"golemmega","format":"singles","variant":"no-head-smash"},{"focus":"golemmega","format":"doubles","variant":"control"},{"focus":"golemmega","format":"doubles","variant":"experimental"},{"focus":"golemmega","format":"doubles","variant":"no-head-smash"},{"focus":"cloystermega","format":"singles","variant":"control"},{"focus":"cloystermega","format":"singles","variant":"experimental"},{"focus":"cloystermega","format":"singles","variant":"steel-stab"},{"focus":"cloystermega","format":"doubles","variant":"control"},{"focus":"cloystermega","format":"doubles","variant":"experimental"},{"focus":"cloystermega","format":"doubles","variant":"steel-stab"},{"focus":"hitmonleemega","format":"singles","variant":"control"},{"focus":"hitmonleemega","format":"singles","variant":"experimental"},{"focus":"hitmonleemega","format":"doubles","variant":"control"},{"focus":"hitmonleemega","format":"doubles","variant":"experimental"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/experimental-batch-1/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...result}=JSON.parse(readFileSync(file,'utf8'));summary.push(result);
+          }
+          writeFileSync('reports/experimental-batch-1/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/experimental-batch-1
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Experimental Builds batch 1 comparison reports'
+            git push origin main
+          fi

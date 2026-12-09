@@ -1766,8 +1766,8 @@ export const johtoBatchPresets={
  "gliscormega": {"ability":"Hyper Cutter","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Earthquake","Knock Off","Swords Dance","Roost"],"doubles":["High Horsepower","Knock Off",["Tailwind","Swords Dance"],"Protect"]},
  "mamoswinemega": {"ability":"Thick Fat","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Earthquake","Icicle Crash","Ice Shard",["Knock Off","Stealth Rock"]],"doubles":["High Horsepower","Icicle Crash","Ice Shard","Protect"]},
  "porygonzmega": {"ability":"Adaptability","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Tri Attack","Shadow Ball","Thunderbolt","Nasty Plot"],"doubles":["Tri Attack","Shadow Ball",["Ice Beam","Thunderbolt"],"Protect"]},
- "probopassmega": {"ability":"Sturdy","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Power Gem","Flash Cannon","Body Press",["Stealth Rock","Volt Switch"]],"doubles":["Power Gem","Flash Cannon","Body Press","Protect"]},
- "dusknoirmega": {"ability":"Pressure","nature":"Brave","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":[["Poltergeist","Shadow Punch"],"Shadow Sneak","Recover","Will-O-Wisp"],"doubles":[["Poltergeist","Shadow Punch"],"Recover","Trick Room","Protect"]},
+ "probopassmega": {"ability":"Sturdy","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"doublesNature":"Relaxed","doublesEvs":{"hp":252,"def":252,"spd":4},"singles":["Power Gem","Flash Cannon","Body Press","Stealth Rock"],"doubles":["Body Press","Iron Defense","Power Gem","Protect"]},
+ "dusknoirmega": {"ability":"Pressure","nature":"Brave","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"doublesSpeedIV":0,"singles":["Poltergeist","Shadow Sneak","Earthquake","Recover"],"doubles":["Poltergeist","Recover","Trick Room","Protect"]},
  "rotommega": {"ability":"Levitate","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Thunderbolt","Shadow Ball","Volt Switch","Will-O-Wisp"],"doubles":["Thunderbolt","Shadow Ball","Will-O-Wisp","Protect"]},
  "rotomheatmega": {"ability":"Levitate","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Thunderbolt","Overheat","Volt Switch",["Will-O-Wisp","Pain Split"]],"doubles":["Thunderbolt","Overheat",["Will-O-Wisp","Electroweb"],"Protect"]},
  "rotomwashmega": {"ability":"Levitate","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Thunderbolt","Hydro Pump","Volt Switch",["Will-O-Wisp","Pain Split"]],"doubles":["Thunderbolt","Hydro Pump",["Will-O-Wisp","Electroweb"],"Protect"]},
@@ -1822,7 +1822,7 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   if(moves.some(n=>!n||!valid(dex.moves.get(n))))throw Error('Invalid '+p.id+' '+format+' preset: '+JSON.stringify(b[format]));
   s.moves=[...moves];s.ability=b.ability;s.nature=b[format+'Nature']||b.nature;s.evs={...(b[format+'Evs']||b.evs)};
   if(p.id==='unownmega')delete s.ivs;
-  else s.ivs={hp:31,atk:moves.some(n=>dex.moves.get(n).category==='Physical')?31:0,def:31,spa:31,spd:31,spe:['Relaxed','Quiet'].includes(s.nature)?0:31};
+  else s.ivs={hp:31,atk:moves.some(n=>dex.moves.get(n).category==='Physical')?31:0,def:31,spa:31,spd:31,spe:b[format+'SpeedIV']??(['Relaxed','Quiet'].includes(s.nature)?0:31)};
   return {...p,set:s,role:b.role,review:['Johto curated preset']};
  }
  if(p.id==='jumpluffmega'){

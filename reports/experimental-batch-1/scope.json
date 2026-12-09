@@ -1,0 +1,134 @@
+{
+  "source": "Experimental Builds.docx (completed register, 76 candidate groups / 85 forms)",
+  "groups": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "entries": [
+    {
+      "focus": "nidokingmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "nidokingmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "nidokingmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "nidokingmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "venomothmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "venomothmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "venomothmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "venomothmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "golemmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "golemmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "golemmega",
+      "format": "singles",
+      "variant": "no-head-smash"
+    },
+    {
+      "focus": "golemmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "golemmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "golemmega",
+      "format": "doubles",
+      "variant": "no-head-smash"
+    },
+    {
+      "focus": "cloystermega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "cloystermega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "cloystermega",
+      "format": "singles",
+      "variant": "steel-stab"
+    },
+    {
+      "focus": "cloystermega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "cloystermega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "cloystermega",
+      "format": "doubles",
+      "variant": "steel-stab"
+    },
+    {
+      "focus": "hitmonleemega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "hitmonleemega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "hitmonleemega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "hitmonleemega",
+      "format": "doubles",
+      "variant": "experimental"
+    }
+  ],
+  "requestedBattles": 2400,
+  "method": "Fresh current controls and variants with identical teammates, opponents, seeds. Replace self-mirror panel entries with Mega Charizard Y so experimental mechanics do not affect opponent Mega. Golem ability-only and ability plus Head Smash removal. Cloyster typing-only and legal Steel STAB preset. No production experimental changes."
+}

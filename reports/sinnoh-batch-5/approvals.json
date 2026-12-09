@@ -11,11 +11,47 @@
     "rotomwashmega",
     "rotomfrostmega",
     "rotomfanmega",
-    "rotommowmega"
-  ],
-  "pending": [
+    "rotommowmega",
     "probopassmega",
     "dusknoirmega"
   ],
-  "retainsOriginalCanon": true
+  "pending": [],
+  "retainsOriginalCanon": true,
+  "retestRun": "48350457215",
+  "probopass": {
+    "ability": "Levitate",
+    "singles": 57,
+    "doubles": 43,
+    "trickRoomDoubles": 49,
+    "doublesNature": "Relaxed",
+    "doublesEvs": {
+      "hp": 252,
+      "def": 252,
+      "spd": 4
+    },
+    "doublesMoves": [
+      "Body Press",
+      "Iron Defense",
+      "Power Gem",
+      "Protect"
+    ]
+  },
+  "dusknoir": {
+    "ability": "Cursed Body",
+    "singles": 56,
+    "trickRoomDoubles": 46,
+    "singlesMoves": [
+      "Poltergeist",
+      "Shadow Sneak",
+      "Earthquake",
+      "Recover"
+    ],
+    "doublesMoves": [
+      "Poltergeist",
+      "Recover",
+      "Trick Room",
+      "Protect"
+    ],
+    "doublesSpeedIV": 0
+  }
 }
