@@ -109,7 +109,7 @@ const entries=[
   "Nidoking",
   "Nidokinite",
   "Poison/Ground",
-  "Sheer Force",
+  "Mold Breaker",
   [
    81,
    112,
@@ -318,7 +318,7 @@ const entries=[
   "Golem",
   "Golemite",
   "Rock/Ground",
-  "Rock Head",
+  "Solid Rock",
   [
    80,
    145,
@@ -327,10 +327,7 @@ const entries=[
    90,
    55
   ],
-  28,
-  [
-   "Head Smash"
-  ]
+  28
  ],
  [
   "Jolteon",
@@ -392,7 +389,7 @@ const entries=[
  [
   "Cloyster",
   "Cloysterite",
-  "Water/Ice",
+  "Ice/Steel",
   "Skill Link",
   [50,130,215,105,70,55],
   null

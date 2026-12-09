@@ -1,0 +1,154 @@
+{
+  "source": "Experimental Builds.docx completed register",
+  "groups": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "entries": [
+    {
+      "focus": "moltresmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "moltresmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "moltresmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "moltresmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "noctowlmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "noctowlmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "noctowlmega",
+      "format": "singles",
+      "variant": "psychic-stab"
+    },
+    {
+      "focus": "noctowlmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "noctowlmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "noctowlmega",
+      "format": "doubles",
+      "variant": "psychic-stab"
+    },
+    {
+      "focus": "crobatmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "crobatmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "crobatmega",
+      "format": "singles",
+      "variant": "poison-setup"
+    },
+    {
+      "focus": "crobatmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "crobatmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "crobatmega",
+      "format": "doubles",
+      "variant": "poison-setup"
+    },
+    {
+      "focus": "azumarillmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "azumarillmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "azumarillmega",
+      "format": "singles",
+      "variant": "water-focus"
+    },
+    {
+      "focus": "azumarillmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "azumarillmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "azumarillmega",
+      "format": "doubles",
+      "variant": "water-focus"
+    },
+    {
+      "focus": "politoedmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "politoedmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "politoedmega",
+      "format": "singles",
+      "variant": "normal-stab"
+    },
+    {
+      "focus": "politoedmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "politoedmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "politoedmega",
+      "format": "doubles",
+      "variant": "normal-stab"
+    }
+  ],
+  "requestedBattles": 2800,
+  "method": "Fresh current controls, matched teams and seeds. Additional legal Psychic STAB, Normal STAB, poison setup and Water-focused sets; no experimental production changes."
+}

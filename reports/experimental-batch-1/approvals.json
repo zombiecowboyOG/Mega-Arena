@@ -1,0 +1,47 @@
+{
+  "sourceCommit": "0369c6c2daa59dad07486974fb709c12c722fefc",
+  "workflowRun": "48354465982",
+  "approved": [
+    {
+      "focus": "nidokingmega",
+      "decision": "experimental",
+      "ability": "Mold Breaker",
+      "singles": 64,
+      "doubles": 38
+    },
+    {
+      "focus": "venomothmega",
+      "decision": "retain",
+      "ability": "Tinted Lens",
+      "singles": 64,
+      "doubles": 38
+    },
+    {
+      "focus": "golemmega",
+      "decision": "no-head-smash",
+      "ability": "Solid Rock",
+      "addedMoves": [],
+      "singles": 56,
+      "doubles": 58
+    },
+    {
+      "focus": "cloystermega",
+      "decision": "experimental",
+      "types": [
+        "Ice",
+        "Steel"
+      ],
+      "ability": "Skill Link",
+      "singles": 65,
+      "doubles": 41
+    },
+    {
+      "focus": "hitmonleemega",
+      "decision": "retain",
+      "ability": "Reckless",
+      "singles": 68,
+      "doubles": 56
+    }
+  ],
+  "pending": []
+}

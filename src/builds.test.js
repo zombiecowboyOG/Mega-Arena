@@ -19,7 +19,7 @@ test('catalog contains every released Mega and supports separate base and Mega s
  }
  assert.equal(byId.get('jolteonmega').set.item,'Jolteonite');
  assert.notEqual(byId.get('jolteon').set.item,'Jolteonite');
- assert.equal(byId.get('golemmega').set.moves.includes('Head Smash'),true);
+ assert.equal(byId.get('golemmega').set.moves.includes('Head Smash'),false);assert.ok(byId.get('golemmega').set.moves.includes('Stone Edge'));
  assert.equal(byId.get('machampmega').set.moves.includes('Power-Up Punch'),false);
  assert.equal(byId.has('gengarmega'),true);
 });
@@ -213,7 +213,7 @@ test('Mega Nidoking preserves both STAB types and avoids friendly damage in Doub
  assert.deepEqual(singles.set.moves,['Earth Power','Sludge Wave','Ice Beam','Flamethrower']);
  assert.deepEqual(doubles.set.moves,['Earth Power','Sludge Bomb','Ice Beam','Protect']);
  for(const move of doubles.set.moves)assert.ok(poolFor(Dex,Dex.species.get('Nidoking')).has(idFor(move)),move);
- assert.equal(dex.species.get('Nidoking-Mega').abilities[0],'Sheer Force');
+ assert.equal(dex.species.get('Nidoking-Mega').abilities[0],'Mold Breaker');
 });
 
 test('Mega Wigglytuff retains recovery and both STAB attacks in Doubles',()=>{
