@@ -1,0 +1,254 @@
+{
+  "source": "Experimental Builds.docx completed register",
+  "groups": [
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "entries": [
+    {
+      "focus": "magnezonemega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "magnezonemega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "magnezonemega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "magnezonemega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "electiviremega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "electiviremega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "electiviremega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "electiviremega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "togekissmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "togekissmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "togekissmega",
+      "format": "singles",
+      "variant": "coverage-control"
+    },
+    {
+      "focus": "togekissmega",
+      "format": "singles",
+      "variant": "coverage-experimental"
+    },
+    {
+      "focus": "togekissmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "togekissmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "togekissmega",
+      "format": "doubles",
+      "variant": "coverage-control"
+    },
+    {
+      "focus": "togekissmega",
+      "format": "doubles",
+      "variant": "coverage-experimental"
+    },
+    {
+      "focus": "glaceonmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "glaceonmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "glaceonmega",
+      "format": "singles",
+      "variant": "coverage-control"
+    },
+    {
+      "focus": "glaceonmega",
+      "format": "singles",
+      "variant": "coverage-experimental"
+    },
+    {
+      "focus": "glaceonmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "glaceonmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "glaceonmega",
+      "format": "doubles",
+      "variant": "coverage-control"
+    },
+    {
+      "focus": "glaceonmega",
+      "format": "doubles",
+      "variant": "coverage-experimental"
+    },
+    {
+      "focus": "rotommega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotommega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "rotommega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotommega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "rotomheatmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotomheatmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "rotomheatmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotomheatmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "rotomwashmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotomwashmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "rotomwashmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotomwashmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "rotomfrostmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotomfrostmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "rotomfrostmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotomfrostmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "rotomfanmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotomfanmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "rotomfanmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotomfanmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "rotommowmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotommowmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "rotommowmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "rotommowmega",
+      "format": "doubles",
+      "variant": "experimental"
+    }
+  ],
+  "requestedBattles": 4800,
+  "method": "Matched standard comparisons for Magnezone, Electivire, Togekiss, Glaceon and all six Rotom forms separately. Additional matched Hyper Voice sets for Togekiss and Glaceon in both formats. No experimental production changes."
+}

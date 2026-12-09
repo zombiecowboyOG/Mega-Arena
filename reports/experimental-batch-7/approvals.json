@@ -33,17 +33,19 @@
       "ability": "Toxic Debris",
       "singles": 67,
       "doubles": 49
-    }
-  ],
-  "pending": [
+    },
     {
       "focus": "hippowdonmega",
-      "decision": "retest",
+      "decision": "revised",
       "types": [
         "Ground"
       ],
       "ability": "Sand Spit",
-      "canonicalAbility": "Sand Stream"
+      "singles": 59.59595959595959,
+      "doubles": 56,
+      "retestWorkflowRun": "48372812069",
+      "retestSourceCommit": "8f395f669b50f3d2828ab7a8d4580140cd4d1ae5"
     }
-  ]
+  ],
+  "pending": []
 }

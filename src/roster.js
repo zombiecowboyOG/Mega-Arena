@@ -546,7 +546,7 @@ const entries=[
  ["Bronzong","Bronzongite","Steel/Psychic","Well-Baked Body",[67,109,156,89,156,23],219,[]],
  ["Chatot","Chatotite","Normal/Flying","Echo",[76,65,65,142,62,101],220,[]],
  ["Spiritomb","Spiritombite","Ghost/Dark","Cursed Body",[50,112,128,132,128,35],221,["Recover"]],
- ["Hippowdon","Hippowdonite","Ground","Sand Stream",[108,142,158,68,102,47],226,[]],
+ ["Hippowdon","Hippowdonite","Ground","Sand Spit",[108,142,158,68,102,47],226,[]],
  ["Drapion","Drapionite","Poison/Dark","Precision Strike",[70,145,120,50,95,120],227,["Focus Energy"]],
  ["Toxicroak","Toxicroakite","Poison/Fighting","Toxic Debris",[83,136,95,96,85,95],228,[]],
  ["Carnivine","Carnivinite","Grass","Analytic",[74,135,105,100,100,40],229,["Strength Sap"]],
