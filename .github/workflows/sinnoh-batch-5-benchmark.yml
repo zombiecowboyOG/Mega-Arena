@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/sinnoh-batch-5-benchmark.yml'
       - 'src/sinnoh-batch-5-release.test.js'
+      - 'src/protocol.js'
 permissions:
   contents: read
 jobs:
