@@ -63,3 +63,32 @@ test('Multi victories satisfy the general daily goal but do not masquerade as or
  const next=recordDailyWin(d,{format:'multi',mode:'multi',outcome:'win',metrics:{mega:true,doubleKO:true}},new Date('2026-12-08T10:00:00Z'));
  assert.deepEqual(next.counts,[1,1,0]);assert.equal(next.credits,2);
 });
+
+test('four-trainer controller recovers a rejected AI action without aborting the human battle',{timeout:15000},async()=>{
+ const ids={p1:['jolteonmega','blastoise','nidoking'],p2:['blastoisemega','arcanine','clefable'],p3:['arcaninemega','skarmory','umbreon'],p4:['ampharosmega','miltank','pelipper']};
+ const teams=Object.fromEntries(Object.entries(ids).map(([k,values])=>[k,values.map(id=>builds.find(p=>p.id===id).set)]));
+ const names={p1:'Player',p2:'Opponent One',p3:'Partner',p4:'Opponent Two'};
+ for(const royal of [false,true]){
+  let controller,submittedInvalid=false,acted=false;
+  try{
+   await new Promise((resolve,reject)=>{
+    controller=createMultiBattle(dex,{teams,names,royal,difficulty:'normal',
+     chooseAI:(dex,battle,side,request,difficulty,rng,observer)=>{
+      if(side==='p2'&&!submittedInvalid&&request.active?.[0]){submittedInvalid=true;return 'move 99';}
+      return chooseMultiAI(dex,battle,side,request,difficulty,rng,observer);
+     },
+     onError:e=>reject(e),
+     onEnd:outcome=>reject(Error('Unexpected early outcome '+outcome)),
+     onRequest:(request,battle)=>{
+      if(acted){assert.ok(submittedInvalid);resolve();return;}
+      const choices=multiChoices(battle,'p1',request);
+      const pick=request.teamPreview?choices[0]:choices.find(c=>c.move&&c.target&&!c.target.ally)||choices.find(c=>c.move)||choices[0];
+      if(!pick){reject(Error('No legal action'));return;}
+      if(!request.teamPreview)acted=true;
+      controller.choose(pick.command);
+     }});
+    controller.start();
+   });
+  }finally{controller?.close();}
+ }
+});
