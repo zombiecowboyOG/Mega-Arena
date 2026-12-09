@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/sinnoh-batch-3-benchmark.yml'
       - 'src/sinnoh-batch-3-release.test.js'
+      - 'src/named-infinite-trainers.js'
 permissions:
   contents: read
 jobs:

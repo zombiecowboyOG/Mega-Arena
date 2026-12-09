@@ -943,7 +943,7 @@ export const namedInfiniteRows=Object.freeze([
  ["ambipommega","Tyme","Mathematics Teacher","paldea","tyme.png","kyledove"],
  ["drifblimmega","Concordia","Pokémon Caretaker","unova","concordia.png","kyledove"],
  ["chatotmega","Oichi","Ransei Warlord","ransei","oichi-conquest.png","ZacWeavile"],
- ["spiritombmega","Emma","Lumiose Detective","kalos","emma.png","ZacWeavile"],
+ ["spiritombmega","Nobunaga","Ransei Warlord","ransei","nobunaga-conquest.png","ZacWeavile"],
  ["carnivinemega","Rye","Pokémon Trainer","hisui","rye.png","kyledove"],
  ["lumineonmega","Christoph","Pokémon Trainer","kalos","christoph.png","kyledove"]
 ]);
