@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "fd68cd843dea03ec08bfea01fce186177b340a39",
+  "workflowRun": "48378553673",
+  "approved": [
+    {
+      "focus": "dialgamega",
+      "singles": 73,
+      "doubles": 74
+    },
+    {
+      "focus": "dialgaoriginmega",
+      "singles": 72,
+      "doubles": 72
+    },
+    {
+      "focus": "palkiamega",
+      "singles": 61,
+      "doubles": 64
+    },
+    {
+      "focus": "palkiaoriginmega",
+      "singles": 65,
+      "doubles": 74
+    },
+    {
+      "focus": "giratinamega",
+      "singles": 61,
+      "doubles": 54
+    },
+    {
+      "focus": "giratinaoriginmega",
+      "singles": 63,
+      "doubles": 59
+    }
+  ]
+}

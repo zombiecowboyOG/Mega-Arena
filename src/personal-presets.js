@@ -1,5 +1,5 @@
 // Browser-local player defaults. Never mutate or replace the AI catalog.
-import {id,occupiesMegaSlot,rayquazaMegaSet} from './roster.js';
+import {id,occupiesMegaSlot,rayquazaMegaSet,arceusMegaSet} from './roster.js';
 import {cloneSet} from './team-builder.js';
 import {requireValidTeam} from './validation.js';
 export const PERSONAL_PRESETS_KEY='mega.personal-presets.v1';
@@ -12,7 +12,7 @@ export function loadPersonalPresets(raw){
 export function personalPresetForSet(dex,catalog,set){
  const candidates=catalog.filter(p=>id(p.set.species)===id(set.species));
  if(occupiesMegaSlot(dex,set)){
-  return candidates.find(p=>p.mega&&(rayquazaMegaSet(p.set)?rayquazaMegaSet(set):p.set.item&&id(p.set.item)===id(set.item)))||null;
+  return candidates.find(p=>p.mega&&(rayquazaMegaSet(p.set)?rayquazaMegaSet(set):p.id==='arceusmega'?arceusMegaSet(set):p.set.item&&id(p.set.item)===id(set.item)))||null;
  }
  return candidates.find(p=>!p.mega)||null;
 }

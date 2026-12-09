@@ -198,6 +198,7 @@ rows.push(["Palkia-Mega","Pressure","","Timid","special","Spacial Rend|Hydro Pum
 rows.push(["Palkia-Origin-Mega","Pressure","","Timid","special","Spacial Rend|Hydro Pump|Thunderbolt|Earth Power"]);
 rows.push(["Giratina-Mega","Pressure","","Impish","physicalwall","Poltergeist|Dragon Tail|Will-O-Wisp|Pain Split,Defog"]);
 rows.push(["Giratina-Origin-Mega","Levitate","","Modest","bulkySpecial","Shadow Ball|Draco Meteor|Aura Sphere|Will-O-Wisp"]);
+rows.push(["Arceus-Mega","Multitype","","Timid","special","Judgment|Earth Power|Calm Mind|Recover"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

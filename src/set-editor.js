@@ -1,4 +1,4 @@
-import {id} from './roster.js';
+import {id,arceusMegaSet,arceusAttunement} from './roster.js';
 import {statKeys,statNames,cloneSet,sampleForSet,megaFormForSet,legalItems,legalMoves,calculatedStats} from './team-builder.js';
 const el=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x};
 const btn=(label,action)=>{const x=el('button',label);x.type='button';x.onclick=action;return x};
@@ -58,7 +58,8 @@ export function openSetEditor({Dex,dex,catalog,set,index,onApply,fixedSample=nul
   if(onClearDefault){const clear=btn('Restore original default',()=>{try{if(!confirm('Remove this Pokémon’s saved '+defaultLabel+' default for future drafts and teams?'))return;const removed=onClearDefault(draft);error.textContent=removed?'Original sample restored as the default for future teams. Current set is unchanged.':'No personal default saved for this form.';}catch(e){error.textContent=e.message;}});section.append(clear);}
   section.append(fields);
   const items=legalItems(Dex,dex,catalog,draft).filter(allowItem).map(x=>({value:x.value??x.name,label:x.name}));
-  section.append(searchable('Held item',items,draft.item||'',v=>{draft.item=v;refreshStats()}));
+  section.append(searchable('Held item',items,draft.item||'',v=>{draft.item=v;refreshStats();refreshMoveInfo()}));
+  if(base.id==='arceus')section.append(el('p','Select an Arceusite attunement to choose its type and Judgment type. All attunements share one Mega unlock.'));
   const megaInfo=el('p');megaInfo.className='set-editor-mega';section.append(megaInfo);
   body.append(section);
   const moves=el('div');moves.className='set-editor-section';moves.append(el('h3','Moves'));
@@ -69,7 +70,7 @@ export function openSetEditor({Dex,dex,catalog,set,index,onApply,fixedSample=nul
   const moveInfos=[];
   for(let i=0;i<4;i++){const cell=el('div'),info=el('small');moveInfos.push(info);cell.append(searchable('Move '+(i+1),moveOptions,slots[i],v=>{slots[i]=v;draft.moves=slots.filter(Boolean);refreshMoveInfo();refreshStats()}),info);moveGrid.append(cell)}
   moves.append(moveGrid);body.append(moves);
-  function refreshMoveInfo(){for(let i=0;i<4;i++){const m=dex.moves.get(slots[i]);moveInfos[i].textContent=m.exists?[m.type,m.category,m.basePower?m.basePower+' BP':'',m.accuracy===true?'Always hits':m.accuracy?m.accuracy+'% accuracy':'',m.pp?m.pp+' PP':'',m.shortDesc||m.desc||''].filter(Boolean).join(' · '):''}}
+  function refreshMoveInfo(){for(let i=0;i<4;i++){const m=dex.moves.get(slots[i]);moveInfos[i].textContent=m.exists?[m.id==='judgment'&&arceusMegaSet(draft)?arceusAttunement(draft.item):m.type,m.category,m.basePower?m.basePower+' BP':'',m.accuracy===true?'Always hits':m.accuracy?m.accuracy+'% accuracy':'',m.pp?m.pp+' PP':'',m.shortDesc||m.desc||''].filter(Boolean).join(' · '):''}}
   const statsSection=el('div');statsSection.className='set-editor-section';statsSection.append(el('h3','EVs, IVs & stats'));
   const budget=el('p');budget.className='ev-budget';budget.setAttribute('aria-live','polite');statsSection.append(budget);
   const stats=el('div');stats.className='set-stat-grid';

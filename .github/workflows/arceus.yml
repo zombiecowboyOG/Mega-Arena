@@ -1,0 +1,76 @@
+name: Mega Arceus - attunement integration and matched playtests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/arceus.yml'
+      - 'src/arceus-benchmark.test.js'
+      - 'src/arceus-release.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        focus: [arceusmega]
+        type: [normal, fire, water, electric, grass, ice, fighting, poison, ground, flying, psychic, bug, rock, ghost, dragon, dark, steel, fairy]
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+      EXPERIMENT_VARIANT: ${{ matrix.type }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Run matched current and experimental configurations
+        run: |
+          node --test src/arceus-release.test.js
+          node --test src/arceus-benchmark.test.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arceus-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.type }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: arceus-*
+          merge-multiple: true
+          path: reports/arceus
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"arceusmega","format":"singles","variant":"normal"},{"focus":"arceusmega","format":"doubles","variant":"normal"},{"focus":"arceusmega","format":"singles","variant":"fire"},{"focus":"arceusmega","format":"doubles","variant":"fire"},{"focus":"arceusmega","format":"singles","variant":"water"},{"focus":"arceusmega","format":"doubles","variant":"water"},{"focus":"arceusmega","format":"singles","variant":"electric"},{"focus":"arceusmega","format":"doubles","variant":"electric"},{"focus":"arceusmega","format":"singles","variant":"grass"},{"focus":"arceusmega","format":"doubles","variant":"grass"},{"focus":"arceusmega","format":"singles","variant":"ice"},{"focus":"arceusmega","format":"doubles","variant":"ice"},{"focus":"arceusmega","format":"singles","variant":"fighting"},{"focus":"arceusmega","format":"doubles","variant":"fighting"},{"focus":"arceusmega","format":"singles","variant":"poison"},{"focus":"arceusmega","format":"doubles","variant":"poison"},{"focus":"arceusmega","format":"singles","variant":"ground"},{"focus":"arceusmega","format":"doubles","variant":"ground"},{"focus":"arceusmega","format":"singles","variant":"flying"},{"focus":"arceusmega","format":"doubles","variant":"flying"},{"focus":"arceusmega","format":"singles","variant":"psychic"},{"focus":"arceusmega","format":"doubles","variant":"psychic"},{"focus":"arceusmega","format":"singles","variant":"bug"},{"focus":"arceusmega","format":"doubles","variant":"bug"},{"focus":"arceusmega","format":"singles","variant":"rock"},{"focus":"arceusmega","format":"doubles","variant":"rock"},{"focus":"arceusmega","format":"singles","variant":"ghost"},{"focus":"arceusmega","format":"doubles","variant":"ghost"},{"focus":"arceusmega","format":"singles","variant":"dragon"},{"focus":"arceusmega","format":"doubles","variant":"dragon"},{"focus":"arceusmega","format":"singles","variant":"dark"},{"focus":"arceusmega","format":"doubles","variant":"dark"},{"focus":"arceusmega","format":"singles","variant":"steel"},{"focus":"arceusmega","format":"doubles","variant":"steel"},{"focus":"arceusmega","format":"singles","variant":"fairy"},{"focus":"arceusmega","format":"doubles","variant":"fairy"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/arceus/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...result}=JSON.parse(readFileSync(file,'utf8'));summary.push(result);
+          }
+          writeFileSync('reports/arceus/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/arceus
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Mega Arceus attunement reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi

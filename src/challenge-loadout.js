@@ -1,6 +1,6 @@
 // Editable preview for a completed Nuzlocke draft. The selected species and
 // Mega identity are immutable during set editing and validated again at lock.
-import {id,occupiesMegaSlot,isMegaEquivalentItem,rayquazaMegaSet} from './roster.js';
+import {id,occupiesMegaSlot,isMegaEquivalentItem,rayquazaMegaSet,arceusMegaSet,arceusAttunement} from './roster.js';
 import {draftMegas,finishDraft} from './team-modes.js';
 import {cloneSet} from './team-builder.js';
 import {requireValidTeam} from './validation.js';
@@ -22,6 +22,9 @@ export function validateDraftLoadout(Dex,dex,catalog,run,loadout){
    const expected=selected.preset.set;
    if(rayquazaMegaSet(expected)){
     if(!rayquazaMegaSet(set)||isMegaEquivalentItem(dex.items.get(set.item||'')))throw Error('The selected Mega Rayquaza must retain Dragon Ascent and cannot use another Mega item.');
+   }else if(selected.preset.id==='arceusmega'){
+    if(!arceusMegaSet(set))throw Error('Mega Arceus must retain an Arceusite attunement.');
+    if(run.league?.kind==='monotype'&&arceusAttunement(set.item)!==run.league.value)throw Error('Arceus attunement must match the league type.');
    }else if(id(set.item||'')!==id(expected.item||'')||!occupiesMegaSlot(dex,set))throw Error('The selected Mega must retain its assigned Mega Stone or Primal Orb.');
   }else if(occupiesMegaSlot(dex,set))throw Error('Only your selected Mega can occupy the Mega slot.');
  }
@@ -50,6 +53,7 @@ export function draftSlotSample(catalog,run,index){
 }
 export function draftItemAllowed(dex,sample,item){
  const value=item.value??item.name;
+ if(sample.id==='arceusmega')return !!arceusAttunement(value);
  if(sample.mega&& !rayquazaMegaSet(sample.set))return id(value||'')===id(sample.set.item||'');
  return !isMegaEquivalentItem(dex.items.get(value||''));
 }

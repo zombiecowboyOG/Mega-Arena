@@ -1,6 +1,6 @@
 // Showdown-compatible visual set editor helpers. Never mutate catalog sample sets.
 import {Teams} from '@pkmn/sim';
-import {id,isOtherGimmickItem,isOtherGimmickMove,isMegaEquivalentItem,checkReleaseSet,rayquazaMegaSet} from './roster.js';
+import {id,isOtherGimmickItem,isOtherGimmickMove,isMegaEquivalentItem,checkReleaseSet,rayquazaMegaSet,arceusMegaSet,arceusTypes,arceusStoneFor,arceusAttunement} from './roster.js';
 import {poolFor,moveId} from './builds.js';
 import {requireValidTeam} from './validation.js';
 export const statKeys=['hp','atk','def','spa','spd','spe'];
@@ -8,18 +8,20 @@ export const statNames={hp:'HP',atk:'Attack',def:'Defense',spa:'Sp. Atk',spd:'Sp
 export const cloneSet=s=>({...s,moves:[...(s.moves||[])],evs:{...s.evs},ivs:{...s.ivs}});
 export function sampleForSet(catalog,set){
  const same=catalog.filter(p=>id(p.set.species)===id(set.species));
- return same.find(p=>p.mega&&p.set.item&&id(p.set.item)===id(set.item))||
+ return same.find(p=>p.mega&&p.id==='arceusmega'&&arceusMegaSet(set))||same.find(p=>p.mega&&p.set.item&&id(p.set.item)===id(set.item))||
   same.find(p=>p.mega&&id(set.species)==='rayquaza'&&rayquazaMegaSet(set))||
   same.find(p=>!p.mega)||same[0]||null;
 }
 export function megaFormForSet(dex,catalog,set){
  const p=sampleForSet(catalog,set);
+ if(p?.id==='arceusmega'&&arceusMegaSet(set))return {...dex.species.get(p.label),types:[arceusAttunement(set.item)]};
  return p?.mega&&(p.set.item&&id(p.set.item)===id(set.item)||id(set.species)==='rayquaza'&&rayquazaMegaSet(set))?dex.species.get(p.label):null;
 }
 export function legalItems(Dex,dex,catalog,set){
  const base=dex.species.get(set.species);
  const byId=new Map([...Dex.items.all().map(x=>dex.items.get(x.name)),...catalog.filter(p=>p.mega&&id(p.set.species)===base.id&&p.set.item).map(p=>dex.items.get(p.set.item))].map(x=>[x.id,x]));
  const allowedMega=new Set(catalog.filter(p=>p.mega&&id(p.set.species)===base.id).map(p=>id(p.set.item)));
+ if(base.id==='arceus'&&catalog.some(p=>p.id==='arceusmega'))for(const type of arceusTypes){const item=dex.items.get(arceusStoneFor(type));byId.set(item.id,item);allowedMega.add(item.id);}
  const choices=[];
  for(const item of byId.values()){
   if(!item.exists||!item.id||isOtherGimmickItem(item))continue;

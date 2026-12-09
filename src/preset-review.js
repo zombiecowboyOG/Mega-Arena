@@ -1691,7 +1691,8 @@ export const johtoBatchPresets={
  "palkiamega": {"ability":"Pressure","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Spacial Rend","Hydro Pump","Thunderbolt","Earth Power"],"doubles":["Spacial Rend","Hydro Pump","Earth Power","Protect"]},
  "palkiaoriginmega": {"ability":"Pressure","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Spacial Rend","Hydro Pump","Thunderbolt","Earth Power"],"doubles":["Spacial Rend","Hydro Pump","Earth Power","Protect"]},
  "giratinamega": {"ability":"Pressure","nature":"Impish","role":"physicalwall","evs":{"hp":252,"def":252,"spd":4},"singles":["Poltergeist","Dragon Tail","Will-O-Wisp",["Pain Split","Defog"]],"doubles":[["Poltergeist","Shadow Claw"],"Dragon Claw","Will-O-Wisp","Protect"]},
- "giratinaoriginmega": {"ability":"Levitate","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Shadow Ball","Draco Meteor","Aura Sphere","Will-O-Wisp"],"doubles":["Shadow Ball","Dragon Pulse","Aura Sphere","Protect"]}
+ "giratinaoriginmega": {"ability":"Levitate","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Shadow Ball","Draco Meteor","Aura Sphere","Will-O-Wisp"],"doubles":["Shadow Ball","Dragon Pulse","Aura Sphere","Protect"]},
+ "arceusmega": {"ability":"Multitype","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Judgment","Earth Power","Calm Mind","Recover"],"doubles":["Judgment","Earth Power","Recover","Protect"]}
 };
 export function refinePreset(dex,p,form,pool,format='singles'){
  const s={...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},bs=form.baseStats;
