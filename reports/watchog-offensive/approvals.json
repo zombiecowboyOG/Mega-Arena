@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "8c285c7825d0aed8a5dbb6ead8cae14e83ba32f0",
+  "workflowRun": "48391585314",
+  "approved": {
+    "focus": "watchogmega",
+    "variant": "offensive",
+    "damageReduction": 0.5,
+    "offensiveMultiplier": 1.3,
+    "refreshOnOpponentEntry": true,
+    "stats": [
+      60,
+      95,
+      90,
+      95,
+      90,
+      90
+    ]
+  },
+  "singles": 48.484848484848484,
+  "doubles": 49
+}

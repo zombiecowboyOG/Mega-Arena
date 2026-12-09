@@ -1,3 +1,10 @@
+function revealLookout(battle,holder,foe){
+ if(battle.effectState.revealed.some(r=>r.foe===foe))return;
+ const moves=foe.moveSlots.map(slot=>battle.dex.moves.get(slot.id)).filter(m=>m.category!=='Status'&&m.exists);
+ const power=m=>m.ohko?150:m.basePower||80;
+ moves.sort((a,b)=>power(b)-power(a));
+ if(moves.length){battle.effectState.revealed.push({foe,move:moves[0].id});battle.add('-activate',holder,'ability: Lookout',moves[0].name,'[of] '+foe);}
+}
 // Source: Kanto Layout 09 and approved ability clarifications.
 // Spearhead's exact move list is provisional pending playtest approval.
 export const spearheadMoves=new Set(['peck','drillpeck','pluck','beakblast','drillrun','horndrill','furyattack','furycutter','aerialace','powertrip','smartstrike'].filter(m=>!['furycutter','aerialace','powertrip','smartstrike'].includes(m)));
@@ -31,15 +38,12 @@ export const rollingForceMoves=new Set(['rollout','iceball','rapidspin','icespin
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
- lookout:{name:'Lookout',num:-1008,gen:9,desc:'On entry, reveals each active foe’s highest-power damaging move. Damage from that foe’s revealed move is reduced by 30% until the user switches out.',shortDesc:'Reveals each active foe’s strongest move and reduces its damage by 30%.',flags:{breakable:1},onStart(pokemon){
-   this.effectState.revealed=[];
-   for(const foe of pokemon.adjacentFoes()){
-    const moves=foe.moveSlots.map(slot=>this.dex.moves.get(slot.id)).filter(m=>m.category!=='Status'&&m.exists);
-    const power=m=>m.ohko?150:m.basePower||80;
-    moves.sort((a,b)=>power(b)-power(a));
-    if(moves.length){this.effectState.revealed.push({foe,move:moves[0].id});this.add('-activate',pokemon,'ability: Lookout',moves[0].name,'[of] '+foe);}
-   }
-  },onSourceModifyDamage(damage,source,target,move){if(move.category!=='Status'&&this.effectState.revealed?.some(r=>r.foe===source&&r.move===move.id))return this.chainModify(.7);}},
+ lookout:{name:'Lookout',num:-1008,gen:9,desc:'Reveals each active foe’s highest-power damaging move on entry and each new foe’s strongest damaging move as it enters. Damage from those moves is reduced by 50% until Watchog switches out. Watchog also deals 30% more damage with ordinary damaging attacks against revealed opponents.',shortDesc:'Reveals foes’ strongest moves, halves their damage, and boosts attacks against revealed foes by 30%.',flags:{breakable:1},
+ onStart(pokemon){this.effectState.revealed=[];for(const foe of pokemon.adjacentFoes())revealLookout(this,pokemon,foe);},
+ onAnySwitchIn(){const holder=this.effectState.target;if(holder?.isActive&&this.effectState.revealed)for(const foe of holder.adjacentFoes())revealLookout(this,holder,foe);},
+ onUpdate(){const holder=this.effectState.target;if(holder?.isActive&&this.effectState.revealed)for(const foe of holder.adjacentFoes())revealLookout(this,holder,foe);},
+ onSourceModifyDamage(damage,source,target,move){if(move.category!=='Status'&&this.effectState.revealed?.some(r=>r.foe===source&&r.move===move.id))return this.chainModify(.5);},
+ onModifyDamage(damage,source,target,move){if(move.category!=='Status'&&this.effectState.revealed?.some(r=>r.foe===target))return this.chainModify(1.3);}},
 
  temporalbastion:{name:'Temporal Bastion',num:-1003,gen:9,desc:'Takes 25% less damage from attacks that hit before it acts that turn.',shortDesc:'Reduces damage before acting by 25%.',flags:{breakable:1},onSourceModifyDamage(damage,source,target,move){if(move.category!=='Status'&&!source.isAlly(target)&&this.queue.willMove(target))return this.chainModify(.75);}},
  timefracture:{name:'Time Fracture',num:-1004,gen:9,desc:'Damaging Dragon-type moves lower the target’s Speed by one stage.',shortDesc:'Dragon attacks lower target Speed.',flags:{},onModifyMove(move){if(move.type==='Dragon'&&move.category!=='Status'){const secondaries=move.secondaries?[...move.secondaries]:move.secondary?[move.secondary]:[];secondaries.push({chance:100,boosts:{spe:-1}});move.secondaries=secondaries;delete move.secondary;}}},
