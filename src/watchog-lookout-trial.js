@@ -7,14 +7,21 @@ export function installLookoutTrial(mod,variant){
  if(variant==='expanded'){
   a.desc='Reveals each active foe’s highest-power damaging move on entry and each new foe’s strongest damaging move as it enters. Damage from those moves is reduced by 50% until Watchog switches out.';
   a.shortDesc='Reveals incoming foes’ strongest moves and reduces their damage by 50%.';
-  a.onAnySwitchIn=function(foe){
+  // SwitchIn field handlers do not necessarily receive the incoming Pokemon.
+  // Scan the holder's active adjacent foes and deduplicate per stay.
+  const revealIncoming=function(){
    const holder=this.effectState.target;
-   if(!holder?.isActive||!holder.adjacentFoes().includes(foe)||!this.effectState.revealed||this.effectState.revealed.some(r=>r.foe===foe))return;
-   const moves=foe.moveSlots.map(slot=>this.dex.moves.get(slot.id)).filter(m=>m.category!=='Status'&&m.exists);
-   const power=m=>m.ohko?150:m.basePower||80;
-   moves.sort((a,b)=>power(b)-power(a));
-   if(moves.length){this.effectState.revealed.push({foe,move:moves[0].id});this.add('-activate',holder,'ability: Lookout',moves[0].name,'[of] '+foe);}
+   if(!holder?.isActive||!this.effectState.revealed)return;
+   for(const foe of holder.adjacentFoes()){
+    if(this.effectState.revealed.some(r=>r.foe===foe))continue;
+    const moves=foe.moveSlots.map(slot=>this.dex.moves.get(slot.id)).filter(m=>m.category!=='Status'&&m.exists);
+    const power=m=>m.ohko?150:m.basePower||80;
+    moves.sort((a,b)=>power(b)-power(a));
+    if(moves.length){this.effectState.revealed.push({foe,move:moves[0].id});this.add('-activate',holder,'ability: Lookout',moves[0].name,'[of] '+foe);}
+   }
   };
+  a.onAnySwitchIn=revealIncoming;
+  a.onUpdate=revealIncoming;
  }
  return mod;
 }
