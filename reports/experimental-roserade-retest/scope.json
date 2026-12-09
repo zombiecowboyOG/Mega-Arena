@@ -1,0 +1,67 @@
+{
+  "source": "Batch 6 Roserade retest approved by user",
+  "entries": [
+    {
+      "focus": "roserademega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "roserademega",
+      "format": "singles",
+      "variant": "puppeteer"
+    },
+    {
+      "focus": "roserademega",
+      "format": "singles",
+      "variant": "revised"
+    },
+    {
+      "focus": "roserademega",
+      "format": "singles",
+      "variant": "toxic-control"
+    },
+    {
+      "focus": "roserademega",
+      "format": "singles",
+      "variant": "toxic-puppeteer"
+    },
+    {
+      "focus": "roserademega",
+      "format": "singles",
+      "variant": "toxic-revised"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "puppeteer"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "revised"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "toxic-control"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "toxic-puppeteer"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "toxic-revised"
+    }
+  ],
+  "requestedBattles": 1200,
+  "method": "All three abilities on both matched movesets in singles and doubles. Original Batch 6 teams, opponents and seeds; temporary test-only ability. Technician remains canon."
+}

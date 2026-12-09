@@ -132,7 +132,7 @@ rows.push(["Deoxys-Speed-Mega","Pressure","","Timid","special","Psychic|Ice Beam
 rows.push(["Torterra-Mega","Overgrow","","Adamant","bulkyPhysical","Wood Hammer|Earthquake|Synthesis|Shell Smash,Stealth Rock"]);
 rows.push(["Infernape-Mega","Blaze","","Naive","special","Close Combat|Flamethrower|U-turn,Thunder Punch|Grass Knot,Mach Punch"]);
 rows.push(["Empoleon-Mega","Torrent","","Modest","bulkySpecial","Surf|Flash Cannon|Ice Beam,Grass Knot|Roost,Stealth Rock"]);
-rows.push(["Bibarel-Mega","Simple","","Adamant","bulkyPhysical","Swords Dance,Curse|Liquidation,Waterfall|Aqua Jet|Return,Body Slam,Double-Edge"]);
+rows.push(["Bibarel-Mega","Simple","","Adamant","bulkyPhysical","Swords Dance,Curse|Liquidation,Waterfall|Aqua Jet|Bulldoze"]);
 rows.push(["Kricketune-Mega","Technician","","Timid","special","Boomburst|Bug Buzz|Sticky Web|Taunt"]);
 rows.push(["Luxray-Mega","Intimidate","","Adamant","bulkyPhysical","Wild Charge,Thunder Fang|Crunch|Ice Fang,Psychic Fangs|Volt Switch,Superpower"]);
 rows.push(["Roserade-Mega","Natural Cure","","Timid","special","Magical Leaf|Sludge Bomb|Hidden Power Fire,Weather Ball,Extrasensory|Sleep Powder,Spikes"]);

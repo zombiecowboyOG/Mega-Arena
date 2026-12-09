@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "abdd8618dc12875f7b43b0d57f08a30751d7e04f",
+  "workflowRun": "48365710933",
+  "approved": [
+    {
+      "focus": "empoleonmega",
+      "decision": "experimental",
+      "ability": "Lightning Rod",
+      "singles": 54,
+      "doubles": 58
+    },
+    {
+      "focus": "bibarelmega",
+      "decision": "ground-stab",
+      "types": [
+        "Water",
+        "Ground"
+      ],
+      "sampleMove": "Bulldoze",
+      "singles": 57,
+      "doubles": 45
+    },
+    {
+      "focus": "mothimmega",
+      "decision": "experimental",
+      "ability": "Dancer",
+      "singles": 64,
+      "doubles": 36,
+      "mandatoryPartner": false
+    },
+    {
+      "focus": "ambipommega",
+      "decision": "experimental",
+      "types": [
+        "Normal",
+        "Fighting"
+      ],
+      "singles": 56,
+      "doubles": 69
+    }
+  ],
+  "pending": [
+    {
+      "focus": "roserademega",
+      "ability": "Toxic Puppeteer",
+      "decision": "retest",
+      "canonicalAbility": "Technician"
+    }
+  ]
+}
