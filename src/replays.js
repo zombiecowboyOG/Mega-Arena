@@ -1,4 +1,5 @@
 // Record displayed battle events, not engine state, private requests or teams.
+import {strToU8,strFromU8,deflateSync,inflateSync} from 'fflate';
 export const REPLAY_KEY='mega.replays.v1',REPLAY_LIMIT=5,MAX_REPLAY_CHARS=400000;
 export const emptyReplays=()=>({version:1,replays:[]});
 const positions=['p1','p1b','p2','p2b'];
@@ -9,8 +10,24 @@ function validSlot(v){return v===null||Array.isArray(v)&&v.length===4&&str(v[0],
 export function validReplay(r){
  return !!r&&r.version===1&&str(r.id,100)&&r.id.length>0&&str(r.date,40)&&Number.isFinite(Date.parse(r.date))&&['singles','doubles','multi','battleroyal'].includes(r.format)&&['practice','spectate','challenge','frontier','royale','pwt','multi','battleroyal','legendary'].includes(r.mode)&&str(r.p1,150)&&str(r.p2,150)&&outcomes.includes(r.outcome)&&str(r.result,500)&&typeof r.truncated==='boolean'&&Array.isArray(r.frames)&&r.frames.length>0&&r.frames.length<=20000&&r.frames.every(f=>Array.isArray(f)&&f.length===3&&Number.isSafeInteger(f[0])&&f[0]>=0&&str(f[1],2000)&&f[2]&&typeof f[2]==='object'&&!Array.isArray(f[2])&&Object.entries(f[2]).every(([k,v])=>positions.includes(k)&&validSlot(v)))&&JSON.stringify(r).length<=MAX_REPLAY_CHARS+2048;
 }
+// Retain all five replays even alongside a large collection and statistics.
+// Portable exports retain the original JSON schema.
+const MAX_LIBRARY_CHARS=REPLAY_LIMIT*(MAX_REPLAY_CHARS+2048)+8192;
+const toBase64=bytes=>{let s='';for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(s);};
+export function serializeReplays(library){
+ const plain=JSON.stringify(library);if(plain.length<256*1024)return plain;
+ const bytes=strToU8(plain),packed=JSON.stringify({version:1,encoding:'deflate',length:bytes.length,data:toBase64(deflateSync(bytes))});
+ return packed.length<plain.length?packed:plain;
+}
+function decodeLibrary(x){
+ if(x?.encoding!=='deflate')return x;
+ if(x.version!==1||!Number.isSafeInteger(x.length)||x.length<1||x.length>MAX_LIBRARY_CHARS*4||typeof x.data!=='string'||x.data.length>MAX_LIBRARY_CHARS*2)return null;
+ const bytes=Uint8Array.from(atob(x.data),c=>c.charCodeAt(0)),out=inflateSync(bytes,{out:new Uint8Array(x.length)});
+ if(out.length!==x.length)return null;
+ const plain=strFromU8(out);if(plain.length>MAX_LIBRARY_CHARS)return null;return JSON.parse(plain);
+}
 export function loadReplays(raw){
- try{const x=JSON.parse(raw);if(x?.version===1&&Array.isArray(x.replays)){const seen=new Set();return {version:1,replays:x.replays.filter(r=>validReplay(r)&&!seen.has(r.id)&&seen.add(r.id)).slice(0,REPLAY_LIMIT)};}}catch{}
+ try{const x=decodeLibrary(JSON.parse(raw));if(x?.version===1&&Array.isArray(x.replays)){const seen=new Set();return {version:1,replays:x.replays.filter(r=>validReplay(r)&&!seen.has(r.id)&&seen.add(r.id)).slice(0,REPLAY_LIMIT)};}}catch{}
  return emptyReplays();
 }
 export function addReplay(library,replay){

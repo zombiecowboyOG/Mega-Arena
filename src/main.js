@@ -39,7 +39,7 @@ import {achievementReward,achievementRewardLabel} from './achievement-rewards.js
 import {FRONTIER_KEY,facilities,frontierFormats,frontierFormatsFor,frontierSize,hallTypes,chooseHallType,frontierFacility,frontierRecordKey,frontierActive,frontierDifficulty,frontierBrain,frontierOpponentTeam,frontierOpponentName,frontierThresholds,domeBracket,domeEntrantName,arcadeEvents,arcadeEvent,spinArcade,applyArcadeEvent,pikeRoomChoices,pikeRoom,choosePikeDoor,applyPikeHazard,pyramidFloor,pyramidNeighbors,movePyramid,usePyramidSupply,applyPyramidHealth,pyramidHealthSnapshot,pyramidSurvivors,CASTLE_COSTS,castlePurchase,castleSurvivors,applyCastleHealth,castleHealthSnapshot,loadFrontier,beginFrontier,chooseRental,frontierExchangeChoices,resolveFrontierExchange,enterFrontier,finishFrontier,abandonFrontier,frontierSymbolCount,SILVER_WINS,GOLD_WINS} from './frontier.js';
 import {COLLECTION_KEY,loadCollection,grandfatherRewards,infiniteBudget,bankInfiniteCredits,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward,acquisitionHistory,STARTER_POKEMON,STARTER_MEGAS} from './collection.js';
 import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
-import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
+import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,serializeReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
 import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
 import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,personalPresetForSet,playerPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
 import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
@@ -426,7 +426,7 @@ let battleFeatProgress=loadFeats(localStorageSafe(FEAT_KEY));
 function recordBattleFeats(line){try{const keys=session?.feats?.event(line,active,effects.state.weather?.key||'')||[];if(!keys.length)return;const next=earnFeats(battleFeatProgress,keys);if(next===battleFeatProgress)return;battleFeatProgress=next;try{localStorage.setItem(FEAT_KEY,JSON.stringify(next));}catch{$('achievement-storage-warning').hidden=false;}refreshAchievements();}catch(e){console.error('Battle feats:',e);}}
 let replayLibrary=loadReplays(localStorageSafe(REPLAY_KEY));
 let replayStorageError=false;
-function persistReplays(){try{localStorage.setItem(REPLAY_KEY,JSON.stringify(replayLibrary));replayStorageError=false;}catch{replayStorageError=true;}}
+function persistReplays(){try{localStorage.setItem(REPLAY_KEY,serializeReplays(replayLibrary));replayStorageError=false;}catch{replayStorageError=true;}}
 function replaySlots(){return Object.fromEntries(Object.entries(active).map(([key,p])=>[key,p?[p.species,Math.max(0,Math.min(100,Math.round(100*p.hp/p.max))),p.status||'',battleShiny(p.species,key.startsWith('p1')?'p1':'p2',p.ident)]:null]));}
 function recordReplayFrame(message){session?.replay?.capture(effects.state.turn,message,replaySlots());}
 function storeFinishedReplay(outcome,message){try{const replay=session?.replay?.finish(outcome,message,effects.state.turn,replaySlots());if(replay){replayLibrary=addReplay(replayLibrary,replay);persistReplays();renderReplayLibrary();}}catch(e){console.error('Replay save:',e);}}
@@ -438,7 +438,7 @@ function backupFilename(){return 'mega-arena-save-'+new Date().toISOString().rep
 function exportFullBackup(){
  if(backupBusy())throw Error('Finish the current battle or playtest before backing up.');
  if(updateEditorStatus()&&!confirm('Your current team has unsaved edits. Export the saved teams only?'))return false;
- const doc=currentBackup();downloadText(backupFilename(),JSON.stringify(doc,null,2),'application/json');return true;
+ const doc=currentBackup();downloadText(backupFilename(),JSON.stringify(doc),'application/json');return true;
 }
 function initBackup(){
  const status=$('full-backup-status'),input=$('full-backup-file'),review=$('full-backup-review'),summary=$('full-backup-summary');let pending=null;

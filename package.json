@@ -17,7 +17,8 @@
     "pretest": "npm run sprites:za"
   },
   "dependencies": {
-    "@pkmn/sim": "0.11.0"
+    "@pkmn/sim": "0.11.0",
+    "fflate": "0.8.2"
   },
   "devDependencies": {
     "vite": "^7.0.0",

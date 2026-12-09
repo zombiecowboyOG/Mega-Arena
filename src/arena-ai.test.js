@@ -89,3 +89,10 @@ test('AI reads public preview species and emits a full team order',()=>{
  ai.choosePreview({side:{id:'p2',pokemon:party}});
  assert.equal(choice,'team 21');
 });
+
+test('rejected choices have a bounded legal default retry',()=>{
+ const ai=new ArenaAI({write:()=>{}},dex,{battle:{turn:2,requestState:'move'}},{difficulty:'hard'}),choices=[];
+ ai.choose=c=>choices.push(c);ai.lastArenaRequest={side:{id:'p2'},active:[{moves:[{move:'Protect'}]}]};
+ const error=new Error('[Invalid choice] Can\'t switch: trapped');ai.receiveError(error);assert.deepEqual(choices,['default']);
+ try{ai.receiveError(error);}catch{}assert.deepEqual(choices,['default']);
+});

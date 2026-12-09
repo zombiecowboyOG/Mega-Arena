@@ -12,7 +12,7 @@ import {loadProgress,getRegion,routeFor,trainerVictoryKeys,validFaintedSlots,cha
 import {loadStats,serializeStats} from './statistics.js';
 import {validExpandedRecords,expandedRecords,summarizeRecords} from './expanded-records.js';
 import {getTrainer} from './trainers.js';
-import {REPLAY_KEY,REPLAY_LIMIT,emptyReplays,validReplay,loadReplays} from './replays.js';
+import {REPLAY_KEY,REPLAY_LIMIT,emptyReplays,validReplay,loadReplays,serializeReplays} from './replays.js';
 import {FEAT_KEY,emptyFeats,validFeats,loadFeats} from './battle-feats.js';
 import {COLLECTION_KEY,freshCollection,validCollection,loadCollection} from './collection.js';
 import {FRONTIER_KEY,freshFrontier,validFrontier,loadFrontier,frontierSymbolCount} from './frontier.js';
@@ -107,7 +107,7 @@ export function backupSummary(doc){
 // Validate before any mutation. Roll back in reverse order if storage is full or unavailable.
 export function restoreBackup(storage,doc){
  const d=parseBackup(JSON.stringify(doc)).data;
- const writes=[['mega.teams.v1',JSON.stringify(d.teams)],[PERSONAL_PRESETS_KEY,JSON.stringify(d.presets)],[SHINY_STORAGE_KEY,JSON.stringify(d.shinies)],['mega.nuzlocke.v1',JSON.stringify(d.nuzlocke)],['mega.stats.v1',serializeStats(d.stats)],[REPLAY_KEY,JSON.stringify(d.replays)],[FEAT_KEY,JSON.stringify(d.feats)],[COLLECTION_KEY,JSON.stringify(d.collection)],[FRONTIER_KEY,JSON.stringify(d.frontier)],[ROYALE_KEY,JSON.stringify(d.royale)],[PWT_KEY,JSON.stringify(d.pwt)],...Object.entries(d.preferences).map(([k,v])=>['mega.'+k,v]),['mega.team1',null]];
+ const writes=[['mega.teams.v1',JSON.stringify(d.teams)],[PERSONAL_PRESETS_KEY,JSON.stringify(d.presets)],[SHINY_STORAGE_KEY,JSON.stringify(d.shinies)],['mega.nuzlocke.v1',JSON.stringify(d.nuzlocke)],['mega.stats.v1',serializeStats(d.stats)],[REPLAY_KEY,serializeReplays(d.replays)],[FEAT_KEY,JSON.stringify(d.feats)],[COLLECTION_KEY,JSON.stringify(d.collection)],[FRONTIER_KEY,JSON.stringify(d.frontier)],[ROYALE_KEY,JSON.stringify(d.royale)],[PWT_KEY,JSON.stringify(d.pwt)],...Object.entries(d.preferences).map(([k,v])=>['mega.'+k,v]),['mega.team1',null]];
  const previous=writes.map(([k])=>[k,storage.getItem(k)]),changed=[];
  try{
   for(let i=0;i<writes.length;i++){const [key,value]=writes[i];if(value===null)storage.removeItem(key);else storage.setItem(key,value);changed.push(i);}

@@ -75,6 +75,7 @@ test('expanded records are validated, counted once and preserved through full ba
 test('large future collection and extensive records survive compact browser storage and quota-safe restore',async t=>{
  const {freshCollection}=await import('./collection.js'),{serializeStats,loadStats}=await import('./statistics.js');
  const {validExpandedRecords}=await import('./expanded-records.js');
+ const {createReplayRecorder,emptyReplays,addReplay,loadReplays,MAX_REPLAY_CHARS}=await import('./replays.js');
  const raw=data(),collection=freshCollection(),date='2026-12-08T00:00:00Z';
  for(let i=0;i<1000;i++)for(const [kind,id] of [['pokemon','futurebase'+i],['megas','futuremega'+i]]){
   collection[kind].push(id);collection.history.push({kind,id,date,source:'royale:infinite:collection',label:'Infinite Royale'});
@@ -88,10 +89,11 @@ test('large future collection and extensive records survive compact browser stor
   for(const species of [...collection.pokemon,...collection.megas])expanded.pokemon[JSON.stringify([key,species])]={...meta,species,battles:4,wins:3,losses:1,draws:0,forfeits:0,kos:2,fainted:1,dealt:180,received:100,megaUses:0};
  }
  raw.stats={...raw.stats,expanded};assert.ok(validExpandedRecords(expanded));
+ let replays=emptyReplays();for(let i=0;i<5;i++){const r=createReplayRecorder({id:'stress-'+i,date,format:'doubles',mode:'practice',p1:'Player',p2:'Opponent'});for(let n=0;n<2500;n++)r.capture(n,'Turn '+n+' · Jolteon used Thunderbolt! Blastoise lost health. '.repeat(5),{p1:['Jolteon',100-n%100,'',false],p2:['Blastoise',n%100,'',false]});const replay=r.finish('win','Victory!',2501,{});assert.ok(JSON.stringify(replay).length>MAX_REPLAY_CHARS*.9);replays=addReplay(replays,replay);}raw.replays=replays;
  const packed=serializeStats(raw.stats);assert.ok(packed.length<1500000,'Compact record size: '+packed.length);
  const doc=makeBackup(raw),restored=store(),write=restored.setItem;
  // Conservative 5 MiB per-origin budget, counting UTF-16 bytes.
  restored.setItem=(k,v)=>{const next=new Map(restored.map);next.set(k,v);const bytes=[...next].reduce((n,[key,value])=>n+2*(key.length+value.length),0);if(bytes>5*1024*1024)throw Error('quota');write(k,v);};
- restoreBackup(restored,doc);assert.deepEqual(loadStats(restored.getItem('mega.stats.v1')).expanded,expanded);assert.deepEqual(JSON.parse(restored.getItem('mega.collection.v1')),doc.data.collection);
+ assert.ok(JSON.stringify(doc).length<16*1024*1024);restoreBackup(restored,doc);assert.deepEqual(loadReplays(restored.getItem('mega.replays.v1')),replays);assert.deepEqual(loadStats(restored.getItem('mega.stats.v1')).expanded,expanded);assert.deepEqual(JSON.parse(restored.getItem('mega.collection.v1')),doc.data.collection);
  t.diagnostic('LARGE_SAVE_AUDIT '+JSON.stringify({forms:collection.pokemon.length+collection.megas.length,recordRows:Object.keys(expanded.pokemon).length,packedCharacters:packed.length,storageBytes:[...restored.map].reduce((n,[k,v])=>n+2*(k.length+v.length),0)}));
 });
