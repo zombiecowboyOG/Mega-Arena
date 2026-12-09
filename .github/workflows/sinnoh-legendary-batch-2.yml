@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/sinnoh-legendary-batch-2.yml'
       - 'src/sinnoh-legendary-batch-2-benchmark.test.js'
+      - 'src/sinnoh-legendary-batch-2-release.test.js'
 permissions:
   contents: read
 jobs:
