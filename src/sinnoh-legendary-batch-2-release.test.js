@@ -17,6 +17,7 @@ test('Creation Trio Mega Stones preserve both formes, including Origin item comp
   assert.equal(item.megaStone[base],base+'-Mega');requireValidTeam(Dex,dex,[p.set]);
   const b=new Battle({formatid:'gen9megaarena',send:()=>{}},dex);
   b.setPlayer('p1',{name:'Focus',team:[p.set]});b.setPlayer('p2',{name:'Opponent',team:[{species:'Snorlax',ability:'Thick Fat',moves:['Protect'],level:100}]});
+  b.choose('p1','team 1');b.choose('p2','team 1');
   assert.equal(b.p1.active[0].species.id,id(base));assert.equal(b.p1.active[0].canMegaEvo,base+'-Mega');
   b.choose('p1','move 1 mega');b.choose('p2','move 1');
   assert.equal(b.p1.active[0].species.id,id(base+'-Mega'));b.destroy();
