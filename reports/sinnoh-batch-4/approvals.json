@@ -9,11 +9,55 @@
     "electiviremega",
     "magmortarmega",
     "togekissmega",
-    "yanmegamega"
-  ],
-  "pending": [
+    "yanmegamega",
     "lickilickymega",
     "leafeonmega"
   ],
-  "retainsOriginalCanon": true
+  "pending": [],
+  "retainsOriginalCanon": false,
+  "retestRun": "48219590683",
+  "lickilicky": {
+    "ability": "Thick Fat",
+    "stats": [
+      110,
+      120,
+      120,
+      85,
+      125,
+      55
+    ],
+    "nature": "Adamant",
+    "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spd": 4
+    },
+    "singles": 55,
+    "doubles": 58
+  },
+  "leafeon": {
+    "ability": "Verdant Mantle",
+    "stats": [
+      65,
+      140,
+      150,
+      65,
+      110,
+      95
+    ],
+    "singles": 60,
+    "doubles": 51,
+    "singlesNature": "Adamant",
+    "singlesEvs": {
+      "hp": 252,
+      "atk": 252,
+      "spd": 4
+    },
+    "doublesNature": "Jolly",
+    "doublesEvs": {
+      "atk": 252,
+      "spe": 252,
+      "hp": 4
+    }
+  }
 }

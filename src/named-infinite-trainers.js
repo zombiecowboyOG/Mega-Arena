@@ -952,6 +952,14 @@ export const namedInfiniteRows=Object.freeze([
  ["magmortarmega","Ranmaru","Ransei Warlord","ransei","ranmaru-conquest.png","ZacWeavile"],
  ["togekissmega","Amelia","Pokémon Trainer","kalos","amelia-shuffle.png","kyledove"],
  ["yanmegamega","Masamune","Ransei Warlord","ransei","masamune-conquest.png","ZacWeavile"],
- ["leafeonmega","Kunoichi","Ransei Warlord","ransei","kunoichi-conquest.png","ZacWeavile"]
+ ["leafeonmega","Kunoichi","Ransei Warlord","ransei","kunoichi-conquest.png","ZacWeavile"],
+ ["gliscormega","Magnus","Pokémon Trainer","hisui","magnus.png","kyledove"],
+ ["dusknoirmega","Cyrano","Blueberry Academy Director","unova","cyrano.png","kyledove"],
+ ["rotommega","Scottie","Pokémon Trainer","pasio","scottie-masters.png","Grapo"],
+ ["rotomheatmega","Paulo","Pokémon Trainer","pasio","paulo-masters.png","kyledove"],
+ ["rotomwashmega","Tricia","Pokémon Trainer","pasio","tricia-masters.png","kyledove"],
+ ["rotomfrostmega","Trinnia","Pokémon Trainer","pasio","trinnia-masters.png","kyledove"],
+ ["rotomfanmega","Trista","Pokémon Trainer","pasio","trista-masters.png","kyledove"],
+ ["rotommowmega","Jamie","Pokémon Trainer","galar","jamie.png","kyledove"]
 ]);
 export const namedInfiniteTrainers=Object.freeze(Object.fromEntries(namedInfiniteRows.map(([mega,name,role,region,file,artist])=>[mega,Object.freeze({name,role,region,portrait:{file,artist}})])));

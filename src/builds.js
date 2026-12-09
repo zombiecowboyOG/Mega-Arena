@@ -163,14 +163,26 @@ rows.push(["Carnivine-Mega","Levitate","","Brave","bulkyPhysical","Power Whip,Se
 rows.push(["Lumineon-Mega","Storm Drain","","Calm","bulkySpecial","Surf,Scald|Moonblast|U-turn,Flip Turn|Roost,Toxic,Ice Beam"]);
 rows.push(["Weavile-Mega","Pressure","","Jolly","physical","Knock Off|Triple Axel,Icicle Crash|Ice Shard|Swords Dance"]);
 rows.push(["Magnezone-Mega","Magnet Pull","","Modest","bulkySpecial","Thunderbolt|Flash Cannon|Volt Switch|Body Press,Iron Defense"]);
-rows.push(["Lickilicky-Mega","Own Tempo","","Careful","specialwall","Wish|Protect|Body Slam,Return|Knock Off,Dragon Tail"]);
+rows.push(["Lickilicky-Mega","Own Tempo","","Adamant","bulkyPhysical","Body Slam|Knock Off|Power Whip|Wish"]);
 rows.push(["Rhyperior-Mega","Solid Rock","","Brave","bulkyPhysical","Earthquake|Stone Edge|Ice Punch,Megahorn|Stealth Rock,Swords Dance"]);
 rows.push(["Tangrowth-Mega","Regenerator","","Modest","bulkySpecial","Giga Drain|Sludge Bomb,Focus Blast|Knock Off,Ancient Power|Sleep Powder,Synthesis"]);
 rows.push(["Electivire-Mega","Motor Drive","","Jolly","physical","Wild Charge|Ice Punch|Earthquake|Cross Chop,Volt Switch"]);
 rows.push(["Magmortar-Mega","Flame Body","","Modest","bulkySpecial","Fire Blast|Focus Blast|Thunderbolt|Psychic,Scorching Sands"]);
 rows.push(["Togekiss-Mega","Serene Grace","","Modest","bulkySpecial","Air Slash|Dazzling Gleam|Thunder Wave,Nasty Plot|Roost"]);
 rows.push(["Yanmega-Mega","Speed Boost","","Timid","special","Bug Buzz|Hurricane|Hypnosis|Giga Drain,Psychic"]);
-rows.push(["Leafeon-Mega","Leaf Guard","","Jolly","physical","Leaf Blade|Swords Dance|Knock Off,X-Scissor|Synthesis"]);
+rows.push(["Leafeon-Mega","Leaf Guard","","Adamant","bulkyPhysical","Leaf Blade|Swords Dance|Knock Off|Synthesis"]);
+rows.push(["Glaceon-Mega","Ice Body","","Modest","bulkySpecial","Ice Beam|Shadow Ball|Freeze-Dry,Water Pulse|Wish,Protect"]);
+rows.push(["Gliscor-Mega","Hyper Cutter","","Adamant","bulkyPhysical","Earthquake|Knock Off|Swords Dance|Roost"]);
+rows.push(["Mamoswine-Mega","Thick Fat","","Adamant","bulkyPhysical","Earthquake|Icicle Crash|Ice Shard|Knock Off,Stealth Rock"]);
+rows.push(["Porygon-Z-Mega","Adaptability","","Timid","special","Tri Attack|Shadow Ball|Thunderbolt|Nasty Plot"]);
+rows.push(["Probopass-Mega","Sturdy","","Quiet","bulkySpecial","Power Gem|Flash Cannon|Body Press|Stealth Rock,Volt Switch"]);
+rows.push(["Dusknoir-Mega","Pressure","","Brave","bulkyPhysical","Poltergeist,Shadow Punch|Shadow Sneak|Recover|Will-O-Wisp"]);
+rows.push(["Rotom-Mega","Levitate","","Timid","special","Thunderbolt|Shadow Ball|Volt Switch|Will-O-Wisp"]);
+rows.push(["Rotom-Heat-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Overheat|Volt Switch|Will-O-Wisp,Pain Split"]);
+rows.push(["Rotom-Wash-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Hydro Pump|Volt Switch|Will-O-Wisp,Pain Split"]);
+rows.push(["Rotom-Frost-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Blizzard|Volt Switch|Will-O-Wisp,Pain Split"]);
+rows.push(["Rotom-Fan-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Air Slash|Volt Switch|Will-O-Wisp,Pain Split"]);
+rows.push(["Rotom-Mow-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Leaf Storm|Volt Switch|Will-O-Wisp,Pain Split"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
