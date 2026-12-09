@@ -1,0 +1,48 @@
+{
+  "baselineRun": "48385966872",
+  "entries": [
+    {
+      "focus": "watchogmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "stoutlandmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "stoutlandmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "stoutlandmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "stoutlandmega",
+      "format": "doubles",
+      "variant": "experimental"
+    }
+  ],
+  "requestedBattles": 800,
+  "watchog": "Lookout 30% vs 50%, same teams and seeds",
+  "stoutland": "Same build; swap one ally for Snow Warning Alolan Ninetales with Aurora Veil and choose snow lead; matched opponents and seeds."
+}
