@@ -2,11 +2,11 @@
   "version": 2,
   "benchmark": "league-v2",
   "focus": "jirachimega",
-  "sourceCommit": "5b4bf4fa132c2436b646bf493068684370dfe7c9",
-  "workflowRun": "48213983158",
+  "sourceCommit": "4e562b9ac23247fb42d6b737d2c5567c44e8909c",
+  "workflowRun": "48215150416",
   "panel": {
     "focus": "jirachimega",
-    "roster": 250,
+    "roster": 260,
     "panel": [
       "pidgeotmega",
       "blazikenmega",
