@@ -2,8 +2,8 @@
   "version": 2,
   "benchmark": "league-v2",
   "focus": "huntailmega",
-  "sourceCommit": "5f4abb88ff8f5832c07a316b67bdd19e6f981378",
-  "workflowRun": "48370889555",
+  "sourceCommit": "8f395f669b50f3d2828ab7a8d4580140cd4d1ae5",
+  "workflowRun": "48372812151",
   "panel": {
     "focus": "huntailmega",
     "roster": 292,
