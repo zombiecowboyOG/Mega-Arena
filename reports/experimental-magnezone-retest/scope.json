@@ -1,0 +1,37 @@
+{
+  "source": "Batch 8 Magnezone retest approved by user",
+  "entries": [
+    {
+      "focus": "magnezonemega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "magnezonemega",
+      "format": "singles",
+      "variant": "steelworker"
+    },
+    {
+      "focus": "magnezonemega",
+      "format": "singles",
+      "variant": "revised"
+    },
+    {
+      "focus": "magnezonemega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "magnezonemega",
+      "format": "doubles",
+      "variant": "steelworker"
+    },
+    {
+      "focus": "magnezonemega",
+      "format": "doubles",
+      "variant": "revised"
+    }
+  ],
+  "requestedBattles": 600,
+  "method": "Matched Magnet Pull, Steelworker and Levitate using Batch 8 original teams, opponents, movesets and seeds. Canonical Magnezone unchanged."
+}

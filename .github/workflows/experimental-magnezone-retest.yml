@@ -1,0 +1,74 @@
+name: Experimental Magnezone retest - matched comparisons
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/experimental-magnezone-retest.yml'
+      - 'src/experimental-magnezone-retest.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        focus: [magnezonemega]
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Run matched current and experimental configurations
+        run: |
+          for variant in control steelworker revised; do
+            EXPERIMENT_VARIANT=$variant node --test src/experimental-magnezone-retest.test.js
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experimental-magnezone-retest-${{ matrix.focus }}-${{ matrix.format }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: experimental-magnezone-retest-*
+          merge-multiple: true
+          path: reports/experimental-magnezone-retest
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"magnezonemega","format":"singles","variant":"control"},{"focus":"magnezonemega","format":"singles","variant":"steelworker"},{"focus":"magnezonemega","format":"singles","variant":"revised"},{"focus":"magnezonemega","format":"doubles","variant":"control"},{"focus":"magnezonemega","format":"doubles","variant":"steelworker"},{"focus":"magnezonemega","format":"doubles","variant":"revised"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/experimental-magnezone-retest/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...result}=JSON.parse(readFileSync(file,'utf8'));summary.push(result);
+          }
+          writeFileSync('reports/experimental-magnezone-retest/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/experimental-magnezone-retest
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Experimental Magnezone retest comparison reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi

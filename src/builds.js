@@ -168,10 +168,10 @@ rows.push(["Rhyperior-Mega","Solid Rock","","Brave","bulkyPhysical","Earthquake|
 rows.push(["Tangrowth-Mega","Regenerator","","Modest","bulkySpecial","Giga Drain|Sludge Bomb,Focus Blast|Knock Off,Ancient Power|Sleep Powder,Synthesis"]);
 rows.push(["Electivire-Mega","Motor Drive","","Jolly","physical","Wild Charge|Ice Punch|Earthquake|Cross Chop,Volt Switch"]);
 rows.push(["Magmortar-Mega","Flame Body","","Modest","bulkySpecial","Fire Blast|Focus Blast|Thunderbolt|Psychic,Scorching Sands"]);
-rows.push(["Togekiss-Mega","Serene Grace","","Modest","bulkySpecial","Air Slash|Dazzling Gleam|Thunder Wave,Nasty Plot|Roost"]);
+rows.push(["Togekiss-Mega","Serene Grace","","Modest","bulkySpecial","Air Slash|Hyper Voice|Thunder Wave,Nasty Plot|Roost"]);
 rows.push(["Yanmega-Mega","Speed Boost","","Timid","special","Bug Buzz|Hurricane|Hypnosis|Giga Drain,Psychic"]);
 rows.push(["Leafeon-Mega","Leaf Guard","","Adamant","bulkyPhysical","Leaf Blade|Swords Dance|Knock Off|Synthesis"]);
-rows.push(["Glaceon-Mega","Ice Body","","Modest","bulkySpecial","Ice Beam|Shadow Ball|Freeze-Dry,Water Pulse|Wish,Protect"]);
+rows.push(["Glaceon-Mega","Ice Body","","Modest","bulkySpecial","Hyper Voice|Shadow Ball|Freeze-Dry,Water Pulse|Wish,Protect"]);
 rows.push(["Gliscor-Mega","Hyper Cutter","","Adamant","bulkyPhysical","Earthquake|Knock Off|Swords Dance|Roost"]);
 rows.push(["Mamoswine-Mega","Thick Fat","","Adamant","bulkyPhysical","Earthquake|Icicle Crash|Ice Shard|Knock Off,Stealth Rock"]);
 rows.push(["Porygon-Z-Mega","Adaptability","","Timid","special","Tri Attack|Shadow Ball|Thunderbolt|Nasty Plot"]);

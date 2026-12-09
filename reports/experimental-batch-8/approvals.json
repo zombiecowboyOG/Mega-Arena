@@ -1,0 +1,82 @@
+{
+  "sourceCommit": "a2bab0900ebc8006c97df908ffce56f4c2932a3c",
+  "workflowRun": "48373268227",
+  "approved": [
+    {
+      "focus": "electiviremega",
+      "decision": "experimental",
+      "types": [
+        "Electric",
+        "Fighting"
+      ],
+      "singles": 47,
+      "doubles": 52
+    },
+    {
+      "focus": "togekissmega",
+      "decision": "coverage-experimental",
+      "ability": "Pixilate",
+      "sampleMove": "Hyper Voice",
+      "singles": 67,
+      "doubles": 60
+    },
+    {
+      "focus": "glaceonmega",
+      "decision": "coverage-experimental",
+      "ability": "Refrigerate",
+      "sampleMove": "Hyper Voice",
+      "singles": 51,
+      "doubles": 53
+    },
+    {
+      "focus": "rotommega",
+      "decision": "experimental",
+      "ability": "Transistor",
+      "singles": 56,
+      "doubles": 50
+    },
+    {
+      "focus": "rotomheatmega",
+      "decision": "control",
+      "ability": "Levitate",
+      "singles": 67,
+      "doubles": 47
+    },
+    {
+      "focus": "rotomwashmega",
+      "decision": "control",
+      "ability": "Levitate",
+      "singles": 58,
+      "doubles": 56
+    },
+    {
+      "focus": "rotomfrostmega",
+      "decision": "experimental",
+      "ability": "Transistor",
+      "singles": 77,
+      "doubles": 50
+    },
+    {
+      "focus": "rotomfanmega",
+      "decision": "experimental",
+      "ability": "Transistor",
+      "singles": 66,
+      "doubles": 55
+    },
+    {
+      "focus": "rotommowmega",
+      "decision": "experimental",
+      "ability": "Transistor",
+      "singles": 60.60606060606061,
+      "doubles": 56
+    }
+  ],
+  "pending": [
+    {
+      "focus": "magnezonemega",
+      "decision": "retest",
+      "ability": "Levitate",
+      "canonicalAbility": "Magnet Pull"
+    }
+  ]
+}
