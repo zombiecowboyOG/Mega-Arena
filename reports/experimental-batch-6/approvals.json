@@ -37,14 +37,16 @@
       ],
       "singles": 56,
       "doubles": 69
-    }
-  ],
-  "pending": [
+    },
     {
       "focus": "roserademega",
-      "ability": "Toxic Puppeteer",
-      "decision": "retest",
-      "canonicalAbility": "Technician"
+      "decision": "control",
+      "ability": "Technician",
+      "singles": 59,
+      "doubles": 37,
+      "retestWorkflowRun": "48371371498",
+      "retestSourceCommit": "0a1c816e1de0af2cabe2a5c8f0cb64bff47da9f7"
     }
-  ]
+  ],
+  "pending": []
 }

@@ -1,0 +1,134 @@
+{
+  "source": "Experimental Builds.docx completed register",
+  "groups": [
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "entries": [
+    {
+      "focus": "puruglymega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "puruglymega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "puruglymega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "puruglymega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "bronzongmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "bronzongmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "bronzongmega",
+      "format": "singles",
+      "variant": "coverage-control"
+    },
+    {
+      "focus": "bronzongmega",
+      "format": "singles",
+      "variant": "coverage-experimental"
+    },
+    {
+      "focus": "bronzongmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "bronzongmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "spiritombmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "spiritombmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "spiritombmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "spiritombmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "hippowdonmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "hippowdonmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "hippowdonmega",
+      "format": "singles",
+      "variant": "coverage-control"
+    },
+    {
+      "focus": "hippowdonmega",
+      "format": "singles",
+      "variant": "coverage-experimental"
+    },
+    {
+      "focus": "hippowdonmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "hippowdonmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "toxicroakmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "toxicroakmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "toxicroakmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "toxicroakmega",
+      "format": "doubles",
+      "variant": "experimental"
+    }
+  ],
+  "requestedBattles": 2400,
+  "method": "Matched current and experimental configurations; additional matched singles Iron Defense sets for Bronzong and Stone Edge sets for Hippowdon. Drapion excluded per register. No experimental production changes."
+}

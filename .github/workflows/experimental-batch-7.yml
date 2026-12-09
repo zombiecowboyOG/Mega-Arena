@@ -1,0 +1,77 @@
+name: Experimental Builds batch 7 - Sinnoh matched comparisons
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/experimental-batch-7.yml'
+      - 'src/experimental-batch-7.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        focus: [puruglymega, bronzongmega, spiritombmega, hippowdonmega, toxicroakmega]
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Run matched current and experimental configurations
+        run: |
+          EXPERIMENT_VARIANT=control node --test src/experimental-batch-7.test.js
+          EXPERIMENT_VARIANT=experimental node --test src/experimental-batch-7.test.js
+          if [ "$EXPERIMENT_FORMAT" = singles ] && { [ "$EXPERIMENT_FOCUS" = hippowdonmega ] || [ "$EXPERIMENT_FOCUS" = bronzongmega ]; }; then
+            EXPERIMENT_VARIANT=coverage-control node --test src/experimental-batch-7.test.js
+            EXPERIMENT_VARIANT=coverage-experimental node --test src/experimental-batch-7.test.js
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experimental-batch-7-${{ matrix.focus }}-${{ matrix.format }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: experimental-batch-7-*
+          merge-multiple: true
+          path: reports/experimental-batch-7
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"puruglymega","format":"singles","variant":"control"},{"focus":"puruglymega","format":"singles","variant":"experimental"},{"focus":"puruglymega","format":"doubles","variant":"control"},{"focus":"puruglymega","format":"doubles","variant":"experimental"},{"focus":"bronzongmega","format":"singles","variant":"control"},{"focus":"bronzongmega","format":"singles","variant":"experimental"},{"focus":"bronzongmega","format":"singles","variant":"coverage-control"},{"focus":"bronzongmega","format":"singles","variant":"coverage-experimental"},{"focus":"bronzongmega","format":"doubles","variant":"control"},{"focus":"bronzongmega","format":"doubles","variant":"experimental"},{"focus":"spiritombmega","format":"singles","variant":"control"},{"focus":"spiritombmega","format":"singles","variant":"experimental"},{"focus":"spiritombmega","format":"doubles","variant":"control"},{"focus":"spiritombmega","format":"doubles","variant":"experimental"},{"focus":"hippowdonmega","format":"singles","variant":"control"},{"focus":"hippowdonmega","format":"singles","variant":"experimental"},{"focus":"hippowdonmega","format":"singles","variant":"coverage-control"},{"focus":"hippowdonmega","format":"singles","variant":"coverage-experimental"},{"focus":"hippowdonmega","format":"doubles","variant":"control"},{"focus":"hippowdonmega","format":"doubles","variant":"experimental"},{"focus":"toxicroakmega","format":"singles","variant":"control"},{"focus":"toxicroakmega","format":"singles","variant":"experimental"},{"focus":"toxicroakmega","format":"doubles","variant":"control"},{"focus":"toxicroakmega","format":"doubles","variant":"experimental"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/experimental-batch-7/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...result}=JSON.parse(readFileSync(file,'utf8'));summary.push(result);
+          }
+          writeFileSync('reports/experimental-batch-7/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/experimental-batch-7
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Experimental Builds batch 7 comparison reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi
