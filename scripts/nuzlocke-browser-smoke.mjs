@@ -632,6 +632,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('#multi-actions button')||document.querySelector('#multi-stop').hidden);
   if(await page.locator('#multi-stop').isVisible()){page.once('dialog',d=>d.accept());await page.locator('#multi-stop').click();}
   const multiRecord=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.pwt.v1')).multi);
+  assert.ok(multiRecord?.records,'Multi Battle did not record a result: '+await page.locator('#multi-status').textContent());
   assert.equal(Object.values(multiRecord.records).reduce((n,r)=>n+r.win+r.loss+r.draw+r.forfeit,0),1);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'multi');
   // Battle Royal shares the controls but not the alliances, score or records.
@@ -647,6 +648,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('#multi-actions button')||document.querySelector('#multi-stop').hidden);
   if(await page.locator('#multi-stop').isVisible()){page.once('dialog',d=>d.accept());await page.locator('#multi-stop').click();}
   const royalRecord=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.pwt.v1')).battleRoyal);
+  assert.ok(royalRecord?.records,'Battle Royal did not record a result: '+await page.locator('#multi-status').textContent());
   assert.equal(Object.values(royalRecord.records).reduce((n,r)=>n+r.win+r.loss+r.draw+r.forfeit,0),1);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.replays.v1')).replays[0].mode),'battleroyal');
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="battleroyal"]').click();
