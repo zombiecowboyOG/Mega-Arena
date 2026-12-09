@@ -1,0 +1,95 @@
+name: Sinnoh batch 4 matched balance retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sinnoh-batch-4-review.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {focus: lickilickymega, format: singles, variant: control}
+          - {focus: lickilickymega, format: singles, variant: thickfat-offense}
+          - {focus: lickilickymega, format: singles, variant: triage}
+          - {focus: lickilickymega, format: singles, variant: triage-offense}
+          - {focus: lickilickymega, format: singles, variant: regenerator}
+          - {focus: lickilickymega, format: singles, variant: regenerator-offense}
+          - {focus: leafeonmega, format: singles, variant: control}
+          - {focus: leafeonmega, format: singles, variant: pelt-bulk}
+          - {focus: leafeonmega, format: singles, variant: terrain-team}
+          - {focus: leafeonmega, format: singles, variant: terrain-bulk}
+          - {focus: leafeonmega, format: singles, variant: surge}
+          - {focus: leafeonmega, format: singles, variant: surge-bulk}
+          - {focus: leafeonmega, format: singles, variant: combined}
+          - {focus: leafeonmega, format: singles, variant: combined-bulk}
+          - {focus: lickilickymega, format: doubles, variant: control}
+          - {focus: lickilickymega, format: doubles, variant: thickfat-offense}
+          - {focus: lickilickymega, format: doubles, variant: triage}
+          - {focus: lickilickymega, format: doubles, variant: triage-offense}
+          - {focus: lickilickymega, format: doubles, variant: regenerator}
+          - {focus: lickilickymega, format: doubles, variant: regenerator-offense}
+          - {focus: leafeonmega, format: doubles, variant: control}
+          - {focus: leafeonmega, format: doubles, variant: pelt-bulk}
+          - {focus: leafeonmega, format: doubles, variant: terrain-team}
+          - {focus: leafeonmega, format: doubles, variant: terrain-bulk}
+          - {focus: leafeonmega, format: doubles, variant: surge}
+          - {focus: leafeonmega, format: doubles, variant: surge-bulk}
+          - {focus: leafeonmega, format: doubles, variant: combined}
+          - {focus: leafeonmega, format: doubles, variant: combined-bulk}
+    runs-on: ubuntu-latest
+    env:
+      SINNOH4_REVIEW_FOCUS: ${{ matrix.focus }}
+      SINNOH4_REVIEW_FORMAT: ${{ matrix.format }}
+      SINNOH4_REVIEW_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/sinnoh-batch-4-review.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sinnoh-batch-4-review-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sinnoh-batch-4-review-*
+          merge-multiple: true
+          path: reports/sinnoh-batch-4-review
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const variants=[{"focus":"lickilickymega","format":"singles","variant":"control"},{"focus":"lickilickymega","format":"singles","variant":"thickfat-offense"},{"focus":"lickilickymega","format":"singles","variant":"triage"},{"focus":"lickilickymega","format":"singles","variant":"triage-offense"},{"focus":"lickilickymega","format":"singles","variant":"regenerator"},{"focus":"lickilickymega","format":"singles","variant":"regenerator-offense"},{"focus":"leafeonmega","format":"singles","variant":"control"},{"focus":"leafeonmega","format":"singles","variant":"pelt-bulk"},{"focus":"leafeonmega","format":"singles","variant":"terrain-team"},{"focus":"leafeonmega","format":"singles","variant":"terrain-bulk"},{"focus":"leafeonmega","format":"singles","variant":"surge"},{"focus":"leafeonmega","format":"singles","variant":"surge-bulk"},{"focus":"leafeonmega","format":"singles","variant":"combined"},{"focus":"leafeonmega","format":"singles","variant":"combined-bulk"},{"focus":"lickilickymega","format":"doubles","variant":"control"},{"focus":"lickilickymega","format":"doubles","variant":"thickfat-offense"},{"focus":"lickilickymega","format":"doubles","variant":"triage"},{"focus":"lickilickymega","format":"doubles","variant":"triage-offense"},{"focus":"lickilickymega","format":"doubles","variant":"regenerator"},{"focus":"lickilickymega","format":"doubles","variant":"regenerator-offense"},{"focus":"leafeonmega","format":"doubles","variant":"control"},{"focus":"leafeonmega","format":"doubles","variant":"pelt-bulk"},{"focus":"leafeonmega","format":"doubles","variant":"terrain-team"},{"focus":"leafeonmega","format":"doubles","variant":"terrain-bulk"},{"focus":"leafeonmega","format":"doubles","variant":"surge"},{"focus":"leafeonmega","format":"doubles","variant":"surge-bulk"},{"focus":"leafeonmega","format":"doubles","variant":"combined"},{"focus":"leafeonmega","format":"doubles","variant":"combined-bulk"}],summary=[],missing=[];
+          for(const {focus,format,variant} of variants){
+            const file='reports/sinnoh-batch-4-review/'+focus+'-'+format+'-'+variant+'.json';
+            if(!existsSync(file)){missing.push({focus,format,variant});continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...rest}=JSON.parse(readFileSync(file,'utf8'));
+            summary.push(rest);
+          }
+          writeFileSync('reports/sinnoh-batch-4-review/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          console.log(JSON.stringify({completed:summary.length,missing}));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/sinnoh-batch-4-review
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Sinnoh batch 4 matched balance reports'
+            git push origin main
+          fi

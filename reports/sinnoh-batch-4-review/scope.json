@@ -1,0 +1,148 @@
+{
+  "sourceCommit": "4395c51ea395a23fcc8f3254fe01ff987e3b8ca6",
+  "entries": [
+    {
+      "focus": "lickilickymega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "lickilickymega",
+      "format": "singles",
+      "variant": "thickfat-offense"
+    },
+    {
+      "focus": "lickilickymega",
+      "format": "singles",
+      "variant": "triage"
+    },
+    {
+      "focus": "lickilickymega",
+      "format": "singles",
+      "variant": "triage-offense"
+    },
+    {
+      "focus": "lickilickymega",
+      "format": "singles",
+      "variant": "regenerator"
+    },
+    {
+      "focus": "lickilickymega",
+      "format": "singles",
+      "variant": "regenerator-offense"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "singles",
+      "variant": "pelt-bulk"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "singles",
+      "variant": "terrain-team"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "singles",
+      "variant": "terrain-bulk"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "singles",
+      "variant": "surge"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "singles",
+      "variant": "surge-bulk"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "singles",
+      "variant": "combined"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "singles",
+      "variant": "combined-bulk"
+    },
+    {
+      "focus": "lickilickymega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "lickilickymega",
+      "format": "doubles",
+      "variant": "thickfat-offense"
+    },
+    {
+      "focus": "lickilickymega",
+      "format": "doubles",
+      "variant": "triage"
+    },
+    {
+      "focus": "lickilickymega",
+      "format": "doubles",
+      "variant": "triage-offense"
+    },
+    {
+      "focus": "lickilickymega",
+      "format": "doubles",
+      "variant": "regenerator"
+    },
+    {
+      "focus": "lickilickymega",
+      "format": "doubles",
+      "variant": "regenerator-offense"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "doubles",
+      "variant": "pelt-bulk"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "doubles",
+      "variant": "terrain-team"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "doubles",
+      "variant": "terrain-bulk"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "doubles",
+      "variant": "surge"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "doubles",
+      "variant": "surge-bulk"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "doubles",
+      "variant": "combined"
+    },
+    {
+      "focus": "leafeonmega",
+      "format": "doubles",
+      "variant": "combined-bulk"
+    }
+  ],
+  "requestedBattles": 2800,
+  "combinedAbility": "Verdant Mantle (provisional): Grassy Surge + Grassy Pelt.",
+  "notes": "Same opponents, seeds, original stats; terrain trials replace one supporting slot with regular Grassy Surge Rillaboom. Triage offense includes Drain Punch if legal, otherwise Power Whip; Wish itself does not receive Triage priority. No experimental production changes."
+}
