@@ -205,7 +205,7 @@ rows.push(["Samurott-Mega","Torrent","","Adamant","bulkyPhysical","Razor Shell,A
 rows.push(["Watchog-Mega","Analytic","","Careful","bulkyPhysical","Super Fang|Knock Off|Thunder Wave|Hypnosis,Protect"]);
 rows.push(["Stoutland-Mega","Intimidate","","Adamant","physical","Double-Edge,Body Slam|Crunch|Superpower|Ice Fang,Play Rough"]);
 rows.push(["Liepard-Mega","Prankster","","Naive","physical","Knock Off|Sucker Punch|U-turn|Play Rough"]);
-rows.push(["Simisage-Mega","Overgrow","","Jolly","physical","Seed Bomb|Low Kick|Knock Off|U-turn"]);
+rows.push(["Simisage-Mega","Overgrow","","Jolly","physical","Seed Bomb|Low Kick|Knock Off|Rock Slide,Gunk Shot,Shadow Claw,Taunt"]);
 rows.push(["Simisear-Mega","Blaze","","Timid","special","Flamethrower|Psychic|Focus Blast|Nasty Plot"]);
 rows.push(["Simipour-Mega","Torrent","","Timid","special","Surf|Ice Beam|Grass Knot|Nasty Plot"]);
 rows.push(["Musharna-Mega","Synchronize","","Quiet","bulkySpecial","Psychic|Moonlight|Calm Mind|Dazzling Gleam"]);

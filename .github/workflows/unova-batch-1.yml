@@ -7,6 +7,8 @@ on:
       - '.github/workflows/unova-batch-1.yml'
       - 'src/unova-batch-1-benchmark.test.js'
       - 'src/unova-batch-1-release.test.js'
+      - 'src/preset-review.js'
+      - 'src/builds.js'
 permissions:
   contents: read
 jobs:
