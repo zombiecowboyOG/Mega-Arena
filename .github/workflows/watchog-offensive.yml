@@ -1,0 +1,76 @@
+name: Mega Watchog - offensive Lookout retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/watchog-offensive.yml'
+      - 'src/watchog-offensive-benchmark.test.js'
+      - 'src/watchog-offensive-release.test.js'
+      - 'src/watchog-lookout-trial.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        focus: [watchogmega]
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Run matched current and experimental configurations
+        run: |
+          node --test src/watchog-expanded-release.test.js src/watchog-offensive-release.test.js
+          EXPERIMENT_VARIANT=expanded node --test src/watchog-offensive-benchmark.test.js
+          EXPERIMENT_VARIANT=offensive node --test src/watchog-offensive-benchmark.test.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: watchog-offensive-${{ matrix.focus }}-${{ matrix.format }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: watchog-offensive-*
+          merge-multiple: true
+          path: reports/watchog-offensive
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"watchogmega","format":"singles","variant":"expanded"},{"focus":"watchogmega","format":"singles","variant":"offensive"},{"focus":"watchogmega","format":"doubles","variant":"expanded"},{"focus":"watchogmega","format":"doubles","variant":"offensive"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/watchog-offensive/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...result}=JSON.parse(readFileSync(file,'utf8'));summary.push(result);
+          }
+          writeFileSync('reports/watchog-offensive/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/watchog-offensive
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Watchog offensive Lookout reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi

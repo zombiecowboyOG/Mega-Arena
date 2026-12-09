@@ -4,7 +4,7 @@ export function installLookoutTrial(mod,variant){
  if(variant==='control')return mod;
  a.desc=a.desc.replace('30%','50%');a.shortDesc=a.shortDesc.replace('30%','50%');
  a.onSourceModifyDamage=function(damage,source,target,move){if(move.category!=='Status'&&this.effectState.revealed?.some(r=>r.foe===source&&r.move===move.id))return this.chainModify(.5);};
- if(variant==='expanded'){
+ if(['expanded','offensive'].includes(variant)){
   a.desc='Reveals each active foe’s highest-power damaging move on entry and each new foe’s strongest damaging move as it enters. Damage from those moves is reduced by 50% until Watchog switches out.';
   a.shortDesc='Reveals incoming foes’ strongest moves and reduces their damage by 50%.';
   // SwitchIn field handlers do not necessarily receive the incoming Pokemon.
@@ -22,6 +22,13 @@ export function installLookoutTrial(mod,variant){
   };
   a.onAnySwitchIn=revealIncoming;
   a.onUpdate=revealIncoming;
+ }
+ if(variant==='offensive'){
+  a.desc+=' Watchog also deals 30% more damage with ordinary damaging attacks against revealed opponents.';
+  a.shortDesc='Reveals incoming foes’ strongest moves, halves their damage, and boosts its own attacks against revealed foes by 30%.';
+  a.onModifyDamage=function(damage,source,target,move){
+   if(move.category!=='Status'&&this.effectState.revealed?.some(r=>r.foe===target))return this.chainModify(1.3);
+  };
  }
  return mod;
 }

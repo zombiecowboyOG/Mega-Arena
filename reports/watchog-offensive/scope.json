@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "focus": "watchogmega",
+      "format": "singles",
+      "variant": "expanded"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "singles",
+      "variant": "offensive"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "doubles",
+      "variant": "expanded"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "doubles",
+      "variant": "offensive"
+    }
+  ],
+  "requestedBattles": 400,
+  "referenceRun": "48391097123",
+  "expanded": "50% damage reduction against revealed moves; reveal newly entering foes",
+  "offensive": "Same as expanded plus 1.3x ordinary attack damage against revealed opponents. Fixed-damage moves such as Super Fang are not amplified.",
+  "method": "Matched original teams, sets, opponents and seeds; no permanent roster changes."
+}
