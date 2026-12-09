@@ -2,8 +2,8 @@
   "version": 2,
   "benchmark": "league-v2",
   "focus": "gorebyssmega",
-  "sourceCommit": "911da07c8c089d6bea66ecd7b0cde530ae4e9fb5",
-  "workflowRun": "48360617872",
+  "sourceCommit": "3be6e7c974163bcc7d09052315ae345f11a41f9c",
+  "workflowRun": "48361844129",
   "panel": {
     "focus": "gorebyssmega",
     "roster": 292,
