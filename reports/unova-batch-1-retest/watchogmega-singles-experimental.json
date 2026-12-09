@@ -65,72 +65,72 @@
     "tentacruelmega"
   ],
   "games": 100,
-  "wins": 44,
-  "losses": 55,
+  "wins": 48,
+  "losses": 51,
   "draws": 0,
   "limited": 1,
-  "winRate": 44.44444444444444,
+  "winRate": 48.484848484848484,
   "transformed": 65,
-  "survived": 6,
+  "survived": 10,
   "transformedCompleted": 64,
-  "averageDamage": 82.21764711193362,
-  "averageTurns": 31.17,
-  "averageActivations": 1.8615384615384616,
+  "averageDamage": 85.77629435440949,
+  "averageTurns": 30.87,
+  "averageActivations": 1.5692307692307692,
   "rolePerformance": {
     "samples": 65,
     "totals": {
-      "activeTurns": 341,
-      "switchIns": 59,
-      "attackAttempts": 208,
-      "damagingActions": 201,
-      "directKOs": 9,
+      "activeTurns": 317,
+      "switchIns": 49,
+      "attackAttempts": 198,
+      "damagingActions": 189,
+      "directKOs": 17,
       "setupKOs": 0,
-      "revengeKOs": 0,
+      "revengeKOs": 1,
       "priorityKOs": 0,
-      "physicalTaken": 2218.5185185185182,
-      "specialTaken": 2207.0987654320984,
-      "healing": 84.5679012345679,
+      "physicalTaken": 2113.2716049382716,
+      "specialTaken": 2214.5061728395062,
+      "healing": 12.345679012345677,
       "allyHealing": 0,
       "friendlyDamage": 0,
       "selfBoostStages": 0,
       "allyBoostStages": 0,
       "foeDebuffStages": 0,
-      "foeStatuses": 60,
+      "foeStatuses": 58,
       "protectionEvents": 0,
       "pivotExits": 0,
       "hazardsSet": 0,
       "hazardsRemoved": 0,
       "hazardDamage": 0,
-      "damage": 5344.147062275685,
-      "multiKOBattles": 1
+      "damage": 5575.459133036617,
+      "multiKOBattles": 2
     },
     "averages": {
-      "activeTurns": 5.246153846153846,
-      "switchIns": 0.9076923076923077,
-      "attackAttempts": 3.2,
-      "damagingActions": 3.0923076923076924,
-      "directKOs": 0.13846153846153847,
+      "activeTurns": 4.876923076923077,
+      "switchIns": 0.7538461538461538,
+      "attackAttempts": 3.046153846153846,
+      "damagingActions": 2.9076923076923076,
+      "directKOs": 0.26153846153846155,
       "setupKOs": 0,
-      "revengeKOs": 0,
+      "revengeKOs": 0.015384615384615385,
       "priorityKOs": 0,
-      "physicalTaken": 34.13105413105413,
-      "specialTaken": 33.95536562203228,
-      "healing": 1.3010446343779676,
+      "physicalTaken": 32.51187084520418,
+      "specialTaken": 34.0693257359924,
+      "healing": 0.18993352326685656,
       "allyHealing": 0,
       "friendlyDamage": 0,
       "selfBoostStages": 0,
       "allyBoostStages": 0,
       "foeDebuffStages": 0,
-      "foeStatuses": 0.9230769230769231,
+      "foeStatuses": 0.8923076923076924,
       "protectionEvents": 0,
       "pivotExits": 0,
       "hazardsSet": 0,
       "hazardsRemoved": 0,
       "hazardDamage": 0,
-      "damage": 82.21764711193362,
-      "multiKOBattles": 0.015384615384615385
+      "damage": 85.77629435440949,
+      "multiKOBattles": 0.03076923076923077
     },
-    "damagePerAttack": 25.693014722479255
+    "damagePerAttack": 28.158884510285944
   },
   "errors": [],
   "focusTeamSets": [
@@ -5244,38 +5244,38 @@
       }
     },
     {
-      "outcome": "loss",
+      "outcome": "win",
       "transformed": true,
-      "fainted": true,
-      "damage": 225.33530207948812,
+      "fainted": false,
+      "damage": 205.3309954472745,
       "activations": 2,
-      "turns": 57,
-      "moves": 11,
+      "turns": 75,
+      "moves": 8,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 17,
-        "switchIns": 1,
-        "attackAttempts": 10,
-        "damagingActions": 10,
+        "activeTurns": 12,
+        "switchIns": 0,
+        "attackAttempts": 8,
+        "damagingActions": 8,
         "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 29.320987654320987,
-        "specialTaken": 58.333333333333336,
+        "physicalTaken": 0,
+        "specialTaken": 53.39506172839506,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
-        "foeStatuses": 1,
+        "foeStatuses": 0,
         "protectionEvents": 0,
         "pivotExits": 0,
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 225.3353020794881,
+        "damage": 205.33099544727452,
         "multiKOBattles": 0
       },
       "scenario": 7,
@@ -5289,9 +5289,7 @@
       ],
       "utility": {
         "moves": {
-          "Knock Off": 9,
-          "Thunder Wave": 1,
-          "Super Fang": 1
+          "Knock Off": 8
         },
         "abilityEvents": {
           "ability: Lookout": 2
@@ -5304,7 +5302,7 @@
       "outcome": "win",
       "transformed": true,
       "fainted": false,
-      "damage": 34.22330097087378,
+      "damage": 42.23300970873786,
       "activations": 1,
       "turns": 18,
       "moves": 2,
@@ -5314,12 +5312,12 @@
         "switchIns": 0,
         "attackAttempts": 2,
         "damagingActions": 2,
-        "directKOs": 0,
+        "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
         "physicalTaken": 0,
-        "specialTaken": 12.654320987654323,
+        "specialTaken": 0,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
@@ -5332,7 +5330,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 34.22330097087378,
+        "damage": 42.23300970873786,
         "multiKOBattles": 0
       },
       "scenario": 8,
@@ -5410,7 +5408,7 @@
       "outcome": "win",
       "transformed": true,
       "fainted": false,
-      "damage": 138.67924528301887,
+      "damage": 141.50943396226415,
       "activations": 1,
       "turns": 37,
       "moves": 7,
@@ -5438,7 +5436,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 138.67924528301887,
+        "damage": 141.50943396226415,
         "multiKOBattles": 0
       },
       "scenario": 10,
@@ -5570,7 +5568,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 50,
-      "activations": 2,
+      "activations": 1,
       "turns": 23,
       "moves": 2,
       "roleMetricsVersion": 1,
@@ -5615,7 +5613,7 @@
           "Thunder Wave": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -5728,7 +5726,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 43.68600682593856,
-      "activations": 3,
+      "activations": 1,
       "turns": 24,
       "moves": 2,
       "roleMetricsVersion": 1,
@@ -5773,7 +5771,7 @@
           "Super Fang": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 3
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -5783,22 +5781,22 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 65.13981068436514,
+      "damage": 184.95437112392557,
       "activations": 3,
-      "turns": 62,
-      "moves": 4,
+      "turns": 48,
+      "moves": 7,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 5,
-        "switchIns": 2,
-        "attackAttempts": 3,
-        "damagingActions": 3,
+        "activeTurns": 7,
+        "switchIns": 1,
+        "attackAttempts": 6,
+        "damagingActions": 6,
         "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 0,
-        "specialTaken": 87.65432098765432,
+        "physicalTaken": 31.17283950617284,
+        "specialTaken": 44.1358024691358,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
@@ -5811,7 +5809,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 65.13981068436513,
+        "damage": 184.95437112392557,
         "multiKOBattles": 0
       },
       "scenario": 17,
@@ -5826,7 +5824,7 @@
       "utility": {
         "moves": {
           "Super Fang": 2,
-          "Knock Off": 1,
+          "Knock Off": 4,
           "Thunder Wave": 1
         },
         "abilityEvents": {
@@ -6051,7 +6049,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 0,
-      "activations": 2,
+      "activations": 1,
       "turns": 35,
       "moves": 2,
       "roleMetricsVersion": 1,
@@ -6096,7 +6094,7 @@
           "Thunder Wave": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -6157,8 +6155,8 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 48.383720930232556,
-      "activations": 1,
+      "damage": 52.38372093023255,
+      "activations": 2,
       "turns": 25,
       "moves": 4,
       "roleMetricsVersion": 1,
@@ -6185,7 +6183,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 48.383720930232556,
+        "damage": 52.383720930232556,
         "multiKOBattles": 0
       },
       "scenario": 24,
@@ -6204,7 +6202,7 @@
           "Thunder Wave": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 1
+          "ability: Lookout": 2
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -6267,25 +6265,25 @@
       }
     },
     {
-      "outcome": "loss",
+      "outcome": "win",
       "transformed": true,
-      "fainted": true,
-      "damage": 263.44947810543266,
-      "activations": 4,
-      "turns": 47,
-      "moves": 9,
+      "fainted": false,
+      "damage": 100,
+      "activations": 2,
+      "turns": 50,
+      "moves": 3,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 11,
-        "switchIns": 3,
-        "attackAttempts": 8,
-        "damagingActions": 8,
-        "directKOs": 0,
+        "activeTurns": 4,
+        "switchIns": 1,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 13.580246913580247,
-        "specialTaken": 81.79012345679013,
+        "physicalTaken": 0,
+        "specialTaken": 86.41975308641975,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
@@ -6298,7 +6296,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 263.4494781054326,
+        "damage": 100,
         "multiKOBattles": 0
       },
       "scenario": 26,
@@ -6313,28 +6311,28 @@
       "utility": {
         "moves": {
           "Thunder Wave": 1,
-          "Super Fang": 4,
-          "Knock Off": 4
+          "Super Fang": 1,
+          "Knock Off": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 4
+          "ability: Lookout": 2
         },
         "poisonEvents": 0,
         "snowEvents": 0
       }
     },
     {
-      "outcome": "loss",
+      "outcome": "win",
       "transformed": true,
       "fainted": true,
-      "damage": 36.234157745785645,
-      "activations": 3,
-      "turns": 57,
+      "damage": 47.051495016611284,
+      "activations": 2,
+      "turns": 53,
       "moves": 3,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 4,
-        "switchIns": 2,
+        "activeTurns": 3,
+        "switchIns": 1,
         "attackAttempts": 2,
         "damagingActions": 2,
         "directKOs": 0,
@@ -6355,7 +6353,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 36.23415774578565,
+        "damage": 47.05149501661129,
         "multiKOBattles": 0
       },
       "scenario": 27,
@@ -6373,7 +6371,7 @@
           "Hypnosis": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 3
+          "ability: Lookout": 2
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -6590,7 +6588,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 87.4251497005988,
-      "activations": 1,
+      "activations": 2,
       "turns": 30,
       "moves": 4,
       "roleMetricsVersion": 1,
@@ -6635,7 +6633,7 @@
           "Super Fang": 3
         },
         "abilityEvents": {
-          "ability: Lookout": 1
+          "ability: Lookout": 2
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -6698,39 +6696,39 @@
       }
     },
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 160.1120531214798,
-      "activations": 2,
-      "turns": 54,
-      "moves": 12,
+      "damage": 125.35665825084374,
+      "activations": 3,
+      "turns": 44,
+      "moves": 10,
       "roleMetricsVersion": 1,
       "roleMetrics": {
         "activeTurns": 12,
-        "switchIns": 1,
-        "attackAttempts": 8,
-        "damagingActions": 8,
-        "directKOs": 2,
+        "switchIns": 2,
+        "attackAttempts": 6,
+        "damagingActions": 6,
+        "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 16.666666666666668,
-        "specialTaken": 40.12345679012346,
+        "physicalTaken": 0,
+        "specialTaken": 100,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
-        "foeStatuses": 4,
+        "foeStatuses": 1,
         "protectionEvents": 0,
         "pivotExits": 0,
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 160.1120531214798,
-        "multiKOBattles": 1
+        "damage": 125.35665825084372,
+        "multiKOBattles": 0
       },
       "scenario": 34,
       "opponent": "absolmegaz",
@@ -6743,12 +6741,12 @@
       ],
       "utility": {
         "moves": {
-          "Knock Off": 4,
+          "Knock Off": 2,
           "Hypnosis": 4,
           "Super Fang": 4
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 3
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -7074,13 +7072,13 @@
       "transformed": true,
       "fainted": true,
       "damage": 74.50495049504951,
-      "activations": 3,
-      "turns": 35,
-      "moves": 6,
+      "activations": 1,
+      "turns": 32,
+      "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 7,
-        "switchIns": 2,
+        "activeTurns": 4,
+        "switchIns": 1,
         "attackAttempts": 2,
         "damagingActions": 2,
         "directKOs": 0,
@@ -7088,14 +7086,14 @@
         "revengeKOs": 0,
         "priorityKOs": 0,
         "physicalTaken": 0,
-        "specialTaken": 26.23456790123457,
+        "specialTaken": 36.111111111111114,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
-        "foeStatuses": 3,
+        "foeStatuses": 1,
         "protectionEvents": 0,
         "pivotExits": 0,
         "hazardsSet": 0,
@@ -7117,11 +7115,11 @@
         "moves": {
           "Thunder Wave": 1,
           "Super Fang": 1,
-          "Hypnosis": 4,
+          "Hypnosis": 2,
           "Knock Off": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 3
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -7131,21 +7129,21 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 144.25,
-      "activations": 2,
-      "turns": 55,
-      "moves": 4,
+      "damage": 45.25,
+      "activations": 1,
+      "turns": 52,
+      "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 4,
+        "activeTurns": 1,
         "switchIns": 1,
-        "attackAttempts": 4,
-        "damagingActions": 4,
+        "attackAttempts": 1,
+        "damagingActions": 1,
         "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 45.37037037037037,
+        "physicalTaken": 45.370370370370374,
         "specialTaken": 0,
         "healing": 0,
         "allyHealing": 0,
@@ -7159,7 +7157,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 144.25,
+        "damage": 45.25,
         "multiKOBattles": 0
       },
       "scenario": 42,
@@ -7173,10 +7171,10 @@
       ],
       "utility": {
         "moves": {
-          "Super Fang": 4
+          "Super Fang": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -7187,7 +7185,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 100.00000000000001,
-      "activations": 1,
+      "activations": 3,
       "turns": 27,
       "moves": 6,
       "roleMetricsVersion": 1,
@@ -7233,7 +7231,7 @@
           "Knock Off": 2
         },
         "abilityEvents": {
-          "ability: Lookout": 1
+          "ability: Lookout": 3
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -7243,22 +7241,22 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 156.9723974763407,
-      "activations": 1,
-      "turns": 18,
+      "damage": 232.01892744479494,
+      "activations": 3,
+      "turns": 16,
       "moves": 6,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 5,
-        "switchIns": 0,
+        "activeTurns": 6,
+        "switchIns": 1,
         "attackAttempts": 5,
-        "damagingActions": 5,
-        "directKOs": 0,
+        "damagingActions": 4,
+        "directKOs": 1,
         "setupKOs": 0,
-        "revengeKOs": 0,
+        "revengeKOs": 1,
         "priorityKOs": 0,
-        "physicalTaken": 100,
-        "specialTaken": 0,
+        "physicalTaken": 74.69135802469137,
+        "specialTaken": 25.308641975308642,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
@@ -7271,7 +7269,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 156.9723974763407,
+        "damage": 232.01892744479494,
         "multiKOBattles": 0
       },
       "scenario": 44,
@@ -7285,12 +7283,12 @@
       ],
       "utility": {
         "moves": {
-          "Knock Off": 3,
+          "Knock Off": 1,
           "Thunder Wave": 1,
-          "Super Fang": 2
+          "Super Fang": 4
         },
         "abilityEvents": {
-          "ability: Lookout": 1
+          "ability: Lookout": 3
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -7301,7 +7299,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 50,
-      "activations": 2,
+      "activations": 1,
       "turns": 24,
       "moves": 2,
       "roleMetricsVersion": 1,
@@ -7346,7 +7344,7 @@
           "Hypnosis": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -7357,7 +7355,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 50,
-      "activations": 2,
+      "activations": 1,
       "turns": 26,
       "moves": 1,
       "roleMetricsVersion": 1,
@@ -7401,33 +7399,33 @@
           "Super Fang": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
       }
     },
     {
-      "outcome": "loss",
+      "outcome": "win",
       "transformed": true,
-      "fainted": true,
-      "damage": 347.3252737787621,
-      "activations": 11,
-      "turns": 84,
-      "moves": 22,
+      "fainted": false,
+      "damage": 128.39916328288422,
+      "activations": 2,
+      "turns": 50,
+      "moves": 6,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 38,
-        "switchIns": 10,
-        "attackAttempts": 22,
-        "damagingActions": 22,
+        "activeTurns": 7,
+        "switchIns": 1,
+        "attackAttempts": 6,
+        "damagingActions": 6,
         "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 143.20987654320987,
-        "specialTaken": 41.358024691358025,
-        "healing": 84.5679012345679,
+        "physicalTaken": 0,
+        "specialTaken": 75.92592592592592,
+        "healing": 12.345679012345677,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
@@ -7439,7 +7437,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 347.325273778762,
+        "damage": 128.39916328288422,
         "multiKOBattles": 0
       },
       "scenario": 47,
@@ -7453,10 +7451,10 @@
       ],
       "utility": {
         "moves": {
-          "Knock Off": 22
+          "Knock Off": 6
         },
         "abilityEvents": {
-          "ability: Lookout": 11
+          "ability: Lookout": 2
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -7569,12 +7567,12 @@
       "transformed": true,
       "fainted": true,
       "damage": 19.587628865979383,
-      "activations": 3,
+      "activations": 2,
       "turns": 150,
       "moves": 3,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 6,
+        "activeTurns": 5,
         "switchIns": 3,
         "attackAttempts": 1,
         "damagingActions": 1,
@@ -7582,7 +7580,7 @@
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 45.98765432098765,
+        "physicalTaken": 51.85185185185185,
         "specialTaken": 0,
         "healing": 0,
         "allyHealing": 0,
@@ -7614,7 +7612,7 @@
           "Thunder Wave": 2
         },
         "abilityEvents": {
-          "ability: Lookout": 3
+          "ability: Lookout": 2
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -7624,8 +7622,8 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 48.392291734905555,
-      "activations": 2,
+      "damage": 51.008570804673,
+      "activations": 1,
       "turns": 60,
       "moves": 6,
       "roleMetricsVersion": 1,
@@ -7652,7 +7650,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 48.392291734905555,
+        "damage": 51.008570804673,
         "multiKOBattles": 0
       },
       "scenario": 51,
@@ -7671,7 +7669,7 @@
           "Super Fang": 2
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -7733,7 +7731,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 80.8383233532934,
-      "activations": 2,
+      "activations": 1,
       "turns": 54,
       "moves": 3,
       "roleMetricsVersion": 1,
@@ -7778,7 +7776,7 @@
           "Hypnosis": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -7788,22 +7786,22 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 99.78582951658663,
+      "damage": 73.86934673366834,
       "activations": 2,
-      "turns": 31,
+      "turns": 37,
       "moves": 5,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 6,
-        "switchIns": 1,
+        "activeTurns": 7,
+        "switchIns": 2,
         "attackAttempts": 4,
-        "damagingActions": 4,
-        "directKOs": 0,
+        "damagingActions": 3,
+        "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 25,
-        "specialTaken": 32.407407407407405,
+        "physicalTaken": 0,
+        "specialTaken": 45.06172839506173,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
@@ -7816,7 +7814,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 99.78582951658663,
+        "damage": 73.86934673366834,
         "multiKOBattles": 0
       },
       "scenario": 54,
@@ -7831,8 +7829,8 @@
       "utility": {
         "moves": {
           "Hypnosis": 1,
-          "Super Fang": 2,
-          "Knock Off": 2
+          "Super Fang": 3,
+          "Knock Off": 1
         },
         "abilityEvents": {
           "ability: Lookout": 2
@@ -7952,7 +7950,7 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 34.009009009009006,
+      "damage": 36.711711711711715,
       "activations": 1,
       "turns": 18,
       "moves": 4,
@@ -7980,7 +7978,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 34.009009009009006,
+        "damage": 36.711711711711715,
         "multiKOBattles": 0
       },
       "scenario": 57,
@@ -8066,7 +8064,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 162.13186813186815,
-      "activations": 1,
+      "activations": 2,
       "turns": 21,
       "moves": 8,
       "roleMetricsVersion": 1,
@@ -8111,7 +8109,7 @@
           "Hypnosis": 2
         },
         "abilityEvents": {
-          "ability: Lookout": 1
+          "ability: Lookout": 2
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -8121,36 +8119,36 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 122.00086682644822,
-      "activations": 1,
-      "turns": 40,
-      "moves": 9,
+      "damage": 308.6717216333893,
+      "activations": 5,
+      "turns": 56,
+      "moves": 15,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 8,
-        "switchIns": 0,
-        "attackAttempts": 6,
-        "damagingActions": 6,
-        "directKOs": 1,
+        "activeTurns": 20,
+        "switchIns": 1,
+        "attackAttempts": 10,
+        "damagingActions": 10,
+        "directKOs": 2,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
         "physicalTaken": 0,
-        "specialTaken": 100,
+        "specialTaken": 89.50617283950618,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
-        "foeStatuses": 3,
+        "foeStatuses": 5,
         "protectionEvents": 0,
         "pivotExits": 0,
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 122.00086682644822,
-        "multiKOBattles": 0
+        "damage": 308.6717216333893,
+        "multiKOBattles": 1
       },
       "scenario": 60,
       "opponent": "pidgeotmega",
@@ -8163,13 +8161,13 @@
       ],
       "utility": {
         "moves": {
-          "Hypnosis": 2,
-          "Super Fang": 3,
-          "Knock Off": 3,
-          "Thunder Wave": 1
+          "Hypnosis": 3,
+          "Super Fang": 8,
+          "Knock Off": 2,
+          "Thunder Wave": 2
         },
         "abilityEvents": {
-          "ability: Lookout": 1
+          "ability: Lookout": 5
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -8179,9 +8177,9 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 85.64356435643563,
+      "damage": 110.14851485148516,
       "activations": 1,
-      "turns": 44,
+      "turns": 40,
       "moves": 11,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -8194,7 +8192,7 @@
         "revengeKOs": 0,
         "priorityKOs": 0,
         "physicalTaken": 0,
-        "specialTaken": 38.2716049382716,
+        "specialTaken": 33.641975308641975,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
@@ -8207,7 +8205,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 85.64356435643565,
+        "damage": 110.14851485148515,
         "multiKOBattles": 0
       },
       "scenario": 61,
@@ -8341,16 +8339,16 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 196.16860465116278,
-      "activations": 3,
-      "turns": 26,
-      "moves": 6,
+      "damage": 146.75,
+      "activations": 2,
+      "turns": 24,
+      "moves": 5,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 7,
-        "switchIns": 2,
-        "attackAttempts": 4,
-        "damagingActions": 4,
+        "activeTurns": 5,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 3,
         "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
@@ -8369,7 +8367,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 196.16860465116278,
+        "damage": 146.75,
         "multiKOBattles": 0
       },
       "scenario": 64,
@@ -8383,12 +8381,11 @@
       ],
       "utility": {
         "moves": {
-          "Super Fang": 4,
-          "Thunder Wave": 1,
-          "Hypnosis": 1
+          "Super Fang": 3,
+          "Thunder Wave": 2
         },
         "abilityEvents": {
-          "ability: Lookout": 3
+          "ability: Lookout": 2
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -8455,7 +8452,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 50,
-      "activations": 2,
+      "activations": 1,
       "turns": 30,
       "moves": 2,
       "roleMetricsVersion": 1,
@@ -8499,7 +8496,7 @@
           "Super Fang": 2
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -8724,7 +8721,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 62.5,
-      "activations": 3,
+      "activations": 1,
       "turns": 29,
       "moves": 4,
       "roleMetricsVersion": 1,
@@ -8769,7 +8766,7 @@
           "Thunder Wave": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 3
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -8779,22 +8776,22 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 104.23280423280423,
-      "activations": 2,
-      "turns": 52,
-      "moves": 5,
+      "damage": 155.29100529100532,
+      "activations": 1,
+      "turns": 56,
+      "moves": 6,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 6,
-        "switchIns": 1,
-        "attackAttempts": 5,
-        "damagingActions": 5,
+        "activeTurns": 9,
+        "switchIns": 2,
+        "attackAttempts": 6,
+        "damagingActions": 6,
         "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 11.728395061728396,
-        "specialTaken": 69.44444444444444,
+        "physicalTaken": 45.370370370370374,
+        "specialTaken": 35.80246913580246,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
@@ -8807,7 +8804,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 104.23280423280423,
+        "damage": 155.29100529100532,
         "multiKOBattles": 0
       },
       "scenario": 72,
@@ -8821,10 +8818,10 @@
       ],
       "utility": {
         "moves": {
-          "Knock Off": 5
+          "Knock Off": 6
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -9046,21 +9043,21 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 56.08164983164983,
-      "activations": 4,
-      "turns": 26,
-      "moves": 5,
+      "damage": 101.08164983164983,
+      "activations": 2,
+      "turns": 28,
+      "moves": 6,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 7,
-        "switchIns": 3,
-        "attackAttempts": 3,
-        "damagingActions": 3,
+        "activeTurns": 6,
+        "switchIns": 1,
+        "attackAttempts": 4,
+        "damagingActions": 4,
         "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 62.96296296296296,
+        "physicalTaken": 69.1358024691358,
         "specialTaken": 0,
         "healing": 0,
         "allyHealing": 0,
@@ -9074,7 +9071,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 56.08164983164984,
+        "damage": 101.08164983164984,
         "multiKOBattles": 0
       },
       "scenario": 77,
@@ -9089,11 +9086,11 @@
       "utility": {
         "moves": {
           "Thunder Wave": 2,
-          "Super Fang": 2,
+          "Super Fang": 3,
           "Knock Off": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 4
+          "ability: Lookout": 2
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -9311,16 +9308,16 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 331.25,
+      "damage": 372.25,
       "activations": 2,
-      "turns": 31,
-      "moves": 13,
+      "turns": 32,
+      "moves": 14,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 14,
+        "activeTurns": 15,
         "switchIns": 1,
-        "attackAttempts": 12,
-        "damagingActions": 11,
+        "attackAttempts": 13,
+        "damagingActions": 12,
         "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
@@ -9339,7 +9336,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 331.25,
+        "damage": 372.25,
         "multiKOBattles": 0
       },
       "scenario": 82,
@@ -9353,7 +9350,7 @@
       ],
       "utility": {
         "moves": {
-          "Super Fang": 11,
+          "Super Fang": 12,
           "Thunder Wave": 1,
           "Knock Off": 1
         },
@@ -9368,17 +9365,17 @@
       "outcome": "win",
       "transformed": true,
       "fainted": false,
-      "damage": 137.86982248520712,
-      "activations": 1,
+      "damage": 150.00000000000003,
+      "activations": 2,
       "turns": 24,
-      "moves": 5,
+      "moves": 6,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 5,
+        "activeTurns": 6,
         "switchIns": 0,
-        "attackAttempts": 4,
-        "damagingActions": 4,
-        "directKOs": 0,
+        "attackAttempts": 5,
+        "damagingActions": 5,
+        "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
@@ -9396,7 +9393,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 137.8698224852071,
+        "damage": 150.00000000000003,
         "multiKOBattles": 0
       },
       "scenario": 83,
@@ -9412,10 +9409,10 @@
         "moves": {
           "Super Fang": 3,
           "Hypnosis": 1,
-          "Knock Off": 1
+          "Knock Off": 2
         },
         "abilityEvents": {
-          "ability: Lookout": 1
+          "ability: Lookout": 2
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -9425,35 +9422,35 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 166.14583333333334,
-      "activations": 3,
-      "turns": 21,
-      "moves": 7,
+      "damage": 289.9833070452156,
+      "activations": 4,
+      "turns": 30,
+      "moves": 10,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 8,
+        "activeTurns": 11,
         "switchIns": 2,
-        "attackAttempts": 4,
-        "damagingActions": 4,
+        "attackAttempts": 8,
+        "damagingActions": 8,
         "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 22.53086419753086,
-        "specialTaken": 77.46913580246914,
+        "physicalTaken": 100,
+        "specialTaken": 0,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
-        "foeStatuses": 1,
+        "foeStatuses": 2,
         "protectionEvents": 0,
         "pivotExits": 0,
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 166.14583333333334,
+        "damage": 289.9833070452156,
         "multiKOBattles": 0
       },
       "scenario": 84,
@@ -9467,12 +9464,13 @@
       ],
       "utility": {
         "moves": {
-          "Super Fang": 2,
-          "Hypnosis": 3,
-          "Knock Off": 2
+          "Super Fang": 5,
+          "Hypnosis": 1,
+          "Knock Off": 3,
+          "Thunder Wave": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 3
+          "ability: Lookout": 4
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -9483,7 +9481,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 0,
-      "activations": 2,
+      "activations": 1,
       "turns": 61,
       "moves": 1,
       "roleMetricsVersion": 1,
@@ -9527,7 +9525,7 @@
           "Thunder Wave": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -9538,7 +9536,7 @@
       "transformed": true,
       "fainted": true,
       "damage": 74.87437185929649,
-      "activations": 2,
+      "activations": 1,
       "turns": 38,
       "moves": 2,
       "roleMetricsVersion": 1,
@@ -9582,7 +9580,7 @@
           "Super Fang": 2
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -9592,17 +9590,17 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 49.853372434017594,
-      "activations": 1,
-      "turns": 40,
-      "moves": 3,
+      "damage": 184.30232558139537,
+      "activations": 3,
+      "turns": 31,
+      "moves": 8,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 3,
-        "switchIns": 0,
-        "attackAttempts": 1,
-        "damagingActions": 1,
-        "directKOs": 0,
+        "activeTurns": 10,
+        "switchIns": 2,
+        "attackAttempts": 5,
+        "damagingActions": 5,
+        "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
@@ -9614,13 +9612,13 @@
         "selfBoostStages": 0,
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
-        "foeStatuses": 1,
+        "foeStatuses": 2,
         "protectionEvents": 0,
         "pivotExits": 0,
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 49.853372434017594,
+        "damage": 184.30232558139534,
         "multiKOBattles": 0
       },
       "scenario": 87,
@@ -9634,11 +9632,12 @@
       ],
       "utility": {
         "moves": {
-          "Hypnosis": 2,
-          "Super Fang": 1
+          "Hypnosis": 3,
+          "Super Fang": 3,
+          "Knock Off": 2
         },
         "abilityEvents": {
-          "ability: Lookout": 1
+          "ability: Lookout": 3
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -9702,12 +9701,12 @@
       "transformed": true,
       "fainted": true,
       "damage": 74.74747474747474,
-      "activations": 2,
-      "turns": 29,
-      "moves": 5,
+      "activations": 1,
+      "turns": 28,
+      "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 5,
+        "activeTurns": 4,
         "switchIns": 1,
         "attackAttempts": 2,
         "damagingActions": 2,
@@ -9716,14 +9715,14 @@
         "revengeKOs": 0,
         "priorityKOs": 0,
         "physicalTaken": 0,
-        "specialTaken": 80.55555555555557,
+        "specialTaken": 87.65432098765433,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
-        "foeStatuses": 2,
+        "foeStatuses": 1,
         "protectionEvents": 0,
         "pivotExits": 0,
         "hazardsSet": 0,
@@ -9745,10 +9744,10 @@
         "moves": {
           "Thunder Wave": 1,
           "Super Fang": 2,
-          "Hypnosis": 2
+          "Hypnosis": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -9911,8 +9910,8 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 33.93782383419689,
-      "activations": 2,
+      "damage": 37.82383419689119,
+      "activations": 1,
       "turns": 26,
       "moves": 3,
       "roleMetricsVersion": 1,
@@ -9939,7 +9938,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 33.93782383419689,
+        "damage": 37.82383419689119,
         "multiKOBattles": 0
       },
       "scenario": 93,
@@ -9958,7 +9957,7 @@
           "Knock Off": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -10018,39 +10017,39 @@
       }
     },
     {
-      "outcome": "loss",
+      "outcome": "win",
       "transformed": true,
-      "fainted": true,
-      "damage": 150.99009900990097,
+      "fainted": false,
+      "damage": 142.65136659646066,
       "activations": 2,
-      "turns": 43,
-      "moves": 8,
+      "turns": 41,
+      "moves": 9,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 9,
-        "switchIns": 1,
-        "attackAttempts": 4,
-        "damagingActions": 4,
-        "directKOs": 0,
+        "activeTurns": 10,
+        "switchIns": 2,
+        "attackAttempts": 5,
+        "damagingActions": 5,
+        "directKOs": 2,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
         "physicalTaken": 0,
-        "specialTaken": 7.407407407407407,
+        "specialTaken": 35.49382716049382,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
-        "foeStatuses": 2,
+        "foeStatuses": 3,
         "protectionEvents": 0,
         "pivotExits": 0,
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 150.99009900990097,
-        "multiKOBattles": 0
+        "damage": 142.65136659646066,
+        "multiKOBattles": 1
       },
       "scenario": 95,
       "opponent": "venomothmega",
@@ -10063,8 +10062,9 @@
       ],
       "utility": {
         "moves": {
-          "Hypnosis": 4,
-          "Knock Off": 4
+          "Hypnosis": 1,
+          "Knock Off": 5,
+          "Thunder Wave": 3
         },
         "abilityEvents": {
           "ability: Lookout": 2
@@ -10128,7 +10128,7 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 181.75675675675674,
+      "damage": 181.75675675675677,
       "activations": 1,
       "turns": 110,
       "moves": 9,
@@ -10185,8 +10185,8 @@
       "outcome": "win",
       "transformed": true,
       "fainted": false,
-      "damage": 23.0201975125833,
-      "activations": 1,
+      "damage": 25.767450259836046,
+      "activations": 2,
       "turns": 38,
       "moves": 6,
       "roleMetricsVersion": 1,
@@ -10213,7 +10213,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 23.020197512583294,
+        "damage": 25.767450259836043,
         "multiKOBattles": 0
       },
       "scenario": 98,
@@ -10232,7 +10232,7 @@
           "Super Fang": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 1
+          "ability: Lookout": 2
         },
         "poisonEvents": 0,
         "snowEvents": 0
@@ -10243,12 +10243,12 @@
       "transformed": true,
       "fainted": true,
       "damage": 0,
-      "activations": 2,
-      "turns": 23,
+      "activations": 1,
+      "turns": 22,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 3,
+        "activeTurns": 2,
         "switchIns": 1,
         "attackAttempts": 1,
         "damagingActions": 0,
@@ -10256,8 +10256,8 @@
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 6.481481481481482,
-        "specialTaken": 37.03703703703704,
+        "physicalTaken": 0,
+        "specialTaken": 49.691358024691354,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
@@ -10288,13 +10288,13 @@
           "Super Fang": 1
         },
         "abilityEvents": {
-          "ability: Lookout": 2
+          "ability: Lookout": 1
         },
         "poisonEvents": 0,
         "snowEvents": 0
       }
     }
   ],
-  "sourceCommit": "e0351a4cbae514e5893bef726e3bf14eeb849de0",
-  "workflowRun": "48389509795"
+  "sourceCommit": "cb49288dec2e650835361952cc33e15c3af42010",
+  "workflowRun": "48392495623"
 }
