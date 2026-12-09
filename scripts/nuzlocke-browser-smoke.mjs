@@ -27,6 +27,10 @@ try{
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('Browser exception:',e.message)});page.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource'))console.error('Browser console:',m.text())});
   const url='http://127.0.0.1:'+server.address().port+'/';
   await page.goto(url,{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('nav [data-tab]').count(),14);
+  assert.ok(await page.locator('nav').evaluate(el=>el.scrollWidth>el.clientWidth),'Mobile navigation is horizontally scrollable');
+  assert.ok(await page.locator('nav [data-tab="battle"]').evaluate(el=>el.getBoundingClientRect().height>=44),'Navigation has touch-sized controls');
+  assert.equal(await page.locator('#collection-panel .compact-rules').evaluate(el=>el.open),false);
   await page.locator('[data-tab="pwt"]').click();assert.ok(await page.locator('#pwt-start').isDisabled());assert.match(await page.locator('#pwt-unlock').textContent(),/seven trainers/);
   await page.locator('[data-tab="multi"]').click();assert.ok(await page.locator('#multi-start').isDisabled());assert.match(await page.locator('#multi-completion').textContent(),/\/3 distinct trainers unlocked/);
   await page.locator('[data-tab="battleroyal"]').click();assert.ok(await page.locator('#multi-start').isDisabled());
