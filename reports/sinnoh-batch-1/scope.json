@@ -1,0 +1,21 @@
+{
+  "source": "Master Megas - Sinnoh Complete.pdf",
+  "species": 10,
+  "forms": 12,
+  "ids": [
+    "torterramega",
+    "infernapemega",
+    "empoleonmega",
+    "bibarelmega",
+    "kricketunemega",
+    "luxraymega",
+    "roserademega",
+    "rampardosmega",
+    "bastiodonmega",
+    "wormadammega",
+    "wormadamsandymega",
+    "wormadamtrashmega"
+  ],
+  "battles": 2400,
+  "notes": "Official Staraptor skipped. Three Wormadam cloaks use one shared stone. All stats/abilities/added moves from approved master; sample builds selected for testing."
+}

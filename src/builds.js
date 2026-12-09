@@ -129,6 +129,18 @@ rows.push(["Deoxys-Mega","Pressure","","Timid","special","Psychic|Ice Beam|Recov
 rows.push(["Deoxys-Attack-Mega","Pressure","","Timid","special","Psychic|Ice Beam|Recover|Nasty Plot"]);
 rows.push(["Deoxys-Defense-Mega","Pressure","","Timid","special","Psychic|Ice Beam|Recover|Nasty Plot"]);
 rows.push(["Deoxys-Speed-Mega","Pressure","","Timid","special","Psychic|Ice Beam|Recover|Nasty Plot"]);
+rows.push(["Torterra-Mega","Overgrow","","Adamant","bulkyPhysical","Wood Hammer|Earthquake|Synthesis|Shell Smash,Stealth Rock"]);
+rows.push(["Infernape-Mega","Blaze","","Naive","special","Close Combat|Flamethrower|U-turn,Thunder Punch|Grass Knot,Mach Punch"]);
+rows.push(["Empoleon-Mega","Torrent","","Modest","bulkySpecial","Surf|Flash Cannon|Ice Beam,Grass Knot|Roost,Stealth Rock"]);
+rows.push(["Bibarel-Mega","Simple","","Adamant","bulkyPhysical","Swords Dance,Curse|Liquidation,Waterfall|Aqua Jet|Return,Body Slam,Double-Edge"]);
+rows.push(["Kricketune-Mega","Technician","","Timid","special","Boomburst|Bug Buzz|Sticky Web|Taunt,Giga Drain,Knock Off"]);
+rows.push(["Luxray-Mega","Intimidate","","Adamant","bulkyPhysical","Wild Charge,Thunder Fang|Crunch|Ice Fang,Psychic Fangs|Volt Switch,Superpower"]);
+rows.push(["Roserade-Mega","Natural Cure","","Timid","special","Magical Leaf|Sludge Bomb|Hidden Power Fire,Weather Ball,Extrasensory|Sleep Powder,Spikes"]);
+rows.push(["Rampardos-Mega","Mold Breaker","","Adamant","bulkyPhysical","Head Smash|Double-Edge|Earthquake,Earth Power|Fire Punch,Hammer Arm"]);
+rows.push(["Bastiodon-Mega","Sturdy","","Relaxed","physicalwall","Body Press|Iron Defense|Stealth Rock|Metal Burst,Roar,Toxic"]);
+rows.push(["Wormadam-Mega","Anticipation","","Modest","bulkySpecial","Giga Drain|Bug Buzz|Quiver Dance,Synthesis|Psychic,Protect"]);
+rows.push(["Wormadam-Sandy-Mega","Anticipation","","Adamant","bulkyPhysical","Earthquake|Bug Bite,Leech Life|Shore Up|Stealth Rock,Protect"]);
+rows.push(["Wormadam-Trash-Mega","Anticipation","","Relaxed","physicalwall","Body Press|Iron Defense|Gyro Ball,Iron Head|Rest,Protect"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

@@ -5,7 +5,7 @@ import {customMegas} from './roster.js';
 import {zaSpriteKeys,zaSprites,zaSpriteSource} from './za-sprites.js';
 const zaByKey=new Map(zaSprites.map(s=>[s.key,s.id]));
 const spriteId=species=>speciesOf(species).toLowerCase().replace(/[^a-z0-9]/g,'');
-const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),m.base.startsWith('Deoxys')?m.base.toLowerCase():spriteId(m.base)]));
+const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),(m.base.startsWith('Deoxys')||m.base.startsWith('Wormadam'))?m.base.toLowerCase():spriteId(m.base)]));
 // Showdown sprite IDs omit punctuation in species names, but keep the
 // separator between a base species and a genuine alternate form.
 const punctuationBases=['ho-oh','porygon-z','jangmo-o','hakamo-o','kommo-o','wo-chien','chien-pao','ting-lu','chi-yu'];
