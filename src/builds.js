@@ -138,9 +138,19 @@ rows.push(["Luxray-Mega","Intimidate","","Adamant","bulkyPhysical","Wild Charge,
 rows.push(["Roserade-Mega","Natural Cure","","Timid","special","Magical Leaf|Sludge Bomb|Hidden Power Fire,Weather Ball,Extrasensory|Sleep Powder,Spikes"]);
 rows.push(["Rampardos-Mega","Mold Breaker","","Adamant","bulkyPhysical","Head Smash|Double-Edge|Earthquake,Earth Power|Fire Punch,Hammer Arm"]);
 rows.push(["Bastiodon-Mega","Sturdy","","Relaxed","physicalwall","Body Press|Iron Defense|Stealth Rock|Metal Burst,Roar,Toxic"]);
-rows.push(["Wormadam-Mega","Anticipation","","Modest","bulkySpecial","Giga Drain|Bug Buzz|Quiver Dance,Synthesis|Psychic,Protect"]);
+rows.push(["Wormadam-Mega","Anticipation","","Bold","physicalwall","Giga Drain|Bug Buzz|Synthesis|Quiver Dance"]);
 rows.push(["Wormadam-Sandy-Mega","Anticipation","","Adamant","bulkyPhysical","Earthquake|Bug Bite,Leech Life|Shore Up|Stealth Rock,Protect"]);
 rows.push(["Wormadam-Trash-Mega","Anticipation","","Relaxed","physicalwall","Body Press|Iron Defense|Gyro Ball,Iron Head|Rest,Protect"]);
+rows.push(["Mothim-Mega","Tinted Lens","","Timid","special","Quiver Dance|Bug Buzz|Air Slash,Hurricane|Giga Drain,Psychic"]);
+rows.push(["Vespiquen-Mega","Pressure","","Impish","physicalwall","Attack Order|Defend Order|Heal Order|Toxic,Power Gem,Aerial Ace"]);
+rows.push(["Pachirisu-Mega","Volt Absorb","","Careful","specialwall","Super Fang|Nuzzle|U-turn,Volt Switch|Toxic,Protect"]);
+rows.push(["Floatzel-Mega","Swift Swim","","Jolly","physical","Wave Crash,Liquidation|Aqua Jet|Ice Spinner,Ice Punch|Crunch,Ice Fang"]);
+rows.push(["Cherrim-Mega","Flower Gift","","Adamant","bulkyPhysical","Seed Bomb,Petal Blizzard,Bullet Seed|Play Rough|Sunny Day|Synthesis"]);
+rows.push(["Gastrodon-Mega","Storm Drain","","Quiet","bulkySpecial","Earth Power|Surf,Scald|Recover|Ice Beam"]);
+rows.push(["Ambipom-Mega","Technician","","Jolly","physical","Tail Slap|Arm Thrust|Knock Off|U-turn"]);
+rows.push(["Drifblim-Mega","Unburden","","Modest","bulkySpecial","Shadow Ball|Air Slash,Hurricane|Will-O-Wisp,Strength Sap|Memento,Destiny Bond"]);
+rows.push(["Mismagius-Mega","Levitate","","Timid","special","Shadow Ball|Nasty Plot|Mystical Fire,Dazzling Gleam|Taunt,Power Gem"]);
+rows.push(["Honchkrow-Mega","Super Luck","","Adamant","bulkyPhysical","Night Slash|Brave Bird|Sucker Punch|Roost,Superpower"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

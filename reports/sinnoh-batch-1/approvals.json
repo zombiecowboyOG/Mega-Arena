@@ -12,11 +12,10 @@
     "wormadamsandymega",
     "wormadamtrashmega",
     "kricketunemega",
-    "roserademega"
-  ],
-  "pending": [
+    "roserademega",
     "wormadammega"
   ],
+  "pending": [],
   "retainsOriginalCanon": false,
   "retestRun": "48212544633",
   "kricketune": {
@@ -37,5 +36,37 @@
     "singles": 59,
     "doubles": 38,
     "change": "Original build retained"
+  },
+  "wormadamPlant": {
+    "stats": [
+      60,
+      49,
+      130,
+      114,
+      125,
+      46
+    ],
+    "ability": "Triage",
+    "singles": 49,
+    "doubles": 41,
+    "workflowRun": "48213983081",
+    "nature": "Bold",
+    "evs": {
+      "hp": 252,
+      "def": 252,
+      "spd": 4
+    },
+    "singlesMoves": [
+      "Giga Drain",
+      "Bug Buzz",
+      "Synthesis",
+      "Quiver Dance"
+    ],
+    "doublesMoves": [
+      "Giga Drain",
+      "Struggle Bug",
+      "Synthesis",
+      "Protect"
+    ]
   }
 }

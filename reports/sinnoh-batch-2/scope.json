@@ -1,0 +1,19 @@
+{
+  "source": "Master Megas - Sinnoh Complete.pdf",
+  "species": 10,
+  "forms": 10,
+  "ids": [
+    "mothimmega",
+    "vespiquenmega",
+    "pachirisumega",
+    "floatzelmega",
+    "cherrimmega",
+    "gastrodonmega",
+    "ambipommega",
+    "drifblimmega",
+    "mismagiusmega",
+    "honchkrowmega"
+  ],
+  "battles": 2000,
+  "notes": "Skip official Lopunny. Gastrodon cosmetic appearances share one mechanical entry. Flower Gift retains Mega Cherrim mechanics in both weather states. Named trainers selected for unreserved aces, subject to regression validation."
+}
