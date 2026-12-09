@@ -153,7 +153,7 @@ rows.push(["Mismagius-Mega","Levitate","","Timid","special","Shadow Ball|Nasty P
 rows.push(["Honchkrow-Mega","Super Luck","","Adamant","bulkyPhysical","Night Slash|Brave Bird|Sucker Punch|Roost,Superpower"]);
 rows.push(["Purugly-Mega","Thick Fat","","Jolly","physical","Body Slam,Double-Edge,Return|Knock Off|U-turn|Sucker Punch,Fake Out"]);
 rows.push(["Skuntank-Mega","Aftermath","","Adamant","bulkyPhysical","Poison Jab|Crunch,Sucker Punch|Toxic|Taunt,Sucker Punch"]);
-rows.push(["Bronzong-Mega","Levitate","","Relaxed","physicalwall","Gyro Ball|Body Press|Stealth Rock|Trick Room,Iron Defense"]);
+rows.push(["Bronzong-Mega","Levitate","","Relaxed","physicalwall","Gyro Ball|Body Press|Stealth Rock|Iron Defense,Trick Room"]);
 rows.push(["Chatot-Mega","Tangled Feet","","Timid","special","Boomburst|Chatter|Heat Wave|Nasty Plot,Encore"]);
 rows.push(["Spiritomb-Mega","Pressure","","Quiet","bulkySpecial","Shadow Ball|Dark Pulse|Recover|Will-O-Wisp,Calm Mind"]);
 rows.push(["Hippowdon-Mega","Sand Stream","","Impish","physicalwall","Earthquake|Slack Off|Stealth Rock|Whirlwind,Stone Edge"]);

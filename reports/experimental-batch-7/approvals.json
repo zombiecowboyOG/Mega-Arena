@@ -1,0 +1,49 @@
+{
+  "sourceCommit": "191548ff3d206c3943b8405476d7467ff7184f67",
+  "workflowRun": "48372048192",
+  "approved": [
+    {
+      "focus": "puruglymega",
+      "decision": "experimental",
+      "types": [
+        "Normal",
+        "Dark"
+      ],
+      "singles": 60.60606060606061,
+      "doubles": 62
+    },
+    {
+      "focus": "bronzongmega",
+      "decision": "coverage-experimental",
+      "ability": "Well-Baked Body",
+      "singlesMove": "Iron Defense",
+      "singles": 67,
+      "doubles": 56
+    },
+    {
+      "focus": "spiritombmega",
+      "decision": "experimental",
+      "ability": "Cursed Body",
+      "singles": 52,
+      "doubles": 59
+    },
+    {
+      "focus": "toxicroakmega",
+      "decision": "experimental",
+      "ability": "Toxic Debris",
+      "singles": 67,
+      "doubles": 49
+    }
+  ],
+  "pending": [
+    {
+      "focus": "hippowdonmega",
+      "decision": "retest",
+      "types": [
+        "Ground"
+      ],
+      "ability": "Sand Spit",
+      "canonicalAbility": "Sand Stream"
+    }
+  ]
+}
