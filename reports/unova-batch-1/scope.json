@@ -1,0 +1,107 @@
+{
+  "source": "Master Megas - Alola Creativity Review 6, pages 274–284; official Emboar already released",
+  "entries": [
+    {
+      "focus": "victinimega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "victinimega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "serperiormega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "serperiormega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "samurottmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "samurottmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "watchogmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "stoutlandmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "stoutlandmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "liepardmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "liepardmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "simisagemega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "simisagemega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "simisearmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "simisearmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "simipourmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "simipourmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "musharnamega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "musharnamega",
+      "format": "doubles",
+      "variant": "control"
+    }
+  ],
+  "requestedBattles": 2000,
+  "method": "First ten unreleased Unova customs; no Experimental Builds entries in this batch, Swoobat next. New Infinite portraits use credited assets; Serperior, Samurott and Musharna retain their existing reserved PWT aces. Lookout ranks variable-power attacks at 80, OHKO moves at 150; ties resolve in move-slot order."
+}

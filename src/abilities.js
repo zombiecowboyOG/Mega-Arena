@@ -31,6 +31,16 @@ export const rollingForceMoves=new Set(['rollout','iceball','rapidspin','icespin
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  return {
+ lookout:{name:'Lookout',num:-1008,gen:9,desc:'On entry, reveals each active foe’s highest-power damaging move. Damage from that foe’s revealed move is reduced by 30% until the user switches out.',shortDesc:'Reveals each active foe’s strongest move and reduces its damage by 30%.',flags:{breakable:1},onStart(pokemon){
+   this.effectState.revealed=[];
+   for(const foe of pokemon.adjacentFoes()){
+    const moves=foe.moveSlots.map(slot=>this.dex.moves.get(slot.id)).filter(m=>m.category!=='Status'&&m.exists);
+    const power=m=>m.ohko?150:m.basePower||80;
+    moves.sort((a,b)=>power(b)-power(a));
+    if(moves.length){this.effectState.revealed.push({foe,move:moves[0].id});this.add('-activate',pokemon,'ability: Lookout',moves[0].name,'[of] '+foe);}
+   }
+  },onSourceModifyDamage(damage,source,target,move){if(move.category!=='Status'&&this.effectState.revealed?.some(r=>r.foe===source&&r.move===move.id))return this.chainModify(.7);}},
+
  temporalbastion:{name:'Temporal Bastion',num:-1003,gen:9,desc:'Takes 25% less damage from attacks that hit before it acts that turn.',shortDesc:'Reduces damage before acting by 25%.',flags:{breakable:1},onSourceModifyDamage(damage,source,target,move){if(move.category!=='Status'&&!source.isAlly(target)&&this.queue.willMove(target))return this.chainModify(.75);}},
  timefracture:{name:'Time Fracture',num:-1004,gen:9,desc:'Damaging Dragon-type moves lower the target’s Speed by one stage.',shortDesc:'Dragon attacks lower target Speed.',flags:{},onModifyMove(move){if(move.type==='Dragon'&&move.category!=='Status'){const secondaries=move.secondaries?[...move.secondaries]:move.secondary?[move.secondary]:[];secondaries.push({chance:100,boosts:{spe:-1}});move.secondaries=secondaries;delete move.secondary;}}},
  unboundreach:{name:'Unbound Reach',num:-1005,gen:9,desc:'Single-target moves bypass redirection and Substitute, but not protection moves.',shortDesc:'Single-target moves ignore redirection and Substitute.',flags:{},onModifyMovePriority:1,onModifyMove(move){if(['normal','adjacentFoe','any','randomNormal','adjacentAlly','adjacentAllyOrSelf'].includes(move.target)){move.tracksTarget=move.target!=='randomNormal';move.flags={...move.flags,bypasssub:1};}}},

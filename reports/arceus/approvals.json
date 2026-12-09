@@ -1,0 +1,200 @@
+{
+  "sourceCommit": "a0f90497bf82a90969ce69d1425540a91ec7f1bd",
+  "workflowRun": "48379558958",
+  "approved": {
+    "focus": "arceusmega",
+    "ability": "Multitype",
+    "attunements": 18,
+    "plateMultiplier": false,
+    "stats": [
+      120,
+      140,
+      140,
+      150,
+      140,
+      130
+    ]
+  },
+  "results": [
+    {
+      "type": "normal",
+      "format": "singles",
+      "winRate": 88
+    },
+    {
+      "type": "normal",
+      "format": "doubles",
+      "winRate": 68
+    },
+    {
+      "type": "fire",
+      "format": "singles",
+      "winRate": 72
+    },
+    {
+      "type": "fire",
+      "format": "doubles",
+      "winRate": 81
+    },
+    {
+      "type": "water",
+      "format": "singles",
+      "winRate": 73
+    },
+    {
+      "type": "water",
+      "format": "doubles",
+      "winRate": 76
+    },
+    {
+      "type": "electric",
+      "format": "singles",
+      "winRate": 74
+    },
+    {
+      "type": "electric",
+      "format": "doubles",
+      "winRate": 81
+    },
+    {
+      "type": "grass",
+      "format": "singles",
+      "winRate": 60
+    },
+    {
+      "type": "grass",
+      "format": "doubles",
+      "winRate": 63
+    },
+    {
+      "type": "ice",
+      "format": "singles",
+      "winRate": 78
+    },
+    {
+      "type": "ice",
+      "format": "doubles",
+      "winRate": 72
+    },
+    {
+      "type": "fighting",
+      "format": "singles",
+      "winRate": 62
+    },
+    {
+      "type": "fighting",
+      "format": "doubles",
+      "winRate": 64
+    },
+    {
+      "type": "poison",
+      "format": "singles",
+      "winRate": 77
+    },
+    {
+      "type": "poison",
+      "format": "doubles",
+      "winRate": 77
+    },
+    {
+      "type": "ground",
+      "format": "singles",
+      "winRate": 53
+    },
+    {
+      "type": "ground",
+      "format": "doubles",
+      "winRate": 75
+    },
+    {
+      "type": "flying",
+      "format": "singles",
+      "winRate": 84
+    },
+    {
+      "type": "flying",
+      "format": "doubles",
+      "winRate": 84
+    },
+    {
+      "type": "psychic",
+      "format": "singles",
+      "winRate": 69
+    },
+    {
+      "type": "psychic",
+      "format": "doubles",
+      "winRate": 73
+    },
+    {
+      "type": "bug",
+      "format": "singles",
+      "winRate": 64
+    },
+    {
+      "type": "bug",
+      "format": "doubles",
+      "winRate": 68
+    },
+    {
+      "type": "rock",
+      "format": "singles",
+      "winRate": 71
+    },
+    {
+      "type": "rock",
+      "format": "doubles",
+      "winRate": 62
+    },
+    {
+      "type": "ghost",
+      "format": "singles",
+      "winRate": 77
+    },
+    {
+      "type": "ghost",
+      "format": "doubles",
+      "winRate": 84
+    },
+    {
+      "type": "dragon",
+      "format": "singles",
+      "winRate": 71
+    },
+    {
+      "type": "dragon",
+      "format": "doubles",
+      "winRate": 77
+    },
+    {
+      "type": "dark",
+      "format": "singles",
+      "winRate": 79
+    },
+    {
+      "type": "dark",
+      "format": "doubles",
+      "winRate": 71
+    },
+    {
+      "type": "steel",
+      "format": "singles",
+      "winRate": 80
+    },
+    {
+      "type": "steel",
+      "format": "doubles",
+      "winRate": 70
+    },
+    {
+      "type": "fairy",
+      "format": "singles",
+      "winRate": 74
+    },
+    {
+      "type": "fairy",
+      "format": "doubles",
+      "winRate": 81
+    }
+  ]
+}

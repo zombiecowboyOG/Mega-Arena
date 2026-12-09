@@ -1,0 +1,23 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Dex} from '@pkmn/sim';
+import {makeMod,id,customMegas} from './roster.js';
+import {buildCatalog,doublesCatalog} from './builds.js';
+import {makeCustomAbilities} from './abilities.js';
+import {requireValidTeam} from './validation.js';
+const expected=["victinimega","serperiormega","samurottmega","watchogmega","stoutlandmega","liepardmega","simisagemega","simisearmega","simipourmega","musharnamega"];
+test('Unova first ten custom Megas, valid builds and +100 BST',()=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex)),singles=buildCatalog(Dex,dex);
+ for(const catalog of [singles,doublesCatalog(Dex,dex,singles)])for(const key of expected){const m=customMegas.find(m=>id(m.name)===key),p=catalog.find(p=>p.id===key);assert.ok(p?.curated,key);assert.equal(p.megaAbility,m.ability);const s=dex.species.get(m.name),b=dex.species.get(m.base);assert.deepEqual(s.baseStats,m.stats);assert.equal(s.baseStats.hp,b.baseStats.hp);assert.equal(s.bst,b.bst+100);assert.equal(p.set.moves.length,4);requireValidTeam(Dex,dex,[p.set]);}
+});
+test('Lookout reveals highest-power damaging move from each current foe and reduces only the revealed move',()=>{
+ const a=makeCustomAbilities(Dex).lookout;
+ const foe1={moveSlots:[{id:'thunderbolt'},{id:'thunder'},{id:'protect'}]},foe2={moveSlots:[{id:'surf'},{id:'hydropump'},{id:'raindance'}]},newFoe={};
+ const holder={adjacentFoes:()=>[foe1,foe2]},ctx={dex:Dex,effectState:{},add(){},chainModify:x=>x};
+ a.onStart.call(ctx,holder);assert.deepEqual(ctx.effectState.revealed.map(r=>r.move),['thunder','hydropump']);
+ assert.equal(a.onSourceModifyDamage.call(ctx,100,foe1,holder,Dex.moves.get('Thunder')),.7);
+ assert.equal(a.onSourceModifyDamage.call(ctx,100,foe2,holder,Dex.moves.get('Thunder')),undefined);
+ assert.equal(a.onSourceModifyDamage.call(ctx,100,newFoe,holder,Dex.moves.get('Thunder')),undefined);
+ assert.equal(a.onSourceModifyDamage.call(ctx,100,foe1,holder,Dex.moves.get('Thunderbolt')),undefined);
+ holder.adjacentFoes=()=>[foe2];a.onStart.call(ctx,holder);assert.equal(ctx.effectState.revealed.length,1);
+});

@@ -969,6 +969,13 @@ export const namedInfiniteRows=Object.freeze([
  ["phionemega","Marin","Freediver","sinnoh","freediver.png","kyledove"],
  ["manaphymega","Neris","Scuba Diver","sinnoh","scubadiver.png","kyledove"],
  ["shayminmega","Fern","Gardener","sinnoh","gardener.png","kyledove"],
- ["shayminskymega","Lark","Sky Trainer","kalos","skytrainerf.png","kyledove"]
+ ["shayminskymega","Lark","Sky Trainer","kalos","skytrainerf.png","kyledove"],
+ ["victinimega","Paxton","Pokémon Trainer","kalos","paxton.png","kyledove"],
+ ["watchogmega","Eamon","Security Corps Member","hisui","securitycorps.png","kyledove"],
+ ["stoutlandmega","Orin","Pokémon Caretaker","unova","caretaker.png","kyledove"],
+ ["liepardmega","Becca","Pokémon Trainer","kalos","becca.png","kyledove"],
+ ["simisagemega","Basil","Chef","unova","chef.png","kyledove"],
+ ["simisearmega","Cinder","Firefighter","unova","firefighter.png","kyledove"],
+ ["simipourmega","Mirae","Surfer","unova","surfer.png","kyledove"]
 ]);
 export const namedInfiniteTrainers=Object.freeze(Object.fromEntries(namedInfiniteRows.map(([mega,name,role,region,file,artist])=>[mega,Object.freeze({name,role,region,portrait:{file,artist}})])));

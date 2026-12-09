@@ -199,6 +199,16 @@ rows.push(["Palkia-Origin-Mega","Pressure","","Timid","special","Spacial Rend|Hy
 rows.push(["Giratina-Mega","Pressure","","Impish","physicalwall","Poltergeist|Dragon Tail|Will-O-Wisp|Pain Split,Defog"]);
 rows.push(["Giratina-Origin-Mega","Levitate","","Modest","bulkySpecial","Shadow Ball|Draco Meteor|Aura Sphere|Will-O-Wisp"]);
 rows.push(["Arceus-Mega","Multitype","","Timid","special","Judgment|Earth Power|Calm Mind|Recover"]);
+rows.push(["Victini-Mega","Victory Star","","Jolly","physical","V-create|Bolt Strike|Zen Headbutt|U-turn"]);
+rows.push(["Serperior-Mega","Contrary","","Timid","special","Leaf Storm|Dragon Pulse|Glare|Substitute,Synthesis"]);
+rows.push(["Samurott-Mega","Torrent","","Adamant","bulkyPhysical","Razor Shell,Aqua Cutter|Sacred Sword,Night Slash|Aqua Jet|Swords Dance"]);
+rows.push(["Watchog-Mega","Analytic","","Careful","bulkyPhysical","Super Fang|Knock Off|Thunder Wave|Hypnosis,Protect"]);
+rows.push(["Stoutland-Mega","Intimidate","","Adamant","physical","Double-Edge,Body Slam|Crunch|Superpower|Ice Fang,Play Rough"]);
+rows.push(["Liepard-Mega","Prankster","","Naive","physical","Knock Off|Sucker Punch|U-turn|Play Rough"]);
+rows.push(["Simisage-Mega","Overgrow","","Jolly","physical","Seed Bomb|Low Kick|Knock Off|U-turn"]);
+rows.push(["Simisear-Mega","Blaze","","Timid","special","Flamethrower|Psychic|Focus Blast|Nasty Plot"]);
+rows.push(["Simipour-Mega","Torrent","","Timid","special","Surf|Ice Beam|Grass Knot|Nasty Plot"]);
+rows.push(["Musharna-Mega","Synchronize","","Quiet","bulkySpecial","Psychic|Moonlight|Calm Mind|Dazzling Gleam"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
