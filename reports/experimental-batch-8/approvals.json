@@ -69,14 +69,16 @@
       "ability": "Transistor",
       "singles": 60.60606060606061,
       "doubles": 56
-    }
-  ],
-  "pending": [
+    },
     {
       "focus": "magnezonemega",
-      "decision": "retest",
+      "decision": "revised",
       "ability": "Levitate",
-      "canonicalAbility": "Magnet Pull"
+      "singles": 63.63636363636363,
+      "doubles": 56,
+      "retestWorkflowRun": "48374208500",
+      "retestSourceCommit": "7dc08be9697f61dc4e1c61c0d0137e7fd17de7e3"
     }
-  ]
+  ],
+  "pending": []
 }

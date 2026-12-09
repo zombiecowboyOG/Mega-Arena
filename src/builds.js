@@ -183,6 +183,15 @@ rows.push(["Rotom-Wash-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|
 rows.push(["Rotom-Frost-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Blizzard|Volt Switch|Will-O-Wisp,Pain Split"]);
 rows.push(["Rotom-Fan-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Air Slash|Volt Switch|Will-O-Wisp,Pain Split"]);
 rows.push(["Rotom-Mow-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Leaf Storm|Volt Switch|Will-O-Wisp,Pain Split"]);
+rows.push(["Uxie-Mega","Levitate","","Bold","physicalwall","Psychic|Stealth Rock|Thunder Wave|U-turn,Memento"]);
+rows.push(["Mesprit-Mega","Levitate","","Modest","bulkySpecial","Psychic|Dazzling Gleam|U-turn|Healing Wish,Thunder Wave"]);
+rows.push(["Azelf-Mega","Levitate","","Jolly","physical","Zen Headbutt,Psycho Cut|Drain Punch,Brick Break|Knock Off|U-turn"]);
+rows.push(["Regigigas-Mega","Slow Start","","Adamant","bulkyPhysical","Body Slam,Crush Grip|Drain Punch|Knock Off|Protect"]);
+rows.push(["Cresselia-Mega","Levitate","","Bold","physicalwall","Psychic|Moonblast|Moonlight|Calm Mind"]);
+rows.push(["Phione-Mega","Hydration","","Modest","bulkySpecial","Surf|Ice Beam,Dazzling Gleam|Rain Dance|Rest"]);
+rows.push(["Manaphy-Mega","Hydration","","Modest","bulkySpecial","Surf|Dazzling Gleam,Alluring Voice|Tail Glow|Ice Beam"]);
+rows.push(["Shaymin-Mega","Natural Cure","","Bold","physicalwall","Seed Flare|Dazzling Gleam,Earth Power|Synthesis,Rest|Leech Seed,Protect"]);
+rows.push(["Shaymin-Sky-Mega","Serene Grace","","Timid","special","Seed Flare|Air Slash|Earth Power|Synthesis,Growth"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

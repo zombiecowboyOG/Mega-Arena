@@ -1,0 +1,157 @@
+{
+  "source": "Master Megas - Alola Creativity Review 6, pages 256–258, 264, 267–269, 271–272; Experimental Builds entries 41–42",
+  "entries": [
+    {
+      "focus": "uxiemega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "uxiemega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "mespritmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "mespritmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "azelfmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "azelfmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "regigigasmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "regigigasmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "cresseliamega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "cresseliamega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "phionemega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "phionemega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "phionemega",
+      "format": "singles",
+      "variant": "coverage-control"
+    },
+    {
+      "focus": "phionemega",
+      "format": "singles",
+      "variant": "coverage-experimental"
+    },
+    {
+      "focus": "phionemega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "phionemega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "phionemega",
+      "format": "doubles",
+      "variant": "coverage-control"
+    },
+    {
+      "focus": "phionemega",
+      "format": "doubles",
+      "variant": "coverage-experimental"
+    },
+    {
+      "focus": "manaphymega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "manaphymega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "shayminmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "shayminmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "shayminskymega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "shayminskymega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "shayminskymega",
+      "format": "singles",
+      "variant": "coverage-control"
+    },
+    {
+      "focus": "shayminskymega",
+      "format": "singles",
+      "variant": "coverage-experimental"
+    },
+    {
+      "focus": "shayminskymega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "shayminskymega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "shayminskymega",
+      "format": "doubles",
+      "variant": "coverage-control"
+    },
+    {
+      "focus": "shayminskymega",
+      "format": "doubles",
+      "variant": "coverage-experimental"
+    }
+  ],
+  "requestedBattles": 3000,
+  "method": "Nine new canonical builds, matched Phione and Shaymin-Sky experimental comparisons, Fairy coverage and Sunny Day variants. Origin form legendary item interactions and Arceus attunement deferred to dedicated integration. Official Darkrai remains deferred."
+}
