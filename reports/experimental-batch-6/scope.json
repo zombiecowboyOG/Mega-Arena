@@ -1,0 +1,154 @@
+{
+  "source": "Experimental Builds.docx completed register",
+  "groups": [
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "entries": [
+    {
+      "focus": "empoleonmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "empoleonmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "empoleonmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "empoleonmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "bibarelmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "bibarelmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "bibarelmega",
+      "format": "singles",
+      "variant": "ground-stab"
+    },
+    {
+      "focus": "bibarelmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "bibarelmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "bibarelmega",
+      "format": "doubles",
+      "variant": "ground-stab"
+    },
+    {
+      "focus": "roserademega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "roserademega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "roserademega",
+      "format": "singles",
+      "variant": "toxic-control"
+    },
+    {
+      "focus": "roserademega",
+      "format": "singles",
+      "variant": "toxic-experimental"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "toxic-control"
+    },
+    {
+      "focus": "roserademega",
+      "format": "doubles",
+      "variant": "toxic-experimental"
+    },
+    {
+      "focus": "mothimmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "mothimmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "mothimmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "mothimmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "mothimmega",
+      "format": "doubles",
+      "variant": "partner-control"
+    },
+    {
+      "focus": "mothimmega",
+      "format": "doubles",
+      "variant": "partner-experimental"
+    },
+    {
+      "focus": "ambipommega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "ambipommega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "ambipommega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "ambipommega",
+      "format": "doubles",
+      "variant": "experimental"
+    }
+  ],
+  "requestedBattles": 2800,
+  "method": "Matched current and experimental configurations; additional Ground STAB for Bibarel, matched Toxic builds for Roserade, matched Volcarona dance partner doubles builds for Mothim. No experimental production changes."
+}

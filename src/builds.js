@@ -116,7 +116,7 @@ rows.push(["Milotic-Mega","Competitive","","Modest","bulkySpecial","Scald|Alluri
 rows.push(["Castform-Mega","Forecast","","Modest","bulkySpecial","Rain Dance|Weather Ball|Thunder|Ice Beam"]);
 rows.push(["Kecleon-Mega","Protean","","Adamant","bulkyPhysical","Knock Off|Drain Punch|Shadow Sneak|Recover"]);
 rows.push(["Tropius-Mega","Harvest","","Modest","bulkySpecial","Giga Drain|Dragon Pulse|Leech Seed|Roost"]);
-rows.push(["Walrein-Mega","Thick Fat","","Quiet","bulkySpecial","Surf,Scald|Ice Beam|Earthquake|Rest"]);
+rows.push(["Walrein-Mega","Thick Fat","","Quiet","bulkySpecial","Surf,Scald|Blizzard|Earthquake|Rest"]);
 rows.push(["Huntail-Mega","Swift Swim","","Brave","bulkyPhysical","Fishious Rend|Crunch|Ice Fang|Shell Smash"]);
 rows.push(["Gorebyss-Mega","Swift Swim","","Quiet","bulkySpecial","Psychic Noise|Surf|Ice Beam|Shell Smash"]);
 rows.push(["Relicanth-Mega","Rock Head","","Adamant","bulkyPhysical","Head Smash|Liquidation,Waterfall|Earthquake|Stealth Rock"]);

@@ -1610,7 +1610,7 @@ export const johtoBatchPresets={
    "Protect"
   ]
  },
- "walreinmega": {"ability":"Thick Fat","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":[["Surf","Scald"],"Ice Beam","Earthquake","Rest"],"doubles":[["Muddy Water","Surf"],"Ice Beam","Protect",["Yawn","Encore","Earthquake"]]},
+ "walreinmega": {"ability":"Thick Fat","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":[["Surf","Scald"],"Blizzard","Earthquake","Rest"],"doubles":[["Muddy Water","Surf"],"Blizzard","Protect",["Yawn","Encore","Earthquake"]]},
  "huntailmega": {"ability":"Swift Swim","nature":"Brave","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Fishious Rend","Crunch","Ice Fang","Shell Smash"],"doubles":["Fishious Rend","Crunch","Ice Fang","Protect"]},
  "gorebyssmega": {"ability":"Swift Swim","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Psychic Noise","Surf","Ice Beam","Shell Smash"],"doubles":["Psychic Noise",["Muddy Water","Surf"],"Ice Beam","Protect"]},
  "relicanthmega": {"ability":"Rock Head","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Head Smash",["Liquidation","Waterfall"],"Earthquake","Stealth Rock"],"doubles":["Head Smash",["Liquidation","Waterfall"],["High Horsepower","Earthquake"],"Protect"]},

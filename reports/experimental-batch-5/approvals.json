@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "b0e4fd7a63bf7f71154eb42fcd114677a6f4d3bc",
+  "workflowRun": "48362779395",
+  "approved": [
+    {
+      "focus": "torkoalmega",
+      "decision": "experimental",
+      "types": [
+        "Fire",
+        "Steel"
+      ],
+      "singles": 67,
+      "doubles": 59
+    },
+    {
+      "focus": "crawdauntmega",
+      "decision": "experimental",
+      "ability": "Tough Claws",
+      "singles": 51,
+      "doubles": 61
+    },
+    {
+      "focus": "claydolmega",
+      "decision": "experimental",
+      "ability": "Earth Eater",
+      "singles": 62,
+      "doubles": 41
+    },
+    {
+      "focus": "walreinmega",
+      "decision": "snow-offense",
+      "ability": "Snow Warning",
+      "sampleMove": "Blizzard",
+      "singles": 67.67676767676768,
+      "doubles": 63
+    },
+    {
+      "focus": "relicanthmega",
+      "decision": "control",
+      "ability": "Rock Head",
+      "singles": 58,
+      "doubles": 51
+    }
+  ],
+  "pending": []
+}
