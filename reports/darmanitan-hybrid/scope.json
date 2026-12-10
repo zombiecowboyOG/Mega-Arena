@@ -1,0 +1,27 @@
+{
+  "entries": [
+    {
+      "focus": "darmanitanmega",
+      "format": "singles",
+      "variant": "physical"
+    },
+    {
+      "focus": "darmanitanmega",
+      "format": "singles",
+      "variant": "hybrid"
+    },
+    {
+      "focus": "darmanitanmega",
+      "format": "doubles",
+      "variant": "physical"
+    },
+    {
+      "focus": "darmanitanmega",
+      "format": "doubles",
+      "variant": "hybrid"
+    }
+  ],
+  "requestedBattles": 400,
+  "referenceRun": "48652892595",
+  "method": "Use saved physical reference sets, opponents, lineups and seeds. Physical control Jolly 252 Atk/252 Spe/4 HP; hybrid Naive 252 Atk/252 Spe/4 SpA, replace Rock Slide with Fire Blast (singles) or Heat Wave (doubles). No Mega stat, type, or ability changes. Count special move use while in Zen Form."
+}
