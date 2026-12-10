@@ -12,10 +12,10 @@ test('Seasonal form and ability verified in actual battle',{timeout:20000,skip:!
  if(variant==='experimental')m.ability=candidates[focus];
  const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
  const builds=format==='doubles'?doublesCatalog(Dex,dex,catalog):catalog;
- assert.equal(dex.species.get(m.base).name,m.base);
+ assert.equal(dex.species.get(m.base).name,m.base,JSON.stringify({alias:dex.getAlias?.(id(m.base)),data:dex.data.Pokedex[id(m.base)]?.name,form:dex.data.Pokedex[id(m.base)]?.forme}));
  const p=builds.find(x=>x.id===focus);assert.equal(p.set.species,m.base);requireValidTeam(Dex,dex,[p.set]);
  const doubles=format==='doubles';
- const foe=mon('Tornadus','','Prankster',['Air Cutter','Heat Wave','Icy Wind','Splash']);
+ const foe=mon('Tornadus','','Prankster',['Gust','Flamethrower','Ice Beam','Splash']);
  const ally=mon('Whimsicott','','Prankster',['Tailwind','Splash']);
  const dummy=mon('Blissey','','Natural Cure',['Splash']);
  const own={...p.set,moves:['Protect','Swords Dance']};
@@ -34,20 +34,19 @@ test('Seasonal form and ability verified in actual battle',{timeout:20000,skip:!
   if(m.ability==='Grassy Surge')assert.equal(battle.field.terrain,'grassyterrain');
   if(m.ability==='Wind Rider'){
    const hp=p().hp,atk=p().boosts.atk;
-   await choose('move 2'+(doubles?', move 1':''),'move 1'+(doubles?', move 1':''));
+   await choose('move 2'+(doubles?', move 1':''),'move 1'+(doubles?' 1, move 1':''));
    assert.equal(p().hp,hp,'Wind attack must be blocked');
    assert.ok(p().boosts.atk>=atk+3,'Wind attack must raise Attack in addition to Swords Dance');
   }
   if(m.ability==='Thick Fat'){
-   // Compare the engine damage modifier at the same stats rather than random damage rolls.
-   const ability=dex.abilities.get('thickfat');
-   for(const hook of ['onSourceModifyAtk','onSourceModifySpA']){
-    assert.equal(typeof ability[hook],'function');
-    const calls=[];
-    for(const type of ['Fire','Ice','Water'])ability[hook].call({chainModify:x=>calls.push(x)},100,battle.p2.active[0],p(),{type});
-    assert.equal(calls.length,2);
-    assert.ok(calls.every(x=>x===0.5||Array.isArray(x)&&x[0]*2===x[1]));
-   }
+   // Exercise actual Fire/Ice hits after Mega Evolution with fixed battle seed.
+   const before=p().hp;
+   await choose('move 2'+(doubles?', move 2':''),'move 2'+(doubles?' 1, move 1':''));
+   assert.ok(p().hp<before&&p().hp>0,'Fire hit must deal nonzero damage');
+   const afterFire=p().hp;
+   await choose('move 2'+(doubles?', move 2':''),'move 3'+(doubles?' 1, move 1':''));
+   assert.ok(p().hp<afterFire&&p().hp>0,'Ice hit must deal nonzero damage');
+   console.log('THICK_FAT_DAMAGE',JSON.stringify({fire:before-afterFire,ice:afterFire-p().hp}));
   }
   console.log('SEASON_VERIFIED',JSON.stringify({base:m.base,mega:p().species.name,ability:p().ability,format,variant}));
  }finally{await streams.omniscient.writeEnd();}

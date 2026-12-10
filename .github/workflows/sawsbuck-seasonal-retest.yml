@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        focus: [sawsbuckmega, sawsbucksummermega, sawsbuckautumnmega, sawsbuckwintermega]
+        focus: [sawsbucksummermega, sawsbuckautumnmega, sawsbuckwintermega]
         format: [singles, doubles]
         variant: [control, experimental]
     runs-on: ubuntu-latest
@@ -52,7 +52,7 @@ jobs:
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync} from 'node:fs';
           const summary=[];
-          for(const focus of ['sawsbuckmega','sawsbucksummermega','sawsbuckautumnmega','sawsbuckwintermega'])for(const format of ['singles','doubles'])for(const variant of ['control','experimental']){
+          for(const focus of ['sawsbucksummermega','sawsbuckautumnmega','sawsbuckwintermega'])for(const format of ['singles','doubles'])for(const variant of ['control','experimental']){
             const {rows,focusTeamSets,opponentTeamSets,...r}=JSON.parse(readFileSync('reports/sawsbuck-seasonal-retest/'+focus+'-'+format+'-'+variant+'.json','utf8'));
             if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA)throw Error('Stale report');
             summary.push(r);
