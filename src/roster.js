@@ -752,7 +752,7 @@ export function makeMod(Dex){
    Pokedex[key].gen=9;
    if(seasonal){
     const season=m.base.split('-')[1];
-    Pokedex[id(m.base)]={...Dex.data.Pokedex.sawsbuck,name:m.base,baseSpecies:'Sawsbuck',forme:season,baseForme:undefined,cosmeticFormes:undefined,otherFormes:[m.name],formeOrder:[m.base,m.name]};
+    Pokedex[id(m.base)]={...Dex.data.Pokedex.sawsbuck,name:m.base,baseSpecies:'Sawsbuck',forme:season,baseForme:undefined,isCosmeticForme:false,cosmeticFormes:undefined,otherFormes:[m.name],formeOrder:[m.base,m.name]};
    }else{
     Pokedex.sawsbuck={inherit:true,cosmeticFormes:[],otherFormes:['Sawsbuck-Summer','Sawsbuck-Autumn','Sawsbuck-Winter',m.name],formeOrder:['Sawsbuck','Sawsbuck-Summer','Sawsbuck-Autumn','Sawsbuck-Winter',m.name]};
    }
@@ -827,7 +827,7 @@ export function makeMod(Dex){
  onCriticalHit(target){return this.megaArenaLegendary?.critical(target);},
  onEffectiveness(mod,target,type,move){return this.megaArenaLegendary?.effectiveness(mod,target,type,move);}
  };
- return {Scripts:{inherit:'gen9'},Pokedex,Items,Abilities,Moves,Learnsets,Formats:[{...shinyEntry,name:'[Gen 9] Mega Arena',mod:'megaarena',gameType:'singles',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Max Team Size = 6','Max Level = 100'],debug:true},{...shinyEntry,name:'[Gen 9] Mega Arena Doubles',mod:'megaarena',gameType:'doubles',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Min Team Size = 2','Max Team Size = 6','Max Level = 100'],debug:true},{...shinyEntry,name:'[Gen 9] Mega Arena Multi',mod:'megaarena',gameType:'multi',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Min Team Size = 3','Max Team Size = 3','Max Level = 100'],debug:true},{...shinyEntry,name:'[Gen 9] Mega Arena Battle Royal',mod:'megaarena',gameType:'freeforall',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Min Team Size = 3','Max Team Size = 3','Max Level = 100'],debug:true}]};
+ return {Scripts:{inherit:'gen9',init(){for(const key of ['sawsbucksummer','sawsbuckautumn','sawsbuckwinter']){if(this.data.Aliases)delete this.data.Aliases[key];}}},Aliases:{sawsbucksummer:null,sawsbuckautumn:null,sawsbuckwinter:null},Pokedex,Items,Abilities,Moves,Learnsets,Formats:[{...shinyEntry,name:'[Gen 9] Mega Arena',mod:'megaarena',gameType:'singles',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Max Team Size = 6','Max Level = 100'],debug:true},{...shinyEntry,name:'[Gen 9] Mega Arena Doubles',mod:'megaarena',gameType:'doubles',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Min Team Size = 2','Max Team Size = 6','Max Level = 100'],debug:true},{...shinyEntry,name:'[Gen 9] Mega Arena Multi',mod:'megaarena',gameType:'multi',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Min Team Size = 3','Max Team Size = 3','Max Level = 100'],debug:true},{...shinyEntry,name:'[Gen 9] Mega Arena Battle Royal',mod:'megaarena',gameType:'freeforall',ruleset:['NatDex Mod','Terastal Clause','Dynamax Clause','Team Preview','Cancel Mod','Min Team Size = 3','Max Team Size = 3','Max Level = 100'],debug:true}]};
 }
 export function checkReleaseSet(Dex,dex,set){
  const species=dex.species.get(set.species),item=dex.items.get(set.item||'');
