@@ -1,0 +1,27 @@
+{
+  "source": "Master Megas - Alola Creativity Review 6 pages 302–303",
+  "entries": [
+    {
+      "focus": "darmanitanmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "darmanitanmega",
+      "format": "singles",
+      "variant": "physical"
+    },
+    {
+      "focus": "darmanitanmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "darmanitanmega",
+      "format": "doubles",
+      "variant": "physical"
+    }
+  ],
+  "requestedBattles": 400,
+  "method": "Standard and Zen state are one Mega. Mixed control uses 128 Attack, 128 SpA, 252 Speed EVs with Naive nature and mixed Fire/Psychic coverage. Physical trial uses Jolly max Attack and Speed with physical coverage. Matched teammates, opponents and seeds. Integrate both HP thresholds, delayed end-turn transition, preservation of Mega state, status, PP, stat stages and ordinary pre-Mega Zen Mode. Switching resets temporary Zen state, with ordinary residual reevaluation after re-entry. Galarian Darmanitan is not changed."
+}
