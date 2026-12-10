@@ -1,12 +1,6 @@
 name: Unova batch 9 - integration and matched playtests
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/unova-batch-9.yml'
-      - 'src/unova-batch-9-benchmark.test.js'
-      - 'src/unova-batch-9-release.test.js'
 permissions:
   contents: read
 jobs:

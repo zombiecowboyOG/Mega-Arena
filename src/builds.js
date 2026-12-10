@@ -280,6 +280,13 @@ rows.push(["Kyurem-Black-Mega","Teravolt","","Jolly","physical","Icicle Spear|Dr
 rows.push(["Keldeo-Mega","Justified","","Timid","special","Secret Sword|Surf|Icy Wind|Calm Mind"]);
 rows.push(["Meloetta-Mega","Serene Grace","","Naive","special","Relic Song|Psychic|Close Combat|U-turn"]);
 rows.push(["Genesect-Mega","Download","","Naive","special","U-turn|Iron Head|Flamethrower|Ice Beam"]);
+rows.push(["Diggersby-Mega","Huge Power","","Adamant","physical","Earthquake|Quick Attack|Hammer Arm|Swords Dance"]);
+rows.push(["Talonflame-Mega","Gale Wings","","Jolly","physical","Brave Bird|Flare Blitz|Roost|U-turn"]);
+rows.push(["Vivillon-Mega","Compound Eyes","","Timid","special","Hurricane|Bug Buzz|Sleep Powder|Quiver Dance"]);
+rows.push(["Florges-Mega","Flower Veil","","Bold","physicalwall","Moonblast|Giga Drain|Synthesis|Calm Mind"]);
+rows.push(["Gogoat-Mega","Sap Sipper","","Adamant","bulkyPhysical","Horn Leech|Head Smash|Milk Drink|Earthquake"]);
+rows.push(["Pangoro-Mega","Iron Fist","","Adamant","bulkyPhysical","Drain Punch|Knock Off|Ice Punch|Parting Shot"]);
+rows.push(["Furfrou-Mega","Fur Coat","","Careful","specialwall","Body Slam|Cotton Guard|Thunder Wave|U-turn"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
