@@ -1,0 +1,70 @@
+name: Mega Heatmor - final stat retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/heatmor-final-retest.yml'
+      - 'src/heatmor-final-retest.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [old-stats, new-stats]
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      HEATMOR_FINAL_FORMAT: ${{ matrix.format }}
+      HEATMOR_FINAL_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/heatmor-final-retest.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heatmor-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: heatmor-*
+          merge-multiple: true
+          path: reports/heatmor-final-retest
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const summary=[],missing=[];
+          for(const format of ['singles','doubles'])for(const variant of ['old-stats','new-stats']){
+            const path='reports/heatmor-final-retest/heatmor-'+format+'-'+variant+'.json';
+            if(!existsSync(path)){missing.push({format,variant});continue;}
+            const {rows,...r}=JSON.parse(readFileSync(path,'utf8'));
+            if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA){missing.push({format,variant});continue;}
+            summary.push(r);
+          }
+          writeFileSync('reports/heatmor-final-retest/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/heatmor-final-retest
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Heatmor final stat retest reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi
