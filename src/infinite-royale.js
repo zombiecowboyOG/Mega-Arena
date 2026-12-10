@@ -8,7 +8,7 @@ import {trainers,trainerAceMega} from './trainers.js';
 import {frontierBrains} from './frontier.js';
 import {royaleTrainers,royaleRival} from './royale.js';
 import {pwtNewTrainers} from './pwt-trainers.js';
-export const sharedMegaAce=id=>({meowsticfmega:'meowsticmega',sawsbucksummermega:'sawsbuckmega',sawsbuckautumnmega:'sawsbuckmega',sawsbuckwintermega:'sawsbuckmega',tatsugiridroopymega:'tatsugiricurlymega',tatsugiristretchymega:'tatsugiricurlymega'}[id]||id);
+export const sharedMegaAce=id=>({meowsticfmega:'meowsticmega',tatsugiridroopymega:'tatsugiricurlymega',tatsugiristretchymega:'tatsugiricurlymega'}[id]||id);
 export const sharedInfiniteKey=k=>k.startsWith('infinite-')?'infinite-'+sharedMegaAce(k.slice(9)):k;
 let cached;
 export function infinitePool(){
@@ -27,7 +27,7 @@ export function infinitePool(){
   for(const q of [...pool.slice(offset),...pool.slice(0,offset)]){const s=dex.species.get(q.set.species),family=id(s.baseSpecies||s.name);if(used.has(family))continue;used.add(family);party.push(q.set.species);if(party.length===5)break;}
   if(party.length<5)throw Error('Incomplete Infinite Royale party for '+p.id);
   const named=namedInfiniteTrainers[p.id];
-  return {key:'infinite-'+p.id,name:named?.name||'Ace of '+p.label,role:named?.role||'Royale Challenger',...(named?{region:named.region,portraitKey:'infinite-'+p.id}:{}),ace,preferredMega:p.id,...(p.id==='sawsbuckmega'?{seasonalAce:true}:{}),party:[...party,ace],version:named?'Infinite Royale — Arena competitive adaptation':'Mega Arena original trainer',adapted:true};
+  return {key:'infinite-'+p.id,name:named?.name||'Ace of '+p.label,role:named?.role||'Royale Challenger',...(named?{region:named.region,portraitKey:'infinite-'+p.id}:{}),ace,preferredMega:p.id,party:[...party,ace],version:named?'Infinite Royale — Arena competitive adaptation':'Mega Arena original trainer',adapted:true};
  });
  // Former PWT-exclusive challengers keep their original stable trainer IDs,
  // portraits, ace and original supporting members. Fill only the two missing

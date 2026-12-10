@@ -104,7 +104,7 @@ export function pwtEncounter(p){
  const party=[...t.party.filter(s=>id(s)!==id(t.ace)).slice(0,pwtSize(r.format)-1),t.ace];
  return {pwt:true,id:r.id,round:r.round,format:r.format,division:r.division,team:r.team,trainer:{...t,key:t.portraitKey||t.key,party},size:party.length,difficulty:r.round===0?'normal':'hard'};
 }
-export function pwtOpponentTeam(Dex,dex,catalog,e,rng=Math.random){return makeTrainerTeam(Dex,dex,catalog,e.trainer,{rng});}
+export function pwtOpponentTeam(Dex,dex,catalog,e){return makeTrainerTeam(Dex,dex,catalog,e.trainer);}
 export function enterPwt(p,e){
  if(p.run?.status!=='ready'||p.run.id!==e.id||p.run.round!==e.round)throw Error('PWT encounter changed.');
  return {...p,run:{...p.run,status:'battle'}};
