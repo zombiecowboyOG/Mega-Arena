@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "35a84c4ea37d73da65898cccfe474077b0b2a36f",
+  "workflowRun": "48651419252",
+  "approved": {
+    "focus": "maractusmega",
+    "types": [
+      "Grass",
+      "Normal"
+    ],
+    "ability": "Punk Rock",
+    "singles": 50.505050505050505,
+    "doubles": 42
+  }
+}

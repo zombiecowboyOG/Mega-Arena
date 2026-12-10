@@ -5,7 +5,7 @@ import {customMegas} from './roster.js';
 import {zaSpriteKeys,zaSprites,zaSpriteSource} from './za-sprites.js';
 const zaByKey=new Map(zaSprites.map(s=>[s.key,s.id]));
 const spriteId=species=>speciesOf(species).toLowerCase().replace(/[^a-z0-9]/g,'');
-const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),m.base==='Basculin-Blue-Striped'?'basculin-bluestriped':(m.base.startsWith('Deoxys')||m.base.startsWith('Wormadam')||m.base.startsWith('Rotom')||m.base==='Shaymin-Sky'||['Dialga-Origin','Palkia-Origin','Giratina-Origin'].includes(m.base))?m.base.toLowerCase():spriteId(m.base)]));
+const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),m.base==='Darmanitan-Zen'?'darmanitan-zen':m.base==='Basculin-Blue-Striped'?'basculin-bluestriped':(m.base.startsWith('Deoxys')||m.base.startsWith('Wormadam')||m.base.startsWith('Rotom')||m.base==='Shaymin-Sky'||['Dialga-Origin','Palkia-Origin','Giratina-Origin'].includes(m.base))?m.base.toLowerCase():spriteId(m.base)]));
 // Showdown sprite IDs omit punctuation in species names, but keep the
 // separator between a base species and a genuine alternate form.
 const punctuationBases=['ho-oh','porygon-z','jangmo-o','hakamo-o','kommo-o','wo-chien','chien-pao','ting-lu','chi-yu'];
@@ -99,7 +99,7 @@ export function createBattleLog({dex,names={p1:'Player',p2:'Computer'},spectator
     const name=displaySpecies(b);
     if(prev?.species===name)return '';
     if(prev){prev.name=name;prev.species=name;prev.rawSpecies=speciesOf(b)}
-    return name.startsWith('Mega ')?who+' Mega Evolved into '+name+'!':name.startsWith('Primal ')?who+' underwent Primal Reversion into '+name+'!':who+' transformed into '+name+'!';
+    return name.startsWith('Mega ')&&kind==='detailschange'?who+' Mega Evolved into '+name+'!':name.startsWith('Primal ')?who+' underwent Primal Reversion into '+name+'!':who+' transformed into '+name+'!';
    }
    case '-mega':{
     if(!/^p[12][ab]: /.test(a)||prev?.ident!==a)return '';

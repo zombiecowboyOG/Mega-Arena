@@ -229,6 +229,7 @@ rows.push(["Sigilyph-Mega","Magic Guard","","Timid","special","Psychic|Air Slash
 rows.push(["Cofagrigus-Mega","Mummy","","Quiet","bulkySpecial","Shadow Ball|Will-O-Wisp|Body Press|Pain Split"]);
 rows.push(["Carracosta-Mega","Solid Rock","","Adamant","bulkyPhysical","Shell Smash|Liquidation|Stone Edge|Aqua Jet"]);
 rows.push(["Archeops-Mega","Defeatist","","Naive","physical","Stone Edge|Dual Wingbeat|Earthquake|U-turn"]);
+rows.push(["Darmanitan-Mega","Sheer Force","","Naive","physical","Flare Blitz|Flamethrower|Psychic|Earthquake"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
@@ -347,7 +348,7 @@ function unevolvedPreset(Dex,dex,base,format='singles'){
 export function buildCatalog(Dex,dex){
  const list=[];
  for(const s of normalSpecies(Dex)){const p=s.evos?.length?unevolvedPreset(Dex,dex,s):createPreset(Dex,dex,s,s);if(p)list.push(p);}
- for(const m of customMegas){const p=createPreset(Dex,dex,Dex.species.get(m.base),dex.species.get(m.name),m.stone);if(p)list.push(p);}
+ for(const m of customMegas){if(m.base==='Darmanitan-Zen')continue;const p=createPreset(Dex,dex,Dex.species.get(m.base),dex.species.get(m.name),m.stone);if(p)list.push(p);}
  for(const upstream of officialMegas(Dex)){const s=dex.species.get(upstream.id);const p=createPreset(Dex,dex,Dex.species.get(megaBase(s)),s,s.requiredItem||s.requiredItems?.[0]||'',true);if(p)list.push(p);}
  return list.map(p=>({...applyReviewedSet(p,reviewedSingles),bst:Object.values(dex.species.get(p.label).baseStats).reduce((sum,n)=>sum+n,0),legendary:(Dex.species.get(p.family).tags||[]).some(t=>t==='Restricted Legendary'||t==='Sub-Legendary'||t==='Legendary'),mythical:(Dex.species.get(p.family).tags||[]).includes('Mythical')})).sort((a,b)=>a.num-b.num||Number(a.mega)-Number(b.mega)||a.label.localeCompare(b.label));
 }

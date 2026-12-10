@@ -37,7 +37,21 @@ export function collectiveMindType(dex,target){
 export const rollingForceMoves=new Set(['rollout','iceball','rapidspin','icespinner','gyroball','steelroller','steamroller','flamewheel','spinout','mortalspin']);
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
+ const ordinaryZen=Dex.data.Abilities.zenmode;
+ const megaZen=p=>['darmanitanmega','darmanitanzenmega'].includes(p.species.id);
  return {
+ zenmode:{inherit:true,onResidualOrder:29,onResidual(pokemon){
+  if(megaZen(pokemon)&&!pokemon.transformed){
+   const target=pokemon.hp*2<=pokemon.maxhp?'Darmanitan-Zen-Mega':'Darmanitan-Mega';
+   if(pokemon.hp>0&&pokemon.species.name!==target)pokemon.formeChange(target,this.effect,false);
+   return;
+  }
+  return ordinaryZen.onResidual.call(this,pokemon);
+ },onEnd(pokemon){
+  // Mega Evolving out of ordinary Zen Mode must not revert the newly evolved species.
+  if(megaZen(pokemon)){delete pokemon.volatiles.zenmode;return;}
+  return ordinaryZen.onEnd.call(this,pokemon);
+ }},
  lookout:{name:'Lookout',num:-1008,gen:9,desc:'Reveals each active foe’s highest-power damaging move on entry and each new foe’s strongest damaging move as it enters. Damage from those moves is reduced by 50% until Watchog switches out. Watchog also deals 30% more damage with ordinary damaging attacks against revealed opponents.',shortDesc:'Reveals foes’ strongest moves, halves their damage, and boosts attacks against revealed foes by 30%.',flags:{breakable:1},
  onStart(pokemon){this.effectState.revealed=[];for(const foe of pokemon.adjacentFoes())revealLookout(this,pokemon,foe);},
  onAnySwitchIn(){const holder=this.effectState.target;if(holder?.isActive&&this.effectState.revealed)for(const foe of holder.adjacentFoes())revealLookout(this,holder,foe);},
