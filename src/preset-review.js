@@ -1780,7 +1780,7 @@ export const johtoBatchPresets={
  "florgesmega": {"ability":"Flower Veil","nature":"Bold","role":"physicalwall","evs":{"hp":252,"def":252,"spa":4},"singles":["Moonblast",["Giga Drain","Energy Ball"],"Synthesis","Calm Mind"],"doubles":["Moonblast",["Giga Drain","Energy Ball"],["Helping Hand","Pollen Puff"],"Protect"]},
  "gogoatmega": {"ability":"Sap Sipper","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Horn Leech","Head Smash","Milk Drink","Earthquake"],"doubles":["Horn Leech","Head Smash",["High Horsepower","Stomping Tantrum","Earthquake"],"Protect"]},
  "pangoromega": {"ability":"Iron Fist","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Drain Punch","Knock Off","Ice Punch","Parting Shot"],"doubles":["Drain Punch","Knock Off","Ice Punch","Protect"]},
- "furfroumega": {"ability":"Fur Coat","nature":"Careful","role":"specialwall","evs":{"hp":252,"spd":252,"atk":4},"singles":["Body Slam","Cotton Guard","Thunder Wave","U-turn"],"doubles":["Body Slam","Snarl","Thunder Wave","Protect"]}
+ "furfroumega": {"ability":"Fur Coat","nature":"Careful","role":"specialwall","evs":{"hp":252,"spd":252,"atk":4},"singles":[["Headbutt","Return","Retaliate","Facade"],"Cotton Guard","Thunder Wave","U-turn"],"doubles":[["Headbutt","Return","Retaliate","Facade"],"Snarl","Thunder Wave","Protect"]}
 };
 export function refinePreset(dex,p,form,pool,format='singles'){
  const s={...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},bs=form.baseStats;
