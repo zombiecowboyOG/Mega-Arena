@@ -977,6 +977,15 @@ export const namedInfiniteRows=Object.freeze([
  ["seismitoadmega","Brockton","Worker","galar","worker-gen8.png","kyledove"],
  ["throhmega","Daichi","Black Belt","kalos","blackbelt-gen6.png","kyledove"],
  ["sawkmega","Kaito","Black Belt","alola","blackbelt-gen7.png","kyledove"],
- ["whimsicottmega","Sorrel","Pokémon Ranger","kalos","pokemonrangerf-gen6.png","kyledove"]
+ ["whimsicottmega","Sorrel","Pokémon Ranger","kalos","pokemonrangerf-gen6.png","kyledove"],
+ ["lilligantmega","Anemone","Dancer","alola","dancer-gen7.png","kyledove"],
+ ["basculinmega","Rudd","Fisher","galar","fisher-gen8.png","kyledove"],
+ ["basculinbluestripedmega","Cobalt","Fisherman","alola","fisherman-gen7.png","kyledove"],
+ ["maractusmega","Carmelo","Dancer","galar","dancer-gen8.png","kyledove"],
+ ["crustlemega","Talus","Hiker","kalos","hiker-gen6.png","kyledove"],
+ ["sigilyphmega","Orison","Psychic","kalos","psychic-gen6.png","kyledove"],
+ ["cofagrigusmega","Seshat","Ruin Maniac","kalos","ruinmaniac-gen6.png","kyledove"],
+ ["carracostamega","Pelago","Swimmer","alola","swimmer-gen7.png","kyledove"],
+ ["archeopsmega","Avi","Fossil Researcher","paldea","scientist-gen9.png","kyledove"]
 ]);
 export const namedInfiniteTrainers=Object.freeze(Object.fromEntries(namedInfiniteRows.map(([mega,name,role,region,file,artist])=>[mega,Object.freeze({name,role,region,portrait:{file,artist}})])));

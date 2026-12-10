@@ -219,6 +219,16 @@ rows.push(["Throh-Mega","Guts","","Adamant","bulkyPhysical","Circle Throw,Storm 
 rows.push(["Sawk-Mega","Sturdy","","Jolly","physical","Close Combat|Knock Off|Ice Punch,Stone Edge|Poison Jab,Earthquake"]);
 rows.push(["Leavanny-Mega","Swarm","","Adamant","physical","Horn Leech|X-Scissor|Swords Dance|Knock Off,Poison Jab,Shadow Claw"]);
 rows.push(["Whimsicott-Mega","Prankster","","Timid","fastSupport","Moonblast|Giga Drain|Encore|Leech Seed"]);
+rows.push(["Lilligant-Mega","Chlorophyll","","Timid","special","Giga Drain|Quiver Dance|Sleep Powder|Pollen Puff"]);
+rows.push(["Basculin-Mega","Reckless","","Jolly","physical","Wave Crash|Crunch|Aqua Jet|Flip Turn"]);
+rows.push(["Basculin-Blue-Striped-Mega","Rock Head","","Jolly","physical","Wave Crash|Head Smash|Aqua Jet|Crunch"]);
+rows.push(["Krookodile-Mega","Moxie","","Jolly","physical","Earthquake|Knock Off|Stone Edge|Close Combat"]);
+rows.push(["Maractus-Mega","Water Absorb","","Modest","bulkySpecial","Giga Drain|Boomburst|Synthesis|Spikes"]);
+rows.push(["Crustle-Mega","Sturdy","","Adamant","bulkyPhysical","Shell Smash|Stone Edge|X-Scissor|Earthquake"]);
+rows.push(["Sigilyph-Mega","Magic Guard","","Timid","special","Psychic|Air Slash|Calm Mind|Roost"]);
+rows.push(["Cofagrigus-Mega","Mummy","","Quiet","bulkySpecial","Shadow Ball|Will-O-Wisp|Body Press|Pain Split"]);
+rows.push(["Carracosta-Mega","Solid Rock","","Adamant","bulkyPhysical","Shell Smash|Liquidation|Stone Edge|Aqua Jet"]);
+rows.push(["Archeops-Mega","Defeatist","","Naive","physical","Stone Edge|Dual Wingbeat|Earthquake|U-turn"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

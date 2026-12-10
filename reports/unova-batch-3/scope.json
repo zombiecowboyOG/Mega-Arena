@@ -1,0 +1,161 @@
+{
+  "source": "Master Megas - Alola Creativity Review 6 pages 298–310; Experimental Builds #44–48",
+  "entries": [
+    {
+      "focus": "lilligantmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "lilligantmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "basculinmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "basculinmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "basculinmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "basculinmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "basculinbluestripedmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "basculinbluestripedmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "basculinbluestripedmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "basculinbluestripedmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "krookodilemega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "krookodilemega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "krookodilemega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "krookodilemega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "maractusmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "maractusmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "crustlemega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "crustlemega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "crustlemega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "crustlemega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "sigilyphmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "sigilyphmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "sigilyphmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "sigilyphmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "cofagrigusmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "cofagrigusmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "carracostamega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "carracostamega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "archeopsmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "archeopsmega",
+      "format": "doubles",
+      "variant": "control"
+    }
+  ],
+  "requestedBattles": 3000,
+  "deferred": [
+    "Darmanitan",
+    "Darmanitan-Zen"
+  ],
+  "method": "Ten ordinary playable custom forms; Darmanitan requires dedicated persistent form-change integration and is deferred, not omitted. Both Basculin stripes share a stone; separate builds and trials. Official Scrafty skipped."
+}

@@ -1,0 +1,80 @@
+name: Unova batch 3 - integration and matched playtests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/unova-batch-3.yml'
+      - 'src/unova-batch-3-benchmark.test.js'
+      - 'src/unova-batch-3-release.test.js'
+      - 'src/preset-review.js'
+      - 'src/builds.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        focus: [lilligantmega, basculinmega, basculinbluestripedmega, krookodilemega, maractusmega, crustlemega, sigilyphmega, cofagrigusmega, carracostamega, archeopsmega]
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Run matched current and experimental configurations
+        run: |
+          node --test src/unova-batch-3-release.test.js src/swoobat-support-release.test.js
+          EXPERIMENT_VARIANT=control node --test src/unova-batch-3-benchmark.test.js
+          case "$EXPERIMENT_FOCUS" in
+            basculinmega|basculinbluestripedmega|krookodilemega|crustlemega|sigilyphmega)
+              EXPERIMENT_VARIANT=experimental node --test src/unova-batch-3-benchmark.test.js ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unova-batch-3-${{ matrix.focus }}-${{ matrix.format }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: unova-batch-3-*
+          merge-multiple: true
+          path: reports/unova-batch-3
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"lilligantmega","format":"singles","variant":"control"},{"focus":"lilligantmega","format":"doubles","variant":"control"},{"focus":"basculinmega","format":"singles","variant":"control"},{"focus":"basculinmega","format":"singles","variant":"experimental"},{"focus":"basculinmega","format":"doubles","variant":"control"},{"focus":"basculinmega","format":"doubles","variant":"experimental"},{"focus":"basculinbluestripedmega","format":"singles","variant":"control"},{"focus":"basculinbluestripedmega","format":"singles","variant":"experimental"},{"focus":"basculinbluestripedmega","format":"doubles","variant":"control"},{"focus":"basculinbluestripedmega","format":"doubles","variant":"experimental"},{"focus":"krookodilemega","format":"singles","variant":"control"},{"focus":"krookodilemega","format":"singles","variant":"experimental"},{"focus":"krookodilemega","format":"doubles","variant":"control"},{"focus":"krookodilemega","format":"doubles","variant":"experimental"},{"focus":"maractusmega","format":"singles","variant":"control"},{"focus":"maractusmega","format":"doubles","variant":"control"},{"focus":"crustlemega","format":"singles","variant":"control"},{"focus":"crustlemega","format":"singles","variant":"experimental"},{"focus":"crustlemega","format":"doubles","variant":"control"},{"focus":"crustlemega","format":"doubles","variant":"experimental"},{"focus":"sigilyphmega","format":"singles","variant":"control"},{"focus":"sigilyphmega","format":"singles","variant":"experimental"},{"focus":"sigilyphmega","format":"doubles","variant":"control"},{"focus":"sigilyphmega","format":"doubles","variant":"experimental"},{"focus":"cofagrigusmega","format":"singles","variant":"control"},{"focus":"cofagrigusmega","format":"doubles","variant":"control"},{"focus":"carracostamega","format":"singles","variant":"control"},{"focus":"carracostamega","format":"doubles","variant":"control"},{"focus":"archeopsmega","format":"singles","variant":"control"},{"focus":"archeopsmega","format":"doubles","variant":"control"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/unova-batch-3/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...result}=JSON.parse(readFileSync(file,'utf8'));summary.push(result);
+          }
+          writeFileSync('reports/unova-batch-3/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/unova-batch-3
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Unova batch 3 benchmark reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi
