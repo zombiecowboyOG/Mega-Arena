@@ -110,7 +110,7 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  }
  // Approved Masquerain setup partnership: replicate the tested replacement
  // of one existing teammate, preserving the rest of the generated lineup.
- if(format==='doubles'&&megaId==='masquerainmega'&&size>=2){
+ if(format==='doubles'&&['masquerainmega','swoobatmega'].includes(megaId)&&size>=2){
   const partner=pool.find(p=>p.id==='amoonguss');
   if(partner){
    const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));

@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "aa76af8eaa5a4139dd8ba4b28b17407d61ca0a60",
+  "workflowRun": "48649265973",
+  "approved": {
+    "focus": "swoobatmega",
+    "types": [
+      "Psychic",
+      "Flying"
+    ],
+    "ability": "Simple",
+    "partner": "Amoonguss",
+    "singles": 54,
+    "doubles": 41
+  }
+}
