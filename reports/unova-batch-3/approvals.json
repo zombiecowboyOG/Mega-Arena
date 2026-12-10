@@ -1,0 +1,202 @@
+{
+  "sourceCommit": "4a629a541ec8c71bfe834b07c5d16bf73684aa76",
+  "workflowRun": "48650170729",
+  "approved": [
+    {
+      "focus": "lilligantmega",
+      "format": "singles",
+      "variant": "control",
+      "types": [
+        "Grass"
+      ],
+      "ability": "Queenly Majesty",
+      "winRate": 55.55555555555556
+    },
+    {
+      "focus": "lilligantmega",
+      "format": "doubles",
+      "variant": "control",
+      "types": [
+        "Grass"
+      ],
+      "ability": "Queenly Majesty",
+      "winRate": 39
+    },
+    {
+      "focus": "basculinmega",
+      "format": "singles",
+      "variant": "experimental",
+      "types": [
+        "Water",
+        "Dark"
+      ],
+      "ability": "Reckless",
+      "winRate": 47
+    },
+    {
+      "focus": "basculinmega",
+      "format": "doubles",
+      "variant": "experimental",
+      "types": [
+        "Water",
+        "Dark"
+      ],
+      "ability": "Reckless",
+      "winRate": 48
+    },
+    {
+      "focus": "basculinbluestripedmega",
+      "format": "singles",
+      "variant": "experimental",
+      "types": [
+        "Water",
+        "Rock"
+      ],
+      "ability": "Rock Head",
+      "winRate": 49
+    },
+    {
+      "focus": "basculinbluestripedmega",
+      "format": "doubles",
+      "variant": "experimental",
+      "types": [
+        "Water",
+        "Rock"
+      ],
+      "ability": "Rock Head",
+      "winRate": 44
+    },
+    {
+      "focus": "krookodilemega",
+      "format": "singles",
+      "variant": "experimental",
+      "types": [
+        "Ground",
+        "Dark"
+      ],
+      "ability": "Stakeout",
+      "winRate": 63.63636363636363
+    },
+    {
+      "focus": "krookodilemega",
+      "format": "doubles",
+      "variant": "experimental",
+      "types": [
+        "Ground",
+        "Dark"
+      ],
+      "ability": "Stakeout",
+      "winRate": 50
+    },
+    {
+      "focus": "crustlemega",
+      "format": "singles",
+      "variant": "experimental",
+      "types": [
+        "Bug",
+        "Ground"
+      ],
+      "ability": "Sturdy",
+      "winRate": 53
+    },
+    {
+      "focus": "crustlemega",
+      "format": "doubles",
+      "variant": "experimental",
+      "types": [
+        "Bug",
+        "Ground"
+      ],
+      "ability": "Sturdy",
+      "winRate": 63
+    },
+    {
+      "focus": "sigilyphmega",
+      "format": "singles",
+      "variant": "experimental",
+      "types": [
+        "Psychic",
+        "Flying"
+      ],
+      "ability": "Magic Bounce",
+      "winRate": 55.00000000000001
+    },
+    {
+      "focus": "sigilyphmega",
+      "format": "doubles",
+      "variant": "experimental",
+      "types": [
+        "Psychic",
+        "Flying"
+      ],
+      "ability": "Magic Bounce",
+      "winRate": 49
+    },
+    {
+      "focus": "cofagrigusmega",
+      "format": "singles",
+      "variant": "control",
+      "types": [
+        "Ghost"
+      ],
+      "ability": "Mummy",
+      "winRate": 40.4040404040404
+    },
+    {
+      "focus": "cofagrigusmega",
+      "format": "doubles",
+      "variant": "control",
+      "types": [
+        "Ghost"
+      ],
+      "ability": "Mummy",
+      "winRate": 50
+    },
+    {
+      "focus": "carracostamega",
+      "format": "singles",
+      "variant": "control",
+      "types": [
+        "Water",
+        "Rock"
+      ],
+      "ability": "Weak Armor",
+      "winRate": 55.00000000000001
+    },
+    {
+      "focus": "carracostamega",
+      "format": "doubles",
+      "variant": "control",
+      "types": [
+        "Water",
+        "Rock"
+      ],
+      "ability": "Weak Armor",
+      "winRate": 56.00000000000001
+    },
+    {
+      "focus": "archeopsmega",
+      "format": "singles",
+      "variant": "control",
+      "types": [
+        "Rock",
+        "Flying"
+      ],
+      "ability": "Falter",
+      "winRate": 71.71717171717171
+    },
+    {
+      "focus": "archeopsmega",
+      "format": "doubles",
+      "variant": "control",
+      "types": [
+        "Rock",
+        "Flying"
+      ],
+      "ability": "Falter",
+      "winRate": 41
+    }
+  ],
+  "pending": "maractusmega",
+  "spriteCorrection": "Canonical normalized bluestriped suffix on both base and Mega forms."
+}

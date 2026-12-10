@@ -30,7 +30,7 @@ export function spriteURL(species,back=false,{fallback=false,shiny=false,dexSpec
  if(!fallback&&bundled&&(!shiny||customBattle))return './sprites/'+bundled+(back?'-back':'')+(shiny?'-shiny':'')+'.png';
  if(!fallback&&shiny&&zaByKey.has(bundled))return 'https://raw.githubusercontent.com/PokeAPI/sprites/'+zaSpriteSource+'/sprites/pokemon/'+(back?'back/':'')+'shiny/'+zaByKey.get(bundled)+'.png';
  // Showdown uses megax/megay/megaz (without a second hyphen) for named Mega variants.
- const baseAliases={meowsticm:'meowstic',meowsticmale:'meowstic',meowsticf:'meowstic-f',meowsticfemale:'meowstic-f',tatsugiricurly:'tatsugiri',tatsugiridroopy:'tatsugiri-droopy',tatsugiristretchy:'tatsugiri-stretchy'};
+ const baseAliases={basculinbluestriped:'basculin-bluestriped',meowsticm:'meowstic',meowsticmale:'meowstic',meowsticf:'meowstic-f',meowsticfemale:'meowstic-f',tatsugiricurly:'tatsugiri',tatsugiridroopy:'tatsugiri-droopy',tatsugiristretchy:'tatsugiri-stretchy'};
  const custom=(sharedMeowsticMega?'meowstic-m-mega':baseAliases[normalized]||customSpriteBases.get(normalized)||spriteFileKey(key,dexSpecies)).replace(/-mega-([xyz])$/,'-mega$1');
  return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+(shiny?'-shiny':'')+'/'+custom+'.png';
 }

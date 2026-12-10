@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "focus": "maractusmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "maractusmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "maractusmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "maractusmega",
+      "format": "doubles",
+      "variant": "experimental"
+    }
+  ],
+  "requestedBattles": 400,
+  "referenceRun": "48650170729",
+  "control": "Grass/Punk Rock",
+  "experimental": "Grass/Normal/Punk Rock",
+  "method": "Identical original Maractus sets, lineups, opponents, seeds and AI; only typing changes. Added Normal STAB on Boomburst and Hyper Voice."
+}

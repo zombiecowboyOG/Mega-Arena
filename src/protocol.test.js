@@ -112,7 +112,7 @@ test('custom Megas use marked base sprites in both palettes and views, with dedi
 });
 
 test('punctuation in species names does not break normal or shiny sprite paths',()=>{
- const pairs=[['Porygon-Z','porygonz'],['Ting-Lu','tinglu'],['Chi-Yu','chiyu'],['Chien-Pao','chienpao'],['Wo-Chien','wochien'],['Ho-Oh','hooh'],['Jangmo-o','jangmoo'],['Hakamo-o','hakamoo'],['Kommo-o','kommoo'],['Mr. Mime','mrmime'],['Type: Null','typenull'],['Farfetch’d','farfetchd'],['Mr. Mime-Galar','mrmime-galar'],['Kommo-o-Totem','kommoo-totem'],['Raichu-Alola','raichu-alola']];
+ const pairs=[['Basculin-Blue-Striped','basculin-bluestriped'],['Basculin-Blue-Striped-Mega','basculin-bluestriped'],['Porygon-Z','porygonz'],['Ting-Lu','tinglu'],['Chi-Yu','chiyu'],['Chien-Pao','chienpao'],['Wo-Chien','wochien'],['Ho-Oh','hooh'],['Jangmo-o','jangmoo'],['Hakamo-o','hakamoo'],['Kommo-o','kommoo'],['Mr. Mime','mrmime'],['Type: Null','typenull'],['Farfetch’d','farfetchd'],['Mr. Mime-Galar','mrmime-galar'],['Kommo-o-Totem','kommoo-totem'],['Raichu-Alola','raichu-alola']];
  for(const [name,file] of pairs)for(const back of [false,true])for(const shiny of [false,true]){
   assert.equal(spriteURL(name,back,{shiny}), 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+(shiny?'-shiny':'')+'/'+file+'.png',name);
  }

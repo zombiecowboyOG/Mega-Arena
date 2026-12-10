@@ -20,6 +20,8 @@ test('Matched creativity comparison '+focus+' '+format+' '+variant,{timeout:3000
  const path='out/'+focus+'-'+format+'-'+reference+'.json';
  const ref=variant==='control'?null:JSON.parse(readFileSync(path,'utf8'));
  if(ref)assert.deepEqual(ref.panel,panel);
+ const original={basculinmega:{types:['Water']},basculinbluestripedmega:{types:['Water']},krookodilemega:{ability:'Moxie'},crustlemega:{types:['Bug','Rock']},sigilyphmega:{ability:'Magic Guard'}}[focus];
+ if(original)Object.assign(m,original);
  if(['experimental','coverage-experimental'].includes(variant)){if(c.ability)m.ability=c.ability;if(c.types)m.types=c.types;}
  const dex=Dex.mod('megaarena',makeMod(Dex));let set,focusTeams,opponents,p;
  assert.ok(dex.abilities.get(m.ability).exists,'Candidate ability is missing: '+m.ability);
