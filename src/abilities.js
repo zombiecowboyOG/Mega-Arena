@@ -67,7 +67,7 @@ export function makeCustomAbilities(Dex){
  onModifyDamage(damage,source,target,move){if(move.category!=='Status'&&this.effectState.revealed?.some(r=>r.foe===target))return this.chainModify(1.3);}},
 
  overexertion:{name:'Overexertion',num:-1009,gen:9,desc:'Increases Attack by 50% while below half maximum HP.',shortDesc:'1.5x Attack below half HP.',flags:{},onModifyAtk(atk,pokemon){if(pokemon.hp*2<pokemon.maxhp)return this.chainModify(1.5);}},
- stargaze:{name:'Stargaze',num:-1011,gen:9,desc:'Future Sight lands at the end of the next turn instead of two turns later.',shortDesc:'Future Sight resolves one turn earlier.',flags:{}},
+ stargaze:{name:'Stargaze',num:-1011,gen:9,desc:'All delayed damaging moves resolve one turn earlier.',shortDesc:'Delayed damaging moves resolve one turn earlier.',flags:{}},
  mitosis:{name:'Mitosis',num:-1012,gen:9,desc:'Once per battle, after surviving a damaging move at or below half HP, creates a free Substitute if none exists.',shortDesc:'Once per battle, creates a free Substitute after surviving a damaging move at half HP or less.',flags:{},
   onDamagingHit(damage,target,source,move){if(damage>0&&source!==target&&move?.category!=='Status'&&!target.mitosisUsed)target.mitosisPending={source,move};},
   onAfterMoveSecondary(target,source,move){resolveMitosis(this,target,source,move);},
@@ -339,20 +339,20 @@ export function makeCustomAbilities(Dex){
 }
 export const dnaForms=Object.freeze({dnashiftnormal:'Deoxys-Mega',dnashiftattack:'Deoxys-Attack-Mega',dnashiftdefense:'Deoxys-Defense-Mega',dnashiftspeed:'Deoxys-Speed-Mega'});
 export function makeCustomMoves(Dex){
- const futureSight=Dex.data.Moves.futuresight;
+ const delayedDamageMoves=Object.entries(Dex.data.Moves).filter(([key,move])=>move.category!=='Status'&&typeof move.onTry==='function'&&(move.flags?.futuremove||['futuresight','doomdesire'].includes(key)));
  const present=Dex.data.Moves.present;
  const rage=Dex.data.Moves.ragepowder.condition;
  const raw=Dex.data.Moves.imprison;
  const original=raw.condition;
  return {
  ...Object.fromEntries(Object.entries(dnaForms).map(([key,target],i)=>[key,{name:'DNA Shift: '+['Normal','Attack','Defense','Speed'][i],num:-210-i,gen:9,type:'Psychic',category:'Status',basePower:0,accuracy:true,pp:1,noPPBoosts:true,priority:0,flags:{nosketch:1,failcopycat:1,failmimic:1,failinstruct:1,failencore:1},target:'self',desc:'Change to '+target+' instead of attacking. Does not consume a learned move slot.',shortDesc:'Change Mega Deoxys Forme.',onTry(source){if(!source.hasAbility('dnashift')||source.transformed||!Object.values(dnaForms).includes(source.species.name)||source.species.name===target)return false;},onHit(pokemon){if(pokemon.formeChange(target,this.dex.abilities.get('dnashift'),true)){this.add('-activate',pokemon,'ability: DNA Shift',target);return true;}return false;}}])),
- futuresight:{inherit:true,onTry(source,target){
+ ...Object.fromEntries(delayedDamageMoves.map(([key,move])=>[key,{inherit:true,onTry(source,target){
   const before=target?.side.slotConditions[target.position]?.futuremove;
-  const result=futureSight.onTry.call(this,source,target);
+  const result=move.onTry.call(this,source,target);
   const after=target?.side.slotConditions[target.position]?.futuremove;
   if(!before&&after&&source.hasAbility('stargaze')&&typeof after.endingTurn==='number'){after.endingTurn--;this.add('-activate',source,'ability: Stargaze');}
   return result;
- }},
+ }}])),
  ragepowder:{inherit:true,condition:{...rage,onFoeRedirectTarget(target,source,source2,move){
   const user=this.effectState.target,result=rage.onFoeRedirectTarget.call(this,target,source,source2,move);
   if(result===user&&target!==user&&source.side!==user.side&&user.hasAbility('toxicdust')){
