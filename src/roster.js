@@ -634,10 +634,10 @@ const entries=[
  ["Sawsbuck-Winter","Sawsbuckite","Normal/Grass","Thick Fat",[80,135,95,60,95,110],321,[]],
  ["Escavalier","Escavalierite","Bug/Fighting","Stakeout",[70,150,80,60,85,150],323,[]],
  ["Amoonguss","Amoongussite","Grass/Poison","Effect Spore",[114,85,105,105,115,40],324,[]],
- ["Jellicent","Jellicentite","Water/Ghost","Water Absorb",[100,60,105,115,145,55],325,[]],
+ ["Jellicent","Jellicentite","Water/Ghost","Purifying Salt",[100,60,105,115,145,55],325,[]],
  ["Alomomola","Alomomolite","Water/Fairy","Hospitality",[165,75,110,55,105,60],327,[]],
- ["Galvantula","Galvantulite","Bug/Electric","Compound Eyes",[70,77,85,132,85,123],328,[]],
- ["Ferrothorn","Ferrothornite","Grass/Steel","Iron Barbs",[74,119,166,54,146,30],329,[]],
+ ["Galvantula","Galvantulite","Bug/Electric","Electric Surge",[70,77,85,132,85,123],328,[]],
+ ["Ferrothorn","Ferrothornite","Grass/Steel","Heatproof",[74,119,166,54,146,30],329,[]],
  ["Klinklang","Klinklangite","Steel","Levitate",[60,125,145,85,110,95],330,[]],
  ["Beheeyem","Beheeyemite","Psychic","Analytic",[75,75,105,155,125,50],332,[]]
 ];

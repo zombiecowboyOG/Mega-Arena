@@ -245,7 +245,7 @@ rows.push(["Escavalier-Mega","Swarm","","Jolly","physical","Megahorn|Close Comba
 rows.push(["Amoonguss-Mega","Regenerator","","Relaxed","physicalwall","Spore|Giga Drain|Sludge Bomb|Synthesis"]);
 rows.push(["Jellicent-Mega","Water Absorb","","Calm","specialwall","Scald|Shadow Ball|Recover|Will-O-Wisp"]);
 rows.push(["Alomomola-Mega","Regenerator","","Bold","physicalwall","Wish|Protect|Flip Turn|Scald"]);
-rows.push(["Galvantula-Mega","Compound Eyes","","Timid","special","Thunder|Bug Buzz|Volt Switch|Sticky Web"]);
+rows.push(["Galvantula-Mega","Compound Eyes","","Timid","special","Thunderbolt|Bug Buzz|Volt Switch|Sticky Web"]);
 rows.push(["Ferrothorn-Mega","Iron Barbs","","Relaxed","physicalwall","Power Whip|Gyro Ball|Leech Seed|Spikes"]);
 rows.push(["Klinklang-Mega","Clear Body","","Adamant","physical","Shift Gear|Gear Grind|Wild Charge|Return"]);
 rows.push(["Beheeyem-Mega","Analytic","","Quiet","bulkySpecial","Psychic|Shadow Ball|Thunderbolt|Recover"]);
