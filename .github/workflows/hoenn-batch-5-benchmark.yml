@@ -1,13 +1,6 @@
 name: Hoenn custom Mega batch 5 - League V2
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/hoenn-batch-5-benchmark.yml'
-      - 'src/hoenn-batch-5-release.test.js'
-      - 'src/builds.js'
-      - 'src/protocol.test.js'
 permissions:
   contents: read
 jobs:

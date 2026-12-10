@@ -1,14 +1,6 @@
 name: Mega Darmanitan - Zen Mode integration and matched playtests
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/darmanitan.yml'
-      - 'src/darmanitan-benchmark.test.js'
-      - 'src/darmanitan-release.test.js'
-      - 'src/abilities.js'
-      - 'src/roster.js'
 permissions:
   contents: read
 jobs:
