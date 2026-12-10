@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-  "workflowRun": "48651107248",
+  "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+  "workflowRun": "48652774238",
   "summary": [
     {
       "focus": "lilligantmega",
@@ -136,8 +136,8 @@
         "damagePerAttack": 33.022522929897335
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "lilligantmega",
@@ -273,8 +273,8 @@
         "damagePerAttack": 33.84900808593992
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "basculinmega",
@@ -410,8 +410,8 @@
         "damagePerAttack": 41.73280576681055
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "basculinmega",
@@ -548,8 +548,8 @@
         "damagePerAttack": 40.91989240078936
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "basculinmega",
@@ -685,8 +685,8 @@
         "damagePerAttack": 49.73131260053574
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "basculinmega",
@@ -823,8 +823,8 @@
         "damagePerAttack": 50.438569553415675
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "basculinbluestripedmega",
@@ -960,8 +960,8 @@
         "damagePerAttack": 38.61325387667702
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "basculinbluestripedmega",
@@ -1098,8 +1098,8 @@
         "damagePerAttack": 38.835798707914186
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "basculinbluestripedmega",
@@ -1235,8 +1235,8 @@
         "damagePerAttack": 44.33153930240109
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "basculinbluestripedmega",
@@ -1373,8 +1373,8 @@
         "damagePerAttack": 51.47695505291805
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "krookodilemega",
@@ -1511,8 +1511,8 @@
         "damagePerAttack": 50.791725172286924
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "krookodilemega",
@@ -1649,8 +1649,8 @@
         "damagePerAttack": 52.100051498538946
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "krookodilemega",
@@ -1787,8 +1787,8 @@
         "damagePerAttack": 55.827936017218384
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "krookodilemega",
@@ -1925,8 +1925,8 @@
         "damagePerAttack": 59.15006187564907
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "maractusmega",
@@ -1942,7 +1942,8 @@
       },
       "megaAbility": "Punk Rock",
       "megaTypes": [
-        "Grass"
+        "Grass",
+        "Normal"
       ],
       "addedMoves": [
         "Boomburst"
@@ -1996,31 +1997,31 @@
         "tentacruelmega"
       ],
       "games": 100,
-      "wins": 44,
-      "losses": 56,
+      "wins": 50,
+      "losses": 50,
       "draws": 0,
       "limited": 0,
-      "winRate": 44,
-      "transformed": 90,
-      "survived": 27,
-      "transformedCompleted": 90,
-      "averageDamage": 71.34181269796942,
-      "averageTurns": 27.13,
+      "winRate": 50,
+      "transformed": 77,
+      "survived": 12,
+      "transformedCompleted": 77,
+      "averageDamage": 81.98329058703742,
+      "averageTurns": 27.31,
       "averageActivations": 0,
       "rolePerformance": {
-        "samples": 90,
+        "samples": 77,
         "totals": {
-          "activeTurns": 309,
-          "switchIns": 58,
-          "attackAttempts": 169,
-          "damagingActions": 168,
-          "directKOs": 61,
+          "activeTurns": 230,
+          "switchIns": 34,
+          "attackAttempts": 136,
+          "damagingActions": 135,
+          "directKOs": 47,
           "setupKOs": 0,
-          "revengeKOs": 15,
+          "revengeKOs": 11,
           "priorityKOs": 0,
-          "physicalTaken": 3869.2090395480227,
-          "specialTaken": 5354.802259887007,
-          "healing": 3470.90395480226,
+          "physicalTaken": 3168.0790960451977,
+          "specialTaken": 4481.35593220339,
+          "healing": 1388.7005649717516,
           "allyHealing": 0,
           "friendlyDamage": 0,
           "selfBoostStages": 0,
@@ -2029,24 +2030,24 @@
           "foeStatuses": 0,
           "protectionEvents": 0,
           "pivotExits": 0,
-          "hazardsSet": 34,
+          "hazardsSet": 31,
           "hazardsRemoved": 0,
-          "hazardDamage": 551.8567012882055,
-          "damage": 6420.763142817247,
-          "multiKOBattles": 14
+          "hazardDamage": 508.6692297464273,
+          "damage": 6312.713375201881,
+          "multiKOBattles": 10
         },
         "averages": {
-          "activeTurns": 3.433333333333333,
-          "switchIns": 0.6444444444444445,
-          "attackAttempts": 1.8777777777777778,
-          "damagingActions": 1.8666666666666667,
-          "directKOs": 0.6777777777777778,
+          "activeTurns": 2.987012987012987,
+          "switchIns": 0.44155844155844154,
+          "attackAttempts": 1.7662337662337662,
+          "damagingActions": 1.7532467532467533,
+          "directKOs": 0.6103896103896104,
           "setupKOs": 0,
-          "revengeKOs": 0.16666666666666666,
+          "revengeKOs": 0.14285714285714285,
           "priorityKOs": 0,
-          "physicalTaken": 42.991211550533585,
-          "specialTaken": 59.497802887633405,
-          "healing": 38.56559949780289,
+          "physicalTaken": 41.14388436422335,
+          "specialTaken": 58.199427690953115,
+          "healing": 18.03507227236041,
           "allyHealing": 0,
           "friendlyDamage": 0,
           "selfBoostStages": 0,
@@ -2055,17 +2056,17 @@
           "foeStatuses": 0,
           "protectionEvents": 0,
           "pivotExits": 0,
-          "hazardsSet": 0.37777777777777777,
+          "hazardsSet": 0.4025974025974026,
           "hazardsRemoved": 0,
-          "hazardDamage": 6.131741125424505,
-          "damage": 71.34181269796942,
-          "multiKOBattles": 0.15555555555555556
+          "hazardDamage": 6.606093892810744,
+          "damage": 81.98329058703742,
+          "multiKOBattles": 0.12987012987012986
         },
-        "damagePerAttack": 37.99268131844525
+        "damagePerAttack": 46.41701011177854
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "maractusmega",
@@ -2081,7 +2082,8 @@
       },
       "megaAbility": "Punk Rock",
       "megaTypes": [
-        "Grass"
+        "Grass",
+        "Normal"
       ],
       "addedMoves": [
         "Boomburst"
@@ -2135,76 +2137,76 @@
         "tentacruelmega"
       ],
       "games": 100,
-      "wins": 36,
-      "losses": 64,
+      "wins": 42,
+      "losses": 58,
       "draws": 0,
       "limited": 0,
-      "winRate": 36,
-      "transformed": 87,
-      "survived": 15,
-      "transformedCompleted": 87,
-      "averageDamage": 94.01268533108849,
-      "averageTurns": 14.29,
+      "winRate": 42,
+      "transformed": 92,
+      "survived": 19,
+      "transformedCompleted": 92,
+      "averageDamage": 81.88187216060797,
+      "averageTurns": 13.06,
       "averageActivations": 0,
       "rolePerformance": {
-        "samples": 87,
+        "samples": 92,
         "totals": {
-          "activeTurns": 270,
-          "switchIns": 23,
-          "attackAttempts": 202,
-          "damagingActions": 180,
-          "directKOs": 63,
+          "activeTurns": 158,
+          "switchIns": 9,
+          "attackAttempts": 135,
+          "damagingActions": 130,
+          "directKOs": 55,
           "setupKOs": 0,
-          "revengeKOs": 3,
+          "revengeKOs": 5,
           "priorityKOs": 0,
-          "physicalTaken": 3961.016949152543,
-          "specialTaken": 4150.282485875705,
-          "healing": 1466.9491525423732,
-          "allyHealing": 31.003364645934234,
-          "friendlyDamage": 57.53836457390374,
+          "physicalTaken": 4523.446327683616,
+          "specialTaken": 3361.5819209039546,
+          "healing": 357.6271186440679,
+          "allyHealing": 30.30746522185867,
+          "friendlyDamage": 52.538071065989854,
           "selfBoostStages": 0,
           "allyBoostStages": 0,
           "foeDebuffStages": 0,
           "foeStatuses": 0,
-          "protectionEvents": 93,
+          "protectionEvents": 62,
           "pivotExits": 0,
           "hazardsSet": 0,
           "hazardsRemoved": 0,
           "hazardDamage": 0,
-          "damage": 8179.103623804699,
-          "multiKOBattles": 15
+          "damage": 7533.132238775934,
+          "multiKOBattles": 11
         },
         "averages": {
-          "activeTurns": 3.103448275862069,
-          "switchIns": 0.26436781609195403,
-          "attackAttempts": 2.32183908045977,
-          "damagingActions": 2.0689655172413794,
-          "directKOs": 0.7241379310344828,
+          "activeTurns": 1.7173913043478262,
+          "switchIns": 0.09782608695652174,
+          "attackAttempts": 1.4673913043478262,
+          "damagingActions": 1.4130434782608696,
+          "directKOs": 0.5978260869565217,
           "setupKOs": 0,
-          "revengeKOs": 0.034482758620689655,
+          "revengeKOs": 0.05434782608695652,
           "priorityKOs": 0,
-          "physicalTaken": 45.52893045002923,
-          "specialTaken": 47.704396389375916,
-          "healing": 16.861484511981303,
-          "allyHealing": 0.35636051317165784,
-          "friendlyDamage": 0.6613605123437212,
+          "physicalTaken": 49.16789486612626,
+          "specialTaken": 36.53893392286907,
+          "healing": 3.8872512896094333,
+          "allyHealing": 0.3294289698028116,
+          "friendlyDamage": 0.5710659898477158,
           "selfBoostStages": 0,
           "allyBoostStages": 0,
           "foeDebuffStages": 0,
           "foeStatuses": 0,
-          "protectionEvents": 1.0689655172413792,
+          "protectionEvents": 0.6739130434782609,
           "pivotExits": 0,
           "hazardsSet": 0,
           "hazardsRemoved": 0,
           "hazardDamage": 0,
-          "damage": 94.01268533108849,
-          "multiKOBattles": 0.1724137931034483
+          "damage": 81.88187216060797,
+          "multiKOBattles": 0.11956521739130435
         },
-        "damagePerAttack": 40.49061199903316
+        "damagePerAttack": 55.8009795464884
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "crustlemega",
@@ -2341,8 +2343,8 @@
         "damagePerAttack": 36.032467444911646
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "crustlemega",
@@ -2479,8 +2481,8 @@
         "damagePerAttack": 36.569222865620254
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "crustlemega",
@@ -2617,8 +2619,8 @@
         "damagePerAttack": 47.63257795934661
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "crustlemega",
@@ -2755,8 +2757,8 @@
         "damagePerAttack": 49.73401728468827
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "sigilyphmega",
@@ -2893,8 +2895,8 @@
         "damagePerAttack": 35.07035273184778
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "sigilyphmega",
@@ -3031,8 +3033,8 @@
         "damagePerAttack": 34.97262434577022
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "sigilyphmega",
@@ -3169,8 +3171,8 @@
         "damagePerAttack": 45.45394630969035
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "sigilyphmega",
@@ -3307,8 +3309,8 @@
         "damagePerAttack": 46.26608740430678
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "cofagrigusmega",
@@ -3444,8 +3446,8 @@
         "damagePerAttack": 46.14514154163954
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "cofagrigusmega",
@@ -3581,8 +3583,8 @@
         "damagePerAttack": 34.1997940053642
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "carracostamega",
@@ -3719,8 +3721,8 @@
         "damagePerAttack": 33.60586101295826
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "carracostamega",
@@ -3857,8 +3859,8 @@
         "damagePerAttack": 39.246802359386876
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "archeopsmega",
@@ -3995,8 +3997,8 @@
         "damagePerAttack": 38.15843764573656
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     },
     {
       "focus": "archeopsmega",
@@ -4133,8 +4135,8 @@
         "damagePerAttack": 47.106890419817056
       },
       "errors": [],
-      "sourceCommit": "a307af20a47b388ce636ba9e2b7cdb13f4dc92ab",
-      "workflowRun": "48651107248"
+      "sourceCommit": "85ea0303e4303ec54fc5df90d08af522477a5e2b",
+      "workflowRun": "48652774238"
     }
   ],
   "missing": []
