@@ -259,6 +259,13 @@ rows.push(["Druddigon-Mega","Rough Skin","","Adamant","bulkyPhysical","Dragon Cl
 rows.push(["Bouffalant-Mega","Reckless","","Adamant","bulkyPhysical","Head Charge|Earthquake|Wild Charge|Swords Dance"]);
 rows.push(["Braviary-Mega","Defiant","","Jolly","physical","Brave Bird|Close Combat|U-turn|Roost"]);
 rows.push(["Mandibuzz-Mega","Overcoat","","Careful","specialwall","Foul Play|Roost|Knock Off|Defog"]);
+rows.push(["Heatmor-Mega","Flash Fire","","Quiet","bulkySpecial","Fire Lash|Earth Power|Giga Drain|Knock Off"]);
+rows.push(["Durant-Mega","Hustle","","Jolly","physical","Iron Head|X-Scissor|Crunch|Hone Claws"]);
+rows.push(["Hydreigon-Mega","Levitate","","Modest","bulkySpecial","Dark Pulse|Dragon Pulse|Nasty Plot|Flash Cannon"]);
+rows.push(["Volcarona-Mega","Flame Body","","Timid","special","Fiery Dance|Bug Buzz|Giga Drain|Quiver Dance"]);
+rows.push(["Cobalion-Mega","Justified","","Jolly","bulkyPhysical","Iron Head|Close Combat|Stealth Rock|Volt Switch"]);
+rows.push(["Terrakion-Mega","Justified","","Jolly","physical","Stone Edge|Close Combat|Earthquake|Swords Dance"]);
+rows.push(["Virizion-Mega","Justified","","Timid","special","Giga Drain|Aura Sphere|Calm Mind|Air Slash"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
