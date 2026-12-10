@@ -1,14 +1,6 @@
 name: Unova batch 2 - integration and matched playtests
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/unova-batch-2.yml'
-      - 'src/unova-batch-2-benchmark.test.js'
-      - 'src/unova-batch-2-release.test.js'
-      - 'src/preset-review.js'
-      - 'src/builds.js'
 permissions:
   contents: read
 jobs:
