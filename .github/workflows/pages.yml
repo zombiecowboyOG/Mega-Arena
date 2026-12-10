@@ -2,6 +2,8 @@ name: Build and deploy
 on:
   push:
     branches: [main, 'staging/za-royale', 'staging/pwt', 'staging/specialized-leagues', 'staging/multi-battles', 'staging/battle-royal']
+    paths-ignore:
+      - 'reports/**'
   workflow_dispatch:
 permissions:
   contents: read

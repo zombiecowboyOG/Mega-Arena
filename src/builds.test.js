@@ -10,6 +10,17 @@ const byId=new Map(catalog.map(p=>[p.id,p]));
 test('catalog contains every released Mega and supports separate base and Mega sets',()=>{
  for(const m of [...customMegas,...officialMegas(Dex)]){
   const form=dex.species.get(m.name),p=byId.get(form.id);
+  if(m.name==='Darmanitan-Zen-Mega'){
+   // Zen Mode is an in-battle state of the single independently selectable Mega.
+   assert.ok(!p,'Mega Zen Mode must not consume a separate unlock or preset');
+   const standard=byId.get('darmanitanmega');
+   assert.ok(standard?.mega);assert.equal(standard.set.species,'Darmanitan');
+   assert.equal(standard.set.item,'Darmanitanite');
+   assert.equal(form.abilities[0],'Zen Mode');
+   assert.deepEqual(form.baseStats,m.stats);
+   assert.equal(dex.items.get('Darmanitanite').megaStone.Darmanitan,'Darmanitan-Mega');
+   continue;
+  }
   assert.ok(p?.mega,'Missing Mega preset: '+m.name);
   if(customMegas.some(c=>c.name===m.name))assert.ok(p.curated,'Missing custom Mega preset: '+m.name);
   assert.equal(p.set.species,megaBase(form));
@@ -67,7 +78,8 @@ test('Mega roster and selectable builds follow National Dex order',()=>{
  assert.ok(roster.some(m=>m.name==='Jolteon-Mega'));
  assert.ok(roster.every((m,i)=>!i||roster[i-1].num<=m.num));
  assert.ok(catalog.every((m,i)=>!i||catalog[i-1].num<=m.num));
- assert.deepEqual(catalog.filter(p=>p.mega).map(p=>p.label),roster.map(p=>p.name));
+ assert.deepEqual(catalog.filter(p=>p.mega).map(p=>p.label),roster.filter(p=>p.name!=='Darmanitan-Zen-Mega').map(p=>p.name));
+ assert.ok(roster.some(p=>p.name==='Darmanitan-Zen-Mega'),'Zen Mode remains documented in the battle roster');
 });
 test('other generational gimmicks are excluded from presets and imported teams',()=>{
  for(const p of catalog){
