@@ -249,6 +249,16 @@ rows.push(["Galvantula-Mega","Compound Eyes","","Timid","special","Thunderbolt|B
 rows.push(["Ferrothorn-Mega","Iron Barbs","","Relaxed","physicalwall","Power Whip|Gyro Ball|Leech Seed|Spikes"]);
 rows.push(["Klinklang-Mega","Clear Body","","Adamant","physical","Shift Gear|Gear Grind|Wild Charge|Return"]);
 rows.push(["Beheeyem-Mega","Analytic","","Quiet","bulkySpecial","Psychic|Shadow Ball|Thunderbolt|Recover"]);
+rows.push(["Haxorus-Mega","Mold Breaker","","Adamant","bulkyPhysical","Dragon Claw|Iron Head|Earthquake|Dragon Dance"]);
+rows.push(["Beartic-Mega","Slush Rush","","Adamant","bulkyPhysical","Icicle Crash|Close Combat|Aqua Jet|Swords Dance"]);
+rows.push(["Cryogonal-Mega","Levitate","","Timid","special","Freeze-Dry|Recover|Rapid Spin|Ice Beam"]);
+rows.push(["Accelgor-Mega","Sticky Hold","","Quiet","bulkySpecial","Bug Buzz|Focus Blast|Giga Drain|Spikes"]);
+rows.push(["Stunfisk-Mega","Static","","Quiet","bulkySpecial","Earth Power|Discharge|Stealth Rock|Yawn"]);
+rows.push(["Mienshao-Mega","Regenerator","","Jolly","physical","Close Combat|U-turn|Knock Off|Stone Edge"]);
+rows.push(["Druddigon-Mega","Rough Skin","","Adamant","bulkyPhysical","Dragon Claw|Rock Slide|Glare|Stealth Rock"]);
+rows.push(["Bouffalant-Mega","Reckless","","Adamant","bulkyPhysical","Head Charge|Earthquake|Wild Charge|Swords Dance"]);
+rows.push(["Braviary-Mega","Defiant","","Jolly","physical","Brave Bird|Double-Edge|Close Combat|U-turn"]);
+rows.push(["Mandibuzz-Mega","Overcoat","","Careful","specialwall","Foul Play|Roost|Knock Off|Defog"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
