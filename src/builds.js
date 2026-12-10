@@ -230,6 +230,17 @@ rows.push(["Cofagrigus-Mega","Mummy","","Quiet","bulkySpecial","Shadow Ball|Will
 rows.push(["Carracosta-Mega","Solid Rock","","Adamant","bulkyPhysical","Shell Smash|Liquidation|Stone Edge|Aqua Jet"]);
 rows.push(["Archeops-Mega","Defeatist","","Naive","physical","Stone Edge|Dual Wingbeat|Earthquake|U-turn"]);
 rows.push(["Darmanitan-Mega","Sheer Force","","Naive","physical","Flare Blitz|Flamethrower|Psychic|Earthquake"]);
+rows.push(["Garbodor-Mega","Aftermath","","Adamant","bulkyPhysical","Gunk Shot|Drain Punch|Seed Bomb|Spikes"]);
+rows.push(["Zoroark-Mega","Illusion","","Timid","special","Dark Pulse|Flamethrower|Focus Blast|Nasty Plot"]);
+rows.push(["Cinccino-Mega","Skill Link","","Jolly","physical","Tail Slap|Knock Off|Triple Axel|U-turn"]);
+rows.push(["Gothitelle-Mega","Competitive","","Modest","bulkySpecial","Future Sight|Psyshock|Thunderbolt|Calm Mind"]);
+rows.push(["Reuniclus-Mega","Magic Guard","","Quiet","bulkySpecial","Psychic|Focus Blast|Calm Mind|Recover"]);
+rows.push(["Swanna-Mega","Hydration","","Timid","special","Hurricane|Scald|Roost|Tailwind"]);
+rows.push(["Vanilluxe-Mega","Snow Warning","","Timid","special","Hyper Voice|Freeze-Dry|Flash Cannon|Water Pulse"]);
+rows.push(["Sawsbuck-Mega","Sap Sipper","","Jolly","physical","Horn Leech|Double-Edge|High Horsepower|Swords Dance"]);
+rows.push(["Sawsbuck-Summer-Mega","Sap Sipper","","Jolly","physical","Horn Leech|Double-Edge|High Horsepower|Swords Dance"]);
+rows.push(["Sawsbuck-Autumn-Mega","Sap Sipper","","Jolly","physical","Horn Leech|Double-Edge|High Horsepower|Swords Dance"]);
+rows.push(["Sawsbuck-Winter-Mega","Sap Sipper","","Jolly","physical","Horn Leech|Double-Edge|High Horsepower|Swords Dance"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
@@ -243,6 +254,7 @@ const additions=base=>customMegas.find(m=>id(m.base)===base.id)?.addedMoves||[];
 export function poolFor(Dex,base){
  // Tatsugiri forms share the same learnset; Meowstic genders do not.
  const family=id(base.baseSpecies||base.name);
+ if(family==='sawsbuck'||base.name?.startsWith('Sawsbuck-'))base=Dex.species.get('Sawsbuck');
  if(family==='tatsugiri')base=Dex.species.get('Tatsugiri');
  let pool;
  if(family==='meowstic'&&Dex.data?.Learnsets?.[base.id]?.learnset){
@@ -348,7 +360,7 @@ function unevolvedPreset(Dex,dex,base,format='singles'){
 export function buildCatalog(Dex,dex){
  const list=[];
  for(const s of normalSpecies(Dex)){const p=s.evos?.length?unevolvedPreset(Dex,dex,s):createPreset(Dex,dex,s,s);if(p)list.push(p);}
- for(const m of customMegas){if(m.base==='Darmanitan-Zen')continue;const p=createPreset(Dex,dex,Dex.species.get(m.base),dex.species.get(m.name),m.stone);if(p)list.push(p);}
+ for(const m of customMegas){if(m.base==='Darmanitan-Zen')continue;const p=createPreset(Dex,dex,m.base.startsWith('Sawsbuck-')?dex.species.get(m.base):Dex.species.get(m.base),dex.species.get(m.name),m.stone);if(p)list.push(p);}
  for(const upstream of officialMegas(Dex)){const s=dex.species.get(upstream.id);const p=createPreset(Dex,dex,Dex.species.get(megaBase(s)),s,s.requiredItem||s.requiredItems?.[0]||'',true);if(p)list.push(p);}
  return list.map(p=>({...applyReviewedSet(p,reviewedSingles),bst:Object.values(dex.species.get(p.label).baseStats).reduce((sum,n)=>sum+n,0),legendary:(Dex.species.get(p.family).tags||[]).some(t=>t==='Restricted Legendary'||t==='Sub-Legendary'||t==='Legendary'),mythical:(Dex.species.get(p.family).tags||[]).includes('Mythical')})).sort((a,b)=>a.num-b.num||Number(a.mega)-Number(b.mega)||a.label.localeCompare(b.label));
 }

@@ -1,0 +1,167 @@
+{
+  "source": "Master Megas - Alola Creativity Review 6 pages 311–321; Experimental Builds #49–50",
+  "entries": [
+    {
+      "focus": "garbodormega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "garbodormega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "zoroarkmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "zoroarkmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "cinccinomega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "cinccinomega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "gothitellemega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "gothitellemega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "reuniclusmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "reuniclusmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "reuniclusmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "reuniclusmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "swannamega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "swannamega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "vanilluxemega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "vanilluxemega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "sawsbuckmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "sawsbuckmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "sawsbuckmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "sawsbuckmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "sawsbucksummermega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "sawsbucksummermega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "sawsbucksummermega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "sawsbucksummermega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "sawsbuckautumnmega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "sawsbuckautumnmega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "sawsbuckautumnmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "sawsbuckautumnmega",
+      "format": "doubles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "sawsbuckwintermega",
+      "format": "singles",
+      "variant": "control"
+    },
+    {
+      "focus": "sawsbuckwintermega",
+      "format": "singles",
+      "variant": "experimental"
+    },
+    {
+      "focus": "sawsbuckwintermega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "sawsbuckwintermega",
+      "format": "doubles",
+      "variant": "experimental"
+    }
+  ],
+  "requestedBattles": 3200,
+  "method": "Keep all four Sawsbuck forms together in one batch, with separate Mega trials, one shared stone. Stargaze canonical; Mitosis experimental only. Emolga and Escavalier next."
+}
