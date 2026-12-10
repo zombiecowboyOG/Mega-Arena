@@ -1,0 +1,19 @@
+name: Approved Sawsbuck seasons and randomized trainer integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sawsbuck-trainer-integration.yml'
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/royale.test.js src/pwt.test.js src/unova-batch-4-release.test.js

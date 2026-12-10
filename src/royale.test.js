@@ -4,13 +4,13 @@ import {Dex} from '@pkmn/sim';
 import {makeMod,id} from './roster.js';
 import {buildCatalog,doublesCatalog} from './builds.js';
 import {validateTeam} from './validation.js';
-import {trainers,trainerAceMega} from './trainers.js';
+import {trainers,trainerAceMega,makeTrainerTeam,sawsbuckSeasons} from './trainers.js';
 import {frontierBrains} from './frontier.js';
 import {isLegendaryExclusive} from './legendary-battles.js';
 import {infinitePool,infiniteStatus,sharedMegaAce,infiniteDefeated} from './infinite-royale.js';
 import {namedInfiniteRows,namedInfiniteTrainers} from './named-infinite-trainers.js';
 import {trainerSpriteCandidates} from './trainer-sprites.js';
-import {pwtEligiblePool,pwtPool,pwtNewTrainers} from './pwt.js';
+import {pwtEligiblePool,pwtPool,pwtNewTrainers,pwtOpponentTeam} from './pwt.js';
 import {freshRoyale,loadRoyale,validRoyale,royaleTrainers,royaleEncounter,royaleOpponentTeam,finishRoyale,royaleRewardSources,ROYALE_RANKS} from './royale.js';
 test('26 approved ranks and distinct national ace reservations',()=>{
  assert.equal(royaleTrainers.map(t=>t.rank).join(''),ROYALE_RANKS);
@@ -44,7 +44,7 @@ test('every opponent has a legal team for both formats and only the reserved rel
    assert.equal(e.difficulty,'hard',e.trainer.name+' '+format);
    assert.equal(team.length,e.size,e.trainer.name);
    assert.deepEqual(validateTeam(Dex,dex,team),[],e.trainer.name+' '+format);
-   assert.equal(id(team.at(-1).species),id(e.trainer.ace));
+   if(e.trainer.seasonalAce)assert.ok(sawsbuckSeasons.includes(id(team.at(-1).species)+'mega'));else assert.equal(id(team.at(-1).species),id(e.trainer.ace));
    const mega=trainerAceMega(e.trainer,builds);if(mega!=='none')assert.equal(mega.split(':')[0],String(team.length-1));
    p=finishRoyale(p,e,'win');
   }
@@ -129,4 +129,31 @@ test('remaining collection budget covers the released catalogue and is earned on
  assert.deepEqual(p.infiniteCredits,budget);assert.equal(get(collection,p)?.pokemon||0,budget.pokemon);assert.equal(get(collection,p)?.megas||0,budget.megas);
  assert.deepEqual(loadRoyale(JSON.stringify(p)),p);
  if(budget.pokemon){const next=redeemReward(catalog,collection,null,key,'pokemon','random',()=>0,null,[],p).collection;assert.equal(get(next,p)?.pokemon||0,budget.pokemon-1);}
+});
+
+test('Budley represents all four approved seasonal Megas with a fresh uniform ace selection per battle',()=>{
+ const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
+ const pool=infinitePool(),t=pool.find(t=>t.key==='infinite-sawsbuckmega');
+ assert.equal(t.name,'Budley');assert.equal(t.seasonalAce,true);
+ assert.equal(pool.filter(t=>t.preferredMega.startsWith('sawsbuck')).length,1);
+ assert.equal(pwtPool('masters').filter(t=>t.preferredMega?.startsWith('sawsbuck')).length,1);
+ const expected=['Sap Sipper','Sap Sipper','Wind Rider','Thick Fat'];
+ for(const format of ['singles','doubles']){
+  const builds=format==='doubles'?doublesCatalog(Dex,dex,catalog):catalog;
+  for(const [j,key] of sawsbuckSeasons.entries()){
+   const roll=()=> (j+.5)/4, form=builds.find(p=>p.id===key);
+   assert.equal(form.megaAbility,expected[j]);assert.equal(dex.species.get(form.label).abilities[0],expected[j]);
+   const team=makeTrainerTeam(Dex,dex,builds,t,{rng:roll});
+   assert.equal(team.at(-1).species,form.set.species);assert.equal(team.at(-1).item,'Sawsbuckite');
+   assert.deepEqual(validateTeam(Dex,dex,team),[]);
+   const size=format==='doubles'?4:3,trainer={...t,party:[...t.party.slice(0,size-1),t.ace]};
+   const masters=pwtOpponentTeam(Dex,dex,builds,{trainer},roll);
+   assert.equal(masters.at(-1).species,form.set.species);assert.deepEqual(validateTeam(Dex,dex,masters),[]);
+  }
+ }
+ for(const key of sawsbuckSeasons){
+  const progress={...freshRoyale(),singles:{cleared:26,infiniteWins:1,streak:1,best:1},infiniteDefeated:['infinite-'+key]};
+  assert.ok(infiniteDefeated(progress).has(t.key));assert.equal(infiniteStatus(progress).cleared,1);
+  assert.ok(pwtEligiblePool(null,null,progress).some(q=>q.key===t.key));
+ }
 });

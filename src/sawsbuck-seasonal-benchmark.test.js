@@ -18,7 +18,7 @@ test('Matched creativity comparison '+focus+' '+format+' '+variant,{timeout:3000
  assert.equal(new Set(panel).size,20);assert.ok(!panel.includes(focus));
  const ref=JSON.parse(readFileSync('reports/unova-batch-4/sawsbuckmega-'+format+'-control.json','utf8'));
  assert.equal(ref.workflowRun,'48654438299');assert.deepEqual(ref.panel,panel);
- if(variant==='experimental')m.ability=c.ability;
+ m.ability=variant==='experimental'?c.ability:'Sap Sipper';
  const dex=Dex.mod('megaarena',makeMod(Dex));
  assert.equal(dex.species.get(m.base).name,m.base,'Seasonal form must resolve independently');
  assert.equal(dex.species.get(m.name).abilities[0],m.ability);

@@ -9,7 +9,7 @@ const candidates={sawsbuckmega:'Grassy Surge',sawsbucksummermega:'Drought',sawsb
 const mon=(species,item,ability,moves)=>({species,item,ability,moves,level:100,nature:'Serious'});
 test('Seasonal form and ability verified in actual battle',{timeout:20000,skip:!focus},async()=>{
  const m=customMegas.find(x=>id(x.name)===focus);assert.ok(m);
- if(variant==='experimental')m.ability=candidates[focus];
+ m.ability=variant==='experimental'?candidates[focus]:'Sap Sipper';
  const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
  const builds=format==='doubles'?doublesCatalog(Dex,dex,catalog):catalog;
  assert.equal(dex.species.get(m.base).name,m.base,JSON.stringify({alias:dex.getAlias?.(id(m.base)),data:dex.data.Pokedex[id(m.base)]?.name,form:dex.data.Pokedex[id(m.base)]?.forme}));

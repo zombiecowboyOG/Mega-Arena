@@ -22,7 +22,17 @@ export function trainerAceMega(trainer,catalog){
  const options=trainerMegaOptions(trainer,catalog).filter(p=>p.index===index);
  return (trainer.preferredMega?options.find(p=>p.preset.id===trainer.preferredMega):options[0])?.key||'none';
 }
-export function makeTrainerTeam(Dex,dex,catalog,trainer,{ai=true,mega='none'}={}){
+export const sawsbuckSeasons=Object.freeze(['sawsbuckmega','sawsbucksummermega','sawsbuckautumnmega','sawsbuckwintermega']);
+export function makeTrainerTeam(Dex,dex,catalog,trainer,{ai=true,mega='none',rng=Math.random}={}){
+ // Choose once per generated opponent team, not on encounter preview or save lookup.
+ if(ai&&trainer.seasonalAce){
+  const options=sawsbuckSeasons.map(key=>catalog.find(p=>p.id===key&&p.mega));
+  if(options.some(p=>!p))throw Error('All four seasonal Sawsbuck Mega builds are required.');
+  const selected=options[Math.min(options.length-1,Math.floor(rng()*options.length))];
+  const aceIndex=trainer.party.map(id).lastIndexOf(id(trainer.ace));
+  if(aceIndex<0)throw Error('Seasonal ace missing from trainer party.');
+  trainer={...trainer,ace:selected.set.species,preferredMega:selected.id,party:trainer.party.map((s,j)=>j===aceIndex?selected.set.species:s)};
+ }
  const choice=ai?trainerAceMega(trainer,catalog):mega;
  const selected=trainerMegaOptions(trainer,catalog).find(x=>x.key===choice);
  if(choice!=='none'&&!selected)throw Error('Choose an available Mega on this trainer team.');

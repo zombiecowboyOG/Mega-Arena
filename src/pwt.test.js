@@ -29,7 +29,7 @@ test('all entrants can field a legal team, with only their assigned released Meg
    const trainer={...t,party},team=pwtOpponentTeam(Dex,dex,builds,{trainer});
    assert.equal(team.length,pwtSize(format),t.name);
    assert.deepEqual(validateTeam(Dex,dex,team),[],t.key+' '+format);
-   assert.equal(id(team.at(-1).species),id(t.ace));
+   if(t.seasonalAce)assert.match(id(team.at(-1).species),/^sawsbuck(?:summer|autumn|winter)?$/);else assert.equal(id(team.at(-1).species),id(t.ace));
    assert.equal(team.filter(s=>occupiesMegaSlot(dex,s)).length,trainerAceMega(trainer,builds)==='none'?0:1,t.name);
   }
  }
