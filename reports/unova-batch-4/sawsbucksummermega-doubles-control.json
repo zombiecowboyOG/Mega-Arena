@@ -17,7 +17,7 @@
   ],
   "addedMoves": [],
   "set": {
-    "species": "Sawsbuck",
+    "species": "Sawsbuck-Summer",
     "item": "Sawsbuckite",
     "ability": "Sap Sipper",
     "nature": "Jolly",
@@ -136,7 +136,7 @@
   "focusTeamSets": [
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -294,7 +294,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -452,7 +452,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -610,7 +610,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -768,7 +768,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -926,7 +926,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1084,7 +1084,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1242,7 +1242,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1400,7 +1400,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1558,7 +1558,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -4924,9 +4924,7 @@
         4813
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -4976,11 +4974,7 @@
         8165
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2,
-          "Protect": 1,
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5030,9 +5024,7 @@
         11517
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5082,10 +5074,7 @@
         14870
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Storm Drain": 3
         },
@@ -5137,9 +5126,7 @@
         18222
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5189,10 +5176,7 @@
         21574
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5242,9 +5226,7 @@
         24926
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5294,9 +5276,7 @@
         28278
       ],
       "utility": {
-        "moves": {
-          "Protect": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5496,9 +5476,7 @@
         41687
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5548,9 +5526,7 @@
         45039
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 3
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5600,10 +5576,7 @@
         48391
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5653,9 +5626,7 @@
         51743
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5705,9 +5676,7 @@
         55095
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5757,9 +5726,7 @@
         58448
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5859,11 +5826,7 @@
         65152
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "Protect": 2,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5913,10 +5876,7 @@
         2968
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5966,9 +5926,7 @@
         6320
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6018,9 +5976,7 @@
         9672
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6070,10 +6026,7 @@
         13025
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2,
-          "Protect": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6173,9 +6126,7 @@
         19729
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 3
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6225,9 +6176,7 @@
         23081
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6277,10 +6226,7 @@
         26433
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6330,10 +6276,7 @@
         29785
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6383,9 +6326,7 @@
         33137
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6435,9 +6376,7 @@
         36490
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6487,9 +6426,7 @@
         39842
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Storm Drain": 2
         },
@@ -6541,9 +6478,7 @@
         43194
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6593,9 +6528,7 @@
         46546
       ],
       "utility": {
-        "moves": {
-          "Protect": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6645,9 +6578,7 @@
         49898
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6697,9 +6628,7 @@
         53250
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6749,10 +6678,7 @@
         56603
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 3
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6802,10 +6728,7 @@
         59955
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6855,10 +6778,7 @@
         63307
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6908,11 +6828,7 @@
         1123
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2,
-          "Protect": 2,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7012,9 +6928,7 @@
         7827
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7114,10 +7028,7 @@
         14532
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7217,9 +7128,7 @@
         21236
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7269,10 +7178,7 @@
         24588
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7322,9 +7228,7 @@
         27940
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7374,9 +7278,7 @@
         31292
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7426,10 +7328,7 @@
         34645
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7529,10 +7428,7 @@
         41349
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7582,10 +7478,7 @@
         44701
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7635,9 +7528,7 @@
         48053
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7687,9 +7578,7 @@
         51405
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7739,10 +7628,7 @@
         54757
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Protect": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7792,11 +7678,7 @@
         58110
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "Double-Edge": 6,
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7846,9 +7728,7 @@
         61462
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7898,9 +7778,7 @@
         64814
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7950,9 +7828,7 @@
         2630
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8052,9 +7928,7 @@
         9334
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8104,9 +7978,7 @@
         12687
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8156,9 +8028,7 @@
         16039
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8258,10 +8128,7 @@
         22743
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8311,10 +8178,7 @@
         26095
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8364,10 +8228,7 @@
         29447
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8417,9 +8278,7 @@
         32799
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8469,11 +8328,7 @@
         36152
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 2,
-          "Double-Edge": 1,
-          "Horn Leech": 5
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8523,10 +8378,7 @@
         39504
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Storm Drain": 3
         },
@@ -8578,9 +8430,7 @@
         42856
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8630,9 +8480,7 @@
         46208
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8682,11 +8530,7 @@
         49560
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Protect": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8736,9 +8580,7 @@
         52912
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8888,9 +8730,7 @@
         62969
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 3
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8940,10 +8780,7 @@
         785
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8993,9 +8830,7 @@
         4137
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9045,9 +8880,7 @@
         7489
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9097,9 +8930,7 @@
         10841
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9149,11 +8980,7 @@
         14194
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Horn Leech": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9253,9 +9080,7 @@
         20898
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9305,9 +9130,7 @@
         24250
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9357,9 +9180,7 @@
         27602
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9459,9 +9280,7 @@
         34306
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9511,9 +9330,7 @@
         37659
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9563,9 +9380,7 @@
         41011
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9615,10 +9430,7 @@
         44363
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Protect": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9668,11 +9480,7 @@
         47715
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "High Horsepower": 1,
-          "Protect": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Storm Drain": 4
         },
@@ -9724,11 +9532,7 @@
         51067
       ],
       "utility": {
-        "moves": {
-          "Protect": 1,
-          "Horn Leech": 1,
-          "High Horsepower": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9778,9 +9582,7 @@
         54419
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9880,10 +9682,7 @@
         61124
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9933,9 +9732,7 @@
         64476
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9985,11 +9782,7 @@
         2292
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 2,
-          "Protect": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -10039,9 +9832,7 @@
         5644
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -10091,15 +9882,12 @@
         8996
       ],
       "utility": {
-        "moves": {
-          "Protect": 3,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
     }
   ],
-  "sourceCommit": "8bff33810a2c1818ae08015a92b0713ebe1d30c5",
-  "workflowRun": "48654438299"
+  "sourceCommit": "7f0abb484b1c15585f2539c4542156e3bfeb7ae3",
+  "workflowRun": "48661052619"
 }

@@ -17,7 +17,7 @@
   ],
   "addedMoves": [],
   "set": {
-    "species": "Sawsbuck",
+    "species": "Sawsbuck-Summer",
     "item": "Sawsbuckite",
     "ability": "Sap Sipper",
     "nature": "Jolly",
@@ -65,34 +65,34 @@
     "tentacruelmega"
   ],
   "games": 100,
-  "wins": 55,
-  "losses": 45,
+  "wins": 48,
+  "losses": 52,
   "draws": 0,
   "limited": 0,
-  "winRate": 55.00000000000001,
+  "winRate": 48,
   "transformed": 82,
   "survived": 16,
   "transformedCompleted": 82,
-  "averageDamage": 105.2556898061806,
-  "averageTurns": 32.34,
+  "averageDamage": 98.37406170957898,
+  "averageTurns": 30.85,
   "averageActivations": 0,
   "rolePerformance": {
     "samples": 82,
     "totals": {
-      "activeTurns": 223,
-      "switchIns": 46,
-      "attackAttempts": 215,
-      "damagingActions": 195,
-      "directKOs": 70,
-      "setupKOs": 6,
+      "activeTurns": 212,
+      "switchIns": 43,
+      "attackAttempts": 207,
+      "damagingActions": 185,
+      "directKOs": 64,
+      "setupKOs": 4,
       "revengeKOs": 16,
       "priorityKOs": 0,
-      "physicalTaken": 2723.5099337748343,
-      "specialTaken": 2718.543046357615,
-      "healing": 1105.9602649006622,
+      "physicalTaken": 2441.7218543046356,
+      "specialTaken": 2625.496688741722,
+      "healing": 774.8344370860929,
       "allyHealing": 0,
       "friendlyDamage": 0,
-      "selfBoostStages": 22,
+      "selfBoostStages": 26,
       "allyBoostStages": 0,
       "foeDebuffStages": 0,
       "foeStatuses": 0,
@@ -101,24 +101,24 @@
       "hazardsSet": 0,
       "hazardsRemoved": 0,
       "hazardDamage": 0,
-      "damage": 8630.96656410681,
-      "multiKOBattles": 16
+      "damage": 8066.673060185476,
+      "multiKOBattles": 13
     },
     "averages": {
-      "activeTurns": 2.7195121951219514,
-      "switchIns": 0.5609756097560976,
-      "attackAttempts": 2.6219512195121952,
-      "damagingActions": 2.3780487804878048,
-      "directKOs": 0.8536585365853658,
-      "setupKOs": 0.07317073170731707,
+      "activeTurns": 2.5853658536585367,
+      "switchIns": 0.524390243902439,
+      "attackAttempts": 2.524390243902439,
+      "damagingActions": 2.2560975609756095,
+      "directKOs": 0.7804878048780488,
+      "setupKOs": 0.04878048780487805,
       "revengeKOs": 0.1951219512195122,
       "priorityKOs": 0,
-      "physicalTaken": 33.21353577774188,
-      "specialTaken": 33.15296397997091,
-      "healing": 13.487320303666612,
+      "physicalTaken": 29.777095784202874,
+      "specialTaken": 32.01825230172832,
+      "healing": 9.449200452269425,
       "allyHealing": 0,
       "friendlyDamage": 0,
-      "selfBoostStages": 0.2682926829268293,
+      "selfBoostStages": 0.3170731707317073,
       "allyBoostStages": 0,
       "foeDebuffStages": 0,
       "foeStatuses": 0,
@@ -127,16 +127,16 @@
       "hazardsSet": 0,
       "hazardsRemoved": 0,
       "hazardDamage": 0,
-      "damage": 105.2556898061806,
-      "multiKOBattles": 0.1951219512195122
+      "damage": 98.37406170957898,
+      "multiKOBattles": 0.15853658536585366
     },
-    "damagePerAttack": 40.144030530729346
+    "damagePerAttack": 38.96943507335979
   },
   "errors": [],
   "focusTeamSets": [
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -294,7 +294,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -452,7 +452,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -610,7 +610,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -768,7 +768,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -926,7 +926,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1084,7 +1084,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1242,7 +1242,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1400,7 +1400,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1558,7 +1558,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -4871,12 +4871,12 @@
   ],
   "rows": [
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
       "fainted": true,
       "damage": 156.390987511305,
       "activations": 0,
-      "turns": 22,
+      "turns": 18,
       "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -4915,10 +4915,7 @@
         28630
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 2,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -4929,7 +4926,7 @@
       "fainted": true,
       "damage": 206.397430388803,
       "activations": 0,
-      "turns": 48,
+      "turns": 21,
       "moves": 3,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -4968,10 +4965,7 @@
         31982
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -4980,21 +4974,21 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 138.3195391328061,
+      "damage": 63.84585492227979,
       "activations": 0,
-      "turns": 46,
-      "moves": 3,
+      "turns": 26,
+      "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
         "activeTurns": 3,
-        "switchIns": 1,
-        "attackAttempts": 3,
-        "damagingActions": 3,
+        "switchIns": 2,
+        "attackAttempts": 2,
+        "damagingActions": 2,
         "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 1,
         "priorityKOs": 0,
-        "physicalTaken": 91.3907284768212,
+        "physicalTaken": 92.05298013245033,
         "specialTaken": 0,
         "healing": 0,
         "allyHealing": 0,
@@ -5008,7 +5002,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 138.3195391328061,
+        "damage": 63.84585492227979,
         "multiKOBattles": 0
       },
       "scenario": 2,
@@ -5021,10 +5015,7 @@
         35334
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5074,9 +5065,7 @@
         38686
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 4
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -5128,10 +5117,7 @@
         42038
       ],
       "utility": {
-        "moves": {
-          "Swords Dance": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5181,10 +5167,7 @@
         45390
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 3,
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5234,9 +5217,7 @@
         48742
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5247,7 +5228,7 @@
       "fainted": false,
       "damage": 0,
       "activations": 0,
-      "turns": 42,
+      "turns": 25,
       "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -5286,9 +5267,7 @@
         52095
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -5301,7 +5280,7 @@
       "fainted": true,
       "damage": 116.74725274725276,
       "activations": 0,
-      "turns": 26,
+      "turns": 22,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -5340,10 +5319,7 @@
         55447
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5404,7 +5380,7 @@
       "fainted": true,
       "damage": 0,
       "activations": 0,
-      "turns": 28,
+      "turns": 17,
       "moves": 0,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -5454,11 +5430,11 @@
       "fainted": true,
       "damage": 99.29577464788733,
       "activations": 0,
-      "turns": 25,
+      "turns": 31,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 2,
+        "activeTurns": 1,
         "switchIns": 0,
         "attackAttempts": 2,
         "damagingActions": 2,
@@ -5493,9 +5469,7 @@
         65503
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5504,21 +5478,21 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 67.83439490445859,
+      "damage": 87.08439490445859,
       "activations": 0,
-      "turns": 25,
-      "moves": 1,
+      "turns": 29,
+      "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
         "activeTurns": 1,
-        "switchIns": 1,
-        "attackAttempts": 1,
-        "damagingActions": 1,
+        "switchIns": 0,
+        "attackAttempts": 2,
+        "damagingActions": 2,
         "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 50.99337748344371,
+        "physicalTaken": 42.71523178807947,
         "specialTaken": 0,
         "healing": 0,
         "allyHealing": 0,
@@ -5532,7 +5506,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 67.8343949044586,
+        "damage": 87.0843949044586,
         "multiKOBattles": 0
       },
       "scenario": 12,
@@ -5545,9 +5519,7 @@
         3319
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5603,12 +5575,12 @@
       }
     },
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
       "fainted": true,
       "damage": 183.9108910891089,
       "activations": 0,
-      "turns": 102,
+      "turns": 111,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -5647,10 +5619,7 @@
         10024
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5674,8 +5643,8 @@
         "revengeKOs": 1,
         "priorityKOs": 0,
         "physicalTaken": 0,
-        "specialTaken": 82.11920529801324,
-        "healing": 101.65562913907284,
+        "specialTaken": 74.83443708609272,
+        "healing": 101.65562913907286,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
@@ -5700,11 +5669,7 @@
         13376
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 5,
-          "High Horsepower": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5765,7 +5730,7 @@
       "fainted": true,
       "damage": 36.75000000000001,
       "activations": 0,
-      "turns": 86,
+      "turns": 24,
       "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -5804,11 +5769,7 @@
         20080
       ],
       "utility": {
-        "moves": {
-          "Swords Dance": 1,
-          "High Horsepower": 2,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -5860,10 +5821,7 @@
         23432
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5874,7 +5832,7 @@
       "fainted": true,
       "damage": 61.53846153846154,
       "activations": 0,
-      "turns": 9,
+      "turns": 35,
       "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -5913,9 +5871,7 @@
         26784
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5965,9 +5921,7 @@
         30137
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 3
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -6019,9 +5973,7 @@
         33489
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6132,7 +6084,7 @@
       "fainted": true,
       "damage": 28.391167192429023,
       "activations": 0,
-      "turns": 48,
+      "turns": 20,
       "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -6171,9 +6123,7 @@
         43545
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -6225,9 +6175,7 @@
         46897
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6277,10 +6225,7 @@
         50250
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6338,27 +6283,27 @@
     {
       "outcome": "win",
       "transformed": true,
-      "fainted": true,
-      "damage": 98.36658705620567,
+      "fainted": false,
+      "damage": 210.28961300139932,
       "activations": 0,
-      "turns": 74,
-      "moves": 4,
+      "turns": 41,
+      "moves": 12,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 3,
-        "switchIns": 0,
-        "attackAttempts": 3,
-        "damagingActions": 3,
-        "directKOs": 1,
+        "activeTurns": 13,
+        "switchIns": 1,
+        "attackAttempts": 9,
+        "damagingActions": 8,
+        "directKOs": 4,
         "setupKOs": 0,
         "revengeKOs": 1,
         "priorityKOs": 0,
-        "physicalTaken": 71.52317880794702,
+        "physicalTaken": 34.105960264900666,
         "specialTaken": 0,
-        "healing": 0,
+        "healing": 8.940397350993372,
         "allyHealing": 0,
         "friendlyDamage": 0,
-        "selfBoostStages": 2,
+        "selfBoostStages": 6,
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
         "foeStatuses": 0,
@@ -6367,8 +6312,8 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 98.36658705620567,
-        "multiKOBattles": 0
+        "damage": 210.28961300139932,
+        "multiKOBattles": 1
       },
       "scenario": 28,
       "opponent": "slowbromega",
@@ -6380,11 +6325,7 @@
         56954
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "High Horsepower": 2,
-          "Swords Dance": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6434,11 +6375,7 @@
         60306
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 2,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6488,10 +6425,7 @@
         63658
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "High Horsepower": 3
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -6543,9 +6477,7 @@
         1474
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6595,9 +6527,7 @@
         4826
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 3
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6647,10 +6577,7 @@
         8179
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6700,10 +6627,7 @@
         11531
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -6755,34 +6679,31 @@
         14883
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 2,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
     },
     {
-      "outcome": "loss",
+      "outcome": "win",
       "transformed": true,
       "fainted": true,
-      "damage": 163.81775921840529,
+      "damage": 153.9416882269732,
       "activations": 0,
-      "turns": 33,
+      "turns": 30,
       "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 3,
-        "switchIns": 0,
+        "activeTurns": 4,
+        "switchIns": 1,
         "attackAttempts": 4,
         "damagingActions": 4,
         "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 0,
-        "specialTaken": 53.64238410596027,
+        "physicalTaken": 55.629139072847686,
+        "specialTaken": 0,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
@@ -6795,7 +6716,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 163.81775921840529,
+        "damage": 153.9416882269732,
         "multiKOBattles": 0
       },
       "scenario": 36,
@@ -6808,10 +6729,7 @@
         18235
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 3
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6867,18 +6785,18 @@
       }
     },
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
       "fainted": true,
       "damage": 147.93328498912257,
       "activations": 0,
-      "turns": 34,
-      "moves": 4,
+      "turns": 30,
+      "moves": 3,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 8,
-        "switchIns": 2,
-        "attackAttempts": 4,
+        "activeTurns": 4,
+        "switchIns": 1,
+        "attackAttempts": 3,
         "damagingActions": 3,
         "directKOs": 0,
         "setupKOs": 0,
@@ -6911,10 +6829,7 @@
         24939
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "High Horsepower": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6964,9 +6879,7 @@
         28292
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7016,10 +6929,7 @@
         31644
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 2,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7082,7 +6992,7 @@
       "fainted": true,
       "damage": 80.05072463768117,
       "activations": 0,
-      "turns": 22,
+      "turns": 33,
       "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -7121,10 +7031,7 @@
         38348
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7135,24 +7042,24 @@
       "fainted": true,
       "damage": 0,
       "activations": 0,
-      "turns": 14,
-      "moves": 0,
+      "turns": 25,
+      "moves": 3,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 0,
+        "activeTurns": 2,
         "switchIns": 0,
-        "attackAttempts": 0,
+        "attackAttempts": 2,
         "damagingActions": 0,
         "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 0,
-        "specialTaken": 100,
+        "physicalTaken": 100,
+        "specialTaken": 0,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
-        "selfBoostStages": 0,
+        "selfBoostStages": 2,
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
         "foeStatuses": 0,
@@ -7185,7 +7092,7 @@
       "fainted": true,
       "damage": 52.34375,
       "activations": 0,
-      "turns": 27,
+      "turns": 23,
       "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -7224,9 +7131,7 @@
         45052
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7287,7 +7192,7 @@
       "fainted": true,
       "damage": 91.48351648351648,
       "activations": 0,
-      "turns": 33,
+      "turns": 29,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -7326,10 +7231,7 @@
         51757
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7392,7 +7294,7 @@
       "fainted": true,
       "damage": 100,
       "activations": 0,
-      "turns": 23,
+      "turns": 22,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -7431,9 +7333,7 @@
         58461
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7444,7 +7344,7 @@
       "fainted": true,
       "damage": 74.19354838709677,
       "activations": 0,
-      "turns": 116,
+      "turns": 108,
       "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -7483,9 +7383,7 @@
         61813
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7585,9 +7483,7 @@
         2981
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -7598,23 +7494,23 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 23.750000000000014,
+      "damage": 145.25,
       "activations": 0,
-      "turns": 62,
-      "moves": 4,
+      "turns": 29,
+      "moves": 5,
       "roleMetricsVersion": 1,
       "roleMetrics": {
         "activeTurns": 7,
-        "switchIns": 4,
-        "attackAttempts": 4,
-        "damagingActions": 4,
-        "directKOs": 0,
+        "switchIns": 3,
+        "attackAttempts": 5,
+        "damagingActions": 5,
+        "directKOs": 1,
         "setupKOs": 0,
-        "revengeKOs": 0,
+        "revengeKOs": 1,
         "priorityKOs": 0,
-        "physicalTaken": 8.609271523178808,
-        "specialTaken": 61.58940397350993,
-        "healing": 15.894039735099337,
+        "physicalTaken": 5.629139072847682,
+        "specialTaken": 14.569536423841058,
+        "healing": 12.251655629139073,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
@@ -7626,7 +7522,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 23.75,
+        "damage": 145.25,
         "multiKOBattles": 0
       },
       "scenario": 52,
@@ -7639,9 +7535,7 @@
         6334
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 4
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7691,9 +7585,7 @@
         9686
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7743,9 +7635,7 @@
         13038
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7795,11 +7685,7 @@
         16390
       ],
       "utility": {
-        "moves": {
-          "Swords Dance": 1,
-          "Horn Leech": 2,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7849,9 +7735,7 @@
         19742
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7901,9 +7785,7 @@
         23094
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -7955,12 +7837,7 @@
         26446
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 7,
-          "Double-Edge": 1,
-          "Swords Dance": 2,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7971,7 +7848,7 @@
       "fainted": true,
       "damage": 0,
       "activations": 0,
-      "turns": 79,
+      "turns": 78,
       "moves": 0,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -8060,34 +7937,32 @@
         33151
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 4
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
     },
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
-      "fainted": false,
-      "damage": 230.63638858589246,
+      "fainted": true,
+      "damage": 148.7986589681505,
       "activations": 0,
-      "turns": 15,
-      "moves": 5,
+      "turns": 21,
+      "moves": 3,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 5,
+        "activeTurns": 3,
         "switchIns": 1,
-        "attackAttempts": 5,
-        "damagingActions": 5,
-        "directKOs": 3,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 26.82119205298013,
-        "specialTaken": 44.70198675496689,
-        "healing": 99.00662251655626,
+        "physicalTaken": 0,
+        "specialTaken": 81.45695364238411,
+        "healing": 10.927152317880793,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
@@ -8099,8 +7974,8 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 230.63638858589246,
-        "multiKOBattles": 1
+        "damage": 148.7986589681505,
+        "multiKOBattles": 0
       },
       "scenario": 61,
       "opponent": "blazikenmega",
@@ -8112,10 +7987,7 @@
         36503
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "Horn Leech": 4
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8215,10 +8087,7 @@
         43207
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 4,
-          "Swords Dance": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8268,10 +8137,7 @@
         46559
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8429,22 +8295,22 @@
     {
       "outcome": "win",
       "transformed": true,
-      "fainted": true,
-      "damage": 64.1978021978022,
+      "fainted": false,
+      "damage": 35.07692307692308,
       "activations": 0,
-      "turns": 34,
-      "moves": 2,
+      "turns": 23,
+      "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 3,
-        "switchIns": 1,
-        "attackAttempts": 2,
-        "damagingActions": 2,
-        "directKOs": 2,
+        "activeTurns": 1,
+        "switchIns": 0,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 1,
         "priorityKOs": 0,
-        "physicalTaken": 87.41721854304636,
+        "physicalTaken": 0,
         "specialTaken": 0,
         "healing": 0,
         "allyHealing": 0,
@@ -8458,8 +8324,8 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 64.1978021978022,
-        "multiKOBattles": 1
+        "damage": 35.07692307692308,
+        "multiKOBattles": 0
       },
       "scenario": 68,
       "opponent": "slowbromega",
@@ -8471,10 +8337,7 @@
         59968
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -8526,10 +8389,7 @@
         63320
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8579,10 +8439,7 @@
         1136
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 6,
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8593,7 +8450,7 @@
       "fainted": true,
       "damage": 29.145728643216078,
       "activations": 0,
-      "turns": 39,
+      "turns": 35,
       "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -8632,9 +8489,7 @@
         4488
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8643,23 +8498,23 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 179.20634920634922,
+      "damage": 167.20634920634922,
       "activations": 0,
-      "turns": 23,
-      "moves": 6,
+      "turns": 22,
+      "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 7,
-        "switchIns": 2,
-        "attackAttempts": 6,
-        "damagingActions": 5,
+        "activeTurns": 4,
+        "switchIns": 1,
+        "attackAttempts": 4,
+        "damagingActions": 3,
         "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 1,
         "priorityKOs": 0,
-        "physicalTaken": 11.920529801324504,
+        "physicalTaken": 3.642384105960265,
         "specialTaken": 0,
-        "healing": 8.27814569536424,
+        "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
@@ -8671,7 +8526,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 179.20634920634922,
+        "damage": 167.20634920634922,
         "multiKOBattles": 0
       },
       "scenario": 72,
@@ -8684,22 +8539,18 @@
         7841
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 2,
-          "Double-Edge": 2,
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
     },
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
       "fainted": true,
       "damage": 46.97802197802198,
       "activations": 0,
-      "turns": 24,
+      "turns": 20,
       "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -8738,9 +8589,7 @@
         11193
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8842,10 +8691,7 @@
         17897
       ],
       "utility": {
-        "moves": {
-          "Swords Dance": 1,
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8854,14 +8700,14 @@
       "outcome": "win",
       "transformed": true,
       "fainted": true,
-      "damage": 91.77631578947368,
+      "damage": 86.18421052631578,
       "activations": 0,
-      "turns": 17,
+      "turns": 42,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 1,
-        "switchIns": 0,
+        "activeTurns": 2,
+        "switchIns": 1,
         "attackAttempts": 2,
         "damagingActions": 2,
         "directKOs": 0,
@@ -8869,7 +8715,7 @@
         "revengeKOs": 0,
         "priorityKOs": 0,
         "physicalTaken": 0,
-        "specialTaken": 76.49006622516556,
+        "specialTaken": 78.1456953642384,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
@@ -8882,7 +8728,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 91.77631578947368,
+        "damage": 86.1842105263158,
         "multiKOBattles": 0
       },
       "scenario": 76,
@@ -8895,10 +8741,7 @@
         21249
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8957,23 +8800,23 @@
       "outcome": "win",
       "transformed": true,
       "fainted": false,
-      "damage": 178.60500094002634,
+      "damage": 125.62067562067563,
       "activations": 0,
-      "turns": 55,
-      "moves": 7,
+      "turns": 44,
+      "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 8,
-        "switchIns": 2,
-        "attackAttempts": 7,
-        "damagingActions": 7,
-        "directKOs": 3,
+        "activeTurns": 5,
+        "switchIns": 1,
+        "attackAttempts": 4,
+        "damagingActions": 4,
+        "directKOs": 1,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
         "physicalTaken": 67.54966887417218,
-        "specialTaken": 30.794701986754966,
-        "healing": 34.7682119205298,
+        "specialTaken": 14.900662251655628,
+        "healing": 13.245033112582778,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
@@ -8985,8 +8828,8 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 178.60500094002634,
-        "multiKOBattles": 1
+        "damage": 125.62067562067563,
+        "multiKOBattles": 0
       },
       "scenario": 78,
       "opponent": "golemmega",
@@ -8998,10 +8841,7 @@
         27953
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 5,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -9012,23 +8852,23 @@
       "outcome": "win",
       "transformed": true,
       "fainted": false,
-      "damage": 198.4287317620651,
+      "damage": 131.85764852431518,
       "activations": 0,
-      "turns": 27,
-      "moves": 6,
+      "turns": 20,
+      "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 7,
-        "switchIns": 2,
-        "attackAttempts": 6,
-        "damagingActions": 6,
+        "activeTurns": 4,
+        "switchIns": 1,
+        "attackAttempts": 4,
+        "damagingActions": 4,
         "directKOs": 2,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 15.894039735099334,
+        "physicalTaken": 0,
         "specialTaken": 26.821192052980123,
-        "healing": 43.37748344370861,
+        "healing": 26.490066225165563,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
@@ -9040,7 +8880,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 198.4287317620651,
+        "damage": 131.85764852431518,
         "multiKOBattles": 1
       },
       "scenario": 79,
@@ -9053,10 +8893,7 @@
         31306
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 5,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9156,10 +8993,7 @@
         38010
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9170,7 +9004,7 @@
       "fainted": true,
       "damage": 160.86687442116593,
       "activations": 0,
-      "turns": 61,
+      "turns": 58,
       "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -9209,35 +9043,32 @@
         41362
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 3,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
     },
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
-      "fainted": false,
-      "damage": 117.18867902938065,
+      "fainted": true,
+      "damage": 97.61572529272584,
       "activations": 0,
-      "turns": 20,
-      "moves": 4,
+      "turns": 26,
+      "moves": 3,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 4,
+        "activeTurns": 5,
         "switchIns": 1,
-        "attackAttempts": 3,
-        "damagingActions": 3,
-        "directKOs": 1,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 0,
         "setupKOs": 0,
-        "revengeKOs": 1,
+        "revengeKOs": 0,
         "priorityKOs": 0,
         "physicalTaken": 0,
-        "specialTaken": 55.62913907284768,
-        "healing": 19.86754966887417,
+        "specialTaken": 69.5364238410596,
+        "healing": 10.596026490066222,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 2,
@@ -9249,7 +9080,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 117.18867902938064,
+        "damage": 97.61572529272584,
         "multiKOBattles": 0
       },
       "scenario": 83,
@@ -9262,11 +9093,7 @@
         44714
       ],
       "utility": {
-        "moves": {
-          "Swords Dance": 1,
-          "High Horsepower": 1,
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9316,9 +9143,7 @@
         48066
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9368,10 +9193,7 @@
         51419
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -9382,16 +9204,16 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 75.80937027044811,
+      "damage": 112.8972823583602,
       "activations": 0,
-      "turns": 33,
-      "moves": 2,
+      "turns": 30,
+      "moves": 3,
       "roleMetricsVersion": 1,
       "roleMetrics": {
         "activeTurns": 3,
-        "switchIns": 2,
-        "attackAttempts": 2,
-        "damagingActions": 2,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 3,
         "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
@@ -9410,7 +9232,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 75.80937027044811,
+        "damage": 112.8972823583602,
         "multiKOBattles": 0
       },
       "scenario": 86,
@@ -9423,9 +9245,7 @@
         54771
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9475,10 +9295,7 @@
         58123
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 3,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9534,12 +9351,12 @@
       }
     },
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
       "fainted": true,
       "damage": 100,
       "activations": 0,
-      "turns": 22,
+      "turns": 27,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -9578,10 +9395,7 @@
         64827
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Swords Dance": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9631,9 +9445,7 @@
         2643
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9683,10 +9495,7 @@
         5995
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -9697,23 +9506,23 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 31.149700598802397,
+      "damage": 71.64814814814815,
       "activations": 0,
-      "turns": 32,
-      "moves": 2,
+      "turns": 47,
+      "moves": 3,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 3,
+        "activeTurns": 4,
         "switchIns": 2,
-        "attackAttempts": 2,
-        "damagingActions": 2,
+        "attackAttempts": 3,
+        "damagingActions": 3,
         "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
         "physicalTaken": 0,
-        "specialTaken": 78.1456953642384,
-        "healing": 17.88079470198675,
+        "specialTaken": 56.62251655629138,
+        "healing": 3.973509933774828,
         "allyHealing": 0,
         "friendlyDamage": 0,
         "selfBoostStages": 0,
@@ -9725,7 +9534,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 31.149700598802397,
+        "damage": 71.64814814814815,
         "multiKOBattles": 0
       },
       "scenario": 92,
@@ -9738,9 +9547,7 @@
         9348
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9790,9 +9597,7 @@
         12700
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9944,10 +9749,7 @@
         22756
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9997,37 +9799,35 @@
         26108
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 3
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
     },
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 557.6755731578066,
+      "damage": 15.151515151515149,
       "activations": 0,
-      "turns": 13,
-      "moves": 9,
+      "turns": 40,
+      "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 10,
-        "switchIns": 0,
-        "attackAttempts": 8,
-        "damagingActions": 8,
-        "directKOs": 4,
-        "setupKOs": 2,
+        "activeTurns": 1,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 250.9933774834437,
-        "specialTaken": 0,
-        "healing": 178.47682119205297,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
-        "selfBoostStages": 2,
+        "selfBoostStages": 0,
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
         "foeStatuses": 0,
@@ -10036,8 +9836,8 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 557.6755731578066,
-        "multiKOBattles": 1
+        "damage": 15.151515151515156,
+        "multiKOBattles": 0
       },
       "scenario": 98,
       "opponent": "golemmega",
@@ -10049,12 +9849,7 @@
         29461
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 6,
-          "Double-Edge": 1,
-          "Swords Dance": 1,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -10065,7 +9860,7 @@
       "fainted": true,
       "damage": 0,
       "activations": 0,
-      "turns": 21,
+      "turns": 29,
       "moves": 0,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -10110,6 +9905,6 @@
       }
     }
   ],
-  "sourceCommit": "8bff33810a2c1818ae08015a92b0713ebe1d30c5",
-  "workflowRun": "48654438299"
+  "sourceCommit": "7f0abb484b1c15585f2539c4542156e3bfeb7ae3",
+  "workflowRun": "48661052619"
 }

@@ -17,7 +17,7 @@
   ],
   "addedMoves": [],
   "set": {
-    "species": "Sawsbuck",
+    "species": "Sawsbuck-Summer",
     "item": "Sawsbuckite",
     "ability": "Sap Sipper",
     "nature": "Jolly",
@@ -136,7 +136,7 @@
   "focusTeamSets": [
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -294,7 +294,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -452,7 +452,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -610,7 +610,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -768,7 +768,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -926,7 +926,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1084,7 +1084,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1242,7 +1242,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1400,7 +1400,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -1558,7 +1558,7 @@
     ],
     [
       {
-        "species": "Sawsbuck",
+        "species": "Sawsbuck-Summer",
         "item": "Sawsbuckite",
         "ability": "Sap Sipper",
         "nature": "Jolly",
@@ -4915,10 +4915,7 @@
         28630
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 2,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -4968,10 +4965,7 @@
         31982
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5021,10 +5015,7 @@
         35334
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5074,9 +5065,7 @@
         38686
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 4
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -5128,10 +5117,7 @@
         42038
       ],
       "utility": {
-        "moves": {
-          "Swords Dance": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5181,10 +5167,7 @@
         45390
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 3,
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5234,9 +5217,7 @@
         48742
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5286,9 +5267,7 @@
         52095
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -5340,10 +5319,7 @@
         55447
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5493,9 +5469,7 @@
         65503
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5545,9 +5519,7 @@
         3319
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5647,10 +5619,7 @@
         10024
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5700,11 +5669,7 @@
         13376
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 5,
-          "High Horsepower": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5804,11 +5769,7 @@
         20080
       ],
       "utility": {
-        "moves": {
-          "Swords Dance": 1,
-          "High Horsepower": 2,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -5860,10 +5821,7 @@
         23432
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5913,9 +5871,7 @@
         26784
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -5965,9 +5921,7 @@
         30137
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 3
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -6019,9 +5973,7 @@
         33489
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6171,9 +6123,7 @@
         43545
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -6225,9 +6175,7 @@
         46897
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6277,10 +6225,7 @@
         50250
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6380,11 +6325,7 @@
         56954
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "High Horsepower": 2,
-          "Swords Dance": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6434,11 +6375,7 @@
         60306
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 2,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6488,10 +6425,7 @@
         63658
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "High Horsepower": 3
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -6543,9 +6477,7 @@
         1474
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6595,9 +6527,7 @@
         4826
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 3
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6647,10 +6577,7 @@
         8179
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6700,10 +6627,7 @@
         11531
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -6755,10 +6679,7 @@
         14883
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 2,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6808,10 +6729,7 @@
         18235
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 3
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6911,10 +6829,7 @@
         24939
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "High Horsepower": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -6964,9 +6879,7 @@
         28292
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7016,10 +6929,7 @@
         31644
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 2,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7121,10 +7031,7 @@
         38348
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7224,9 +7131,7 @@
         45052
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7326,10 +7231,7 @@
         51757
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7431,9 +7333,7 @@
         58461
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7483,9 +7383,7 @@
         61813
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7585,9 +7483,7 @@
         2981
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -7639,9 +7535,7 @@
         6334
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 4
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7691,9 +7585,7 @@
         9686
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7743,9 +7635,7 @@
         13038
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7795,11 +7685,7 @@
         16390
       ],
       "utility": {
-        "moves": {
-          "Swords Dance": 1,
-          "Horn Leech": 2,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7849,9 +7735,7 @@
         19742
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -7901,9 +7785,7 @@
         23094
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -7955,12 +7837,7 @@
         26446
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 7,
-          "Double-Edge": 1,
-          "Swords Dance": 2,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8060,9 +7937,7 @@
         33151
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 4
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8112,10 +7987,7 @@
         36503
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "Horn Leech": 4
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8215,10 +8087,7 @@
         43207
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 4,
-          "Swords Dance": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8268,10 +8137,7 @@
         46559
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8471,10 +8337,7 @@
         59968
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -8526,10 +8389,7 @@
         63320
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8579,10 +8439,7 @@
         1136
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 6,
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8632,9 +8489,7 @@
         4488
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8684,11 +8539,7 @@
         7841
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 2,
-          "Double-Edge": 2,
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8738,9 +8589,7 @@
         11193
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8842,10 +8691,7 @@
         17897
       ],
       "utility": {
-        "moves": {
-          "Swords Dance": 1,
-          "Horn Leech": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8895,10 +8741,7 @@
         21249
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -8998,10 +8841,7 @@
         27953
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 5,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -9053,10 +8893,7 @@
         31306
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 5,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9156,10 +8993,7 @@
         38010
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9209,10 +9043,7 @@
         41362
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 3,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9262,11 +9093,7 @@
         44714
       ],
       "utility": {
-        "moves": {
-          "Swords Dance": 1,
-          "High Horsepower": 1,
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9316,9 +9143,7 @@
         48066
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9368,10 +9193,7 @@
         51419
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -9423,9 +9245,7 @@
         54771
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9475,10 +9295,7 @@
         58123
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 3,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9578,10 +9395,7 @@
         64827
       ],
       "utility": {
-        "moves": {
-          "High Horsepower": 1,
-          "Swords Dance": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9631,9 +9445,7 @@
         2643
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9683,10 +9495,7 @@
         5995
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 1,
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {
           "ability: Supreme Overlord": 1
         },
@@ -9738,9 +9547,7 @@
         9348
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9790,9 +9597,7 @@
         12700
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9944,10 +9749,7 @@
         22756
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 2,
-          "Double-Edge": 2
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -9997,9 +9799,7 @@
         26108
       ],
       "utility": {
-        "moves": {
-          "Double-Edge": 3
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -10049,12 +9849,7 @@
         29461
       ],
       "utility": {
-        "moves": {
-          "Horn Leech": 6,
-          "Double-Edge": 1,
-          "Swords Dance": 1,
-          "High Horsepower": 1
-        },
+        "moves": {},
         "abilityEvents": {},
         "poisonEvents": 0
       }
@@ -10110,6 +9905,6 @@
       }
     }
   ],
-  "sourceCommit": "8bff33810a2c1818ae08015a92b0713ebe1d30c5",
-  "workflowRun": "48654438299"
+  "sourceCommit": "7f0abb484b1c15585f2539c4542156e3bfeb7ae3",
+  "workflowRun": "48661052619"
 }
