@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "focus": "swoobatmega",
+      "format": "doubles",
+      "variant": "control"
+    },
+    {
+      "focus": "swoobatmega",
+      "format": "doubles",
+      "variant": "amoonguss"
+    },
+    {
+      "focus": "swoobatmega",
+      "format": "doubles",
+      "variant": "clefairy"
+    }
+  ],
+  "requestedBattles": 300,
+  "referenceRun": "48392705164",
+  "method": "Original Psychic/Flying Simple Swoobat moves and stats. Matched opponents, seeds and remaining teammates; swap one teammate for Amoonguss or Clefairy, force the duo lead and enable support-aware AI in experimental teams. Control uses original AI and lineups. Tests the whole support package, not isolated partner effects."
+}

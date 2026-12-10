@@ -1,0 +1,102 @@
+{
+  "sourceCommit": "7712b021b0c29e5ca4ce7999c7b1dd179511193a",
+  "workflowRun": "48392705164",
+  "approved": [
+    {
+      "focus": "unfezantmega",
+      "format": "singles",
+      "winRate": 53
+    },
+    {
+      "focus": "unfezantmega",
+      "format": "doubles",
+      "winRate": 56.99999999999999
+    },
+    {
+      "focus": "zebstrikamega",
+      "format": "singles",
+      "winRate": 62
+    },
+    {
+      "focus": "zebstrikamega",
+      "format": "doubles",
+      "winRate": 45
+    },
+    {
+      "focus": "gigalithmega",
+      "format": "singles",
+      "winRate": 53
+    },
+    {
+      "focus": "gigalithmega",
+      "format": "doubles",
+      "winRate": 54
+    },
+    {
+      "focus": "conkeldurrmega",
+      "format": "singles",
+      "winRate": 70
+    },
+    {
+      "focus": "conkeldurrmega",
+      "format": "doubles",
+      "winRate": 59
+    },
+    {
+      "focus": "seismitoadmega",
+      "format": "singles",
+      "winRate": 65
+    },
+    {
+      "focus": "seismitoadmega",
+      "format": "doubles",
+      "winRate": 59
+    },
+    {
+      "focus": "throhmega",
+      "format": "singles",
+      "winRate": 56.99999999999999
+    },
+    {
+      "focus": "throhmega",
+      "format": "doubles",
+      "winRate": 50
+    },
+    {
+      "focus": "sawkmega",
+      "format": "singles",
+      "winRate": 60
+    },
+    {
+      "focus": "sawkmega",
+      "format": "doubles",
+      "winRate": 56.99999999999999
+    },
+    {
+      "focus": "leavannymega",
+      "format": "singles",
+      "winRate": 59
+    },
+    {
+      "focus": "leavannymega",
+      "format": "doubles",
+      "winRate": 44
+    },
+    {
+      "focus": "whimsicottmega",
+      "format": "singles",
+      "winRate": 49
+    },
+    {
+      "focus": "whimsicottmega",
+      "format": "doubles",
+      "winRate": 52
+    }
+  ],
+  "pending": "swoobatmega",
+  "rejectedExperimentalVariants": [
+    "typing",
+    "coverage",
+    "combined"
+  ]
+}
