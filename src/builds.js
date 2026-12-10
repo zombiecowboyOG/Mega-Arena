@@ -272,6 +272,14 @@ rows.push(["Thundurus-Mega","Prankster","","Timid","special","Thunderbolt|Focus 
 rows.push(["Thundurus-Therian-Mega","Volt Absorb","","Timid","special","Thunderbolt|Focus Blast|Grass Knot|Nasty Plot"]);
 rows.push(["Landorus-Mega","Sand Force","","Naive","special","Earth Power|Rock Slide|U-turn|Sludge Bomb"]);
 rows.push(["Landorus-Therian-Mega","Intimidate","","Adamant","bulkyPhysical","Earthquake|Stone Edge|U-turn|Stealth Rock"]);
+rows.push(["Reshiram-Mega","Turboblaze","","Timid","special","Blue Flare|Dragon Pulse|Earth Power|Roost"]);
+rows.push(["Zekrom-Mega","Teravolt","","Jolly","physical","Bolt Strike|Dragon Claw|Dragon Dance|Crunch"]);
+rows.push(["Kyurem-Mega","Pressure","","Timid","special","Ice Beam|Dragon Pulse|Earth Power|Hyper Voice"]);
+rows.push(["Kyurem-White-Mega","Turboblaze","","Timid","special","Ice Beam|Draco Meteor|Fusion Flare|Earth Power"]);
+rows.push(["Kyurem-Black-Mega","Teravolt","","Jolly","physical","Icicle Spear|Dragon Claw|Fusion Bolt|Dragon Dance"]);
+rows.push(["Keldeo-Mega","Justified","","Timid","special","Secret Sword|Surf|Icy Wind|Calm Mind"]);
+rows.push(["Meloetta-Mega","Serene Grace","","Naive","special","Relic Song|Psychic|Close Combat|U-turn"]);
+rows.push(["Genesect-Mega","Download","","Naive","special","U-turn|Iron Head|Flamethrower|Ice Beam"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
@@ -391,7 +399,7 @@ function unevolvedPreset(Dex,dex,base,format='singles'){
 export function buildCatalog(Dex,dex){
  const list=[];
  for(const s of normalSpecies(Dex)){const p=s.evos?.length?unevolvedPreset(Dex,dex,s):createPreset(Dex,dex,s,s);if(p)list.push(p);}
- for(const m of customMegas){if(m.base==='Darmanitan-Zen')continue;const p=createPreset(Dex,dex,m.base.startsWith('Sawsbuck-')?dex.species.get(m.base):Dex.species.get(m.base),dex.species.get(m.name),m.stone);if(p)list.push(p);}
+ for(const m of customMegas){if(['Darmanitan-Zen','Meloetta-Pirouette'].includes(m.base))continue;const p=createPreset(Dex,dex,m.base.startsWith('Sawsbuck-')?dex.species.get(m.base):Dex.species.get(m.base),dex.species.get(m.name),m.stone);if(p)list.push(p);}
  for(const upstream of officialMegas(Dex)){const s=dex.species.get(upstream.id);const p=createPreset(Dex,dex,Dex.species.get(megaBase(s)),s,s.requiredItem||s.requiredItems?.[0]||'',true);if(p)list.push(p);}
  return list.map(p=>({...applyReviewedSet(p,reviewedSingles),bst:Object.values(dex.species.get(p.label).baseStats).reduce((sum,n)=>sum+n,0),legendary:(Dex.species.get(p.family).tags||[]).some(t=>t==='Restricted Legendary'||t==='Sub-Legendary'||t==='Legendary'),mythical:(Dex.species.get(p.family).tags||[]).includes('Mythical')})).sort((a,b)=>a.num-b.num||Number(a.mega)-Number(b.mega)||a.label.localeCompare(b.label));
 }

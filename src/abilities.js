@@ -342,11 +342,20 @@ export const dnaForms=Object.freeze({dnashiftnormal:'Deoxys-Mega',dnashiftattack
 export function makeCustomMoves(Dex){
  const delayedDamageMoves=Object.entries(Dex.data.Moves).filter(([key,move])=>move.category!=='Status'&&typeof move.onTry==='function'&&(move.flags?.futuremove||['futuresight','doomdesire'].includes(key)));
  const present=Dex.data.Moves.present;
+ const relicSong=Dex.data.Moves.relicsong;
  const rage=Dex.data.Moves.ragepowder.condition;
  const raw=Dex.data.Moves.imprison;
  const original=raw.condition;
  return {
  ...Object.fromEntries(Object.entries(dnaForms).map(([key,target],i)=>[key,{name:'DNA Shift: '+['Normal','Attack','Defense','Speed'][i],num:-210-i,gen:9,type:'Psychic',category:'Status',basePower:0,accuracy:true,pp:1,noPPBoosts:true,priority:0,flags:{nosketch:1,failcopycat:1,failmimic:1,failinstruct:1,failencore:1},target:'self',desc:'Change to '+target+' instead of attacking. Does not consume a learned move slot.',shortDesc:'Change Mega Deoxys Forme.',onTry(source){if(!source.hasAbility('dnashift')||source.transformed||!Object.values(dnaForms).includes(source.species.name)||source.species.name===target)return false;},onHit(pokemon){if(pokemon.formeChange(target,this.dex.abilities.get('dnashift'),true)){this.add('-activate',pokemon,'ability: DNA Shift',target);return true;}return false;}}])),
+ relicsong:{inherit:true,onAfterMoveSecondarySelf(pokemon,target,move){
+  if(!pokemon.transformed&&['meloettamega','meloettapirouettemega'].includes(pokemon.species.id)){
+   const next=pokemon.species.id==='meloettamega'?'Meloetta-Pirouette-Mega':'Meloetta-Mega';
+   if(pokemon.formeChange(next,this.effect,false,'0','[msg]'))pokemon.setAbility(this.dex.species.get(next).abilities[0],pokemon,this.effect);
+   return;
+  }
+  return relicSong.onAfterMoveSecondarySelf.call(this,pokemon,target,move);
+ }},
  ...Object.fromEntries(delayedDamageMoves.map(([key,move])=>[key,{inherit:true,onTry(source,target){
   const before=target?.side.slotConditions[target.position]?.futuremove;
   const result=move.onTry.call(this,source,target);

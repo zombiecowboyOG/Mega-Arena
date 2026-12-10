@@ -5,7 +5,7 @@ import {customMegas} from './roster.js';
 import {zaSpriteKeys,zaSprites,zaSpriteSource} from './za-sprites.js';
 const zaByKey=new Map(zaSprites.map(s=>[s.key,s.id]));
 const spriteId=species=>speciesOf(species).toLowerCase().replace(/[^a-z0-9]/g,'');
-const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),m.base.startsWith('Sawsbuck-')?m.base.toLowerCase():m.base==='Darmanitan-Zen'?'darmanitan-zen':m.base==='Basculin-Blue-Striped'?'basculin-bluestriped':(m.base.startsWith('Deoxys')||m.base.startsWith('Wormadam')||m.base.startsWith('Rotom')||m.base==='Shaymin-Sky'||['Dialga-Origin','Palkia-Origin','Giratina-Origin','Tornadus-Therian','Thundurus-Therian','Landorus-Therian'].includes(m.base))?m.base.toLowerCase():spriteId(m.base)]));
+const customSpriteBases=new Map(customMegas.map(m=>[spriteId(m.name),m.base.startsWith('Sawsbuck-')?m.base.toLowerCase():m.base==='Darmanitan-Zen'?'darmanitan-zen':m.base==='Basculin-Blue-Striped'?'basculin-bluestriped':(m.base.startsWith('Deoxys')||m.base.startsWith('Wormadam')||m.base.startsWith('Rotom')||m.base==='Shaymin-Sky'||['Dialga-Origin','Palkia-Origin','Giratina-Origin','Tornadus-Therian','Thundurus-Therian','Landorus-Therian','Kyurem-White','Kyurem-Black','Meloetta-Pirouette'].includes(m.base))?m.base.toLowerCase():spriteId(m.base)]));
 // Showdown sprite IDs omit punctuation in species names, but keep the
 // separator between a base species and a genuine alternate form.
 const punctuationBases=['ho-oh','porygon-z','jangmo-o','hakamo-o','kommo-o','wo-chien','chien-pao','ting-lu','chi-yu'];

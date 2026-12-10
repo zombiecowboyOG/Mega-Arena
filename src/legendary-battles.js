@@ -44,8 +44,8 @@ export function legendaryOwner(p){
 }
 export const isLegendaryExclusive=p=>!!legendaryOwner(p);
 export function legendaryForms(catalog,key){
- if(fusionBossIds.has(key))return {base:catalog.find(p=>!p.mega&&p.id===key),megas:[],alternates:[]};
- const forms=catalog.filter(p=>legendaryOwner(p)===key&&!fusionBossIds.has(p.id));
+ if(fusionBossIds.has(key))return {base:catalog.find(p=>!p.mega&&p.id===key),megas:catalog.filter(p=>p.mega&&p.id===key+'mega'),alternates:[]};
+ const forms=catalog.filter(p=>legendaryOwner(p)===key&&!fusionBossIds.has(p.id)&&![...fusionBossIds].some(k=>p.id===k+'mega'));
  const base=forms.find(p=>!p.mega&&p.id===key);
  return {base,megas:forms.filter(p=>p.mega).sort((a,b)=>a.id.localeCompare(b.id)),alternates:forms.filter(p=>!p.mega&&p.id!==key).sort((a,b)=>a.id.localeCompare(b.id))};
 }
@@ -69,7 +69,7 @@ export function legendaryEncounter(catalog,state,key,team,context){
 }
 const signatureMoves={"mewtwo":[],"lugia":["Aeroblast"],"hooh":["Sacred Fire"],"groudon":["Precipice Blades"],"kyogre":["Origin Pulse","Water Spout"],"rayquaza":["Dragon Ascent"],"dialga":["Roar of Time"],"palkia":["Spacial Rend"],"giratina":["Shadow Force"],"reshiram":["Blue Flare"],"zekrom":["Bolt Strike"],"kyurem":["Glaciate"],"kyuremblack":["Freeze Shock","Fusion Bolt"],"kyuremwhite":["Ice Burn","Fusion Flare"],"xerneas":["Geomancy"],"yveltal":["Oblivion Wing"],"zygarde":["Core Enforcer"],"necrozma":["Photon Geyser"],"solgaleo":["Sunsteel Strike"],"lunala":["Moongeist Beam"],"necrozmaduskmane":["Sunsteel Strike"],"necrozmadawnwings":["Moongeist Beam"],"zacian":["Iron Head"],"zamazenta":["Iron Head"],"eternatus":["Dynamax Cannon"],"calyrex":["Calm Mind"],"calyrexice":["Glacial Lance"],"calyrexshadow":["Astral Barrage"],"koraidon":["Collision Course"],"miraidon":["Electro Drift"],"terapagos":["Tera Starstorm"]};
 export function legendaryOpponentTeam(catalog,encounter){
- const p=catalog.find(x=>x.id===encounter.bossPreset&&(fusionBossIds.has(encounter.legendary)?x.id===encounter.legendary:legendaryOwner(x)===encounter.legendary&&!fusionBossIds.has(x.id)));
+ const p=catalog.find(x=>x.id===encounter.bossPreset&&(fusionBossIds.has(encounter.legendary)?[encounter.legendary,encounter.legendary+'mega'].includes(x.id):legendaryOwner(x)===encounter.legendary&&!fusionBossIds.has(x.id)&&![...fusionBossIds].some(k=>x.id===k+'mega')));
  if(!p)throw Error('Legendary boss preset unavailable.');
  const key=encounter.legendary,required=signatureMoves[key]||[],set={...p.set,moves:[...new Set([...required,...p.set.moves])].slice(0,4),evs:{...p.set.evs},level:100};
  if(key==='zacian')set.item='Rusted Sword';
