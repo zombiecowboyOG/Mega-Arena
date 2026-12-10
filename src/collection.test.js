@@ -152,3 +152,13 @@ test('One regular Sawsbuck unlock qualifies all four individually locked Mega fo
   assert.equal(rewardChoices(catalog,unlocked,reward,'megas').random.filter(p=>forms.includes(p.id)).length,3);
  }
 });
+
+test('Drafted Sawsbuck can select each independently unlocked seasonal Mega',()=>{
+ const base=catalog.find(p=>p.id==='sawsbuck'),forms=['sawsbuckmega','sawsbucksummermega','sawsbuckautumnmega','sawsbuckwintermega'];
+ const picks=[base,...['blastoise','nidoking','arcanine','clefable','dugtrio'].map(key=>catalog.find(p=>p.id===key))];
+ for(const key of forms){
+  const c=freshCollection(),owned=ownedCatalog({...c,pokemon:[...c.pokemon,'sawsbuck'],megas:[...c.megas,key]},catalog);
+  const choices=draftMegas(owned,picks).filter(x=>x.index===0);assert.deepEqual(choices.map(x=>x.preset.id),[key]);
+  const team=finishDraft(owned,picks,choices[0].key);assert.equal(team[0].species,choices[0].preset.set.species);requireOwnedTeam(dex,catalog,{...c,pokemon:[...c.pokemon,'sawsbuck'],megas:[...c.megas,key]},team);
+ }
+});

@@ -4,7 +4,7 @@ import {carriedStatuses,validCarriedStatuses} from './carried-status.js';
 import {regionalRoutes} from './regional-trainers.js';
 import {getTrainer,trainerAceMega} from './trainers.js';
 import {draftOptions,draftMegas} from './team-modes.js';
-import {occupiesMegaSlot,id} from './roster.js';
+import {occupiesMegaSlot,id,regularUnlockId} from './roster.js';
 import {validLeague,leagueKey,leagueAvailability,leagueCatalog,requireLeagueTeam,specializedRecords} from './specialized-leagues.js';
 export const regions=[
  {id:'kanto',name:'Kanto',badge:'Kanto League Crest',symbol:'K',trainers:['brock','misty','surge','erika','koga','sabrina','blaine','giovanni','lorelei','bruno','agatha','lance','blue']},
@@ -224,8 +224,8 @@ export function pickPokemon(progress,pick,nextOptions,catalog=undefined,collecti
 export function lockTeam(progress,team,megaId,dex,catalog,collection=undefined){
  const r=progress.run;
  if(r?.status!=='draft'||r.picks.length!==6||team.length!==6||!megaId)throw Error('Complete the draft and select your Mega first.');
- if(collection){const owned=ownedChallengeCatalog(catalog,collection);const chosen=owned.find(p=>p.mega&&p.id===megaId);if(!chosen||team.some((set,i)=>!owned.some(p=>!p.mega&&p.id===r.picks[i]&&id(p.set.species)===id(set.species))))throw Error('The locked draft must use unlocked Pokémon and an unlocked Mega.');if(team.filter(set=>occupiesMegaSlot(dex,set)).length!==1||!team.some(set=>id(set.species)===id(chosen.set.species)&&occupiesMegaSlot(dex,set)))throw Error('Select your unlocked Mega.');}
- if(r.league){requireLeagueTeam(dex,catalog,r.league,team,megaId);const builds=leagueCatalog(dex,catalog,r.league);if(team.some((s,i)=>!builds.some(p=>!p.mega&&p.id===r.picks[i]&&id(p.set.species)===id(s.species))))throw Error('The locked team must match the draft.');}
+ if(collection){const owned=ownedChallengeCatalog(catalog,collection);const chosen=owned.find(p=>p.mega&&p.id===megaId);if(!chosen||team.some((set,i)=>!owned.some(p=>!p.mega&&p.id===r.picks[i]&&regularUnlockId(p.set.species)===regularUnlockId(set.species))))throw Error('The locked draft must use unlocked Pokémon and an unlocked Mega.');if(team.filter(set=>occupiesMegaSlot(dex,set)).length!==1||!team.some(set=>id(set.species)===id(chosen.set.species)&&occupiesMegaSlot(dex,set)))throw Error('Select your unlocked Mega.');}
+ if(r.league){requireLeagueTeam(dex,catalog,r.league,team,megaId);const builds=leagueCatalog(dex,catalog,r.league);if(team.some((s,i)=>!builds.some(p=>!p.mega&&p.id===r.picks[i]&&regularUnlockId(p.set.species)===regularUnlockId(s.species))))throw Error('The locked team must match the draft.');}
  const {draftLoadout,...locked}=r;
  return {...progress,run:{...locked,team:clone(team),mega:megaId,status:'ready',...(r.permanentFainting?{conditions:Array(6).fill(null)}:{})}};
 }

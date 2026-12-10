@@ -17,7 +17,7 @@ export function validateDraftLoadout(Dex,dex,catalog,run,loadout){
  const team=loadout?.team;
  if(!Array.isArray(team)||team.length!==6)throw Error('The draft must contain all six selected Pokémon.');
  for(const [i,set] of team.entries()){
-  if(id(set.species)!==id(picks[i].set.species))throw Error('Drafted Pokémon and forms cannot be replaced.');
+  if(id(set.species)!==id(i===selected.index?selected.preset.set.species:picks[i].set.species))throw Error('Drafted Pokémon and forms cannot be replaced.');
   if(i===selected.index){
    const expected=selected.preset.set;
    if(rayquazaMegaSet(expected)){

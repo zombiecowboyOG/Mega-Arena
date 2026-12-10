@@ -1,4 +1,4 @@
-import {id,occupiesMegaSlot,pickSpeciesFirst,bstAppearanceWeight} from './roster.js';
+import {id,regularUnlockId,occupiesMegaSlot,pickSpeciesFirst,bstAppearanceWeight} from './roster.js';
 import {cresseliaSet} from './poliwrath-room.js';
 const types=['Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Psychic','Bug','Rock','Ghost','Dragon','Dark','Steel','Fairy'];
 const family=p=>p.family||id(p.base);
@@ -129,7 +129,7 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  }
  return team.map(p=>copy(p.set));
 }
-export const draftMegas=(catalog,picks)=>picks.flatMap((p,index)=>catalog.filter(m=>m.mega&&id(m.set.species)===id(p.set.species)).map(m=>({key:index+':'+m.id,index,preset:m})));
+export const draftMegas=(catalog,picks)=>picks.flatMap((p,index)=>catalog.filter(m=>m.mega&&regularUnlockId(m.set.species)===regularUnlockId(p.set.species)).map(m=>({key:index+':'+m.id,index,preset:m})));
 export function draftOptions(dex,catalog,picks=[],rng=Math.random,{preferredMega,restricted=false}={}){
  if(picks.length>=6)return [];
  let pool=regulars(dex,catalog).filter(p=>!picks.some(x=>family(x)===family(p)));
