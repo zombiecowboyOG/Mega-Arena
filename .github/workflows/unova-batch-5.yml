@@ -1,0 +1,83 @@
+name: Unova batch 5 - integration and matched playtests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/unova-batch-5.yml'
+      - 'src/unova-batch-5-benchmark.test.js'
+      - 'src/unova-batch-5-release.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        focus: [escavaliermega, amoongussmega, jellicentmega-male, jellicentmega-female, alomomolamega, galvantulamega, ferrothornmega, klinklangmega, beheeyemmega]
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/unova-batch-5-release.test.js
+      - name: Run matched configurations
+        run: |
+          EXPERIMENT_VARIANT=control node --test src/unova-batch-5-benchmark.test.js
+          case "$EXPERIMENT_FOCUS" in
+            amoongussmega|jellicentmega-male|jellicentmega-female|galvantulamega|ferrothornmega|beheeyemmega)
+              EXPERIMENT_VARIANT=experimental node --test src/unova-batch-5-benchmark.test.js ;;
+          esac
+          if [ "$EXPERIMENT_FOCUS" = galvantulamega ]; then
+            EXPERIMENT_VARIANT=coverage-experimental node --test src/unova-batch-5-benchmark.test.js
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unova-batch-5-${{ matrix.focus }}-${{ matrix.format }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: unova-batch-5-*
+          merge-multiple: true
+          path: reports/unova-batch-5
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"escavaliermega","format":"singles","variant":"control"},{"focus":"escavaliermega","format":"doubles","variant":"control"},{"focus":"amoongussmega","format":"singles","variant":"control"},{"focus":"amoongussmega","format":"singles","variant":"experimental"},{"focus":"amoongussmega","format":"doubles","variant":"control"},{"focus":"amoongussmega","format":"doubles","variant":"experimental"},{"focus":"jellicentmega-male","format":"singles","variant":"control"},{"focus":"jellicentmega-male","format":"singles","variant":"experimental"},{"focus":"jellicentmega-male","format":"doubles","variant":"control"},{"focus":"jellicentmega-male","format":"doubles","variant":"experimental"},{"focus":"jellicentmega-female","format":"singles","variant":"control"},{"focus":"jellicentmega-female","format":"singles","variant":"experimental"},{"focus":"jellicentmega-female","format":"doubles","variant":"control"},{"focus":"jellicentmega-female","format":"doubles","variant":"experimental"},{"focus":"alomomolamega","format":"singles","variant":"control"},{"focus":"alomomolamega","format":"doubles","variant":"control"},{"focus":"galvantulamega","format":"singles","variant":"control"},{"focus":"galvantulamega","format":"singles","variant":"experimental"},{"focus":"galvantulamega","format":"singles","variant":"coverage-experimental"},{"focus":"galvantulamega","format":"doubles","variant":"control"},{"focus":"galvantulamega","format":"doubles","variant":"experimental"},{"focus":"galvantulamega","format":"doubles","variant":"coverage-experimental"},{"focus":"ferrothornmega","format":"singles","variant":"control"},{"focus":"ferrothornmega","format":"singles","variant":"experimental"},{"focus":"ferrothornmega","format":"doubles","variant":"control"},{"focus":"ferrothornmega","format":"doubles","variant":"experimental"},{"focus":"klinklangmega","format":"singles","variant":"control"},{"focus":"klinklangmega","format":"doubles","variant":"control"},{"focus":"beheeyemmega","format":"singles","variant":"control"},{"focus":"beheeyemmega","format":"singles","variant":"experimental"},{"focus":"beheeyemmega","format":"doubles","variant":"control"},{"focus":"beheeyemmega","format":"doubles","variant":"experimental"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/unova-batch-5/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...r}=JSON.parse(readFileSync(file,'utf8'));
+            if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA){missing.push(e);continue;}
+            summary.push(r);
+          }
+          writeFileSync('reports/unova-batch-5/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/unova-batch-5
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Unova batch 5 benchmark reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi
