@@ -123,3 +123,5 @@ test('Dex species metadata normalizes multiword forme suffixes without removing 
   assert.equal(spriteURL(name,false,{dexSpecies:dex.species.get(name)}),'https://play.pokemonshowdown.com/sprites/gen5/'+file+'.png',name);
  }
 });
+
+test('All Therian Mega sprite paths use the correct hyphenated base form in both palettes and views',()=>{for(const family of ['Tornadus','Thundurus','Landorus'])for(const back of [false,true])for(const shiny of [false,true]){const base=family+'-Therian',expected='https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+(shiny?'-shiny':'')+'/'+family.toLowerCase()+'-therian.png';for(const name of [base,base+'-Mega',(base+'-Mega').toLowerCase().replace(/[^a-z0-9]/g,''),base+'-Mega, L100'])assert.equal(spriteURL(name,back,{shiny}),expected,name);assert.ok(spriteNeedsMegaMark(base+'-Mega',back,{shiny}));}});

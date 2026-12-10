@@ -1,11 +1,6 @@
 name: Mega Heatmor - final stat retest
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/heatmor-final-retest.yml'
-      - 'src/heatmor-final-retest.test.js'
 permissions:
   contents: read
 jobs:
