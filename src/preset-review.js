@@ -1751,7 +1751,7 @@ export const johtoBatchPresets={
  "mienshaomega": {"ability":"Regenerator","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"hp":4},"singles":["Close Combat","U-turn","Knock Off","Stone Edge"],"doubles":["Close Combat","Fake Out","U-turn","Protect"]},
  "druddigonmega": {"ability":"Rough Skin","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Dragon Claw","Rock Slide","Glare","Stealth Rock"],"doubles":["Dragon Claw","Rock Slide","Glare","Protect"]},
  "bouffalantmega": {"ability":"Reckless","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Head Charge","Earthquake","Wild Charge","Swords Dance"],"doubles":["Head Charge","Wild Charge",["Stomping Tantrum","High Horsepower","Rock Slide"],"Protect"]},
- "braviarymega": {"ability":"Defiant","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"hp":4},"singles":["Brave Bird","Double-Edge","Close Combat","U-turn"],"doubles":["Brave Bird","Double-Edge","Close Combat","Protect"]},
+ "braviarymega": {"ability":"Defiant","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"hp":4},"singles":["Brave Bird","Close Combat","U-turn","Roost"],"doubles":["Brave Bird","Close Combat","Tailwind","Protect"]},
  "mandibuzzmega": {"ability":"Overcoat","nature":"Careful","role":"specialwall","evs":{"hp":252,"spd":252,"def":4},"singles":["Foul Play","Roost","Knock Off",["Defog","Toxic"]],"doubles":["Foul Play","Roost","Tailwind","Protect"]}
 };
 export function refinePreset(dex,p,form,pool,format='singles'){

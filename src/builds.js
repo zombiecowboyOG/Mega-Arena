@@ -257,7 +257,7 @@ rows.push(["Stunfisk-Mega","Static","","Quiet","bulkySpecial","Earth Power|Disch
 rows.push(["Mienshao-Mega","Regenerator","","Jolly","physical","Close Combat|U-turn|Knock Off|Stone Edge"]);
 rows.push(["Druddigon-Mega","Rough Skin","","Adamant","bulkyPhysical","Dragon Claw|Rock Slide|Glare|Stealth Rock"]);
 rows.push(["Bouffalant-Mega","Reckless","","Adamant","bulkyPhysical","Head Charge|Earthquake|Wild Charge|Swords Dance"]);
-rows.push(["Braviary-Mega","Defiant","","Jolly","physical","Brave Bird|Double-Edge|Close Combat|U-turn"]);
+rows.push(["Braviary-Mega","Defiant","","Jolly","physical","Brave Bird|Close Combat|U-turn|Roost"]);
 rows.push(["Mandibuzz-Mega","Overcoat","","Careful","specialwall","Foul Play|Roost|Knock Off|Defog"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
