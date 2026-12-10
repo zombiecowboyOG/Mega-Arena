@@ -7,7 +7,7 @@ import {multiPartners,multiOpponents,multiTrainerTeam,requireMultiPlayer,freshMu
 import {PWT_KEY,pwtDivisions,pwtEligiblePool,unlockedTrainerCount,pwtSize,loadPwt,pwtActive,pwtUnlocked,beginPwt,pwtBracket,pwtName,pwtEncounter,pwtOpponentTeam,enterPwt,finishPwt,abandonPwt,pwtAceAudit} from './pwt.js';
 import {applyCarriedStatuses,captureCarriedStatuses,carriedStatusLabel} from './carried-status.js';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
-import {customMegas,makeMod,id,releasedMegas,checkReleaseSet,canonicalForm} from './roster.js';
+import {customMegas,makeMod,id,regularUnlockId,releasedMegas,checkReleaseSet,canonicalForm} from './roster.js';
 import {trainers,getTrainer,trainerMegaOptions,trainerAceMega,makeTrainerTeam} from './trainers.js';
 import {createPartyTracker} from './party.js';
 import {createFieldTracker} from './field.js';
@@ -1162,7 +1162,7 @@ function initCollection(){
   const key=$('collection-source').value,kind=$('collection-kind').value,choice=$('collection-choice').value;
   const result=redeemReward(catalog,pokemonCollection,challengeProgress,key,kind,choice,Math.random,frontierProgress,achievementRows||[],royaleProgress,pwtProgress);
   try{localStorage.setItem(COLLECTION_KEY,JSON.stringify(result.collection));}catch{throw Error('Browser storage unavailable; reward not spent.');}
-  const baseWasLocked=result.selected.mega&&!pokemonCollection.pokemon.includes(id(result.selected.set.species));
+  const baseWasLocked=result.selected.mega&&!pokemonCollection.pokemon.includes(regularUnlockId(result.selected.set.species));
   pokemonCollection=result.collection;
   $('collection-status').textContent=displaySpecies(result.selected.label)+' unlocked!';
   if(choice==='random')revealRandomUnlock(result.selected,baseWasLocked);

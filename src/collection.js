@@ -1,6 +1,6 @@
 // Collection ownership is separate from temporary challenge rentals, shiny
 // cosmetics, and engine legality. Rewards derive from durable progression.
-import {id,occupiesMegaSlot,rayquazaMegaSet,primalTarget,pickWeighted,legendaryUnlockWeight} from './roster.js';
+import {id,regularUnlockId,occupiesMegaSlot,rayquazaMegaSet,primalTarget,pickWeighted,legendaryUnlockWeight} from './roster.js';
 export const COLLECTION_KEY='mega.collection.v1';
 export const STARTER_POKEMON=Object.freeze('butterfree blastoise nidoking arcanine clefable dugtrio jolteon heracross pinsir ampharos skarmory umbreon miltank pelipper ludicolo torkoal flygon mawile plusle minun hariyama froslass gastrodon roserade rotomwash mamoswine bronzong krookodile chandelure gigalith amoonguss talonflame sylveon mudsdale corviknight clodsire'.split(' '));
 export const STARTER_MEGAS=Object.freeze('butterfreemega blastoisemega arcaninemega jolteonmega ampharosmega mawilemega'.split(' '));
@@ -41,13 +41,13 @@ export function ownedCatalog(collection,catalog){const regular=new Set(collectio
 // Orb may never pass simply because the corresponding base form is owned.
 export function requiredBuild(dex,catalog,set){
  const base=id(set.species);
- if(!occupiesMegaSlot(dex,set))return catalog.find(p=>!p.mega&&p.id===base)||null;
+ if(!occupiesMegaSlot(dex,set))return catalog.find(p=>!p.mega&&p.id===regularUnlockId(base))||null;
  const item=dex.items.get(set.item||''),primal=primalTarget(item);
  const targets=rayquazaMegaSet(set)?['Rayquaza-Mega']:primal?[primal]:typeof item.megaStone==='string'?[item.megaStone]:Object.values(item.megaStone||{});
  return catalog.find(p=>p.mega&&id(p.set.species)===base&&targets.some(t=>id(t)===p.id))||null;
 }
 export function requireOwnedTeam(dex,catalog,collection,team){
- for(const set of team){const p=requiredBuild(dex,catalog,set);if(!p||!ownedBuild(collection,p)||p.mega&&!collection.pokemon.includes(id(p.set.species)))throw Error((p?.label||set.species)+' is locked. Earn Pokémon and Mega unlocks through Nuzlockes, Frontier Symbols, Royale or other progression modes.');}
+ for(const set of team){const p=requiredBuild(dex,catalog,set);if(!p||!ownedBuild(collection,p)||p.mega&&!collection.pokemon.includes(regularUnlockId(p.set.species)))throw Error((p?.label||set.species)+' is locked. Earn Pokémon and Mega unlocks through Nuzlockes, Frontier Symbols, Royale or other progression modes.');}
  return team;
 }
 export const clearReward=tier=>({pokeball:{pokemon:1,megas:1},greatball:{pokemon:2,megas:1},ultraball:{pokemon:3,megas:2},masterball:{pokemon:4,megas:3}}[tier]||{pokemon:1,megas:1});
@@ -150,7 +150,7 @@ export function infiniteBudget(catalog){
 }
 export function rewardChoices(catalog,collection,reward,kind){
  if(!['pokemon','megas'].includes(kind))throw Error('Invalid reward type.');
- const pool=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p)&&(reward.exclusive?reward.exclusive.includes(p.id):!isLegendaryExclusive(p))&&(!p.mega||collection.pokemon.includes(id(p.set.species))));
+ const pool=catalog.filter(p=>p.mega===(kind==='megas')&&!ownedBuild(collection,p)&&(reward.exclusive?reward.exclusive.includes(p.id):!isLegendaryExclusive(p))&&(!p.mega||collection.pokemon.includes(regularUnlockId(p.set.species))));
  return {random:pool,drafted:reward.exclusive?pool:[]};
 }
 export function redeemReward(catalog,collection,progress,source,kind,choice='random',rng=Math.random,frontier=null,achievementRows=[],royale=null,pwt=null){

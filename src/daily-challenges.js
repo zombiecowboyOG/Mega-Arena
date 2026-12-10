@@ -1,5 +1,6 @@
 // Three immutable daily objectives, selected from eligible pools. Legacy
 // three-counter saves keep their original tasks until the next UTC rollover.
+import {regularUnlockId} from './roster.js';
 import {formGeneration,leagueTypes,leagueGenerations} from './specialized-leagues.js';
 export const dailyDay=(now=new Date())=>now.toISOString().slice(0,10);
 const dayNumber=d=>Math.floor(Date.parse(d+'T00:00:00Z')/86400000);
@@ -37,7 +38,7 @@ function legacyTasks(day){const n=dayNumber(day),format=n%2===0?'singles':'doubl
 export function dailyTasks(day,ids){return ids?ids.map(k=>byId.get(k)):legacyTasks(day);}
 const id=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 export function dailyEligibility(dex,catalog,collection,availableModes=modes.map(m=>m[0])){
- const regular=catalog.filter(p=>!p.mega&&collection.pokemon.includes(p.id)),ownedMegas=catalog.filter(p=>p.mega&&collection.megas.includes(p.id)&&collection.pokemon.includes(id(p.set.species)));
+ const regular=catalog.filter(p=>!p.mega&&collection.pokemon.includes(p.id)),ownedMegas=catalog.filter(p=>p.mega&&collection.megas.includes(p.id)&&collection.pokemon.includes(regularUnlockId(p.set.species)));
  const species=regular.map(p=>dex.species.get(p.set.species)),family=s=>id(s.baseSpecies||s.name);
  const moves=[...regular,...ownedMegas].flatMap(p=>(p.set.moves||[]).map(m=>dex.moves.get(m))),abilities=[...regular,...ownedMegas].flatMap(p=>[id(p.set.ability),id(p.megaAbility)]);
  const moveIds=new Set(moves.map(m=>m.id));

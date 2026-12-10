@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,Teams} from '@pkmn/sim';
-import {makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isTotemForm,isMegaEquivalentItem,occupiesMegaSlot,megaBase,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove,unevolvedItems} from './roster.js';
+import {regularUnlockId,makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isTotemForm,isMegaEquivalentItem,occupiesMegaSlot,megaBase,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove,unevolvedItems} from './roster.js';
 import {normalSpecies,buildCatalog,randomTeam,poolFor,doublesCatalog} from './builds.js';
 
 const dex=Dex.mod('megaarena',makeMod(Dex));
@@ -26,7 +26,7 @@ test('catalog contains every released Mega and supports separate base and Mega s
   assert.equal(p.set.species,megaBase(form));
   assert.ok(occupiesMegaSlot(dex,p.set));
   assert.equal(p.megaAbility,form.abilities[0]);
-  assert.ok(byId.has(Dex.species.get(megaBase(form)).id),'Missing regular preset: '+megaBase(form));
+  assert.ok(byId.has(regularUnlockId(megaBase(form))),'Missing regular preset: '+megaBase(form));
  }
  assert.equal(byId.get('jolteonmega').set.item,'Jolteonite');
  assert.notEqual(byId.get('jolteon').set.item,'Jolteonite');

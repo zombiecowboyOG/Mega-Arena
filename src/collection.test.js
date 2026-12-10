@@ -138,3 +138,17 @@ test('acquisition timeline retains mixed unlock order, original numbering and re
  assert.equal(validCollection({...c,history:[{...c.history[0],id:'lockedmon'}]}),false);
  assert.deepEqual(acquisitionHistory(freshCollection()),[]);
 });
+
+test('One regular Sawsbuck unlock qualifies all four individually locked Mega forms',()=>{
+ const c=freshCollection(),forms=['sawsbuckmega','sawsbucksummermega','sawsbuckautumnmega','sawsbuckwintermega'],reward={};
+ assert.ok(!rewardChoices(catalog,c,reward,'megas').random.some(p=>forms.includes(p.id)));
+ const base={...c,pokemon:[...c.pokemon,'sawsbuck']};
+ assert.deepEqual(rewardChoices(catalog,base,reward,'megas').random.filter(p=>forms.includes(p.id)).map(p=>p.id).sort(),[...forms].sort());
+ for(const key of forms){
+  const p=catalog.find(p=>p.id===key);assert.throws(()=>requireOwnedTeam(dex,catalog,base,[p.set]),/locked/);
+  const unlocked={...base,megas:[...base.megas,key]};
+  assert.doesNotThrow(()=>requireOwnedTeam(dex,catalog,unlocked,[p.set]));
+  assert.throws(()=>requireOwnedTeam(dex,catalog,{...c,megas:[...c.megas,key]},[p.set]),/locked/);
+  assert.equal(rewardChoices(catalog,unlocked,reward,'megas').random.filter(p=>forms.includes(p.id)).length,3);
+ }
+});
