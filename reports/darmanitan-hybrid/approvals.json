@@ -1,0 +1,45 @@
+{
+  "sourceCommit": "7e691820d140de72781b16ca4f7522e4a8eafb0e",
+  "workflowRun": "48653458223",
+  "approved": {
+    "focus": "darmanitanmega",
+    "ability": "Zen Mode",
+    "singles": {
+      "variant": "physical",
+      "winRate": 63,
+      "set": [
+        "Flare Blitz",
+        "Earthquake",
+        "Rock Slide",
+        "U-turn"
+      ],
+      "nature": "Jolly",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "hp": 4
+      }
+    },
+    "doubles": {
+      "variant": "hybrid",
+      "winRate": 51,
+      "set": [
+        "Flare Blitz",
+        "Earthquake",
+        "Heat Wave",
+        "Protect"
+      ],
+      "nature": "Naive",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spa": 4
+      }
+    }
+  },
+  "unchanged": [
+    "Standard and Zen stats",
+    "typing",
+    "end-of-turn form transitions"
+  ]
+}

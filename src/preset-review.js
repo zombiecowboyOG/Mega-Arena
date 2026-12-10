@@ -1723,7 +1723,7 @@ export const johtoBatchPresets={
  "cofagrigusmega": {"ability":"Mummy","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"def":4},"singles":["Shadow Ball","Will-O-Wisp","Body Press","Pain Split"],"doubles":["Shadow Ball","Will-O-Wisp","Trick Room","Protect"]},
  "carracostamega": {"ability":"Solid Rock","nature":"Adamant","role":"bulkyPhysical","evs":{"atk":252,"hp":252,"spd":4},"singles":["Shell Smash","Liquidation","Stone Edge","Aqua Jet"],"doubles":["Liquidation","Rock Slide","Shell Smash","Protect"]},
  "archeopsmega": {"ability":"Defeatist","nature":"Naive","role":"physical","evs":{"atk":252,"spe":252,"spa":4},"singles":["Stone Edge","Dual Wingbeat","Earthquake","U-turn"],"doubles":["Rock Slide","Dual Wingbeat","Heat Wave","Protect"]},
- "darmanitanmega": {"ability":"Sheer Force","nature":"Naive","role":"physical","evs":{"atk":128,"spa":128,"spe":252},"singles":["Flare Blitz","Flamethrower","Psychic","Earthquake"],"doubles":["Flare Blitz","Heat Wave","Psychic","Protect"]}
+ "darmanitanmega": {"ability":"Sheer Force","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"hp":4},"singles":["Flare Blitz","Earthquake","Rock Slide","U-turn"],"doubles":["Flare Blitz","Earthquake","Heat Wave","Protect"],"doublesNature":"Naive","doublesEvs":{"atk":252,"spe":252,"spa":4}}
 };
 export function refinePreset(dex,p,form,pool,format='singles'){
  const s={...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},bs=form.baseStats;
