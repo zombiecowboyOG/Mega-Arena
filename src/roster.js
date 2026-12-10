@@ -652,7 +652,7 @@ const entries=[
  ["Mandibuzz","Mandibuzzite","Dark/Flying","Stamina",[110,105,110,65,140,80],344,[]],
  ["Heatmor","Heatmorite","Fire/Ground","White Smoke",[85,132,96,125,86,60],345,["Earth Power"]],
  ["Durant","Durantite","Bug/Steel","Heatproof",[58,129,142,48,98,109],346,[]],
- ["Hydreigon","Hydreigonite","Dark/Dragon","Levitate",[92,125,125,155,120,83],347,[]],
+ ["Hydreigon","Hydreigonite","Dark/Dragon","Mega Launcher",[92,125,125,155,120,83],347,[]],
  ["Volcarona","Volcaronite","Bug/Fire","Flame Body",[85,60,95,160,135,115],348,[]],
  ["Cobalion","Cobalionite","Steel/Fighting","Friend Guard",[91,115,149,100,117,108],349,[]],
  ["Terrakion","Terrakionite","Rock/Fighting","Solid Rock",[91,159,130,72,100,128],350,[]],
