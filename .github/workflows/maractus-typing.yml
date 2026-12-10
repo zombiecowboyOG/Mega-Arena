@@ -28,7 +28,10 @@ jobs:
       - run: npm install
       - name: Run matched current and experimental configurations
         run: |
+          npm run sprites:za
           node --test src/unova-batch-3-release.test.js src/protocol.test.js
+          git fetch --depth=1 origin d76384856175a5f87edd542baa64580a11581df5
+          git show d76384856175a5f87edd542baa64580a11581df5:reports/unova-batch-3/maractusmega-$EXPERIMENT_FORMAT-control.json > reports/unova-batch-3/maractusmega-$EXPERIMENT_FORMAT-control.json
           EXPERIMENT_VARIANT=control node --test src/maractus-typing-benchmark.test.js
           EXPERIMENT_VARIANT=experimental node --test src/maractus-typing-benchmark.test.js
       - uses: actions/upload-artifact@v4
