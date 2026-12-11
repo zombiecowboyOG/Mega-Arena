@@ -1829,7 +1829,7 @@ export const johtoBatchPresets={
  "moltresgalarmega": {"ability":"Berserk","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Fiery Wrath","Air Slash","Nasty Plot","Rest"],"doubles":["Fiery Wrath","Air Slash","Nasty Plot","Protect"]},
  "slowkinggalarmega": {"ability":"Regenerator","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Sludge Bomb","Psychic","Flamethrower","Slack Off"],"doubles":["Sludge Bomb","Psychic","Trick Room","Protect"],"singlesSpeedIV":0,"doublesSpeedIV":0},
  "darmanitangalarmega": {"ability":"Gorilla Tactics","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"hp":4},"singles":["Icicle Crash","Flare Blitz","Earthquake","U-turn"],"doubles":["Icicle Crash","Flare Blitz","Earthquake","Protect"]},
- "stunfiskgalarmega": {"ability":"Mimicry","nature":"Brave","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Earthquake","Iron Head","Stealth Rock","Yawn"],"doubles":["High Horsepower","Iron Head","Rock Slide","Protect"],"singlesSpeedIV":0,"doublesSpeedIV":0}
+ "stunfiskgalarmega": {"ability":"Mimicry","nature":"Brave","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Earthquake",["Metal Claw","Heavy Slam","Gyro Ball","Flash Cannon","Snap Trap","Rock Slide"],"Stealth Rock","Yawn"],"doubles":[["Stomping Tantrum","Earthquake"],["Metal Claw","Heavy Slam","Gyro Ball","Flash Cannon","Snap Trap"],"Rock Slide","Protect"],"singlesSpeedIV":0,"doublesSpeedIV":0}
 };
 export function refinePreset(dex,p,form,pool,format='singles'){
  const s={...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},bs=form.baseStats;
