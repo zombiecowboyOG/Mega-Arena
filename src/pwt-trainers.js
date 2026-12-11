@@ -41,7 +41,7 @@ const rows=[
  ['florian','Florian','paldea','rivals','Skeledirge','Pawmot|Clodsire|Baxcalibur'],
  ['juliana','Juliana','paldea','rivals','Meowscarada','Tinkaton|Kilowattrel|Palafin'],
  ['oak','Professor Oak','kanto','special','Mew','Tauros|Exeggutor|Arcanine'],
- ['sycamore','Professor Sycamore','kalos','special','Xerneas','Venusaur|Charizard|Blastoise'],
+ ['sycamore','Professor Sycamore','kalos','special','Exeggutor-Alola','Venusaur|Charizard|Blastoise'],
  ['cheryl','Cheryl','sinnoh','special','Blissey','Wobbuffet|Drifblim|Wailord'],
  ['riley','Riley','sinnoh','special','Ursaluna','Lucario|Absol|Metagross'],
  ['buck','Buck','sinnoh','special','Claydol','Shuckle|Umbreon|Torkoal'],

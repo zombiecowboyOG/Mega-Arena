@@ -14,7 +14,7 @@ test('Mega Muk release matches the approved Kantonian design',()=>{
  assert.deepEqual(m.addedMoves,[]);assert.deepEqual(m.removedMoves,[]);
  const form=dex.species.get('mukmega');assert.equal(form.battleOnly,'Muk');assert.deepEqual(form.baseStats,m.stats);
  assert.equal(form.requiredItem,m.stone);assert.equal(form.abilities[0],'Stamina');
- assert.ok(releasedMegas(Dex,dex).some(x=>x.name===m.name));assert.ok(!customMegas.some(x=>x.base==='Muk-Alola'));
+ assert.ok(releasedMegas(Dex,dex).some(x=>x.name===m.name));const alola=customMegas.find(x=>x.base==='Muk-Alola');assert.ok(alola);assert.equal(alola.ability,'Toxic Runoff');assert.deepEqual(dex.items.get('Mukite').megaStone,{Muk:'Muk-Mega','Muk-Alola':'Muk-Alola-Mega'});
  const singles=buildCatalog(Dex,dex),doubles=doublesCatalog(Dex,dex,singles);
  const pool=poolFor(Dex,Dex.species.get('muk'));
  for(const [format,catalog] of [['singles',singles],['doubles',doubles]]){
