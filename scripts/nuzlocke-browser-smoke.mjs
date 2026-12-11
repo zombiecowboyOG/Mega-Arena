@@ -562,6 +562,7 @@ try{
    const outage=/^https:\/\/(?:play\.pokemonshowdown\.com\/sprites\/gen5|raw\.githubusercontent\.com\/PokeAPI\/sprites\/)/i;
    const abortArtwork=route=>route.abort();
    await page.route(outage,abortArtwork);
+   await page.route('**/pokeapi-sprites/**',abortArtwork);
    await page.evaluate(run=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.run={...run,permanentFainting:true,faintedSlots:[1,2,3,4,5],conditions:[{id:'tox'},null,null,null,null,null],faints:5,status:'ready'};localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));},locked);
    await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
    assert.match(await page.locator('#challenge-faint-status').textContent(),/1\/6 available/);assert.equal(await page.locator('#challenge-team .party-fainted').count(),5);assert.match(await page.locator('#challenge-team').textContent(),/Bad poison/);
@@ -578,6 +579,7 @@ try{
    assert.ok(artwork.some(x=>x.missing==='1'),'The outage fixture must exercise the unavailable-art fallback');
    console.log('Lone-survivor artwork outage verified: '+JSON.stringify(artwork));
    await page.unroute(outage,abortArtwork);
+   await page.unroute('**/pokeapi-sprites/**',abortArtwork);
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   }
   // Separate Royale ladder, actual battle preview, forfeit, collection and reload.

@@ -5,6 +5,10 @@ on:
     paths-ignore:
       - 'reports/**'
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Import audited PokeAPI static sprites']
+    types: [completed]
+    branches: [main]
 permissions:
   contents: read
   pages: write
@@ -14,9 +18,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22

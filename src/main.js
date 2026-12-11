@@ -45,6 +45,7 @@ import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersona
 import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
 import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,mirrorSpriteURLs,missingSpriteArtwork,createBattleLog,displaySpecies} from './protocol.js';
 import {bundledSpriteData} from './bundled-sprite-data.generated.js';
+import {localPokeapiSprite} from './pokeapi-sprites.js';
 import {trainerSpriteData} from './trainer-sprite-data.generated.js';
 import {createDailyBattle} from './daily-battle.js';
 import {currentDaily,dailyDay,validDaily,dailyTasks,dailyEligibility,recordDailyWin,dailyShinyChoices,redeemDailyShiny} from './daily-challenges.js';
@@ -186,26 +187,32 @@ function markMegaSprite(img,species,back=false,fallback=false,shiny=false,force=
 }
 function applySprite(img,species,back=false,shiny=false){
  const s=dex.species.get(species),isMega=!!s?.isMega||/^mega/i.test(s?.forme||'');
- const base=isMega?(typeof s.battleOnly==='string'?s.battleOnly:Array.isArray(s.battleOnly)?s.battleOnly[0]:s.baseSpecies):s?.baseSpecies;
+ const base=isMega?(typeof s.battleOnly==='string'?s.battleOnly:Array.isArray(s.battleOnly)?s.battleOnly[0]:s.baseSpecies):null;
  const candidates=[];
  function add(url,marked=false){if(url&&!candidates.some(x=>x.url===url))candidates.push({url,marked})}
- add(spriteURL(species,back,{shiny}),spriteNeedsMegaMark(species,back,{shiny}));
- add(spriteURL(species,back,{shiny,fallback:true}),spriteNeedsMegaMark(species,back,{shiny,fallback:true}));
- if(shiny&&base&&base!==species&&isMega)add(spriteURL(base,back,{shiny:true}),true);
- // When a shiny asset is unavailable, retain a visible normal sprite rather
- // than showing a broken image. The star still indicates the shiny unlock.
- if(shiny)add(spriteURL(species,back),spriteNeedsMegaMark(species,back));
- if(!shiny&&base&&base!==species)add(spriteURL(base,back),isMega);
- if(shiny&&base&&base!==species)add(spriteURL(base,back),isMega);
- // Alternate views remain the same form; an independent mirror avoids a Showdown outage.
- if(back){
-  add(spriteURL(species,false,{shiny}),spriteNeedsMegaMark(species,false,{shiny}));
-  add(spriteURL(species,false,{shiny,fallback:true}),spriteNeedsMegaMark(species,false,{shiny,fallback:true}));
-  if(shiny)add(spriteURL(species,false),spriteNeedsMegaMark(species,false));
-  if(isMega&&base&&base!==species){add(spriteURL(base,false,{shiny}),true);if(shiny)add(spriteURL(base,false),true);}
+ const palettes=shiny?[true,false]:[false],views=back?[true,false]:[false];
+ // Protected, already-approved artwork always wins for its matching palette/view.
+ for(const palette of palettes)for(const view of views){
+  const raw=resolveSpriteURL(species,view,{shiny:palette,dexSpecies:s});
+  if(raw.startsWith('./sprites/')&&bundledSpriteData[raw])add(bundledSpriteData[raw],spriteNeedsMegaMark(species,view,{shiny:palette}));
  }
- for(const url of mirrorSpriteURLs(s,back,{shiny}))add(url,false);
- if(isMega&&base&&base!==species)for(const url of mirrorSpriteURLs(dex.species.get(base),back,{shiny}))add(url,true);
+ // The separately audited 96x96 static PNG cache is the primary source for all other art.
+ // Exact regional/form IDs and the custom Mega base mapping prevent wrong-form sprites.
+ for(const palette of palettes)for(const view of views){
+  const local=localPokeapiSprite(dex,species,view,palette);
+  if(local)add(local.url,local.marked);
+ }
+ // If a cache entry is absent, retain legacy Showdown and independent mirror fallbacks.
+ for(const palette of palettes)for(const view of views){
+  add(spriteURL(species,view,{shiny:palette}),spriteNeedsMegaMark(species,view,{shiny:palette}));
+  add(spriteURL(species,view,{shiny:palette,fallback:true}),spriteNeedsMegaMark(species,view,{shiny:palette,fallback:true}));
+  for(const url of mirrorSpriteURLs(s,view,{shiny:palette}))add(url,false);
+ }
+ if(isMega&&base&&base!==species)for(const palette of palettes)for(const view of views){
+  const local=localPokeapiSprite(dex,base,view,palette);if(local)add(local.url,true);
+  add(spriteURL(base,view,{shiny:palette}),true);
+  for(const url of mirrorSpriteURLs(dex.species.get(base),view,{shiny:palette}))add(url,true);
+ }
  let next=0;
  img.dataset.spriteMissing='0';img.dataset.shiny=shiny?'true':'false';
  const advance=()=>{
