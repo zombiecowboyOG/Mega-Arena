@@ -1,0 +1,36 @@
+{
+  "benchmarkRun": "48695981295",
+  "approved": [
+    "decidueyemega",
+    "incineroarmega",
+    "primarinamega",
+    "vikavoltmega"
+  ],
+  "approvedFormats": {
+    "gumshoosmega": [
+      "singles"
+    ]
+  },
+  "pending": [
+    {
+      "focus": "toucannonmega",
+      "formats": [
+        "singles",
+        "doubles"
+      ]
+    },
+    {
+      "focus": "gumshoosmega",
+      "formats": [
+        "doubles"
+      ]
+    }
+  ],
+  "regionalTestingOrder": [
+    "Alola",
+    "Galar",
+    "Hisui",
+    "Paldea"
+  ],
+  "resume": "Alola standard species"
+}
