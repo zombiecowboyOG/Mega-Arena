@@ -1,0 +1,69 @@
+{
+  "benchmarkRun": "48708743948",
+  "approved": [
+    "rapidashgalarmega",
+    "weezinggalarmega",
+    "articunogalarmega",
+    "zapdosgalarmega",
+    "slowkinggalarmega",
+    "darmanitangalarmega"
+  ],
+  "approvedFormats": {
+    "stunfiskgalarmega": [
+      "singles"
+    ]
+  },
+  "pending": [
+    {
+      "focus": "slowbrogalarmega",
+      "format": "singles",
+      "variants": [
+        "control",
+        "mixed",
+        "poison",
+        "poison-mixed"
+      ]
+    },
+    {
+      "focus": "slowbrogalarmega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "room",
+        "room-poison",
+        "room-poison-mixed"
+      ]
+    },
+    {
+      "focus": "moltresgalarmega",
+      "format": "singles",
+      "variants": [
+        "control",
+        "berserk"
+      ]
+    },
+    {
+      "focus": "moltresgalarmega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "berserk"
+      ]
+    },
+    {
+      "focus": "stunfiskgalarmega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "room",
+        "room-steel"
+      ]
+    }
+  ],
+  "experimental": {
+    "moltresgalarmega": {
+      "ability": "Berserk"
+    }
+  },
+  "zenMode": "passed battle-only transformation checks"
+}

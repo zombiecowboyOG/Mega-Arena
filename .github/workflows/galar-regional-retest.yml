@@ -1,0 +1,118 @@
+name: Galarian regional - targeted retests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/galar-regional-retest.yml'
+      - 'src/galar-regional-retest.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - focus: slowbrogalarmega
+            format: singles
+            variant: control
+          - focus: slowbrogalarmega
+            format: singles
+            variant: mixed
+          - focus: slowbrogalarmega
+            format: singles
+            variant: poison
+          - focus: slowbrogalarmega
+            format: singles
+            variant: poison-mixed
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: control
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: room
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: room-poison
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: room-poison-mixed
+          - focus: moltresgalarmega
+            format: singles
+            variant: control
+          - focus: moltresgalarmega
+            format: singles
+            variant: berserk
+          - focus: moltresgalarmega
+            format: doubles
+            variant: control
+          - focus: moltresgalarmega
+            format: doubles
+            variant: berserk
+          - focus: stunfiskgalarmega
+            format: doubles
+            variant: control
+          - focus: stunfiskgalarmega
+            format: doubles
+            variant: room
+          - focus: stunfiskgalarmega
+            format: doubles
+            variant: room-steel
+    runs-on: ubuntu-latest
+    env:
+      GALAR_RETEST_FOCUS: ${{ matrix.focus }}
+      GALAR_RETEST_FORMAT: ${{ matrix.format }}
+      GALAR_RETEST_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/galar-regional-release.test.js
+      - run: node --test src/galar-regional-retest.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: galar-regional-retest-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: galar-regional-retest-*
+          merge-multiple: true
+          path: reports/galar-regional-retest
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"slowbrogalarmega","format":"singles","variant":"control"},{"focus":"slowbrogalarmega","format":"singles","variant":"mixed"},{"focus":"slowbrogalarmega","format":"singles","variant":"poison"},{"focus":"slowbrogalarmega","format":"singles","variant":"poison-mixed"},{"focus":"slowbrogalarmega","format":"doubles","variant":"control"},{"focus":"slowbrogalarmega","format":"doubles","variant":"room"},{"focus":"slowbrogalarmega","format":"doubles","variant":"room-poison"},{"focus":"slowbrogalarmega","format":"doubles","variant":"room-poison-mixed"},{"focus":"moltresgalarmega","format":"singles","variant":"control"},{"focus":"moltresgalarmega","format":"singles","variant":"berserk"},{"focus":"moltresgalarmega","format":"doubles","variant":"control"},{"focus":"moltresgalarmega","format":"doubles","variant":"berserk"},{"focus":"stunfiskgalarmega","format":"doubles","variant":"control"},{"focus":"stunfiskgalarmega","format":"doubles","variant":"room"},{"focus":"stunfiskgalarmega","format":"doubles","variant":"room-steel"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/galar-regional-retest/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,...r}=JSON.parse(readFileSync(file,'utf8'));
+            if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA){missing.push(e);continue;}
+            summary.push(r);
+          }
+          import {mkdirSync} from 'node:fs';mkdirSync('reports/galar-regional-retest',{recursive:true});
+          writeFileSync('reports/galar-regional-retest/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/galar-regional-retest
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Galarian regional targeted retest reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi
