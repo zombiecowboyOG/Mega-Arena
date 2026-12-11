@@ -12,15 +12,16 @@ test('catalog contains every released Mega and supports separate base and Mega s
   const form=dex.species.get(m.name),p=byId.get(form.id);
   if(m.name==='Aegislash-Blade-Mega'){assert.ok(!p,'Blade is a battle-only state of Mega Aegislash');assert.ok(byId.get('aegislashmega')?.mega);assert.equal(form.abilities[0],'Stance Change');assert.deepEqual(form.baseStats,m.stats);continue;}
   if(m.name==='Meloetta-Pirouette-Mega'){assert.ok(!p,'Pirouette is a battle-only state of Mega Meloetta');assert.ok(byId.get('meloettamega')?.mega);assert.equal(form.abilities[0],'Scrappy');assert.deepEqual(form.baseStats,m.stats);continue;}
-  if(m.name==='Darmanitan-Zen-Mega'){
+  if(['Darmanitan-Zen-Mega','Darmanitan-Galar-Zen-Mega'].includes(m.name)){
+   const base=m.name.includes('-Galar-')?'Darmanitan-Galar':'Darmanitan';
    // Zen Mode is an in-battle state of the single independently selectable Mega.
    assert.ok(!p,'Mega Zen Mode must not consume a separate unlock or preset');
-   const standard=byId.get('darmanitanmega');
-   assert.ok(standard?.mega);assert.equal(standard.set.species,'Darmanitan');
+   const standard=byId.get(base.toLowerCase().replace(/-/g,'')+'mega');
+   assert.ok(standard?.mega);assert.equal(standard.set.species,base);
    assert.equal(standard.set.item,'Darmanitanite');
    assert.equal(form.abilities[0],'Zen Mode');
    assert.deepEqual(form.baseStats,m.stats);
-   assert.equal(dex.items.get('Darmanitanite').megaStone.Darmanitan,'Darmanitan-Mega');
+   assert.equal(dex.items.get('Darmanitanite').megaStone[base],base+'-Mega');
    continue;
   }
   assert.ok(p?.mega,'Missing Mega preset: '+m.name);
@@ -80,7 +81,7 @@ test('Mega roster and selectable builds follow National Dex order',()=>{
  assert.ok(roster.some(m=>m.name==='Jolteon-Mega'));
  assert.ok(roster.every((m,i)=>!i||roster[i-1].num<=m.num));
  assert.ok(catalog.every((m,i)=>!i||catalog[i-1].num<=m.num));
- assert.deepEqual(catalog.filter(p=>p.mega).map(p=>p.label),roster.filter(p=>!['Darmanitan-Zen-Mega','Meloetta-Pirouette-Mega','Aegislash-Blade-Mega'].includes(p.name)).map(p=>p.name));
+ assert.deepEqual(catalog.filter(p=>p.mega).map(p=>p.label),roster.filter(p=>!['Darmanitan-Zen-Mega','Darmanitan-Galar-Zen-Mega','Meloetta-Pirouette-Mega','Aegislash-Blade-Mega'].includes(p.name)).map(p=>p.name));
  assert.ok(roster.some(p=>p.name==='Darmanitan-Zen-Mega'),'Zen Mode remains documented in the battle roster');
 });
 test('other generational gimmicks are excluded from presets and imported teams',()=>{

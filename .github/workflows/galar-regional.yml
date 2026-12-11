@@ -8,6 +8,8 @@ on:
       - 'src/galar-regional-benchmark.test.js'
       - 'src/galar-regional-release.test.js'
       - 'src/preset-review.js'
+      - 'src/builds.js'
+      - 'src/roster.js'
 permissions:
   contents: read
 jobs:
