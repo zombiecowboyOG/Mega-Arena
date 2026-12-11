@@ -75,11 +75,15 @@ test('named Infinite opponents preserve Mega-based saves, unique identities and 
  assert.equal(new Set(namedInfiniteRows.map(x=>x[4])).size,namedInfiniteRows.length);
  assert.deepEqual(inactive,[],'Named assignments must match a genuinely unreserved released Mega');
  assert.deepEqual(missing,[],'Every distinct released Infinite ace has a named trainer');
+ const candidateFiles=named.flatMap(t=>trainerSpriteCandidates[t.key].map(c=>c.file));
+ assert.equal(new Set(candidateFiles).size,candidateFiles.length,'All named Infinite primary and fallback portraits must remain distinct');
  for(const t of named){
   const row=namedInfiniteTrainers[t.preferredMega];
   assert.equal(t.key,'infinite-'+t.preferredMega);
   assert.equal(t.name,row.name);assert.equal(t.role,row.role);assert.ok(!existingNames.has(id(t.name)),t.name);
-  assert.deepEqual(trainerSpriteCandidates[t.key],[row.portrait]);
+  const candidates=trainerSpriteCandidates[t.key];assert.deepEqual(candidates[0],row.portrait);
+  assert.ok(candidates.every(c=>c.file&&c.artist),t.name+' portrait candidates must all be credited');
+  assert.equal(new Set(candidates.map(c=>c.file)).size,candidates.length,t.name+' duplicate portrait candidates');
   assert.ok(row.portrait.artist,t.name);
   const progress={...freshRoyale(),singles:{cleared:26,infiniteWins:1,streak:1,best:1},infiniteDefeated:[t.key]};
   assert.ok(!pwtEligiblePool(null,null,freshRoyale()).some(x=>x.key===t.key));

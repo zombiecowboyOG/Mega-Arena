@@ -6,11 +6,13 @@
     "lycanrocduskmega",
     "oricoriopompommega",
     "oricoriopaumega",
-    "ribombeemega"
+    "ribombeemega",
+    "oricoriomega"
   ],
   "approvedFormats": {
     "oricoriomega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "oricoriopompommega": [
       "singles",
@@ -30,92 +32,109 @@
   },
   "pending": [
     {
-      "focus": "oricoriomega",
-      "format": "singles",
-      "variant": "flamebody"
-    },
-    {
-      "focus": "oricoriomega",
-      "format": "singles",
-      "variant": "drought"
-    },
-    {
-      "focus": "oricoriomega",
+      "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "flamebody"
-    },
-    {
-      "focus": "oricoriomega",
-      "format": "doubles",
-      "variant": "drought"
-    },
-    {
-      "focus": "oricoriomega",
-      "format": "doubles",
-      "variant": "dancer-offense"
-    },
-    {
-      "focus": "oricoriomega",
-      "format": "doubles",
-      "variant": "flamebody-offense"
-    },
-    {
-      "focus": "oricoriomega",
-      "format": "doubles",
-      "variant": "drought-offense"
+      "variant": "control-dance"
     },
     {
       "focus": "oricoriosensumega",
       "format": "singles",
-      "variant": "cursedbody"
+      "variant": "fast"
+    },
+    {
+      "focus": "oricoriosensumega",
+      "format": "doubles",
+      "variant": "fast"
+    },
+    {
+      "focus": "oricoriosensumega",
+      "format": "doubles",
+      "variant": "fast-dance"
     },
     {
       "focus": "oricoriosensumega",
       "format": "singles",
-      "variant": "infiltrator"
+      "variant": "power"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "cursedbody"
+      "variant": "power"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "infiltrator"
+      "variant": "power-dance"
+    },
+    {
+      "focus": "oricoriosensumega",
+      "format": "singles",
+      "variant": "balanced"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "dancer-offense"
+      "variant": "balanced"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "cursedbody-offense"
-    },
-    {
-      "focus": "oricoriosensumega",
-      "format": "doubles",
-      "variant": "infiltrator-offense"
+      "variant": "balanced-dance"
     }
   ],
-  "canonicalChanges": false,
+  "canonicalChanges": true,
   "retestRun": "48803930926",
   "approvedRetests": {
     "oricoriopompommega": "original moves, Volcarona partner",
     "oricoriopaumega": "Icy Wind replacing Quiver Dance; Volcarona partner; 47% required experimental forced lead and dance AI, not guaranteed in ordinary play",
-    "ribombeemega": "Moonblast/Pollen Puff/Tailwind/Protect; Garchomp partner"
+    "ribombeemega": "Moonblast/Pollen Puff/Tailwind/Protect; Garchomp partner",
+    "oricoriomega": "Drought replaces Dancer; original singles and doubles presets retained"
   },
   "finalDanceRun": "48804705339",
-  "experimentalAbilities": {
-    "oricoriomega": [
-      "Flame Body",
-      "Drought"
-    ],
+  "abilityRetestRun": "48806505714",
+  "experimentalStats": {
+    "oricoriosensumega": {
+      "control": [
+        75,
+        85,
+        90,
+        128,
+        90,
+        108
+      ],
+      "fast": [
+        75,
+        65,
+        85,
+        138,
+        85,
+        128
+      ],
+      "power": [
+        75,
+        65,
+        85,
+        153,
+        85,
+        113
+      ],
+      "balanced": [
+        75,
+        70,
+        85,
+        143,
+        85,
+        118
+      ]
+    }
+  },
+  "rejectedAbilities": {
     "oricoriosensumega": [
       "Cursed Body",
       "Infiltrator"
+    ],
+    "oricoriomega": [
+      "Flame Body"
     ]
   }
 }

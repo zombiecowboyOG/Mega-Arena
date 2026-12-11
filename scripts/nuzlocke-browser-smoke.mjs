@@ -10,7 +10,17 @@ import {frontierOpponentTeam,beginFrontier,enterFrontier,finishFrontier,pikeRoom
 const exchangeDex=Dex.mod('megaarena',makeMod(Dex)),exchangeCatalog=buildCatalog(Dex,exchangeDex);
 import {trainerSpriteData} from '../src/trainer-sprite-data.generated.js';
 for(const key of ['frontier-anabel','frontier-palmer','frontier-noland','frontier-thorton','frontier-tucker','frontier-lucy','frontier-brandon','frontier-greta','frontier-spenser','frontier-dahlia','frontier-darach','frontier-argenta'])assert.match(trainerSpriteData[key]?.src||'',/^data:image\/png;base64,/,key+' portrait must be bundled');
-for(const t of infinitePool())assert.match(trainerSpriteData[t.portraitKey||t.key]?.src||'',/^data:image\/png;base64,/,t.name+' Infinite portrait must be bundled');
+import {trainerSpriteCandidates} from '../src/trainer-sprites.js';
+const infinitePortraitFiles=[];
+for(const t of infinitePool()){
+ const key=t.portraitKey||t.key,data=trainerSpriteData[key];
+ assert.match(data?.src||'',/^data:image\/png;base64,/,t.name+' Infinite portrait must be bundled');
+ if(t.key.startsWith('infinite-')){
+  assert.ok(trainerSpriteCandidates[key].some(c=>c.file===data.file&&c.artist===data.artist),t.name+' bundled portrait must match a credited candidate');
+  infinitePortraitFiles.push(data.file);
+ }
+}
+assert.equal(new Set(infinitePortraitFiles).size,infinitePortraitFiles.length,'Named Infinite bundled portraits must remain distinct');
 import {createServer} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';

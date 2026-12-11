@@ -743,7 +743,7 @@ const entries=[
  ["Tauros-Paldea-Combat","Taurosite","Fighting","Scrappy",[75,145,125,30,90,125],575,[]],
  ["Tauros-Paldea-Blaze","Taurosite","Fighting/Fire","Reckless",[75,155,115,40,90,115],576,[]],
  ["Tauros-Paldea-Aqua","Taurosite","Fighting/Water","Water Compaction",[75,130,155,40,100,90],577,[]],
- ["Oricorio","Oricorite","Fire/Flying","Dancer",[75,85,90,128,90,108],431,[]],
+ ["Oricorio","Oricorite","Fire/Flying","Drought",[75,85,90,128,90,108],431,[]],
  ["Oricorio-Pom-Pom","Oricorite","Electric/Flying","Dancer",[75,85,90,128,90,108],432,[]],
  ["Oricorio-Pa'u","Oricorite","Psychic/Flying","Dancer",[75,85,90,128,90,108],433,[]],
  ["Oricorio-Sensu","Oricorite","Ghost/Flying","Dancer",[75,85,90,128,90,108],434,[]],
