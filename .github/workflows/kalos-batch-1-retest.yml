@@ -1,0 +1,114 @@
+name: Kalos batch 1 - targeted retests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kalos-batch-1-retest.yml'
+      - 'src/kalos-batch-1-retest.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - focus: diggersbymega
+            format: singles
+            variant: control
+          - focus: diggersbymega
+            format: singles
+            variant: bulk
+          - focus: diggersbymega
+            format: singles
+            variant: normal-stab
+          - focus: diggersbymega
+            format: singles
+            variant: bulk-normal-stab
+          - focus: vivillonmega
+            format: doubles
+            variant: control
+          - focus: vivillonmega
+            format: doubles
+            variant: compound-eyes
+          - focus: furfroumega
+            format: singles
+            variant: control
+          - focus: furfroumega
+            format: singles
+            variant: stronger-stab
+          - focus: furfroumega
+            format: singles
+            variant: offensive
+          - focus: furfroumega
+            format: singles
+            variant: offensive-stab
+          - focus: furfroumega
+            format: doubles
+            variant: control
+          - focus: furfroumega
+            format: doubles
+            variant: stronger-stab
+          - focus: furfroumega
+            format: doubles
+            variant: offensive
+          - focus: furfroumega
+            format: doubles
+            variant: offensive-stab
+    runs-on: ubuntu-latest
+    env:
+      KALOS_RETEST_FOCUS: ${{ matrix.focus }}
+      KALOS_RETEST_FORMAT: ${{ matrix.format }}
+      KALOS_RETEST_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/kalos-batch-1-release.test.js src/royale.test.js
+      - run: node --test src/kalos-batch-1-retest.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kalos-retest-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kalos-retest-*
+          merge-multiple: true
+          path: reports/kalos-batch-1-retest
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"diggersbymega","format":"singles","variant":"control"},{"focus":"diggersbymega","format":"singles","variant":"bulk"},{"focus":"diggersbymega","format":"singles","variant":"normal-stab"},{"focus":"diggersbymega","format":"singles","variant":"bulk-normal-stab"},{"focus":"vivillonmega","format":"doubles","variant":"control"},{"focus":"vivillonmega","format":"doubles","variant":"compound-eyes"},{"focus":"furfroumega","format":"singles","variant":"control"},{"focus":"furfroumega","format":"singles","variant":"stronger-stab"},{"focus":"furfroumega","format":"singles","variant":"offensive"},{"focus":"furfroumega","format":"singles","variant":"offensive-stab"},{"focus":"furfroumega","format":"doubles","variant":"control"},{"focus":"furfroumega","format":"doubles","variant":"stronger-stab"},{"focus":"furfroumega","format":"doubles","variant":"offensive"},{"focus":"furfroumega","format":"doubles","variant":"offensive-stab"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/kalos-batch-1-retest/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,...r}=JSON.parse(readFileSync(file,'utf8'));
+            if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA){missing.push(e);continue;}
+            summary.push(r);
+          }
+          writeFileSync('reports/kalos-batch-1-retest/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/kalos-batch-1-retest
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Kalos batch 1 matched retest reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi
