@@ -1,0 +1,27 @@
+{
+  "benchmarkCommit": "b2bb224d57915766182dd25c1b03052ad1490efa",
+  "approved": [
+    "gourgeistsmallmega",
+    "gourgeistmega",
+    "gourgeistlargemega",
+    "xerneasmega",
+    "yveltalmega",
+    "hoopamega",
+    "hoopaunboundmega",
+    "volcanionmega"
+  ],
+  "retainedAbilities": {
+    "gourgeistsmallmega": "Flash Fire",
+    "gourgeistmega": "Flash Fire",
+    "gourgeistlargemega": "Flash Fire",
+    "xerneasmega": "Fairy Aura",
+    "yveltalmega": "Dark Aura",
+    "hoopamega": "Infiltrator",
+    "hoopaunboundmega": "Mold Breaker",
+    "volcanionmega": "Water Absorb"
+  },
+  "pending": [
+    "gourgeistsupermega"
+  ],
+  "retestCommit": "c9a1f917df1aa48e6c1a2a41bf28ebb22bd859f5"
+}
