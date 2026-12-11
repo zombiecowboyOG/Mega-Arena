@@ -886,7 +886,7 @@ export function makeMod(Dex){
    if(!stoneUsesMap)throw Error('Wormadamite requires a multi-form Mega Stone map.');
    Items.wormadamite={...Items.wormadamite,megaStone:Object.fromEntries(customMegas.filter(x=>x.stone==='Wormadamite').map(x=>[x.base,x.name])),megaEvolves:'Wormadam',desc:'Allows all Wormadam cloaks to Mega Evolve without changing cloak.',onTakeItem(item,pokemon,source){if([pokemon,source].some(p=>p&&p.species?.num===413))return false;return true;}};
   }
-  if((m.base.endsWith('-Alola')&&m.base!=='Raichu-Alola')||['Dialgite','Palkite','Giratinite','Tornadusite','Thundurusite','Landorusite','Kyuremite','Gourgeistite','Hoopaite'].includes(m.stone)){
+  if(m.base.endsWith('-Alola')||['Dialgite','Palkite','Giratinite','Tornadusite','Thundurusite','Landorusite','Kyuremite','Gourgeistite','Hoopaite'].includes(m.stone)){
    Pokedex[key].gen=9;
    if(!stoneUsesMap)throw Error('Creation trio stones require a multi-form Mega Stone map.');
    const family=base.baseSpecies||m.base;
