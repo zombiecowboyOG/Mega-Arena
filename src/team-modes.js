@@ -128,7 +128,7 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
   }
  }
  // Approved support Megas: use the tested offensive partner in generated doubles teams only.
- if(format==='doubles'&&['pluslemega','minunmega','volbeatmega'].includes(megaId)&&size>=2){
+ if(format==='doubles'&&['pluslemega','minunmega','volbeatmega','ribombeemega'].includes(megaId)&&size>=2){
   const partner=pool.find(p=>p.id==='garchomp');
   if(partner){
    const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
@@ -143,6 +143,15 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
    const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
    team.splice(existing<0?1:existing,1);
    team.splice(1,0,{...partner,set:{species:'Whimsicott',item:'Focus Sash',ability:'Prankster',nature:'Timid',evs:{hp:252,spe:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Tailwind','Moonblast','Encore','Protect'],level:100}});
+  }
+ }
+ // Approved Oricorio dance partnerships, replacing a generated teammate.
+ if(format==='doubles'&&['oricoriopompommega','oricoriopaumega'].includes(megaId)&&size>=2){
+  const partner=pool.find(p=>p.id==='volcarona');
+  if(partner){
+   const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
+   team.splice(existing<0?1:existing,1);
+   team.splice(1,0,{...partner,set:{species:'Volcarona',ability:'Flame Body',item:'Heavy-Duty Boots',nature:'Timid',evs:{spa:252,spe:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Quiver Dance','Fiery Dance','Rage Powder','Protect'],level:100}});
   }
  }
  return team.map(p=>copy(p.set));

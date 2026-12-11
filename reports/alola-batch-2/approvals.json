@@ -3,121 +3,98 @@
   "approved": [
     "lycanrocmega",
     "lycanrocmidnightmega",
-    "lycanrocduskmega"
+    "lycanrocduskmega",
+    "oricoriopompommega",
+    "oricoriopaumega",
+    "ribombeemega"
   ],
   "approvedFormats": {
     "oricoriomega": [
       "singles"
     ],
     "oricoriopompommega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "oricoriopaumega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "oricoriosensumega": [
       "singles"
     ],
     "ribombeemega": [
-      "singles"
+      "singles",
+      "doubles"
     ]
   },
   "pending": [
     {
       "focus": "oricoriomega",
       "format": "doubles",
-      "variant": "dance"
+      "variant": "volcarona-offense"
     },
     {
       "focus": "oricoriomega",
       "format": "doubles",
-      "variant": "dance-lead"
+      "variant": "lilligant"
     },
     {
       "focus": "oricoriomega",
       "format": "doubles",
-      "variant": "dance-aware"
+      "variant": "lilligant-lead"
     },
     {
       "focus": "oricoriomega",
       "format": "doubles",
-      "variant": "dance-offense"
+      "variant": "lilligant-aware"
     },
     {
-      "focus": "oricoriopompommega",
+      "focus": "oricoriomega",
       "format": "doubles",
-      "variant": "dance"
+      "variant": "lilligant-offense"
     },
     {
-      "focus": "oricoriopompommega",
+      "focus": "oricoriomega",
       "format": "doubles",
-      "variant": "dance-lead"
-    },
-    {
-      "focus": "oricoriopompommega",
-      "format": "doubles",
-      "variant": "dance-aware"
-    },
-    {
-      "focus": "oricoriopompommega",
-      "format": "doubles",
-      "variant": "dance-offense"
-    },
-    {
-      "focus": "oricoriopaumega",
-      "format": "doubles",
-      "variant": "dance"
-    },
-    {
-      "focus": "oricoriopaumega",
-      "format": "doubles",
-      "variant": "dance-lead"
-    },
-    {
-      "focus": "oricoriopaumega",
-      "format": "doubles",
-      "variant": "dance-aware"
-    },
-    {
-      "focus": "oricoriopaumega",
-      "format": "doubles",
-      "variant": "dance-offense"
+      "variant": "bellossom-offense"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "dance"
+      "variant": "volcarona-offense"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "dance-lead"
+      "variant": "lilligant"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "dance-aware"
+      "variant": "lilligant-lead"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "dance-offense"
+      "variant": "lilligant-aware"
     },
     {
-      "focus": "ribombeemega",
+      "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "offense"
+      "variant": "lilligant-offense"
     },
     {
-      "focus": "ribombeemega",
+      "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "support"
-    },
-    {
-      "focus": "ribombeemega",
-      "format": "doubles",
-      "variant": "support-partner"
+      "variant": "bellossom-offense"
     }
   ],
-  "canonicalChanges": false
+  "canonicalChanges": false,
+  "retestRun": "48803930926",
+  "approvedRetests": {
+    "oricoriopompommega": "original moves, Volcarona partner",
+    "oricoriopaumega": "Icy Wind replacing Quiver Dance; Volcarona partner; 47% required experimental forced lead and dance AI, not guaranteed in ordinary play",
+    "ribombeemega": "Moonblast/Pollen Puff/Tailwind/Protect; Garchomp partner"
+  }
 }
