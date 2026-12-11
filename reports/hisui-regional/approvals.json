@@ -1,0 +1,93 @@
+{
+  "benchmarkRun": "48712232730",
+  "approved": [
+    "electrodehisuimega",
+    "samurotthisuimega",
+    "zoroarkhisuimega",
+    "braviaryhisuimega",
+    "goodrahisuimega",
+    "decidueyehisuimega"
+  ],
+  "approvedFormats": {
+    "typhlosionhisuimega": [
+      "singles"
+    ],
+    "arcaninehisuimega": [
+      "singles"
+    ]
+  },
+  "additionalRecorded": {
+    "decidueyehisuimega": {
+      "singles": 58,
+      "doubles": 50
+    }
+  },
+  "pending": [
+    {
+      "focus": "typhlosionhisuimega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "offense",
+        "tailwind"
+      ]
+    },
+    {
+      "focus": "lilliganthisuimega",
+      "format": "singles",
+      "variants": [
+        "control",
+        "balanced"
+      ]
+    },
+    {
+      "focus": "lilliganthisuimega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "offense",
+        "redirect",
+        "support"
+      ]
+    },
+    {
+      "focus": "arcaninehisuimega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "fast",
+        "fast-spread",
+        "tailwind"
+      ]
+    },
+    {
+      "focus": "avalugghisuimega",
+      "format": "singles",
+      "variants": [
+        "control",
+        "defensive"
+      ]
+    },
+    {
+      "focus": "avalugghisuimega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "room",
+        "room-defensive"
+      ]
+    }
+  ],
+  "experimental": {
+    "lilliganthisuimega": {
+      "stats": [
+        70,
+        135,
+        105,
+        50,
+        100,
+        120
+      ]
+    }
+  }
+}
