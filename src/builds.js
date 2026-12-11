@@ -317,6 +317,16 @@ rows.push(["Primarina-Mega","Torrent","","Modest","bulkySpecial","Boomburst|Moon
 rows.push(["Toucannon-Mega","Skill Link","","Adamant","bulkyPhysical","Rock Blast|Beak Blast|Bullet Seed|Roost"]);
 rows.push(["Gumshoos-Mega","Stakeout","","Adamant","bulkyPhysical","Double-Edge|Crunch|Earthquake|U-turn"]);
 rows.push(["Vikavolt-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Bug Buzz|Energy Ball|Volt Switch"]);
+rows.push(["Raticate-Alola-Mega","Hustle","","Jolly","physical","Crunch|Poison Jab|Sucker Punch|Swords Dance"]);
+rows.push(["Raichu-Alola-Mega","Surge Surfer","","Timid","special","Thunderbolt|Psychic|Focus Blast|Nasty Plot"]);
+rows.push(["Sandslash-Alola-Mega","Slush Rush","","Adamant","bulkyPhysical","Icicle Crash|Iron Head|Rapid Spin|Earthquake"]);
+rows.push(["Ninetales-Alola-Mega","Snow Warning","","Timid","special","Blizzard|Shadow Ball|Aurora Veil|Freeze-Dry"]);
+rows.push(["Dugtrio-Alola-Mega","Tangling Hair","","Jolly","physical","Earthquake|Iron Head|Sucker Punch|Stone Edge"]);
+rows.push(["Persian-Alola-Mega","Fur Coat","","Timid","fastSupport","Dark Pulse|Psychic|Parting Shot|Taunt"]);
+rows.push(["Golem-Alola-Mega","Galvanize","","Adamant","bulkyPhysical","Double-Edge|Heavy Slam|Earthquake|Stealth Rock"]);
+rows.push(["Muk-Alola-Mega","Poison Touch","","Adamant","bulkyPhysical","Poison Jab|Knock Off|Toxic Spikes|Drain Punch"]);
+rows.push(["Exeggutor-Alola-Mega","Frisk","","Modest","bulkySpecial","Solar Beam|Dragon Pulse|Flamethrower|Synthesis"]);
+rows.push(["Marowak-Alola-Mega","Lightning Rod","","Adamant","bulkyPhysical","Flare Blitz|Shadow Bone|Bonemerang|Swords Dance"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

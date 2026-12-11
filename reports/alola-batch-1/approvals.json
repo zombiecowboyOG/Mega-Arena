@@ -4,33 +4,32 @@
     "decidueyemega",
     "incineroarmega",
     "primarinamega",
-    "vikavoltmega"
+    "vikavoltmega",
+    "toucannonmega",
+    "gumshoosmega"
   ],
   "approvedFormats": {
     "gumshoosmega": [
-      "singles"
+      "singles",
+      "doubles"
     ]
   },
-  "pending": [
-    {
-      "focus": "toucannonmega",
-      "formats": [
-        "singles",
-        "doubles"
-      ]
-    },
-    {
-      "focus": "gumshoosmega",
-      "formats": [
-        "doubles"
-      ]
-    }
-  ],
+  "pending": [],
   "regionalTestingOrder": [
     "Alola",
     "Galar",
     "Hisui",
     "Paldea"
   ],
-  "resume": "Alola standard species"
+  "resume": "Alola standard species",
+  "retestRun": "48697009465",
+  "retestApproved": {
+    "toucannonmega": {
+      "singles": "fast-offense",
+      "doubles": "room"
+    },
+    "gumshoosmega": {
+      "doubles": "room"
+    }
+  }
 }
