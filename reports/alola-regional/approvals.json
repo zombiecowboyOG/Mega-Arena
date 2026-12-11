@@ -1,0 +1,106 @@
+{
+  "benchmarkRun": "48701770875",
+  "approved": [
+    "raticatealolamega",
+    "ninetalesalolamega",
+    "marowakalolamega"
+  ],
+  "approvedFormats": {
+    "raichualolamega": [
+      "singles"
+    ],
+    "sandslashalolamega": [
+      "singles"
+    ],
+    "golemalolamega": [
+      "doubles"
+    ],
+    "mukalolamega": [
+      "singles"
+    ],
+    "exeggutoralolamega": [
+      "singles"
+    ]
+  },
+  "pending": [
+    {
+      "focus": "raichualolamega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "terrain",
+        "terrain-offense"
+      ]
+    },
+    {
+      "focus": "sandslashalolamega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "room",
+        "room-offense"
+      ]
+    },
+    {
+      "focus": "dugtrioalolamega",
+      "format": "singles",
+      "variants": [
+        "control",
+        "offense"
+      ]
+    },
+    {
+      "focus": "dugtrioalolamega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "offense",
+        "tailwind"
+      ]
+    },
+    {
+      "focus": "persianalolamega",
+      "format": "singles",
+      "variants": [
+        "control",
+        "pivot"
+      ]
+    },
+    {
+      "focus": "persianalolamega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "pivot"
+      ]
+    },
+    {
+      "focus": "golemalolamega",
+      "format": "singles",
+      "variants": [
+        "control",
+        "offense",
+        "bulky"
+      ]
+    },
+    {
+      "focus": "mukalolamega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "room",
+        "room-offense"
+      ]
+    },
+    {
+      "focus": "exeggutoralolamega",
+      "format": "doubles",
+      "variants": [
+        "control",
+        "room",
+        "sun-offense"
+      ]
+    }
+  ],
+  "patronage": "mechanics verification and retest both formats"
+}
