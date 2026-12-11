@@ -8,7 +8,8 @@
     "yveltalmega",
     "hoopamega",
     "hoopaunboundmega",
-    "volcanionmega"
+    "volcanionmega",
+    "gourgeistsupermega"
   ],
   "retainedAbilities": {
     "gourgeistsmallmega": "Flash Fire",
@@ -18,10 +19,35 @@
     "yveltalmega": "Dark Aura",
     "hoopamega": "Infiltrator",
     "hoopaunboundmega": "Mold Breaker",
-    "volcanionmega": "Water Absorb"
+    "volcanionmega": "Water Absorb",
+    "gourgeistsupermega": "Flash Fire"
   },
-  "pending": [
-    "gourgeistsupermega"
-  ],
-  "retestCommit": "c9a1f917df1aa48e6c1a2a41bf28ebb22bd859f5"
+  "pending": [],
+  "retestCommit": "c9a1f917df1aa48e6c1a2a41bf28ebb22bd859f5",
+  "approvedDoubles": {
+    "gourgeistsupermega": {
+      "nature": "Brave",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "speedIV": 0,
+      "moves": [
+        "Power Whip",
+        "Poltergeist",
+        "Trick Room",
+        "Protect"
+      ],
+      "team": [
+        "Cresselia",
+        "Hariyama",
+        "Torkoal",
+        "Rhyperior",
+        "Amoonguss"
+      ],
+      "winRate": 58,
+      "workflowRun": "48694813056"
+    }
+  }
 }

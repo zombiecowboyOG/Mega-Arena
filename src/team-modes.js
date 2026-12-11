@@ -59,6 +59,15 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  const mega=catalog.find(p=>p.id===megaId&&p.mega);if(!mega)throw Error('Choose an available Mega.');
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
  const team=[mega],pool=regulars(dex,catalog);
+ // Approved Gourgeist Super offensive Trick Room retest: reproduce the tested six-member lineup.
+ if(format==='doubles'&&megaId==='gourgeistsupermega'){
+  const slow=(species,item,ability,nature,evs,moves,atk=31)=>({species,item,ability,nature,evs,moves,level:100,ivs:{hp:31,atk,def:31,spa:31,spd:31,spe:0}});
+  return [copy(mega.set),cresseliaSet(),
+   slow('Hariyama','Flame Orb','Guts','Brave',{hp:252,atk:252,spd:4},['Fake Out','Close Combat','Facade','Wide Guard']),
+   slow('Torkoal','Charcoal','Drought','Quiet',{hp:252,spa:252,spd:4},['Eruption','Heat Wave','Earth Power','Protect'],0),
+   slow('Rhyperior','Weakness Policy','Solid Rock','Brave',{hp:252,atk:252,spd:4},['Rock Slide','High Horsepower','Ice Punch','Protect']),
+   slow('Amoonguss','Rocky Helmet','Regenerator','Sassy',{hp:252,spd:252,def:4},['Rage Powder','Spore','Pollen Puff','Protect'],0)].slice(0,size);
+ }
  if(format==='doubles'&&megaId==='butterfreemega'&&size>=2){const p=pool.find(p=>p.id==='amoonguss');if(p)team.push({...p,set:{...p.set,ability:'Regenerator',item:'Rocky Helmet',nature:'Calm',evs:{hp:252,spd:252,def:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Rage Powder','Spore','Pollen Puff','Protect'],level:100}});}
  // Approved Bellossom Dancer partnership; keep other Volcarona presets unchanged.
  if(format==='doubles'&&megaId==='bellossommega'&&size>=2){

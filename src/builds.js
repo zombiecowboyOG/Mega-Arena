@@ -311,6 +311,12 @@ rows.push(["Yveltal-Mega","Dark Aura","","Timid","special","Dark Pulse|Oblivion 
 rows.push(["Hoopa-Mega","Magician","","Timid","special","Psychic|Shadow Ball|Focus Blast|Nasty Plot"]);
 rows.push(["Hoopa-Unbound-Mega","Magician","","Quiet","bulkySpecial","Hyperspace Fury|Psychic|Drain Punch|Dark Pulse"]);
 rows.push(["Volcanion-Mega","Water Absorb","","Modest","bulkySpecial","Steam Eruption|Flamethrower|Earth Power|Sludge Bomb"]);
+rows.push(["Decidueye-Mega","Overgrow","","Jolly","physical","Leaf Blade|Spirit Shackle|Shadow Sneak|Swords Dance"]);
+rows.push(["Incineroar-Mega","Intimidate","","Adamant","bulkyPhysical","Flare Blitz|Knock Off|Drain Punch|Parting Shot"]);
+rows.push(["Primarina-Mega","Torrent","","Modest","bulkySpecial","Boomburst|Moonblast|Ice Beam|Calm Mind"]);
+rows.push(["Toucannon-Mega","Skill Link","","Adamant","bulkyPhysical","Rock Blast|Beak Blast|Bullet Seed|Roost"]);
+rows.push(["Gumshoos-Mega","Stakeout","","Adamant","bulkyPhysical","Double-Edge|Crunch|Earthquake|U-turn"]);
+rows.push(["Vikavolt-Mega","Levitate","","Modest","bulkySpecial","Thunderbolt|Bug Buzz|Energy Ball|Volt Switch"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

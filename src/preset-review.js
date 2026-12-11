@@ -1799,12 +1799,18 @@ export const johtoBatchPresets={
  "gourgeistsmallmega": {"ability":"Frisk","nature":"Impish","role":"physicalwall","evs":{"hp":252,"def":252,"spd":4},"singles":[["Seed Bomb","Power Whip"],"Will-O-Wisp","Leech Seed","Synthesis"],"doubles":[["Seed Bomb","Power Whip"],"Will-O-Wisp",["Trick Room","Shadow Sneak"],"Protect"]},
  "gourgeistmega": {"ability":"Frisk","nature":"Impish","role":"physicalwall","evs":{"hp":252,"def":252,"spd":4},"singles":[["Seed Bomb","Power Whip"],"Will-O-Wisp","Leech Seed","Synthesis"],"doubles":[["Seed Bomb","Power Whip"],"Will-O-Wisp",["Trick Room","Shadow Sneak"],"Protect"]},
  "gourgeistlargemega": {"ability":"Frisk","nature":"Impish","role":"physicalwall","evs":{"hp":252,"def":252,"spd":4},"singles":[["Seed Bomb","Power Whip"],"Will-O-Wisp","Leech Seed","Synthesis"],"doubles":[["Seed Bomb","Power Whip"],"Will-O-Wisp",["Trick Room","Shadow Sneak"],"Protect"]},
- "gourgeistsupermega": {"ability":"Frisk","nature":"Impish","role":"physicalwall","evs":{"hp":252,"def":252,"spd":4},"singles":[["Seed Bomb","Power Whip"],"Will-O-Wisp","Leech Seed","Synthesis"],"doubles":[["Seed Bomb","Power Whip"],"Will-O-Wisp",["Trick Room","Shadow Sneak"],"Protect"]},
+ "gourgeistsupermega": {"ability":"Frisk","nature":"Impish","role":"physicalwall","evs":{"hp":252,"def":252,"spd":4},"singles":[["Seed Bomb","Power Whip"],"Will-O-Wisp","Leech Seed","Synthesis"],"doubles":["Power Whip","Poltergeist","Trick Room","Protect"],"doublesNature":"Brave","doublesEvs":{"hp":252,"atk":252,"spd":4},"doublesSpeedIV":0,"doublesRole":"bulkyPhysical"},
  "xerneasmega": {"ability":"Fairy Aura","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Moonblast","Thunderbolt","Focus Blast","Calm Mind"],"doubles":["Dazzling Gleam","Moonblast","Thunderbolt","Protect"]},
  "yveltalmega": {"ability":"Dark Aura","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Dark Pulse","Oblivion Wing","Heat Wave","Roost"],"doubles":["Dark Pulse","Oblivion Wing","Heat Wave","Protect"]},
  "hoopamega": {"ability":"Magician","nature":"Timid","role":"special","evs":{"spa":252,"spe":252,"hp":4},"singles":["Psychic","Shadow Ball","Focus Blast","Nasty Plot"],"doubles":["Psychic","Shadow Ball","Focus Blast","Protect"]},
  "hoopaunboundmega": {"ability":"Magician","nature":"Quiet","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Hyperspace Fury","Psychic","Drain Punch","Dark Pulse"],"doubles":["Hyperspace Fury","Psychic","Dark Pulse","Protect"]},
- "volcanionmega": {"ability":"Water Absorb","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Steam Eruption","Flamethrower","Earth Power","Sludge Bomb"],"doubles":["Steam Eruption","Heat Wave","Earth Power","Protect"]}
+ "volcanionmega": {"ability":"Water Absorb","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Steam Eruption","Flamethrower","Earth Power","Sludge Bomb"],"doubles":["Steam Eruption","Heat Wave","Earth Power","Protect"]},
+ "decidueyemega": {"ability":"Overgrow","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"hp":4},"singles":["Leaf Blade","Spirit Shackle","Shadow Sneak","Swords Dance"],"doubles":["Leaf Blade","Spirit Shackle",["Tailwind","Shadow Sneak"],"Protect"]},
+ "incineroarmega": {"ability":"Intimidate","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Flare Blitz","Knock Off",["Drain Punch","U-turn"],"Parting Shot"],"doubles":["Flare Blitz","Knock Off","Fake Out","Parting Shot"]},
+ "primarinamega": {"ability":"Torrent","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Boomburst","Moonblast","Ice Beam","Calm Mind"],"doubles":["Hyper Voice","Moonblast","Ice Beam","Protect"]},
+ "toucannonmega": {"ability":"Skill Link","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":["Rock Blast","Beak Blast","Bullet Seed","Roost"],"doubles":["Rock Blast","Brave Bird","Bullet Seed","Protect"]},
+ "gumshoosmega": {"ability":"Stakeout","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":[["Double-Edge","Body Slam","Return"],"Crunch","Earthquake","U-turn"],"doubles":[["Body Slam","Double-Edge","Return"],"Crunch",["Stomping Tantrum","High Horsepower","Rock Slide"],"Protect"]},
+ "vikavoltmega": {"ability":"Levitate","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Thunderbolt","Bug Buzz","Energy Ball","Volt Switch"],"doubles":["Thunderbolt","Bug Buzz",["Electroweb","Energy Ball"],"Protect"]}
 };
 export function refinePreset(dex,p,form,pool,format='singles'){
  const s={...p.set,moves:[...p.set.moves],evs:{...p.set.evs},...(p.set.ivs?{ivs:{...p.set.ivs}}:{})},bs=form.baseStats;
@@ -1854,7 +1860,7 @@ export function refinePreset(dex,p,form,pool,format='singles'){
   s.moves=[...moves];s.ability=b.ability;s.nature=b[format+'Nature']||b.nature;s.evs={...(b[format+'Evs']||b.evs)};
   if(p.id==='unownmega')delete s.ivs;
   else s.ivs={hp:31,atk:moves.some(n=>dex.moves.get(n).category==='Physical')?31:0,def:31,spa:31,spd:31,spe:b[format+'SpeedIV']??(['Relaxed','Quiet'].includes(s.nature)?0:31)};
-  return {...p,set:s,role:b.role,review:['Johto curated preset']};
+  return {...p,set:s,role:b[format+'Role']||b.role,review:['Johto curated preset']};
  }
  if(p.id==='jumpluffmega'){
   const doubles=format==='doubles';
