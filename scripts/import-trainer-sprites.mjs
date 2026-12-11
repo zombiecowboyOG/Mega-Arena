@@ -13,12 +13,14 @@ function asset(candidate,serial){
   const target=new URL(file,dir);
   const validate=b=>{const p=PNG.sync.read(b);if(!p.width||!p.height||p.width>512||p.height>512)throw Error('Invalid PNG');return b};
   try{return validate(await readFile(target));}catch{}
+  let failure='unknown';
   for(let attempt=0;attempt<4;attempt++)try{
    const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
-   if(response.status===404&&attempt===3)return null;
+   if(response.status===404&&attempt===3){failure='HTTP 404';break;}
    if(!response.ok)throw Error('HTTP '+response.status);
    const bytes=validate(Buffer.from(await response.arrayBuffer()));await writeFile(target,bytes);return bytes;
-  }catch{if(attempt<3)await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));}
+  }catch(e){failure=String(e?.cause?.code||e?.message||e);if(attempt<3)await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));}
+  console.warn('Trainer sprite download failed: '+file+' ('+failure+')');
   return null;
  })());
  return cache.get(url);

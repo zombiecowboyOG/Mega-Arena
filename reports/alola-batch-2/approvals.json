@@ -7,7 +7,8 @@
     "oricoriopompommega",
     "oricoriopaumega",
     "ribombeemega",
-    "oricoriomega"
+    "oricoriomega",
+    "oricoriosensumega"
   ],
   "approvedFormats": {
     "oricoriomega": [
@@ -23,76 +24,37 @@
       "doubles"
     ],
     "oricoriosensumega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "ribombeemega": [
       "singles",
       "doubles"
     ]
   },
-  "pending": [
-    {
-      "focus": "oricoriosensumega",
-      "format": "doubles",
-      "variant": "control-dance"
-    },
-    {
-      "focus": "oricoriosensumega",
-      "format": "singles",
-      "variant": "fast"
-    },
-    {
-      "focus": "oricoriosensumega",
-      "format": "doubles",
-      "variant": "fast"
-    },
-    {
-      "focus": "oricoriosensumega",
-      "format": "doubles",
-      "variant": "fast-dance"
-    },
-    {
-      "focus": "oricoriosensumega",
-      "format": "singles",
-      "variant": "power"
-    },
-    {
-      "focus": "oricoriosensumega",
-      "format": "doubles",
-      "variant": "power"
-    },
-    {
-      "focus": "oricoriosensumega",
-      "format": "doubles",
-      "variant": "power-dance"
-    },
-    {
-      "focus": "oricoriosensumega",
-      "format": "singles",
-      "variant": "balanced"
-    },
-    {
-      "focus": "oricoriosensumega",
-      "format": "doubles",
-      "variant": "balanced"
-    },
-    {
-      "focus": "oricoriosensumega",
-      "format": "doubles",
-      "variant": "balanced-dance"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": true,
   "retestRun": "48803930926",
   "approvedRetests": {
     "oricoriopompommega": "original moves, Volcarona partner",
     "oricoriopaumega": "Icy Wind replacing Quiver Dance; Volcarona partner; 47% required experimental forced lead and dance AI, not guaranteed in ordinary play",
     "ribombeemega": "Moonblast/Pollen Puff/Tailwind/Protect; Garchomp partner",
-    "oricoriomega": "Drought replaces Dancer; original singles and doubles presets retained"
+    "oricoriomega": "Drought replaces Dancer; original singles and doubles presets retained",
+    "oricoriosensumega": "Original stats and Dancer retained; Icy Wind doubles with Volcarona partner. Best 42% used forced lead and experimental dance-aware AI, not guaranteed in standard play."
   },
   "finalDanceRun": "48804705339",
   "abilityRetestRun": "48806505714",
-  "experimentalStats": {
+  "rejectedAbilities": {
+    "oricoriosensumega": [
+      "Cursed Body",
+      "Infiltrator"
+    ],
+    "oricoriomega": [
+      "Flame Body"
+    ]
+  },
+  "sensuRetestRun": "48807602503",
+  "rejectedExperimentalStats": {
     "oricoriosensumega": {
       "control": [
         75,
@@ -127,14 +89,5 @@
         118
       ]
     }
-  },
-  "rejectedAbilities": {
-    "oricoriosensumega": [
-      "Cursed Body",
-      "Infiltrator"
-    ],
-    "oricoriomega": [
-      "Flame Body"
-    ]
   }
 }

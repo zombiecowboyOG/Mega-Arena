@@ -146,7 +146,7 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
   }
  }
  // Approved Oricorio dance partnerships, replacing a generated teammate.
- if(format==='doubles'&&['oricoriopompommega','oricoriopaumega'].includes(megaId)&&size>=2){
+ if(format==='doubles'&&['oricoriopompommega','oricoriopaumega','oricoriosensumega'].includes(megaId)&&size>=2){
   const partner=pool.find(p=>p.id==='volcarona');
   if(partner){
    const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
