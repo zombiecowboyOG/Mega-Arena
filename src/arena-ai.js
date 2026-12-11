@@ -360,8 +360,8 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
 // Uses only the AI's own request and the publicly observable opposing active species,
 // HP percentage, status, typing, stat stages, and field conditions. No opponent movesets.
 export class ArenaAI extends RandomPlayerAI {
- constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true,supportAware=true,dnaTrial='active',poisonTrial=false}={}){
-  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.observedTypes=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;this.supportAware=supportAware;this.dnaTrial=dnaTrial;this.poisonTrial=poisonTrial;
+ constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true,supportAware=true,dnaTrial='active',poisonTrial=false,danceTrial=false}={}){
+  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.observedTypes=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;this.supportAware=supportAware;this.dnaTrial=dnaTrial;this.poisonTrial=poisonTrial;this.danceTrial=danceTrial;
  }
  observe(line){
   const [,kind,ident,value]=String(line).split('|');
@@ -489,7 +489,11 @@ export class ArenaAI extends RandomPlayerAI {
    for(const [j,slot] of (a.moves||[]).entries()){
     if(slot.disabled)continue;
     const m=dex.moves.get(slot.id||slot.move),targets=requestedTargets(slot,i,own,foes);
-    const score=v=>scoreAction(dex,m,form,v,{...ctx,danger:danger(dex,form,v)});
+    const score=v=>{const base=scoreAction(dex,m,form,v,{...ctx,danger:danger(dex,form,v)});
+     if(!this.danceTrial||id(allyCtx?.ability)!=='dancer'||!m.flags?.dance||ctx.hp<.25||base<0)return base;
+     if(m.id==='quiverdance'&&Math.max(ctx.boosts.spa||0,ctx.boosts.spe||0)<2&&ctx.incoming<ctx.hp*.85&&allyCtx.hp>.25)return base+75;
+     return damageCategory(m)?base+45:base;
+    };
     const add=(loc,value,damage=0,friendlyFire=0,damageByTarget=undefined)=>candidates.push({damageByTarget,choice:moveChoice(j+1,loc,suffix),score:value,mega:!!suffix,target:loc,damage,friendlyFire,protect:guardMove(m),threatTarget,helping:m.id==='helpinghand',flinch:m.id==='fakeout'&&loc>0&&value>0?{target:loc,threat:publicFoes[loc-1]?this.incoming(allyForm||form,allyP||p,publicFoes[loc-1],allyCtx||ctx)*.65:0}:null,setup:setupMove(m)?{move:m.id,hp:ctx.hp,incoming:ctx.incoming,boost:Math.max(0,ctx.boosts.atk||0,ctx.boosts.spa||0,ctx.boosts.def||0,ctx.boosts.spd||0),speedBoost:ctx.boosts.spe||0,bestDamage:ctx.bestDamage,immediateKO:visible.some(v=>v.hp<.35&&ctx.bestDamage>=v.hp),speedGain:ctx.speedDisadvantage&&['quiverdance','dragondance','agility','rockpolish','shellsmash'].includes(m.id)}:null,redirection:redirectMove(m)?redirection(m):null,status:m.category==='Status'&&loc>0,supportKey:['tailwind','trickroom','reflect','lightscreen','auroraveil','wideguard','quickguard'].includes(m.id)?m.id:''});
     if(targets!==null){
      for(const t of targets){

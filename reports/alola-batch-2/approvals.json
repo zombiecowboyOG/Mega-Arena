@@ -1,0 +1,123 @@
+{
+  "benchmarkRun": "48803156455",
+  "approved": [
+    "lycanrocmega",
+    "lycanrocmidnightmega",
+    "lycanrocduskmega"
+  ],
+  "approvedFormats": {
+    "oricoriomega": [
+      "singles"
+    ],
+    "oricoriopompommega": [
+      "singles"
+    ],
+    "oricoriopaumega": [
+      "singles"
+    ],
+    "oricoriosensumega": [
+      "singles"
+    ],
+    "ribombeemega": [
+      "singles"
+    ]
+  },
+  "pending": [
+    {
+      "focus": "oricoriomega",
+      "format": "doubles",
+      "variant": "dance"
+    },
+    {
+      "focus": "oricoriomega",
+      "format": "doubles",
+      "variant": "dance-lead"
+    },
+    {
+      "focus": "oricoriomega",
+      "format": "doubles",
+      "variant": "dance-aware"
+    },
+    {
+      "focus": "oricoriomega",
+      "format": "doubles",
+      "variant": "dance-offense"
+    },
+    {
+      "focus": "oricoriopompommega",
+      "format": "doubles",
+      "variant": "dance"
+    },
+    {
+      "focus": "oricoriopompommega",
+      "format": "doubles",
+      "variant": "dance-lead"
+    },
+    {
+      "focus": "oricoriopompommega",
+      "format": "doubles",
+      "variant": "dance-aware"
+    },
+    {
+      "focus": "oricoriopompommega",
+      "format": "doubles",
+      "variant": "dance-offense"
+    },
+    {
+      "focus": "oricoriopaumega",
+      "format": "doubles",
+      "variant": "dance"
+    },
+    {
+      "focus": "oricoriopaumega",
+      "format": "doubles",
+      "variant": "dance-lead"
+    },
+    {
+      "focus": "oricoriopaumega",
+      "format": "doubles",
+      "variant": "dance-aware"
+    },
+    {
+      "focus": "oricoriopaumega",
+      "format": "doubles",
+      "variant": "dance-offense"
+    },
+    {
+      "focus": "oricoriosensumega",
+      "format": "doubles",
+      "variant": "dance"
+    },
+    {
+      "focus": "oricoriosensumega",
+      "format": "doubles",
+      "variant": "dance-lead"
+    },
+    {
+      "focus": "oricoriosensumega",
+      "format": "doubles",
+      "variant": "dance-aware"
+    },
+    {
+      "focus": "oricoriosensumega",
+      "format": "doubles",
+      "variant": "dance-offense"
+    },
+    {
+      "focus": "ribombeemega",
+      "format": "doubles",
+      "variant": "offense"
+    },
+    {
+      "focus": "ribombeemega",
+      "format": "doubles",
+      "variant": "support"
+    },
+    {
+      "focus": "ribombeemega",
+      "format": "doubles",
+      "variant": "support-partner"
+    }
+  ],
+  "canonicalChanges": false
+}
