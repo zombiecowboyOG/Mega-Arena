@@ -1,12 +1,6 @@
 name: Kalos batch 3 - integration and matched playtests
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/kalos-batch-3.yml'
-      - 'src/kalos-batch-3-benchmark.test.js'
-      - 'src/kalos-batch-3-release.test.js'
 permissions:
   contents: read
 jobs:

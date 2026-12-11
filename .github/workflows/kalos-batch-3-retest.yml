@@ -1,0 +1,90 @@
+name: Mega Dedenne - targeted doubles retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kalos-batch-3-retest.yml'
+      - 'src/kalos-batch-3-retest.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - focus: dedennemega
+            format: doubles
+            variant: control
+          - focus: dedennemega
+            format: doubles
+            variant: dual-stab
+          - focus: dedennemega
+            format: doubles
+            variant: electric-support
+          - focus: dedennemega
+            format: doubles
+            variant: fairy-support
+          - focus: dedennemega
+            format: doubles
+            variant: offensive-pivot
+          - focus: dedennemega
+            format: doubles
+            variant: bulky-support
+    runs-on: ubuntu-latest
+    env:
+      KALOS_RETEST_FOCUS: ${{ matrix.focus }}
+      KALOS_RETEST_FORMAT: ${{ matrix.format }}
+      KALOS_RETEST_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/kalos-batch-3-release.test.js src/royale.test.js
+      - run: node --test src/kalos-batch-3-retest.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kalos-retest-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kalos-retest-*
+          merge-multiple: true
+          path: reports/kalos-batch-3-retest
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"dedennemega","format":"doubles","variant":"control"},{"focus":"dedennemega","format":"doubles","variant":"dual-stab"},{"focus":"dedennemega","format":"doubles","variant":"electric-support"},{"focus":"dedennemega","format":"doubles","variant":"fairy-support"},{"focus":"dedennemega","format":"doubles","variant":"offensive-pivot"},{"focus":"dedennemega","format":"doubles","variant":"bulky-support"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/kalos-batch-3-retest/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,...r}=JSON.parse(readFileSync(file,'utf8'));
+            if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA){missing.push(e);continue;}
+            summary.push(r);
+          }
+          writeFileSync('reports/kalos-batch-3-retest/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/kalos-batch-3-retest
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Dedenne matched doubles retest reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi
