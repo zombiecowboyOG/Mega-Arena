@@ -35,6 +35,29 @@ export function spriteURL(species,back=false,{fallback=false,shiny=false,dexSpec
  return 'https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+(shiny?'-shiny':'')+'/'+custom+'.png';
 }
 
+// Independent sprite mirror, restricted to known exact-form IDs. Never show a different regional form.
+export function mirrorSpriteURLs(species,back=false,{shiny=false}={}){
+ if(!species?.exists)return [];
+ const formKey=zaSpriteKeys.get(spriteId(species.name));
+ const explicit=zaByKey.get(formKey);
+ const num=explicit||(!species.forme&&Number.isInteger(species.num)&&species.num>0&&species.num<=1025?species.num:null);
+ if(!num)return [];
+ const root='https://raw.githubusercontent.com/PokeAPI/sprites/'+zaSpriteSource+'/sprites/pokemon/';
+ const dirs=back?['back/','']:[''];
+ const palettes=shiny?['shiny/','']:[''];
+ const urls=[];
+ for(const palette of palettes)for(const dir of dirs){
+  if(num<=649)urls.push(root+'versions/generation-v/black-white/'+dir+palette+num+'.png');
+  urls.push(root+dir+palette+num+'.png');
+ }
+ return [...new Set(urls)];
+}
+export function missingSpriteArtwork(species){
+ const label=displaySpecies(species).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><title>'+label+' — artwork unavailable</title><rect x="5" y="5" width="86" height="86" rx="10" fill="#26364b" stroke="#8093ab" stroke-width="2" stroke-dasharray="5 4"/><circle cx="48" cy="39" r="19" fill="#dbe4ef" stroke="#71829a" stroke-width="3"/><path d="M29 39h38" stroke="#71829a" stroke-width="3"/><circle cx="48" cy="39" r="6" fill="#26364b" stroke="#71829a" stroke-width="2"/><text x="48" y="70" fill="#dbe4ef" font-family="sans-serif" font-size="10" text-anchor="middle">Art unavailable</text></svg>';
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+
 // A mark is needed only when a custom Mega is displayed using its regular sprite.
 export function spriteNeedsMegaMark(species,back=false,{fallback=false,shiny=false}={}){
  const normalized=spriteId(species);

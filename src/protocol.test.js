@@ -1,7 +1,7 @@
 import {PNG} from 'pngjs';
 import {zaSprites} from './za-sprites.js';
 import {readFileSync} from 'node:fs';
-import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCondition,sideOf,speciesOf,spriteURL,spriteNeedsMegaMark,humanLine,createBattleLog,displaySpecies} from './protocol.js';import {customMegas,makeMod,officialMegas,checkReleaseSet} from './roster.js';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCondition,sideOf,speciesOf,spriteURL,spriteNeedsMegaMark,mirrorSpriteURLs,missingSpriteArtwork,humanLine,createBattleLog,displaySpecies} from './protocol.js';import {customMegas,makeMod,officialMegas,checkReleaseSet} from './roster.js';
 import {Dex} from '@pkmn/sim';
 test('HP and status parsing',()=>{assert.deepEqual(parseCondition('125/271 par'),{hp:125,max:271,status:'par'});assert.equal(parseCondition('0 fnt').hp,0)});
 test('Showdown protocol',()=>{assert.equal(sideOf('p1a: Jolteon'),'p1');assert.equal(speciesOf('Charizard-Mega-X, L100'),'Charizard-Mega-X');assert.equal(humanLine('|move|p1a: Jolteon|Thunderbolt|p2a: Charizard'),'Jolteon used Thunderbolt!')});
@@ -125,3 +125,17 @@ test('Dex species metadata normalizes multiword forme suffixes without removing 
 });
 
 test('All Therian Mega sprite paths use the correct hyphenated base form in both palettes and views',()=>{for(const family of ['Tornadus','Thundurus','Landorus'])for(const back of [false,true])for(const shiny of [false,true]){const base=family+'-Therian',expected='https://play.pokemonshowdown.com/sprites/gen5'+(back?'-back':'')+(shiny?'-shiny':'')+'/'+family.toLowerCase()+'-therian.png';for(const name of [base,base+'-Mega',(base+'-Mega').toLowerCase().replace(/[^a-z0-9]/g,''),base+'-Mega, L100'])assert.equal(spriteURL(name,back,{shiny}),expected,name);assert.ok(spriteNeedsMegaMark(base+'-Mega',back,{shiny}));}});
+
+test('independent sprite mirror preserves identity and provides alternate views',()=>{
+ const normal=mirrorSpriteURLs(Dex.species.get('Pikachu'),true,{shiny:true});
+ assert.ok(normal.some(u=>u.includes('/back/shiny/25.png')));
+ assert.ok(normal.some(u=>u.endsWith('/shiny/25.png')&&!u.includes('/back/')));
+ assert.ok(normal.some(u=>u.endsWith('/25.png')&&!u.includes('/shiny/')));
+ assert.ok(normal.every(u=>u.includes('raw.githubusercontent.com/PokeAPI/sprites/')));
+ assert.deepEqual(mirrorSpriteURLs(Dex.species.get('Raichu-Alola'),true),[]);
+ assert.deepEqual(mirrorSpriteURLs(Dex.species.get('No such pokemon')),[]);
+ const placeholder=missingSpriteArtwork('Pikachu');
+ assert.match(placeholder,/^data:image\/svg\+xml;charset=utf-8,/);
+ assert.match(decodeURIComponent(placeholder),/Pikachu — artwork unavailable/);
+ assert.match(decodeURIComponent(missingSpriteArtwork('A & B')),/A &amp; B/);
+});

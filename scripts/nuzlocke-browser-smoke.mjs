@@ -558,6 +558,10 @@ try{
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();
    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
    // Use the actual locked six-member draft; five slots are permanently fainted.
+   // Reproduce the upstream artwork outage without disabling active/fainted-state assertions.
+   const outage=/^https:\/\/(?:play\.pokemonshowdown\.com\/sprites\/gen5|raw\.githubusercontent\.com\/PokeAPI\/sprites\/)/i;
+   const abortArtwork=route=>route.abort();
+   await page.route(outage,abortArtwork);
    await page.evaluate(run=>{const p=JSON.parse(localStorage.getItem('mega.nuzlocke.v1'));p.run={...run,permanentFainting:true,faintedSlots:[1,2,3,4,5],conditions:[{id:'tox'},null,null,null,null,null],faints:5,status:'ready'};localStorage.setItem('mega.nuzlocke.v1',JSON.stringify(p));},locked);
    await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
    assert.match(await page.locator('#challenge-faint-status').textContent(),/1\/6 available/);assert.equal(await page.locator('#challenge-team .party-fainted').count(),5);assert.match(await page.locator('#challenge-team').textContent(),/Bad poison/);
@@ -566,8 +570,14 @@ try{
    assert.equal(await page.locator('#double-selection .double-options button').count(),1);
    await page.locator('#double-selection .double-options button').first().click();
    await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your move');
+   await page.waitForFunction(()=>['p1sprite','p2sprite','p2bsprite'].every(id=>{const img=document.getElementById(id);return !img.hidden&&img.complete&&img.naturalWidth>0;}));
    assert.ok(await page.locator('#p1sprite').isVisible());assert.ok(await page.locator('#p1bsprite').isHidden());
    assert.ok(await page.locator('#p2sprite').isVisible());assert.ok(await page.locator('#p2bsprite').isVisible());
+   const artwork=await page.evaluate(()=>['p1sprite','p2sprite','p2bsprite'].map(id=>{const img=document.getElementById(id);return {id,alt:img.alt,missing:img.dataset.spriteMissing,embedded:img.src.startsWith('data:')};}));
+   assert.ok(artwork.every(x=>x.embedded),'All active sprites must render from local art or explicit placeholders when both external sources fail');
+   assert.ok(artwork.some(x=>x.missing==='1'),'The outage fixture must exercise the unavailable-art fallback');
+   console.log('Lone-survivor artwork outage verified: '+JSON.stringify(artwork));
+   await page.unroute(outage,abortArtwork);
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   }
   // Separate Royale ladder, actual battle preview, forfeit, collection and reload.

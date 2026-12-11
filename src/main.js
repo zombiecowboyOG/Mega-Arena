@@ -43,7 +43,7 @@ import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeRep
 import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
 import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,personalPresetForSet,playerPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
 import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
-import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,createBattleLog,displaySpecies} from './protocol.js';
+import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,mirrorSpriteURLs,missingSpriteArtwork,createBattleLog,displaySpecies} from './protocol.js';
 import {bundledSpriteData} from './bundled-sprite-data.generated.js';
 import {trainerSpriteData} from './trainer-sprite-data.generated.js';
 import {createDailyBattle} from './daily-battle.js';
@@ -197,11 +197,20 @@ function applySprite(img,species,back=false,shiny=false){
  if(shiny)add(spriteURL(species,back),spriteNeedsMegaMark(species,back));
  if(!shiny&&base&&base!==species)add(spriteURL(base,back),isMega);
  if(shiny&&base&&base!==species)add(spriteURL(base,back),isMega);
+ // Alternate views remain the same form; an independent mirror avoids a Showdown outage.
+ if(back){
+  add(spriteURL(species,false,{shiny}),spriteNeedsMegaMark(species,false,{shiny}));
+  add(spriteURL(species,false,{shiny,fallback:true}),spriteNeedsMegaMark(species,false,{shiny,fallback:true}));
+  if(shiny)add(spriteURL(species,false),spriteNeedsMegaMark(species,false));
+  if(isMega&&base&&base!==species){add(spriteURL(base,false,{shiny}),true);if(shiny)add(spriteURL(base,false),true);}
+ }
+ for(const url of mirrorSpriteURLs(s,back,{shiny}))add(url,false);
+ if(isMega&&base&&base!==species)for(const url of mirrorSpriteURLs(dex.species.get(base),back,{shiny}))add(url,true);
  let next=0;
  img.dataset.spriteMissing='0';img.dataset.shiny=shiny?'true':'false';
  const advance=()=>{
   const candidate=candidates[next++];
-  if(!candidate){img.dataset.spriteMissing='1';img.hidden=true;return;}
+  if(!candidate){img.onerror=null;img.dataset.spriteMissing='1';img.dataset.megaFallback='false';img.parentElement.title='Artwork unavailable: '+displaySpecies(species);img.src=missingSpriteArtwork(species);return;}
   img.dataset.megaFallback=candidate.marked?'true':'false';
   if(candidate.marked)img.parentElement.title='Mega Evolution (base sprite)';
   else img.parentElement.removeAttribute('title');
@@ -565,7 +574,8 @@ function paint(side){const a=active[side],box=$(side+'health'),img=$(side+'sprit
   img.dataset.spriteIdentity=identity;applySprite(img,a.species,back,shiny);
   img.alt=(shiny?'Shiny ':'')+displaySpecies(a.species)+' (static sprite)';
  }
- img.hidden=a.hp===0||img.dataset.spriteMissing==='1';
+ // Active/fainted state is independent of artwork availability.
+ img.hidden=a.hp===0;
 }
 function announceShinies(key,side){
  const found=session?.shinies?.takeDiscoveries(key)||[];
