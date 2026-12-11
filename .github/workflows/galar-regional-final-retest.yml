@@ -1,0 +1,109 @@
+name: Galarian Slowbro - ability retests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/galar-regional-final-retest.yml'
+      - 'src/galar-regional-final-retest.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - focus: slowbrogalarmega
+            format: singles
+            variant: control
+          - focus: slowbrogalarmega
+            format: singles
+            variant: control-optimized
+          - focus: slowbrogalarmega
+            format: singles
+            variant: poison-touch
+          - focus: slowbrogalarmega
+            format: singles
+            variant: poison-touch-optimized
+          - focus: slowbrogalarmega
+            format: singles
+            variant: regenerator
+          - focus: slowbrogalarmega
+            format: singles
+            variant: regenerator-optimized
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: control
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: control-optimized
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: poison-touch
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: poison-touch-optimized
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: regenerator
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: regenerator-optimized
+    runs-on: ubuntu-latest
+    env:
+      GALAR_FINAL_RETEST_FOCUS: ${{ matrix.focus }}
+      GALAR_FINAL_RETEST_FORMAT: ${{ matrix.format }}
+      GALAR_FINAL_RETEST_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/galar-regional-release.test.js
+      - run: node --test src/galar-regional-final-retest.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: galar-regional-final-retest-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: galar-regional-final-retest-*
+          merge-multiple: true
+          path: reports/galar-regional-final-retest
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"slowbrogalarmega","format":"singles","variant":"control"},{"focus":"slowbrogalarmega","format":"singles","variant":"control-optimized"},{"focus":"slowbrogalarmega","format":"singles","variant":"poison-touch"},{"focus":"slowbrogalarmega","format":"singles","variant":"poison-touch-optimized"},{"focus":"slowbrogalarmega","format":"singles","variant":"regenerator"},{"focus":"slowbrogalarmega","format":"singles","variant":"regenerator-optimized"},{"focus":"slowbrogalarmega","format":"doubles","variant":"control"},{"focus":"slowbrogalarmega","format":"doubles","variant":"control-optimized"},{"focus":"slowbrogalarmega","format":"doubles","variant":"poison-touch"},{"focus":"slowbrogalarmega","format":"doubles","variant":"poison-touch-optimized"},{"focus":"slowbrogalarmega","format":"doubles","variant":"regenerator"},{"focus":"slowbrogalarmega","format":"doubles","variant":"regenerator-optimized"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/galar-regional-final-retest/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...r}=JSON.parse(readFileSync(file,'utf8'));
+            if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA){missing.push(e);continue;}
+            summary.push(r);
+          }
+          import {mkdirSync} from 'node:fs';mkdirSync('reports/galar-regional-final-retest',{recursive:true});
+          writeFileSync('reports/galar-regional-final-retest/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/galar-regional-final-retest
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Galarian Slowbro ability retest reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi

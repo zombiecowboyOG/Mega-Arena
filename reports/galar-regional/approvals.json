@@ -6,64 +6,93 @@
     "articunogalarmega",
     "zapdosgalarmega",
     "slowkinggalarmega",
-    "darmanitangalarmega"
+    "darmanitangalarmega",
+    "moltresgalarmega",
+    "stunfiskgalarmega"
   ],
   "approvedFormats": {
     "stunfiskgalarmega": [
-      "singles"
+      "singles",
+      "doubles"
     ]
   },
   "pending": [
     {
       "focus": "slowbrogalarmega",
       "format": "singles",
-      "variants": [
-        "control",
-        "mixed",
-        "poison",
-        "poison-mixed"
-      ]
+      "variant": "control"
+    },
+    {
+      "focus": "slowbrogalarmega",
+      "format": "singles",
+      "variant": "control-optimized"
+    },
+    {
+      "focus": "slowbrogalarmega",
+      "format": "singles",
+      "variant": "poison-touch"
+    },
+    {
+      "focus": "slowbrogalarmega",
+      "format": "singles",
+      "variant": "poison-touch-optimized"
+    },
+    {
+      "focus": "slowbrogalarmega",
+      "format": "singles",
+      "variant": "regenerator"
+    },
+    {
+      "focus": "slowbrogalarmega",
+      "format": "singles",
+      "variant": "regenerator-optimized"
     },
     {
       "focus": "slowbrogalarmega",
       "format": "doubles",
-      "variants": [
-        "control",
-        "room",
-        "room-poison",
-        "room-poison-mixed"
-      ]
+      "variant": "control"
     },
     {
-      "focus": "moltresgalarmega",
-      "format": "singles",
-      "variants": [
-        "control",
-        "berserk"
-      ]
-    },
-    {
-      "focus": "moltresgalarmega",
+      "focus": "slowbrogalarmega",
       "format": "doubles",
-      "variants": [
-        "control",
-        "berserk"
-      ]
+      "variant": "control-optimized"
     },
     {
-      "focus": "stunfiskgalarmega",
+      "focus": "slowbrogalarmega",
       "format": "doubles",
-      "variants": [
-        "control",
-        "room",
-        "room-steel"
-      ]
+      "variant": "poison-touch"
+    },
+    {
+      "focus": "slowbrogalarmega",
+      "format": "doubles",
+      "variant": "poison-touch-optimized"
+    },
+    {
+      "focus": "slowbrogalarmega",
+      "format": "doubles",
+      "variant": "regenerator"
+    },
+    {
+      "focus": "slowbrogalarmega",
+      "format": "doubles",
+      "variant": "regenerator-optimized"
     }
   ],
   "experimental": {
-    "moltresgalarmega": {
-      "ability": "Berserk"
+    "slowbrogalarmega": {
+      "abilities": [
+        "Poison Touch",
+        "Regenerator"
+      ]
     }
   },
-  "zenMode": "passed battle-only transformation checks"
+  "zenMode": "passed battle-only transformation checks",
+  "retestRun": "48710165187",
+  "approvedRetests": {
+    "moltresgalarmega": "Soul-Heart retained",
+    "stunfiskgalarmega": "dedicated Trick Room doubles, original moveset"
+  },
+  "rejectedExperimental": {
+    "moltresgalarmega": "Berserk"
+  }
 }
