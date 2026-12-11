@@ -684,7 +684,7 @@ const entries=[
  ["Aromatisse","Aromatisseite","Fairy/Poison","Aroma Veil",[101,72,112,124,124,29],382,["Sludge Bomb"]],
  ["Slurpuff","Slurpuffite","Fairy","Well-Baked Body",[82,110,116,105,95,72],383,[]],
  ["Clawitzer","Clawitzerite","Water","Mega Launcher",[71,83,118,160,113,55],387,[]],
- ["Heliolisk","Helioliskite","Electric/Normal","Solar Power",[62,65,82,139,104,129],388,[]],
+ ["Heliolisk","Helioliskite","Electric/Dragon","Solar Power",[62,65,82,139,104,129],388,[]],
  ["Tyrantrum","Tyrantrumite","Rock/Dragon","Strong Jaw",[82,151,139,69,89,91],389,[]],
  ["Aurorus","Aurorusite","Rock/Ice","Snow Warning",[123,77,112,129,122,58],390,[]]
 ];
