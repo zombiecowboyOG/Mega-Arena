@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/alola-regional-retest.yml'
       - 'src/alola-regional-retest.test.js'
+      - 'src/alola-regional-release.test.js'
+      - 'src/abilities.js'
+      - 'src/roster.js'
 permissions:
   contents: read
 jobs:
