@@ -292,8 +292,16 @@ rows.push(["Aromatisse-Mega","Aroma Veil","","Quiet","bulkySpecial","Moonblast|S
 rows.push(["Slurpuff-Mega","Unburden","","Adamant","bulkyPhysical","Play Rough|Drain Punch|Belly Drum|Return"]);
 rows.push(["Clawitzer-Mega","Mega Launcher","","Quiet","bulkySpecial","Water Pulse|Aura Sphere|Dark Pulse|Dragon Pulse"]);
 rows.push(["Heliolisk-Mega","Dry Skin","","Timid","special","Thunderbolt|Hyper Voice|Dragon Pulse|Volt Switch"]);
-rows.push(["Tyrantrum-Mega","Rock Head","","Jolly","physical","Stone Edge|Dragon Claw|Crunch|Dragon Dance"]);
+rows.push(["Tyrantrum-Mega","Rock Head","","Jolly","physical","Head Smash|Dragon Claw|Crunch|Dragon Dance"]);
 rows.push(["Aurorus-Mega","Snow Warning","","Modest","bulkySpecial","Blizzard|Freeze-Dry|Dazzling Gleam|Aurora Veil"]);
+rows.push(["Sylveon-Mega","Pixilate","","Modest","bulkySpecial","Hyper Voice|Draining Kiss|Wish|Protect"]);
+rows.push(["Dedenne-Mega","Cheek Pouch","","Timid","special","Thunderbolt|Dazzling Gleam|Nuzzle|Volt Switch"]);
+rows.push(["Carbink-Mega","Clear Body","","Bold","physicalwall","Body Press|Moonblast|Stealth Rock|Iron Defense"]);
+rows.push(["Goodra-Mega","Gooey","","Modest","bulkySpecial","Dragon Pulse|Sludge Bomb|Flamethrower|Thunderbolt"]);
+rows.push(["Klefki-Mega","Prankster","","Bold","physicalwall","Foul Play|Spikes|Thunder Wave|Dazzling Gleam"]);
+rows.push(["Trevenant-Mega","Harvest","","Brave","bulkyPhysical","Horn Leech|Shadow Claw|Will-O-Wisp|Leech Seed"]);
+rows.push(["Avalugg-Mega","Sturdy","","Impish","physicalwall","Body Press|Avalanche|Recover|Rapid Spin"]);
+rows.push(["Noivern-Mega","Infiltrator","","Timid","special","Boomburst|Dragon Pulse|Hurricane|Roost"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},

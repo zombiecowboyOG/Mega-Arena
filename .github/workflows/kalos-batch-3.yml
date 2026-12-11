@@ -1,0 +1,81 @@
+name: Kalos batch 3 - integration and matched playtests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kalos-batch-3.yml'
+      - 'src/kalos-batch-3-benchmark.test.js'
+      - 'src/kalos-batch-3-release.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        focus: [sylveonmega, dedennemega, carbinkmega, goodramega, klefkimega, trevenantmega, avaluggmega, noivernmega]
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/kalos-batch-3-release.test.js
+      - name: Run matched configurations
+        run: |
+          EXPERIMENT_VARIANT=control node --test src/kalos-batch-3-benchmark.test.js
+          case "$EXPERIMENT_FOCUS" in
+            sylveonmega|goodramega|trevenantmega|noivernmega)
+              EXPERIMENT_VARIANT=experimental node --test src/kalos-batch-3-benchmark.test.js ;;
+          esac
+          if [ "$EXPERIMENT_FOCUS" = sylveonmega ]; then EXPERIMENT_VARIANT=coverage-experimental node --test src/kalos-batch-3-benchmark.test.js; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kalos-batch-3-${{ matrix.focus }}-${{ matrix.format }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kalos-batch-3-*
+          merge-multiple: true
+          path: reports/kalos-batch-3
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"sylveonmega","format":"singles","variant":"control"},{"focus":"sylveonmega","format":"singles","variant":"experimental"},{"focus":"sylveonmega","format":"singles","variant":"coverage-experimental"},{"focus":"sylveonmega","format":"doubles","variant":"control"},{"focus":"sylveonmega","format":"doubles","variant":"experimental"},{"focus":"sylveonmega","format":"doubles","variant":"coverage-experimental"},{"focus":"dedennemega","format":"singles","variant":"control"},{"focus":"dedennemega","format":"doubles","variant":"control"},{"focus":"carbinkmega","format":"singles","variant":"control"},{"focus":"carbinkmega","format":"doubles","variant":"control"},{"focus":"goodramega","format":"singles","variant":"control"},{"focus":"goodramega","format":"singles","variant":"experimental"},{"focus":"goodramega","format":"doubles","variant":"control"},{"focus":"goodramega","format":"doubles","variant":"experimental"},{"focus":"klefkimega","format":"singles","variant":"control"},{"focus":"klefkimega","format":"doubles","variant":"control"},{"focus":"trevenantmega","format":"singles","variant":"control"},{"focus":"trevenantmega","format":"singles","variant":"experimental"},{"focus":"trevenantmega","format":"doubles","variant":"control"},{"focus":"trevenantmega","format":"doubles","variant":"experimental"},{"focus":"avaluggmega","format":"singles","variant":"control"},{"focus":"avaluggmega","format":"doubles","variant":"control"},{"focus":"noivernmega","format":"singles","variant":"control"},{"focus":"noivernmega","format":"singles","variant":"experimental"},{"focus":"noivernmega","format":"doubles","variant":"control"},{"focus":"noivernmega","format":"doubles","variant":"experimental"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/kalos-batch-3/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...r}=JSON.parse(readFileSync(file,'utf8'));
+            if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA){missing.push(e);continue;}
+            summary.push(r);
+          }
+          writeFileSync('reports/kalos-batch-3/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/kalos-batch-3
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Kalos batch 3 benchmark reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi

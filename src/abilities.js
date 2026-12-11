@@ -42,12 +42,20 @@ export function collectiveMindType(dex,target){
  return best;
 }
 export const rollingForceMoves=new Set(['rollout','iceball','rapidspin','icespinner','gyroball','steelroller','steamroller','flamewheel','spinout','mortalspin']);
+function shareHealersBond(battle,holder,amount){
+ if(!holder?.hp||!holder.isActive||!holder.hasAbility('healersbond'))return;
+ const heal=Math.floor(amount/2);if(heal<=0)return;
+ for(const ally of holder.adjacentAllies())if(ally.hp&&ally.hp<ally.maxhp)battle.heal(heal,ally,holder,battle.dex.abilities.get('healersbond'));
+}
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  const ordinaryZen=Dex.data.Abilities.zenmode;
  const ordinaryStance=Dex.data.Abilities.stancechange;
  const megaZen=p=>['darmanitanmega','darmanitanzenmega'].includes(p.species.id);
  return {
+ healersbond:{name:"Healer's Bond",num:-1026,gen:9,desc:'When this Pokemon restores its own HP through a move it used, its active ally heals for half the actual HP restored. Includes its own Wish and draining attacks; excludes passive, item and other-Pokemon healing.',shortDesc:'Self-healing moves heal the active ally for half the HP restored.',flags:{},onHeal(amount,target,source,effect){
+  if(effect?.id==='drain'||(effect?.effectType==='Move'&&source===target&&effect.id!=='wish'&&effect.id!=='leechseed'))shareHealersBond(this,target,amount);
+ }},
  whiplash:{name:'Whiplash',num:-1025,gen:9,desc:'Boosts damaging moves originally flagged as contact by 20% and removes their contact flag.',shortDesc:'Contact attacks gain 20% power and do not make contact.',flags:{},onModifyMovePriority:1,onModifyMove(move){if(move.category!=='Status'&&move.flags?.contact){move.whiplashContact=true;move.flags={...move.flags};delete move.flags.contact;}},onBasePowerPriority:23,onBasePower(bp,pokemon,target,move){if(move.whiplashContact)return this.chainModify([4915,4096]);}},
  stancechange:{inherit:true,onModifyMovePriority:1,onModifyMove(move,attacker,defender){
   if(!attacker.transformed&&['aegislashmega','aegislashblademega'].includes(attacker.species.id)){
@@ -353,11 +361,17 @@ export function makeCustomMoves(Dex){
  const delayedDamageMoves=Object.entries(Dex.data.Moves).filter(([key,move])=>move.category!=='Status'&&typeof move.onTry==='function'&&(move.flags?.futuremove||['futuresight','doomdesire'].includes(key)));
  const present=Dex.data.Moves.present;
  const relicSong=Dex.data.Moves.relicsong;
+ const wish=Dex.data.Moves.wish;
  const rage=Dex.data.Moves.ragepowder.condition;
  const raw=Dex.data.Moves.imprison;
  const original=raw.condition;
  return {
  ...Object.fromEntries(Object.entries(dnaForms).map(([key,target],i)=>[key,{name:'DNA Shift: '+['Normal','Attack','Defense','Speed'][i],num:-210-i,gen:9,type:'Psychic',category:'Status',basePower:0,accuracy:true,pp:1,noPPBoosts:true,priority:0,flags:{nosketch:1,failcopycat:1,failmimic:1,failinstruct:1,failencore:1},target:'self',desc:'Change to '+target+' instead of attacking. Does not consume a learned move slot.',shortDesc:'Change Mega Deoxys Forme.',onTry(source){if(!source.hasAbility('dnashift')||source.transformed||!Object.values(dnaForms).includes(source.species.name)||source.species.name===target)return false;},onHit(pokemon){if(pokemon.formeChange(target,this.dex.abilities.get('dnashift'),true)){this.add('-activate',pokemon,'ability: DNA Shift',target);return true;}return false;}}])),
+ wish:{inherit:true,condition:{...wish.condition,onEnd(target){
+  const own=target&&this.effectState.source===target,previous=target?.hp||0;
+  wish.condition.onEnd.call(this,target);
+  if(own&&target.hp>previous)shareHealersBond(this,target,target.hp-previous);
+ }}},
  relicsong:{inherit:true,onAfterMoveSecondarySelf(pokemon,target,move){
   if(!pokemon.transformed&&['meloettamega','meloettapirouettemega'].includes(pokemon.species.id)){
    const next=pokemon.species.id==='meloettamega'?'Meloetta-Pirouette-Mega':'Meloetta-Mega';
