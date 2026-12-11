@@ -6,14 +6,28 @@
     "zoroarkhisuimega",
     "braviaryhisuimega",
     "goodrahisuimega",
-    "decidueyehisuimega"
+    "decidueyehisuimega",
+    "typhlosionhisuimega",
+    "lilliganthisuimega",
+    "arcaninehisuimega",
+    "avalugghisuimega"
   ],
   "approvedFormats": {
     "typhlosionhisuimega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "arcaninehisuimega": [
-      "singles"
+      "singles",
+      "doubles"
+    ],
+    "lilliganthisuimega": [
+      "singles",
+      "doubles"
+    ],
+    "avalugghisuimega": [
+      "singles",
+      "doubles"
     ]
   },
   "additionalRecorded": {
@@ -22,63 +36,16 @@
       "doubles": 50
     }
   },
-  "pending": [
-    {
-      "focus": "typhlosionhisuimega",
-      "format": "doubles",
-      "variants": [
-        "control",
-        "offense",
-        "tailwind"
-      ]
-    },
-    {
-      "focus": "lilliganthisuimega",
-      "format": "singles",
-      "variants": [
-        "control",
-        "balanced"
-      ]
-    },
-    {
-      "focus": "lilliganthisuimega",
-      "format": "doubles",
-      "variants": [
-        "control",
-        "offense",
-        "redirect",
-        "support"
-      ]
-    },
-    {
-      "focus": "arcaninehisuimega",
-      "format": "doubles",
-      "variants": [
-        "control",
-        "fast",
-        "fast-spread",
-        "tailwind"
-      ]
-    },
-    {
-      "focus": "avalugghisuimega",
-      "format": "singles",
-      "variants": [
-        "control",
-        "defensive"
-      ]
-    },
-    {
-      "focus": "avalugghisuimega",
-      "format": "doubles",
-      "variants": [
-        "control",
-        "room",
-        "room-defensive"
-      ]
-    }
-  ],
-  "experimental": {
+  "pending": [],
+  "experimental": {},
+  "retestRun": "48712671500",
+  "approvedRetests": {
+    "typhlosionhisuimega": "Focus Blast doubles, Whimsicott Tailwind",
+    "lilliganthisuimega": "original stats, Sleep Powder doubles, Amoonguss support",
+    "arcaninehisuimega": "Jolly max Attack/Speed doubles, Head Smash retained",
+    "avalugghisuimega": "original moves/EVs, dedicated Trick Room doubles"
+  },
+  "rejectedExperimental": {
     "lilliganthisuimega": {
       "stats": [
         70,

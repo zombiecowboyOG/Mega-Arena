@@ -60,7 +60,7 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
  const team=[mega],pool=regulars(dex,catalog);
  // Approved Gourgeist Super, Toucannon and Gumshoos Trick Room retests: reproduce the tested six-member lineup.
- if(format==='doubles'&&['gourgeistsupermega','toucannonmega','gumshoosmega','sandslashalolamega','mukalolamega','exeggutoralolamega','stunfiskgalarmega','slowbrogalarmega'].includes(megaId)){
+ if(format==='doubles'&&['gourgeistsupermega','toucannonmega','gumshoosmega','sandslashalolamega','mukalolamega','exeggutoralolamega','stunfiskgalarmega','slowbrogalarmega','avalugghisuimega'].includes(megaId)){
   const slow=(species,item,ability,nature,evs,moves,atk=31)=>({species,item,ability,nature,evs,moves,level:100,ivs:{hp:31,atk,def:31,spa:31,spd:31,spe:0}});
   return [copy(mega.set),cresseliaSet(),
    slow('Hariyama','Flame Orb','Guts','Brave',{hp:252,atk:252,spd:4},['Fake Out','Close Combat','Facade','Wide Guard']),
@@ -119,7 +119,7 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  }
  // Approved Masquerain setup partnership: replicate the tested replacement
  // of one existing teammate, preserving the rest of the generated lineup.
- if(format==='doubles'&&['masquerainmega','swoobatmega'].includes(megaId)&&size>=2){
+ if(format==='doubles'&&['masquerainmega','swoobatmega','lilliganthisuimega'].includes(megaId)&&size>=2){
   const partner=pool.find(p=>p.id==='amoonguss');
   if(partner){
    const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
@@ -134,6 +134,15 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
    const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
    team.splice(existing<0?1:existing,1);
    team.splice(1,0,{...partner,set:{species:'Garchomp',ability:'Rough Skin',item:'Life Orb',nature:'Jolly',evs:{atk:252,spe:252,hp:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},moves:['Dragon Claw','Stomping Tantrum','Rock Slide','Protect'],level:100}});
+  }
+ }
+ // Approved Hisuian Typhlosion Tailwind partnership.
+ if(format==='doubles'&&megaId==='typhlosionhisuimega'&&size>=2){
+  const partner=pool.find(p=>p.id==='whimsicott');
+  if(partner){
+   const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
+   team.splice(existing<0?1:existing,1);
+   team.splice(1,0,{...partner,set:{species:'Whimsicott',item:'Focus Sash',ability:'Prankster',nature:'Timid',evs:{hp:252,spe:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Tailwind','Moonblast','Encore','Protect'],level:100}});
   }
  }
  return team.map(p=>copy(p.set));
