@@ -3573,3 +3573,8 @@ for(const [mega,rows] of Object.entries(infinitePortraitFallbacks)){
  if(!candidates)throw Error('Missing Infinite portrait key: '+mega);
  candidates.push(...rows.map(([file,artist])=>({file,artist})));
 }
+
+// Offline, project-generated placeholders are used only when all attributed source art is unavailable.
+for(const [mega] of namedInfiniteRows){
+ trainerSpriteCandidates['infinite-'+mega].push({file:'arena-placeholder-'+mega+'.png',artist:'Mega Arena (generated placeholder)',generated:true,sourceLabel:'Mega Arena procedural placeholder — source portrait unavailable'});
+}
