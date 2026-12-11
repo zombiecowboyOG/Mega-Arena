@@ -31,63 +31,73 @@
   "pending": [
     {
       "focus": "oricoriomega",
-      "format": "doubles",
-      "variant": "volcarona-offense"
+      "format": "singles",
+      "variant": "flamebody"
+    },
+    {
+      "focus": "oricoriomega",
+      "format": "singles",
+      "variant": "drought"
     },
     {
       "focus": "oricoriomega",
       "format": "doubles",
-      "variant": "lilligant"
+      "variant": "flamebody"
     },
     {
       "focus": "oricoriomega",
       "format": "doubles",
-      "variant": "lilligant-lead"
+      "variant": "drought"
     },
     {
       "focus": "oricoriomega",
       "format": "doubles",
-      "variant": "lilligant-aware"
+      "variant": "dancer-offense"
     },
     {
       "focus": "oricoriomega",
       "format": "doubles",
-      "variant": "lilligant-offense"
+      "variant": "flamebody-offense"
     },
     {
       "focus": "oricoriomega",
       "format": "doubles",
-      "variant": "bellossom-offense"
+      "variant": "drought-offense"
+    },
+    {
+      "focus": "oricoriosensumega",
+      "format": "singles",
+      "variant": "cursedbody"
+    },
+    {
+      "focus": "oricoriosensumega",
+      "format": "singles",
+      "variant": "infiltrator"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "volcarona-offense"
+      "variant": "cursedbody"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "lilligant"
+      "variant": "infiltrator"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "lilligant-lead"
+      "variant": "dancer-offense"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "lilligant-aware"
+      "variant": "cursedbody-offense"
     },
     {
       "focus": "oricoriosensumega",
       "format": "doubles",
-      "variant": "lilligant-offense"
-    },
-    {
-      "focus": "oricoriosensumega",
-      "format": "doubles",
-      "variant": "bellossom-offense"
+      "variant": "infiltrator-offense"
     }
   ],
   "canonicalChanges": false,
@@ -96,5 +106,16 @@
     "oricoriopompommega": "original moves, Volcarona partner",
     "oricoriopaumega": "Icy Wind replacing Quiver Dance; Volcarona partner; 47% required experimental forced lead and dance AI, not guaranteed in ordinary play",
     "ribombeemega": "Moonblast/Pollen Puff/Tailwind/Protect; Garchomp partner"
+  },
+  "finalDanceRun": "48804705339",
+  "experimentalAbilities": {
+    "oricoriomega": [
+      "Flame Body",
+      "Drought"
+    ],
+    "oricoriosensumega": [
+      "Cursed Body",
+      "Infiltrator"
+    ]
   }
 }

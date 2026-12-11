@@ -11,18 +11,18 @@ function asset(candidate){
   const target=new URL(file,dir);
   const validate=b=>{const p=PNG.sync.read(b);if(!p.width||!p.height||p.width>512||p.height>512)throw Error('Invalid PNG');return b};
   try{return validate(await readFile(target));}catch{}
-  for(let attempt=0;attempt<2;attempt++)try{
+  for(let attempt=0;attempt<4;attempt++)try{
    const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
-   if(response.status===404)return null;
+   if(response.status===404&&attempt===3)return null;
    if(!response.ok)throw Error('HTTP '+response.status);
    const bytes=validate(Buffer.from(await response.arrayBuffer()));await writeFile(target,bytes);return bytes;
-  }catch{}
+  }catch{if(attempt<3)await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));}
   return null;
  })());
  return cache.get(url);
 }
 const result={},missing=[],entries=Object.entries(trainerSpriteCandidates);
-for(let i=0;i<entries.length;i+=12)await Promise.all(entries.slice(i,i+12).map(async([key,candidates])=>{
+for(let i=0;i<entries.length;i+=6)await Promise.all(entries.slice(i,i+6).map(async([key,candidates])=>{
  for(const c of candidates){const bytes=await asset(c);if(!bytes)continue;
   result[key]={file:c.file,artist:c.artist,...(c.url?{sourceUrl:c.url,sourceLabel:c.sourceLabel}:{}),src:'data:image/png;base64,'+bytes.toString('base64')};return;
  }

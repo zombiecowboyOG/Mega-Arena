@@ -3494,3 +3494,82 @@ Object.assign(trainerSpriteCandidates,{
 // Infinite trainer identities retain the stable Mega-based save and portrait keys.
 import {namedInfiniteRows} from './named-infinite-trainers.js';
 Object.assign(trainerSpriteCandidates,Object.fromEntries(namedInfiniteRows.map(([mega,name,role,region,file,artist])=>['infinite-'+mega,[{file,artist}]])));
+
+// Reserve distinct, attributed alternates for assets that failed production import.
+const infinitePortraitFallbacks={
+  "lilliganthisuimega": [
+    [
+      "risingstarf-gen6.png",
+      "kyledove"
+    ],
+    [
+      "officeworkerf.png",
+      "kyledove"
+    ]
+  ],
+  "taurospaldeaaquamega": [
+    [
+      "swimmerf-gen7.png",
+      "kyledove"
+    ],
+    [
+      "swimmerf2-gen6.png",
+      "kyledove"
+    ]
+  ],
+  "oricoriosensumega": [
+    [
+      "waitress-gen9.png",
+      "kyledove"
+    ],
+    [
+      "sightseerf.png",
+      "Beliot419"
+    ]
+  ],
+  "decidueyehisuimega": [
+    [
+      "pokemonbreederf-gen6.png",
+      "kyledove"
+    ],
+    [
+      "pokefan-gen6.png",
+      "kyledove"
+    ]
+  ],
+  "taurospaldeablazemega": [
+    [
+      "youngster-gen8.png",
+      "kyledove"
+    ],
+    [
+      "schoolkid-gen6.png",
+      "kyledove"
+    ]
+  ],
+  "lycanrocduskmega": [
+    [
+      "pokemonbreederf-gen6xy.png",
+      "kyledove"
+    ],
+    [
+      "pokefanf-gen6xy.png",
+      "kyledove"
+    ]
+  ],
+  "braviaryhisuimega": [
+    [
+      "reporter-gen6.png",
+      "kyledove"
+    ],
+    [
+      "officeworkerf-gen9.png",
+      "kyledove"
+    ]
+  ]
+};
+for(const [mega,rows] of Object.entries(infinitePortraitFallbacks)){
+ const candidates=trainerSpriteCandidates['infinite-'+mega];
+ if(!candidates)throw Error('Missing Infinite portrait key: '+mega);
+ candidates.push(...rows.map(([file,artist])=>({file,artist})));
+}
