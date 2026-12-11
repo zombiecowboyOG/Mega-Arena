@@ -3,104 +3,106 @@
   "approved": [
     "raticatealolamega",
     "ninetalesalolamega",
-    "marowakalolamega"
+    "marowakalolamega",
+    "sandslashalolamega",
+    "persianalolamega",
+    "golemalolamega",
+    "mukalolamega",
+    "exeggutoralolamega"
   ],
   "approvedFormats": {
     "raichualolamega": [
       "singles"
     ],
     "sandslashalolamega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "golemalolamega": [
+      "singles",
       "doubles"
     ],
     "mukalolamega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "exeggutoralolamega": [
-      "singles"
+      "singles",
+      "doubles"
+    ],
+    "persianalolamega": [
+      "singles",
+      "doubles"
     ]
   },
   "pending": [
     {
       "focus": "raichualolamega",
-      "format": "doubles",
+      "formats": [
+        "singles",
+        "doubles"
+      ],
       "variants": [
         "control",
-        "terrain",
-        "terrain-offense"
-      ]
-    },
-    {
-      "focus": "sandslashalolamega",
-      "format": "doubles",
-      "variants": [
-        "control",
-        "room",
-        "room-offense"
+        "transistor"
       ]
     },
     {
       "focus": "dugtrioalolamega",
-      "format": "singles",
+      "formats": [
+        "singles",
+        "doubles"
+      ],
       "variants": [
         "control",
-        "offense"
-      ]
-    },
-    {
-      "focus": "dugtrioalolamega",
-      "format": "doubles",
-      "variants": [
-        "control",
-        "offense",
-        "tailwind"
-      ]
-    },
-    {
-      "focus": "persianalolamega",
-      "format": "singles",
-      "variants": [
-        "control",
-        "pivot"
-      ]
-    },
-    {
-      "focus": "persianalolamega",
-      "format": "doubles",
-      "variants": [
-        "control",
-        "pivot"
-      ]
-    },
-    {
-      "focus": "golemalolamega",
-      "format": "singles",
-      "variants": [
-        "control",
-        "offense",
+        "balanced",
         "bulky"
-      ]
-    },
-    {
-      "focus": "mukalolamega",
-      "format": "doubles",
-      "variants": [
-        "control",
-        "room",
-        "room-offense"
-      ]
-    },
-    {
-      "focus": "exeggutoralolamega",
-      "format": "doubles",
-      "variants": [
-        "control",
-        "room",
-        "sun-offense"
       ]
     }
   ],
-  "patronage": "mechanics verification and retest both formats"
+  "patronage": "passed voluntary switch after hazards and forced drag tests",
+  "retestRun": "48703621694",
+  "retestApproved": {
+    "sandslashalolamega": {
+      "doubles": "room-offense"
+    },
+    "persianalolamega": {
+      "singles": "pivot",
+      "doubles": "pivot"
+    },
+    "golemalolamega": {
+      "singles": "offense"
+    },
+    "mukalolamega": {
+      "doubles": "room"
+    },
+    "exeggutoralolamega": {
+      "doubles": "room"
+    }
+  },
+  "experimental": {
+    "raichualolamega": {
+      "ability": "Transistor"
+    },
+    "dugtrioalolamega": {
+      "stats": {
+        "balanced": [
+          35,
+          130,
+          100,
+          50,
+          90,
+          120
+        ],
+        "bulky": [
+          35,
+          125,
+          100,
+          50,
+          100,
+          115
+        ]
+      }
+    }
+  }
 }
