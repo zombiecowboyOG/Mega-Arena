@@ -8,91 +8,35 @@
     "slowkinggalarmega",
     "darmanitangalarmega",
     "moltresgalarmega",
-    "stunfiskgalarmega"
+    "stunfiskgalarmega",
+    "slowbrogalarmega"
   ],
   "approvedFormats": {
     "stunfiskgalarmega": [
       "singles",
       "doubles"
+    ],
+    "slowbrogalarmega": [
+      "singles",
+      "doubles"
     ]
   },
-  "pending": [
-    {
-      "focus": "slowbrogalarmega",
-      "format": "singles",
-      "variant": "control"
-    },
-    {
-      "focus": "slowbrogalarmega",
-      "format": "singles",
-      "variant": "control-optimized"
-    },
-    {
-      "focus": "slowbrogalarmega",
-      "format": "singles",
-      "variant": "poison-touch"
-    },
-    {
-      "focus": "slowbrogalarmega",
-      "format": "singles",
-      "variant": "poison-touch-optimized"
-    },
-    {
-      "focus": "slowbrogalarmega",
-      "format": "singles",
-      "variant": "regenerator"
-    },
-    {
-      "focus": "slowbrogalarmega",
-      "format": "singles",
-      "variant": "regenerator-optimized"
-    },
-    {
-      "focus": "slowbrogalarmega",
-      "format": "doubles",
-      "variant": "control"
-    },
-    {
-      "focus": "slowbrogalarmega",
-      "format": "doubles",
-      "variant": "control-optimized"
-    },
-    {
-      "focus": "slowbrogalarmega",
-      "format": "doubles",
-      "variant": "poison-touch"
-    },
-    {
-      "focus": "slowbrogalarmega",
-      "format": "doubles",
-      "variant": "poison-touch-optimized"
-    },
-    {
-      "focus": "slowbrogalarmega",
-      "format": "doubles",
-      "variant": "regenerator"
-    },
-    {
-      "focus": "slowbrogalarmega",
-      "format": "doubles",
-      "variant": "regenerator-optimized"
-    }
-  ],
-  "experimental": {
-    "slowbrogalarmega": {
-      "abilities": [
-        "Poison Touch",
-        "Regenerator"
-      ]
-    }
-  },
+  "pending": [],
+  "experimental": {},
   "zenMode": "passed battle-only transformation checks",
   "retestRun": "48710165187",
   "approvedRetests": {
     "moltresgalarmega": "Soul-Heart retained",
-    "stunfiskgalarmega": "dedicated Trick Room doubles, original moveset"
+    "stunfiskgalarmega": "dedicated Trick Room doubles, original moveset",
+    "slowbrogalarmega": "Regenerator; retain baseline singles preset and dedicated standard Trick Room doubles team; 51.5% singles was with experimental poison team and forced Toxapex lead, not the ordinary singles preset"
   },
   "rejectedExperimental": {
-    "moltresgalarmega": "Berserk"
-  }
+    "moltresgalarmega": "Berserk",
+    "slowbrogalarmega": [
+      "Merciless",
+      "Poison Touch"
+    ]
+  },
+  "finalRetestRun": "48710968973",
+  "poisonFocusedRun": "48711762732"
 }

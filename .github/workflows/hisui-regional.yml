@@ -1,0 +1,79 @@
+name: Hisuian regional forms - integration and matched playtests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hisui-regional.yml'
+      - 'src/hisui-regional-benchmark.test.js'
+      - 'src/hisui-regional-release.test.js'
+      - 'src/preset-review.js'
+      - 'src/builds.js'
+      - 'src/roster.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        focus: [electrodehisuimega, typhlosionhisuimega, samurotthisuimega, lilliganthisuimega, zoroarkhisuimega, arcaninehisuimega, braviaryhisuimega, goodrahisuimega, avalugghisuimega, decidueyehisuimega]
+        format: [singles, doubles]
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/hisui-regional-release.test.js
+      - name: Run matched configurations
+        run: |
+          EXPERIMENT_VARIANT=control node --test src/hisui-regional-benchmark.test.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hisui-regional-${{ matrix.focus }}-${{ matrix.format }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hisui-regional-*
+          merge-multiple: true
+          path: reports/hisui-regional
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"electrodehisuimega","format":"singles","variant":"control"},{"focus":"electrodehisuimega","format":"doubles","variant":"control"},{"focus":"typhlosionhisuimega","format":"singles","variant":"control"},{"focus":"typhlosionhisuimega","format":"doubles","variant":"control"},{"focus":"samurotthisuimega","format":"singles","variant":"control"},{"focus":"samurotthisuimega","format":"doubles","variant":"control"},{"focus":"lilliganthisuimega","format":"singles","variant":"control"},{"focus":"lilliganthisuimega","format":"doubles","variant":"control"},{"focus":"zoroarkhisuimega","format":"singles","variant":"control"},{"focus":"zoroarkhisuimega","format":"doubles","variant":"control"},{"focus":"arcaninehisuimega","format":"singles","variant":"control"},{"focus":"arcaninehisuimega","format":"doubles","variant":"control"},{"focus":"braviaryhisuimega","format":"singles","variant":"control"},{"focus":"braviaryhisuimega","format":"doubles","variant":"control"},{"focus":"goodrahisuimega","format":"singles","variant":"control"},{"focus":"goodrahisuimega","format":"doubles","variant":"control"},{"focus":"avalugghisuimega","format":"singles","variant":"control"},{"focus":"avalugghisuimega","format":"doubles","variant":"control"},{"focus":"decidueyehisuimega","format":"singles","variant":"control"},{"focus":"decidueyehisuimega","format":"doubles","variant":"control"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/hisui-regional/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...r}=JSON.parse(readFileSync(file,'utf8'));
+            if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA){missing.push(e);continue;}
+            summary.push(r);
+          }
+          writeFileSync('reports/hisui-regional/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/hisui-regional
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Hisuian regional forms benchmark reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi
