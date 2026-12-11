@@ -8,11 +8,14 @@
     "persianalolamega",
     "golemalolamega",
     "mukalolamega",
-    "exeggutoralolamega"
+    "exeggutoralolamega",
+    "raichualolamega",
+    "dugtrioalolamega"
   ],
   "approvedFormats": {
     "raichualolamega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "sandslashalolamega": [
       "singles",
@@ -33,33 +36,13 @@
     "persianalolamega": [
       "singles",
       "doubles"
+    ],
+    "dugtrioalolamega": [
+      "singles",
+      "doubles"
     ]
   },
-  "pending": [
-    {
-      "focus": "raichualolamega",
-      "formats": [
-        "singles",
-        "doubles"
-      ],
-      "variants": [
-        "control",
-        "transistor"
-      ]
-    },
-    {
-      "focus": "dugtrioalolamega",
-      "formats": [
-        "singles",
-        "doubles"
-      ],
-      "variants": [
-        "control",
-        "balanced",
-        "bulky"
-      ]
-    }
-  ],
+  "pending": [],
   "patronage": "passed voluntary switch after hazards and forced drag tests",
   "retestRun": "48703621694",
   "retestApproved": {
@@ -104,5 +87,11 @@
         ]
       }
     }
-  }
+  },
+  "finalRetestRun": "48705087577",
+  "experimentalRejected": [
+    "Transistor Raichu",
+    "Balanced Dugtrio",
+    "Defensive Dugtrio"
+  ]
 }

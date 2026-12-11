@@ -51,7 +51,7 @@ export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  const ordinaryZen=Dex.data.Abilities.zenmode;
  const ordinaryStance=Dex.data.Abilities.stancechange;
- const megaZen=p=>['darmanitanmega','darmanitanzenmega'].includes(p.species.id);
+ const megaZen=p=>['darmanitanmega','darmanitanzenmega','darmanitangalarmega','darmanitangalarzenmega'].includes(p.species.id);
  return {
  scavenger:{name:'Scavenger',num:-1027,gen:9,desc:'Restores 25% maximum HP whenever another Pokemon faints while active.',shortDesc:'Heals 25% HP when another Pokemon faints.',flags:{},onAnyFaint(target){const holder=this.effectState.target;if(holder&&holder!==target&&holder.hp&&holder.isActive&&holder.hp<holder.maxhp){this.add('-activate',holder,'ability: Scavenger');this.heal(holder.baseMaxhp/4,holder,holder,this.effect);}}},
  shardscatter:{name:'Shard Scatter',num:-1028,gen:9,desc:'Physical attacks that strike this Pokemon scatter one layer of Spikes on the opposing side.',shortDesc:'Physical hits scatter Spikes on the opposing side.',flags:{},onDamagingHit(damage,target,source,move){if(damage>0&&source&&source!==target&&!source.isAlly(target)&&move.category==='Physical'){if(source.side.addSideCondition('spikes',target,this.effect))this.add('-activate',target,'ability: Shard Scatter');}}},
@@ -72,7 +72,8 @@ export function makeCustomAbilities(Dex){
  }},
  zenmode:{inherit:true,onResidualOrder:29,onResidual(pokemon){
   if(megaZen(pokemon)&&!pokemon.transformed){
-   const target=pokemon.hp*2<=pokemon.maxhp?'Darmanitan-Zen-Mega':'Darmanitan-Mega';
+   const standard=pokemon.species.id.includes('galar')?'Darmanitan-Galar':'Darmanitan';
+   const target=standard+(pokemon.hp*2<=pokemon.maxhp?'-Zen-Mega':'-Mega');
    if(pokemon.hp>0&&pokemon.species.name!==target)pokemon.formeChange(target,this.effect,false);
    return;
   }

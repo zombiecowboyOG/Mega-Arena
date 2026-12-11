@@ -7,7 +7,7 @@ import {requireValidTeam} from './validation.js';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 test('Darmanitan uses a single collectible Mega build and both canonical stat spreads',()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
- assert.equal(catalog.filter(p=>p.mega&&p.family==='darmanitan').length,1);
+ assert.deepEqual(catalog.filter(p=>p.mega&&p.family==='darmanitan').map(p=>p.id).sort(),['darmanitangalarmega','darmanitanmega']);
  for(const [form,base,stats] of [['Darmanitan-Mega','Darmanitan',[105,170,85,40,75,105]],['Darmanitan-Zen-Mega','Darmanitan-Zen',[105,70,125,170,130,40]]]){
   const s=dex.species.get(form);assert.deepEqual(Object.values(s.baseStats),stats);assert.equal(s.bst,Dex.species.get(base).bst+100);assert.equal(s.abilities[0],'Zen Mode');
   for(const back of [false,true])for(const shiny of [false,true]){assert.equal(spriteURL(form,back,{shiny}),spriteURL(base,back,{shiny}));assert.ok(spriteNeedsMegaMark(form,back,{shiny}));}

@@ -228,6 +228,14 @@ export const namedInfiniteRows=Object.freeze([
  ["raichualolamega","Suraya","Rising Star","alola","risingstarf.png","Beliot419"],
  ["sandslashalolamega","Glacian","Backpacker","paldea","backpacker-gen9.png","kyledove"],
  ["golemalolamega","Magnes","Worker","paldea","worker-gen9.png","kyledove"],
- ["mukalolamega","Slicker","Worker","kanto","worker-lgpe.png","kyledove"]
+ ["mukalolamega","Slicker","Worker","kanto","worker-lgpe.png","kyledove"],
+ ["rapidashgalarmega","Prismelle","Beauty","galar","beauty-gen8.png","kyledove"],
+ ["slowbrogalarmega","Medrox","Doctor","galar","doctor-gen8.png","Brumirage"],
+ ["weezinggalarmega","Fumelle","Clerk","galar","clerkf-gen8.png","kyledove"],
+ ["articunogalarmega","Glacielle","Madame","galar","madame-gen8.png","kyledove"],
+ ["zapdosgalarmega","Stridion","Bodybuilder","paldea","bodybuilder-gen9.png","kyledove"],
+ ["moltresgalarmega","Umbraya","Musician","galar","musician-gen8.png","kyledove"],
+ ["darmanitangalarmega","Frostan","Poké Maniac","paldea","pokemaniac-gen9.png","kyledove"],
+ ["stunfiskgalarmega","Snarell","School Kid","galar","schoolkid-gen8.png","kyledove"]
 ]);
 export const namedInfiniteTrainers=Object.freeze(Object.fromEntries(namedInfiniteRows.map(([mega,name,role,region,file,artist])=>[mega,Object.freeze({name,role,region,portrait:{file,artist}})])));
