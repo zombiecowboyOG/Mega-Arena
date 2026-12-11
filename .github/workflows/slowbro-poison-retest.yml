@@ -1,0 +1,97 @@
+name: Galarian Slowbro - poison-focused retests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/slowbro-poison-retest.yml'
+      - 'src/slowbro-poison-retest.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - focus: slowbrogalarmega
+            format: singles
+            variant: merciless-standard
+          - focus: slowbrogalarmega
+            format: singles
+            variant: merciless-focused
+          - focus: slowbrogalarmega
+            format: singles
+            variant: regenerator-standard
+          - focus: slowbrogalarmega
+            format: singles
+            variant: regenerator-focused
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: merciless-standard
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: merciless-focused
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: regenerator-standard
+          - focus: slowbrogalarmega
+            format: doubles
+            variant: regenerator-focused
+    runs-on: ubuntu-latest
+    env:
+      SLOWBRO_POISON_RETEST_FOCUS: ${{ matrix.focus }}
+      SLOWBRO_POISON_RETEST_FORMAT: ${{ matrix.format }}
+      SLOWBRO_POISON_RETEST_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/galar-regional-release.test.js
+      - run: node --test src/slowbro-poison-retest.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slowbro-poison-retest-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: slowbro-poison-retest-*
+          merge-multiple: true
+          path: reports/slowbro-poison-retest
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"slowbrogalarmega","format":"singles","variant":"merciless-standard"},{"focus":"slowbrogalarmega","format":"singles","variant":"merciless-focused"},{"focus":"slowbrogalarmega","format":"singles","variant":"regenerator-standard"},{"focus":"slowbrogalarmega","format":"singles","variant":"regenerator-focused"},{"focus":"slowbrogalarmega","format":"doubles","variant":"merciless-standard"},{"focus":"slowbrogalarmega","format":"doubles","variant":"merciless-focused"},{"focus":"slowbrogalarmega","format":"doubles","variant":"regenerator-standard"},{"focus":"slowbrogalarmega","format":"doubles","variant":"regenerator-focused"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/slowbro-poison-retest/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...r}=JSON.parse(readFileSync(file,'utf8'));
+            if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA){missing.push(e);continue;}
+            summary.push(r);
+          }
+          import {mkdirSync} from 'node:fs';mkdirSync('reports/slowbro-poison-retest',{recursive:true});
+          writeFileSync('reports/slowbro-poison-retest/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/slowbro-poison-retest
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Galarian Slowbro poison-focused retest reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi

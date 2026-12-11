@@ -222,7 +222,13 @@ export function scoreAction(dex,move,form,foe,ctx={}){
    score+=Math.max(-150,Math.min(120,accurate-previous));
   }
  }
- return strategicMoveScore(move,score,self,foe,ctx);
+ const strategic=strategicMoveScore(move,score,self,foe,ctx);
+ if(!ctx.poisonTrial)return strategic;
+ const poisoned=['psn','tox'].includes(foe.status),eligible=!foe.status&&!foe.substitute&&!foe.types.includes('Steel')&&!foe.types.includes('Poison')&&!['immunity','purifyingsalt','pastelveil','goodasgold','magicbounce'].includes(id(foe.ability||''))&&!(ctx.terrain==='mistyterrain'&&foe.grounded);
+ if(move.id==='toxic'&&eligible&&base>0&&ctx.hp>.20)return strategic+95;
+ if(move.id==='toxicspikes'&&base>0&&!ctx.foeConditions?.toxicspikes&&ctx.foeRemaining>2&&ctx.hp>.25)return strategic+100;
+ if(damageCategory(move)&&base>0&&id(ctx.ability)==='merciless'&&poisoned)return strategic+Math.max(25,base*.40);
+ return strategic;
 }
 export function predictedForm(dex,p,request){return formFor(dex,p,request&&(request.canMegaEvo||request.canMegaEvoX||request.canMegaEvoY));}
 function danger(dex,form,foe){
@@ -354,8 +360,8 @@ export function chooseLeads(dex,party,preview=[],{doubles=false,difficulty='norm
 // Uses only the AI's own request and the publicly observable opposing active species,
 // HP percentage, status, typing, stat stages, and field conditions. No opponent movesets.
 export class ArenaAI extends RandomPlayerAI {
- constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true,supportAware=true,dnaTrial='active'}={}){
-  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.observedTypes=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;this.supportAware=supportAware;this.dnaTrial=dnaTrial;
+ constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true,supportAware=true,dnaTrial='active',poisonTrial=false}={}){
+  super(stream,{mega:1});this.arenaDex=dex;this.arenaBattle=battleStream;this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.observedTypes=new Map();this.switchTurns=new Map();this.previewSpecies=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;this.supportAware=supportAware;this.dnaTrial=dnaTrial;this.poisonTrial=poisonTrial;
  }
  observe(line){
   const [,kind,ident,value]=String(line).split('|');
@@ -390,7 +396,7 @@ export class ArenaAI extends RandomPlayerAI {
  contextFor(form,p,self,foes,battle,ownSide,foeSide,mega,party,doubles=false){
   const ctx={difficulty:this.difficulty,item:p.item,stats:mega?undefined:p.stats,substitute:!!self?.volatiles?.substitute,wish:!!battle?.[ownSide]?.sideConditions?.wish,canRest:(p.moves||[]).some(n=>['sleeptalk','snore'].includes(id(n)))||['chestoberry','lumberry'].includes(id(p.item||''))||['naturalcure','hydration','shedskin','earlybird'].includes(id(p.ability||'')),teamAbilities:party.filter(alivePokemon).map(x=>x.ability),ability:mega?form.abilities?.[0]:p.ability,status:self?.status||String(p.condition||'').split(' ')[1],charged:!!self?.volatiles?.charge,weather:mega&&leadWeather[id(form.abilities?.[0])]?leadWeather[id(form.abilities?.[0])]:battle?.field?.weather,terrain:mega&&({electricsurge:'electricterrain',grassysurge:'grassyterrain',psychicsurge:'psychicterrain',mistysurge:'mistyterrain'})[id(form.abilities?.[0])]?({electricsurge:'electricterrain',grassysurge:'grassyterrain',psychicsurge:'psychicterrain',mistysurge:'mistyterrain'})[id(form.abilities?.[0])]:battle?.field?.terrain,lunarField:!!battle?.megaArenaLunarField||mega&&id(form.abilities?.[0])==='lunarsurge',trickRoom:!!battle?.field?.pseudoWeather?.trickroom,grounded:!form.types.includes('Flying')&&id(mega?form.abilities?.[0]:p.ability)!=='levitate',hp:hpFraction(p),boosts:self?.boosts||{},activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,hasBench:availableSwitches(party).length>0,foeRemaining:battle?.[foeSide]?.pokemonLeft||1,foeConditions:battle?.[foeSide]?.sideConditions||{},ownConditions:battle?.[ownSide]?.sideConditions||{},doubles};
   const me={baseStats:form.baseStats,speed:mega?undefined:p.stats?.spe,boosts:ctx.boosts,ability:ctx.ability,status:ctx.status,item:p.item,hp:ctx.hp,tailwind:!!ctx.ownConditions.tailwind};
-  ctx.lastResortReady=!!self?.moveSlots?.filter(x=>x.id!=='lastresort').length&&self.moveSlots.filter(x=>x.id!=='lastresort').every(x=>x.used);ctx.supportAware=this.supportAware;ctx.dnaTrial=this.dnaTrial;ctx.focusEnergy=!!self?.volatiles?.focusenergy;ctx.counterAware=this.counterAware;ctx.dynamicAware=this.dynamicAware;ctx.destinyBondLast=!!self?.volatiles?.destinybond;ctx.self=me;ctx.speedDisadvantage=foes.some(f=>!movesFirst(me,f,ctx));ctx.revealedSpread=foes.some(f=>f.moves.some(spreadMove));ctx.incoming=foes.reduce((sum,f)=>sum+this.incoming(form,p,f,ctx),0)*(doubles ? .65 : 1);
+  ctx.lastResortReady=!!self?.moveSlots?.filter(x=>x.id!=='lastresort').length&&self.moveSlots.filter(x=>x.id!=='lastresort').every(x=>x.used);ctx.supportAware=this.supportAware;ctx.poisonTrial=this.poisonTrial;ctx.dnaTrial=this.dnaTrial;ctx.focusEnergy=!!self?.volatiles?.focusenergy;ctx.counterAware=this.counterAware;ctx.dynamicAware=this.dynamicAware;ctx.destinyBondLast=!!self?.volatiles?.destinybond;ctx.self=me;ctx.speedDisadvantage=foes.some(f=>!movesFirst(me,f,ctx));ctx.revealedSpread=foes.some(f=>f.moves.some(spreadMove));ctx.incoming=foes.reduce((sum,f)=>sum+this.incoming(form,p,f,ctx),0)*(doubles ? .65 : 1);
   ctx.residualBenefit=foes.some(f=>['tox','brn','psn'].includes(f.status)||f.seeded)&&!['tox','brn','psn'].includes(ctx.status)&&ctx.incoming>.15;
   return ctx;
  }
