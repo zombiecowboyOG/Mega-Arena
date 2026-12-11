@@ -45,9 +45,19 @@ export const rollingForceMoves=new Set(['rollout','iceball','rapidspin','icespin
 export function makeCustomAbilities(Dex){
  const parental=Dex.data.Abilities.parentalbond;
  const ordinaryZen=Dex.data.Abilities.zenmode;
+ const ordinaryStance=Dex.data.Abilities.stancechange;
  const megaZen=p=>['darmanitanmega','darmanitanzenmega'].includes(p.species.id);
  return {
  whiplash:{name:'Whiplash',num:-1025,gen:9,desc:'Boosts damaging moves originally flagged as contact by 20% and removes their contact flag.',shortDesc:'Contact attacks gain 20% power and do not make contact.',flags:{},onModifyMovePriority:1,onModifyMove(move){if(move.category!=='Status'&&move.flags?.contact){move.whiplashContact=true;move.flags={...move.flags};delete move.flags.contact;}},onBasePowerPriority:23,onBasePower(bp,pokemon,target,move){if(move.whiplashContact)return this.chainModify([4915,4096]);}},
+ stancechange:{inherit:true,onModifyMovePriority:1,onModifyMove(move,attacker,defender){
+  if(!attacker.transformed&&['aegislashmega','aegislashblademega'].includes(attacker.species.id)){
+   if(move.category==='Status'&&move.id!=='kingsshield')return;
+   const next=move.id==='kingsshield'?'Aegislash-Mega':'Aegislash-Blade-Mega';
+   if(attacker.species.name!==next)attacker.formeChange(next);
+   return;
+  }
+  return ordinaryStance.onModifyMove.call(this,move,attacker,defender);
+ }},
  zenmode:{inherit:true,onResidualOrder:29,onResidual(pokemon){
   if(megaZen(pokemon)&&!pokemon.transformed){
    const target=pokemon.hp*2<=pokemon.maxhp?'Darmanitan-Zen-Mega':'Darmanitan-Mega';

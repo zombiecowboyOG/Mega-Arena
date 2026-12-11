@@ -10,6 +10,7 @@ const byId=new Map(catalog.map(p=>[p.id,p]));
 test('catalog contains every released Mega and supports separate base and Mega sets',()=>{
  for(const m of [...customMegas,...officialMegas(Dex)]){
   const form=dex.species.get(m.name),p=byId.get(form.id);
+  if(m.name==='Aegislash-Blade-Mega'){assert.ok(!p,'Blade is a battle-only state of Mega Aegislash');assert.ok(byId.get('aegislashmega')?.mega);assert.equal(form.abilities[0],'Stance Change');assert.deepEqual(form.baseStats,m.stats);continue;}
   if(m.name==='Meloetta-Pirouette-Mega'){assert.ok(!p,'Pirouette is a battle-only state of Mega Meloetta');assert.ok(byId.get('meloettamega')?.mega);assert.equal(form.abilities[0],'Scrappy');assert.deepEqual(form.baseStats,m.stats);continue;}
   if(m.name==='Darmanitan-Zen-Mega'){
    // Zen Mode is an in-battle state of the single independently selectable Mega.
@@ -79,7 +80,7 @@ test('Mega roster and selectable builds follow National Dex order',()=>{
  assert.ok(roster.some(m=>m.name==='Jolteon-Mega'));
  assert.ok(roster.every((m,i)=>!i||roster[i-1].num<=m.num));
  assert.ok(catalog.every((m,i)=>!i||catalog[i-1].num<=m.num));
- assert.deepEqual(catalog.filter(p=>p.mega).map(p=>p.label),roster.filter(p=>!['Darmanitan-Zen-Mega','Meloetta-Pirouette-Mega'].includes(p.name)).map(p=>p.name));
+ assert.deepEqual(catalog.filter(p=>p.mega).map(p=>p.label),roster.filter(p=>!['Darmanitan-Zen-Mega','Meloetta-Pirouette-Mega','Aegislash-Blade-Mega'].includes(p.name)).map(p=>p.name));
  assert.ok(roster.some(p=>p.name==='Darmanitan-Zen-Mega'),'Zen Mode remains documented in the battle roster');
 });
 test('other generational gimmicks are excluded from presets and imported teams',()=>{

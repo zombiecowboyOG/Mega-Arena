@@ -1,11 +1,6 @@
 name: Kalos batch 1 - targeted retests
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/kalos-batch-1-retest.yml'
-      - 'src/kalos-batch-1-retest.test.js'
 permissions:
   contents: read
 jobs:
