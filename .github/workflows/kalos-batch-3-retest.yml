@@ -1,11 +1,6 @@
 name: Mega Dedenne - targeted doubles retest
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/kalos-batch-3-retest.yml'
-      - 'src/kalos-batch-3-retest.test.js'
 permissions:
   contents: read
 jobs:

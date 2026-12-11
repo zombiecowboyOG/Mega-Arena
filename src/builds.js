@@ -302,6 +302,15 @@ rows.push(["Klefki-Mega","Prankster","","Bold","physicalwall","Foul Play|Spikes|
 rows.push(["Trevenant-Mega","Harvest","","Brave","bulkyPhysical","Horn Leech|Shadow Claw|Will-O-Wisp|Leech Seed"]);
 rows.push(["Avalugg-Mega","Sturdy","","Impish","physicalwall","Body Press|Avalanche|Recover|Rapid Spin"]);
 rows.push(["Noivern-Mega","Infiltrator","","Timid","special","Boomburst|Dragon Pulse|Hurricane|Roost"]);
+rows.push(["Gourgeist-Small-Mega","Frisk","","Impish","physicalwall","Seed Bomb|Will-O-Wisp|Leech Seed|Synthesis"]);
+rows.push(["Gourgeist-Mega","Frisk","","Impish","physicalwall","Seed Bomb|Will-O-Wisp|Leech Seed|Synthesis"]);
+rows.push(["Gourgeist-Large-Mega","Frisk","","Impish","physicalwall","Seed Bomb|Will-O-Wisp|Leech Seed|Synthesis"]);
+rows.push(["Gourgeist-Super-Mega","Frisk","","Impish","physicalwall","Seed Bomb|Will-O-Wisp|Leech Seed|Synthesis"]);
+rows.push(["Xerneas-Mega","Fairy Aura","","Timid","special","Moonblast|Thunderbolt|Focus Blast|Calm Mind"]);
+rows.push(["Yveltal-Mega","Dark Aura","","Timid","special","Dark Pulse|Oblivion Wing|Heat Wave|Roost"]);
+rows.push(["Hoopa-Mega","Magician","","Timid","special","Psychic|Shadow Ball|Focus Blast|Nasty Plot"]);
+rows.push(["Hoopa-Unbound-Mega","Magician","","Quiet","bulkySpecial","Hyperspace Fury|Psychic|Drain Punch|Dark Pulse"]);
+rows.push(["Volcanion-Mega","Water Absorb","","Modest","bulkySpecial","Steam Eruption|Flamethrower|Earth Power|Sludge Bomb"]);
 const curated=new Map(rows.map(r=>[id(r[0]),r]));
 const EV={
  physical:{atk:252,spe:252,spd:4},special:{spa:252,spe:252,spd:4},
