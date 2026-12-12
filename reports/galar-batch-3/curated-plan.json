@@ -1,6 +1,6 @@
 {
-  "status": "eight approved; four pending retests and two optional Iron Head experiments",
-  "canonicalChanges": false,
+  "status": "nine approved; three final retests pending",
+  "canonicalChanges": true,
   "plan": {
     "flapplemega": {
       "ability": "Hustle",
@@ -232,7 +232,7 @@
     "barraskewdamega": "Drizzle Pelipper + Tailwind",
     "toxtricitymega": "Ghost-type Dragapult lead partner immune to Boomburst"
   },
-  "notes": "Native Galar next six in live roster order. Real Mega transformations and legal sets/teams required before benchmarking. Gulp Arsenal alternate forms tracked separately in focus move telemetry; no new moves added. Barraskewda tests Steel STAB if legal, otherwise Close Combat. Desert Prison receives binding accuracy and discounted residual scoring with public binding state; Sandaconda set unchanged. Barraskewda Iron Head is injected only into experimental benchmark process, not the live roster. Mixed Flapple prioritizes legal coverage. All reference teams and seeds preserved.",
+  "notes": "Native Galar next six in live roster order. Real Mega transformations and legal sets/teams required before benchmarking. Gulp Arsenal alternate forms tracked separately in focus move telemetry; no new moves added. Barraskewda tests Steel STAB if legal, otherwise Close Combat. Desert Prison receives binding accuracy and discounted residual scoring with public binding state; Sandaconda set unchanged. Barraskewda Iron Head is injected only into experimental benchmark process, not the live roster. Mixed Flapple prioritizes legal coverage. All reference teams and seeds preserved. Approved Iron Head on Barraskewda, Dragon Claw on Flapple; Flapple original physical investment restored, Sandaconda Rock Slide instead of Glare. Retests use baseline teams and seeds, with previously corrected Desert Prison AI retained.",
   "retestRevisions": {
     "flapplemega:singles": {
       "nature": "Naive",
@@ -311,6 +311,40 @@
         "Liquidation",
         "Iron Head",
         "Close Combat",
+        "Protect"
+      ]
+    }
+  },
+  "learnsetAdditions": {
+    "Barraskewda": [
+      "Iron Head"
+    ],
+    "Flapple": [
+      "Dragon Claw"
+    ]
+  },
+  "finalRetestRevisions": {
+    "flapplemega:singles": {
+      "moves": [
+        "Grav Apple",
+        "Dragon Claw",
+        "Sucker Punch",
+        "U-turn"
+      ]
+    },
+    "flapplemega:doubles": {
+      "moves": [
+        "Grav Apple",
+        "Dragon Claw",
+        "Sucker Punch",
+        "Protect"
+      ]
+    },
+    "sandacondamega:doubles": {
+      "moves": [
+        "Sand Tomb",
+        "High Horsepower",
+        "Rock Slide",
         "Protect"
       ]
     }

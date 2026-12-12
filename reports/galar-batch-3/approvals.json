@@ -2,6 +2,7 @@
   "benchmarkRun": "49019108676",
   "approved": [
     "appletunmega",
+    "cramorantmega",
     "barraskewdamega",
     "toxtricitymega"
   ],
@@ -14,7 +15,8 @@
       "singles"
     ],
     "cramorantmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "barraskewdamega": [
       "singles",
@@ -134,6 +136,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Cramorant",
+        "item": "Cramorantite",
+        "ability": "Gulp Missile",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Scald",
+          "Hurricane",
+          "Ice Beam",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "barraskewdamega": {
@@ -149,8 +177,8 @@
         },
         "moves": [
           "Liquidation",
+          "Iron Head",
           "Close Combat",
-          "Psychic Fangs",
           "Aqua Jet"
         ],
         "level": 100,
@@ -175,8 +203,8 @@
         },
         "moves": [
           "Liquidation",
+          "Iron Head",
           "Close Combat",
-          "Psychic Fangs",
           "Protect"
         ],
         "level": 100,
@@ -249,37 +277,21 @@
     {
       "focus": "flapplemega",
       "format": "singles",
-      "variant": "mixed"
+      "variant": "dragon-claw"
     },
     {
       "focus": "flapplemega",
       "format": "doubles",
-      "variant": "mixed"
+      "variant": "dragon-claw"
     },
     {
       "focus": "sandacondamega",
       "format": "doubles",
-      "variant": "binding-ai"
-    },
-    {
-      "focus": "cramorantmega",
-      "format": "doubles",
-      "variant": "hydro-pump"
+      "variant": "rock-slide"
     }
   ],
-  "optionalExperiments": [
-    {
-      "focus": "barraskewdamega",
-      "format": "singles",
-      "variant": "iron-head"
-    },
-    {
-      "focus": "barraskewdamega",
-      "format": "doubles",
-      "variant": "iron-head"
-    }
-  ],
-  "canonicalChanges": false,
+  "optionalExperiments": [],
+  "canonicalChanges": true,
   "finalSelections": [
     {
       "focus": "appletunmega",
@@ -310,20 +322,6 @@
       "megaAbility": "Gulp Arsenal"
     },
     {
-      "focus": "barraskewdamega",
-      "format": "singles",
-      "variant": "control",
-      "winRate": 55.00000000000001,
-      "megaAbility": "Adaptability"
-    },
-    {
-      "focus": "barraskewdamega",
-      "format": "doubles",
-      "variant": "control",
-      "winRate": 52,
-      "megaAbility": "Adaptability"
-    },
-    {
       "focus": "toxtricitymega",
       "format": "singles",
       "variant": "control",
@@ -336,7 +334,37 @@
       "variant": "control",
       "winRate": 52,
       "megaAbility": "Punk Rock"
+    },
+    {
+      "focus": "cramorantmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 46,
+      "megaAbility": "Gulp Arsenal"
+    },
+    {
+      "focus": "barraskewdamega",
+      "format": "singles",
+      "variant": "iron-head",
+      "winRate": 59,
+      "megaAbility": "Adaptability"
+    },
+    {
+      "focus": "barraskewdamega",
+      "format": "doubles",
+      "variant": "iron-head",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Adaptability"
     }
   ],
-  "notes": "Eight baseline configurations approved. Four pending retests plus two optional Iron Head experiments; live Barraskewda learnset and approved sets unchanged until final approval. Desert Prison decision scoring corrected using public binding state."
+  "notes": "Eight baseline configurations approved. Four pending retests plus two optional Iron Head experiments; live Barraskewda learnset and approved sets unchanged until final approval. Desert Prison decision scoring corrected using public binding state. Cramorant original Scald Doubles approved; Barraskewda Iron Head builds replace original approvals; approved Iron Head and Dragon Claw learnset additions implemented. Desert Prison AI correction retained. Three final matched retests pending.",
+  "retestRun": "49019938356",
+  "learnsetAdditions": {
+    "Barraskewda": [
+      "Iron Head"
+    ],
+    "Flapple": [
+      "Dragon Claw"
+    ]
+  }
 }

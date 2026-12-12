@@ -1019,7 +1019,7 @@ export const remainingMegaEntries=[
       85
     ],
     501,
-    [],
+    ["Dragon Claw"],
     []
   ],
   [
@@ -1087,7 +1087,7 @@ export const remainingMegaEntries=[
       156
     ],
     505,
-    [],
+    ["Iron Head"],
     []
   ],
   [
