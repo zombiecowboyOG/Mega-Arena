@@ -917,7 +917,7 @@ export const remainingMegaEntries=[
       115
     ],
     495,
-    [],
+    ["Dazzling Gleam"],
     []
   ],
   [
@@ -985,7 +985,7 @@ export const remainingMegaEntries=[
       136
     ],
     499,
-    [],
+    ["Body Slam"],
     []
   ],
   [

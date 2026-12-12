@@ -1,6 +1,6 @@
 {
-  "status": "seven approved; five retests pending",
-  "canonicalChanges": false,
+  "status": "nine approved; three learnset retests pending",
+  "canonicalChanges": true,
   "plan": {
     "thievulmega": {
       "ability": "Stakeout",
@@ -235,7 +235,7 @@
     "eldegossmega": "Garchomp with Stomping Tantrum / Rock Slide to capitalize on Cotton Canopy; Pollen Puff support",
     "coalossalmega": "Heatran with resisted Lava Plume to enable Steam Engine; actual activation is not guaranteed"
   },
-  "notes": "Native Galar next six in current roster order. All twelve sets and teams require legal preflight, plus real Mega transformations. Boltund uses a legal Galvanize-converted physical Normal attack; no Return assumption. No canonical stats, abilities, types or learnsets changed. Boltund uses recoil-free converted Normal attack if legal, otherwise Thunder Fang. Coalossal coverage alternatives are ordered by utility; exact chosen legal sets recorded in results.",
+  "notes": "Native Galar next six in current roster order. All twelve sets and teams require legal preflight, plus real Mega transformations. Boltund uses a legal Galvanize-converted physical Normal attack; no Return assumption. No canonical stats, abilities, types or learnsets changed. Boltund uses recoil-free converted Normal attack if legal, otherwise Thunder Fang. Coalossal coverage alternatives are ordered by utility; exact chosen legal sets recorded in results. Approved additions: Thievul Dazzling Gleam and Boltund Body Slam. Thievul restores Snarl and replaces Psychic with Fairy STAB; Boltund replaces Double-Edge. All other parameters match the initial benchmark.",
   "retestRevisions": {
     "thievulmega:doubles": {
       "moves": [
@@ -310,6 +310,40 @@
           "Ancient Power",
           "Flash Cannon"
         ]
+      ]
+    }
+  },
+  "learnsetAdditions": {
+    "Thievul": [
+      "Dazzling Gleam"
+    ],
+    "Boltund": [
+      "Body Slam"
+    ]
+  },
+  "learnsetRetestRevisions": {
+    "thievulmega:doubles": {
+      "moves": [
+        "Dark Pulse",
+        "Dazzling Gleam",
+        "Snarl",
+        "Protect"
+      ]
+    },
+    "boltundmega:singles": {
+      "moves": [
+        "Body Slam",
+        "Play Rough",
+        "Crunch",
+        "Volt Switch"
+      ]
+    },
+    "boltundmega:doubles": {
+      "moves": [
+        "Body Slam",
+        "Play Rough",
+        "Crunch",
+        "Protect"
       ]
     }
   }

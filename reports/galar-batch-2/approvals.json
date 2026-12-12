@@ -2,7 +2,9 @@
   "benchmarkRun": "49017364657",
   "approved": [
     "eldegossmega",
-    "drednawmega"
+    "dubwoolmega",
+    "drednawmega",
+    "coalossalmega"
   ],
   "approvedFormats": {
     "thievulmega": [
@@ -13,6 +15,7 @@
       "doubles"
     ],
     "dubwoolmega": [
+      "singles",
       "doubles"
     ],
     "drednawmega": [
@@ -20,6 +23,7 @@
       "doubles"
     ],
     "coalossalmega": [
+      "singles",
       "doubles"
     ]
   },
@@ -132,6 +136,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "singles": {
+        "species": "Dubwool",
+        "item": "Dubwoolite",
+        "ability": "Fluffy",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Body Press",
+          "Body Slam",
+          "Payback",
+          "Wild Charge"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "drednawmega": {
@@ -214,6 +244,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "singles": {
+        "species": "Coalossal",
+        "item": "Coalossalite",
+        "ability": "Steam Engine",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flamethrower",
+          "Power Gem",
+          "Earth Power",
+          "Scald"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     }
   },
@@ -221,30 +277,20 @@
     {
       "focus": "thievulmega",
       "format": "doubles",
-      "variant": "coverage"
-    },
-    {
-      "focus": "dubwoolmega",
-      "format": "singles",
-      "variant": "special-bulk"
+      "variant": "fairy-stab"
     },
     {
       "focus": "boltundmega",
       "format": "singles",
-      "variant": "recoil-free"
+      "variant": "body-slam"
     },
     {
       "focus": "boltundmega",
       "format": "doubles",
-      "variant": "recoil-free"
-    },
-    {
-      "focus": "coalossalmega",
-      "format": "singles",
-      "variant": "speed-offense"
+      "variant": "body-slam"
     }
   ],
-  "canonicalChanges": false,
+  "canonicalChanges": true,
   "finalSelections": [
     {
       "focus": "thievulmega",
@@ -294,7 +340,30 @@
       "variant": "control",
       "winRate": 56.00000000000001,
       "megaAbility": "Steam Engine"
+    },
+    {
+      "focus": "dubwoolmega",
+      "format": "singles",
+      "variant": "special-bulk",
+      "winRate": 46,
+      "megaAbility": "Fluffy"
+    },
+    {
+      "focus": "coalossalmega",
+      "format": "singles",
+      "variant": "speed-offense",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Steam Engine"
     }
   ],
-  "notes": "Seven approved baseline configurations; five matched retests pending. Only sets change, with all teammates, opponents, and seeds retained."
+  "notes": "Seven approved baseline configurations; five matched retests pending. Only sets change, with all teammates, opponents, and seeds retained. Dubwool and Coalossal revised Singles approved. User-approved learnset additions implemented; three final matched retests pending.",
+  "retestRun": "49018318968",
+  "learnsetAdditions": {
+    "Thievul": [
+      "Dazzling Gleam"
+    ],
+    "Boltund": [
+      "Body Slam"
+    ]
+  }
 }
