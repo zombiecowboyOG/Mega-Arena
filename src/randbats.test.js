@@ -6,7 +6,7 @@ import {buildCatalog} from './builds.js';
 import {coherentMoves} from './randbats.js';
 import {validateTeam} from './validation.js';
 import {remainingMegaEntries} from './remaining-mega-entries.generated.js';
-const pendingBalance=new Set(remainingMegaEntries.map(([base])=>base).filter(base=>!['Wishiwashi','Araquanid','Mudsdale','Lurantis','Shiinotic','Emolga','Toxapex','Passimian','Bewear','Comfey','Salazzle','Tsareena','Oranguru','Palossand','Pyukumuku','Silvally'].includes(base)));
+const pendingBalance=new Set(remainingMegaEntries.map(([base])=>base).filter(base=>!['Wishiwashi','Araquanid','Mudsdale','Lurantis','Shiinotic','Emolga','Toxapex','Passimian','Bewear','Comfey','Salazzle','Tsareena','Oranguru','Palossand','Pyukumuku','Silvally','Minior','Minior-Meteor','Komala','Turtonator'].includes(base)));
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 const custom=new Set(customMegas.map(m=>id(m.name)));
 test('official builds are sourced from Randbats whenever compatible data is available',()=>{

@@ -3,7 +3,10 @@
   "approved": [
     "palossandmega",
     "pyukumukumega",
-    "silvallymega"
+    "silvallymega",
+    "miniormega",
+    "komalamega",
+    "turtonatormega"
   ],
   "approvedFormats": {
     "palossandmega": [
@@ -19,13 +22,16 @@
       "doubles"
     ],
     "miniormega": [
-      "singles"
-    ],
-    "komalamega": [
+      "singles",
       "doubles"
     ],
-    "turtonatormega": [
+    "komalamega": [
+      "doubles",
       "singles"
+    ],
+    "turtonatormega": [
+      "singles",
+      "doubles"
     ]
   },
   "approvedSets": {
@@ -217,6 +223,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Minior",
+        "item": "Miniorite",
+        "ability": "Shields Down",
+        "nature": "Naive",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Rock Slide",
+          "Power Gem",
+          "Earth Power",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "komalamega": {
@@ -244,6 +276,32 @@
           "spa": 31,
           "spd": 31,
           "spe": 0
+        }
+      },
+      "singles": {
+        "species": "Komala",
+        "item": "Komalaite",
+        "ability": "Comatose",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thrash",
+          "Wood Hammer",
+          "Swords Dance",
+          "Superpower"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
         }
       }
     },
@@ -273,34 +331,39 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Turtonator",
+        "item": "Turtonatorite",
+        "ability": "Shell Armor",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Heat Wave",
+          "Dragon Pulse",
+          "Wide Guard",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
       }
     }
   },
   "provisional": {},
-  "pending": [
-    {
-      "focus": "miniormega",
-      "format": "doubles",
-      "variant": "direct"
-    },
-    {
-      "focus": "komalamega",
-      "format": "singles",
-      "variant": "wish"
-    },
-    {
-      "focus": "turtonatormega",
-      "format": "doubles",
-      "variant": "room-no-sun"
-    },
-    {
-      "focus": "turtonatormega",
-      "format": "doubles",
-      "variant": "room-sun-control"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
-  "notes": "Approved sets locked; Silvally approved based on Normal, Steel, Fairy and Ground comparisons, other types unbenchmarked. No Mega stat, ability or typing revisions.",
+  "notes": "Approved sets locked; Silvally approved based on Normal, Steel, Fairy and Ground comparisons, other types unbenchmarked. No Mega stat, ability or typing revisions. Final approvals complete. Turtonator default doubles partner Torkoal uses White Smoke rather than Drought; other Torkoal presets unchanged.",
   "memoryBenchmarks": [
     {
       "format": "singles",
@@ -489,5 +552,23 @@
       }
     }
   ],
-  "retestRun": "49000566840"
+  "retestRun": "49000566840",
+  "finalSelections": {
+    "miniormega": {
+      "format": "doubles",
+      "variant": "direct",
+      "winRate": 42
+    },
+    "komalamega": {
+      "format": "singles",
+      "variant": "control",
+      "winRate": 47.474747474747474
+    },
+    "turtonatormega": {
+      "format": "doubles",
+      "variant": "room-no-sun",
+      "winRate": 67
+    }
+  },
+  "finalRetestRun": "49000925270"
 }
