@@ -5,10 +5,12 @@
     "dracovishmega",
     "arctovishmega",
     "dragapultmega",
-    "arctozoltmega"
+    "arctozoltmega",
+    "copperajahmega"
   ],
   "approvedFormats": {
     "copperajahmega": [
+      "singles",
       "doubles"
     ],
     "dracozoltmega": [
@@ -49,6 +51,32 @@
           "High Horsepower",
           "Heat Crash",
           "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "singles": {
+        "species": "Copperajah",
+        "item": "Copperajahite",
+        "ability": "Heavy Metal",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Heavy Slam",
+          "Earthquake",
+          "Heat Crash",
+          "Trick Room"
         ],
         "level": 100,
         "ivs": {
@@ -332,13 +360,7 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "copperajahmega",
-      "format": "singles",
-      "variant": "special-bulk-room"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": true,
   "finalSelections": [
     {
@@ -417,13 +439,24 @@
       "variant": "thermal-ai",
       "winRate": 70,
       "megaAbility": "Thermal Shock"
+    },
+    {
+      "focus": "copperajahmega",
+      "format": "singles",
+      "variant": "special-bulk-room",
+      "winRate": 47.474747474747474,
+      "megaAbility": "Heavy Metal"
     }
   ],
-  "notes": "Nine configurations approved. Trick Room experimental if absent; Thermal Shock state and AI damage estimate audited, with explicit activation telemetry and actual battle regression. No stats, types or ability design changes. Arctozolt approved in both formats, Thermal Shock regression passed and Trick Room permanent. Copperajah Trick Room remains experimental for the special bulk final replay.",
+  "notes": "Nine configurations approved. Trick Room experimental if absent; Thermal Shock state and AI damage estimate audited, with explicit activation telemetry and actual battle regression. No stats, types or ability design changes. Arctozolt approved in both formats, Thermal Shock regression passed and Trick Room permanent. Copperajah Trick Room remains experimental for the special bulk final replay. Copperajah final special-bulk Singles set approved; Trick Room made permanent. All twelve configurations approved.",
   "firstRetestRun": "49031146222",
   "learnsetAdditions": {
     "Arctozolt": [
       "Trick Room"
+    ],
+    "Copperajah": [
+      "Trick Room"
     ]
-  }
+  },
+  "finalRetestRun": "49032790527"
 }

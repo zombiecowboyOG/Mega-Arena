@@ -1476,7 +1476,7 @@ export const remainingMegaEntries=[
       30
     ],
     528,
-    [],
+    ["Trick Room"],
     []
   ],
   [

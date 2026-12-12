@@ -1,0 +1,319 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "plan": {
+    "zacianmega": {
+      "ability": "Intrepid Sword",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Play Rough",
+        "Close Combat",
+        [
+          "Crunch",
+          "Wild Charge"
+        ],
+        "Swords Dance"
+      ],
+      "doubles": [
+        "Play Rough",
+        "Close Combat",
+        [
+          "Crunch",
+          "Wild Charge"
+        ],
+        "Protect"
+      ]
+    },
+    "zamazentamega": {
+      "ability": "Dauntless Shield",
+      "nature": "Impish",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "def": 252,
+        "spe": 4
+      },
+      "singles": [
+        "Body Press",
+        "Iron Defense",
+        "Crunch",
+        "Play Rough"
+      ],
+      "doubles": [
+        "Body Press",
+        "Iron Defense",
+        [
+          "Wide Guard",
+          "Crunch"
+        ],
+        "Protect"
+      ]
+    },
+    "eternatusmega": {
+      "ability": "Pressure",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Dynamax Cannon",
+        "Sludge Bomb",
+        "Flamethrower",
+        "Recover"
+      ],
+      "doubles": [
+        "Dynamax Cannon",
+        "Sludge Bomb",
+        "Flamethrower",
+        "Protect"
+      ]
+    },
+    "urshifumega": {
+      "ability": "Unseen Fist",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Wicked Blow",
+        "Close Combat",
+        "Sucker Punch",
+        "U-turn"
+      ],
+      "doubles": [
+        "Wicked Blow",
+        "Close Combat",
+        "Sucker Punch",
+        "Protect"
+      ]
+    },
+    "urshifurapidstrikemega": {
+      "ability": "Unseen Fist",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Surging Strikes",
+        "Close Combat",
+        "Aqua Jet",
+        "U-turn"
+      ],
+      "doubles": [
+        "Surging Strikes",
+        "Close Combat",
+        "Aqua Jet",
+        "Protect"
+      ]
+    },
+    "zarudemega": {
+      "ability": "Leaf Guard",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Power Whip",
+        [
+          "Darkest Lariat",
+          "Crunch"
+        ],
+        "Drain Punch",
+        "Jungle Healing"
+      ],
+      "doubles": [
+        "Power Whip",
+        [
+          "Darkest Lariat",
+          "Crunch"
+        ],
+        "Drain Punch",
+        "Protect"
+      ]
+    }
+  },
+  "candidates": {
+    "zacianmega": {
+      "stats": [
+        92,
+        150,
+        145,
+        80,
+        145,
+        148
+      ],
+      "ability": "Justicar"
+    },
+    "zamazentamega": {
+      "stats": [
+        92,
+        130,
+        160,
+        80,
+        160,
+        138
+      ],
+      "ability": "Royal Guardian"
+    },
+    "eternatusmega": {
+      "stats": [
+        140,
+        85,
+        120,
+        185,
+        120,
+        140
+      ],
+      "ability": "Corrosion"
+    },
+    "urshifumega": {
+      "stats": [
+        100,
+        145,
+        125,
+        63,
+        95,
+        122
+      ],
+      "ability": "Sniper"
+    },
+    "urshifurapidstrikemega": {
+      "stats": [
+        100,
+        145,
+        125,
+        63,
+        95,
+        122
+      ],
+      "ability": "Technician"
+    },
+    "zarudemega": {
+      "stats": [
+        105,
+        155,
+        130,
+        70,
+        125,
+        115
+      ],
+      "ability": "Triage"
+    }
+  },
+  "benchmark": {
+    "gamesPerConfiguration": 100,
+    "standardPanel": "same 20 opponents as Galar batch 7",
+    "restrictedPanel": "additional 10 restricted opponents for Zacian, Zamazenta and Eternatus",
+    "matrix": [
+      {
+        "focus": "zacianmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "zacianmega",
+        "format": "singles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "zacianmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "zacianmega",
+        "format": "doubles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "zamazentamega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "zamazentamega",
+        "format": "singles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "zamazentamega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "zamazentamega",
+        "format": "doubles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "eternatusmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "eternatusmega",
+        "format": "singles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "eternatusmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "eternatusmega",
+        "format": "doubles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "urshifumega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "urshifumega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "urshifurapidstrikemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "urshifurapidstrikemega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "zarudemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "zarudemega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ]
+  },
+  "notes": "Presets optimized for existing Mega stats and abilities. No new moves or design changes; legal move alternatives checked before battles. Standard team generation retained for matched comparison."
+}

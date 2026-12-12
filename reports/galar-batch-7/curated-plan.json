@@ -1,5 +1,5 @@
 {
-  "status": "eleven approved; one final retest pending",
+  "status": "all twelve configurations approved",
   "canonicalChanges": true,
   "plan": {
     "copperajahmega": {
@@ -15,11 +15,7 @@
         "Heavy Slam",
         "Earthquake",
         "Heat Crash",
-        [
-          "Power Whip",
-          "Stone Edge",
-          "Superpower"
-        ]
+        "Trick Room"
       ],
       "doubles": [
         "Heavy Slam",
@@ -34,7 +30,13 @@
         "spd": 4
       },
       "singlesSpeedIV": 0,
-      "doublesSpeedIV": 0
+      "doublesSpeedIV": 0,
+      "singlesNature": "Careful",
+      "singlesEvs": {
+        "hp": 252,
+        "spd": 252,
+        "atk": 4
+      }
     },
     "dracozoltmega": {
       "ability": "Volt Absorb",
@@ -195,7 +197,7 @@
     "arctovishmega": "Alolan Ninetales Snow Warning / Aurora Veil both formats",
     "dragapultmega": "mixed fast attacker with standard complementary lineup"
   },
-  "notes": "Six live roster Megas, no stat/type/ability/learnset changes. Bolt Beak and Fishious Rend prioritize speed control; Arctozolt alternates Electric and Ice under Thermal Shock and uses Trick Room since its Mega no longer has Slush Rush. Candidate move slots preflight validated. Counterstance self-boost telemetry discrepancy remains for later audit. Thermal Shock updates charge only after confirmed damaging Electric/Ice hits; preserves charge through non-damaging actions, logs empowered hits, and exposes own charge only to AI for its 1.3 damage estimate. Real battle and multiplier regression added. Trick Room trial moves remain temporary until approved. Matched seeds and supporting lineups preserved. Thermal Shock corrected and verified; Arctozolt Trick Room added permanently. Copperajah special bulk retest retains same matched teams, opponents and original seeds; Trick Room remains temporary until approved.",
+  "notes": "Six live roster Megas, no stat/type/ability/learnset changes. Bolt Beak and Fishious Rend prioritize speed control; Arctozolt alternates Electric and Ice under Thermal Shock and uses Trick Room since its Mega no longer has Slush Rush. Candidate move slots preflight validated. Counterstance self-boost telemetry discrepancy remains for later audit. Thermal Shock updates charge only after confirmed damaging Electric/Ice hits; preserves charge through non-damaging actions, logs empowered hits, and exposes own charge only to AI for its 1.3 damage estimate. Real battle and multiplier regression added. Trick Room trial moves remain temporary until approved. Matched seeds and supporting lineups preserved. Thermal Shock corrected and verified; Arctozolt Trick Room added permanently. Copperajah special bulk retest retains same matched teams, opponents and original seeds; Trick Room remains temporary until approved. Final Copperajah Singles set approved; Trick Room permanent.",
   "retestRevisions": {
     "copperajahmega:singles": {
       "moves": [
@@ -230,6 +232,9 @@
   },
   "learnsetAdditions": {
     "Arctozolt": [
+      "Trick Room"
+    ],
+    "Copperajah": [
       "Trick Room"
     ]
   },
