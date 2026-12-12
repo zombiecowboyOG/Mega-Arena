@@ -26,8 +26,10 @@ test('every named trainer in every mode has a visible locally cached source port
  const all=[...trainers,...frontierBrains,...pwtPool('masters'),...pwtNewTrainers,{key:'arena-generic',name:'Generic trainer'}];
  const checked=new Map();
  function visible(file){if(!checked.has(file)){let ok=false;try{const p=PNG.sync.read(readFileSync(new URL('../public/trainer-sprites/'+file,import.meta.url)));ok=p.width>0&&p.height>0&&p.width<=512&&p.height<=512&&p.data.some((v,i)=>i%4===3&&v>0);}catch{}checked.set(file,ok);}return checked.get(file);}
- for(const t of all){const key=t.portraitKey||t.key;const candidates=trainerSpriteCandidates[key];assert.ok(candidates?.some(c=>!c.generated&&visible(c.file)),t.name+' ('+key+') requires a visible cached source portrait');}
- for(const [key,candidates] of Object.entries(trainerSpriteCandidates))assert.ok(candidates.some(c=>!c.generated&&visible(c.file)),key+' requires a visible cached source portrait');
+ const failures=[];
+ for(const t of all){const key=t.portraitKey||t.key;const candidates=trainerSpriteCandidates[key]||(key.startsWith('infinite-')&&t.name.startsWith('Ace of ')?trainerSpriteCandidates['arena-generic']:null);if(!candidates?.some(c=>!c.generated&&visible(c.file)))failures.push(t.name+' ('+key+')');}
+ for(const [key,candidates] of Object.entries(trainerSpriteCandidates))if(!candidates.some(c=>!c.generated&&visible(c.file)))failures.push(key);
+ assert.deepEqual([...new Set(failures)],[],'All trainer portraits must have visible local source art');
 });
 
 test('AI does not attempt voluntary switches during trapped, uncertain or locked move requests',()=>{

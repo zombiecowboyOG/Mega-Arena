@@ -3116,6 +3116,60 @@ Object.assign(trainerSpriteCandidates,{
   ]
 });
 
+// Ranked Z-A trainers without a dedicated portrait in the cached source index.
+// These are explicitly labeled class substitutes, not character-specific artwork.
+Object.assign(trainerSpriteCandidates,{
+  "za-xavi": [
+    {
+      "file": "schoolkid-gen6.png",
+      "artist": "kyledove",
+      "sourceLabel": "Class portrait substitute · Pokémon Showdown · kyledove"
+    }
+  ],
+  "za-rintaro": [
+    {
+      "file": "waiter-gen9.png",
+      "artist": "kyledove",
+      "sourceLabel": "Class portrait substitute · Pokémon Showdown · kyledove"
+    }
+  ],
+  "za-vinnie": [
+    {
+      "file": "officeworker-gen9.png",
+      "artist": "kyledove",
+      "sourceLabel": "Class portrait substitute · Pokémon Showdown · kyledove"
+    }
+  ],
+  "za-hugo": [
+    {
+      "file": "schoolkid-gen8.png",
+      "artist": "kyledove",
+      "sourceLabel": "Class portrait substitute · Pokémon Showdown · kyledove"
+    }
+  ],
+  "za-asami": [
+    {
+      "file": "furisodegirl-pink.png",
+      "artist": "Gnomowladny",
+      "sourceLabel": "Class portrait substitute · Pokémon Showdown · Gnomowladny"
+    }
+  ],
+  "za-mani": [
+    {
+      "file": "musician-gen9.png",
+      "artist": "kyledove",
+      "sourceLabel": "Class portrait substitute · Pokémon Showdown · kyledove"
+    }
+  ],
+  "za-griselle": [
+    {
+      "file": "flaregruntf.png",
+      "artist": "kyledove",
+      "sourceLabel": "Class portrait substitute · Pokémon Showdown · kyledove"
+    }
+  ]
+});
+
 // PWT assets: credited index matches where listed, original-game filenames otherwise.
 Object.assign(trainerSpriteCandidates,{
   "pwt-chase": [
