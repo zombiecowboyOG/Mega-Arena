@@ -353,10 +353,11 @@ export function chooseLeads(dex,party,_ignoredOpponentPreview=[],{doubles=false,
 // HP percentage, status, typing, stat stages, and field conditions. No opponent movesets.
 export class ArenaAI extends RandomPlayerAI {
  #readView;
- constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true,supportAware=true,dnaTrial='active',poisonTrial=false,danceTrial=false}={}){
-  super(stream,{mega:1});this.arenaDex=dex;this.#readView=(side,previewOnly=false)=>publicBattleView(battleStream.battle,side,{previewOnly,identities:this.visibleIdentities});this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.observedTypes=new Map();this.switchTurns=new Map();this.visibleIdentities=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;this.supportAware=supportAware;this.dnaTrial=dnaTrial;this.poisonTrial=poisonTrial;this.danceTrial=danceTrial;
+ #ownSide;
+ constructor(stream,dex,battleStream,{difficulty='normal',rng=Math.random,previewLeads=null,palace=false,counterAware=true,dynamicAware=true,supportAware=true,dnaTrial='active',poisonTrial=false,danceTrial=false,ownSide=null}={}){
+  super(stream,{mega:1});this.arenaDex=dex;this.#ownSide=ownSide;this.#readView=(side,previewOnly=false)=>publicBattleView(battleStream.battle,side,{previewOnly,identities:this.visibleIdentities});this.difficulty=difficulty;this.rng=rng;this.lastSwitchTurn=-100;this.observedAbilities=new Map();this.observedMoves=new Map();this.observedItems=new Map();this.observedTypes=new Map();this.switchTurns=new Map();this.visibleIdentities=new Map();this.previewLeads=previewLeads;this.palace=palace;this.counterAware=counterAware;this.dynamicAware=dynamicAware;this.supportAware=supportAware;this.dnaTrial=dnaTrial;this.poisonTrial=poisonTrial;this.danceTrial=danceTrial;
  }
- viewFor(side,previewOnly=false){return this.#readView(side,previewOnly);}
+ viewFor(side,previewOnly=false){if(!/^p[1-4]$/.test(side))throw Error('Invalid AI side');if(this.#ownSide===null)this.#ownSide=side;if(this.#ownSide!==side)throw Error('AI cannot request another trainer’s private view');return this.#readView(side,previewOnly);}
  observe(line){
   const [,kind,ident,value]=String(line).split('|');
   // Ignore team preview entirely, including all other trainers' species.

@@ -41,7 +41,7 @@ export async function simulateBattle(dex,team1,team2,focus,{difficulty='normal',
  if(!['singles','doubles'].includes(format))throw Error('Invalid playtest format.');
  if(format==='doubles'&&(team1.length<2||team2.length<2))throw Error('Doubles requires at least two Pokémon per team.');
  const battle=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(battle);
- const ai1=new ArenaAI(streams.p1,dex,battle,{difficulty,rng:rng1,previewLeads:previewLeads1,counterAware:counterAware1,dynamicAware:dynamicAware1,supportAware:supportAware1,dnaTrial:dnaTrial1,poisonTrial:poisonTrial1,danceTrial:danceTrial1}),ai2=new ArenaAI(streams.p2,dex,battle,{difficulty,rng:rng2});
+ const ai1=new ArenaAI(streams.p1,dex,battle,{difficulty,ownSide:'p1',rng:rng1,previewLeads:previewLeads1,counterAware:counterAware1,dynamicAware:dynamicAware1,supportAware:supportAware1,dnaTrial:dnaTrial1,poisonTrial:poisonTrial1,danceTrial:danceTrial1}),ai2=new ArenaAI(streams.p2,dex,battle,{difficulty,rng:rng2,ownSide:'p2'});
  const metrics=createMetrics(focus,dex);let outcome='incomplete',failure=null;
  let rejectFailure;const failed=new Promise((_,reject)=>{rejectFailure=reject});
  const opponent=ai2.start().catch(e=>{failure=e;rejectFailure(e)});

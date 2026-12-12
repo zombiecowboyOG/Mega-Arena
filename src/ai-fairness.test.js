@@ -42,6 +42,7 @@ for(const mode of Object.keys(modes))test('hidden sets, bench and queued action 
   assert.deepEqual(x,y,'public snapshots must be identical when only hidden information differs');
   assert.deepEqual(x,unqueued.ai.viewFor('p2'),'queued player move must not enter the snapshot');
   assert.ok(Object.isFrozen(x)&&Object.isFrozen(x.p1.active[0]));
+  assert.throws(()=>a.ai.viewFor('p1'),/another trainer/);
   const opponent=x.p1.active[0];
   assert.equal(opponent.hp,100);assert.equal(opponent.maxhp,100);
   for(const key of ['set','moves','moveSlots','ability','item','stats','storedStats','speed','lastMove','choice','activeRequest','side','battle'])assert.equal(opponent[key],undefined,key);

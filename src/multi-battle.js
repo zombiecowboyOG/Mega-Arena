@@ -74,7 +74,7 @@ export function multiChoices(battle,side,request,{mega=false}={}){
 export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.random,observer=null){
  const party=r.side?.pokemon||[];
  if(r.teamPreview){const picks=chooseLeads(dex,party,[],{difficulty,rng});return picks.length?leadChoice(picks,party.length):'default';}
- const ai=observer||new ArenaAI({},dex,{battle},{difficulty,rng});
+ const ai=observer||new ArenaAI({},dex,{battle},{difficulty,rng,ownSide:side});
  battle=isPublicBattleView(battle)?publicBattleView(battle,side):observer?observer.viewFor(side):publicBattleView(battle,side);
  const own=battle.sides.find(s=>s.id===side),self=own?.active?.[0];
  const opponents=battle.sides.filter(s=>s&&s!==own&&(battle.gameType==='freeforall'||Number(s.id.slice(1))%2!==Number(side.slice(1))%2));
@@ -133,7 +133,7 @@ export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.ran
 // no opponent sets or private requests are used in its scoring.
 export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest=()=>{},onLine=()=>{},onEnd=()=>{},onError=()=>{},onEntry=()=>{},onChoice=()=>{},royal=false,onStandings=()=>{},chooseAI=chooseMultiAI}){
  const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
- const observers=Object.fromEntries(keys.filter(k=>k!=='p1').map(k=>[k,new ArenaAI(streams[k],dex,stream,{difficulty})]));
+ const observers=Object.fromEntries(keys.filter(k=>k!=='p1').map(k=>[k,new ArenaAI(streams[k],dex,stream,{difficulty,ownSide:k})]));
  const lastAIChoice=new Map(),aiRecovery=new Map();
  let live=true,request=null,lastRequest=null,ended=false;const scoring=royal?createRoyalScoring():null;let hasFaint=false,royalPending=null,royalTimer=null;
  const close=()=>{live=false;if(royalTimer!==null)clearTimeout(royalTimer);Promise.resolve(streams.omniscient.writeEnd()).catch(()=>{});};
