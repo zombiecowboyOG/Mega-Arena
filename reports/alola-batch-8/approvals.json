@@ -2,7 +2,11 @@
   "benchmarkRun": "49006126332",
   "approved": [
     "nihilegomega",
-    "xurkitreemega"
+    "pheromosamega",
+    "xurkitreemega",
+    "kartanamega",
+    "buzzwolemega",
+    "celesteelamega"
   ],
   "approvedFormats": {
     "nihilegomega": [
@@ -10,14 +14,24 @@
       "doubles"
     ],
     "pheromosamega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "xurkitreemega": [
       "singles",
       "doubles"
     ],
     "kartanamega": [
-      "singles"
+      "singles",
+      "doubles"
+    ],
+    "buzzwolemega": [
+      "singles",
+      "doubles"
+    ],
+    "celesteelamega": [
+      "singles",
+      "doubles"
     ]
   },
   "approvedSets": {
@@ -96,6 +110,32 @@
         "ivs": {
           "hp": 31,
           "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Pheromosa",
+        "item": "Pheromosaite",
+        "ability": "Beast Boost",
+        "nature": "Naive",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spa": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Bug Buzz",
+          "Ice Beam",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
           "def": 31,
           "spa": 31,
           "spd": 31,
@@ -183,41 +223,171 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Kartana",
+        "item": "Kartanaite",
+        "ability": "Beast Boost",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Leaf Blade",
+          "Smart Strike",
+          "Sacred Sword",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "buzzwolemega": {
+      "singles": {
+        "species": "Buzzwole",
+        "item": "Buzzwolite",
+        "ability": "Beast Boost",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Leech Life",
+          "Drain Punch",
+          "Roost",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Buzzwole",
+        "item": "Buzzwolite",
+        "ability": "Beast Boost",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Leech Life",
+          "Drain Punch",
+          "Ice Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "celesteelamega": {
+      "singles": {
+        "species": "Celesteela",
+        "item": "Celesteelaite",
+        "ability": "Beast Boost",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flash Cannon",
+          "Air Slash",
+          "Leech Seed",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Celesteela",
+        "item": "Celesteelaite",
+        "ability": "Beast Boost",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flash Cannon",
+          "Air Slash",
+          "Protect",
+          "Wide Guard"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     }
   },
-  "pending": [
-    {
-      "focus": "buzzwolemega",
-      "format": "singles",
-      "variant": "triage"
-    },
-    {
-      "focus": "buzzwolemega",
-      "format": "doubles",
-      "variant": "offensive"
-    },
-    {
-      "focus": "pheromosamega",
-      "format": "doubles",
-      "variant": "mixed"
-    },
-    {
-      "focus": "celesteelamega",
-      "format": "singles",
-      "variant": "sustain"
-    },
-    {
-      "focus": "celesteelamega",
-      "format": "doubles",
-      "variant": "support"
-    },
-    {
-      "focus": "kartanamega",
-      "format": "doubles",
-      "variant": "protect"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
-  "notes": "Six baseline configurations approved and locked. Matched retests preserve teams, opponents and seeds. No changes to canonical stats, abilities, typing or learnsets."
+  "notes": "Six baseline configurations approved and locked. Matched retests preserve teams, opponents and seeds. No changes to canonical stats, abilities, typing or learnsets. All six retests approved, including the more sustainable Buzzwole singles set. No canonical revisions.",
+  "finalSelections": {
+    "buzzwolemega:singles": {
+      "variant": "triage",
+      "winRate": 61
+    },
+    "buzzwolemega:doubles": {
+      "variant": "offensive",
+      "winRate": 59
+    },
+    "pheromosamega:doubles": {
+      "variant": "mixed",
+      "winRate": 50
+    },
+    "celesteelamega:singles": {
+      "variant": "sustain",
+      "winRate": 65
+    },
+    "celesteelamega:doubles": {
+      "variant": "support",
+      "winRate": 59
+    },
+    "kartanamega:doubles": {
+      "variant": "protect",
+      "winRate": 56.99999999999999
+    }
+  },
+  "retestRun": "49007284074"
 }
