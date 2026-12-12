@@ -1233,7 +1233,7 @@ export const remainingMegaEntries=[
       50
     ],
     513,
-    [],
+    ["Bullet Punch"],
     []
   ],
   [

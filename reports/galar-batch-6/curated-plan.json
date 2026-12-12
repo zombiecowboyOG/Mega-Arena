@@ -1,6 +1,6 @@
 {
-  "status": "eight approved; four retests pending",
-  "canonicalChanges": false,
+  "status": "approved",
+  "canonicalChanges": true,
   "plan": {
     "obstagoonmega": {
       "ability": "Guts",
@@ -12,19 +12,13 @@
         "spd": 4
       },
       "singles": [
-        [
-          "Knock Off",
-          "Night Slash"
-        ],
+        "Knock Off",
         "Double-Edge",
         "Obstruct",
         "Close Combat"
       ],
       "doubles": [
-        [
-          "Knock Off",
-          "Night Slash"
-        ],
+        "Knock Off",
         "Double-Edge",
         "Close Combat",
         "Obstruct"
@@ -50,11 +44,8 @@
       "singles": [
         "Iron Head",
         "Close Combat",
-        [
-          "Knock Off",
-          "Crunch"
-        ],
-        "Swords Dance"
+        "Knock Off",
+        "Bullet Punch"
       ],
       "doubles": [
         "Iron Head",
@@ -73,24 +64,18 @@
     },
     "cursolamega": {
       "ability": "Weak Armor",
-      "nature": "Modest",
+      "nature": "Bold",
       "role": "bulkySpecial",
       "evs": {
         "hp": 252,
-        "spa": 252,
-        "spd": 4
+        "def": 252,
+        "spa": 4
       },
       "singles": [
         "Shadow Ball",
-        [
-          "Power Gem",
-          "Ancient Power"
-        ],
+        "Power Gem",
         "Earth Power",
-        [
-          "Strength Sap",
-          "Calm Mind"
-        ]
+        "Strength Sap"
       ],
       "doubles": [
         "Shadow Ball",
@@ -248,5 +233,10 @@
         "Strength Sap"
       ]
     }
+  },
+  "learnsetAdditions": {
+    "Perrserker": [
+      "Bullet Punch"
+    ]
   }
 }

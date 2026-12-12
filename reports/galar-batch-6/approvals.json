@@ -1,16 +1,21 @@
 {
   "benchmarkRun": "49026242801",
   "approved": [
+    "perrserkermega",
+    "cursolamega",
     "sirfetchdmega",
     "mrrimemega",
-    "runerigusmega"
+    "runerigusmega",
+    "obstagoonmega"
   ],
   "approvedFormats": {
     "perrserkermega": [
-      "doubles"
+      "doubles",
+      "singles"
     ],
     "cursolamega": [
-      "doubles"
+      "doubles",
+      "singles"
     ],
     "sirfetchdmega": [
       "singles",
@@ -21,6 +26,10 @@
       "doubles"
     ],
     "runerigusmega": [
+      "singles",
+      "doubles"
+    ],
+    "obstagoonmega": [
       "singles",
       "doubles"
     ]
@@ -52,6 +61,32 @@
           "spd": 31,
           "spe": 0
         }
+      },
+      "singles": {
+        "species": "Perrserker",
+        "item": "Perrserkerite",
+        "ability": "Tough Claws",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Iron Head",
+          "Close Combat",
+          "Knock Off",
+          "Bullet Punch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "cursolamega": {
@@ -70,6 +105,32 @@
           "Power Gem",
           "Earth Power",
           "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "singles": {
+        "species": "Cursola",
+        "item": "Cursolaite",
+        "ability": "Weak Armor",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spa": 4
+        },
+        "moves": [
+          "Shadow Ball",
+          "Power Gem",
+          "Earth Power",
+          "Strength Sap"
         ],
         "level": 100,
         "ivs": {
@@ -243,31 +304,64 @@
           "spe": 0
         }
       }
+    },
+    "obstagoonmega": {
+      "singles": {
+        "species": "Obstagoon",
+        "item": "Obstagoonite",
+        "ability": "Guts",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Knock Off",
+          "Double-Edge",
+          "Obstruct",
+          "Close Combat"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Obstagoon",
+        "item": "Obstagoonite",
+        "ability": "Guts",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Knock Off",
+          "Double-Edge",
+          "Close Combat",
+          "Obstruct"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
     }
   },
-  "pending": [
-    {
-      "focus": "obstagoonmega",
-      "format": "singles",
-      "variant": "counterstance-ai"
-    },
-    {
-      "focus": "obstagoonmega",
-      "format": "doubles",
-      "variant": "counterstance-ai"
-    },
-    {
-      "focus": "perrserkermega",
-      "format": "singles",
-      "variant": "bullet-punch"
-    },
-    {
-      "focus": "cursolamega",
-      "format": "singles",
-      "variant": "physical-bulk"
-    }
-  ],
-  "canonicalChanges": false,
+  "pending": [],
+  "canonicalChanges": true,
   "finalSelections": [
     {
       "focus": "perrserkermega",
@@ -324,7 +418,41 @@
       "variant": "control",
       "winRate": 63,
       "megaAbility": "Wandering Spirit"
+    },
+    {
+      "focus": "obstagoonmega",
+      "format": "singles",
+      "variant": "counterstance-ai",
+      "winRate": 66,
+      "megaAbility": "Counterstance"
+    },
+    {
+      "focus": "obstagoonmega",
+      "format": "doubles",
+      "variant": "counterstance-ai",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Counterstance"
+    },
+    {
+      "focus": "perrserkermega",
+      "format": "singles",
+      "variant": "bullet-punch",
+      "winRate": 49,
+      "megaAbility": "Steely Spirit"
+    },
+    {
+      "focus": "cursolamega",
+      "format": "singles",
+      "variant": "physical-bulk",
+      "winRate": 44,
+      "megaAbility": "Solid Rock"
     }
   ],
-  "notes": "Eight configurations approved. Counterstance retains canonical contact-block Attack boost; protection-hook handling and AI utility corrected with real-battle regression. Bullet Punch experimental if absent. No stat, type or ability changes."
+  "notes": "Eight configurations approved. Counterstance retains canonical contact-block Attack boost; protection-hook handling and AI utility corrected with real-battle regression. Bullet Punch experimental if absent. No stat, type or ability changes. All twelve configurations approved; Bullet Punch permanently approved, Cursola Bold HP/Def retained, Counterstance correction verified. Self-boost telemetry discrepancy remains open for audit.",
+  "finalRetestRun": "49026958926",
+  "learnsetAdditions": {
+    "Perrserker": [
+      "Bullet Punch"
+    ]
+  }
 }

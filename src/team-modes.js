@@ -60,11 +60,11 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
  const team=[mega],pool=regulars(dex,catalog);
  // Approved Gourgeist Super, Toucannon and Gumshoos Trick Room retests: reproduce the tested six-member lineup.
- if(format==='doubles'&&['gourgeistsupermega','toucannonmega','gumshoosmega','sandslashalolamega','mukalolamega','exeggutoralolamega','stunfiskgalarmega','slowbrogalarmega','avalugghisuimega','mudsdalemega','lurantismega','toxapexmega','bewearmega','orangurumega','komalamega','turtonatormega','dhelmisemega','guzzlordmega','necrozmamega','necrozmadawnwingsmega','stakatakamega','melmetalmega','greedentmega','appletunmega','grapploctmega','hatterenemega','pincurchinmega','cursolamega','runerigusmega'].includes(megaId)){
+ if(format==='doubles'&&['gourgeistsupermega','toucannonmega','gumshoosmega','sandslashalolamega','mukalolamega','exeggutoralolamega','stunfiskgalarmega','slowbrogalarmega','avalugghisuimega','mudsdalemega','lurantismega','toxapexmega','bewearmega','orangurumega','komalamega','turtonatormega','dhelmisemega','guzzlordmega','necrozmamega','necrozmadawnwingsmega','stakatakamega','melmetalmega','greedentmega','appletunmega','grapploctmega','hatterenemega','pincurchinmega','cursolamega','runerigusmega','copperajahmega','arctozoltmega'].includes(megaId)){
   const slow=(species,item,ability,nature,evs,moves,atk=31)=>({species,item,ability,nature,evs,moves,level:100,ivs:{hp:31,atk,def:31,spa:31,spd:31,spe:0}});
   return [copy(mega.set),cresseliaSet(),
    slow('Hariyama','Flame Orb','Guts','Brave',{hp:252,atk:252,spd:4},['Fake Out','Close Combat','Facade','Wide Guard']),
-   slow('Torkoal','Charcoal',['turtonatormega','guzzlordmega','necrozmamega','necrozmadawnwingsmega','stakatakamega','melmetalmega','greedentmega','appletunmega','grapploctmega','hatterenemega','pincurchinmega','cursolamega','runerigusmega'].includes(megaId)?'White Smoke':'Drought','Quiet',{hp:252,spa:252,spd:4},['Eruption','Heat Wave','Earth Power','Protect'],0),
+   slow('Torkoal','Charcoal',['turtonatormega','guzzlordmega','necrozmamega','necrozmadawnwingsmega','stakatakamega','melmetalmega','greedentmega','appletunmega','grapploctmega','hatterenemega','pincurchinmega','cursolamega','runerigusmega','copperajahmega','arctozoltmega'].includes(megaId)?'White Smoke':'Drought','Quiet',{hp:252,spa:252,spd:4},['Eruption','Heat Wave','Earth Power','Protect'],0),
    slow('Rhyperior','Weakness Policy','Solid Rock','Brave',{hp:252,atk:252,spd:4},['Rock Slide','High Horsepower','Ice Punch','Protect']),
    slow('Amoonguss','Rocky Helmet','Regenerator','Sassy',{hp:252,spd:252,def:4},['Rage Powder','Spore','Pollen Puff','Protect'],0)].slice(0,size);
  }
@@ -182,7 +182,7 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
   }
  }
  // Approved Hisuian Typhlosion Tailwind partnership.
- if(format==='doubles'&&['typhlosionhisuimega','emolgamega','blacephalonmega','corviknightmega','flapplemega','centiskorchmega','stonjournermega','sirfetchdmega'].includes(megaId)&&size>=2){
+ if(format==='doubles'&&['typhlosionhisuimega','emolgamega','blacephalonmega','corviknightmega','flapplemega','centiskorchmega','stonjournermega','sirfetchdmega','dracozoltmega','dracovishmega'].includes(megaId)&&size>=2){
   const partner=pool.find(p=>p.id==='whimsicott');
   if(partner){
    const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
@@ -213,6 +213,16 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
    const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));team.splice(existing<0?1:existing,1);
    team.splice(1,0,{...partner,set:steel?{species:'Metagross',item:'Assault Vest',ability:'Clear Body',nature:'Adamant',evs:{hp:252,atk:252,spd:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},moves:['Meteor Mash','Bullet Punch','Stomping Tantrum','Ice Punch'],level:100}:{species:'Volcarona',item:'Heavy-Duty Boots',ability:'Flame Body',nature:'Timid',evs:{spa:252,spe:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Quiver Dance','Fiery Dance','Rage Powder','Protect'],level:100}});
   }
+ }
+ // Arctovish retains Slush Rush after Mega Evolution; snow and Aurora Veil support both formats.
+ if(megaId==='arctovishmega'&&size>=2){
+  const partner=pool.find(p=>p.id==='ninetalesalola');
+  if(partner){const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));team.splice(existing<0?1:existing,1);team.splice(1,0,{...partner,set:{species:'Ninetales-Alola',ability:'Snow Warning',item:'Light Clay',nature:'Timid',evs:{hp:252,spe:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Blizzard','Moonblast','Aurora Veil',format==='doubles'?'Protect':'Encore'],level:100}});}
+ }
+ // Dedicated Singles Trick Room pivot for the slowest fossils and Copperajah.
+ if(format==='singles'&&['copperajahmega','arctozoltmega'].includes(megaId)&&size>=2){
+  const partner=pool.find(p=>p.id==='cresselia');
+  if(partner){const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));team.splice(existing<0?1:existing,1);team.splice(1,0,{...partner,set:{species:'Cresselia',ability:'Levitate',item:'Mental Herb',nature:'Relaxed',evs:{hp:252,def:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:0},moves:['Trick Room','Psychic','Moonlight','Lunar Dance'],level:100}});}
  }
  return team.map(p=>copy(p.set));
 }

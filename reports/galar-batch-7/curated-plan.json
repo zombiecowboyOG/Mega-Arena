@@ -1,0 +1,247 @@
+{
+  "status": "pending competitive review",
+  "canonicalChanges": false,
+  "plan": {
+    "copperajahmega": {
+      "ability": "Heavy Metal",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Heavy Slam",
+        "Earthquake",
+        "Heat Crash",
+        [
+          "Power Whip",
+          "Stone Edge",
+          "Superpower"
+        ]
+      ],
+      "doubles": [
+        "Heavy Slam",
+        [
+          "High Horsepower",
+          "Stomping Tantrum",
+          "Earthquake"
+        ],
+        "Heat Crash",
+        "Protect"
+      ],
+      "doublesNature": "Brave",
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 0,
+      "doublesSpeedIV": 0
+    },
+    "dracozoltmega": {
+      "ability": "Volt Absorb",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Bolt Beak",
+        [
+          "Dragon Claw",
+          "Outrage"
+        ],
+        "Earthquake",
+        [
+          "Fire Fang",
+          "Low Kick"
+        ]
+      ],
+      "doubles": [
+        "Bolt Beak",
+        [
+          "Dragon Claw",
+          "Outrage"
+        ],
+        [
+          "High Horsepower",
+          "Stomping Tantrum",
+          "Fire Fang"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Adamant",
+      "doublesEvs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "arctozoltmega": {
+      "ability": "Slush Rush",
+      "nature": "Brave",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Bolt Beak",
+        [
+          "Icicle Crash",
+          "Ice Fang"
+        ],
+        "Freeze-Dry",
+        [
+          "Low Kick",
+          "Stomping Tantrum",
+          "Rock Slide"
+        ]
+      ],
+      "doubles": [
+        "Bolt Beak",
+        [
+          "Icicle Crash",
+          "Ice Fang"
+        ],
+        "Freeze-Dry",
+        "Protect"
+      ],
+      "doublesNature": "Brave",
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 0,
+      "doublesSpeedIV": 0
+    },
+    "dracovishmega": {
+      "ability": "Strong Jaw",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Fishious Rend",
+        [
+          "Dragon Claw",
+          "Dragon Rush",
+          "Outrage"
+        ],
+        "Crunch",
+        [
+          "Psychic Fangs",
+          "Ice Fang"
+        ]
+      ],
+      "doubles": [
+        "Fishious Rend",
+        [
+          "Dragon Claw",
+          "Dragon Rush",
+          "Outrage"
+        ],
+        [
+          "Psychic Fangs",
+          "Crunch",
+          "Ice Fang"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Adamant",
+      "doublesEvs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "arctovishmega": {
+      "ability": "Slush Rush",
+      "nature": "Naughty",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Fishious Rend",
+        [
+          "Icicle Crash",
+          "Ice Fang"
+        ],
+        "Freeze-Dry",
+        "Crunch"
+      ],
+      "doubles": [
+        "Fishious Rend",
+        [
+          "Icicle Crash",
+          "Ice Fang"
+        ],
+        "Freeze-Dry",
+        "Protect"
+      ],
+      "doublesNature": "Naughty",
+      "doublesEvs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "dragapultmega": {
+      "ability": "Infiltrator",
+      "nature": "Naive",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spa": 4
+      },
+      "singles": [
+        "Dragon Darts",
+        "Shadow Ball",
+        "Flamethrower",
+        "U-turn"
+      ],
+      "doubles": [
+        "Dragon Darts",
+        "Shadow Ball",
+        "Flamethrower",
+        "Protect"
+      ],
+      "doublesNature": "Naive",
+      "doublesEvs": {
+        "atk": 252,
+        "spe": 252,
+        "spa": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    }
+  },
+  "teamSupport": {
+    "copperajahmega": "Cresselia Trick Room both formats (Lunar Dance pivot singles)",
+    "dracozoltmega": "Prankster Tailwind Whimsicott doubles",
+    "arctozoltmega": "Cresselia Trick Room both formats (Lunar Dance pivot singles)",
+    "dracovishmega": "Prankster Tailwind Whimsicott doubles",
+    "arctovishmega": "Alolan Ninetales Snow Warning / Aurora Veil both formats",
+    "dragapultmega": "mixed fast attacker with standard complementary lineup"
+  },
+  "notes": "Six live roster Megas, no stat/type/ability/learnset changes. Bolt Beak and Fishious Rend prioritize speed control; Arctozolt alternates Electric and Ice under Thermal Shock and uses Trick Room since its Mega no longer has Slush Rush. Candidate move slots preflight validated. Counterstance self-boost telemetry discrepancy remains for later audit."
+}
