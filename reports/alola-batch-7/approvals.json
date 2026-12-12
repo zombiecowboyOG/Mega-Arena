@@ -1,0 +1,213 @@
+{
+  "benchmarkRun": "49003945073",
+  "approved": [
+    "tapubulumega",
+    "tapufinimega"
+  ],
+  "approvedFormats": {
+    "tapubulumega": [
+      "singles",
+      "doubles"
+    ],
+    "tapufinimega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "tapubulumega": {
+      "singles": {
+        "species": "Tapu Bulu",
+        "item": "Tapu Bulunite",
+        "ability": "Grassy Surge",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Wood Hammer",
+          "Megahorn",
+          "Swords Dance",
+          "Close Combat"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Tapu Bulu",
+        "item": "Tapu Bulunite",
+        "ability": "Grassy Surge",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Wood Hammer",
+          "Megahorn",
+          "Close Combat",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "tapufinimega": {
+      "singles": {
+        "species": "Tapu Fini",
+        "item": "Tapu Finite",
+        "ability": "Misty Surge",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Surf",
+          "Moonblast",
+          "Calm Mind",
+          "Ice Beam"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Tapu Fini",
+        "item": "Tapu Finite",
+        "ability": "Misty Surge",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moonblast",
+          "Ice Beam",
+          "Calm Mind",
+          "Muddy Water"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "tapukokomega",
+      "format": "singles",
+      "variant": "special"
+    },
+    {
+      "focus": "tapukokomega",
+      "format": "singles",
+      "variant": "mixed"
+    },
+    {
+      "focus": "tapukokomega",
+      "format": "doubles",
+      "variant": "special"
+    },
+    {
+      "focus": "tapukokomega",
+      "format": "doubles",
+      "variant": "mixed"
+    },
+    {
+      "focus": "tapulelemega",
+      "format": "singles",
+      "variant": "immediate"
+    },
+    {
+      "focus": "tapulelemega",
+      "format": "doubles",
+      "variant": "immediate"
+    },
+    {
+      "focus": "solgaleomega",
+      "format": "singles",
+      "variant": "standard"
+    },
+    {
+      "focus": "solgaleomega",
+      "format": "singles",
+      "variant": "legendary"
+    },
+    {
+      "focus": "solgaleomega",
+      "format": "doubles",
+      "variant": "standard"
+    },
+    {
+      "focus": "solgaleomega",
+      "format": "doubles",
+      "variant": "legendary"
+    },
+    {
+      "focus": "lunalamega",
+      "format": "singles",
+      "variant": "standard"
+    },
+    {
+      "focus": "lunalamega",
+      "format": "singles",
+      "variant": "legendary"
+    },
+    {
+      "focus": "lunalamega",
+      "format": "doubles",
+      "variant": "standard"
+    },
+    {
+      "focus": "lunalamega",
+      "format": "doubles",
+      "variant": "legendary"
+    }
+  ],
+  "legendaryPanel": [
+    "lugiamega",
+    "hoohmega",
+    "dialgamega",
+    "palkiamega",
+    "giratinamega",
+    "reshirammega",
+    "zekrommega",
+    "xerneasmega",
+    "yveltalmega",
+    "mewtwomegay"
+  ],
+  "canonicalChanges": false,
+  "notes": "Approved Bulu and Fini baseline sets locked. Standard retests preserve opposing lineups, focus teammates and seeds; restricted legendary comparison substitutes the ten specified legendary Mega opponent teams, retaining focus teammates and seeds."
+}
