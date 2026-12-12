@@ -1476,7 +1476,9 @@ export const remainingMegaEntries=[
       30
     ],
     528,
-    ["Trick Room"],
+    [
+      "Trick Room"
+    ],
     []
   ],
   [
@@ -1510,7 +1512,9 @@ export const remainingMegaEntries=[
       55
     ],
     530,
-    ["Trick Room"],
+    [
+      "Trick Room"
+    ],
     []
   ],
   [
