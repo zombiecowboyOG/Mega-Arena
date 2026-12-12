@@ -4,7 +4,8 @@
     "dracozoltmega",
     "dracovishmega",
     "arctovishmega",
-    "dragapultmega"
+    "dragapultmega",
+    "arctozoltmega"
   ],
   "approvedFormats": {
     "copperajahmega": [
@@ -23,6 +24,10 @@
       "doubles"
     ],
     "dragapultmega": [
+      "singles",
+      "doubles"
+    ],
+    "arctozoltmega": [
       "singles",
       "doubles"
     ]
@@ -271,26 +276,70 @@
           "spe": 31
         }
       }
+    },
+    "arctozoltmega": {
+      "singles": {
+        "species": "Arctozolt",
+        "item": "Arctozoltite",
+        "ability": "Slush Rush",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bolt Beak",
+          "Icicle Crash",
+          "Freeze-Dry",
+          "Trick Room"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "doubles": {
+        "species": "Arctozolt",
+        "item": "Arctozoltite",
+        "ability": "Slush Rush",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bolt Beak",
+          "Icicle Crash",
+          "Freeze-Dry",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
     }
   },
   "pending": [
     {
       "focus": "copperajahmega",
       "format": "singles",
-      "variant": "trick-room"
-    },
-    {
-      "focus": "arctozoltmega",
-      "format": "singles",
-      "variant": "thermal-room"
-    },
-    {
-      "focus": "arctozoltmega",
-      "format": "doubles",
-      "variant": "thermal-ai"
+      "variant": "special-bulk-room"
     }
   ],
-  "canonicalChanges": false,
+  "canonicalChanges": true,
   "finalSelections": [
     {
       "focus": "copperajahmega",
@@ -354,7 +403,27 @@
       "variant": "control",
       "winRate": 48,
       "megaAbility": "Infiltrator"
+    },
+    {
+      "focus": "arctozoltmega",
+      "format": "singles",
+      "variant": "thermal-room",
+      "winRate": 50,
+      "megaAbility": "Thermal Shock"
+    },
+    {
+      "focus": "arctozoltmega",
+      "format": "doubles",
+      "variant": "thermal-ai",
+      "winRate": 70,
+      "megaAbility": "Thermal Shock"
     }
   ],
-  "notes": "Nine configurations approved. Trick Room experimental if absent; Thermal Shock state and AI damage estimate audited, with explicit activation telemetry and actual battle regression. No stats, types or ability design changes."
+  "notes": "Nine configurations approved. Trick Room experimental if absent; Thermal Shock state and AI damage estimate audited, with explicit activation telemetry and actual battle regression. No stats, types or ability design changes. Arctozolt approved in both formats, Thermal Shock regression passed and Trick Room permanent. Copperajah Trick Room remains experimental for the special bulk final replay.",
+  "firstRetestRun": "49031146222",
+  "learnsetAdditions": {
+    "Arctozolt": [
+      "Trick Room"
+    ]
+  }
 }
