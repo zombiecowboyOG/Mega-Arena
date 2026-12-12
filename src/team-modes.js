@@ -128,12 +128,21 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
   }
  }
  // Approved support Megas: use the tested offensive partner in generated doubles teams only.
- if(format==='doubles'&&['pluslemega','minunmega','volbeatmega','ribombeemega','tsareenamega','pyukumukumega'].includes(megaId)&&size>=2){
+ if(format==='doubles'&&['pluslemega','minunmega','volbeatmega','ribombeemega','tsareenamega','pyukumukumega','eldegossmega'].includes(megaId)&&size>=2){
   const partner=pool.find(p=>p.id==='garchomp');
   if(partner){
    const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
    team.splice(existing<0?1:existing,1);
    team.splice(1,0,{...partner,set:{species:'Garchomp',ability:'Rough Skin',item:'Life Orb',nature:'Jolly',evs:{atk:252,spe:252,hp:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},moves:['Dragon Claw','Stomping Tantrum','Rock Slide','Protect'],level:100}});
+  }
+ }
+ // Coalossal's resisted Lava Plume partner can activate Steam Engine without a fourfold Water hit.
+ if(format==='doubles'&&megaId==='coalossalmega'&&size>=2){
+  const partner=pool.find(p=>p.id==='heatran');
+  if(partner){
+   const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
+   team.splice(existing<0?1:existing,1);
+   team.splice(1,0,{...partner,set:{species:'Heatran',item:'Shuca Berry',ability:'Flash Fire',nature:'Timid',evs:{hp:252,spe:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Lava Plume','Flash Cannon','Earth Power','Protect'],level:100}});
   }
  }
  // Approved Hisuian Typhlosion Tailwind partnership.

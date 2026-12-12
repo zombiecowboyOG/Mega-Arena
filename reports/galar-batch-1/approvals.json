@@ -4,6 +4,7 @@
   "approved": [
     "cinderacemega",
     "inteleonmega",
+    "greedentmega",
     "corviknightmega",
     "orbeetlemega",
     "rillaboommega"
@@ -18,6 +19,7 @@
       "doubles"
     ],
     "greedentmega": [
+      "singles",
       "doubles"
     ],
     "corviknightmega": [
@@ -158,6 +160,32 @@
           "Body Press",
           "High Horsepower",
           "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "singles": {
+        "species": "Greedent",
+        "item": "Greedentite",
+        "ability": "Cheek Pouch",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Press",
+          "Body Slam",
+          "Crunch",
+          "High Horsepower"
         ],
         "level": 100,
         "ivs": {
@@ -333,13 +361,7 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "greedentmega",
-      "format": "singles",
-      "variant": "body-press"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": true,
   "abilityRevision": {
     "focus": "rillaboommega",
@@ -424,7 +446,15 @@
       "variant": "punk-rock",
       "winRate": 56.99999999999999,
       "megaAbility": "Punk Rock"
+    },
+    {
+      "focus": "greedentmega",
+      "format": "singles",
+      "variant": "body-press",
+      "winRate": 51,
+      "megaAbility": "Winter Stores"
     }
   ],
-  "notes": "Approved eleven configurations including Punk Rock Rillaboom; only Greedent Singles pending. Greedent retest changes moves and EVs only, not canonical design. Matched opponent and focus teammate sets and seeds."
+  "notes": "Approved eleven configurations including Punk Rock Rillaboom; only Greedent Singles pending. Greedent retest changes moves and EVs only, not canonical design. Matched opponent and focus teammate sets and seeds. Greedent Singles Body Press retest approved. All twelve configurations now locked.",
+  "greedentRetestRun": "49016964497"
 }
