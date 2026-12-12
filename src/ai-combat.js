@@ -7,7 +7,7 @@ const damaging=m=>m.category==='Physical'||m.category==='Special';
 const rain=['raindance','primordialsea'],sun=['sunnyday','desolateland'],snow=['snow','snowscape','hail'];
 export function hitChance(move,self,foe,ctx={}){
  const a=id(ctx.ability||self?.ability||''),f=id(foe?.ability||'');
- if(move.accuracy===true||a==='noguard'||f==='noguard')return 1;
+ if(move.accuracy===true||a==='noguard'||f==='noguard'||a==='desertprison'&&move.volatileStatus==='partiallytrapped')return 1;
  if(['thunder','hurricane'].includes(move.id)&&rain.includes(ctx.weather)||move.id==='blizzard'&&snow.includes(ctx.weather)||move.id==='toxic'&&self?.types?.includes('Poison'))return 1;
  let accuracy=['thunder','hurricane'].includes(move.id)&&sun.includes(ctx.weather)?50:move.accuracy||100;
  const stage=clamp((ctx.boosts?.accuracy||0)-(foe?.boosts?.evasion||0),-6,6);

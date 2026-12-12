@@ -225,7 +225,15 @@ export function scoreAction(dex,move,form,foe,ctx={}){
    score+=Math.max(-150,Math.min(120,accurate-previous));
   }
  }
- const strategic=strategicMoveScore(move,score,self,foe,ctx);
+ let strategic=strategicMoveScore(move,score,self,foe,ctx);
+ // A binding hit has ordinary direct damage plus later residual damage. Keep
+ // immediate KO estimates separate and discount the chance of remaining active.
+ if(id(ctx.ability)==='desertprison'&&move.volatileStatus==='partiallytrapped'&&base>0&&!foe.bound&&!foe.substitute&&!['magicguard','shielddust'].includes(id(foe.ability||''))){
+  const direct=offense(dex,move,form,foe,ctx)*.0035,remaining=Math.max(0,(foe.hp??1)-direct);
+  const incoming=ctx.incoming??.25,survival=incoming>=(ctx.hp??1)*.88?.15:incoming>=(ctx.hp??1)*.45?.65:1;
+  const ticks=ctx.doubles?1.6:2;
+  strategic+=Math.min(remaining,ticks/6)*survival/.0035;
+ }
  if(!ctx.poisonTrial)return strategic;
  const poisoned=['psn','tox'].includes(foe.status),eligible=!foe.status&&!foe.substitute&&!foe.types.includes('Steel')&&!foe.types.includes('Poison')&&!['immunity','purifyingsalt','pastelveil','goodasgold','magicbounce'].includes(id(foe.ability||''))&&!(ctx.terrain==='mistyterrain'&&foe.grounded);
  if(move.id==='toxic'&&eligible&&base>0&&ctx.hp>.20)return strategic+95;
@@ -385,7 +393,7 @@ export class ArenaAI extends RandomPlayerAI {
   const known=this.observedAbilities.get(key)||(new Set(abilities).size===1?abilities[0]:'');
   const record=this.observedMoves.get(key),item=this.observedItems.get(key);
   // Public health is a percentage, not the opposing exact HP or EV spread.
-  return {types:this.observedTypes?.get(key)||s?.types||[],weightkg:s?.weightkg,mega:!!s?.isMega,baseStats:s?.baseStats||{hp:85,atk:85,def:85,spa:85,spd:85,spe:85},hp:p.maxhp?Math.ceil(100*p.hp/p.maxhp)/100:1,status:p.status||'',boosts:p.boosts||{},ability:known,grounded:!(this.observedTypes?.get(key)||s?.types||[]).includes('Flying')&&id(known)!=='levitate'&&id(item||'')!=='airballoon',item,itemKnown:this.observedItems.has(key),moves:[...(record?.moves||[])].map(n=>this.arenaDex.moves.get(n)),lastMove:record?.last||'',lastMoveCategory:record?.last?this.arenaDex.moves.get(record.last).category:'',powerSplit:!!p.volatiles?.powersplit,substitute:!!p.volatiles?.substitute,taunt:!!p.volatiles?.taunt,encore:!!p.volatiles?.encore,seeded:!!p.volatiles?.leechseed,yawn:!!p.volatiles?.yawn,protectLast:!!p.volatiles?.stall,conditions:side?.sideConditions||{},tailwind:!!side?.sideConditions?.tailwind};
+  return {types:this.observedTypes?.get(key)||s?.types||[],weightkg:s?.weightkg,mega:!!s?.isMega,baseStats:s?.baseStats||{hp:85,atk:85,def:85,spa:85,spd:85,spe:85},hp:p.maxhp?Math.ceil(100*p.hp/p.maxhp)/100:1,status:p.status||'',boosts:p.boosts||{},ability:known,grounded:!(this.observedTypes?.get(key)||s?.types||[]).includes('Flying')&&id(known)!=='levitate'&&id(item||'')!=='airballoon',item,itemKnown:this.observedItems.has(key),moves:[...(record?.moves||[])].map(n=>this.arenaDex.moves.get(n)),lastMove:record?.last||'',lastMoveCategory:record?.last?this.arenaDex.moves.get(record.last).category:'',powerSplit:!!p.volatiles?.powersplit,substitute:!!p.volatiles?.substitute,taunt:!!p.volatiles?.taunt,encore:!!p.volatiles?.encore,seeded:!!p.volatiles?.leechseed,bound:!!p.volatiles?.partiallytrapped,yawn:!!p.volatiles?.yawn,protectLast:!!p.volatiles?.stall,conditions:side?.sideConditions||{},tailwind:!!side?.sideConditions?.tailwind};
  }
  incoming(form,own,foe,ctx){
   if(!foe.types.length)return 0;

@@ -5,7 +5,7 @@ const snapshots=new WeakSet();
 const ids=['p1','p2','p3','p4'];
 const stats=['hp','atk','def','spa','spd','spe'];
 const stages=['atk','def','spa','spd','spe','accuracy','evasion'];
-const publicVolatiles=['powersplit','substitute','taunt','encore','leechseed','yawn','stall'];
+const publicVolatiles=['powersplit','substitute','taunt','encore','leechseed','yawn','stall','partiallytrapped'];
 const ownVolatiles=[...publicVolatiles,'charge','focusenergy','destinybond'];
 const sideEffects=['stealthrock','spikes','toxicspikes','stickyweb','reflect','lightscreen','auroraveil','tailwind','safeguard','mist','wish','healingwish','lunardance','luckychant','wideguard','quickguard','matblock','craftyshield'];
 const strings=v=>typeof v==='string'?v:'';

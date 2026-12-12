@@ -1,0 +1,342 @@
+{
+  "benchmarkRun": "49019108676",
+  "approved": [
+    "appletunmega",
+    "barraskewdamega",
+    "toxtricitymega"
+  ],
+  "approvedFormats": {
+    "appletunmega": [
+      "singles",
+      "doubles"
+    ],
+    "sandacondamega": [
+      "singles"
+    ],
+    "cramorantmega": [
+      "singles"
+    ],
+    "barraskewdamega": [
+      "singles",
+      "doubles"
+    ],
+    "toxtricitymega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "appletunmega": {
+      "singles": {
+        "species": "Appletun",
+        "item": "Appletunite",
+        "ability": "Thick Fat",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Apple Acid",
+          "Dragon Pulse",
+          "Leech Seed",
+          "Recover"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Appletun",
+        "item": "Appletunite",
+        "ability": "Thick Fat",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Apple Acid",
+          "Dragon Pulse",
+          "Recover",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "sandacondamega": {
+      "singles": {
+        "species": "Sandaconda",
+        "item": "Sandacondaite",
+        "ability": "Shed Skin",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sand Tomb",
+          "Earthquake",
+          "Stone Edge",
+          "Glare"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "cramorantmega": {
+      "singles": {
+        "species": "Cramorant",
+        "item": "Cramorantite",
+        "ability": "Gulp Missile",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Scald",
+          "Hurricane",
+          "Ice Beam",
+          "Roost"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "barraskewdamega": {
+      "singles": {
+        "species": "Barraskewda",
+        "item": "Barraskewdaite",
+        "ability": "Swift Swim",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Liquidation",
+          "Close Combat",
+          "Psychic Fangs",
+          "Aqua Jet"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Barraskewda",
+        "item": "Barraskewdaite",
+        "ability": "Swift Swim",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Liquidation",
+          "Close Combat",
+          "Psychic Fangs",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "toxtricitymega": {
+      "singles": {
+        "species": "Toxtricity",
+        "item": "Toxtricityite",
+        "ability": "Punk Rock",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Overdrive",
+          "Sludge Wave",
+          "Boomburst",
+          "Volt Switch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Toxtricity",
+        "item": "Toxtricityite",
+        "ability": "Punk Rock",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Overdrive",
+          "Sludge Bomb",
+          "Boomburst",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "flapplemega",
+      "format": "singles",
+      "variant": "mixed"
+    },
+    {
+      "focus": "flapplemega",
+      "format": "doubles",
+      "variant": "mixed"
+    },
+    {
+      "focus": "sandacondamega",
+      "format": "doubles",
+      "variant": "binding-ai"
+    },
+    {
+      "focus": "cramorantmega",
+      "format": "doubles",
+      "variant": "hydro-pump"
+    }
+  ],
+  "optionalExperiments": [
+    {
+      "focus": "barraskewdamega",
+      "format": "singles",
+      "variant": "iron-head"
+    },
+    {
+      "focus": "barraskewdamega",
+      "format": "doubles",
+      "variant": "iron-head"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "appletunmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 59,
+      "megaAbility": "Thick Fat"
+    },
+    {
+      "focus": "appletunmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Thick Fat"
+    },
+    {
+      "focus": "sandacondamega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Desert Prison"
+    },
+    {
+      "focus": "cramorantmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Gulp Arsenal"
+    },
+    {
+      "focus": "barraskewdamega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Adaptability"
+    },
+    {
+      "focus": "barraskewdamega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Adaptability"
+    },
+    {
+      "focus": "toxtricitymega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Punk Rock"
+    },
+    {
+      "focus": "toxtricitymega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Punk Rock"
+    }
+  ],
+  "notes": "Eight baseline configurations approved. Four pending retests plus two optional Iron Head experiments; live Barraskewda learnset and approved sets unchanged until final approval. Desert Prison decision scoring corrected using public binding state."
+}

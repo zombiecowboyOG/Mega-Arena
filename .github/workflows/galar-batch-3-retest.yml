@@ -1,0 +1,93 @@
+name: Galar batch 3 - targeted retests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/galar-batch-3-retest.yml'
+      - 'src/galar-batch-3-retest.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - focus: flapplemega
+            format: singles
+            variant: mixed
+          - focus: flapplemega
+            format: doubles
+            variant: mixed
+          - focus: sandacondamega
+            format: doubles
+            variant: binding-ai
+          - focus: cramorantmega
+            format: doubles
+            variant: hydro-pump
+          - focus: barraskewdamega
+            format: singles
+            variant: iron-head
+          - focus: barraskewdamega
+            format: doubles
+            variant: iron-head
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+      EXPERIMENT_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/full-roster-release.test.js src/alola-batch-4-approval.test.js src/alola-batch-5-approval.test.js src/alola-batch-6-approval.test.js src/alola-batch-7-approval.test.js src/alola-batch-8-approval.test.js src/alola-batch-9-approval.test.js src/necrozma-mechanics.test.js src/alola-batch-10-approval.test.js src/galar-batch-1-approval.test.js src/galar-batch-1-preflight.test.js src/galar-batch-2-approval.test.js src/galar-batch-2-preflight.test.js src/galar-batch-3-approval.test.js src/galar-batch-3-preflight.test.js src/desert-prison-ai.test.js src/arena-ai.test.js src/ai-fairness.test.js
+      - name: Run matched configurations
+        run: |
+          node --test src/galar-batch-3-retest.test.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: galar-batch-3-retest-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: galar-batch-3-retest-*
+          merge-multiple: true
+          path: reports/galar-batch-3-retest
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"flapplemega","format":"singles","variant":"mixed"},{"focus":"flapplemega","format":"doubles","variant":"mixed"},{"focus":"sandacondamega","format":"doubles","variant":"binding-ai"},{"focus":"cramorantmega","format":"doubles","variant":"hydro-pump"},{"focus":"barraskewdamega","format":"singles","variant":"iron-head"},{"focus":"barraskewdamega","format":"doubles","variant":"iron-head"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/galar-batch-3-retest/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...r}=JSON.parse(readFileSync(file,'utf8'));
+            if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA){missing.push(e);continue;}
+            summary.push(r);
+          }
+          writeFileSync('reports/galar-batch-3-retest/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/galar-batch-3-retest
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Galar batch 3 targeted retest reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi
