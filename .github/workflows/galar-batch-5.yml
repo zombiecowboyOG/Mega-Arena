@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/galar-batch-5.yml'
       - 'src/galar-batch-5-benchmark.test.js'
+      - 'src/galar-batch-5-preflight.test.js'
 permissions:
   contents: read
 jobs:

@@ -299,5 +299,6 @@
     "indeedeemega": "Armarouge Expanding Force",
     "indeedeefmega": "Armarouge Expanding Force; Follow Me and Helping Hand"
   },
-  "notes": "Seven selectable Mega builds (six species); Eiscue Noice is a battle-only form, not separately selectable, verified via actual Ice Face break and snow restoration with separate form telemetry; Morpeko Hangry likewise recorded. Live Stonjourner Positive Charge retained for baseline. No added moves, stats or ability changes. Move fallback slots preflight-validated."
+  "notes": "Seven selectable Mega builds (six species); Eiscue Noice is a battle-only form, not separately selectable, verified via actual Ice Face break and snow restoration with separate form telemetry; Morpeko Hangry likewise recorded. Live Stonjourner Positive Charge retained for baseline. No added moves, stats or ability changes. Move fallback slots preflight-validated. Stonjourner Positive Charge confirmed canonical by user. First workflow failed before simulations: Indeedee-F incorrectly resolved to Indeedee-Mega. Explicit generation, sex-specific stone map and packed gender added; original battle matrix unchanged.",
+  "failedWorkflow": "49024256712"
 }

@@ -430,6 +430,7 @@ function createPreset(Dex,dex,base,form,stone='',mega=false){
  // Hidden Power variants need legal IVs. Omit custom IV line and let the simulator derive them from the move.
  const set={species:base.name,item,ability,nature,evs:{...EV[role]},moves,level:100};
  if(id(base.baseSpecies||base.name)==='meowstic')set.gender=base.id==='meowsticf'?'F':'M';
+ if(id(base.baseSpecies||base.name)==='indeedee')set.gender=base.id==='indeedeef'?'F':'M';
  if(!moves.some(m=>moveId(m)==='hiddenpower'))set.ivs=ivs;
  return refinePreset(dex,{id:form.id,num:form.num,label:form.name,base:base.name,family:id(base.baseSpecies||base.name),mega,megaAbility:mega?form.abilities[0]:null,curated:!!row||!!rand||!!johtoBatchPresets[form.id],source:custom?(pendingBalance.has(base.name)?'Approved design · competitive playtest pending':'Approved custom Mega build'):rand?.source|| (row?'Arena curated fallback':'Arena fallback (no compatible Randbats role)'),sourceRole:rand?.sourceRole||null,role,types:form.types,set},form,pool,'singles');
 }

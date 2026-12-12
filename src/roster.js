@@ -926,6 +926,12 @@ export function makeMod(Dex){
    const family=base.baseSpecies||m.base;
    Items[id(m.stone)]={...Items[id(m.stone)],megaStone:Object.fromEntries(customMegas.filter(x=>x.stone===m.stone).map(x=>[x.base,x.name])),megaEvolves:family,desc:'Allows '+family+' to Mega Evolve while retaining its starting forme.',onTakeItem(item,pokemon,source){if([pokemon,source].some(p=>p&&p.species?.num===base.num))return false;return true;}};
   }
+  if(m.stone==='Indeedeite'){
+   Pokedex[key].gen=9;
+   Pokedex[key].gender=m.base==='Indeedee-F'?'F':'M';
+   if(!stoneUsesMap)throw Error('Indeedeite requires a multi-form Mega Stone map.');
+   Items.indeedeite={...Items.indeedeite,megaStone:{Indeedee:'Indeedee-Mega','Indeedee-F':'Indeedee-F-Mega'},megaEvolves:'Indeedee',desc:'Allows both Indeedee forms to Mega Evolve while retaining their sex.',onTakeItem(item,pokemon,source){return ![pokemon,source].some(p=>p&&p.species?.num===876);}};
+  }
   if(m.stone==='Shayminite'){
    Pokedex[key].gen=9;
    if(!stoneUsesMap)throw Error('Shayminite requires a multi-form Mega Stone map.');
