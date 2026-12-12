@@ -1,0 +1,232 @@
+{
+  "benchmarkRun": "49015523965",
+  "approved": [
+    "stakatakamega",
+    "blacephalonmega",
+    "melmetalmega"
+  ],
+  "approvedFormats": {
+    "stakatakamega": [
+      "singles",
+      "doubles"
+    ],
+    "blacephalonmega": [
+      "singles",
+      "doubles"
+    ],
+    "melmetalmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "stakatakamega": {
+      "singles": {
+        "species": "Stakataka",
+        "item": "Stakatakaite",
+        "ability": "Beast Boost",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Gyro Ball",
+          "Stone Edge",
+          "Body Press",
+          "Trick Room"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "doubles": {
+        "species": "Stakataka",
+        "item": "Stakatakaite",
+        "ability": "Beast Boost",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Gyro Ball",
+          "Rock Slide",
+          "Body Press",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "blacephalonmega": {
+      "singles": {
+        "species": "Blacephalon",
+        "item": "Blacephalonite",
+        "ability": "Beast Boost",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Mind Blown",
+          "Shadow Ball",
+          "Psyshock",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Blacephalon",
+        "item": "Blacephalonite",
+        "ability": "Beast Boost",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Heat Wave",
+          "Shadow Ball",
+          "Psyshock",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "melmetalmega": {
+      "singles": {
+        "species": "Melmetal",
+        "item": "Melmetalite",
+        "ability": "Iron Fist",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spd": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Double Iron Bash",
+          "Thunder Punch",
+          "Ice Punch",
+          "Earthquake"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Melmetal",
+        "item": "Melmetalite",
+        "ability": "Iron Fist",
+        "nature": "Brave",
+        "evs": {
+          "atk": 252,
+          "spd": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Double Iron Bash",
+          "Thunder Punch",
+          "Ice Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    }
+  },
+  "pending": [],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "stakatakamega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54
+    },
+    {
+      "focus": "stakatakamega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 66
+    },
+    {
+      "focus": "blacephalonmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 73.73737373737373
+    },
+    {
+      "focus": "blacephalonmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52
+    },
+    {
+      "focus": "melmetalmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 61
+    },
+    {
+      "focus": "melmetalmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 67
+    }
+  ],
+  "teamSupport": {
+    "stakatakamega": "dedicated non-Drought Trick Room doubles",
+    "melmetalmega": "dedicated non-Drought Trick Room doubles",
+    "blacephalonmega": "Prankster Tailwind Whimsicott doubles"
+  },
+  "notes": "All six first-pass optimized configurations approved, completing native Alola. No changes to canonical stats, abilities, typings or learnsets."
+}

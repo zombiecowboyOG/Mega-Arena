@@ -1,0 +1,213 @@
+{
+  "status": "pending competitive review",
+  "canonicalChanges": false,
+  "plan": {
+    "rillaboommega": {
+      "ability": "Grassy Surge",
+      "nature": "Adamant",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Drum Beating",
+        "Drain Punch",
+        "Knock Off",
+        [
+          "High Horsepower",
+          "Swords Dance"
+        ]
+      ],
+      "doubles": [
+        "Drum Beating",
+        "Drain Punch",
+        "Fake Out",
+        "Protect"
+      ],
+      "doublesNature": "Adamant",
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "cinderacemega": {
+      "ability": "Libero",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Pyro Ball",
+        "High Jump Kick",
+        "U-turn",
+        "Sucker Punch"
+      ],
+      "doubles": [
+        "Pyro Ball",
+        [
+          "Low Kick",
+          "High Jump Kick"
+        ],
+        "Sucker Punch",
+        "Protect"
+      ],
+      "doublesNature": "Jolly",
+      "doublesEvs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "inteleonmega": {
+      "ability": "Sniper",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Snipe Shot",
+        "Dark Pulse",
+        "Ice Beam",
+        "Focus Energy"
+      ],
+      "doubles": [
+        "Snipe Shot",
+        "Dark Pulse",
+        "Ice Beam",
+        "Protect"
+      ],
+      "doublesNature": "Timid",
+      "doublesEvs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "greedentmega": {
+      "ability": "Cheek Pouch",
+      "nature": "Careful",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "def": 4
+      },
+      "singles": [
+        "Body Slam",
+        "Crunch",
+        "Stockpile",
+        [
+          "Rest",
+          "Swallow"
+        ]
+      ],
+      "doubles": [
+        "Body Slam",
+        [
+          "Body Press",
+          "Crunch"
+        ],
+        [
+          "High Horsepower",
+          "Earthquake",
+          "Crunch"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Brave",
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 0,
+      "doublesSpeedIV": 0
+    },
+    "corviknightmega": {
+      "ability": "Mirror Armor",
+      "nature": "Impish",
+      "role": "physicalwall",
+      "evs": {
+        "hp": 252,
+        "def": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Brave Bird",
+        "Iron Head",
+        "Roost",
+        "Tailwind"
+      ],
+      "doubles": [
+        "Brave Bird",
+        "Iron Head",
+        "Roost",
+        "Protect"
+      ],
+      "doublesNature": "Adamant",
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31,
+      "doublesRole": "bulkyPhysical"
+    },
+    "orbeetlemega": {
+      "ability": "Frisk",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Psychic",
+        "Bug Buzz",
+        "Hypnosis",
+        [
+          "Recover",
+          "Calm Mind"
+        ]
+      ],
+      "doubles": [
+        "Psychic",
+        "Bug Buzz",
+        "Hypnosis",
+        "Protect"
+      ],
+      "doublesNature": "Timid",
+      "doublesEvs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31,
+      "doublesRole": "special"
+    }
+  },
+  "teamSupport": {
+    "greedentmega": "dedicated non-Drought Trick Room doubles",
+    "corviknightmega": "Prankster Tailwind Whimsicott doubles; Tailwind activates Wind Rider",
+    "orbeetlemega": "Gravity-powered Hypnosis; complementary team"
+  },
+  "notes": "War Drums uses single-target Drum Beating; Striker uses Pyro Ball and kicking coverage; Sniper Snipe Shot / Focus Energy. Preflight validates twelve sets, teams and real Mega transformations before benchmarking. Legal alternatives only."
+}
