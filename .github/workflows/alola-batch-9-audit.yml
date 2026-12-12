@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/alola-batch-9-audit.yml'
       - 'src/alola-batch-9-audit.test.js'
+      - 'src/necrozma-mechanics.test.js'
+      - 'src/roster.js'
 permissions:
   contents: read
 jobs:

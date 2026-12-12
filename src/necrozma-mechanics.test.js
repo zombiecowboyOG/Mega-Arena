@@ -9,7 +9,7 @@ const dex=Dex.mod('megaarena',makeMod(Dex));
 const names=['Necrozma','Necrozma-Dusk-Mane','Necrozma-Dawn-Wings'];
 test('Necrozmite maps each starting form to its own canonical Mega; field tracker preserves the fusion even with a generic nickname',()=>{
  const stone=dex.items.get('Necrozmite');
- for(const name of names){const m=customMegas.find(x=>x.base===name);assert.equal(stone.megaStone[name],m.name);const form=dex.species.get(m.name);assert.deepEqual(form.baseStats,m.stats);assert.deepEqual(form.types,m.types);assert.equal(form.abilities[0],m.ability);
+ for(const name of names){const m=customMegas.find(x=>x.base===name);assert.equal(stone.megaStone[name],m.name);const form=dex.species.get(m.name);assert.deepEqual(form.baseStats,m.stats);assert.deepEqual(form.types,m.types);assert.equal(form.abilities[0],m.ability);assert.equal(form.gen,9,'Custom Necrozma Mega must be gen 9 for exact forme lookup');
  const t=createFieldTracker(dex);t.event('|switch|p1a: Necrozma|'+name+', L100|100/100');t.event('|-mega|p1a: Necrozma|Necrozma|Necrozmite');assert.equal(t.state.p1.species,m.name);t.event('|detailschange|p1a: Necrozma|'+m.name+', L100');t.event('|-mega|p1a: Necrozma|Necrozma|Necrozmite');assert.equal(t.state.p1.species,m.name);}
 });
 test('Solar and Lunar terrain hooks preserve canonical modifiers',()=>{
@@ -36,6 +36,7 @@ test('Real battles Mega Evolve all three Necrozma forms, activate appropriate te
   try{
    await players.omniscient.write('>start '+JSON.stringify({formatid:'gen9megaarena',seed:[1,2,3,4]})+'\n>player p1 '+JSON.stringify({name:'Player',team})+'\n>player p2 '+JSON.stringify({name:'Opponent',team:foe}));
    await players.p1.write('team 1');await players.p2.write('team 1');
+   assert.equal(stream.battle.p1.active[0].species.name,name);assert.equal(stream.battle.p1.active[0].canMegaEvo,customMegas.find(x=>x.base===name).name);
    await players.p1.write('move 1 mega');await players.p2.write('move 1');
    const b=stream.battle,p=b.p1.active[0],q=b.p2.active[0],entry=customMegas.find(x=>x.base===name);
    assert.equal(p.species.name,entry.name);assert.equal(p.ability,entry.ability.toLowerCase().replace(/[^a-z0-9]/g,''));assert.equal(b.field.terrain,name.includes('Dusk')?'solarterrain':name.includes('Dawn')?'lunarterrain':'');damage[name]=q.maxhp-q.hp;assert.ok(damage[name]>0);

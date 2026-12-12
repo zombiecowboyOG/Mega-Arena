@@ -1,11 +1,12 @@
 {
-  "status": "audit replay pending",
+  "status": "runtime transformation bug confirmed; corrected replay pending",
   "findings": [
     "Shared Necrozmite mapping is present in finishLateForms; direct runtime check queued.",
     "Photon Geyser is inherited from simulator; dynamic category missing in AI damage estimate.",
     "AI ignored Solar Terrain power/speed and active Lunar Terrain power; now scored.",
     "Name-based utility tracking failed for fusion nicknames; field identity tracking replaces it.",
-    "Generic -mega field event could overwrite fusion with base Mega; prefer current starting form or preserve current mapped Mega."
+    "Generic -mega field event could overwrite fusion with base Mega; prefer current starting form or preserve current mapped Mega.",
+    "Live regression reproduced Dusk Mane transforming into ordinary Mega Necrozma. Shared stone targets lacked explicit gen:9, which the engine requires for exact starting-form lookup before family fallback. Necrozmite now uses the existing generation-9 shared-form branch; all three forms must pass real-battle assertions before replays. Prior fused-form win rates cannot be used for canonical balance decisions."
   ],
   "canonicalChanges": false,
   "selectedReplay": "Original Singles both, revised Knock Off Dusk Mane doubles, original Trick Room Dawn Wings doubles. Baseline opponents, seeds and teammates retained. AI correction applies equally to both sides, so differences are not isolated moveset comparisons.",
@@ -50,5 +51,7 @@
       "format": "doubles",
       "variant": "audit-legendary"
     }
-  ]
+  ],
+  "failedRun": 49010543079,
+  "failedDeployment": 49010543093
 }

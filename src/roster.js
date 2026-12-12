@@ -920,7 +920,7 @@ export function makeMod(Dex){
    if(!stoneUsesMap)throw Error('Wormadamite requires a multi-form Mega Stone map.');
    Items.wormadamite={...Items.wormadamite,megaStone:Object.fromEntries(customMegas.filter(x=>x.stone==='Wormadamite').map(x=>[x.base,x.name])),megaEvolves:'Wormadam',desc:'Allows all Wormadam cloaks to Mega Evolve without changing cloak.',onTakeItem(item,pokemon,source){if([pokemon,source].some(p=>p&&p.species?.num===413))return false;return true;}};
   }
-  if((m.base.startsWith('Tauros-Paldea-')||m.base.endsWith('-Hisui')||m.base.endsWith('-Alola')||(m.base.endsWith('-Galar')&&m.stone!=='Darmanitanite'))||['Dialgite','Palkite','Giratinite','Tornadusite','Thundurusite','Landorusite','Kyuremite','Gourgeistite','Hoopaite','Oricorite','Lycanrocite'].includes(m.stone)){
+  if((m.base.startsWith('Tauros-Paldea-')||m.base.endsWith('-Hisui')||m.base.endsWith('-Alola')||(m.base.endsWith('-Galar')&&m.stone!=='Darmanitanite'))||['Dialgite','Palkite','Giratinite','Tornadusite','Thundurusite','Landorusite','Kyuremite','Gourgeistite','Hoopaite','Oricorite','Lycanrocite','Necrozmite'].includes(m.stone)){
    Pokedex[key].gen=9;
    if(!stoneUsesMap)throw Error('Creation trio stones require a multi-form Mega Stone map.');
    const family=base.baseSpecies||m.base;
