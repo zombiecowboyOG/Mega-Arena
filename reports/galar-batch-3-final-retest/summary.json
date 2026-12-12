@@ -1,0 +1,453 @@
+{
+  "sourceCommit": "a73646e50353e5453627780b9d2ce4d34ed9cf8b",
+  "workflowRun": "49020530174",
+  "summary": [
+    {
+      "focus": "flapplemega",
+      "format": "singles",
+      "variant": "dragon-claw",
+      "set": {
+        "species": "Flapple",
+        "item": "Flapplite",
+        "ability": "Hustle",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Grav Apple",
+          "Dragon Claw",
+          "Sucker Punch",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 70,
+        "atk": 150,
+        "def": 90,
+        "spa": 115,
+        "spd": 75,
+        "spe": 85
+      },
+      "megaAbility": "Sheer Force",
+      "megaTypes": [
+        "Grass",
+        "Dragon"
+      ],
+      "addedMoves": [
+        "Dragon Claw"
+      ],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 45,
+      "losses": 55,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 45,
+      "transformed": 73,
+      "survived": 17,
+      "transformedCompleted": 73,
+      "averageDamage": 53.09098055922636,
+      "averageTurns": 27.44,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 73,
+        "totals": {
+          "activeTurns": 123,
+          "switchIns": 66,
+          "attackAttempts": 136,
+          "damagingActions": 125,
+          "directKOs": 26,
+          "setupKOs": 0,
+          "revengeKOs": 11,
+          "priorityKOs": 11,
+          "physicalTaken": 1344.4839857651245,
+          "specialTaken": 2852.6690391459074,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 3,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 43,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 3875.6415808235242,
+          "multiKOBattles": 3
+        },
+        "averages": {
+          "activeTurns": 1.6849315068493151,
+          "switchIns": 0.9041095890410958,
+          "attackAttempts": 1.8630136986301369,
+          "damagingActions": 1.7123287671232876,
+          "directKOs": 0.3561643835616438,
+          "setupKOs": 0,
+          "revengeKOs": 0.1506849315068493,
+          "priorityKOs": 0.1506849315068493,
+          "physicalTaken": 18.417588846097598,
+          "specialTaken": 39.07765807049188,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.0410958904109589,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0.589041095890411,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 53.09098055922636,
+          "multiKOBattles": 0.0410958904109589
+        },
+        "damagePerAttack": 28.497364564878854
+      },
+      "utility": {
+        "moves": {
+          "Dragon Claw": 24,
+          "U-turn": 43,
+          "Grav Apple": 44,
+          "Sucker Punch": 25
+        },
+        "abilityEvents": {}
+      },
+      "errors": [],
+      "sourceCommit": "a73646e50353e5453627780b9d2ce4d34ed9cf8b",
+      "workflowRun": "49020530174"
+    },
+    {
+      "focus": "flapplemega",
+      "format": "doubles",
+      "variant": "dragon-claw",
+      "set": {
+        "species": "Flapple",
+        "item": "Flapplite",
+        "ability": "Hustle",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Grav Apple",
+          "Dragon Claw",
+          "Sucker Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 70,
+        "atk": 150,
+        "def": 90,
+        "spa": 115,
+        "spd": 75,
+        "spe": 85
+      },
+      "megaAbility": "Sheer Force",
+      "megaTypes": [
+        "Grass",
+        "Dragon"
+      ],
+      "addedMoves": [
+        "Dragon Claw"
+      ],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 44,
+      "losses": 56,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 44,
+      "transformed": 82,
+      "survived": 16,
+      "transformedCompleted": 82,
+      "averageDamage": 60.92754779875947,
+      "averageTurns": 13.05,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 82,
+        "totals": {
+          "activeTurns": 189,
+          "switchIns": 17,
+          "attackAttempts": 147,
+          "damagingActions": 111,
+          "directKOs": 44,
+          "setupKOs": 0,
+          "revengeKOs": 6,
+          "priorityKOs": 15,
+          "physicalTaken": 2937.790697674418,
+          "specialTaken": 4044.7674418604647,
+          "healing": 100,
+          "allyHealing": 12.322274881516584,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 4,
+          "foeDebuffStages": 0,
+          "foeStatuses": 1,
+          "protectionEvents": 62,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 4996.058919498277,
+          "multiKOBattles": 9
+        },
+        "averages": {
+          "activeTurns": 2.3048780487804876,
+          "switchIns": 0.2073170731707317,
+          "attackAttempts": 1.7926829268292683,
+          "damagingActions": 1.353658536585366,
+          "directKOs": 0.5365853658536586,
+          "setupKOs": 0,
+          "revengeKOs": 0.07317073170731707,
+          "priorityKOs": 0.18292682926829268,
+          "physicalTaken": 35.82671582529778,
+          "specialTaken": 49.32643221781055,
+          "healing": 1.2195121951219512,
+          "allyHealing": 0.1502716448965437,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.04878048780487805,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.012195121951219513,
+          "protectionEvents": 0.7560975609756098,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 60.92754779875947,
+          "multiKOBattles": 0.10975609756097561
+        },
+        "damagePerAttack": 33.98679537073658
+      },
+      "utility": {
+        "moves": {
+          "Protect": 71,
+          "Dragon Claw": 56,
+          "Grav Apple": 46,
+          "Sucker Punch": 45
+        },
+        "abilityEvents": {}
+      },
+      "errors": [],
+      "sourceCommit": "a73646e50353e5453627780b9d2ce4d34ed9cf8b",
+      "workflowRun": "49020530174"
+    },
+    {
+      "focus": "sandacondamega",
+      "format": "doubles",
+      "variant": "rock-slide",
+      "set": {
+        "species": "Sandaconda",
+        "item": "Sandacondaite",
+        "ability": "Shed Skin",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sand Tomb",
+          "High Horsepower",
+          "Rock Slide",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 72,
+        "atk": 137,
+        "def": 155,
+        "spa": 65,
+        "spd": 100,
+        "spe": 81
+      },
+      "megaAbility": "Desert Prison",
+      "megaTypes": [
+        "Ground"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 49,
+      "losses": 51,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 49,
+      "transformed": 89,
+      "survived": 29,
+      "transformedCompleted": 89,
+      "averageDamage": 100.18596327853066,
+      "averageTurns": 12.92,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 89,
+        "totals": {
+          "activeTurns": 295,
+          "switchIns": 24,
+          "attackAttempts": 223,
+          "damagingActions": 169,
+          "directKOs": 91,
+          "setupKOs": 0,
+          "revengeKOs": 13,
+          "priorityKOs": 0,
+          "physicalTaken": 1915.8045977011493,
+          "specialTaken": 4332.758620689656,
+          "healing": 0,
+          "allyHealing": 72.97166500690685,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 2,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 60,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 8916.55073178923,
+          "multiKOBattles": 24
+        },
+        "averages": {
+          "activeTurns": 3.3146067415730336,
+          "switchIns": 0.2696629213483146,
+          "attackAttempts": 2.50561797752809,
+          "damagingActions": 1.898876404494382,
+          "directKOs": 1.0224719101123596,
+          "setupKOs": 0,
+          "revengeKOs": 0.14606741573033707,
+          "priorityKOs": 0,
+          "physicalTaken": 21.52589435619269,
+          "specialTaken": 48.682681131344445,
+          "healing": 0,
+          "allyHealing": 0.8199063483922118,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.02247191011235955,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0.6741573033707865,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 100.18596327853066,
+          "multiKOBattles": 0.2696629213483146
+        },
+        "damagePerAttack": 39.98453242954812
+      },
+      "utility": {
+        "moves": {
+          "Protect": 75,
+          "High Horsepower": 131,
+          "Rock Slide": 59,
+          "Sand Tomb": 33
+        },
+        "abilityEvents": {
+          "ability: Shed Skin": 1
+        }
+      },
+      "errors": [],
+      "sourceCommit": "a73646e50353e5453627780b9d2ce4d34ed9cf8b",
+      "workflowRun": "49020530174"
+    }
+  ],
+  "missing": []
+}
