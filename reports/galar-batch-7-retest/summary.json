@@ -1,0 +1,459 @@
+{
+  "sourceCommit": "92c7b47173bf7255da66d7074f2365ad41d335d3",
+  "workflowRun": "49031146222",
+  "summary": [
+    {
+      "focus": "copperajahmega",
+      "format": "singles",
+      "variant": "trick-room",
+      "set": {
+        "species": "Copperajah",
+        "item": "Copperajahite",
+        "ability": "Heavy Metal",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Heavy Slam",
+          "Earthquake",
+          "Heat Crash",
+          "Trick Room"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "megaStats": {
+        "hp": 122,
+        "atk": 165,
+        "def": 105,
+        "spa": 80,
+        "spd": 98,
+        "spe": 30
+      },
+      "megaAbility": "Heavy Metal",
+      "megaTypes": [
+        "Steel",
+        "Ground"
+      ],
+      "addedMoves": [
+        "Trick Room"
+      ],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 38,
+      "losses": 62,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 38,
+      "transformed": 99,
+      "survived": 20,
+      "transformedCompleted": 99,
+      "averageDamage": 105.89215703524033,
+      "averageTurns": 31.88,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 99,
+        "totals": {
+          "activeTurns": 290,
+          "switchIns": 56,
+          "attackAttempts": 207,
+          "damagingActions": 179,
+          "directKOs": 76,
+          "setupKOs": 0,
+          "revengeKOs": 12,
+          "priorityKOs": 0,
+          "physicalTaken": 3564.732142857143,
+          "specialTaken": 3183.2589285714284,
+          "healing": 18.75,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 10483.323546488795,
+          "multiKOBattles": 13
+        },
+        "averages": {
+          "activeTurns": 2.9292929292929295,
+          "switchIns": 0.5656565656565656,
+          "attackAttempts": 2.090909090909091,
+          "damagingActions": 1.8080808080808082,
+          "directKOs": 0.7676767676767676,
+          "setupKOs": 0,
+          "revengeKOs": 0.12121212121212122,
+          "priorityKOs": 0,
+          "physicalTaken": 36.00739538239539,
+          "specialTaken": 32.15413059163059,
+          "healing": 0.1893939393939394,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 105.89215703524034,
+          "multiKOBattles": 0.13131313131313133
+        },
+        "damagePerAttack": 50.6440751038106
+      },
+      "utility": {
+        "moves": {
+          "Heavy Slam": 78,
+          "Earthquake": 82,
+          "Trick Room": 51,
+          "Heat Crash": 47
+        },
+        "abilityEvents": {},
+        "poisonEvents": 0
+      },
+      "errors": [],
+      "sourceCommit": "92c7b47173bf7255da66d7074f2365ad41d335d3",
+      "workflowRun": "49031146222"
+    },
+    {
+      "focus": "arctozoltmega",
+      "format": "singles",
+      "variant": "thermal-room",
+      "set": {
+        "species": "Arctozolt",
+        "item": "Arctozoltite",
+        "ability": "Slush Rush",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bolt Beak",
+          "Icicle Crash",
+          "Freeze-Dry",
+          "Trick Room"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "megaStats": {
+        "hp": 90,
+        "atk": 125,
+        "def": 125,
+        "spa": 110,
+        "spd": 100,
+        "spe": 55
+      },
+      "megaAbility": "Thermal Shock",
+      "megaTypes": [
+        "Electric",
+        "Ice"
+      ],
+      "addedMoves": [
+        "Trick Room"
+      ],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 50,
+      "losses": 50,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 50,
+      "transformed": 85,
+      "survived": 29,
+      "transformedCompleted": 85,
+      "averageDamage": 139.7752444811658,
+      "averageTurns": 31.37,
+      "averageActivations": 0.8,
+      "rolePerformance": {
+        "samples": 85,
+        "totals": {
+          "activeTurns": 253,
+          "switchIns": 33,
+          "attackAttempts": 205,
+          "damagingActions": 202,
+          "directKOs": 121,
+          "setupKOs": 0,
+          "revengeKOs": 11,
+          "priorityKOs": 0,
+          "physicalTaken": 2219.2708333333335,
+          "specialTaken": 2733.0729166666665,
+          "healing": 31.25,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 3,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 11880.895780899093,
+          "multiKOBattles": 31
+        },
+        "averages": {
+          "activeTurns": 2.976470588235294,
+          "switchIns": 0.38823529411764707,
+          "attackAttempts": 2.411764705882353,
+          "damagingActions": 2.376470588235294,
+          "directKOs": 1.423529411764706,
+          "setupKOs": 0,
+          "revengeKOs": 0.12941176470588237,
+          "priorityKOs": 0,
+          "physicalTaken": 26.10906862745098,
+          "specialTaken": 32.15379901960784,
+          "healing": 0.36764705882352944,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.03529411764705882,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 139.7752444811658,
+          "multiKOBattles": 0.36470588235294116
+        },
+        "damagePerAttack": 57.955589175117524
+      },
+      "utility": {
+        "moves": {
+          "Icicle Crash": 38,
+          "Bolt Beak": 130,
+          "Trick Room": 61,
+          "Freeze-Dry": 37
+        },
+        "abilityEvents": {
+          "ability: Thermal Shock": 68
+        },
+        "poisonEvents": 0
+      },
+      "errors": [],
+      "sourceCommit": "92c7b47173bf7255da66d7074f2365ad41d335d3",
+      "workflowRun": "49031146222"
+    },
+    {
+      "focus": "arctozoltmega",
+      "format": "doubles",
+      "variant": "thermal-ai",
+      "set": {
+        "species": "Arctozolt",
+        "item": "Arctozoltite",
+        "ability": "Slush Rush",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bolt Beak",
+          "Icicle Crash",
+          "Freeze-Dry",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "megaStats": {
+        "hp": 90,
+        "atk": 125,
+        "def": 125,
+        "spa": 110,
+        "spd": 100,
+        "spe": 55
+      },
+      "megaAbility": "Thermal Shock",
+      "megaTypes": [
+        "Electric",
+        "Ice"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 70,
+      "losses": 30,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 70,
+      "transformed": 90,
+      "survived": 29,
+      "transformedCompleted": 90,
+      "averageDamage": 176.6499983152895,
+      "averageTurns": 13.39,
+      "averageActivations": 0.6777777777777778,
+      "rolePerformance": {
+        "samples": 90,
+        "totals": {
+          "activeTurns": 261,
+          "switchIns": 9,
+          "attackAttempts": 266,
+          "damagingActions": 223,
+          "directKOs": 155,
+          "setupKOs": 0,
+          "revengeKOs": 11,
+          "priorityKOs": 0,
+          "physicalTaken": 1790.3645833333333,
+          "specialTaken": 4873.177083333333,
+          "healing": 242.1875,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 1,
+          "protectionEvents": 22,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 15898.499848376057,
+          "multiKOBattles": 45
+        },
+        "averages": {
+          "activeTurns": 2.9,
+          "switchIns": 0.1,
+          "attackAttempts": 2.9555555555555557,
+          "damagingActions": 2.477777777777778,
+          "directKOs": 1.7222222222222223,
+          "setupKOs": 0,
+          "revengeKOs": 0.12222222222222222,
+          "priorityKOs": 0,
+          "physicalTaken": 19.892939814814813,
+          "specialTaken": 54.14641203703703,
+          "healing": 2.6909722222222223,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.011111111111111112,
+          "protectionEvents": 0.24444444444444444,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 176.64999831528954,
+          "multiKOBattles": 0.5
+        },
+        "damagePerAttack": 59.76879642246638
+      },
+      "utility": {
+        "moves": {
+          "Icicle Crash": 62,
+          "Bolt Beak": 169,
+          "Freeze-Dry": 35,
+          "Protect": 23
+        },
+        "abilityEvents": {
+          "ability: Thermal Shock": 61
+        },
+        "poisonEvents": 0
+      },
+      "errors": [],
+      "sourceCommit": "92c7b47173bf7255da66d7074f2365ad41d335d3",
+      "workflowRun": "49031146222"
+    }
+  ],
+  "missing": []
+}
