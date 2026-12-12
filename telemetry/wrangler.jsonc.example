@@ -1,0 +1,25 @@
+{
+  "name": "mega-arena-stats",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "ALLOWED_ORIGIN": "https://zombiecowboyog.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mega-arena-stats",
+      "database_id": "REPLACE_WITH_FREE_D1_DATABASE_ID"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "15 3 * * *"
+    ]
+  },
+  "observability": {
+    "enabled": false
+  }
+}
