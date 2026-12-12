@@ -1,0 +1,303 @@
+{
+  "status": "pending competitive review",
+  "canonicalChanges": false,
+  "plan": {
+    "pincurchinmega": {
+      "ability": "Electric Surge",
+      "nature": "Quiet",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Thunderbolt",
+        [
+          "Sludge Bomb",
+          "Venoshock",
+          "Scald",
+          "Hydro Pump"
+        ],
+        "Recover",
+        [
+          "Toxic Spikes",
+          "Spikes",
+          "Toxic"
+        ]
+      ],
+      "doubles": [
+        "Thunderbolt",
+        [
+          "Sludge Bomb",
+          "Venoshock",
+          "Scald",
+          "Hydro Pump"
+        ],
+        [
+          "Poison Jab",
+          "Recover",
+          "Sucker Punch"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Quiet",
+      "doublesEvs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 0,
+      "doublesSpeedIV": 0
+    },
+    "frosmothmega": {
+      "ability": "Ice Scales",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Ice Beam",
+        "Bug Buzz",
+        "Giga Drain",
+        "Quiver Dance"
+      ],
+      "doubles": [
+        "Ice Beam",
+        "Bug Buzz",
+        "Quiver Dance",
+        "Protect"
+      ],
+      "doublesNature": "Timid",
+      "doublesEvs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "stonjournermega": {
+      "ability": "Power Spot",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Stone Edge",
+        "Earthquake",
+        "Heavy Slam",
+        [
+          "Body Press",
+          "Heat Crash",
+          "Superpower"
+        ]
+      ],
+      "doubles": [
+        "Rock Slide",
+        [
+          "High Horsepower",
+          "Stomping Tantrum",
+          "Earthquake"
+        ],
+        [
+          "Heavy Slam",
+          "Body Press",
+          "Heat Crash"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Adamant",
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "eiscuemega": {
+      "ability": "Ice Face",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        [
+          "Icicle Crash",
+          "Ice Spinner"
+        ],
+        "Liquidation",
+        [
+          "Ice Shard",
+          "Head Smash",
+          "Zen Headbutt"
+        ],
+        "Belly Drum"
+      ],
+      "doubles": [
+        [
+          "Icicle Crash",
+          "Ice Spinner"
+        ],
+        "Liquidation",
+        [
+          "Ice Shard",
+          "Zen Headbutt",
+          "Head Smash"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Adamant",
+      "doublesEvs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "indeedeemega": {
+      "ability": "Psychic Surge",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        [
+          "Expanding Force",
+          "Psychic"
+        ],
+        "Hyper Voice",
+        [
+          "Dazzling Gleam",
+          "Shadow Ball",
+          "Mystical Fire"
+        ],
+        "Calm Mind"
+      ],
+      "doubles": [
+        [
+          "Expanding Force",
+          "Psychic"
+        ],
+        "Hyper Voice",
+        [
+          "Dazzling Gleam",
+          "Shadow Ball",
+          "Mystical Fire"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Timid",
+      "doublesEvs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "indeedeefmega": {
+      "ability": "Psychic Surge",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Psychic",
+        "Hyper Voice",
+        [
+          "Dazzling Gleam",
+          "Shadow Ball",
+          "Mystical Fire"
+        ],
+        "Calm Mind"
+      ],
+      "doubles": [
+        "Psychic",
+        "Follow Me",
+        "Helping Hand",
+        "Protect"
+      ],
+      "doublesNature": "Bold",
+      "doublesEvs": {
+        "hp": 252,
+        "def": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "morpekomega": {
+      "ability": "Hunger Switch",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Aura Wheel",
+        [
+          "Crunch",
+          "Throat Chop",
+          "Bite"
+        ],
+        [
+          "Seed Bomb",
+          "Brick Break",
+          "Psychic Fangs"
+        ],
+        [
+          "Parting Shot",
+          "Volt Switch",
+          "U-turn"
+        ]
+      ],
+      "doubles": [
+        "Aura Wheel",
+        [
+          "Crunch",
+          "Throat Chop",
+          "Bite"
+        ],
+        "Fake Out",
+        "Protect"
+      ],
+      "doublesNature": "Jolly",
+      "doublesEvs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    }
+  },
+  "teamSupport": {
+    "pincurchinmega": "non-Drought Trick Room",
+    "stonjournermega": "Prankster Tailwind Whimsicott",
+    "eiscuemega": "Snow Warning Abomasnow with Snowscape refresh",
+    "frosmothmega": "Snow Warning Abomasnow",
+    "indeedeemega": "Armarouge Expanding Force",
+    "indeedeefmega": "Armarouge Expanding Force; Follow Me and Helping Hand"
+  },
+  "notes": "Seven selectable Mega builds (six species); Eiscue Noice is a battle-only form, not separately selectable, verified via actual Ice Face break and snow restoration with separate form telemetry; Morpeko Hangry likewise recorded. Live Stonjourner Positive Charge retained for baseline. No added moves, stats or ability changes. Move fallback slots preflight-validated."
+}

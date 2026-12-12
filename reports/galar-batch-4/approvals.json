@@ -2,6 +2,7 @@
   "benchmarkRun": "49021079390",
   "approved": [
     "centiskorchmega",
+    "polteageistmega",
     "hatterenemega",
     "grimmsnarlmega",
     "alcremiemega",
@@ -13,7 +14,8 @@
       "doubles"
     ],
     "polteageistmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "hatterenemega": [
       "singles",
@@ -103,6 +105,32 @@
           "Giga Drain",
           "Stored Power",
           "Shell Smash"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Polteageist",
+        "item": "Polteageistite",
+        "ability": "Weak Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Shadow Ball",
+          "Giga Drain",
+          "Scald",
+          "Protect"
         ],
         "level": 100,
         "ivs": {
@@ -332,13 +360,7 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "polteageistmega",
-      "format": "doubles",
-      "variant": "bulky-scald"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": true,
   "finalSelections": [
     {
@@ -417,6 +439,13 @@
       "variant": "physical-bulk",
       "winRate": 51,
       "megaAbility": "Sugar Rush"
+    },
+    {
+      "focus": "polteageistmega",
+      "format": "doubles",
+      "variant": "bulky-scald",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Storm Drain"
     }
   ],
   "auditFlags": [
@@ -427,11 +456,12 @@
       "reason": "Dedicated Trick Room; monitor during eventual balance audit"
     }
   ],
-  "notes": "Eight configurations approved; four retests. Scald is an experimental Polteageist learnset addition confined to benchmark process. Grapploct sets unchanged; Octolock AI uses observable states and discounted future utility. Grapploct AI correction and both tested sets approved; Alcremie Bold physical bulk approved; Polteageist Scald permanently approved, bulky Doubles retest pending.",
+  "notes": "Eight configurations approved; four retests. Scald is an experimental Polteageist learnset addition confined to benchmark process. Grapploct sets unchanged; Octolock AI uses observable states and discounted future utility. Grapploct AI correction and both tested sets approved; Alcremie Bold physical bulk approved; Polteageist Scald permanently approved, bulky Doubles retest pending. All twelve configurations approved; Scald and Octolock AI correction retained.",
   "retestRun": "49022592582",
   "learnsetAdditions": {
     "Polteageist": [
       "Scald"
     ]
-  }
+  },
+  "finalRetestRun": "49023629638"
 }
