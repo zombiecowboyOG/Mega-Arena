@@ -1,3 +1,4 @@
+import {publicBattleView} from './ai-public-state.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex} from '@pkmn/sim';
@@ -51,10 +52,14 @@ test('revealed abilities follow positions and public type changes are tracked wi
  ai.observe('|-ability|p4a: Golem|Sturdy');ai.observe('|move|p4a: Golem|Earthquake|p1a: Jolteon');
  ai.observe('|-start|p4a: Golem|typechange|Ghost');
  const p={species:s('Golem'),hp:100,maxhp:200,status:'',boosts:{},toString:()=> 'p4b: Golem',get item(){throw Error('hidden item');},get ability(){throw Error('hidden ability');},get moveSlots(){throw Error('hidden moves');}};
- const visible=ai.publicFoe(p,{});
+ // Exercise the production privacy adapter before entering the scorer.
+ // The revealed identity moves from position a to b; its observation history follows it.
+ const view=publicBattleView({gameType:'doubles',p4:{id:'p4',active:[null,p]}},'p1');
+ const safe=view.p4.active[1];assert.equal(safe.ident,'p4b: Golem');
+ const visible=ai.publicFoe(safe,view.p4);
  assert.deepEqual(visible.types,['Ghost']);assert.equal(visible.ability,'sturdy');assert.deepEqual(visible.moves.map(x=>x.id),['earthquake']);
  ai.observe('|switch|p4b: Golem|Golem, L100|50/100');
- assert.deepEqual(ai.publicFoe(p,{}).types,s('Golem').types);assert.equal(ai.publicFoe(p,{}).lastMove,'');
+ assert.deepEqual(ai.publicFoe(safe,view.p4).types,s('Golem').types);assert.equal(ai.publicFoe(safe,view.p4).lastMove,'');
 });
 test('hard Mega timing preserves a safe base form against a clearly dangerous transformation',()=>{
  const ai=new ArenaAI({},dex,{}, {difficulty:'hard'});

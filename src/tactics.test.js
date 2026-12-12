@@ -1,3 +1,4 @@
+import {publicBattleView} from './ai-public-state.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
@@ -43,7 +44,9 @@ test('public observations retain revealed moves without consulting opposing move
  ai.observe('|move|p2a: Golem|Earthquake|p1a: Jolteon');
  ai.observe('|-item|p2a: Golem|Choice Scarf');
  const p={species:dex.species.get('Golem'),hp:123,maxhp:301,status:'',boosts:{},toString:()=> 'p2a: Golem',get moveSlots(){throw Error('Hidden moves must not be read');},get item(){throw Error('Hidden item must not be read');}};
- const visible=ai.publicFoe(p,{});assert.equal(visible.hp,.41);assert.deepEqual(visible.moves.map(m=>m.id),['earthquake']);assert.equal(visible.item,'Choice Scarf');
+ const view=publicBattleView({gameType:'singles',p2:{id:'p2',active:[p]}},'p1');
+ const safe=view.p2.active[0];assert.equal(safe.ident,'p2a: Golem');assert.equal(safe.hp,41);assert.equal(safe.maxhp,100);assert.equal(safe.moveSlots,undefined);assert.equal(safe.item,undefined);
+ const visible=ai.publicFoe(safe,view.p2);assert.equal(visible.hp,.41);assert.deepEqual(visible.moves.map(m=>m.id),['earthquake']);assert.equal(visible.item,'Choice Scarf');
 });
 test('hard AI completes singles and doubles matches with the tactical scorer',{timeout:15000},async()=>{
  const set=(species,item,ability,moves)=>({species,item,ability,moves,nature:'Serious',level:100});
