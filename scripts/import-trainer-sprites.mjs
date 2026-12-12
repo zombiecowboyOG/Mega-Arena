@@ -6,6 +6,7 @@ import {trainerSpriteCandidates,trainerSpriteSource} from '../src/trainer-sprite
 const dir=new URL('../public/trainer-sprites/',import.meta.url);
 await mkdir(dir,{recursive:true});
 const cache=new Map();
+const offline=process.env.MEGA_ARENA_OFFLINE_SPRITES==='1';
 function asset(candidate,serial){
  const {file}=candidate,url=candidate.url||trainerSpriteSource+file;
  if(candidate.generated)return (async()=>{const bytes=placeholderPortrait(file,serial);await writeFile(new URL(file,dir),bytes);return bytes;})();
@@ -13,6 +14,7 @@ function asset(candidate,serial){
   const target=new URL(file,dir);
   const validate=b=>{const p=PNG.sync.read(b);if(!p.width||!p.height||p.width>512||p.height>512)throw Error('Invalid PNG');return b};
   try{return validate(await readFile(target));}catch{}
+  if(offline)return null;
   let failure='unknown';
   for(let attempt=0;attempt<4;attempt++)try{
    const response=await fetch(url,{signal:AbortSignal.timeout(15000)});

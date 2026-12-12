@@ -3578,3 +3578,7 @@ for(const [mega,rows] of Object.entries(infinitePortraitFallbacks)){
 for(const [mega] of namedInfiniteRows){
  trainerSpriteCandidates['infinite-'+mega].push({file:'arena-placeholder-'+mega+'.png',artist:'Mega Arena (generated placeholder)',generated:true,sourceLabel:'Mega Arena procedural placeholder — source portrait unavailable'});
 }
+
+// Temporary, explicitly labeled last-resort fallbacks for all mapped trainers.
+// Real source portraits are always tried first and are cached permanently.
+for(const [key,candidates] of Object.entries(trainerSpriteCandidates))if(!candidates.some(c=>c.generated))candidates.push({file:'arena-placeholder-'+key+'.png',artist:'Mega Arena (generated placeholder)',generated:true,sourceLabel:'Mega Arena procedural placeholder — source portrait unavailable'});

@@ -1,5 +1,6 @@
 // Named Infinite Royale challengers. Mega choices are Arena adaptations, not claims of canonical partners.
 // Portrait credits: pinned Pokémon Showdown trainer index ce010f8d7c2a526368797e381a5be6b12f23a17b.
+import {remainingTrainerRows} from './remaining-trainers.generated.js';
 export const namedInfiniteRows=Object.freeze([
  ["butterfreemega","Daisy Oak","Kanto Pokémon Researcher","kanto","daisy.png","kyledove"],
  ["raticatemega","Baoba","Safari Zone Warden","johto","baoba.png","kyledove"],
@@ -254,6 +255,7 @@ export const namedInfiniteRows=Object.freeze([
  ["oricoriopaumega","Pavani","Artist","paldea","artist-gen9.png","kyledove"],
  ["oricoriosensumega","Sensara","Musician","paldea","musician-gen9.png","kyledove"],
  ["lycanrocmidnightmega","Noctarn","School Kid","galar","schoolkidf-gen8.png","kyledove"],
- ["lycanrocduskmega","Duskar","Pokémon Breeder","galar","pokemonbreederf-gen8.png","kyledove"]
+ ["lycanrocduskmega","Duskar","Pokémon Breeder","galar","pokemonbreederf-gen8.png","kyledove"] ,
+ ...remainingTrainerRows
 ]);
 export const namedInfiniteTrainers=Object.freeze(Object.fromEntries(namedInfiniteRows.map(([mega,name,role,region,file,artist])=>[mega,Object.freeze({name,role,region,portrait:{file,artist}})])));

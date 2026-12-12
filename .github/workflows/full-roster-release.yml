@@ -1,0 +1,57 @@
+name: Complete approved Mega roster and cache trainer sprites
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/full-roster-release.yml'
+      - 'scripts/release-remaining-megas.mjs'
+      - 'scripts/assign-remaining-trainers.mjs'
+      - 'scripts/cache-all-trainer-sprites.mjs'
+      - 'src/late-mega-mechanics.js'
+      - 'data/remaining-mega-release-plan.json'
+permissions:
+  contents: write
+concurrency:
+  group: full-roster-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Reconcile approved designs and validate presets
+        run: |
+          node scripts/release-remaining-megas.mjs
+          node scripts/assign-remaining-trainers.mjs
+      - name: Cache original credited trainer artwork
+        run: |
+          node scripts/cache-all-trainer-sprites.mjs
+          MEGA_ARENA_OFFLINE_SPRITES=1 npm run sprites:trainers
+      - name: Verify full roster and trainer assignments
+        run: node --test src/royale.test.js src/full-roster-release.test.js
+      - name: Save validated roster, trainer assignments and original cached PNGs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/remaining-mega-entries.generated.js src/remaining-trainers.generated.js reports/full-roster
+          git add -f public/trainer-sprites
+          if ! git diff --cached --quiet; then
+            git commit -m 'Release validated remaining custom Megas and store credited Showdown trainer assets'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-roster-audit
+          path: reports/full-roster

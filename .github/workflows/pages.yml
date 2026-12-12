@@ -6,7 +6,7 @@ on:
       - 'reports/**'
   workflow_dispatch:
   workflow_run:
-    workflows: ['Import audited PokeAPI static sprites']
+    workflows: ['Import audited PokeAPI static sprites', 'Complete approved Mega roster and cache trainer sprites']
     types: [completed]
     branches: [main]
 permissions:
