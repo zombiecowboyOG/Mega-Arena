@@ -1,7 +1,11 @@
 {
   "benchmarkRun": "49001437127",
   "approved": [
-    "mimikyumega"
+    "mimikyumega",
+    "bruxishmega",
+    "togedemarumega",
+    "dhelmisemega",
+    "kommoomega"
   ],
   "approvedFormats": {
     "mimikyumega": [
@@ -9,7 +13,20 @@
       "doubles"
     ],
     "bruxishmega": [
-      "singles"
+      "singles",
+      "doubles"
+    ],
+    "togedemarumega": [
+      "singles",
+      "doubles"
+    ],
+    "dhelmisemega": [
+      "singles",
+      "doubles"
+    ],
+    "kommoomega": [
+      "singles",
+      "doubles"
     ]
   },
   "approvedSets": {
@@ -93,46 +110,229 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Bruxish",
+        "item": "Bruxishite",
+        "ability": "Strong Jaw",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Liquidation",
+          "Psychic Fangs",
+          "Crunch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "togedemarumega": {
+      "singles": {
+        "species": "Togedemaru",
+        "item": "Togedemaruite",
+        "ability": "Iron Barbs",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Zing Zap",
+          "Iron Head",
+          "U-turn",
+          "Poison Jab"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Togedemaru",
+        "item": "Togedemaruite",
+        "ability": "Iron Barbs",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Zing Zap",
+          "Iron Head",
+          "Fake Out",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "dhelmisemega": {
+      "singles": {
+        "species": "Dhelmise",
+        "item": "Dhelmisite",
+        "ability": "Steelworker",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Poltergeist",
+          "Anchor Shot",
+          "Power Whip",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Dhelmise",
+        "item": "Dhelmisite",
+        "ability": "Steelworker",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Poltergeist",
+          "Anchor Shot",
+          "Power Whip",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "kommoomega": {
+      "singles": {
+        "species": "Kommo-o",
+        "item": "Kommooite",
+        "ability": "Bulletproof",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Clanging Scales",
+          "Aura Sphere",
+          "Flamethrower",
+          "Clangorous Soul"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Kommo-o",
+        "item": "Kommooite",
+        "ability": "Bulletproof",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Clanging Scales",
+          "Aura Sphere",
+          "Flamethrower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     }
   },
-  "pending": [
-    {
-      "focus": "togedemarumega",
-      "format": "singles",
-      "variant": "reliable"
-    },
-    {
-      "focus": "togedemarumega",
-      "format": "doubles",
-      "variant": "support"
-    },
-    {
-      "focus": "bruxishmega",
-      "format": "doubles",
-      "variant": "physical"
-    },
-    {
-      "focus": "dhelmisemega",
-      "format": "singles",
-      "variant": "anchor"
-    },
-    {
-      "focus": "dhelmisemega",
-      "format": "doubles",
-      "variant": "room"
-    },
-    {
-      "focus": "kommoomega",
-      "format": "singles",
-      "variant": "soul"
-    },
-    {
-      "focus": "kommoomega",
-      "format": "doubles",
-      "variant": "sound"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
-  "notes": "Approved baseline sets locked. Matched retests preserve canonical Mega stats, abilities and typings; Dhelmise doubles uses dedicated Trick Room."
+  "notes": "Approved baseline sets locked. Matched retests preserve canonical Mega stats, abilities and typings; Dhelmise doubles uses dedicated Trick Room. All seven retests approved; monitor Kommo-o Clangorous Soul AI selection (no use observed). No canonical revisions.",
+  "finalSelections": {
+    "togedemarumega:singles": {
+      "variant": "reliable",
+      "winRate": 56.99999999999999
+    },
+    "togedemarumega:doubles": {
+      "variant": "support",
+      "winRate": 43
+    },
+    "bruxishmega:doubles": {
+      "variant": "physical",
+      "winRate": 56.00000000000001
+    },
+    "dhelmisemega:singles": {
+      "variant": "anchor",
+      "winRate": 60
+    },
+    "dhelmisemega:doubles": {
+      "variant": "room",
+      "winRate": 67
+    },
+    "kommoomega:singles": {
+      "variant": "soul",
+      "winRate": 59.59595959595959
+    },
+    "kommoomega:doubles": {
+      "variant": "sound",
+      "winRate": 56.99999999999999
+    }
+  },
+  "retestRun": "49002516844"
 }
