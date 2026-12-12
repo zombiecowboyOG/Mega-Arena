@@ -1,0 +1,270 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "plan": {
+    "regielekimega": {
+      "ability": "Transistor",
+      "nature": "Modest",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Thunderbolt",
+        "Volt Switch",
+        "Rapid Spin",
+        [
+          "Thunder Wave",
+          "Electro Ball"
+        ]
+      ],
+      "doubles": [
+        "Thunderbolt",
+        "Electroweb",
+        [
+          "Volt Switch",
+          "Thunder Wave"
+        ],
+        "Protect"
+      ]
+    },
+    "regidragomega": {
+      "ability": "Dragon's Maw",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Dragon Energy",
+        "Draco Meteor",
+        [
+          "Earth Power",
+          "Ancient Power"
+        ],
+        [
+          "Dragon Pulse",
+          "Protect"
+        ]
+      ],
+      "doubles": [
+        "Dragon Energy",
+        "Dragon Pulse",
+        [
+          "Earth Power",
+          "Ancient Power"
+        ],
+        "Protect"
+      ]
+    },
+    "glastriermega": {
+      "ability": "Chilling Neigh",
+      "nature": "Brave",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Icicle Crash",
+        "High Horsepower",
+        "Close Combat",
+        "Swords Dance"
+      ],
+      "doubles": [
+        "Icicle Crash",
+        "High Horsepower",
+        "Close Combat",
+        "Protect"
+      ],
+      "singlesSpeedIV": 0,
+      "doublesSpeedIV": 0
+    },
+    "spectriermega": {
+      "ability": "Grim Neigh",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Shadow Ball",
+        [
+          "Draining Kiss",
+          "Dark Pulse",
+          "Mud Shot"
+        ],
+        "Nasty Plot",
+        "Will-O-Wisp"
+      ],
+      "doubles": [
+        "Shadow Ball",
+        [
+          "Draining Kiss",
+          "Dark Pulse",
+          "Mud Shot"
+        ],
+        "Will-O-Wisp",
+        "Protect"
+      ]
+    },
+    "calyrexmega": {
+      "ability": "Unnerve",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Psychic",
+        "Giga Drain",
+        "Calm Mind",
+        "Leech Seed"
+      ],
+      "doubles": [
+        "Psychic",
+        "Giga Drain",
+        [
+          "Pollen Puff",
+          "Helping Hand",
+          "Calm Mind"
+        ],
+        "Protect"
+      ]
+    }
+  },
+  "candidates": {
+    "regielekimega": {
+      "stats": [
+        80,
+        120,
+        80,
+        130,
+        70,
+        200
+      ],
+      "ability": "Transistor"
+    },
+    "regidragomega": {
+      "stats": [
+        200,
+        130,
+        70,
+        130,
+        70,
+        80
+      ],
+      "ability": "Dragon's Maw"
+    },
+    "glastriermega": {
+      "stats": [
+        100,
+        175,
+        155,
+        65,
+        155,
+        30
+      ],
+      "ability": "Chilling Neigh"
+    },
+    "spectriermega": {
+      "stats": [
+        100,
+        65,
+        80,
+        175,
+        115,
+        145
+      ],
+      "ability": "Grim Neigh"
+    },
+    "calyrexmega": {
+      "stats": [
+        100,
+        80,
+        100,
+        125,
+        115,
+        80
+      ],
+      "ability": "Simple"
+    }
+  },
+  "benchmark": {
+    "gamesPerConfiguration": 100,
+    "standardPanel": "same 20 opponents as Galar batch 8",
+    "restrictedPanel": "additional 10 restricted opponents for Calyrex",
+    "matrix": [
+      {
+        "focus": "regielekimega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "regielekimega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "regidragomega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "regidragomega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "glastriermega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "glastriermega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "spectriermega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "spectriermega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "singles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "legendary"
+      }
+    ]
+  },
+  "notes": "Existing site roster only. Glastrier and Spectrier test existing enhanced configurations without changing their designs. Glastrier uses established Cresselia Trick Room doubles team. Legal move alternatives checked before battles."
+}

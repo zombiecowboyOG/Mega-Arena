@@ -2,9 +2,11 @@
   "benchmarkRun": "49036091761",
   "approved": [
     "zacianmega",
+    "zamazentamega",
     "urshifumega",
     "urshifurapidstrikemega",
-    "zarudemega"
+    "zarudemega",
+    "eternatusmega"
   ],
   "approvedFormats": {
     "zacianmega": [
@@ -12,7 +14,8 @@
       "doubles"
     ],
     "zamazentamega": [
-      "doubles"
+      "doubles",
+      "singles"
     ],
     "urshifumega": [
       "singles",
@@ -23,6 +26,10 @@
       "doubles"
     ],
     "zarudemega": [
+      "singles",
+      "doubles"
+    ],
+    "eternatusmega": [
       "singles",
       "doubles"
     ]
@@ -98,6 +105,32 @@
           "Iron Defense",
           "Wide Guard",
           "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "singles": {
+        "species": "Zamazenta",
+        "item": "Zamazentaite",
+        "ability": "Dauntless Shield",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spe": 4
+        },
+        "moves": [
+          "Body Press",
+          "Iron Defense",
+          "Crunch",
+          "Play Rough"
         ],
         "level": 100,
         "ivs": {
@@ -271,22 +304,63 @@
           "spe": 31
         }
       }
+    },
+    "eternatusmega": {
+      "singles": {
+        "species": "Eternatus",
+        "item": "Eternatusite",
+        "ability": "Pressure",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dynamax Cannon",
+          "Sludge Bomb",
+          "Toxic",
+          "Recover"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Eternatus",
+        "item": "Eternatusite",
+        "ability": "Pressure",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dynamax Cannon",
+          "Sludge Bomb",
+          "Flamethrower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
     }
   },
-  "pending": [
-    {
-      "focus": "zamazentamega",
-      "format": "singles"
-    },
-    {
-      "focus": "eternatusmega",
-      "format": "singles"
-    },
-    {
-      "focus": "eternatusmega",
-      "format": "doubles"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -351,6 +425,27 @@
       "variant": "control",
       "winRate": 55.00000000000001,
       "megaAbility": "Triage"
+    },
+    {
+      "focus": "zamazentamega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 66,
+      "megaAbility": "Royal Guardian"
+    },
+    {
+      "focus": "eternatusmega",
+      "format": "singles",
+      "variant": "toxic-control",
+      "winRate": 64,
+      "megaAbility": "Corrosion"
+    },
+    {
+      "focus": "eternatusmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 74,
+      "megaAbility": "Corrosion"
     }
   ],
   "restrictedResults": [
@@ -374,7 +469,29 @@
       "variant": "legendary",
       "winRate": 60,
       "megaAbility": "Royal Guardian"
+    },
+    {
+      "focus": "zamazentamega",
+      "format": "singles",
+      "variant": "legendary",
+      "winRate": 37,
+      "megaAbility": "Royal Guardian"
+    },
+    {
+      "focus": "eternatusmega",
+      "format": "singles",
+      "variant": "toxic-legendary",
+      "winRate": 49,
+      "megaAbility": "Corrosion"
+    },
+    {
+      "focus": "eternatusmega",
+      "format": "doubles",
+      "variant": "legendary",
+      "winRate": 64,
+      "megaAbility": "Corrosion"
     }
   ],
-  "notes": "Nine configurations approved. Zamazenta Singles and both Eternatus formats pending. Zarude approved as tested; Jungle Healing unused in baseline. No stats, types, abilities or learnsets changed."
+  "notes": "Nine configurations approved. Zamazenta Singles and both Eternatus formats pending. Zarude approved as tested; Jungle Healing unused in baseline. No stats, types, abilities or learnsets changed. Final approval: original Zamazenta Singles, Toxic Eternatus Singles, original Eternatus Doubles. All 12 approved.",
+  "finalRetestRun": "49038698707"
 }
