@@ -12,7 +12,7 @@ function asset(candidate,serial){
  if(candidate.generated)return (async()=>{const bytes=placeholderPortrait(file,serial);await writeFile(new URL(file,dir),bytes);return bytes;})();
  if(!cache.has(url))cache.set(url,(async()=>{
   const target=new URL(file,dir);
-  const validate=b=>{const p=PNG.sync.read(b);if(!p.width||!p.height||p.width>512||p.height>512)throw Error('Invalid PNG');return b};
+  const validate=b=>{const p=PNG.sync.read(b);if(!p.width||!p.height||p.width>512||p.height>512||!p.data.some((v,i)=>i%4===3&&v>0))throw Error('Invalid or invisible PNG');return b};
   try{return validate(await readFile(target));}catch{}
   if(offline)return null;
   let failure='unknown';
@@ -40,4 +40,4 @@ const creditRows=[...new Map(Object.values(result).map(({file,artist,sourceUrl,s
 await writeFile(new URL('credits.json',dir),JSON.stringify({source:trainerSpriteSource,credits:creditRows,missing,generated:generated.sort()},null,2));
 console.log('Trainer sprite coverage: '+Object.keys(result).length+'/'+entries.length+' entries; '+creditRows.length+' unique assets.');
 if(generated.length)console.warn('Generated temporary trainer portraits: '+generated.sort().join(', '));
-if(missing.length)console.warn('Missing trainer sprites (name-only fallback): '+missing.join(', '));
+if(missing.length)throw Error('Missing trainer sprites: '+missing.join(', '));

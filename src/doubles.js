@@ -2,6 +2,8 @@ import {speciesOf} from './protocol.js';
 export const activePosition=ident=>Math.max(0,(String(ident||'')[2]||'a').charCodeAt(0)-97)||0;
 export const alivePokemon=p=>!!p&&!p.fainted&&p.hp!==0&&!String(p.condition||'').includes('fnt')&&!/^0(?:\/|$)/.test(p.condition||'');
 export const availableSwitches=(party,chosen=[])=>party.map((p,i)=>({p,index:i+1})).filter(({p,index})=>!p.active&&alivePokemon(p)&&!chosen.includes(index));
+// Requests may conceal trapping abilities or contain a locked continuation move. AI must not probe hidden information with a switch.
+export const canAISwitch=a=>!!a&&!a.trapped&&!a.maybeTrapped&&!(a.moves?.length===1&&a.moves[0].target==null);
 export const megaSuffix=a=>a?.canMegaEvo?' mega':a?.canMegaEvoX?' megax':a?.canMegaEvoY?' megay':'';
 export function moveTargets(target,position,own,foes){
  const ally=own.map((p,i)=>({p,loc:-(i+1),position:i,side:'ally'})).filter(x=>alivePokemon(x.p));

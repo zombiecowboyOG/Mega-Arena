@@ -3,7 +3,7 @@ import {BattleStreams,Teams} from '@pkmn/sim';
 import {id,occupiesMegaSlot} from './roster.js';
 import {makeTrainerTeam} from './trainers.js';
 import {requireValidTeam} from './validation.js';
-import {alivePokemon,leadChoice,megaSuffix,moveChoice} from './doubles.js';
+import {alivePokemon,leadChoice,megaSuffix,moveChoice,canAISwitch} from './doubles.js';
 import {ArenaAI,scoreAction,estimateAttack,predictedForm,chooseLeads} from './arena-ai.js';
 import {publicBattleView,isPublicBattleView} from './ai-public-state.js';
 import {movesFirst,guardMove,spreadMove} from './tactics.js';
@@ -83,6 +83,7 @@ export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.ran
  const foes=targets.map(publicMon),primary=targets[0]?.side||opponents[0]?.id;
  const rate=p=>ai.rateSwitch(p,foes,battle,side,primary,party);
  let choices=multiChoices(battle,side,r,{mega:true});
+ if(!r.forceSwitch&&!canAISwitch(r.active?.[0]))choices=choices.filter(c=>!c.switch);
  if(!choices.length)return null;
  if(r.forceSwitch||!r.active?.[0]){
   if(difficulty==='easy')return choices[Math.floor(rng()*choices.length)].command;

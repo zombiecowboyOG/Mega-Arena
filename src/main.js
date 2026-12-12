@@ -279,10 +279,14 @@ let royaleProgress=loadRoyale(localStorageSafe(ROYALE_KEY)),royaleStorageError=f
 let pwtProgress=loadPwt(localStorageSafe(PWT_KEY)),pwtStorageError=false;
 let frontierProgress=loadFrontier(localStorageSafe(FRONTIER_KEY)),frontierStorageError=false;
 function setTrainerPortrait(img,trainer){
- const asset=trainer&&trainerSpriteData[trainer.key];
- img.hidden=!asset;
- if(asset){img.src=asset.src;img.alt=trainer.name+' trainer sprite';img.title=asset.sourceLabel||(asset.artist?'Sprite by '+asset.artist:'Trainer sprite from Pokémon Showdown');}
- else{img.removeAttribute('src');img.alt='';img.removeAttribute('title');}
+ const key=trainer&&(trainer.portraitKey||trainer.key),fallback=trainerSpriteData['arena-generic'];
+ const mapped=key&&trainerSpriteData[key],asset=mapped||(key&&!key.startsWith('legendary-')?fallback:null);
+ img.onerror=null;img.hidden=!asset;
+ if(asset){img.alt=trainer.name+' trainer sprite';img.title=asset.sourceLabel||(asset.artist?'Sprite by '+asset.artist:'Trainer sprite from Pokémon Showdown');
+  if(asset===fallback&&key!=='arena-generic')img.title='Substitute trainer class portrait · Pokémon Showdown (kyledove)';
+  img.onerror=()=>{img.onerror=null;if(fallback){img.src=fallback.src;img.title='Substitute trainer class portrait · Pokémon Showdown (kyledove)';}};
+  img.src=asset.src;
+ }else{img.removeAttribute('src');img.alt='';img.removeAttribute('title');}
  return asset;
 }
 function clearTrainerPreview(){
@@ -313,7 +317,7 @@ function showOpponentPreview(){
   clearTrainerPreview();for(const key of Object.keys(active))$(key+'sprite').hidden=true;$('p1health').textContent='Your Frontier team';
   const brain=frontierBrain(frontierProgress.run),health=$('p2health');
   if(brain){const frame=$('opponent-trainer-frame'),asset=setTrainerPortrait($('opponent-trainer-sprite'),brain);frame.hidden=!asset;frame.dataset.trainer=brain.key;health.replaceChildren(element('strong',brain.name),element('div',brain.role+' · '+(brain.rank==='silver'?'Silver':'Gold')+' Symbol battle'),element('small','Ace: '+(trainerAceMega(brain,frontierBuilds(frontierProgress.run.format))!=='none'?'Mega ':'')+brain.ace));}
-  else health.textContent=frontierOpponentName(frontierProgress.run);
+  else showLeadTrainer({key:'arena-generic',name:frontierOpponentName(frontierProgress.run),role:'Frontier challenger'});
   return;
  }
  const trainer=pendingTrainer();
@@ -1396,6 +1400,7 @@ function renderMulti(){
 function multiSlots(){return Object.fromEntries(multiSides.map(k=>{const p=multiField[k];return [multiReplayKeys[k],p?[p.species,Math.max(0,Math.min(100,Math.round(p.hp*100/p.max))),p.status||'',k==='p1'&&collectionShiny(p.species)]:null]}));}
 function paintMulti(){
  for(const k of multiSides){const box=$('multi-'+k),p=multiField[k];box.replaceChildren(element('strong',multiLive?.names[k]||k));
+  const trainer=multiLive?.portraitTrainers?.[k];if(trainer){const img=element('img');img.className='upcoming-trainer-sprite';setTrainerPortrait(img,trainer);box.append(img);}
   if(!p){box.append(element('p','Awaiting lead'));continue;}
   box.append(pokemonImage(p.species,'pokemon-thumb',k==='p1'&&collectionShiny(p.species)),element('p',displaySpecies(p.species)+(p.hp<=0?' · Fainted':p.status?' · '+p.status:'')));
   const hp=element('progress');hp.max=p.max;hp.value=p.hp;hp.setAttribute('aria-label',displaySpecies(p.species)+' HP');box.append(hp,element('small',Math.round(p.hp*100/p.max)+'% HP'));
@@ -1460,7 +1465,7 @@ function initMulti(){
    const [op1,op2,op3]=royal?royalOpponents(pool):[...multiOpponents(pool,partner),partner],names={p1:'Player',p2:op1.name,p3:op3.name,p4:op2.name},teams={p1:team,p2:multiTrainerTeam(Dex,dex,builds,op1),p3:multiTrainerTeam(Dex,dex,builds,op3),p4:multiTrainerTeam(Dex,dex,builds,op2)},difficulty=$('multi-difficulty').value;
    multiField={};multiTurn=0;multiMega=false;$('multi-log').replaceChildren();$('multi-own-party').replaceChildren();$('multi-actions').replaceChildren();
    const shiny=createShinyBattle(shinyCollection,{onUnlock:persistShinies}),daily=createDailyBattle(dex,team,{difficulty,named:true,freeforall:royal});
-   const mode=royal?'battleroyal':'multi';multiLive={partner,team,mega,names,daily,royal,difficulty,recordTelemetry:createRecordTelemetry({multi:true,freeforall:royal}),replay:createReplayRecorder({format:mode,mode,p1:royal?'Player':'Player + '+partner.name,p2:royal?[op1.name,op3.name,op2.name].join(' / '):op1.name+' + '+op2.name})};
+   const mode=royal?'battleroyal':'multi';multiLive={partner,team,mega,names,portraitTrainers:{p2:op1,p3:op3,p4:op2},daily,royal,difficulty,recordTelemetry:createRecordTelemetry({multi:true,freeforall:royal}),replay:createReplayRecorder({format:mode,mode,p1:royal?'Player':'Player + '+partner.name,p2:royal?[op1.name,op3.name,op2.name].join(' / '):op1.name+' + '+op2.name})};
    multiLive.controller=createMultiBattle(dex,{teams,names,difficulty,royal,onStandings:rows=>renderRoyalScores(rows,names),onRequest:renderMultiRequest,onLine:observeMulti,onEnd:endMulti,onError:(e,retry)=>{if(retry){$('multi-status').textContent=e.message;return;}endMulti('error',e);},onEntry:species=>{daily.enter(species);if(shiny.enter(shinyKey(dex,species),species,'p1'))multiLog('Shiny '+displaySpecies(species)+' unlocked!');},onChoice:(command,r)=>daily.choice(command,r)});
    $('multi-status').textContent=[op1,op2,...(royal?[op3]:[])].map(trainerIntroduction).join(' ');$('multi-matchup').textContent=royal?Object.values(names).join(' vs '):'Player & '+partner.name+' vs '+op1.name+' & '+op2.name;if(royal)renderRoyalScores(multiSides.map(side=>({side,kos:0,remaining:3,score:3})),names);paintMulti();renderMulti();multiLive.controller.start();
   }catch(e){$('multi-status').textContent=e.message;if(multiLive)endMulti('error',e);}
@@ -1702,6 +1707,7 @@ async function start(challenge=false,frontier=false,royale=null){
    partyTracker?.syncOwn(r);renderParties();announceShinies();
    if(!r.wait){
      if(r.teamPreview&&opponentTrainer){showLeadTrainer(opponentTrainer);arenaMessage(trainerIntroduction(opponentTrainer));}
+     else if(r.teamPreview&&frontier){showLeadTrainer({key:'arena-generic',name:name2,role:'Frontier challenger'});arenaMessage(doubles?'Choose two leads':'Choose your lead');}
      else arenaMessage(r.teamPreview?(doubles&&!loneDoubles?'Choose two leads':'Choose your lead'):r.forceSwitch?'Choose a replacement':session.palace?'Your Pokémon choose their moves':doubles&&!loneDoubles?'Choose actions for both Pokémon':'Choose your move');
     }request(r)
   },onEnd:(message,line)=>finish(message,line?.startsWith('|tie|')?'draw':line==='|win|'+name1?'win':'loss',line==='|win|'+name1?'p1':'p2'),onError:failed});

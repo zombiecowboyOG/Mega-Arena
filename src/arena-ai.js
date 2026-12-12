@@ -3,7 +3,7 @@ import {collectiveMindType,rollingForceMoves} from './abilities.js';
 import {id,occupiesMegaSlot,primalTarget} from './roster.js';
 import {movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMove,allySpread,setupMove,redirectMove} from './tactics.js';
 import {strategicMoveScore,hazardCost,trickRoomEdge} from './strategy.js';
-import {alivePokemon,availableSwitches,megaSuffix,requestedTargets,moveChoice,switchChoices,leadChoice} from './doubles.js';
+import {alivePokemon,availableSwitches,canAISwitch,megaSuffix,requestedTargets,moveChoice,switchChoices,leadChoice} from './doubles.js';
 import {palaceTurnChoice} from './palace.js';
 import {publicBattleView} from './ai-public-state.js';
 import {hitChance,conditionalPower,attackBlocked,finishValue,usefulSwitch} from './ai-combat.js';
@@ -519,7 +519,7 @@ export class ArenaAI extends RandomPlayerAI {
      add(0,value,damage,harm,damageByTarget);
     }
    }
-   if(level!=='easy'&&!suffix&&!a.trapped&&turn-(this.switchTurns.get(i)??-100)>(level==='hard'?1:2)){
+   if(level!=='easy'&&!suffix&&canAISwitch(a)&&turn-(this.switchTurns.get(i)??-100)>(level==='hard'?1:2)){
     const current=rate(p),bestMove=Math.max(-1000,...candidates.map(c=>c.score));
     for(const sw of availableSwitches(party)){const gain=rate(sw.p)-current;if(gain>(level==='hard'?40:70)&&(ctx.incoming>=ctx.hp*(level==='hard' ? .7 : .95)||bestMove<15)&&Math.max(0,...Object.values(ctx.boosts))<2)candidates.push({choice:'switch '+sw.index,switchIndex:sw.index,score:Math.min(190,45+gain)});}
    }
@@ -551,13 +551,13 @@ export class ArenaAI extends RandomPlayerAI {
   const mega=this.megaTiming(own,a,self,[foe],battle,ownSide,foeSide,party)?megaSuffix(a):'';
   const form=predictedForm(dex,own,mega?a:null);
   const moves=(a.moves||[]).map((slot,i)=>({slot,i,move:dex.moves.get(slot.id||slot.move)})).filter(x=>!x.slot.disabled);
-  if(!moves.length){const pick=chooseSwitch();this.choose(pick?'switch '+(pick.i+1):'move 1'+mega);return;}
+  if(!moves.length){const pick=canAISwitch(a)?chooseSwitch():null;this.choose(pick?'switch '+(pick.i+1):'default');return;}
   if(level==='easy'){this.choose('move '+(randomPick(moves,this.rng).i+1)+mega);return;}
   const context=this.contextFor(form,own,self,[foe],battle,ownSide,foeSide,!!mega,party);
   context.danger=danger(dex,form,foe);context.bestDamage=Math.max(0,...moves.filter(x=>damageCategory(x.move)).map(x=>estimatedFraction(offense(dex,x.move,form,foe,context))));
   this.dnaContext(context,form,own,self,[foe],a.moves||[]);
   context.trickRoomAdvantage=trickRoomEdge([context.self],[foe],context);context.switchGain=Math.max(0,...candidates.map(sw=>switchRating(sw)-switchRating({p:own})));const ranked=moves.map(x=>({...x,score:scoreAction(dex,x.move,form,foe,context)+(level==='normal'?this.rng()*18:this.rng()*4)})).sort((a,b)=>b.score-a.score);
-  if(level!=='easy'&&!mega&&!a.trapped&&candidates.length&&turn-this.lastSwitchTurn>(level==='hard'?1:2)&&foe.types.length){
+  if(level!=='easy'&&!mega&&canAISwitch(a)&&candidates.length&&turn-this.lastSwitchTurn>(level==='hard'?1:2)&&foe.types.length){
    const next=chooseSwitch(),currentRating=switchRating({p:own});
    const canFinishFirst=moves.some(x=>damageCategory(x.move)&&estimateAttack(dex,x.move,form,foe,context)>=foe.hp&&movesFirst(context.self,foe,context,x.move.priority||0)&&hitChance(x.move,form,foe,context)>=.9);
    if(next&&usefulSwitch({gain:switchRating(next)-currentRating,currentHP:context.hp,incoming:context.incoming,bestScore:ranked[0].score,canFinishFirst,boosts:context.boosts,difficulty:level})){

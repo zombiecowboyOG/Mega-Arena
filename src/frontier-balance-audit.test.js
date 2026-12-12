@@ -59,7 +59,7 @@ function encounter(facility,format,stage,seed){
    const choices=Object.entries(chosen);if(!choices.length)throw Error('No choices for '+battle.requestState);
    for(const [side,choice] of choices){
     if(battle.ended)break;
-    if(battle.choose(side,choice)!==true)throw Error('Rejected '+side+' choice: '+choice+' ('+battle.requestState+')');
+    if(battle.choose(side,choice)!==true)throw Error('Rejected '+side+' choice: '+choice+' ('+battle.requestState+') '+JSON.stringify({active:battle[side].activeRequest?.active,forceSwitch:battle[side].activeRequest?.forceSwitch,choiceError:battle[side].choice?.error}).slice(0,600));
    }
   }
   result.turns=battle.turn;
@@ -79,7 +79,7 @@ test('Frontier balance audit: bounded real AI battles in all 19 facility/format 
  const totals=Object.fromEntries(['player','opponent','draw','turn-cap','error'].map(outcome=>[outcome,rows.filter(r=>r.outcome===outcome).length]));
  const byFacility=facilities.map(f=>({facility:f.id,results:rows.filter(r=>r.facility===f.id).map(r=>r.format+'/'+r.stage+':'+r.outcome+'('+r.turns+'t)')}));
  t.diagnostic('FRONTIER_BALANCE_AUDIT '+JSON.stringify({sample:rows.length,totals,byFacility,issues:rows.filter(r=>r.error||r.outcome==='turn-cap')}));
- // Report errors explicitly; mechanical regression tests separately gate
- // the facilities. A small AI-only sample must not enforce arbitrary win rates.
+ // Gate technical errors, not competitive outcomes or win rates.
  assert.equal(rows.length,57);
+ assert.deepEqual(rows.filter(r=>r.outcome==='error'),[],'Every seeded Frontier encounter must accept its AI choices');
 });

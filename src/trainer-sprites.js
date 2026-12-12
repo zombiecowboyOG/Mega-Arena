@@ -4,6 +4,7 @@ export const trainerSpriteSource='https://play.pokemonshowdown.com/sprites/train
 // These three additional assets are listed and credited in the live Showdown directory:
 // https://play.pokemonshowdown.com/sprites/trainers/
 export const trainerSpriteCandidates={
+ 'arena-generic':[{file:'acetrainer-gen6.png',artist:'kyledove',sourceLabel:'Trainer class portrait · Pokémon Showdown (kyledove)'}],
  "frontier-argenta":[{"file":"argenta.png","artist":"Brumirage"},{"file":"argenta-platinum.png","artist":null,"url":"https://archives.bulbagarden.net/media/upload/f/f5/Spr_Pt_Argenta.png","sourceLabel":"Pokémon Platinum · Bulbagarden Archives"}],
  "frontier-darach":[{"file":"darach-caitlin.png","artist":"kyledove"},{"file":"darach-caitlin-platinum.png","artist":null,"url":"https://archives.bulbagarden.net/media/upload/f/f6/Spr_Pt_Darach_Caitlin.png","sourceLabel":"Pokémon Platinum · Darach and Caitlin · Bulbagarden Archives"}],
  "frontier-dahlia":[{"file":"dahlia.png","artist":"kyledove"},{"file":"dahlia-platinum.png","artist":null,"url":"https://archives.bulbagarden.net/media/upload/3/36/Spr_Pt_Dahlia.png","sourceLabel":"Pokémon Platinum · Bulbagarden Archives"}],
