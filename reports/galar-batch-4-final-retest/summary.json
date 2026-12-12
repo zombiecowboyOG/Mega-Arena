@@ -1,0 +1,158 @@
+{
+  "sourceCommit": "4622f970b4a5c90e8f1672818116ac73b3cbe257",
+  "workflowRun": "49023629638",
+  "summary": [
+    {
+      "focus": "polteageistmega",
+      "format": "doubles",
+      "variant": "bulky-scald",
+      "set": {
+        "species": "Polteageist",
+        "item": "Polteageistite",
+        "ability": "Weak Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Shadow Ball",
+          "Giga Drain",
+          "Scald",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 60,
+        "atk": 65,
+        "def": 100,
+        "spa": 159,
+        "spd": 134,
+        "spe": 90
+      },
+      "megaAbility": "Storm Drain",
+      "megaTypes": [
+        "Ghost",
+        "Water"
+      ],
+      "addedMoves": [
+        "Scald"
+      ],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 55,
+      "losses": 45,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 55.00000000000001,
+      "transformed": 91,
+      "survived": 33,
+      "transformedCompleted": 91,
+      "averageDamage": 141.46662737007398,
+      "averageTurns": 12.56,
+      "averageActivations": 0.3956043956043956,
+      "rolePerformance": {
+        "samples": 91,
+        "totals": {
+          "activeTurns": 277,
+          "switchIns": 11,
+          "attackAttempts": 255,
+          "damagingActions": 221,
+          "directKOs": 137,
+          "setupKOs": 37,
+          "revengeKOs": 12,
+          "priorityKOs": 0,
+          "physicalTaken": 2771.913580246913,
+          "specialTaken": 3383.6419753086425,
+          "healing": 419.7530864197531,
+          "allyHealing": 92.41044115890341,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 8,
+          "foeDebuffStages": 4,
+          "foeStatuses": 8,
+          "protectionEvents": 40,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 12873.463090676732,
+          "multiKOBattles": 36
+        },
+        "averages": {
+          "activeTurns": 3.043956043956044,
+          "switchIns": 0.12087912087912088,
+          "attackAttempts": 2.802197802197802,
+          "damagingActions": 2.4285714285714284,
+          "directKOs": 1.5054945054945055,
+          "setupKOs": 0.4065934065934066,
+          "revengeKOs": 0.13186813186813187,
+          "priorityKOs": 0,
+          "physicalTaken": 30.460588793922124,
+          "specialTaken": 37.182878849545524,
+          "healing": 4.612671279337946,
+          "allyHealing": 1.015499353394543,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.08791208791208792,
+          "foeDebuffStages": 0.04395604395604396,
+          "foeStatuses": 0.08791208791208792,
+          "protectionEvents": 0.43956043956043955,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 141.46662737007398,
+          "multiKOBattles": 0.3956043956043956
+        },
+        "damagePerAttack": 50.48416898304601
+      },
+      "utility": {
+        "moves": {
+          "Shadow Ball": 80,
+          "Scald": 129,
+          "Protect": 45,
+          "Giga Drain": 46
+        },
+        "abilityEvents": {
+          "ability: Storm Drain": 9
+        }
+      },
+      "errors": [],
+      "sourceCommit": "4622f970b4a5c90e8f1672818116ac73b3cbe257",
+      "workflowRun": "49023629638"
+    }
+  ],
+  "missing": []
+}
