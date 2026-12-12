@@ -1,0 +1,152 @@
+{
+  "sourceCommit": "263bc1ab91abf9055024b5e4dda37cd8f69fd327",
+  "workflowRun": "49016964497",
+  "summary": [
+    {
+      "focus": "greedentmega",
+      "format": "singles",
+      "variant": "body-press",
+      "set": {
+        "species": "Greedent",
+        "item": "Greedentite",
+        "ability": "Cheek Pouch",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Press",
+          "Body Slam",
+          "Crunch",
+          "High Horsepower"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "megaStats": {
+        "hp": 120,
+        "atk": 125,
+        "def": 115,
+        "spa": 65,
+        "spd": 115,
+        "spe": 20
+      },
+      "megaAbility": "Winter Stores",
+      "megaTypes": [
+        "Normal"
+      ],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 51,
+      "losses": 49,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 51,
+      "transformed": 74,
+      "survived": 22,
+      "transformedCompleted": 74,
+      "averageDamage": 208.24253103576322,
+      "averageTurns": 28,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 74,
+        "totals": {
+          "activeTurns": 526,
+          "switchIns": 53,
+          "attackAttempts": 479,
+          "damagingActions": 396,
+          "directKOs": 79,
+          "setupKOs": 0,
+          "revengeKOs": 10,
+          "priorityKOs": 0,
+          "physicalTaken": 2397.522522522523,
+          "specialTaken": 1963.063063063063,
+          "healing": 54.72972972972973,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 16,
+          "foeStatuses": 11,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 15409.947296646478,
+          "multiKOBattles": 22
+        },
+        "averages": {
+          "activeTurns": 7.108108108108108,
+          "switchIns": 0.7162162162162162,
+          "attackAttempts": 6.472972972972973,
+          "damagingActions": 5.351351351351352,
+          "directKOs": 1.0675675675675675,
+          "setupKOs": 0,
+          "revengeKOs": 0.13513513513513514,
+          "priorityKOs": 0,
+          "physicalTaken": 32.398953007061124,
+          "specialTaken": 26.527879230581934,
+          "healing": 0.7395909422936451,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.21621621621621623,
+          "foeStatuses": 0.14864864864864866,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 208.24253103576322,
+          "multiKOBattles": 0.2972972972972973
+        },
+        "damagePerAttack": 32.171079951245254
+      },
+      "utility": {
+        "moves": {
+          "High Horsepower": 151,
+          "Body Press": 174,
+          "Crunch": 68,
+          "Body Slam": 86
+        },
+        "abilityEvents": {}
+      },
+      "errors": [],
+      "sourceCommit": "263bc1ab91abf9055024b5e4dda37cd8f69fd327",
+      "workflowRun": "49016964497"
+    }
+  ],
+  "missing": []
+}
