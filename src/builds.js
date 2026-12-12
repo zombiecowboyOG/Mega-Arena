@@ -4,7 +4,7 @@ import {customMegas,officialMegas,id,isMegaForm,megaBase,rayquazaMegaSet,isPrima
 import {randbatsBuild,coherentMoves} from './randbats.js';
 import {lateBattleStates} from './late-mega-mechanics.js';
 import {remainingMegaEntries} from './remaining-mega-entries.generated.js';
-const pendingBalance=new Set(remainingMegaEntries.map(([base])=>base).filter(base=>!['Wishiwashi','Araquanid','Mudsdale','Lurantis','Shiinotic','Emolga'].includes(base)));
+const pendingBalance=new Set(remainingMegaEntries.map(([base])=>base).filter(base=>!['Wishiwashi','Araquanid','Mudsdale','Lurantis','Shiinotic','Emolga','Toxapex'].includes(base)));
 import {refinePreset,johtoBatchPresets} from './preset-review.js';
 import {marowakRoomTeam} from './marowak-room.js';
 import {reviewedSingles,reviewedDoubles} from './league-reviewed-presets.js';

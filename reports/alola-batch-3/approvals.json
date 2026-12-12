@@ -6,7 +6,8 @@
     "mudsdalemega",
     "lurantismega",
     "shiinoticmega",
-    "emolgamega"
+    "emolgamega",
+    "toxapexmega"
   ],
   "approvedFormats": {
     "wishiwashimega": [
@@ -18,7 +19,8 @@
       "doubles"
     ],
     "toxapexmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "mudsdalemega": [
       "singles",
@@ -171,6 +173,32 @@
           "spa": 31,
           "spd": 31,
           "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Toxapex",
+        "item": "Toxapexite",
+        "ability": "Regenerator",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sludge Bomb",
+          "Muddy Water",
+          "Recover",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
         }
       }
     },
@@ -391,36 +419,22 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "toxapexmega",
-      "format": "doubles",
-      "variant": "room-control"
-    },
-    {
-      "focus": "toxapexmega",
-      "format": "doubles",
-      "variant": "room-offense"
-    },
-    {
-      "focus": "toxapexmega",
-      "format": "doubles",
-      "variant": "room-poison"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": true,
-  "notes": "Approved competitive presets and team compositions installed. All Mega stats and abilities unchanged. Toxapex doubles remains pending.",
+  "notes": "All seven competitive Mega builds approved; no stats, types or abilities altered. Approved team compositions installed.",
   "retestRun": "48997182555",
   "approvedRetests": {
     "mudsdalemega": "Trick Room 76%, Brave max Attack and HP",
     "lurantismega": "Synthesis singles 56%, Protect and dedicated Trick Room doubles 72%",
     "shiinoticmega": "Spore singles 56%, doubles 50%",
-    "emolgamega": "Original sets retained, Whimsicott doubles partner 46%"
+    "emolgamega": "Original sets retained, Whimsicott doubles partner 46%",
+    "toxapexmega": "Offensive Trick Room, 69%; standard Amoonguss support"
   },
   "rejectedRetests": {
     "toxapexmega": [
       "Salazzle poison partner 36%",
       "Toxic/Venoshock with Salazzle 33%"
     ]
-  }
+  },
+  "finalRetestRun": "48997831198"
 }
