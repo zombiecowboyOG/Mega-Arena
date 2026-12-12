@@ -1,0 +1,360 @@
+{
+  "benchmarkRun": "49030501767",
+  "approved": [
+    "dracozoltmega",
+    "dracovishmega",
+    "arctovishmega",
+    "dragapultmega"
+  ],
+  "approvedFormats": {
+    "copperajahmega": [
+      "doubles"
+    ],
+    "dracozoltmega": [
+      "singles",
+      "doubles"
+    ],
+    "dracovishmega": [
+      "singles",
+      "doubles"
+    ],
+    "arctovishmega": [
+      "singles",
+      "doubles"
+    ],
+    "dragapultmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "copperajahmega": {
+      "doubles": {
+        "species": "Copperajah",
+        "item": "Copperajahite",
+        "ability": "Heavy Metal",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Heavy Slam",
+          "High Horsepower",
+          "Heat Crash",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "dracozoltmega": {
+      "singles": {
+        "species": "Dracozolt",
+        "item": "Dracozoltite",
+        "ability": "Volt Absorb",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bolt Beak",
+          "Dragon Claw",
+          "Earthquake",
+          "Fire Fang"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Dracozolt",
+        "item": "Dracozoltite",
+        "ability": "Volt Absorb",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bolt Beak",
+          "Dragon Claw",
+          "High Horsepower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "dracovishmega": {
+      "singles": {
+        "species": "Dracovish",
+        "item": "Dracovishite",
+        "ability": "Strong Jaw",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Fishious Rend",
+          "Dragon Rush",
+          "Crunch",
+          "Psychic Fangs"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Dracovish",
+        "item": "Dracovishite",
+        "ability": "Strong Jaw",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Fishious Rend",
+          "Dragon Rush",
+          "Psychic Fangs",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "arctovishmega": {
+      "singles": {
+        "species": "Arctovish",
+        "item": "Arctovishite",
+        "ability": "Slush Rush",
+        "nature": "Naughty",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Fishious Rend",
+          "Icicle Crash",
+          "Freeze-Dry",
+          "Crunch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Arctovish",
+        "item": "Arctovishite",
+        "ability": "Slush Rush",
+        "nature": "Naughty",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Fishious Rend",
+          "Icicle Crash",
+          "Freeze-Dry",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "dragapultmega": {
+      "singles": {
+        "species": "Dragapult",
+        "item": "Dragapultite",
+        "ability": "Infiltrator",
+        "nature": "Naive",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spa": 4
+        },
+        "moves": [
+          "Dragon Darts",
+          "Shadow Ball",
+          "Flamethrower",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Dragapult",
+        "item": "Dragapultite",
+        "ability": "Infiltrator",
+        "nature": "Naive",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spa": 4
+        },
+        "moves": [
+          "Dragon Darts",
+          "Shadow Ball",
+          "Flamethrower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "copperajahmega",
+      "format": "singles",
+      "variant": "trick-room"
+    },
+    {
+      "focus": "arctozoltmega",
+      "format": "singles",
+      "variant": "thermal-room"
+    },
+    {
+      "focus": "arctozoltmega",
+      "format": "doubles",
+      "variant": "thermal-ai"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "copperajahmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 71,
+      "megaAbility": "Heavy Metal"
+    },
+    {
+      "focus": "dracozoltmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Mold Breaker"
+    },
+    {
+      "focus": "dracozoltmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 50,
+      "megaAbility": "Mold Breaker"
+    },
+    {
+      "focus": "dracovishmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 59.59595959595959,
+      "megaAbility": "Crippling Strike"
+    },
+    {
+      "focus": "dracovishmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 48,
+      "megaAbility": "Crippling Strike"
+    },
+    {
+      "focus": "arctovishmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 62,
+      "megaAbility": "Slush Rush"
+    },
+    {
+      "focus": "arctovishmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 50,
+      "megaAbility": "Slush Rush"
+    },
+    {
+      "focus": "dragapultmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Infiltrator"
+    },
+    {
+      "focus": "dragapultmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 48,
+      "megaAbility": "Infiltrator"
+    }
+  ],
+  "notes": "Nine configurations approved. Trick Room experimental if absent; Thermal Shock state and AI damage estimate audited, with explicit activation telemetry and actual battle regression. No stats, types or ability design changes."
+}

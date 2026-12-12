@@ -21,7 +21,7 @@ function activeSnapshot(p,own,observedIdent){
  // The opposing health bar exposes rounded percent, never the actual HP total.
  const hp=dead?0:own?number(p.hp,100):p.maxhp?Math.ceil(100*p.hp/p.maxhp):100;
  const result={ident:strings(observedIdent||p.toString?.()),species:publicSpecies((p.illusion||p).species),hp,maxhp:own?number(p.maxhp,100):100,fainted:dead,status:strings(p.status),boosts:scalarMap(p.boosts,stages),volatiles:flags(p.volatiles,own?ownVolatiles:publicVolatiles)};
- if(own){result.activeTurns=number(p.activeTurns);result.moveSlots=(p.moveSlots||[]).map(s=>({id:strings(s.id),used:!!s.used}));result.lastMove=p.lastMove?{id:strings(p.lastMove.id)}:null;result.set={nature:strings(p.set?.nature)||'Serious'};}
+ if(own){if(p.ability==='thermalshock'&&['Electric','Ice'].includes(p.abilityState?.nextType))result.thermalNextType=p.abilityState.nextType;result.activeTurns=number(p.activeTurns);result.moveSlots=(p.moveSlots||[]).map(s=>({id:strings(s.id),used:!!s.used}));result.lastMove=p.lastMove?{id:strings(p.lastMove.id)}:null;result.set={nature:strings(p.set?.nature)||'Serious'};}
  return result;
 }
 export function isPublicBattleView(battle){return !!battle&&snapshots.has(battle);}

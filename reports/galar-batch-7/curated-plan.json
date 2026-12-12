@@ -1,5 +1,5 @@
 {
-  "status": "pending competitive review",
+  "status": "nine approved; three retests pending",
   "canonicalChanges": false,
   "plan": {
     "copperajahmega": {
@@ -23,11 +23,7 @@
       ],
       "doubles": [
         "Heavy Slam",
-        [
-          "High Horsepower",
-          "Stomping Tantrum",
-          "Earthquake"
-        ],
+        "High Horsepower",
         "Heat Crash",
         "Protect"
       ],
@@ -51,27 +47,14 @@
       },
       "singles": [
         "Bolt Beak",
-        [
-          "Dragon Claw",
-          "Outrage"
-        ],
+        "Dragon Claw",
         "Earthquake",
-        [
-          "Fire Fang",
-          "Low Kick"
-        ]
+        "Fire Fang"
       ],
       "doubles": [
         "Bolt Beak",
-        [
-          "Dragon Claw",
-          "Outrage"
-        ],
-        [
-          "High Horsepower",
-          "Stomping Tantrum",
-          "Fire Fang"
-        ],
+        "Dragon Claw",
+        "High Horsepower",
         "Protect"
       ],
       "doublesNature": "Adamant",
@@ -134,29 +117,14 @@
       },
       "singles": [
         "Fishious Rend",
-        [
-          "Dragon Claw",
-          "Dragon Rush",
-          "Outrage"
-        ],
+        "Dragon Rush",
         "Crunch",
-        [
-          "Psychic Fangs",
-          "Ice Fang"
-        ]
+        "Psychic Fangs"
       ],
       "doubles": [
         "Fishious Rend",
-        [
-          "Dragon Claw",
-          "Dragon Rush",
-          "Outrage"
-        ],
-        [
-          "Psychic Fangs",
-          "Crunch",
-          "Ice Fang"
-        ],
+        "Dragon Rush",
+        "Psychic Fangs",
         "Protect"
       ],
       "doublesNature": "Adamant",
@@ -179,19 +147,13 @@
       },
       "singles": [
         "Fishious Rend",
-        [
-          "Icicle Crash",
-          "Ice Fang"
-        ],
+        "Icicle Crash",
         "Freeze-Dry",
         "Crunch"
       ],
       "doubles": [
         "Fishious Rend",
-        [
-          "Icicle Crash",
-          "Ice Fang"
-        ],
+        "Icicle Crash",
         "Freeze-Dry",
         "Protect"
       ],
@@ -243,5 +205,37 @@
     "arctovishmega": "Alolan Ninetales Snow Warning / Aurora Veil both formats",
     "dragapultmega": "mixed fast attacker with standard complementary lineup"
   },
-  "notes": "Six live roster Megas, no stat/type/ability/learnset changes. Bolt Beak and Fishious Rend prioritize speed control; Arctozolt alternates Electric and Ice under Thermal Shock and uses Trick Room since its Mega no longer has Slush Rush. Candidate move slots preflight validated. Counterstance self-boost telemetry discrepancy remains for later audit."
+  "notes": "Six live roster Megas, no stat/type/ability/learnset changes. Bolt Beak and Fishious Rend prioritize speed control; Arctozolt alternates Electric and Ice under Thermal Shock and uses Trick Room since its Mega no longer has Slush Rush. Candidate move slots preflight validated. Counterstance self-boost telemetry discrepancy remains for later audit. Thermal Shock updates charge only after confirmed damaging Electric/Ice hits; preserves charge through non-damaging actions, logs empowered hits, and exposes own charge only to AI for its 1.3 damage estimate. Real battle and multiplier regression added. Trick Room trial moves remain temporary until approved. Matched seeds and supporting lineups preserved.",
+  "retestRevisions": {
+    "copperajahmega:singles": {
+      "moves": [
+        "Heavy Slam",
+        "Earthquake",
+        "Heat Crash",
+        "Trick Room"
+      ],
+      "experimentalMoves": [
+        "Trick Room"
+      ]
+    },
+    "arctozoltmega:singles": {
+      "moves": [
+        "Bolt Beak",
+        "Icicle Crash",
+        "Freeze-Dry",
+        "Trick Room"
+      ],
+      "experimentalMoves": [
+        "Trick Room"
+      ]
+    },
+    "arctozoltmega:doubles": {
+      "moves": [
+        "Bolt Beak",
+        "Icicle Crash",
+        "Freeze-Dry",
+        "Protect"
+      ]
+    }
+  }
 }
