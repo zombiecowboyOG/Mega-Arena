@@ -3,18 +3,23 @@
   "approved": [
     "passimianmega",
     "bewearmega",
-    "comfeymega"
+    "comfeymega",
+    "salazzlemega",
+    "tsareenamega",
+    "orangurumega"
   ],
   "approvedFormats": {
     "salazzlemega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "bewearmega": [
       "singles",
       "doubles"
     ],
     "tsareenamega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "passimianmega": [
       "singles",
@@ -25,7 +30,8 @@
       "doubles"
     ],
     "orangurumega": [
-      "singles"
+      "singles",
+      "doubles"
     ]
   },
   "approvedSets": {
@@ -45,6 +51,32 @@
           "Overheat",
           "Nasty Plot",
           "Hyper Voice"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Salazzle",
+        "item": "Salazzlite",
+        "ability": "Corrosion",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Heat Wave",
+          "Sludge Bomb",
+          "Dragon Pulse",
+          "Protect"
         ],
         "level": 100,
         "ivs": {
@@ -127,6 +159,32 @@
           "High Jump Kick",
           "U-turn",
           "Mega Kick"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Tsareena",
+        "item": "Tsareenaite",
+        "ability": "Leaf Guard",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Power Whip",
+          "Low Kick",
+          "Triple Axel",
+          "Protect"
         ],
         "level": 100,
         "ivs": {
@@ -273,42 +331,45 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Oranguru",
+        "item": "Oranguruite",
+        "ability": "Inner Focus",
+        "nature": "Sassy",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Trick Room",
+          "Instruct",
+          "Psychic",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
       }
     }
   },
-  "pending": [
-    {
-      "focus": "salazzlemega",
-      "format": "doubles",
-      "variant": "offense"
-    },
-    {
-      "focus": "salazzlemega",
-      "format": "doubles",
-      "variant": "redirect"
-    },
-    {
-      "focus": "tsareenamega",
-      "format": "doubles",
-      "variant": "bulky"
-    },
-    {
-      "focus": "tsareenamega",
-      "format": "doubles",
-      "variant": "offensive-partner"
-    },
-    {
-      "focus": "orangurumega",
-      "format": "doubles",
-      "variant": "instruct-room"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": true,
-  "notes": "Approved builds installed; Mega stats, types and abilities unchanged. Instruct AI coordination uses only its own jointly selected moves and public board information.",
+  "notes": "Approved builds installed; Mega stats, types and abilities unchanged. Instruct AI coordination uses only its own jointly selected moves and public board information. Final doubles configurations approved; rejected comparison variants retained only in reports.",
   "retestRun": "48998484025",
   "approvedRetests": {
     "bewearmega": "Dedicated Trick Room, 70%",
     "comfeymega": "Triage movesets, 51% singles / 48% doubles",
-    "orangurumega": "Calm Mind singles, 51%"
-  }
+    "orangurumega": "instruct-room, 61% doubles",
+    "salazzlemega": "offense, 47% doubles",
+    "tsareenamega": "offensive-partner, 53% doubles"
+  },
+  "finalRetestRun": "48998850901"
 }
