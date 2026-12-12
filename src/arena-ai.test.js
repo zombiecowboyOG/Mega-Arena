@@ -86,3 +86,15 @@ test('AI ignores opponent preview messages, retaining no opponent team preview m
  assert.equal(choice,first);assert.match(choice,/^team (12|21)$/);
  assert.equal(ai.arenaBattle,undefined);
 });
+
+import {instructableAttack,instructPairBonus,choosePair} from './tactics.js';
+test('Instruct coordinates only with a legal own planned attack and correct turn order',()=>{
+ const q={score:-40,instruct:{self:{speed:120},partner:{speed:50},context:{trickRoom:true},hp:1,incoming:.2}};
+ const attack={score:100,target:1,damage:.45,repeatAttack:{priority:0,spread:false}};
+ assert.ok(instructableAttack(dex.moves.get('Rock Slide')));assert.ok(!instructableAttack(dex.moves.get('Fake Out')));assert.ok(!instructableAttack(dex.moves.get('Protect')));
+ assert.ok(instructPairBonus(q,attack,[{hp:1}])>0);
+ assert.ok(instructPairBonus(q,{score:100,switchIndex:3},[{hp:1}])<0);
+ assert.ok(instructPairBonus(q,attack,[{hp:.3}])<0);
+ assert.ok(instructPairBonus({...q,instruct:{...q.instruct,context:{trickRoom:false}}},attack,[{hp:1}])<0);
+ assert.equal(choosePair([q,{score:60}],[attack],{foes:[{hp:1}],rng:()=>0})[0],q);
+});

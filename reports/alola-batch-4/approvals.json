@@ -1,14 +1,17 @@
 {
   "benchmarkRun": "48998115245",
   "approved": [
-    "passimianmega"
+    "passimianmega",
+    "bewearmega",
+    "comfeymega"
   ],
   "approvedFormats": {
     "salazzlemega": [
       "singles"
     ],
     "bewearmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "tsareenamega": [
       "singles"
@@ -16,6 +19,13 @@
     "passimianmega": [
       "singles",
       "doubles"
+    ],
+    "comfeymega": [
+      "singles",
+      "doubles"
+    ],
+    "orangurumega": [
+      "singles"
     ]
   },
   "approvedSets": {
@@ -72,6 +82,32 @@
           "spa": 31,
           "spd": 31,
           "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Bewear",
+        "item": "Bewearite",
+        "ability": "Fluffy",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Double-Edge",
+          "Close Combat",
+          "Ice Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
         }
       }
     },
@@ -156,48 +192,110 @@
           "spe": 31
         }
       }
+    },
+    "comfeymega": {
+      "singles": {
+        "species": "Comfey",
+        "item": "Comfeyite",
+        "ability": "Natural Cure",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Draining Kiss",
+          "Giga Drain",
+          "Calm Mind",
+          "Synthesis"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Comfey",
+        "item": "Comfeyite",
+        "ability": "Natural Cure",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Draining Kiss",
+          "Giga Drain",
+          "Floral Healing",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "orangurumega": {
+      "singles": {
+        "species": "Oranguru",
+        "item": "Oranguruite",
+        "ability": "Inner Focus",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Hyper Voice",
+          "Calm Mind",
+          "Rest"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
     }
   },
   "pending": [
     {
       "focus": "salazzlemega",
       "format": "doubles",
-      "variant": "utility"
+      "variant": "offense"
     },
     {
-      "focus": "bewearmega",
+      "focus": "salazzlemega",
+      "format": "doubles",
+      "variant": "redirect"
+    },
+    {
+      "focus": "tsareenamega",
       "format": "doubles",
       "variant": "bulky"
     },
     {
-      "focus": "bewearmega",
-      "format": "doubles",
-      "variant": "room"
-    },
-    {
       "focus": "tsareenamega",
       "format": "doubles",
-      "variant": "reliable"
-    },
-    {
-      "focus": "tsareenamega",
-      "format": "doubles",
-      "variant": "tailwind"
-    },
-    {
-      "focus": "comfeymega",
-      "format": "singles",
-      "variant": "triage"
-    },
-    {
-      "focus": "comfeymega",
-      "format": "doubles",
-      "variant": "triage"
-    },
-    {
-      "focus": "orangurumega",
-      "format": "singles",
-      "variant": "calm-mind"
+      "variant": "offensive-partner"
     },
     {
       "focus": "orangurumega",
@@ -205,6 +303,12 @@
       "variant": "instruct-room"
     }
   ],
-  "canonicalChanges": false,
-  "notes": "Approved baseline sets explicitly retained; experimental retests remain isolated from gameplay. No changes to Mega stats, types or abilities."
+  "canonicalChanges": true,
+  "notes": "Approved builds installed; Mega stats, types and abilities unchanged. Instruct AI coordination uses only its own jointly selected moves and public board information.",
+  "retestRun": "48998484025",
+  "approvedRetests": {
+    "bewearmega": "Dedicated Trick Room, 70%",
+    "comfeymega": "Triage movesets, 51% singles / 48% doubles",
+    "orangurumega": "Calm Mind singles, 51%"
+  }
 }

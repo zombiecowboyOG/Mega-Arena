@@ -1,7 +1,7 @@
 import {RandomPlayerAI} from '@pkmn/sim';
 import {collectiveMindType,rollingForceMoves} from './abilities.js';
 import {id,occupiesMegaSlot,primalTarget} from './roster.js';
-import {movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMove,allySpread,setupMove,redirectMove} from './tactics.js';
+import {movesFirst,tacticalScore,estimatedFraction,choosePair,guardMove,spreadMove,allySpread,setupMove,redirectMove,instructableAttack} from './tactics.js';
 import {strategicMoveScore,hazardCost,trickRoomEdge} from './strategy.js';
 import {alivePokemon,availableSwitches,canAISwitch,megaSuffix,requestedTargets,moveChoice,switchChoices,leadChoice} from './doubles.js';
 import {palaceTurnChoice} from './palace.js';
@@ -494,13 +494,13 @@ export class ArenaAI extends RandomPlayerAI {
      if(m.id==='quiverdance'&&Math.max(ctx.boosts.spa||0,ctx.boosts.spe||0)<2&&ctx.incoming<ctx.hp*.85&&allyCtx.hp>.25)return base+75;
      return damageCategory(m)?base+45:base;
     };
-    const add=(loc,value,damage=0,friendlyFire=0,damageByTarget=undefined)=>candidates.push({damageByTarget,choice:moveChoice(j+1,loc,suffix),score:value,mega:!!suffix,target:loc,damage,friendlyFire,protect:guardMove(m),threatTarget,helping:m.id==='helpinghand',flinch:m.id==='fakeout'&&loc>0&&value>0?{target:loc,threat:publicFoes[loc-1]?this.incoming(allyForm||form,allyP||p,publicFoes[loc-1],allyCtx||ctx)*.65:0}:null,setup:setupMove(m)?{move:m.id,hp:ctx.hp,incoming:ctx.incoming,boost:Math.max(0,ctx.boosts.atk||0,ctx.boosts.spa||0,ctx.boosts.def||0,ctx.boosts.spd||0),speedBoost:ctx.boosts.spe||0,bestDamage:ctx.bestDamage,immediateKO:visible.some(v=>v.hp<.35&&ctx.bestDamage>=v.hp),speedGain:ctx.speedDisadvantage&&['quiverdance','dragondance','agility','rockpolish','shellsmash'].includes(m.id)}:null,redirection:redirectMove(m)?redirection(m):null,status:m.category==='Status'&&loc>0,supportKey:['tailwind','trickroom','reflect','lightscreen','auroraveil','wideguard','quickguard'].includes(m.id)?m.id:''});
+    const add=(loc,value,damage=0,friendlyFire=0,damageByTarget=undefined)=>candidates.push({damageByTarget,choice:moveChoice(j+1,loc,suffix),score:value,instruct:m.id==='instruct'&&loc<0&&!!allyCtx?{self:ctx.self,partner:allyCtx.self,context:{trickRoom:ctx.trickRoom,weather:ctx.weather,terrain:ctx.terrain},hp:ctx.hp,incoming:ctx.incoming}:null,repeatAttack:instructableAttack(m)&&slot.pp>1&&loc>=0?{priority:m.priority||0,spread:spreadMove(m)}:null,mega:!!suffix,target:loc,damage,friendlyFire,protect:guardMove(m),threatTarget,helping:m.id==='helpinghand',flinch:m.id==='fakeout'&&loc>0&&value>0?{target:loc,threat:publicFoes[loc-1]?this.incoming(allyForm||form,allyP||p,publicFoes[loc-1],allyCtx||ctx)*.65:0}:null,setup:setupMove(m)?{move:m.id,hp:ctx.hp,incoming:ctx.incoming,boost:Math.max(0,ctx.boosts.atk||0,ctx.boosts.spa||0,ctx.boosts.def||0,ctx.boosts.spd||0),speedBoost:ctx.boosts.spe||0,bestDamage:ctx.bestDamage,immediateKO:visible.some(v=>v.hp<.35&&ctx.bestDamage>=v.hp),speedGain:ctx.speedDisadvantage&&['quiverdance','dragondance','agility','rockpolish','shellsmash'].includes(m.id)}:null,redirection:redirectMove(m)?redirection(m):null,status:m.category==='Status'&&loc>0,supportKey:['tailwind','trickroom','reflect','lightscreen','auroraveil','wideguard','quickguard'].includes(m.id)?m.id:''});
     if(targets!==null){
      for(const t of targets){
       if(t.empty){add(t.loc,-950);continue;}
       if(t.side==='ally'){
        const af=formFor(dex,t.p),aid=id(t.p.ability),factor=effectiveness(dex,m,af.types);
-       let value=m.id==='pollenpuff'?180*(1-hpFraction(t.p))-(hpFraction(t.p)>.85?90:0):damageCategory(m)?-900:['healpulse','floralhealing'].includes(m.id)?180*(1-hpFraction(t.p)):['helpinghand','decorate','coaching'].includes(m.id)?65:-55;
+       let value=m.id==='instruct'? -40:m.id==='pollenpuff'?180*(1-hpFraction(t.p))-(hpFraction(t.p)>.85?90:0):damageCategory(m)?-900:['healpulse','floralhealing'].includes(m.id)?180*(1-hpFraction(t.p)):['helpinghand','decorate','coaching'].includes(m.id)?65:-55;
        if(damageCategory(m)&&immunities[aid]?.includes(m.type)&&!['moldbreaker','teravolt','turboblaze'].includes(id(ctx.ability)))value=35;
        if(damageCategory(m)&&m.id!=='pollenpuff'&&value<0)continue;
        add(t.loc,value);
@@ -525,7 +525,7 @@ export class ArenaAI extends RandomPlayerAI {
    }
    if(!candidates.length){const slot=(a.moves||[]).findIndex(m=>!m.disabled),index=Math.max(0,slot),targets=requestedTargets(a.moves?.[index],i,own,foes);return [{choice:moveChoice(index+1,targets?.[0]?.loc||0,suffix),score:-1000,mega:!!suffix}];}
    if(level==='easy')return candidates.map(c=>({...c,score:this.rng()*100}));
-   const sorted=candidates.sort((a,b)=>b.score-a.score),top=sorted.slice(0,14);for(const c of sorted)if((c.setup||c.redirection)&&!top.includes(c))top.push(c);return top;
+   const sorted=candidates.sort((a,b)=>b.score-a.score),top=sorted.slice(0,14);for(const c of sorted)if((c.setup||c.redirection||c.instruct)&&!top.includes(c))top.push(c);return top;
   });
   const pair=choosePair(options[0]||[{choice:'pass',score:0}],options[1]||[{choice:'pass',score:0}],{rng:this.rng,level,foes:publicFoes,own});
   if(!pair){this.choose('default');return;}

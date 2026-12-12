@@ -98,6 +98,23 @@ export function coordinatedSetupBonus(setupAction,redirectAction){
 }
 // Jointly rank both actions. The callers provide damage estimates and friendly
 // fire estimates; avoid double switches to the same bench slot, or two Megas.
+// Instruct is scored only against the AI's own jointly selected attack.
+// Opposing requests, selected moves and unrevealed sets are never read.
+export function instructableAttack(m){
+ return damaging(m)&&!m.flags?.charge&&!m.flags?.recharge&&!m.flags?.noinstruct&&!m.flags?.futuremove&&!m.ohko&&!m.selfSwitch&&!m.selfdestruct&&!['struggle','fakeout','firstimpression','outrage','thrash','petaldance','rollout','iceball','bide','focuspunch','shelltrap','beakblast','gigatonhammer','bloodmoon','hyperbeam','gigaimpact','relicsong','uproar'].includes(m.id);
+}
+export function instructPairBonus(a,b,foes=[]){
+ const q=a.instruct,r=b.repeatAttack;
+ if(!q)return 0;
+ if(!r||b.switchIndex||b.damage<=0||q.hp<.15||!movesFirst(q.partner,q.self,{...q.context,foePriority:0},r.priority))return -130;
+ // Repeated attacks are only valuable if a living target is likely to remain.
+ let useful=0;
+ for(let i=0;i<foes.length;i++){const f=foes[i];if(!f)continue;const d=b.damageByTarget?.[i]??(b.target===i+1?b.damage:0);if(d>0)useful+=Math.min(d,Math.max(0,f.hp-d));}
+ if(useful<=0)return -100;
+ const safety=q.incoming>=q.hp*.85?.65:1;
+ return Math.min(235,65+useful*250)*safety;
+}
+
 export function choosePair(left,right,{rng=Math.random,level='hard',foes=[],own=[]}={}){
  let best=null;
  for(const a of left)for(const b of right){
@@ -121,7 +138,7 @@ export function choosePair(left,right,{rng=Math.random,level='hard',foes=[],own=
      else if(Math.max(da,db)>=hp)score-=Math.min(75,Math.min(da,db)*90);
     }
    }
-   score+=coordinatedSetupBonus(a,b)+coordinatedSetupBonus(b,a);
+   score+=coordinatedSetupBonus(a,b)+coordinatedSetupBonus(b,a)+instructPairBonus(a,b,foes)+instructPairBonus(b,a,foes);
    // Fake Out can buy a free setup turn or prevent the other foe from acting
    // while the partner attacks. Avoid spending it on a target already KO'd
    // by the partner, and do not give credit for an immune/blocked target.
