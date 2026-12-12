@@ -48,7 +48,8 @@ export function createFieldTracker(dex){
    const target=findFieldSlot(state,b);
    if(target){x.species=state[target].species;changed.add(key);}
   }else if(kind==='-mega'){
-   const item=dex.items.get(c),target=typeof item.megaStone==='string'?item.megaStone:item.megaStone?.[b]||Object.values(item.megaStone||{})[0];
+   const item=dex.items.get(c),map=item.megaStone;
+   const target=typeof map==='string'?map:Object.values(map||{}).includes(x.species)?x.species:map?.[x.species]||map?.[b]||(Object.keys(map||{}).length===1?Object.values(map)[0]:null);
    if(target){x.species=target;changed.add(key);}
   }else if(kind==='faint'){x.hp=0;x.status='fnt';changed.add(key);}
   else if(kind==='-status'||kind==='-curestatus'){x.status=kind==='-status'?b:'';changed.add(key);}

@@ -10,6 +10,7 @@ export function speedEstimate(p,ctx={}){
  if(p?.status==='par'&&ability!=='quickfeet')speed*=.5;
  if(p?.status&&ability==='quickfeet')speed*=1.5;
  if(weatherSpeeds[ability]?.includes(ctx.weather))speed*=2;
+ if(ctx.terrain==='solarterrain'&&p?.types?.includes('Steel'))speed*=1.5;
  if(ability==='surgesurfer'&&ctx.terrain==='electricterrain')speed*=2;
  if(p?.tailwind)speed*=2;
  if(id(p?.item||'')==='choicescarf')speed*=1.5;

@@ -56,6 +56,7 @@ export function abilityFactor(move,form,foe,context={}){
  if(context.status==='brn'&&move.category==='Physical'&&attack!=='guts'&&move.id!=='facade')f*=.5;
  if(['raindance','primordialsea'].includes(context.weather)){if(type==='Water')f*=1.5;if(type==='Fire')f*=context.weather==='primordialsea'?0:.5;}
  if(['sunnyday','desolateland'].includes(context.weather)){if(type==='Fire')f*=1.5;if(type==='Water')f*=context.weather==='desolateland'?0:.5;}
+ if(context.terrain==='solarterrain'&&type==='Steel')f*=1.3;
  if(context.terrain==='electricterrain'&&type==='Electric'&&context.grounded)f*=1.3;
  if(context.terrain==='grassyterrain'&&type==='Grass'&&context.grounded)f*=1.3;
  if(context.terrain==='psychicterrain'&&type==='Psychic'&&context.grounded)f*=1.3;
@@ -90,6 +91,7 @@ export function dynamicAttack(dex,move,foe,ctx={}){
 }
 function offense(dex,original,form,foe,context={}){
  let m=dynamicAttack(dex,original,foe,context);const ability=id(context.ability||''),item=dex.items.get(context.item||'');
+ if(m.id==='photongeyser'){const a=(context.stats?.atk??(form.baseStats.atk*2+68))*stage(context.boosts?.atk||0),s=(context.stats?.spa??(form.baseStats.spa*2+68))*stage(context.boosts?.spa||0);m={...m,category:a>s?'Physical':'Special'};}
  const convert={aerilate:'Flying',pixilate:'Fairy',refrigerate:'Ice',galvanize:'Electric'};
  const converted=m.type==='Normal'&&convert[ability]&&!['weatherball','terrainpulse'].includes(m.id);
  if(converted)m={...m,type:convert[ability]};
@@ -110,7 +112,7 @@ function offense(dex,original,form,foe,context={}){
  if(converted)power*=1.2;
  if(m.multihit)power*=Array.isArray(m.multihit)?ability==='skilllink'?m.multihit[1]:3:Number(m.multihit);
  if(m.id==='populationbomb')power=20*(ability==='skilllink'?10:Math.min(10,Array.from({length:10},(_,i)=>hitChance(m,form,foe,context)**i).reduce((a,b)=>a+b,0)));
- if(context.lunarField&&m.type==='Ghost')power*=1.3;
+ if((context.lunarField||context.terrain==='lunarterrain')&&m.type==='Ghost')power*=1.3;
  const attack=m.id==='foulplay'?(foe.baseStats?.atk||85)*2+68:context.stats?.[atkKey]||((form.baseStats[atkKey]||80)*2+68);
  const defense=((foe.baseStats?.[defKey]||85)*2+68)*(defKey==='def'&&['snow','snowscape'].includes(context.weather)&&foe.types?.includes('Ice')?1.5:1);
  let value=(42*power*attack/Math.max(40,defense)/50+2)*.925/maxHP/.0035*hitChance(m,form,foe,context)*(form.types.includes(m.type)?1.5:1)*factor;
@@ -394,8 +396,8 @@ export class ArenaAI extends RandomPlayerAI {
   return estimatedFraction(Math.max(0,...scores))*(foe.status==='slp' ? .25 : foe.status==='frz' ? .2 : 1);
  }
  contextFor(form,p,self,foes,battle,ownSide,foeSide,mega,party,doubles=false){
-  const ctx={difficulty:this.difficulty,item:p.item,stats:mega?undefined:p.stats,substitute:!!self?.volatiles?.substitute,wish:!!battle?.[ownSide]?.sideConditions?.wish,canRest:(p.moves||[]).some(n=>['sleeptalk','snore'].includes(id(n)))||['chestoberry','lumberry'].includes(id(p.item||''))||['naturalcure','hydration','shedskin','earlybird'].includes(id(p.ability||'')),teamAbilities:party.filter(alivePokemon).map(x=>x.ability),ability:mega?form.abilities?.[0]:p.ability,status:self?.status||String(p.condition||'').split(' ')[1],charged:!!self?.volatiles?.charge,weather:mega&&leadWeather[id(form.abilities?.[0])]?leadWeather[id(form.abilities?.[0])]:battle?.field?.weather,terrain:mega&&({electricsurge:'electricterrain',grassysurge:'grassyterrain',psychicsurge:'psychicterrain',mistysurge:'mistyterrain'})[id(form.abilities?.[0])]?({electricsurge:'electricterrain',grassysurge:'grassyterrain',psychicsurge:'psychicterrain',mistysurge:'mistyterrain'})[id(form.abilities?.[0])]:battle?.field?.terrain,lunarField:!!battle?.megaArenaLunarField||mega&&id(form.abilities?.[0])==='lunarsurge',trickRoom:!!battle?.field?.pseudoWeather?.trickroom,grounded:!form.types.includes('Flying')&&id(mega?form.abilities?.[0]:p.ability)!=='levitate',hp:hpFraction(p),boosts:self?.boosts||{},activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,hasBench:availableSwitches(party).length>0,foeRemaining:battle?.[foeSide]?.pokemonLeft||1,foeConditions:battle?.[foeSide]?.sideConditions||{},ownConditions:battle?.[ownSide]?.sideConditions||{},doubles};
-  const me={baseStats:form.baseStats,speed:mega?undefined:p.stats?.spe,boosts:ctx.boosts,ability:ctx.ability,status:ctx.status,item:p.item,hp:ctx.hp,tailwind:!!ctx.ownConditions.tailwind};
+  const ctx={difficulty:this.difficulty,item:p.item,stats:mega?undefined:p.stats,substitute:!!self?.volatiles?.substitute,wish:!!battle?.[ownSide]?.sideConditions?.wish,canRest:(p.moves||[]).some(n=>['sleeptalk','snore'].includes(id(n)))||['chestoberry','lumberry'].includes(id(p.item||''))||['naturalcure','hydration','shedskin','earlybird'].includes(id(p.ability||'')),teamAbilities:party.filter(alivePokemon).map(x=>x.ability),ability:mega?form.abilities?.[0]:p.ability,status:self?.status||String(p.condition||'').split(' ')[1],charged:!!self?.volatiles?.charge,weather:mega&&leadWeather[id(form.abilities?.[0])]?leadWeather[id(form.abilities?.[0])]:battle?.field?.weather,terrain:mega&&({electricsurge:'electricterrain',grassysurge:'grassyterrain',psychicsurge:'psychicterrain',mistysurge:'mistyterrain',solarsurge:'solarterrain',lunarsurge:'lunarterrain'})[id(form.abilities?.[0])]?({electricsurge:'electricterrain',grassysurge:'grassyterrain',psychicsurge:'psychicterrain',mistysurge:'mistyterrain',solarsurge:'solarterrain',lunarsurge:'lunarterrain'})[id(form.abilities?.[0])]:battle?.field?.terrain,lunarField:!!battle?.megaArenaLunarField,trickRoom:!!battle?.field?.pseudoWeather?.trickroom,grounded:!form.types.includes('Flying')&&id(mega?form.abilities?.[0]:p.ability)!=='levitate',hp:hpFraction(p),boosts:self?.boosts||{},activeTurns:self?.activeTurns||0,protectLast:!!self?.volatiles?.stall,hasBench:availableSwitches(party).length>0,foeRemaining:battle?.[foeSide]?.pokemonLeft||1,foeConditions:battle?.[foeSide]?.sideConditions||{},ownConditions:battle?.[ownSide]?.sideConditions||{},doubles};
+  const me={types:form.types,baseStats:form.baseStats,speed:mega?undefined:p.stats?.spe,boosts:ctx.boosts,ability:ctx.ability,status:ctx.status,item:p.item,hp:ctx.hp,tailwind:!!ctx.ownConditions.tailwind};
   ctx.lastResortReady=!!self?.moveSlots?.filter(x=>x.id!=='lastresort').length&&self.moveSlots.filter(x=>x.id!=='lastresort').every(x=>x.used);ctx.supportAware=this.supportAware;ctx.poisonTrial=this.poisonTrial;ctx.dnaTrial=this.dnaTrial;ctx.focusEnergy=!!self?.volatiles?.focusenergy;ctx.counterAware=this.counterAware;ctx.dynamicAware=this.dynamicAware;ctx.destinyBondLast=!!self?.volatiles?.destinybond;ctx.self=me;ctx.speedDisadvantage=foes.some(f=>!movesFirst(me,f,ctx));ctx.revealedSpread=foes.some(f=>f.moves.some(spreadMove));ctx.incoming=foes.reduce((sum,f)=>sum+this.incoming(form,p,f,ctx),0)*(doubles ? .65 : 1);
   ctx.residualBenefit=foes.some(f=>['tox','brn','psn'].includes(f.status)||f.seeded)&&!['tox','brn','psn'].includes(ctx.status)&&ctx.incoming>.15;
   return ctx;

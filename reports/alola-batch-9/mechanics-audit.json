@@ -1,0 +1,54 @@
+{
+  "status": "audit replay pending",
+  "findings": [
+    "Shared Necrozmite mapping is present in finishLateForms; direct runtime check queued.",
+    "Photon Geyser is inherited from simulator; dynamic category missing in AI damage estimate.",
+    "AI ignored Solar Terrain power/speed and active Lunar Terrain power; now scored.",
+    "Name-based utility tracking failed for fusion nicknames; field identity tracking replaces it.",
+    "Generic -mega field event could overwrite fusion with base Mega; prefer current starting form or preserve current mapped Mega."
+  ],
+  "canonicalChanges": false,
+  "selectedReplay": "Original Singles both, revised Knock Off Dusk Mane doubles, original Trick Room Dawn Wings doubles. Baseline opponents, seeds and teammates retained. AI correction applies equally to both sides, so differences are not isolated moveset comparisons.",
+  "cases": [
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "singles",
+      "variant": "audit-standard"
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "singles",
+      "variant": "audit-legendary"
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "doubles",
+      "variant": "audit-standard"
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "doubles",
+      "variant": "audit-legendary"
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "singles",
+      "variant": "audit-standard"
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "singles",
+      "variant": "audit-legendary"
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "doubles",
+      "variant": "audit-standard"
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "doubles",
+      "variant": "audit-legendary"
+    }
+  ]
+}
