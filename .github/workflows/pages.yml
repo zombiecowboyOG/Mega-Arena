@@ -1,7 +1,7 @@
 name: Build and deploy
 on:
   push:
-    branches: [main, 'staging/za-royale', 'staging/pwt', 'staging/specialized-leagues', 'staging/multi-battles', 'staging/battle-royal']
+    branches: [main, 'staging/za-royale', 'staging/pwt', 'staging/specialized-leagues', 'staging/multi-battles', 'staging/battle-royal', 'staging/global-stats']
     paths-ignore:
       - 'reports/**'
   workflow_dispatch:
@@ -29,7 +29,11 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm test
+      - name: Record exact balance build revision
+        run: echo "VITE_ARENA_BALANCE_REVISION=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - run: npm run build
+        env:
+          VITE_GLOBAL_STATS_URL: ${{ github.ref == 'refs/heads/main' && vars.MEGA_GLOBAL_STATS_URL || '' }}
       - name: Install browser smoke-test tools
         run: |
           npm install --no-save --package-lock=false playwright@1.51.1
