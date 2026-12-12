@@ -1,0 +1,1029 @@
+{
+  "totalNew": 128,
+  "assignments": [
+    {
+      "mega": "appletunmega",
+      "trainer": "Xanel",
+      "role": "Gardener",
+      "region": "galar",
+      "portrait": "pokemonbreeder-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "arctovishmega",
+      "trainer": "Quinan",
+      "role": "Swimmer",
+      "region": "galar",
+      "portrait": "swimmerf2-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "arctozoltmega",
+      "trainer": "Yarael",
+      "role": "Engineer",
+      "region": "galar",
+      "portrait": "lass-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "barraskewdamega",
+      "trainer": "Corin",
+      "role": "Swimmer",
+      "region": "galar",
+      "portrait": "swimmer-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "basculegionfmega",
+      "trainer": "Quinin",
+      "role": "Swimmer",
+      "region": "hisui",
+      "portrait": "swimmer-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "basculegionmega",
+      "trainer": "Zevwen",
+      "role": "Swimmer",
+      "region": "hisui",
+      "portrait": "triathleteswimmer-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "blacephalonmega",
+      "trainer": "Haleric",
+      "role": "Firebreather",
+      "region": "alola",
+      "portrait": "gentleman-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "boltundmega",
+      "trainer": "Nerielle",
+      "role": "Engineer",
+      "region": "galar",
+      "portrait": "clerk-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "bombirdiermega",
+      "trainer": "Velaor",
+      "role": "Bird Keeper",
+      "region": "paldea",
+      "portrait": "skytrainer.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "brambleghastmega",
+      "trainer": "Daraelle",
+      "role": "Gardener",
+      "region": "paldea",
+      "portrait": "pokemonbreeder-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "brutebonnetmega",
+      "trainer": "Wrenan",
+      "role": "Gardener",
+      "region": "paldea",
+      "portrait": "waiter-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "bruxishmega",
+      "trainer": "Corel",
+      "role": "Swimmer",
+      "region": "alola",
+      "portrait": "punkgirl-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "buzzwolemega",
+      "trainer": "Coran",
+      "role": "Bug Catcher",
+      "region": "alola",
+      "portrait": "youngster-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "celesteelamega",
+      "trainer": "Quinio",
+      "role": "Worker",
+      "region": "alola",
+      "portrait": "lass-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "ceruledgemega",
+      "trainer": "Coren",
+      "role": "Firebreather",
+      "region": "paldea",
+      "portrait": "punkguy-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "chienpaomega",
+      "trainer": "Sorenan",
+      "role": "Punk",
+      "region": "paldea",
+      "portrait": "punkgirl.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "chiyumega",
+      "trainer": "Iralyn",
+      "role": "Punk",
+      "region": "paldea",
+      "portrait": "punkguy.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "cinderacemega",
+      "trainer": "Neriden",
+      "role": "Firebreather",
+      "region": "galar",
+      "portrait": "beauty-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "corviknightmega",
+      "trainer": "Orenis",
+      "role": "Bird Keeper",
+      "region": "galar",
+      "portrait": "clerk-unite.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "cramorantmega",
+      "trainer": "Orenan",
+      "role": "Bird Keeper",
+      "region": "galar",
+      "portrait": "channeler-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "cursolamega",
+      "trainer": "Arian",
+      "role": "Hex Maniac",
+      "region": "galar",
+      "portrait": "battlegirl-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "cyclizarmega",
+      "trainer": "Taliaael",
+      "role": "Dragon Tamer",
+      "region": "paldea",
+      "portrait": "dragontamer-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "dhelmisemega",
+      "trainer": "Maraine",
+      "role": "Hex Maniac",
+      "region": "alola",
+      "portrait": "teacher-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "dondozomega",
+      "trainer": "Taliara",
+      "role": "Swimmer",
+      "region": "paldea",
+      "portrait": "risingstar-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "dracovishmega",
+      "trainer": "Unaael",
+      "role": "Swimmer",
+      "region": "galar",
+      "portrait": "lass-gen6oras.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "dracozoltmega",
+      "trainer": "Yaraden",
+      "role": "Engineer",
+      "region": "galar",
+      "portrait": "ninjaboy-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "dragapultmega",
+      "trainer": "Wrenor",
+      "role": "Dragon Tamer",
+      "region": "galar",
+      "portrait": "acerola-masters2.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "dubwoolmega",
+      "trainer": "Fennus",
+      "role": "Ace Trainer",
+      "region": "galar",
+      "portrait": "risingstar.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "dudunsparcemega",
+      "trainer": "Quinric",
+      "role": "Ace Trainer",
+      "region": "paldea",
+      "portrait": "acerola-masters3.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "eiscuemega",
+      "trainer": "Haleon",
+      "role": "Skier",
+      "region": "galar",
+      "portrait": "rollerskater.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "enamorusmega",
+      "trainer": "Orenelle",
+      "role": "Beauty",
+      "region": "hisui",
+      "portrait": "beauty-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "enamorustherianmega",
+      "trainer": "Marael",
+      "role": "Beauty",
+      "region": "hisui",
+      "portrait": "lass-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "farigirafmega",
+      "trainer": "Pelladen",
+      "role": "Ace Trainer",
+      "region": "paldea",
+      "portrait": "lacey-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "fezandipitimega",
+      "trainer": "Wrenelle",
+      "role": "Roughneck",
+      "region": "paldea",
+      "portrait": "punkgirl-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "flapplemega",
+      "trainer": "Iraelle",
+      "role": "Gardener",
+      "region": "galar",
+      "portrait": "maid-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "fluttermanemega",
+      "trainer": "Quinael",
+      "role": "Hex Maniac",
+      "region": "paldea",
+      "portrait": "fisherman-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "garganaclmega",
+      "trainer": "Maraen",
+      "role": "Hiker",
+      "region": "paldea",
+      "portrait": "gentleman-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "gholdengomega",
+      "trainer": "Rheaio",
+      "role": "Worker",
+      "region": "paldea",
+      "portrait": "youngster-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "glastriermega",
+      "trainer": "Coror",
+      "role": "Skier",
+      "region": "galar",
+      "portrait": "rollerskaterf.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "gougingfiremega",
+      "trainer": "Galenas",
+      "role": "Firebreather",
+      "region": "paldea",
+      "portrait": "tourist.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "grafaiaimega",
+      "trainer": "Xanwen",
+      "role": "Roughneck",
+      "region": "paldea",
+      "portrait": "triathletebiker-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "grapploctmega",
+      "trainer": "Quinden",
+      "role": "Black Belt",
+      "region": "galar",
+      "portrait": "battlegirl-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "greattuskmega",
+      "trainer": "Rheaas",
+      "role": "Hiker",
+      "region": "paldea",
+      "portrait": "touristf.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "greedentmega",
+      "trainer": "Wrenin",
+      "role": "Ace Trainer",
+      "region": "galar",
+      "portrait": "pokefanf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "guzzlordmega",
+      "trainer": "Orenon",
+      "role": "Punk",
+      "region": "alola",
+      "portrait": "psychic-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "indeedeefmega",
+      "trainer": "Nerion",
+      "role": "Psychic",
+      "region": "galar",
+      "portrait": "miku-psychic.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "indeedeemega",
+      "trainer": "Rheaden",
+      "role": "Psychic",
+      "region": "galar",
+      "portrait": "fisherman-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "inteleonmega",
+      "trainer": "Rheaor",
+      "role": "Swimmer",
+      "region": "galar",
+      "portrait": "guitarist-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ironbouldermega",
+      "trainer": "Neriel",
+      "role": "Hiker",
+      "region": "paldea",
+      "portrait": "schoolkidf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ironbundlemega",
+      "trainer": "Zeva",
+      "role": "Skier",
+      "region": "paldea",
+      "portrait": "pokemaniac-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ironcrownmega",
+      "trainer": "Belel",
+      "role": "Worker",
+      "region": "paldea",
+      "portrait": "waitress-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ironhandsmega",
+      "trainer": "Zevric",
+      "role": "Black Belt",
+      "region": "paldea",
+      "portrait": "firefighter.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ironjugulismega",
+      "trainer": "Velaen",
+      "role": "Punk",
+      "region": "paldea",
+      "portrait": "youngster-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ironleavesmega",
+      "trainer": "Dararic",
+      "role": "Gardener",
+      "region": "paldea",
+      "portrait": "sailor-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ironmothmega",
+      "trainer": "Arilyn",
+      "role": "Firebreather",
+      "region": "paldea",
+      "portrait": "touristf2.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ironthornsmega",
+      "trainer": "Xanen",
+      "role": "Hiker",
+      "region": "paldea",
+      "portrait": "beauty-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "irontreadsmega",
+      "trainer": "Darael",
+      "role": "Hiker",
+      "region": "paldea",
+      "portrait": "youngster-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ironvaliantmega",
+      "trainer": "Yaraio",
+      "role": "Beauty",
+      "region": "paldea",
+      "portrait": "delinquentf2-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "kartanamega",
+      "trainer": "Soreneth",
+      "role": "Gardener",
+      "region": "alola",
+      "portrait": "red-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "kilowattrelmega",
+      "trainer": "Belden",
+      "role": "Engineer",
+      "region": "paldea",
+      "portrait": "delinquentf-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "klawfmega",
+      "trainer": "Daraio",
+      "role": "Hiker",
+      "region": "paldea",
+      "portrait": "brendan-e.png",
+      "artist": "hyo-oppa"
+    },
+    {
+      "mega": "kleavormega",
+      "trainer": "Taliawen",
+      "role": "Bug Catcher",
+      "region": "hisui",
+      "portrait": "policeman-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "komalamega",
+      "trainer": "Fennio",
+      "role": "Ace Trainer",
+      "region": "alola",
+      "portrait": "cynthia-gen7.png",
+      "artist": "Brumirage"
+    },
+    {
+      "mega": "kommoomega",
+      "trainer": "Fennan",
+      "role": "Dragon Tamer",
+      "region": "alola",
+      "portrait": "preschooler-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "lurantismega",
+      "trainer": "Yaraelle",
+      "role": "Gardener",
+      "region": "alola",
+      "portrait": "grimsley-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "marshadowmega",
+      "trainer": "Darawen",
+      "role": "Black Belt",
+      "region": "alola",
+      "portrait": "madame-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "mausholdmega",
+      "trainer": "Belis",
+      "role": "Ace Trainer",
+      "region": "paldea",
+      "portrait": "allister-unmasked.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "melmetalmega",
+      "trainer": "Marain",
+      "role": "Worker",
+      "region": "alola",
+      "portrait": "blue-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "mimikyumega",
+      "trainer": "Taliaelle",
+      "role": "Hex Maniac",
+      "region": "alola",
+      "portrait": "anabel-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "miniormega",
+      "trainer": "Joriio",
+      "role": "Hiker",
+      "region": "alola",
+      "portrait": "cook-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "morpekomega",
+      "trainer": "Zevio",
+      "role": "Engineer",
+      "region": "galar",
+      "portrait": "pokekidf-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "mrrimemega",
+      "trainer": "Coris",
+      "role": "Skier",
+      "region": "galar",
+      "portrait": "aetherfoundation.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "munkidorimega",
+      "trainer": "Elwen",
+      "role": "Roughneck",
+      "region": "paldea",
+      "portrait": "caretaker.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "naganadelmega",
+      "trainer": "Orenen",
+      "role": "Roughneck",
+      "region": "alola",
+      "portrait": "policeman-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ogerponmega",
+      "trainer": "Zevden",
+      "role": "Gardener",
+      "region": "paldea",
+      "portrait": "beni-ninja.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "oinkolognefmega",
+      "trainer": "Belor",
+      "role": "Ace Trainer",
+      "region": "paldea",
+      "portrait": "dexio-gen6.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "mega": "oinkolognemega",
+      "trainer": "Maraa",
+      "role": "Ace Trainer",
+      "region": "paldea",
+      "portrait": "aetherfoundation2.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "okidogimega",
+      "trainer": "Rheain",
+      "role": "Roughneck",
+      "region": "paldea",
+      "portrait": "aetheremployeef.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "orangurumega",
+      "trainer": "Pellael",
+      "role": "Ace Trainer",
+      "region": "alola",
+      "portrait": "preschoolerf-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "orbeetlemega",
+      "trainer": "Haleeth",
+      "role": "Bug Catcher",
+      "region": "galar",
+      "portrait": "arven-s.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "orthwormmega",
+      "trainer": "Pellaelle",
+      "role": "Worker",
+      "region": "paldea",
+      "portrait": "aquagruntf-rse.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "overqwilmega",
+      "trainer": "Neriio",
+      "role": "Punk",
+      "region": "hisui",
+      "portrait": "aetherfoundationf.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "palafinmega",
+      "trainer": "Maraor",
+      "role": "Swimmer",
+      "region": "paldea",
+      "portrait": "aquasuit.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "passimianmega",
+      "trainer": "Belen",
+      "role": "Black Belt",
+      "region": "alola",
+      "portrait": "burnet-radar.png",
+      "artist": "Brumirage"
+    },
+    {
+      "mega": "pecharuntmega",
+      "trainer": "Xanis",
+      "role": "Roughneck",
+      "region": "paldea",
+      "portrait": "aquagrunt.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "perrserkermega",
+      "trainer": "Joriden",
+      "role": "Worker",
+      "region": "galar",
+      "portrait": "ansha-cook.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "pheromosamega",
+      "trainer": "Joriael",
+      "role": "Bug Catcher",
+      "region": "alola",
+      "portrait": "archie-usum.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "pincurchinmega",
+      "trainer": "Lumiden",
+      "role": "Engineer",
+      "region": "galar",
+      "portrait": "erbie-unite.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "pyukumukumega",
+      "trainer": "Velaelle",
+      "role": "Swimmer",
+      "region": "alola",
+      "portrait": "az-lza.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "quaquavalmega",
+      "trainer": "Elel",
+      "role": "Swimmer",
+      "region": "paldea",
+      "portrait": "bellhop.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "rabscamega",
+      "trainer": "Pellaen",
+      "role": "Bug Catcher",
+      "region": "paldea",
+      "portrait": "clavell-s.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ragingboltmega",
+      "trainer": "Taliaus",
+      "role": "Engineer",
+      "region": "paldea",
+      "portrait": "golfer.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "regidragomega",
+      "trainer": "Jorilyn",
+      "role": "Dragon Tamer",
+      "region": "galar",
+      "portrait": "cabbie.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "regielekimega",
+      "trainer": "Unara",
+      "role": "Engineer",
+      "region": "galar",
+      "portrait": "bede-leader.png",
+      "artist": "Brumirage"
+    },
+    {
+      "mega": "roaringmoonmega",
+      "trainer": "Daraor",
+      "role": "Dragon Tamer",
+      "region": "paldea",
+      "portrait": "blanche-casual.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "runerigusmega",
+      "trainer": "Rheais",
+      "role": "Hiker",
+      "region": "galar",
+      "portrait": "fairytalegirl.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "salazzlemega",
+      "trainer": "Quinine",
+      "role": "Roughneck",
+      "region": "alola",
+      "portrait": "cafemaster.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "sandacondamega",
+      "trainer": "Veladen",
+      "role": "Hiker",
+      "region": "galar",
+      "portrait": "burglar-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "sandyshocksmega",
+      "trainer": "Kalena",
+      "role": "Engineer",
+      "region": "paldea",
+      "portrait": "nemona-s.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "screamtailmega",
+      "trainer": "Elden",
+      "role": "Beauty",
+      "region": "paldea",
+      "portrait": "brendan-rs.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "shiinoticmega",
+      "trainer": "Ariwen",
+      "role": "Gardener",
+      "region": "alola",
+      "portrait": "blue-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "sirfetchdmega",
+      "trainer": "Belric",
+      "role": "Black Belt",
+      "region": "galar",
+      "portrait": "delinquent.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "slitherwingmega",
+      "trainer": "Yaraeth",
+      "role": "Bug Catcher",
+      "region": "paldea",
+      "portrait": "chef.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "sneaslermega",
+      "trainer": "Kaleneth",
+      "role": "Black Belt",
+      "region": "hisui",
+      "portrait": "cook.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "spectriermega",
+      "trainer": "Rheaine",
+      "role": "Hex Maniac",
+      "region": "galar",
+      "portrait": "butler.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "spidopsmega",
+      "trainer": "Velaus",
+      "role": "Bug Catcher",
+      "region": "paldea",
+      "portrait": "hero-conquest.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "mega": "squawkabillymega",
+      "trainer": "Daraan",
+      "role": "Ace Trainer",
+      "region": "paldea",
+      "portrait": "aetheremployee.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "stonjournermega",
+      "trainer": "Galenus",
+      "role": "Hiker",
+      "region": "galar",
+      "portrait": "diamondclanmember.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "tapubulumega",
+      "trainer": "Orenael",
+      "role": "Gardener",
+      "region": "alola",
+      "portrait": "aquagrunt-rse.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "tapufinimega",
+      "trainer": "Taliain",
+      "role": "Swimmer",
+      "region": "alola",
+      "portrait": "expertf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "tapukokomega",
+      "trainer": "Iraen",
+      "role": "Engineer",
+      "region": "alola",
+      "portrait": "carmine-festival.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "tapulelemega",
+      "trainer": "Zevin",
+      "role": "Psychic",
+      "region": "alola",
+      "portrait": "elio-usum.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "mega": "thievulmega",
+      "trainer": "Pellaan",
+      "role": "Punk",
+      "region": "galar",
+      "portrait": "jasmine-contest.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "tinglumega",
+      "trainer": "Wrenas",
+      "role": "Punk",
+      "region": "paldea",
+      "portrait": "clive-v.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "toedscruelmega",
+      "trainer": "Iraan",
+      "role": "Hiker",
+      "region": "paldea",
+      "portrait": "lady-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "toxapexmega",
+      "trainer": "Sorenra",
+      "role": "Roughneck",
+      "region": "alola",
+      "portrait": "dawn-contest.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "toxtricitymega",
+      "trainer": "Rheaael",
+      "role": "Engineer",
+      "region": "galar",
+      "portrait": "expert-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "turtonatormega",
+      "trainer": "Taliaas",
+      "role": "Firebreather",
+      "region": "alola",
+      "portrait": "aquagruntf.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "ursalunabloodmoonmega",
+      "trainer": "Iraeth",
+      "role": "Hiker",
+      "region": "hisui",
+      "portrait": "flaregruntf.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "urshifumega",
+      "trainer": "Nerilyn",
+      "role": "Black Belt",
+      "region": "galar",
+      "portrait": "akari-isekai.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "urshifurapidstrikemega",
+      "trainer": "Quinra",
+      "role": "Black Belt",
+      "region": "galar",
+      "portrait": "heroine2-conquest.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "mega": "walkingwakemega",
+      "trainer": "Quina",
+      "role": "Swimmer",
+      "region": "paldea",
+      "portrait": "flaregrunt.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "wishiwashimega",
+      "trainer": "Maraden",
+      "role": "Swimmer",
+      "region": "alola",
+      "portrait": "cynthia-anime.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "wochienmega",
+      "trainer": "Haleas",
+      "role": "Punk",
+      "region": "paldea",
+      "portrait": "gladion-stance.png",
+      "artist": "Beliot419"
+    },
+    {
+      "mega": "wugtriomega",
+      "trainer": "Kalenor",
+      "role": "Swimmer",
+      "region": "paldea",
+      "portrait": "florian-bb.png",
+      "artist": "Horo"
+    },
+    {
+      "mega": "wyrdeermega",
+      "trainer": "Sorenin",
+      "role": "Ace Trainer",
+      "region": "hisui",
+      "portrait": "candela-casual.png",
+      "artist": "kyledove"
+    },
+    {
+      "mega": "xurkitreemega",
+      "trainer": "Kalenus",
+      "role": "Engineer",
+      "region": "alola",
+      "portrait": "gloria-dojo.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "mega": "zarudemega",
+      "trainer": "Elor",
+      "role": "Punk",
+      "region": "galar",
+      "portrait": "juliana-festival.png",
+      "artist": "kyledove"
+    }
+  ]
+}

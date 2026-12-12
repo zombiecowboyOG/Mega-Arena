@@ -1,0 +1,1896 @@
+{
+  "source": "https://play.pokemonshowdown.com/sprites/trainers/",
+  "requested": 1814,
+  "downloaded": 1500,
+  "failed": [
+    {
+      "file": "aaron-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/aaron-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "aaron-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/aaron-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "aaron-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/aaron-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "acerola-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/acerola-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "acerola-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/acerola-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "agatha-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/agatha-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "agatha-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/agatha-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "agatha.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/agatha.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "alder-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/alder-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "alder-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/alder-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "alder-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/alder-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "allister-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/allister-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "allister-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/allister-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "argenta-platinum.png",
+      "artist": null,
+      "url": "https://archives.bulbagarden.net/media/upload/f/f5/Spr_Pt_Argenta.png",
+      "sourceLabel": "Pokémon Platinum · Bulbagarden Archives",
+      "error": "HTTP 403"
+    },
+    {
+      "file": "bea-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bea-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "bea-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bea-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "bede-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bede-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "bede-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bede-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "bertha-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bertha-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "bertha-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bertha-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "bertha-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bertha-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "blaine-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/blaine-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "blaine-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/blaine-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "blue-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/blue-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "brassius-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brassius-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "brassius-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brassius-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "brassius-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brassius-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "brawly-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brawly-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "brawly-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brawly-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "brock-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brock-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "bruno-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bruno-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "bruno-lgpe.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bruno-lgpe.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "bruno-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bruno-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "brycen-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brycen-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "brycen-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brycen-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "brycen-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brycen-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "bugsy-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bugsy-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "bugsy-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bugsy-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "burgh-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/burgh-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "burgh-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/burgh-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "byron-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/byron-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "byron-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/byron-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "byron-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/byron-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "caitlin-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/caitlin-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "candice-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/candice-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "candice-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/candice-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "cheren-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cheren-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "cheren-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cheren-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "chili-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/chili-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "chili-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/chili-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "chili-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/chili-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "chuck-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/chuck-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "chuck-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/chuck-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "chuck-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/chuck-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "cilan-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cilan-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "cilan-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cilan-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "cilan-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cilan-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "clair-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/clair-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "clair-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/clair-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "clay-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/clay-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "clay-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/clay-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "clay-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/clay-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "clemont-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/clemont-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "clemont-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/clemont-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "clemont-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/clemont-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "crasherwake-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/crasherwake-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "crasherwake-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/crasherwake-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "crasherwake-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/crasherwake-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "cress-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cress-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "cress-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cress-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "cress-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cress-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "cynthia-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cynthia-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "dahlia-platinum.png",
+      "artist": null,
+      "url": "https://archives.bulbagarden.net/media/upload/3/36/Spr_Pt_Dahlia.png",
+      "sourceLabel": "Pokémon Platinum · Bulbagarden Archives",
+      "error": "HTTP 403"
+    },
+    {
+      "file": "darach-caitlin-platinum.png",
+      "artist": null,
+      "url": "https://archives.bulbagarden.net/media/upload/f/f6/Spr_Pt_Darach_Caitlin.png",
+      "sourceLabel": "Pokémon Platinum · Darach and Caitlin · Bulbagarden Archives",
+      "error": "HTTP 403"
+    },
+    {
+      "file": "diantha-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/diantha-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "diantha-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/diantha-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "drake-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/drake-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "drake-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/drake-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "drake.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/drake.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "drasna-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/drasna-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "drasna-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/drasna-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "drasna-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/drasna-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "drayden-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/drayden-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "drayden-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/drayden-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "drayden-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/drayden-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "elesa-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/elesa-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "elesa-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/elesa-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "erika-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/erika-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "falkner-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/falkner-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "falkner-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/falkner-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "falkner-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/falkner-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "fantina-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/fantina-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "fantina-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/fantina-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "fantina-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/fantina-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "flannery-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/flannery-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "flannery-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/flannery-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "flint-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/flint-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "flint-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/flint-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "flint-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/flint-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "gardenia-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/gardenia-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "gardenia-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/gardenia-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "geeta-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/geeta-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "geeta-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/geeta-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "geeta-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/geeta-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "giovanni-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/giovanni-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "glacia-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/glacia-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "glacia-gen6.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/glacia-gen6.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "glacia-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/glacia-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "gordie-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/gordie-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "gordie-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/gordie-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "gordie-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/gordie-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "grant-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/grant-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "grant-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/grant-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "grant-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/grant-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "grimsley-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/grimsley-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "grimsley-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/grimsley-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "grusha-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/grusha-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "grusha-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/grusha-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "grusha-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/grusha-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hala-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hala-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hala-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hala-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hala-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hala-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hapu-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hapu-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hapu-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hapu-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hapu-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hapu-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hassel-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hassel-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hassel-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hassel-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hassel-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hassel-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hau-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hau-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hau-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hau-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hop-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hop-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "hop-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hop-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ilima-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ilima-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ilima-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ilima-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ilima-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ilima-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "iono-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/iono-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "iono-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/iono-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "iris-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/iris-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "iris-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/iris-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "janine-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/janine-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "janine-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/janine-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "janine-lgpe.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/janine-lgpe.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "janine-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/janine-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "jasmine-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/jasmine-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "jasmine-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/jasmine-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "juan-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/juan-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "juan-gen6.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/juan-gen6.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "juan-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/juan-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kabu-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kabu-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kabu-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kabu-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kahili-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kahili-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kahili-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kahili-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kahili-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kahili-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "karen-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/karen-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "karen-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/karen-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "karen-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/karen-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "katy-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/katy-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "katy-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/katy-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "katy-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/katy-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kiawe-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kiawe-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kiawe-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kiawe-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kiawe-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kiawe-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kofu-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kofu-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kofu-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kofu-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kofu-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kofu-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "koga-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/koga-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "koga-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/koga-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "korrina-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/korrina-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "korrina-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/korrina-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kukui-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kukui-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kukui-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kukui-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "kukui-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/kukui-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lana-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lana-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lana-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lana-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lance-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lance-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "larry-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/larry-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "larry-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/larry-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lenora-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lenora-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lenora-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lenora-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lenora-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lenora-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "leon-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/leon-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "leon-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/leon-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "liza-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/liza-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "liza-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/liza-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lorelei-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lorelei-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lorelei-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lorelei-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lorelei.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lorelei.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ltsurge-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ltsurge-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ltsurge-lgpe.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ltsurge-lgpe.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ltsurge-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ltsurge-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lucian-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lucian-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lucian-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lucian-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "lucian-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lucian-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "mallow-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/mallow-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "mallow-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/mallow-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "malva-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/malva-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "malva-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/malva-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "malva-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/malva-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "marlon-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/marlon-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "marlon-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/marlon-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "marlon-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/marlon-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "marnie-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/marnie-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "marnie-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/marnie-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "maylene-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/maylene-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "maylene-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/maylene-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "maylene-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/maylene-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "melony-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/melony-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "melony-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/melony-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "melony-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/melony-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "milo-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/milo-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "milo-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/milo-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "milo-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/milo-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "mina-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/mina-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "mina-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/mina-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "misty-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/misty-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "molayne-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/molayne-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "molayne-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/molayne-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "molayne-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/molayne-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "morty-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/morty-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "morty-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/morty-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "nanu-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/nanu-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "nanu-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/nanu-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "nanu-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/nanu-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "nemona-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/nemona-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "nemona-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/nemona-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "nemona.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/nemona.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "nessa-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/nessa-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "nessa-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/nessa-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "norman-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/norman-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "norman-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/norman-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "olivia-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/olivia-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "olivia-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/olivia-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "olivia-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/olivia-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "olympia-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/olympia-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "olympia-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/olympia-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "olympia-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/olympia-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "opal-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/opal-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "opal-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/opal-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "opal-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/opal-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "phoebe-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/phoebe-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "phoebe.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/phoebe.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "piers-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/piers-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "piers-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/piers-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "poppy-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/poppy-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "poppy-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/poppy-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "pryce-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/pryce-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "pryce-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/pryce-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "pryce-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/pryce-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "raihan-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/raihan-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "raihan-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/raihan-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ramos-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ramos-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ramos-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ramos-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ramos-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ramos-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "red-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/red-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "rika-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/rika-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "rika-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/rika-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "roark-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/roark-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "roark-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/roark-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "roark-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/roark-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "roxanne-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/roxanne-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "roxie-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/roxie-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "roxie-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/roxie-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ryme-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ryme-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ryme-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ryme-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "ryme-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ryme-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "sabrina-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/sabrina-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "shauntal-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/shauntal-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "shauntal-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/shauntal-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "sidney-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/sidney-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "sidney-gen6.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/sidney-gen6.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "sidney-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/sidney-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "siebold-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/siebold-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "siebold-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/siebold-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "skyla-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/skyla-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "skyla-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/skyla-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "sophocles-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/sophocles-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "sophocles-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/sophocles-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "sophocles-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/sophocles-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "steven-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/steven-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "tate-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/tate-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "tate-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/tate-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "tateandliza-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/tateandliza-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "tateandliza-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/tateandliza-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "tateandliza.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/tateandliza.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "trace-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/trace-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "trace-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/trace-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "trace-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/trace-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "tulip-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/tulip-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "tulip-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/tulip-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "tulip-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/tulip-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "valerie-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/valerie-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "valerie-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/valerie-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "valerie-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/valerie-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "viola-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/viola-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "viola-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/viola-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "volkner-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/volkner-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "volkner-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/volkner-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "wallace-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wallace-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "wattson-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wattson-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "wattson-gen6.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wattson-gen6.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "wattson-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wattson-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "whitney-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/whitney-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "whitney-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/whitney-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "wikstrom-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wikstrom-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "wikstrom-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wikstrom-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "wikstrom-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wikstrom-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "will-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/will-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "will-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/will-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "will-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/will-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "winona-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/winona-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "winona-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/winona-masters.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "wulfric-gen3.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wulfric-gen3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "wulfric-gen4.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wulfric-gen4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "file": "wulfric-masters.png",
+      "artist": null,
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wulfric-masters.png",
+      "error": "HTTP 404"
+    }
+  ],
+  "missingAssignments": [],
+  "sourceDirectoryError": null
+}

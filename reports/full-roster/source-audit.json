@@ -1,0 +1,2875 @@
+{
+  "source": "Master Megas - Standardized Abilities.pdf",
+  "candidates": 191,
+  "added": 191,
+  "totalGenerated": 191,
+  "accepted": [
+    {
+      "page": 325,
+      "base": "Emolga",
+      "ability": "Wind Power",
+      "stats": [
+        55,
+        80,
+        80,
+        105,
+        80,
+        128
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 439,
+      "base": "Wishiwashi",
+      "ability": "Schooling",
+      "stats": [
+        45,
+        40,
+        40,
+        45,
+        45,
+        60
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 440,
+      "base": "Wishiwashi-School",
+      "ability": "Schooling",
+      "stats": [
+        45,
+        160,
+        150,
+        165,
+        155,
+        45
+      ],
+      "battleOnly": true,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 441,
+      "base": "Toxapex",
+      "ability": "Merciless",
+      "stats": [
+        50,
+        83,
+        172,
+        93,
+        162,
+        35
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 442,
+      "base": "Mudsdale",
+      "ability": "Stamina",
+      "stats": [
+        100,
+        150,
+        125,
+        65,
+        115,
+        45
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 443,
+      "base": "Araquanid",
+      "ability": "Water Bubble",
+      "stats": [
+        68,
+        105,
+        112,
+        65,
+        152,
+        52
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 444,
+      "base": "Lurantis",
+      "ability": "Contrary",
+      "stats": [
+        70,
+        135,
+        110,
+        105,
+        105,
+        55
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 445,
+      "base": "Shiinotic",
+      "ability": "Sporelight",
+      "stats": [
+        60,
+        55,
+        110,
+        110,
+        135,
+        35
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 446,
+      "base": "Salazzle",
+      "ability": "Corrosion",
+      "stats": [
+        68,
+        74,
+        80,
+        151,
+        80,
+        127
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 447,
+      "base": "Bewear",
+      "ability": "Crippling Strike",
+      "stats": [
+        120,
+        155,
+        100,
+        65,
+        90,
+        70
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 448,
+      "base": "Tsareena",
+      "ability": "Queenly Majesty",
+      "stats": [
+        72,
+        155,
+        118,
+        60,
+        118,
+        87
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 449,
+      "base": "Comfey",
+      "ability": "Triage",
+      "stats": [
+        51,
+        57,
+        110,
+        112,
+        140,
+        115
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 450,
+      "base": "Oranguru",
+      "ability": "Power Spot",
+      "stats": [
+        90,
+        60,
+        110,
+        120,
+        150,
+        60
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 451,
+      "base": "Passimian",
+      "ability": "Defiant",
+      "stats": [
+        100,
+        150,
+        115,
+        40,
+        80,
+        105
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 453,
+      "base": "Palossand",
+      "ability": "Undertow",
+      "stats": [
+        85,
+        75,
+        150,
+        130,
+        105,
+        35
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 454,
+      "base": "Pyukumuku",
+      "ability": "Unaware",
+      "stats": [
+        55,
+        60,
+        180,
+        30,
+        180,
+        5
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 455,
+      "base": "Silvally",
+      "ability": "RKS System",
+      "stats": [
+        95,
+        120,
+        110,
+        120,
+        110,
+        115
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 456,
+      "base": "Minior-Meteor",
+      "ability": "Shields Down",
+      "stats": [
+        60,
+        80,
+        140,
+        80,
+        140,
+        40
+      ],
+      "battleOnly": true,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 457,
+      "base": "Minior",
+      "ability": "Shields Down",
+      "stats": [
+        60,
+        130,
+        80,
+        130,
+        80,
+        120
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 458,
+      "base": "Komala",
+      "ability": "Comatose",
+      "stats": [
+        65,
+        155,
+        90,
+        75,
+        120,
+        75
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 459,
+      "base": "Turtonator",
+      "ability": "Backdraft",
+      "stats": [
+        60,
+        88,
+        165,
+        131,
+        105,
+        36
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 460,
+      "base": "Togedemaru",
+      "ability": "Static Spines",
+      "stats": [
+        65,
+        138,
+        93,
+        40,
+        93,
+        106
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 461,
+      "base": "Mimikyu",
+      "ability": "Disguise",
+      "stats": [
+        55,
+        125,
+        100,
+        50,
+        130,
+        116
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 462,
+      "base": "Bruxish",
+      "ability": "Psychic Surge",
+      "stats": [
+        68,
+        145,
+        90,
+        70,
+        90,
+        112
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 464,
+      "base": "Dhelmise",
+      "ability": "Steelworker",
+      "stats": [
+        70,
+        161,
+        130,
+        86,
+        120,
+        50
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 465,
+      "base": "Kommo-o",
+      "ability": "Punk Rock",
+      "stats": [
+        75,
+        140,
+        145,
+        125,
+        120,
+        95
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 466,
+      "base": "Tapu Koko",
+      "ability": "Electric Surge",
+      "stats": [
+        70,
+        145,
+        105,
+        115,
+        95,
+        140
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 467,
+      "base": "Tapu Lele",
+      "ability": "Psychic Surge",
+      "stats": [
+        70,
+        85,
+        105,
+        165,
+        140,
+        105
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 468,
+      "base": "Tapu Bulu",
+      "ability": "Grassy Surge",
+      "stats": [
+        70,
+        165,
+        145,
+        85,
+        120,
+        85
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 469,
+      "base": "Tapu Fini",
+      "ability": "Misty Surge",
+      "stats": [
+        70,
+        85,
+        140,
+        125,
+        155,
+        95
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 470,
+      "base": "Solgaleo",
+      "ability": "Solar Surge",
+      "stats": [
+        137,
+        167,
+        137,
+        113,
+        109,
+        117
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 471,
+      "base": "Lunala",
+      "ability": "Lunar Surge",
+      "stats": [
+        137,
+        113,
+        109,
+        167,
+        137,
+        117
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 472,
+      "base": "Nihilego",
+      "ability": "Beast Boost",
+      "stats": [
+        109,
+        53,
+        77,
+        157,
+        151,
+        123
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 473,
+      "base": "Buzzwole",
+      "ability": "Triage",
+      "stats": [
+        107,
+        169,
+        159,
+        53,
+        93,
+        89
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 474,
+      "base": "Pheromosa",
+      "ability": "Queenly Majesty",
+      "stats": [
+        71,
+        157,
+        57,
+        157,
+        57,
+        171
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 475,
+      "base": "Xurkitree",
+      "ability": "Beast Boost",
+      "stats": [
+        83,
+        89,
+        96,
+        203,
+        96,
+        103
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 476,
+      "base": "Celesteela",
+      "ability": "Heatproof",
+      "stats": [
+        97,
+        111,
+        133,
+        137,
+        131,
+        61
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 477,
+      "base": "Kartana",
+      "ability": "Sharpness",
+      "stats": [
+        59,
+        191,
+        156,
+        69,
+        66,
+        129
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 478,
+      "base": "Guzzlord",
+      "ability": "Strong Jaw",
+      "stats": [
+        223,
+        131,
+        83,
+        117,
+        73,
+        43
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 479,
+      "base": "Necrozma",
+      "ability": "Prism Armor",
+      "stats": [
+        97,
+        127,
+        131,
+        157,
+        109,
+        79
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 480,
+      "base": "Necrozma-Dusk-Mane",
+      "ability": "Solar Surge",
+      "stats": [
+        97,
+        187,
+        157,
+        113,
+        139,
+        87
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 481,
+      "base": "Necrozma-Dawn-Wings",
+      "ability": "Lunar Surge",
+      "stats": [
+        97,
+        113,
+        139,
+        187,
+        157,
+        87
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 483,
+      "base": "Marshadow",
+      "ability": "Unseen Fist",
+      "stats": [
+        90,
+        155,
+        105,
+        90,
+        115,
+        145
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 484,
+      "base": "Naganadel",
+      "ability": "Poison Puppeteer",
+      "stats": [
+        73,
+        73,
+        93,
+        167,
+        93,
+        141
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 485,
+      "base": "Stakataka",
+      "ability": "Solid Rock",
+      "stats": [
+        61,
+        151,
+        241,
+        53,
+        151,
+        13
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 486,
+      "base": "Blacephalon",
+      "ability": "Magic Guard",
+      "stats": [
+        53,
+        137,
+        73,
+        186,
+        99,
+        122
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 488,
+      "base": "Melmetal",
+      "ability": "Iron Fist",
+      "stats": [
+        135,
+        173,
+        173,
+        80,
+        95,
+        44
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 489,
+      "base": "Rillaboom",
+      "ability": "War Drums",
+      "stats": [
+        100,
+        145,
+        115,
+        65,
+        100,
+        105
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 490,
+      "base": "Cinderace",
+      "ability": "Striker",
+      "stats": [
+        80,
+        151,
+        90,
+        65,
+        90,
+        154
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 491,
+      "base": "Inteleon",
+      "ability": "Sniper",
+      "stats": [
+        70,
+        85,
+        80,
+        155,
+        85,
+        155
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 492,
+      "base": "Greedent",
+      "ability": "Winter Stores",
+      "stats": [
+        120,
+        125,
+        115,
+        65,
+        115,
+        20
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 493,
+      "base": "Corviknight",
+      "ability": "Wind Rider",
+      "stats": [
+        98,
+        117,
+        135,
+        53,
+        115,
+        77
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 494,
+      "base": "Orbeetle",
+      "ability": "Gravitational Field",
+      "stats": [
+        60,
+        45,
+        135,
+        115,
+        145,
+        105
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 495,
+      "base": "Thievul",
+      "ability": "Opportunist",
+      "stats": [
+        70,
+        58,
+        78,
+        127,
+        107,
+        115
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 496,
+      "base": "Eldegoss",
+      "ability": "Cotton Canopy",
+      "stats": [
+        60,
+        50,
+        115,
+        105,
+        150,
+        80
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 497,
+      "base": "Dubwool",
+      "ability": "Fluffy",
+      "stats": [
+        72,
+        110,
+        145,
+        60,
+        115,
+        88
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 498,
+      "base": "Drednaw",
+      "ability": "Strong Jaw",
+      "stats": [
+        90,
+        155,
+        125,
+        48,
+        93,
+        74
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 499,
+      "base": "Boltund",
+      "ability": "Galvanize",
+      "stats": [
+        69,
+        125,
+        85,
+        95,
+        80,
+        136
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 500,
+      "base": "Coalossal",
+      "ability": "Steam Engine",
+      "stats": [
+        110,
+        95,
+        150,
+        125,
+        100,
+        30
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 501,
+      "base": "Flapple",
+      "ability": "Sheer Force",
+      "stats": [
+        70,
+        150,
+        90,
+        115,
+        75,
+        85
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 502,
+      "base": "Appletun",
+      "ability": "Thick Fat",
+      "stats": [
+        110,
+        85,
+        110,
+        135,
+        115,
+        30
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 503,
+      "base": "Sandaconda",
+      "ability": "Desert Prison",
+      "stats": [
+        72,
+        137,
+        155,
+        65,
+        100,
+        81
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 504,
+      "base": "Cramorant",
+      "ability": "Gulp Arsenal",
+      "stats": [
+        70,
+        95,
+        85,
+        115,
+        115,
+        95
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 505,
+      "base": "Barraskewda",
+      "ability": "Adaptability",
+      "stats": [
+        61,
+        153,
+        85,
+        60,
+        75,
+        156
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 506,
+      "base": "Toxtricity",
+      "ability": "Punk Rock",
+      "stats": [
+        75,
+        108,
+        90,
+        154,
+        90,
+        85
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 507,
+      "base": "Centiskorch",
+      "ability": "Thermal Coil",
+      "stats": [
+        100,
+        150,
+        95,
+        100,
+        105,
+        75
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 508,
+      "base": "Grapploct",
+      "ability": "Grappling Master",
+      "stats": [
+        80,
+        148,
+        125,
+        70,
+        105,
+        52
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 509,
+      "base": "Polteageist",
+      "ability": "Storm Drain",
+      "stats": [
+        60,
+        65,
+        100,
+        159,
+        134,
+        90
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 510,
+      "base": "Hatterene",
+      "ability": "Psychic Surge",
+      "stats": [
+        57,
+        90,
+        125,
+        166,
+        143,
+        29
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 511,
+      "base": "Grimmsnarl",
+      "ability": "Fur Coat",
+      "stats": [
+        95,
+        150,
+        85,
+        95,
+        120,
+        65
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 512,
+      "base": "Obstagoon",
+      "ability": "Counterstance",
+      "stats": [
+        93,
+        135,
+        126,
+        60,
+        101,
+        105
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 513,
+      "base": "Perrserker",
+      "ability": "Steely Spirit",
+      "stats": [
+        70,
+        150,
+        120,
+        50,
+        100,
+        50
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 514,
+      "base": "Cursola",
+      "ability": "Solid Rock",
+      "stats": [
+        60,
+        95,
+        90,
+        165,
+        165,
+        35
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 515,
+      "base": "Sirfetch’d",
+      "ability": "Relentless",
+      "stats": [
+        62,
+        165,
+        120,
+        68,
+        102,
+        90
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 516,
+      "base": "Mr. Rime",
+      "ability": "Dancer",
+      "stats": [
+        80,
+        85,
+        100,
+        145,
+        125,
+        85
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 517,
+      "base": "Runerigus",
+      "ability": "Wandering Spirit",
+      "stats": [
+        58,
+        135,
+        185,
+        50,
+        125,
+        30
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 518,
+      "base": "Alcremie",
+      "ability": "Sugar Rush",
+      "stats": [
+        65,
+        60,
+        100,
+        135,
+        151,
+        84
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 520,
+      "base": "Pincurchin",
+      "ability": "Toxic Chain",
+      "stats": [
+        48,
+        111,
+        125,
+        121,
+        115,
+        15
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 521,
+      "base": "Frosmoth",
+      "ability": "Ice Scales",
+      "stats": [
+        70,
+        65,
+        90,
+        150,
+        115,
+        85
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 522,
+      "base": "Stonjourner",
+      "ability": "Positive Charge",
+      "stats": [
+        100,
+        155,
+        155,
+        20,
+        60,
+        80
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 523,
+      "base": "Eiscue",
+      "ability": "Ice Face",
+      "stats": [
+        75,
+        120,
+        135,
+        65,
+        115,
+        60
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 524,
+      "base": "Eiscue-Noice",
+      "ability": "Ice Face",
+      "stats": [
+        75,
+        120,
+        95,
+        65,
+        75,
+        140
+      ],
+      "battleOnly": true,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 525,
+      "base": "Indeedee",
+      "ability": "Psychic Surge",
+      "stats": [
+        60,
+        75,
+        75,
+        150,
+        105,
+        110
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 526,
+      "base": "Indeedee-F",
+      "ability": "Friend Guard",
+      "stats": [
+        70,
+        55,
+        105,
+        105,
+        145,
+        95
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 527,
+      "base": "Morpeko",
+      "ability": "Ravenous",
+      "stats": [
+        58,
+        135,
+        78,
+        75,
+        78,
+        112
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 528,
+      "base": "Copperajah",
+      "ability": "Heavy Metal",
+      "stats": [
+        122,
+        165,
+        105,
+        80,
+        98,
+        30
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 529,
+      "base": "Dracozolt",
+      "ability": "Mold Breaker",
+      "stats": [
+        90,
+        135,
+        110,
+        90,
+        90,
+        90
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 530,
+      "base": "Arctozolt",
+      "ability": "Thermal Shock",
+      "stats": [
+        90,
+        125,
+        125,
+        110,
+        100,
+        55
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 531,
+      "base": "Dracovish",
+      "ability": "Crippling Strike",
+      "stats": [
+        90,
+        130,
+        120,
+        80,
+        110,
+        75
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 532,
+      "base": "Arctovish",
+      "ability": "Slush Rush",
+      "stats": [
+        90,
+        125,
+        120,
+        100,
+        105,
+        65
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 533,
+      "base": "Dragapult",
+      "ability": "Infiltrator",
+      "stats": [
+        88,
+        150,
+        100,
+        125,
+        95,
+        142
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 534,
+      "base": "Zacian",
+      "ability": "Justicar",
+      "stats": [
+        92,
+        150,
+        145,
+        80,
+        145,
+        148
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 535,
+      "base": "Zamazenta",
+      "ability": "Royal Guardian",
+      "stats": [
+        92,
+        130,
+        160,
+        80,
+        160,
+        138
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 536,
+      "base": "Eternatus",
+      "ability": "Corrosion",
+      "stats": [
+        140,
+        85,
+        120,
+        185,
+        120,
+        140
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 537,
+      "base": "Urshifu",
+      "ability": "Sniper",
+      "stats": [
+        100,
+        145,
+        125,
+        63,
+        95,
+        122
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 538,
+      "base": "Urshifu-Rapid-Strike",
+      "ability": "Technician",
+      "stats": [
+        100,
+        145,
+        125,
+        63,
+        95,
+        122
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 539,
+      "base": "Zarude",
+      "ability": "Triage",
+      "stats": [
+        105,
+        155,
+        130,
+        70,
+        125,
+        115
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 540,
+      "base": "Regieleki",
+      "ability": "Transistor",
+      "stats": [
+        80,
+        120,
+        80,
+        130,
+        70,
+        200
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 541,
+      "base": "Regidrago",
+      "ability": "Dragon's Maw",
+      "stats": [
+        200,
+        130,
+        70,
+        130,
+        70,
+        80
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 542,
+      "base": "Glastrier",
+      "ability": "Chilling Neigh",
+      "stats": [
+        100,
+        175,
+        155,
+        65,
+        155,
+        30
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 543,
+      "base": "Spectrier",
+      "ability": "Grim Neigh",
+      "stats": [
+        100,
+        65,
+        80,
+        175,
+        115,
+        145
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 544,
+      "base": "Calyrex",
+      "ability": "Simple",
+      "stats": [
+        100,
+        80,
+        100,
+        125,
+        115,
+        80
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 565,
+      "base": "Wyrdeer",
+      "ability": "Armor Tail",
+      "stats": [
+        103,
+        125,
+        102,
+        140,
+        90,
+        65
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 566,
+      "base": "Kleavor",
+      "ability": "Anger Shell",
+      "stats": [
+        70,
+        155,
+        120,
+        45,
+        95,
+        115
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 567,
+      "base": "Ursaluna",
+      "ability": "Earth Eater",
+      "stats": [
+        130,
+        160,
+        135,
+        55,
+        120,
+        50
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 568,
+      "base": "Basculegion",
+      "ability": "Riptide",
+      "stats": [
+        120,
+        147,
+        85,
+        80,
+        100,
+        98
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 569,
+      "base": "Basculegion-F",
+      "ability": "Riptide",
+      "stats": [
+        120,
+        92,
+        85,
+        145,
+        100,
+        88
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 570,
+      "base": "Sneasler",
+      "ability": "Poison Touch",
+      "stats": [
+        80,
+        155,
+        90,
+        45,
+        105,
+        135
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 571,
+      "base": "Overqwil",
+      "ability": "Toxic Debris",
+      "stats": [
+        85,
+        150,
+        125,
+        65,
+        90,
+        95
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 572,
+      "base": "Enamorus",
+      "ability": "Contrary",
+      "stats": [
+        74,
+        145,
+        85,
+        160,
+        90,
+        126
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 573,
+      "base": "Enamorus-Therian",
+      "ability": "Living Continent",
+      "stats": [
+        74,
+        125,
+        145,
+        160,
+        130,
+        46
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 574,
+      "base": "Ursaluna-Bloodmoon",
+      "ability": "Mind's Eye",
+      "stats": [
+        113,
+        70,
+        145,
+        175,
+        95,
+        57
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 578,
+      "base": "Meowscarada",
+      "ability": "Long Reach",
+      "stats": [
+        76,
+        145,
+        85,
+        96,
+        85,
+        143
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 579,
+      "base": "Skeledirge",
+      "ability": "Unaware",
+      "stats": [
+        104,
+        75,
+        135,
+        145,
+        105,
+        66
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 580,
+      "base": "Quaquaval",
+      "ability": "Moxie",
+      "stats": [
+        85,
+        150,
+        105,
+        90,
+        95,
+        105
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 581,
+      "base": "Oinkologne",
+      "ability": "Lingering Aroma",
+      "stats": [
+        110,
+        140,
+        100,
+        59,
+        105,
+        75
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 582,
+      "base": "Oinkologne-F",
+      "ability": "Lingering Aroma",
+      "stats": [
+        115,
+        110,
+        105,
+        59,
+        130,
+        70
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 583,
+      "base": "Spidops",
+      "ability": "Silk Snare",
+      "stats": [
+        60,
+        100,
+        127,
+        52,
+        120,
+        45
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 584,
+      "base": "Lokix",
+      "ability": "Tinted Lens",
+      "stats": [
+        71,
+        132,
+        93,
+        52,
+        75,
+        127
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 585,
+      "base": "Pawmot",
+      "ability": "Lightning Rod",
+      "stats": [
+        70,
+        135,
+        90,
+        95,
+        75,
+        125
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 586,
+      "base": "Maushold",
+      "ability": "Parental Bond",
+      "stats": [
+        74,
+        100,
+        95,
+        65,
+        105,
+        131
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 587,
+      "base": "Dachsbun",
+      "ability": "Well-Baked Body",
+      "stats": [
+        57,
+        105,
+        145,
+        50,
+        115,
+        105
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 588,
+      "base": "Arboliva",
+      "ability": "Gooey",
+      "stats": [
+        78,
+        69,
+        125,
+        150,
+        144,
+        44
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 589,
+      "base": "Squawkabilly",
+      "ability": "Gale Wings",
+      "stats": [
+        82,
+        125,
+        70,
+        45,
+        70,
+        125
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 590,
+      "base": "Garganacl",
+      "ability": "Purifying Salt",
+      "stats": [
+        100,
+        125,
+        155,
+        45,
+        130,
+        45
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 591,
+      "base": "Armarouge",
+      "ability": "Bulletproof",
+      "stats": [
+        85,
+        65,
+        125,
+        155,
+        110,
+        85
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 592,
+      "base": "Ceruledge",
+      "ability": "Weak Armor",
+      "stats": [
+        75,
+        155,
+        105,
+        60,
+        120,
+        110
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 593,
+      "base": "Bellibolt",
+      "ability": "Electromorphosis",
+      "stats": [
+        109,
+        64,
+        121,
+        138,
+        108,
+        55
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 594,
+      "base": "Kilowattrel",
+      "ability": "Wind Power",
+      "stats": [
+        70,
+        70,
+        85,
+        150,
+        80,
+        135
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 595,
+      "base": "Mabosstiff",
+      "ability": "Guard Dog",
+      "stats": [
+        80,
+        155,
+        120,
+        60,
+        100,
+        90
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 596,
+      "base": "Grafaiai",
+      "ability": "Toxic Chain",
+      "stats": [
+        63,
+        125,
+        85,
+        100,
+        92,
+        120
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 597,
+      "base": "Brambleghast",
+      "ability": "Rough Skin",
+      "stats": [
+        55,
+        150,
+        100,
+        80,
+        95,
+        100
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 598,
+      "base": "Toedscruel",
+      "ability": "Effect Spore",
+      "stats": [
+        80,
+        70,
+        120,
+        130,
+        160,
+        55
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 599,
+      "base": "Klawf",
+      "ability": "Anger Shell",
+      "stats": [
+        70,
+        140,
+        140,
+        35,
+        85,
+        80
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 601,
+      "base": "Rabsca",
+      "ability": "Good as Gold",
+      "stats": [
+        75,
+        50,
+        110,
+        145,
+        145,
+        45
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 602,
+      "base": "Espathra",
+      "ability": "Opportunist",
+      "stats": [
+        95,
+        60,
+        85,
+        136,
+        85,
+        120
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 603,
+      "base": "Tinkaton",
+      "ability": "Steelworker",
+      "stats": [
+        85,
+        105,
+        110,
+        70,
+        130,
+        106
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 604,
+      "base": "Wugtrio",
+      "ability": "Technician",
+      "stats": [
+        35,
+        130,
+        70,
+        50,
+        90,
+        150
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 605,
+      "base": "Bombirdier",
+      "ability": "Rocky Payload",
+      "stats": [
+        70,
+        138,
+        105,
+        60,
+        105,
+        107
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 606,
+      "base": "Palafin",
+      "ability": "Zero to Hero",
+      "stats": [
+        100,
+        80,
+        102,
+        73,
+        92,
+        110
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 607,
+      "base": "Palafin-Hero",
+      "ability": "Zero to Hero",
+      "stats": [
+        100,
+        170,
+        127,
+        126,
+        117,
+        110
+      ],
+      "battleOnly": true,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 608,
+      "base": "Revavroom",
+      "ability": "Motor Drive",
+      "stats": [
+        80,
+        149,
+        110,
+        54,
+        92,
+        115
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 609,
+      "base": "Cyclizar",
+      "ability": "Hospitality",
+      "stats": [
+        70,
+        115,
+        95,
+        100,
+        90,
+        131
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 610,
+      "base": "Orthworm",
+      "ability": "Earth Eater",
+      "stats": [
+        70,
+        110,
+        180,
+        60,
+        95,
+        65
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 612,
+      "base": "Houndstone",
+      "ability": "Cursed Body",
+      "stats": [
+        72,
+        135,
+        125,
+        50,
+        128,
+        78
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 613,
+      "base": "Flamigo",
+      "ability": "Costar",
+      "stats": [
+        82,
+        145,
+        99,
+        75,
+        89,
+        110
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 614,
+      "base": "Cetitan",
+      "ability": "Water Veil",
+      "stats": [
+        170,
+        143,
+        95,
+        45,
+        85,
+        83
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 615,
+      "base": "Veluza",
+      "ability": "Sharpness",
+      "stats": [
+        90,
+        142,
+        93,
+        81,
+        87,
+        85
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 616,
+      "base": "Dondozo",
+      "ability": "Unaware",
+      "stats": [
+        150,
+        125,
+        145,
+        75,
+        95,
+        40
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 618,
+      "base": "Annihilape",
+      "ability": "Berserk",
+      "stats": [
+        110,
+        125,
+        100,
+        105,
+        105,
+        90
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 619,
+      "base": "Clodsire",
+      "ability": "Poison Point",
+      "stats": [
+        130,
+        105,
+        95,
+        55,
+        130,
+        15
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 620,
+      "base": "Farigiraf",
+      "ability": "Armor Tail",
+      "stats": [
+        120,
+        95,
+        100,
+        145,
+        100,
+        60
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 621,
+      "base": "Dudunsparce",
+      "ability": "Simple",
+      "stats": [
+        125,
+        130,
+        105,
+        105,
+        100,
+        55
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 622,
+      "base": "Kingambit",
+      "ability": "Defiant",
+      "stats": [
+        100,
+        155,
+        145,
+        60,
+        135,
+        55
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 623,
+      "base": "Great Tusk",
+      "ability": "Unseen Fist",
+      "stats": [
+        115,
+        156,
+        155,
+        53,
+        85,
+        106
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 624,
+      "base": "Scream Tail",
+      "ability": "Soundproof",
+      "stats": [
+        115,
+        65,
+        125,
+        90,
+        145,
+        130
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 625,
+      "base": "Brute Bonnet",
+      "ability": "Dark Aura",
+      "stats": [
+        111,
+        157,
+        129,
+        79,
+        139,
+        55
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 626,
+      "base": "Flutter Mane",
+      "ability": "Frisk",
+      "stats": [
+        55,
+        60,
+        95,
+        155,
+        155,
+        150
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 627,
+      "base": "Slither Wing",
+      "ability": "Swarm",
+      "stats": [
+        85,
+        165,
+        110,
+        85,
+        125,
+        100
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 628,
+      "base": "Sandy Shocks",
+      "ability": "Magnet Pull",
+      "stats": [
+        85,
+        81,
+        117,
+        156,
+        105,
+        126
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 629,
+      "base": "Iron Treads",
+      "ability": "Steam Engine",
+      "stats": [
+        90,
+        145,
+        150,
+        72,
+        105,
+        108
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 630,
+      "base": "Iron Bundle",
+      "ability": "Download",
+      "stats": [
+        56,
+        80,
+        134,
+        139,
+        91,
+        170
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 631,
+      "base": "Iron Hands",
+      "ability": "Iron Fist",
+      "stats": [
+        154,
+        160,
+        133,
+        60,
+        113,
+        50
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 632,
+      "base": "Iron Jugulis",
+      "ability": "Mega Launcher",
+      "stats": [
+        94,
+        80,
+        106,
+        152,
+        100,
+        138
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 633,
+      "base": "Iron Moth",
+      "ability": "Solar Power",
+      "stats": [
+        80,
+        70,
+        90,
+        165,
+        135,
+        130
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 634,
+      "base": "Iron Thorns",
+      "ability": "Battery",
+      "stats": [
+        100,
+        154,
+        140,
+        80,
+        116,
+        80
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 636,
+      "base": "Gholdengo",
+      "ability": "Good as Gold",
+      "stats": [
+        87,
+        70,
+        120,
+        163,
+        111,
+        99
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 637,
+      "base": "Wo-Chien",
+      "ability": "Tablets of Ruin",
+      "stats": [
+        85,
+        95,
+        140,
+        120,
+        170,
+        60
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 638,
+      "base": "Chien-Pao",
+      "ability": "Hyper Cutter",
+      "stats": [
+        80,
+        155,
+        105,
+        90,
+        85,
+        155
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 639,
+      "base": "Ting-Lu",
+      "ability": "Vessel of Ruin",
+      "stats": [
+        155,
+        140,
+        155,
+        65,
+        110,
+        45
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 640,
+      "base": "Chi-Yu",
+      "ability": "Flame Body",
+      "stats": [
+        55,
+        85,
+        105,
+        160,
+        140,
+        125
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 641,
+      "base": "Roaring Moon",
+      "ability": "Inner Focus",
+      "stats": [
+        105,
+        165,
+        100,
+        65,
+        115,
+        140
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 642,
+      "base": "Iron Valiant",
+      "ability": "Trace",
+      "stats": [
+        74,
+        145,
+        110,
+        145,
+        80,
+        136
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 643,
+      "base": "Koraidon",
+      "ability": "Drought",
+      "stats": [
+        100,
+        155,
+        140,
+        100,
+        125,
+        150
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 644,
+      "base": "Miraidon",
+      "ability": "Electric Surge",
+      "stats": [
+        100,
+        100,
+        125,
+        155,
+        140,
+        150
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 645,
+      "base": "Walking Wake",
+      "ability": "Hydration",
+      "stats": [
+        99,
+        93,
+        115,
+        155,
+        100,
+        128
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 646,
+      "base": "Iron Leaves",
+      "ability": "Mirror Armor",
+      "stats": [
+        90,
+        155,
+        110,
+        80,
+        125,
+        130
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 647,
+      "base": "Sinistcha",
+      "ability": "Heatproof",
+      "stats": [
+        71,
+        60,
+        135,
+        151,
+        121,
+        70
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 648,
+      "base": "Okidogi",
+      "ability": "Toxic Chain",
+      "stats": [
+        88,
+        160,
+        140,
+        58,
+        119,
+        90
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 649,
+      "base": "Munkidori",
+      "ability": "Merciless",
+      "stats": [
+        88,
+        75,
+        91,
+        155,
+        115,
+        131
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 650,
+      "base": "Fezandipiti",
+      "ability": "Dazzling",
+      "stats": [
+        88,
+        120,
+        102,
+        95,
+        145,
+        105
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 651,
+      "base": "Ogerpon",
+      "ability": "Defiant",
+      "stats": [
+        80,
+        150,
+        104,
+        65,
+        116,
+        135
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 652,
+      "base": "Archaludon",
+      "ability": "Stalwart",
+      "stats": [
+        90,
+        120,
+        155,
+        160,
+        90,
+        85
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 653,
+      "base": "Hydrapple",
+      "ability": "Dragon's Maw",
+      "stats": [
+        106,
+        95,
+        140,
+        155,
+        110,
+        34
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 654,
+      "base": "Gouging Fire",
+      "ability": "Battle Armor",
+      "stats": [
+        105,
+        140,
+        151,
+        75,
+        118,
+        101
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 655,
+      "base": "Raging Bolt",
+      "ability": "Transistor",
+      "stats": [
+        125,
+        83,
+        111,
+        157,
+        123,
+        91
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 656,
+      "base": "Iron Boulder",
+      "ability": "Clear Body",
+      "stats": [
+        90,
+        145,
+        120,
+        78,
+        115,
+        142
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 657,
+      "base": "Iron Crown",
+      "ability": "Psychic Surge",
+      "stats": [
+        90,
+        82,
+        120,
+        152,
+        126,
+        120
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 658,
+      "base": "Terapagos",
+      "ability": "Tera Shift",
+      "stats": [
+        90,
+        75,
+        110,
+        95,
+        110,
+        70
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 659,
+      "base": "Terapagos-Terastal",
+      "ability": "Tera Shell",
+      "stats": [
+        95,
+        120,
+        130,
+        135,
+        140,
+        80
+      ],
+      "battleOnly": true,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    },
+    {
+      "page": 660,
+      "base": "Pecharunt",
+      "ability": "Poison Puppeteer",
+      "stats": [
+        88,
+        88,
+        185,
+        128,
+        108,
+        103
+      ],
+      "battleOnly": false,
+      "validation": "source and simulator checks passed; competitive playtest pending"
+    }
+  ],
+  "blocked": [],
+  "skipped": []
+}

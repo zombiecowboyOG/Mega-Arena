@@ -1,0 +1,960 @@
+{
+  "verified": [
+    {
+      "base": "Emolga",
+      "page": 325,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Wishiwashi",
+      "page": 439,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Wishiwashi-School",
+      "page": 440,
+      "state": "battle-only"
+    },
+    {
+      "base": "Toxapex",
+      "page": 441,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Mudsdale",
+      "page": 442,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Araquanid",
+      "page": 443,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Lurantis",
+      "page": 444,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Shiinotic",
+      "page": 445,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Salazzle",
+      "page": 446,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Bewear",
+      "page": 447,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Tsareena",
+      "page": 448,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Comfey",
+      "page": 449,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Oranguru",
+      "page": 450,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Passimian",
+      "page": 451,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Palossand",
+      "page": 453,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Pyukumuku",
+      "page": 454,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Silvally",
+      "page": 455,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Minior-Meteor",
+      "page": 456,
+      "state": "battle-only"
+    },
+    {
+      "base": "Minior",
+      "page": 457,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Komala",
+      "page": 458,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Turtonator",
+      "page": 459,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Togedemaru",
+      "page": 460,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Mimikyu",
+      "page": 461,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Bruxish",
+      "page": 462,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Dhelmise",
+      "page": 464,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Kommo-o",
+      "page": 465,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Tapu Koko",
+      "page": 466,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Tapu Lele",
+      "page": 467,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Tapu Bulu",
+      "page": 468,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Tapu Fini",
+      "page": 469,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Solgaleo",
+      "page": 470,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Lunala",
+      "page": 471,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Nihilego",
+      "page": 472,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Buzzwole",
+      "page": 473,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Pheromosa",
+      "page": 474,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Xurkitree",
+      "page": 475,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Celesteela",
+      "page": 476,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Kartana",
+      "page": 477,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Guzzlord",
+      "page": 478,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Necrozma",
+      "page": 479,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Necrozma-Dusk-Mane",
+      "page": 480,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Necrozma-Dawn-Wings",
+      "page": 481,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Marshadow",
+      "page": 483,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Naganadel",
+      "page": 484,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Stakataka",
+      "page": 485,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Blacephalon",
+      "page": 486,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Melmetal",
+      "page": 488,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Rillaboom",
+      "page": 489,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Cinderace",
+      "page": 490,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Inteleon",
+      "page": 491,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Greedent",
+      "page": 492,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Corviknight",
+      "page": 493,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Orbeetle",
+      "page": 494,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Thievul",
+      "page": 495,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Eldegoss",
+      "page": 496,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Dubwool",
+      "page": 497,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Drednaw",
+      "page": 498,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Boltund",
+      "page": 499,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Coalossal",
+      "page": 500,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Flapple",
+      "page": 501,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Appletun",
+      "page": 502,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Sandaconda",
+      "page": 503,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Cramorant",
+      "page": 504,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Barraskewda",
+      "page": 505,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Toxtricity",
+      "page": 506,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Centiskorch",
+      "page": 507,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Grapploct",
+      "page": 508,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Polteageist",
+      "page": 509,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Hatterene",
+      "page": 510,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Grimmsnarl",
+      "page": 511,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Obstagoon",
+      "page": 512,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Perrserker",
+      "page": 513,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Cursola",
+      "page": 514,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Sirfetch’d",
+      "page": 515,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Mr. Rime",
+      "page": 516,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Runerigus",
+      "page": 517,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Alcremie",
+      "page": 518,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Pincurchin",
+      "page": 520,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Frosmoth",
+      "page": 521,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Stonjourner",
+      "page": 522,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Eiscue",
+      "page": 523,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Eiscue-Noice",
+      "page": 524,
+      "state": "battle-only"
+    },
+    {
+      "base": "Indeedee",
+      "page": 525,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Indeedee-F",
+      "page": 526,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Morpeko",
+      "page": 527,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Copperajah",
+      "page": 528,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Dracozolt",
+      "page": 529,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Arctozolt",
+      "page": 530,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Dracovish",
+      "page": 531,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Arctovish",
+      "page": 532,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Dragapult",
+      "page": 533,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Zacian",
+      "page": 534,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Zamazenta",
+      "page": 535,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Eternatus",
+      "page": 536,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Urshifu",
+      "page": 537,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Urshifu-Rapid-Strike",
+      "page": 538,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Zarude",
+      "page": 539,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Regieleki",
+      "page": 540,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Regidrago",
+      "page": 541,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Glastrier",
+      "page": 542,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Spectrier",
+      "page": 543,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Calyrex",
+      "page": 544,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Wyrdeer",
+      "page": 565,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Kleavor",
+      "page": 566,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Ursaluna",
+      "page": 567,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Basculegion",
+      "page": 568,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Basculegion-F",
+      "page": 569,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Sneasler",
+      "page": 570,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Overqwil",
+      "page": 571,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Enamorus",
+      "page": 572,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Enamorus-Therian",
+      "page": 573,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Ursaluna-Bloodmoon",
+      "page": 574,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Meowscarada",
+      "page": 578,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Skeledirge",
+      "page": 579,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Quaquaval",
+      "page": 580,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Oinkologne",
+      "page": 581,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Oinkologne-F",
+      "page": 582,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Spidops",
+      "page": 583,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Lokix",
+      "page": 584,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Pawmot",
+      "page": 585,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Maushold",
+      "page": 586,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Dachsbun",
+      "page": 587,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Arboliva",
+      "page": 588,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Squawkabilly",
+      "page": 589,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Garganacl",
+      "page": 590,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Armarouge",
+      "page": 591,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Ceruledge",
+      "page": 592,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Bellibolt",
+      "page": 593,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Kilowattrel",
+      "page": 594,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Mabosstiff",
+      "page": 595,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Grafaiai",
+      "page": 596,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Brambleghast",
+      "page": 597,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Toedscruel",
+      "page": 598,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Klawf",
+      "page": 599,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Rabsca",
+      "page": 601,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Espathra",
+      "page": 602,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Tinkaton",
+      "page": 603,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Wugtrio",
+      "page": 604,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Bombirdier",
+      "page": 605,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Palafin",
+      "page": 606,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Palafin-Hero",
+      "page": 607,
+      "state": "battle-only"
+    },
+    {
+      "base": "Revavroom",
+      "page": 608,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Cyclizar",
+      "page": 609,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Orthworm",
+      "page": 610,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Houndstone",
+      "page": 612,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Flamigo",
+      "page": 613,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Cetitan",
+      "page": 614,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Veluza",
+      "page": 615,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Dondozo",
+      "page": 616,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Annihilape",
+      "page": 618,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Clodsire",
+      "page": 619,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Farigiraf",
+      "page": 620,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Dudunsparce",
+      "page": 621,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Kingambit",
+      "page": 622,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Great Tusk",
+      "page": 623,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Scream Tail",
+      "page": 624,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Brute Bonnet",
+      "page": 625,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Flutter Mane",
+      "page": 626,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Slither Wing",
+      "page": 627,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Sandy Shocks",
+      "page": 628,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Iron Treads",
+      "page": 629,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Iron Bundle",
+      "page": 630,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Iron Hands",
+      "page": 631,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Iron Jugulis",
+      "page": 632,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Iron Moth",
+      "page": 633,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Iron Thorns",
+      "page": 634,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Gholdengo",
+      "page": 636,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Wo-Chien",
+      "page": 637,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Chien-Pao",
+      "page": 638,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Ting-Lu",
+      "page": 639,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Chi-Yu",
+      "page": 640,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Roaring Moon",
+      "page": 641,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Iron Valiant",
+      "page": 642,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Koraidon",
+      "page": 643,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Miraidon",
+      "page": 644,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Walking Wake",
+      "page": 645,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Iron Leaves",
+      "page": 646,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Sinistcha",
+      "page": 647,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Okidogi",
+      "page": 648,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Munkidori",
+      "page": 649,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Fezandipiti",
+      "page": 650,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Ogerpon",
+      "page": 651,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Archaludon",
+      "page": 652,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Hydrapple",
+      "page": 653,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Gouging Fire",
+      "page": 654,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Raging Bolt",
+      "page": 655,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Iron Boulder",
+      "page": 656,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Iron Crown",
+      "page": 657,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Terapagos",
+      "page": 658,
+      "state": "singles and doubles presets legal"
+    },
+    {
+      "base": "Terapagos-Terastal",
+      "page": 659,
+      "state": "battle-only"
+    },
+    {
+      "base": "Pecharunt",
+      "page": 660,
+      "state": "singles and doubles presets legal"
+    }
+  ],
+  "blocked": []
+}

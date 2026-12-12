@@ -1,0 +1,2425 @@
+{
+  "source": "https://play.pokemonshowdown.com/sprites/trainers/",
+  "credits": [
+    {
+      "file": "aaron.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "aarune.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "acerola-masters2.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "acerola-masters3.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "acerola.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "acetrainer-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "acetrainer-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "acetrainer-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "acetrainerf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "acetrainerf-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "acetrainerf-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "adaman.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "aetheremployee.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "aetheremployeef.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "aetherfoundation.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "aetherfoundation2.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "aetherfoundationf.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "agatha-lgpe.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "akari-isekai.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "akari.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "alain.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "alder.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "alec-anime.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "allister-unmasked.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "allister.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "amarys.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "amelia-shuffle.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "anabel-gen3.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "anabel-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "ansha-cook.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "ansha.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "anthe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "anthea.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "anvin.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "aquagrunt-rse.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "aquagrunt.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "aquagruntf-rse.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "aquagruntf.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "aquasuit.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "archie-gen6.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "archie-usum.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "arezu.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "argenta.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "arlo.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "aromalady-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "artist-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "artist-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "artist-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "artistf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "arven-s.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "arven-v.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "atticus.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "avery.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "az-lza.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "az.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "backpacker-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "backpacker-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "backpacker-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "ballguy.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "baoba.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "barry-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "battlegirl-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "battlegirl-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "bea.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "beauty-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "beauty-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "beauty-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "beauty-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "beauty-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "beauty-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "becca.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "bede-leader.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "bede.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "bellhop.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "bellis.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "beni-ninja.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "beni.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "bertha.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "bianca-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "bill.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "birch.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "birdkeeper-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "blackbelt-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "blackbelt-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "blackbelt-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "blackbelt-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "blaine-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "blanche-casual.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "blanche.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "blue-gen3champion.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "blue-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "blue-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "bodybuilder-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "bodybuilderf-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "brandon.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "brassius.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "brawly-gen6.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "brendan-e.png",
+      "artist": "hyo-oppa"
+    },
+    {
+      "file": "brendan-rs.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "brendan.png",
+      "artist": "hyo-oppa"
+    },
+    {
+      "file": "briar.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "brigette.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "brock-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "bruno.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "brycen.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "bryony.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "buck.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "bugcatcher-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "bugmaniac-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "bugsy.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "burgh.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "burglar-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "burnet-radar.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "burnet.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "butler.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "byron.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "cabbie-gen9.png",
+      "artist": "kyledove",
+      "sourceUrl": "https://play.pokemonshowdown.com/sprites/trainers/cabbie-gen9.png",
+      "sourceLabel": "Class portrait fallback · Pokémon Showdown · kyledove"
+    },
+    {
+      "file": "cabbie.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cafemaster.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "caitlin.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "calaba.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "calem.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "cameraman-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "camper-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "canari.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "candela-casual.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "candela.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "candice.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "caraliss.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "caretaker.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "carmine-festival.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "carmine.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cedricjuniper.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "celio.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "channeler-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "charm.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "charon.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "chase.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "chef.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cheren-gen5bw2.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "cheryl.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "chili.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "choy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "christoph.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "chuck.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "cilan.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "clair.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "clavell-s.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "clay.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "clemont.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "clerk-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "clerk-unite.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "clerkf-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cliff.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "clive-v.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "clover.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cogita.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "coin.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "collector-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "collector-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "collector-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "colress-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "colza.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "concordia.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cook-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cook-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cook.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "corbeau.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "courtney.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "crasherwake.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "cress.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "crispin.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "curtis.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cyllene.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cynthia-anime.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cynthia-gen7.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "cynthia.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "cyrano.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "cyrus-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dagero.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dahlia.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "daisy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dana.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dancer-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dancer-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "darach-caitlin.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dawn-contest.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dawn.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "delinquent-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "delinquent.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "delinquentf-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "delinquentf2-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dendra.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dexio-gen6.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "dexio.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "diamondclanmember.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "diantha.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "doctor-gen8.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "doctorf-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dragontamer-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dragontamer-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "drake-gen3.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "drasna.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "drayden.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "drayton.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "dulse.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "elaine.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "elesa-gen5bw2.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "elio-usum.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "elio.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "elm.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "emma-lza.png",
+      "artist": "Horo"
+    },
+    {
+      "file": "erbie-unite.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "eri.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "erika-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "ethan-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "evelyn.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "expert-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "expertf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "faba.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "fairytalegirl.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "falkner.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "fantina.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "fennel.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "firefighter.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "fisher-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "fisherman-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "fisherman-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "fisherman-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "flannery-gen6.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "flaregrunt.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "flaregruntf.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "flint.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "florian-bb.png",
+      "artist": "Horo"
+    },
+    {
+      "file": "florian-s.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "freediver.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "gaeric.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "gardener.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "gardenia.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "geeta.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "gentleman-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "gentleman-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "gentleman-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "gentleman-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "gentleman-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "ghetsis.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "giacomo.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "ginchiyo-conquest.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "ginter.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "giovanni-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "glacia.png",
+      "artist": "Grapo"
+    },
+    {
+      "file": "gladion-stance.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "gladion.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "gloria-dojo.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "gloria.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "golfer.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "gordie.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "grace.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "grant.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "green.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "greta.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "grimsley-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "grimsley.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "grisham.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "grusha.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "guitarist-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "gurkinn.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "guzma.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "gwynn.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "hala.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "hanbei-conquest.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "hapu.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "hassel.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "hau.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "hayley.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "heath.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "hero-conquest.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "heroine2-conquest.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "hexmaniac-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "hiker-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "hiker-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "hiker-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "hiker-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "hilbert-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "hilda-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "hop.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "hugh-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "hyde.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "ilima.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "iono.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "irida.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "iris-gen5bw2.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "iscan.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "ivor.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "jacinthe.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "jacq.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "jamie.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "janine.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "janitor-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "janitor-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "jasmine-contest.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "jasmine.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "johanna.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "juan.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "juliana-festival.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "juliana-s.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "jupiter.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "kabu.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "kahili.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "kamado.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "karen.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "katy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "kiawe.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "kieran.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "kindler-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "klara.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "kofu.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "koga-lgpe.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "koga.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "korrina.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "kris.png",
+      "artist": "Selena"
+    },
+    {
+      "file": "kukui.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "kunoichi-conquest.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "kurt.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lacey-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lacey.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lady-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lana.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "lance-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lance.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "lanette.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "larry.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lass-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lass-gen6oras.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lass-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "lass-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "laventon.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lebanne.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lenora.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "leon.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "lian.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "lida.png",
+      "artist": "Horo"
+    },
+    {
+      "file": "liko.png",
+      "artist": "Horo"
+    },
+    {
+      "file": "lillie.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "lisia.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "liza-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lorelei-lgpe.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "ltsurge.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "lucas-contest.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lucian.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "lucy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lusamine.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "lyra-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "lysandre.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "mable.png",
+      "artist": "Horo"
+    },
+    {
+      "file": "madame-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "madame-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "magnolia.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "magnus.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "mai.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "maid-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "mallow.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "malva.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "marley-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "marlon.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "marnie.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "mars.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "marshal.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "masamune-conquest.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "mateo.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "matt.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "maxie-gen6.png",
+      "artist": "hyo-oppa"
+    },
+    {
+      "file": "may.png",
+      "artist": "hyo-oppa"
+    },
+    {
+      "file": "maylene.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "mela.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "melli.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "melony.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "miku-psychic.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "milo.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "mina.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "mira.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "miriam.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "misty-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "model-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "mohn.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "molayne.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "morgan.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "morty.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "mrbriney.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "mrstone.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "musician-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "musician-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "mustard.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "n-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "nanu.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "nate-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "naveen.png",
+      "artist": "Horo"
+    },
+    {
+      "file": "nemona-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "nemona-s.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "neroli.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "nessa.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "ninjaboy-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "nita.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "nobunaga-conquest.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "noland-gen3.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "norman-gen6.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "oak.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "officeworker-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "officeworker.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "oichi-conquest.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "oleana.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "olivia.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "olympia.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "opal.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "ortega.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "palina.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "palmer.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "paulo-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "paxton.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "penny.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "peonia.png",
+      "artist": "Grapo"
+    },
+    {
+      "file": "peony.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "perrin.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pesselle.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "phillipe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "phoebe-gen6.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "phyco.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "piers.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "plumeria.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "pokefan-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokefanf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokekid-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokekidf-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokemaniac-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokemaniac-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokemonbreeder-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokemonbreeder-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokemonbreeder-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "pokemonbreeder-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokemonbreederf-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "pokemonbreederf-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokemonranger-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokemonranger-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokemonrangerf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pokemonrangerf-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "policeman-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "policeman-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "poppy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "preschooler-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "preschoolerf-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "pryce.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "psychic-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "psychic-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "punkgirl-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "punkgirl-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "punkgirl.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "punkguy-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "punkguy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "raifort.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "raihan.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "ramos.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "ranmaru-conquest.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "red-gen2.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "red-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "red-lgpe.png",
+      "artist": "Horo"
+    },
+    {
+      "file": "red.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "rei.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "reporter-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "rhi.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "rika.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "riley.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "risingstar-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "risingstar.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "risingstarf.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "rita.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "roark.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "rollerskater.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "rollerskaterf.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "rosa-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "rose.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "rowan.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "roxanne-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "roxie.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "roy.png",
+      "artist": "Horo"
+    },
+    {
+      "file": "ruinmaniac-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "rye.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "ryme.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "ryuki.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "sabi.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "sabrina-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "sada.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "saguaro.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "sailor-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "salvatore.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "samsonoak.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "sanqua.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "saturn.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "schoolkid-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "schoolkidf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "schoolkidf-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "scientist-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "scientist-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "scientist-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "scientistf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "scott.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "scottie-masters.png",
+      "artist": "Grapo"
+    },
+    {
+      "file": "scubadiver.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "selene.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "serena.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "shauna.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "shauntal.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "shelly.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "shielbert.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "sidney.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "siebold.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "sierra.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "sightseer.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "silver-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "sina.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "skyla.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "skytrainer.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "skytrainerf.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "soliera.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "sonia.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "sophocles.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "sordward.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "spark.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "spenser.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "steven-gen6.png",
+      "artist": "ZacWeavile"
+    },
+    {
+      "file": "swimmer-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "swimmer-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "swimmer-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "swimmer-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "swimmerf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "swimmerf-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "swimmerf2-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "sycamore.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "tabitha.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "taohua.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "tarragon.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "tate-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "tateandliza-gen6.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "taunie.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "teacher-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "thorton.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "tierno.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "toddsnap.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "tourist.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "touristf.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "touristf2.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "trace.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "trevor.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "triathletebiker-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "triathleteswimmer-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "tricia-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "trinnia-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "trista-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "tucker.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "tuli.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "tulip.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "turo.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "tyme.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "urbain.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "valerie.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "vessa.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "veteran-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "veteran-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "veteranf-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "veteranf-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "victor.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "vince.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "viola.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "volkner.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "volo.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "waiter-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "waitress-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "wallace-gen6.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "wally.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "wattson.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "whitney.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "wicke.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "wikstrom.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "will.png",
+      "artist": "Original game sprite (uncredited in source index)"
+    },
+    {
+      "file": "willem.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "willow.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "winona-gen6.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "worker-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "worker-gen7.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "worker-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "worker-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "worker-lgpe.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "worker2-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "workerf-gen8.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "wulfric.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "xerosic.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "yancy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "youngster-gen6.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "youngster-gen6xy.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "youngster-gen7.png",
+      "artist": "Beliot419"
+    },
+    {
+      "file": "youngster-gen9.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "youngster-masters.png",
+      "artist": "kyledove"
+    },
+    {
+      "file": "zinnia.png",
+      "artist": "Gnomowladny"
+    },
+    {
+      "file": "zisu.png",
+      "artist": "Brumirage"
+    },
+    {
+      "file": "zossie.png",
+      "artist": "ZacWeavile"
+    }
+  ],
+  "missing": [],
+  "generated": []
+}
