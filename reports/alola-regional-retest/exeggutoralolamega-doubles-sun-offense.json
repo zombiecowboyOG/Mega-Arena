@@ -51,7 +51,7 @@
   "survived": 16,
   "transformedCompleted": 83,
   "averageDamage": 118.68305369863268,
-  "averageTurns": 13.56,
+  "averageTurns": 13.52,
   "averageActivations": 0,
   "rolePerformance": {
     "samples": 83,
@@ -112,8 +112,8 @@
   "roomMetrics": {
     "samples": 100,
     "totals": {
-      "roomStarts": 233,
-      "ownSetterStarts": 219,
+      "roomStarts": 232,
+      "ownSetterStarts": 218,
       "activeTurns": 75,
       "attacks": 119,
       "damage": 6824.160589356166,
@@ -124,8 +124,8 @@
     "ownSetterGames": 98,
     "megaRoomGames": 55,
     "averages": {
-      "roomStarts": 2.33,
-      "ownSetterStarts": 2.19,
+      "roomStarts": 2.32,
+      "ownSetterStarts": 2.18,
       "activeTurns": 0.75,
       "attacks": 1.19,
       "damage": 68.24160589356167,
@@ -307,7 +307,7 @@
       "fainted": true,
       "damage": 52.616279069767444,
       "activations": 0,
-      "turns": 21,
+      "turns": 17,
       "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -347,8 +347,8 @@
       ],
       "movesUsed": {},
       "room": {
-        "roomStarts": 4,
-        "ownSetterStarts": 4,
+        "roomStarts": 3,
+        "ownSetterStarts": 3,
         "activeTurns": 0,
         "attacks": 0,
         "damage": 0,
@@ -5637,6 +5637,6 @@
       }
     }
   ],
-  "sourceCommit": "c1c2b65dbf9962d29f03b6953230a202bb0bd706",
-  "workflowRun": "48990559773"
+  "sourceCommit": "ac3b1c0569051f8a1f696ef5abd2eea0cc4bd5a8",
+  "workflowRun": "49013698075"
 }

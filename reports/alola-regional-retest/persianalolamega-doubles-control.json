@@ -48,16 +48,16 @@
   "limited": 0,
   "winRate": 44,
   "transformed": 100,
-  "survived": 22,
+  "survived": 23,
   "transformedCompleted": 100,
   "averageDamage": 67.97946933881825,
-  "averageTurns": 11.81,
+  "averageTurns": 11.78,
   "averageActivations": 0,
   "rolePerformance": {
     "samples": 100,
     "totals": {
-      "activeTurns": 212,
-      "switchIns": 70,
+      "activeTurns": 211,
+      "switchIns": 69,
       "attackAttempts": 199,
       "damagingActions": 183,
       "directKOs": 34,
@@ -65,7 +65,7 @@
       "revengeKOs": 2,
       "priorityKOs": 4,
       "physicalTaken": 4616.167664670658,
-      "specialTaken": 4461.377245508982,
+      "specialTaken": 4428.143712574851,
       "healing": 11.976047904191617,
       "allyHealing": 6.214689265536727,
       "friendlyDamage": 0,
@@ -82,8 +82,8 @@
       "multiKOBattles": 4
     },
     "averages": {
-      "activeTurns": 2.12,
-      "switchIns": 0.7,
+      "activeTurns": 2.11,
+      "switchIns": 0.69,
       "attackAttempts": 1.99,
       "damagingActions": 1.83,
       "directKOs": 0.34,
@@ -91,7 +91,7 @@
       "revengeKOs": 0.02,
       "priorityKOs": 0.04,
       "physicalTaken": 46.16167664670658,
-      "specialTaken": 44.61377245508982,
+      "specialTaken": 44.28143712574851,
       "healing": 0.11976047904191617,
       "allyHealing": 0.06214689265536727,
       "friendlyDamage": 0,
@@ -1022,7 +1022,7 @@
       "fainted": true,
       "damage": 80.54537152487826,
       "activations": 0,
-      "turns": 15,
+      "turns": 12,
       "moves": 3,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -4319,15 +4319,15 @@
     {
       "outcome": "win",
       "transformed": true,
-      "fainted": true,
+      "fainted": false,
       "damage": 170.3992211708495,
       "activations": 0,
       "turns": 12,
       "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 5,
-        "switchIns": 1,
+        "activeTurns": 4,
+        "switchIns": 0,
         "attackAttempts": 4,
         "damagingActions": 4,
         "directKOs": 0,
@@ -4335,7 +4335,7 @@
         "revengeKOs": 0,
         "priorityKOs": 0,
         "physicalTaken": 0,
-        "specialTaken": 100,
+        "specialTaken": 66.76646706586826,
         "healing": 0,
         "allyHealing": 0,
         "friendlyDamage": 0,
@@ -5637,6 +5637,6 @@
       }
     }
   ],
-  "sourceCommit": "c1c2b65dbf9962d29f03b6953230a202bb0bd706",
-  "workflowRun": "48990559773"
+  "sourceCommit": "ac3b1c0569051f8a1f696ef5abd2eea0cc4bd5a8",
+  "workflowRun": "49013698075"
 }

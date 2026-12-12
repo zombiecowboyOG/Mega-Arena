@@ -42,25 +42,25 @@
   ],
   "megaAbility": "Drought",
   "games": 100,
-  "wins": 67,
-  "losses": 33,
+  "wins": 66,
+  "losses": 34,
   "draws": 0,
   "limited": 0,
-  "winRate": 67,
+  "winRate": 66,
   "transformed": 76,
   "survived": 22,
   "transformedCompleted": 76,
-  "averageDamage": 96.15474129728193,
-  "averageTurns": 12.68,
+  "averageDamage": 95.95966785786948,
+  "averageTurns": 12.73,
   "averageActivations": 0,
   "rolePerformance": {
     "samples": 76,
     "totals": {
-      "activeTurns": 142,
+      "activeTurns": 143,
       "switchIns": 4,
       "attackAttempts": 153,
       "damagingActions": 127,
-      "directKOs": 78,
+      "directKOs": 77,
       "setupKOs": 0,
       "revengeKOs": 7,
       "priorityKOs": 0,
@@ -78,15 +78,15 @@
       "hazardsSet": 0,
       "hazardsRemoved": 0,
       "hazardDamage": 0,
-      "damage": 7307.760338593428,
+      "damage": 7292.93475719808,
       "multiKOBattles": 18
     },
     "averages": {
-      "activeTurns": 1.868421052631579,
+      "activeTurns": 1.881578947368421,
       "switchIns": 0.05263157894736842,
       "attackAttempts": 2.013157894736842,
       "damagingActions": 1.6710526315789473,
-      "directKOs": 1.0263157894736843,
+      "directKOs": 1.013157894736842,
       "setupKOs": 0,
       "revengeKOs": 0.09210526315789473,
       "priorityKOs": 0,
@@ -104,10 +104,10 @@
       "hazardsSet": 0,
       "hazardsRemoved": 0,
       "hazardDamage": 0,
-      "damage": 96.15474129728194,
+      "damage": 95.95966785786948,
       "multiKOBattles": 0.23684210526315788
     },
-    "damagePerAttack": 47.763139467930905
+    "damagePerAttack": 47.666240243124705
   },
   "roomMetrics": {
     "samples": 100,
@@ -3275,13 +3275,13 @@
       "outcome": "win",
       "transformed": true,
       "fainted": false,
-      "damage": 181.97674418604652,
+      "damage": 169.7674418604651,
       "activations": 0,
-      "turns": 7,
-      "moves": 3,
+      "turns": 8,
+      "moves": 4,
       "roleMetricsVersion": 1,
       "roleMetrics": {
-        "activeTurns": 2,
+        "activeTurns": 3,
         "switchIns": 0,
         "attackAttempts": 3,
         "damagingActions": 3,
@@ -3303,7 +3303,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 181.97674418604652,
+        "damage": 169.7674418604651,
         "multiKOBattles": 1
       },
       "scenario": 57,
@@ -5472,12 +5472,12 @@
       }
     },
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 90.11627906976744,
+      "damage": 87.5,
       "activations": 0,
-      "turns": 8,
+      "turns": 12,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -5485,11 +5485,11 @@
         "switchIns": 0,
         "attackAttempts": 2,
         "damagingActions": 2,
-        "directKOs": 1,
+        "directKOs": 0,
         "setupKOs": 0,
         "revengeKOs": 0,
         "priorityKOs": 0,
-        "physicalTaken": 100.00000000000001,
+        "physicalTaken": 100,
         "specialTaken": 0,
         "healing": 0,
         "allyHealing": 0,
@@ -5503,7 +5503,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 90.11627906976744,
+        "damage": 87.5,
         "multiKOBattles": 0
       },
       "scenario": 97,
@@ -5637,6 +5637,6 @@
       }
     }
   ],
-  "sourceCommit": "c1c2b65dbf9962d29f03b6953230a202bb0bd706",
-  "workflowRun": "48990559773"
+  "sourceCommit": "ac3b1c0569051f8a1f696ef5abd2eea0cc4bd5a8",
+  "workflowRun": "49013698075"
 }
