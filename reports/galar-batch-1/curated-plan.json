@@ -1,5 +1,5 @@
 {
-  "status": "pending competitive review",
+  "status": "eleven approved; Greedent Singles pending",
   "canonicalChanges": true,
   "plan": {
     "rillaboommega": {
@@ -215,5 +215,21 @@
     "previous": "War Drums",
     "approved": "Punk Rock",
     "retest": "matched Singles and Doubles; prior baseline retained"
+  },
+  "greedentRetest": {
+    "nature": "Impish",
+    "evs": {
+      "hp": 252,
+      "def": 252,
+      "spd": 4
+    },
+    "moves": [
+      "Body Press",
+      "Body Slam",
+      "Crunch",
+      "High Horsepower"
+    ],
+    "speedIV": 0,
+    "matched": true
   }
 }

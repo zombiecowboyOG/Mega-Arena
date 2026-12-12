@@ -1,0 +1,430 @@
+{
+  "benchmarkRun": "49016160440",
+  "punkRockRun": "49016722227",
+  "approved": [
+    "cinderacemega",
+    "inteleonmega",
+    "corviknightmega",
+    "orbeetlemega",
+    "rillaboommega"
+  ],
+  "approvedFormats": {
+    "cinderacemega": [
+      "singles",
+      "doubles"
+    ],
+    "inteleonmega": [
+      "singles",
+      "doubles"
+    ],
+    "greedentmega": [
+      "doubles"
+    ],
+    "corviknightmega": [
+      "singles",
+      "doubles"
+    ],
+    "orbeetlemega": [
+      "singles",
+      "doubles"
+    ],
+    "rillaboommega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "cinderacemega": {
+      "singles": {
+        "species": "Cinderace",
+        "item": "Cinderacite",
+        "ability": "Libero",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Pyro Ball",
+          "High Jump Kick",
+          "U-turn",
+          "Sucker Punch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Cinderace",
+        "item": "Cinderacite",
+        "ability": "Libero",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Pyro Ball",
+          "Low Kick",
+          "Sucker Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "inteleonmega": {
+      "singles": {
+        "species": "Inteleon",
+        "item": "Inteleonite",
+        "ability": "Sniper",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Snipe Shot",
+          "Dark Pulse",
+          "Ice Beam",
+          "Focus Energy"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Inteleon",
+        "item": "Inteleonite",
+        "ability": "Sniper",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Snipe Shot",
+          "Dark Pulse",
+          "Ice Beam",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "greedentmega": {
+      "doubles": {
+        "species": "Greedent",
+        "item": "Greedentite",
+        "ability": "Cheek Pouch",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Slam",
+          "Body Press",
+          "High Horsepower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "corviknightmega": {
+      "singles": {
+        "species": "Corviknight",
+        "item": "Corviknightite",
+        "ability": "Mirror Armor",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Iron Head",
+          "Roost",
+          "Tailwind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Corviknight",
+        "item": "Corviknightite",
+        "ability": "Mirror Armor",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Iron Head",
+          "Roost",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "orbeetlemega": {
+      "singles": {
+        "species": "Orbeetle",
+        "item": "Orbeetlite",
+        "ability": "Frisk",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Bug Buzz",
+          "Hypnosis",
+          "Recover"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Orbeetle",
+        "item": "Orbeetlite",
+        "ability": "Frisk",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Bug Buzz",
+          "Hypnosis",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "rillaboommega": {
+      "singles": {
+        "species": "Rillaboom",
+        "item": "Rillaboomite",
+        "ability": "Grassy Surge",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Drum Beating",
+          "Drain Punch",
+          "Knock Off",
+          "High Horsepower"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Rillaboom",
+        "item": "Rillaboomite",
+        "ability": "Grassy Surge",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Drum Beating",
+          "Drain Punch",
+          "Fake Out",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "greedentmega",
+      "format": "singles",
+      "variant": "body-press"
+    }
+  ],
+  "canonicalChanges": true,
+  "abilityRevision": {
+    "focus": "rillaboommega",
+    "previous": "War Drums",
+    "approved": "Punk Rock",
+    "retest": "matched Singles and Doubles; prior baseline retained"
+  },
+  "finalSelections": [
+    {
+      "focus": "cinderacemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 64,
+      "megaAbility": "Striker"
+    },
+    {
+      "focus": "cinderacemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 53,
+      "megaAbility": "Striker"
+    },
+    {
+      "focus": "inteleonmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 65.65656565656566,
+      "megaAbility": "Sniper"
+    },
+    {
+      "focus": "inteleonmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Sniper"
+    },
+    {
+      "focus": "greedentmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 72,
+      "megaAbility": "Winter Stores"
+    },
+    {
+      "focus": "corviknightmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Wind Rider"
+    },
+    {
+      "focus": "corviknightmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 49,
+      "megaAbility": "Wind Rider"
+    },
+    {
+      "focus": "orbeetlemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Gravitational Field"
+    },
+    {
+      "focus": "orbeetlemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 53,
+      "megaAbility": "Gravitational Field"
+    },
+    {
+      "focus": "rillaboommega",
+      "format": "singles",
+      "variant": "punk-rock",
+      "winRate": 59,
+      "megaAbility": "Punk Rock"
+    },
+    {
+      "focus": "rillaboommega",
+      "format": "doubles",
+      "variant": "punk-rock",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Punk Rock"
+    }
+  ],
+  "notes": "Approved eleven configurations including Punk Rock Rillaboom; only Greedent Singles pending. Greedent retest changes moves and EVs only, not canonical design. Matched opponent and focus teammate sets and seeds."
+}
