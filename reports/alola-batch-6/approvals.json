@@ -1,0 +1,138 @@
+{
+  "benchmarkRun": "49001437127",
+  "approved": [
+    "mimikyumega"
+  ],
+  "approvedFormats": {
+    "mimikyumega": [
+      "singles",
+      "doubles"
+    ],
+    "bruxishmega": [
+      "singles"
+    ]
+  },
+  "approvedSets": {
+    "mimikyumega": {
+      "singles": {
+        "species": "Mimikyu",
+        "item": "Mimikyuite",
+        "ability": "Disguise",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Shadow Claw",
+          "Play Rough",
+          "Swords Dance",
+          "Wood Hammer"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Mimikyu",
+        "item": "Mimikyuite",
+        "ability": "Disguise",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Shadow Claw",
+          "Play Rough",
+          "Wood Hammer",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "bruxishmega": {
+      "singles": {
+        "species": "Bruxish",
+        "item": "Bruxishite",
+        "ability": "Strong Jaw",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Wave Crash",
+          "Psychic Fangs",
+          "Swords Dance",
+          "Crunch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "togedemarumega",
+      "format": "singles",
+      "variant": "reliable"
+    },
+    {
+      "focus": "togedemarumega",
+      "format": "doubles",
+      "variant": "support"
+    },
+    {
+      "focus": "bruxishmega",
+      "format": "doubles",
+      "variant": "physical"
+    },
+    {
+      "focus": "dhelmisemega",
+      "format": "singles",
+      "variant": "anchor"
+    },
+    {
+      "focus": "dhelmisemega",
+      "format": "doubles",
+      "variant": "room"
+    },
+    {
+      "focus": "kommoomega",
+      "format": "singles",
+      "variant": "soul"
+    },
+    {
+      "focus": "kommoomega",
+      "format": "doubles",
+      "variant": "sound"
+    }
+  ],
+  "canonicalChanges": false,
+  "notes": "Approved baseline sets locked. Matched retests preserve canonical Mega stats, abilities and typings; Dhelmise doubles uses dedicated Trick Room."
+}
