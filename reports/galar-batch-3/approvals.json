@@ -2,9 +2,11 @@
   "benchmarkRun": "49019108676",
   "approved": [
     "appletunmega",
+    "sandacondamega",
     "cramorantmega",
     "barraskewdamega",
-    "toxtricitymega"
+    "toxtricitymega",
+    "flapplemega"
   ],
   "approvedFormats": {
     "appletunmega": [
@@ -12,7 +14,8 @@
       "doubles"
     ],
     "sandacondamega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "cramorantmega": [
       "singles",
@@ -23,6 +26,10 @@
       "doubles"
     ],
     "toxtricitymega": [
+      "singles",
+      "doubles"
+    ],
+    "flapplemega": [
       "singles",
       "doubles"
     ]
@@ -98,6 +105,32 @@
           "Earthquake",
           "Stone Edge",
           "Glare"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Sandaconda",
+        "item": "Sandacondaite",
+        "ability": "Shed Skin",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sand Tomb",
+          "High Horsepower",
+          "Rock Slide",
+          "Protect"
         ],
         "level": 100,
         "ivs": {
@@ -271,25 +304,63 @@
           "spe": 31
         }
       }
+    },
+    "flapplemega": {
+      "singles": {
+        "species": "Flapple",
+        "item": "Flapplite",
+        "ability": "Hustle",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Grav Apple",
+          "Dragon Claw",
+          "Sucker Punch",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Flapple",
+        "item": "Flapplite",
+        "ability": "Hustle",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Grav Apple",
+          "Dragon Claw",
+          "Sucker Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
     }
   },
-  "pending": [
-    {
-      "focus": "flapplemega",
-      "format": "singles",
-      "variant": "dragon-claw"
-    },
-    {
-      "focus": "flapplemega",
-      "format": "doubles",
-      "variant": "dragon-claw"
-    },
-    {
-      "focus": "sandacondamega",
-      "format": "doubles",
-      "variant": "rock-slide"
-    }
-  ],
+  "pending": [],
   "optionalExperiments": [],
   "canonicalChanges": true,
   "finalSelections": [
@@ -355,9 +426,30 @@
       "variant": "iron-head",
       "winRate": 55.00000000000001,
       "megaAbility": "Adaptability"
+    },
+    {
+      "focus": "flapplemega",
+      "format": "singles",
+      "variant": "dragon-claw",
+      "winRate": 45,
+      "megaAbility": "Sheer Force"
+    },
+    {
+      "focus": "flapplemega",
+      "format": "doubles",
+      "variant": "dragon-claw",
+      "winRate": 44,
+      "megaAbility": "Sheer Force"
+    },
+    {
+      "focus": "sandacondamega",
+      "format": "doubles",
+      "variant": "rock-slide",
+      "winRate": 49,
+      "megaAbility": "Desert Prison"
     }
   ],
-  "notes": "Eight baseline configurations approved. Four pending retests plus two optional Iron Head experiments; live Barraskewda learnset and approved sets unchanged until final approval. Desert Prison decision scoring corrected using public binding state. Cramorant original Scald Doubles approved; Barraskewda Iron Head builds replace original approvals; approved Iron Head and Dragon Claw learnset additions implemented. Desert Prison AI correction retained. Three final matched retests pending.",
+  "notes": "Eight baseline configurations approved. Four pending retests plus two optional Iron Head experiments; live Barraskewda learnset and approved sets unchanged until final approval. Desert Prison decision scoring corrected using public binding state. Cramorant original Scald Doubles approved; Barraskewda Iron Head builds replace original approvals; approved Iron Head and Dragon Claw learnset additions implemented. Desert Prison AI correction retained. Three final matched retests pending. All twelve configurations approved; Dragon Claw, Iron Head and Desert Prison AI correction retained.",
   "retestRun": "49019938356",
   "learnsetAdditions": {
     "Barraskewda": [
@@ -366,5 +458,6 @@
     "Flapple": [
       "Dragon Claw"
     ]
-  }
+  },
+  "finalRetestRun": "49020530174"
 }

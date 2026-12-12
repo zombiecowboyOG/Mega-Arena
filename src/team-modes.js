@@ -60,11 +60,11 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
  const team=[mega],pool=regulars(dex,catalog);
  // Approved Gourgeist Super, Toucannon and Gumshoos Trick Room retests: reproduce the tested six-member lineup.
- if(format==='doubles'&&['gourgeistsupermega','toucannonmega','gumshoosmega','sandslashalolamega','mukalolamega','exeggutoralolamega','stunfiskgalarmega','slowbrogalarmega','avalugghisuimega','mudsdalemega','lurantismega','toxapexmega','bewearmega','orangurumega','komalamega','turtonatormega','dhelmisemega','guzzlordmega','necrozmamega','necrozmadawnwingsmega','stakatakamega','melmetalmega','greedentmega','appletunmega'].includes(megaId)){
+ if(format==='doubles'&&['gourgeistsupermega','toucannonmega','gumshoosmega','sandslashalolamega','mukalolamega','exeggutoralolamega','stunfiskgalarmega','slowbrogalarmega','avalugghisuimega','mudsdalemega','lurantismega','toxapexmega','bewearmega','orangurumega','komalamega','turtonatormega','dhelmisemega','guzzlordmega','necrozmamega','necrozmadawnwingsmega','stakatakamega','melmetalmega','greedentmega','appletunmega','grapploctmega','hatterenemega'].includes(megaId)){
   const slow=(species,item,ability,nature,evs,moves,atk=31)=>({species,item,ability,nature,evs,moves,level:100,ivs:{hp:31,atk,def:31,spa:31,spd:31,spe:0}});
   return [copy(mega.set),cresseliaSet(),
    slow('Hariyama','Flame Orb','Guts','Brave',{hp:252,atk:252,spd:4},['Fake Out','Close Combat','Facade','Wide Guard']),
-   slow('Torkoal','Charcoal',['turtonatormega','guzzlordmega','necrozmamega','necrozmadawnwingsmega','stakatakamega','melmetalmega','greedentmega','appletunmega'].includes(megaId)?'White Smoke':'Drought','Quiet',{hp:252,spa:252,spd:4},['Eruption','Heat Wave','Earth Power','Protect'],0),
+   slow('Torkoal','Charcoal',['turtonatormega','guzzlordmega','necrozmamega','necrozmadawnwingsmega','stakatakamega','melmetalmega','greedentmega','appletunmega','grapploctmega','hatterenemega'].includes(megaId)?'White Smoke':'Drought','Quiet',{hp:252,spa:252,spd:4},['Eruption','Heat Wave','Earth Power','Protect'],0),
    slow('Rhyperior','Weakness Policy','Solid Rock','Brave',{hp:252,atk:252,spd:4},['Rock Slide','High Horsepower','Ice Punch','Protect']),
    slow('Amoonguss','Rocky Helmet','Regenerator','Sassy',{hp:252,spd:252,def:4},['Rage Powder','Spore','Pollen Puff','Protect'],0)].slice(0,size);
  }
@@ -163,8 +163,17 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
    team.splice(1,0,{...partner,set:{species:'Dragapult',item:'Life Orb',ability:'Infiltrator',nature:'Timid',evs:{spa:252,spe:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Draco Meteor','Shadow Ball','Flamethrower','Protect'],level:100}});
   }
  }
+ // Native Galar role-specific partners.
+ if(format==='doubles'&&['polteageistmega','alcremiemega'].includes(megaId)&&size>=2){
+  const tea=megaId==='polteageistmega',partner=pool.find(p=>p.id===(tea?'pelipper':'garchomp'));
+  if(partner){
+   const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
+   team.splice(existing<0?1:existing,1);
+   team.splice(1,0,{...partner,set:tea?{species:'Pelipper',item:'Damp Rock',ability:'Drizzle',nature:'Bold',evs:{hp:252,def:252,spd:4},ivs:{hp:31,atk:0,def:31,spa:31,spd:31,spe:31},moves:['Surf','Hurricane','Tailwind','Protect'],level:100}:{species:'Garchomp',item:'Life Orb',ability:'Rough Skin',nature:'Jolly',evs:{atk:252,spe:252,hp:4},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},moves:['Dragon Claw','Stomping Tantrum','Rock Slide','Protect'],level:100}});
+  }
+ }
  // Approved Hisuian Typhlosion Tailwind partnership.
- if(format==='doubles'&&['typhlosionhisuimega','emolgamega','blacephalonmega','corviknightmega','flapplemega'].includes(megaId)&&size>=2){
+ if(format==='doubles'&&['typhlosionhisuimega','emolgamega','blacephalonmega','corviknightmega','flapplemega','centiskorchmega'].includes(megaId)&&size>=2){
   const partner=pool.find(p=>p.id==='whimsicott');
   if(partner){
    const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));

@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; three final retests pending",
+  "status": "approved",
   "canonicalChanges": true,
   "plan": {
     "flapplemega": {
@@ -13,29 +13,14 @@
       },
       "singles": [
         "Grav Apple",
-        [
-          "Dragon Rush",
-          "Dragon Claw",
-          "Outrage"
-        ],
-        [
-          "U-turn",
-          "Sucker Punch",
-          "Acrobatics"
-        ],
-        "Dragon Dance"
+        "Dragon Claw",
+        "Sucker Punch",
+        "U-turn"
       ],
       "doubles": [
         "Grav Apple",
-        [
-          "Dragon Claw",
-          "Dragon Rush"
-        ],
-        [
-          "Sucker Punch",
-          "U-turn",
-          "Acrobatics"
-        ],
+        "Dragon Claw",
+        "Sucker Punch",
         "Protect"
       ],
       "doublesNature": "Adamant",
@@ -59,19 +44,13 @@
       "singles": [
         "Apple Acid",
         "Dragon Pulse",
-        [
-          "Earth Power",
-          "Leech Seed"
-        ],
+        "Leech Seed",
         "Recover"
       ],
       "doubles": [
         "Apple Acid",
         "Dragon Pulse",
-        [
-          "Earth Power",
-          "Recover"
-        ],
+        "Recover",
         "Protect"
       ],
       "doublesNature": "Quiet",
@@ -95,16 +74,13 @@
       "singles": [
         "Sand Tomb",
         "Earthquake",
-        [
-          "Stone Edge",
-          "Rock Slide"
-        ],
+        "Stone Edge",
         "Glare"
       ],
       "doubles": [
         "Sand Tomb",
         "High Horsepower",
-        "Glare",
+        "Rock Slide",
         "Protect"
       ],
       "doublesNature": "Adamant",
@@ -126,20 +102,13 @@
         "spd": 4
       },
       "singles": [
-        [
-          "Scald",
-          "Surf",
-          "Hydro Pump"
-        ],
+        "Scald",
         "Hurricane",
         "Ice Beam",
         "Roost"
       ],
       "doubles": [
-        [
-          "Scald",
-          "Hydro Pump"
-        ],
+        "Scald",
         "Hurricane",
         "Ice Beam",
         "Protect"
@@ -164,25 +133,14 @@
       },
       "singles": [
         "Liquidation",
-        [
-          "Iron Head",
-          "Smart Strike",
-          "Close Combat"
-        ],
-        "Psychic Fangs",
+        "Iron Head",
+        "Close Combat",
         "Aqua Jet"
       ],
       "doubles": [
         "Liquidation",
-        [
-          "Iron Head",
-          "Smart Strike",
-          "Close Combat"
-        ],
-        [
-          "Psychic Fangs",
-          "Poison Jab"
-        ],
+        "Iron Head",
+        "Close Combat",
         "Protect"
       ],
       "doublesNature": "Adamant",
