@@ -1,0 +1,210 @@
+{
+  "benchmarkRun": "48998115245",
+  "approved": [
+    "passimianmega"
+  ],
+  "approvedFormats": {
+    "salazzlemega": [
+      "singles"
+    ],
+    "bewearmega": [
+      "singles"
+    ],
+    "tsareenamega": [
+      "singles"
+    ],
+    "passimianmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "salazzlemega": {
+      "singles": {
+        "species": "Salazzle",
+        "item": "Salazzlite",
+        "ability": "Corrosion",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sludge Wave",
+          "Overheat",
+          "Nasty Plot",
+          "Hyper Voice"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "bewearmega": {
+      "singles": {
+        "species": "Bewear",
+        "item": "Bewearite",
+        "ability": "Fluffy",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thrash",
+          "Close Combat",
+          "Swords Dance",
+          "Earthquake"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "tsareenamega": {
+      "singles": {
+        "species": "Tsareena",
+        "item": "Tsareenaite",
+        "ability": "Leaf Guard",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Power Whip",
+          "High Jump Kick",
+          "U-turn",
+          "Mega Kick"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "passimianmega": {
+      "singles": {
+        "species": "Passimian",
+        "item": "Passimianite",
+        "ability": "Defiant",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Bulk Up",
+          "Thrash"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Passimian",
+        "item": "Passimianite",
+        "ability": "Defiant",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Thrash",
+          "Bulk Up"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "salazzlemega",
+      "format": "doubles",
+      "variant": "utility"
+    },
+    {
+      "focus": "bewearmega",
+      "format": "doubles",
+      "variant": "bulky"
+    },
+    {
+      "focus": "bewearmega",
+      "format": "doubles",
+      "variant": "room"
+    },
+    {
+      "focus": "tsareenamega",
+      "format": "doubles",
+      "variant": "reliable"
+    },
+    {
+      "focus": "tsareenamega",
+      "format": "doubles",
+      "variant": "tailwind"
+    },
+    {
+      "focus": "comfeymega",
+      "format": "singles",
+      "variant": "triage"
+    },
+    {
+      "focus": "comfeymega",
+      "format": "doubles",
+      "variant": "triage"
+    },
+    {
+      "focus": "orangurumega",
+      "format": "singles",
+      "variant": "calm-mind"
+    },
+    {
+      "focus": "orangurumega",
+      "format": "doubles",
+      "variant": "instruct-room"
+    }
+  ],
+  "canonicalChanges": false,
+  "notes": "Approved baseline sets explicitly retained; experimental retests remain isolated from gameplay. No changes to Mega stats, types or abilities."
+}
