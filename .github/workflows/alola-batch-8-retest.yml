@@ -1,0 +1,93 @@
+name: Alola batch 8 - targeted retests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/alola-batch-8-retest.yml'
+      - 'src/alola-batch-8-retest.test.js'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - focus: buzzwolemega
+            format: singles
+            variant: triage
+          - focus: buzzwolemega
+            format: doubles
+            variant: offensive
+          - focus: pheromosamega
+            format: doubles
+            variant: mixed
+          - focus: celesteelamega
+            format: singles
+            variant: sustain
+          - focus: celesteelamega
+            format: doubles
+            variant: support
+          - focus: kartanamega
+            format: doubles
+            variant: protect
+    runs-on: ubuntu-latest
+    env:
+      EXPERIMENT_FOCUS: ${{ matrix.focus }}
+      EXPERIMENT_FORMAT: ${{ matrix.format }}
+      EXPERIMENT_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/full-roster-release.test.js src/alola-batch-5-approval.test.js src/alola-batch-6-approval.test.js src/alola-batch-7-approval.test.js src/alola-batch-8-approval.test.js src/arena-ai.test.js src/ai-fairness.test.js
+      - name: Run matched configurations
+        run: |
+          node --test src/alola-batch-8-retest.test.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alola-batch-8-retest-${{ matrix.focus }}-${{ matrix.format }}-${{ matrix.variant }}
+          path: out/*.json
+  save-reports:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: alola-batch-8-retest-*
+          merge-multiple: true
+          path: reports/alola-batch-8-retest
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const entries=[{"focus":"buzzwolemega","format":"singles","variant":"triage"},{"focus":"buzzwolemega","format":"doubles","variant":"offensive"},{"focus":"pheromosamega","format":"doubles","variant":"mixed"},{"focus":"celesteelamega","format":"singles","variant":"sustain"},{"focus":"celesteelamega","format":"doubles","variant":"support"},{"focus":"kartanamega","format":"doubles","variant":"protect"}],summary=[],missing=[];
+          for(const e of entries){
+            const file='reports/alola-batch-8-retest/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
+            if(!existsSync(file)){missing.push(e);continue;}
+            const {rows,focusTeamSets,opponentTeamSets,...r}=JSON.parse(readFileSync(file,'utf8'));
+            if(r.workflowRun!==process.env.GITHUB_RUN_ID||r.sourceCommit!==process.env.GITHUB_SHA){missing.push(e);continue;}
+            summary.push(r);
+          }
+          writeFileSync('reports/alola-batch-8-retest/summary.json',JSON.stringify({sourceCommit:process.env.GITHUB_SHA,workflowRun:process.env.GITHUB_RUN_ID,summary,missing},null,2)+'\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/alola-batch-8-retest
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save Alola batch 8 targeted retest reports'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+            done
+            exit 1
+          fi

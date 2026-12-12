@@ -1,0 +1,223 @@
+{
+  "benchmarkRun": "49006126332",
+  "approved": [
+    "nihilegomega",
+    "xurkitreemega"
+  ],
+  "approvedFormats": {
+    "nihilegomega": [
+      "singles",
+      "doubles"
+    ],
+    "pheromosamega": [
+      "singles"
+    ],
+    "xurkitreemega": [
+      "singles",
+      "doubles"
+    ],
+    "kartanamega": [
+      "singles"
+    ]
+  },
+  "approvedSets": {
+    "nihilegomega": {
+      "singles": {
+        "species": "Nihilego",
+        "item": "Nihilegoite",
+        "ability": "Beast Boost",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sludge Wave",
+          "Psychic",
+          "Thunderbolt",
+          "Dazzling Gleam"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Nihilego",
+        "item": "Nihilegoite",
+        "ability": "Beast Boost",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Thunderbolt",
+          "Dazzling Gleam",
+          "Sludge Bomb"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "pheromosamega": {
+      "singles": {
+        "species": "Pheromosa",
+        "item": "Pheromosaite",
+        "ability": "Beast Boost",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bug Buzz",
+          "Focus Blast",
+          "Quiver Dance",
+          "Ice Beam"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "xurkitreemega": {
+      "singles": {
+        "species": "Xurkitree",
+        "item": "Xurkitreite",
+        "ability": "Beast Boost",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Energy Ball",
+          "Calm Mind",
+          "Dazzling Gleam"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Xurkitree",
+        "item": "Xurkitreite",
+        "ability": "Beast Boost",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Energy Ball",
+          "Dazzling Gleam",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "kartanamega": {
+      "singles": {
+        "species": "Kartana",
+        "item": "Kartanaite",
+        "ability": "Beast Boost",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Leaf Blade",
+          "Smart Strike",
+          "Swords Dance",
+          "Sacred Sword"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "buzzwolemega",
+      "format": "singles",
+      "variant": "triage"
+    },
+    {
+      "focus": "buzzwolemega",
+      "format": "doubles",
+      "variant": "offensive"
+    },
+    {
+      "focus": "pheromosamega",
+      "format": "doubles",
+      "variant": "mixed"
+    },
+    {
+      "focus": "celesteelamega",
+      "format": "singles",
+      "variant": "sustain"
+    },
+    {
+      "focus": "celesteelamega",
+      "format": "doubles",
+      "variant": "support"
+    },
+    {
+      "focus": "kartanamega",
+      "format": "doubles",
+      "variant": "protect"
+    }
+  ],
+  "canonicalChanges": false,
+  "notes": "Six baseline configurations approved and locked. Matched retests preserve teams, opponents and seeds. No changes to canonical stats, abilities, typing or learnsets."
+}
