@@ -1,6 +1,6 @@
 {
-  "status": "eight approved; four retests pending",
-  "canonicalChanges": false,
+  "status": "eleven approved; Polteageist Doubles final retest pending",
+  "canonicalChanges": true,
   "plan": {
     "centiskorchmega": {
       "ability": "Flash Fire",
@@ -14,24 +14,13 @@
       "singles": [
         "Fire Lash",
         "Leech Life",
-        [
-          "Power Whip",
-          "Knock Off",
-          "Crunch"
-        ],
-        [
-          "Coil",
-          "Crunch"
-        ]
+        "Power Whip",
+        "Coil"
       ],
       "doubles": [
         "Fire Lash",
         "Leech Life",
-        [
-          "Power Whip",
-          "Knock Off",
-          "Crunch"
-        ],
+        "Power Whip",
         "Protect"
       ],
       "doublesNature": "Adamant",
@@ -54,23 +43,13 @@
       },
       "singles": [
         "Drain Punch",
-        [
-          "Liquidation",
-          "Waterfall"
-        ],
+        "Liquidation",
         "Octolock",
-        [
-          "Sucker Punch",
-          "Ice Punch",
-          "Payback"
-        ]
+        "Sucker Punch"
       ],
       "doubles": [
         "Drain Punch",
-        [
-          "Liquidation",
-          "Waterfall"
-        ],
+        "Liquidation",
         "Octolock",
         "Protect"
       ],
@@ -94,36 +73,25 @@
       },
       "singles": [
         "Shadow Ball",
-        [
-          "Giga Drain",
-          "Energy Ball"
-        ],
-        [
-          "Stored Power",
-          "Psychic"
-        ],
+        "Giga Drain",
+        "Stored Power",
         "Shell Smash"
       ],
       "doubles": [
         "Shadow Ball",
-        [
-          "Giga Drain",
-          "Energy Ball"
-        ],
-        [
-          "Shell Smash",
-          "Strength Sap"
-        ],
+        "Giga Drain",
+        "Scald",
         "Protect"
       ],
-      "doublesNature": "Timid",
+      "doublesNature": "Modest",
       "doublesEvs": {
+        "hp": 252,
         "spa": 252,
-        "spe": 252,
         "spd": 4
       },
       "singlesSpeedIV": 31,
-      "doublesSpeedIV": 31
+      "doublesSpeedIV": 31,
+      "doublesRole": "bulkySpecial"
     },
     "hatterenemega": {
       "ability": "Magic Bounce",
@@ -135,25 +103,13 @@
         "spd": 4
       },
       "singles": [
-        [
-          "Expanding Force",
-          "Psychic"
-        ],
-        [
-          "Dazzling Gleam",
-          "Draining Kiss"
-        ],
+        "Expanding Force",
+        "Dazzling Gleam",
         "Mystical Fire",
-        [
-          "Calm Mind",
-          "Trick Room"
-        ]
+        "Calm Mind"
       ],
       "doubles": [
-        [
-          "Expanding Force",
-          "Psychic"
-        ],
+        "Expanding Force",
         "Dazzling Gleam",
         "Mystical Fire",
         "Protect"
@@ -178,27 +134,13 @@
       },
       "singles": [
         "Spirit Break",
-        [
-          "Darkest Lariat",
-          "Crunch",
-          "Sucker Punch"
-        ],
-        [
-          "Drain Punch",
-          "Bulk Up"
-        ],
-        [
-          "Bulk Up",
-          "Drain Punch",
-          "Thunder Wave"
-        ]
+        "Darkest Lariat",
+        "Drain Punch",
+        "Bulk Up"
       ],
       "doubles": [
         "Spirit Break",
-        [
-          "Darkest Lariat",
-          "Crunch"
-        ],
+        "Darkest Lariat",
         "Drain Punch",
         "Protect"
       ],
@@ -213,19 +155,16 @@
     },
     "alcremiemega": {
       "ability": "Sweet Veil",
-      "nature": "Modest",
+      "nature": "Bold",
       "role": "bulkySpecial",
       "evs": {
         "hp": 252,
-        "spa": 252,
-        "spd": 4
+        "def": 252,
+        "spa": 4
       },
       "singles": [
         "Draining Kiss",
-        [
-          "Mystical Fire",
-          "Psychic"
-        ],
+        "Mystical Fire",
         "Recover",
         "Calm Mind"
       ],
@@ -252,7 +191,7 @@
     "hatterenemega": "non-Drought Trick Room",
     "alcremiemega": "Garchomp immediate physical damage and spread coverage, Decorate and healing support"
   },
-  "notes": "Native Galar next six, regional evolutions deferred. Legal sets/teams and real transformations required before benchmark. No added moves, stats or ability changes. Sugar Rush and Grappling Master require move utility telemetry; Polteageist Water STAB not assumed. Octolock and Grappling Master AI evaluation uses public trap flags, likely survivability, existing defensive drops and immediate KO opportunity. Polteageist Scald is injected only in its experimental benchmark. Alcremie retains moves with physical Defense investment. All reference teams and seeds preserved.",
+  "notes": "Native Galar next six, regional evolutions deferred. Legal sets/teams and real transformations required before benchmark. No added moves, stats or ability changes. Sugar Rush and Grappling Master require move utility telemetry; Polteageist Water STAB not assumed. Octolock and Grappling Master AI evaluation uses public trap flags, likely survivability, existing defensive drops and immediate KO opportunity. Polteageist Scald is injected only in its experimental benchmark. Alcremie retains moves with physical Defense investment. All reference teams and seeds preserved. Scald permanently added with user approval. Modest HP/SpA Polteageist tested against original teams and seeds, comparing against prior Timid Scald retest; unchanged Pelipper partner.",
   "retestRevisions": {
     "grapploctmega:singles": {
       "moves": [
@@ -300,5 +239,26 @@
       "winRate": 77,
       "reason": "Dedicated Trick Room; monitor during eventual balance audit"
     }
-  ]
+  ],
+  "learnsetAdditions": {
+    "Polteageist": [
+      "Scald"
+    ]
+  },
+  "finalRetestRevisions": {
+    "polteageistmega:doubles": {
+      "nature": "Modest",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "moves": [
+        "Shadow Ball",
+        "Giga Drain",
+        "Scald",
+        "Protect"
+      ]
+    }
+  }
 }

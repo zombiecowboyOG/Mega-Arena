@@ -3,7 +3,9 @@
   "approved": [
     "centiskorchmega",
     "hatterenemega",
-    "grimmsnarlmega"
+    "grimmsnarlmega",
+    "alcremiemega",
+    "grapploctmega"
   ],
   "approvedFormats": {
     "centiskorchmega": [
@@ -22,6 +24,11 @@
       "doubles"
     ],
     "alcremiemega": [
+      "doubles",
+      "singles"
+    ],
+    "grapploctmega": [
+      "singles",
       "doubles"
     ]
   },
@@ -242,32 +249,97 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "singles": {
+        "species": "Alcremie",
+        "item": "Alcremiite",
+        "ability": "Sweet Veil",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spa": 4
+        },
+        "moves": [
+          "Draining Kiss",
+          "Mystical Fire",
+          "Recover",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "grapploctmega": {
+      "singles": {
+        "species": "Grapploct",
+        "item": "Grapploctite",
+        "ability": "Technician",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Drain Punch",
+          "Liquidation",
+          "Octolock",
+          "Sucker Punch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Grapploct",
+        "item": "Grapploctite",
+        "ability": "Technician",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Drain Punch",
+          "Liquidation",
+          "Octolock",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
       }
     }
   },
   "pending": [
     {
-      "focus": "grapploctmega",
-      "format": "singles",
-      "variant": "octolock-ai"
-    },
-    {
-      "focus": "grapploctmega",
-      "format": "doubles",
-      "variant": "octolock-ai"
-    },
-    {
       "focus": "polteageistmega",
       "format": "doubles",
-      "variant": "scald"
-    },
-    {
-      "focus": "alcremiemega",
-      "format": "singles",
-      "variant": "physical-bulk"
+      "variant": "bulky-scald"
     }
   ],
-  "canonicalChanges": false,
+  "canonicalChanges": true,
   "finalSelections": [
     {
       "focus": "centiskorchmega",
@@ -324,6 +396,27 @@
       "variant": "control",
       "winRate": 55.00000000000001,
       "megaAbility": "Sugar Rush"
+    },
+    {
+      "focus": "grapploctmega",
+      "format": "singles",
+      "variant": "octolock-ai",
+      "winRate": 61,
+      "megaAbility": "Grappling Master"
+    },
+    {
+      "focus": "grapploctmega",
+      "format": "doubles",
+      "variant": "octolock-ai",
+      "winRate": 54,
+      "megaAbility": "Grappling Master"
+    },
+    {
+      "focus": "alcremiemega",
+      "format": "singles",
+      "variant": "physical-bulk",
+      "winRate": 51,
+      "megaAbility": "Sugar Rush"
     }
   ],
   "auditFlags": [
@@ -334,5 +427,11 @@
       "reason": "Dedicated Trick Room; monitor during eventual balance audit"
     }
   ],
-  "notes": "Eight configurations approved; four retests. Scald is an experimental Polteageist learnset addition confined to benchmark process. Grapploct sets unchanged; Octolock AI uses observable states and discounted future utility."
+  "notes": "Eight configurations approved; four retests. Scald is an experimental Polteageist learnset addition confined to benchmark process. Grapploct sets unchanged; Octolock AI uses observable states and discounted future utility. Grapploct AI correction and both tested sets approved; Alcremie Bold physical bulk approved; Polteageist Scald permanently approved, bulky Doubles retest pending.",
+  "retestRun": "49022592582",
+  "learnsetAdditions": {
+    "Polteageist": [
+      "Scald"
+    ]
+  }
 }

@@ -1155,7 +1155,7 @@ export const remainingMegaEntries=[
       90
     ],
     509,
-    [],
+    ["Scald"],
     []
   ],
   [
