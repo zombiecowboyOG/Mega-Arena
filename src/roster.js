@@ -945,7 +945,7 @@ export function makeMod(Dex){
   if(m.addedMoves.length){const raw=Dex.data?.Learnsets?.[id(m.base)];if(raw?.learnset)Learnsets[id(m.base)]={...raw,learnset:{...raw.learnset,...Object.fromEntries(m.addedMoves.map(move=>[id(move),['9M']]))}};}
  }
  for(const name of ['machop','machoke','machamp']){const raw=Dex.data?.Learnsets?.[name];if(raw?.learnset){const learnset={...raw.learnset};delete learnset.poweruppunch;Learnsets[name]={...raw,learnset};}}
- finishLateForms(Dex,Pokedex,Items,customMegas,id);
+ finishLateForms(Dex,Pokedex,Items,customMegas,id,remainingMegaEntries);
  const shinyEntry={
  onModifySpecies(species,target){if(species?.id==='silvallymega'&&target)return {...species,types:[silvallyMemory(target.getItem())]};},
  onBegin(){this.megaArenaLoneSetup?.(this);this.megaArenaPikeSetup?.(this);this.megaArenaArcadeSetup?.(this);this.megaArenaPyramidSetup?.(this);this.megaArenaCastleSetup?.(this);this.megaArenaChallengeSetup?.(this);this.megaArenaJudgingSetup?.(this);},

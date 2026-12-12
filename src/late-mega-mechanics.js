@@ -91,7 +91,7 @@ const groups=[
  ['Wishiwashi','Wishiwashi-School'],['Minior','Minior-Meteor'],['Eiscue','Eiscue-Noice'],['Palafin','Palafin-Hero'],['Terapagos','Terapagos-Terastal'],
  ['Mimikyu','Mimikyu-Busted'],['Cramorant','Cramorant-Gulping','Cramorant-Gorging'],['Morpeko','Morpeko-Hangry']
 ];
-export function finishLateForms(Dex,Pokedex,Items,customMegas,id){
+export function finishLateForms(Dex,Pokedex,Items,customMegas,id,newEntries=[]){
  const installed=new Map(customMegas.map(m=>[m.base,m]));
  for(const forms of groups){
   const root=forms[0],entry=installed.get(root);if(!entry)continue;
@@ -112,8 +112,9 @@ export function finishLateForms(Dex,Pokedex,Items,customMegas,id){
   for(const [i,t] of arenaSilvallyTypes.entries()){const name=silvallyStoneFor(t);Items[id(name)]={...stone,name,num:-5200-i,desc:'Mega Evolves Silvally with '+t+' Memory typing. Memory applies only after Mega Evolution.',megaStone:stone.megaStone,megaEvolves:'Silvally',onTakeItem(item,pokemon,source){return ![pokemon,source].some(p=>p&&p.species?.num===773);}};}
  }
  // Every newly shared stone must preserve the distinct regular starting forms.
- for(const [stone,rows] of Object.entries(Object.groupBy(customMegas.filter(m=>m.source?.startsWith('Master Megas - Standardized Abilities, page ')&&Number(m.source.split(' ').at(-1))>=439),m=>m.stone))){
-  if(rows.length<2||groups.some(g=>g.includes(rows[0].base)))continue;
+ const newlyAdded=new Set(newEntries.map(row=>row[0]));
+ for(const [stone,rows] of Object.entries(Object.groupBy(customMegas,m=>m.stone))){
+  if(rows.length<2||!rows.some(m=>newlyAdded.has(m.base))||groups.some(g=>g.includes(rows[0].base)))continue;
   const item=Items[id(stone)];if(!item)continue;
   item.megaStone=Object.fromEntries(rows.map(m=>[m.base,m.name]));
   item.megaEvolves=Dex.species.get(rows[0].base).baseSpecies;
