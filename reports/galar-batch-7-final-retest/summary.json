@@ -1,0 +1,157 @@
+{
+  "sourceCommit": "54352d2738b45ac27235a5af04ac615ab6e3dee4",
+  "workflowRun": "49032790527",
+  "summary": [
+    {
+      "focus": "copperajahmega",
+      "format": "singles",
+      "variant": "special-bulk-room",
+      "set": {
+        "species": "Copperajah",
+        "item": "Copperajahite",
+        "ability": "Heavy Metal",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Heavy Slam",
+          "Earthquake",
+          "Heat Crash",
+          "Trick Room"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "megaStats": {
+        "hp": 122,
+        "atk": 165,
+        "def": 105,
+        "spa": 80,
+        "spd": 98,
+        "spe": 30
+      },
+      "megaAbility": "Heavy Metal",
+      "megaTypes": [
+        "Steel",
+        "Ground"
+      ],
+      "addedMoves": [
+        "Trick Room"
+      ],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 47,
+      "losses": 52,
+      "draws": 0,
+      "limited": 1,
+      "winRate": 47.474747474747474,
+      "transformed": 99,
+      "survived": 26,
+      "transformedCompleted": 98,
+      "averageDamage": 111.25948900850527,
+      "averageTurns": 32.41,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 99,
+        "totals": {
+          "activeTurns": 347,
+          "switchIns": 55,
+          "attackAttempts": 255,
+          "damagingActions": 223,
+          "directKOs": 80,
+          "setupKOs": 0,
+          "revengeKOs": 7,
+          "priorityKOs": 0,
+          "physicalTaken": 4146.875,
+          "specialTaken": 3066.294642857142,
+          "healing": 349.7767857142857,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 11014.689411842022,
+          "multiKOBattles": 20
+        },
+        "averages": {
+          "activeTurns": 3.505050505050505,
+          "switchIns": 0.5555555555555556,
+          "attackAttempts": 2.5757575757575757,
+          "damagingActions": 2.2525252525252526,
+          "directKOs": 0.8080808080808081,
+          "setupKOs": 0,
+          "revengeKOs": 0.0707070707070707,
+          "priorityKOs": 0,
+          "physicalTaken": 41.88762626262626,
+          "specialTaken": 30.972673160173155,
+          "healing": 3.5330988455988455,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 111.25948900850527,
+          "multiKOBattles": 0.20202020202020202
+        },
+        "damagePerAttack": 43.194860438596166
+      },
+      "utility": {
+        "moves": {
+          "Earthquake": 109,
+          "Trick Room": 79,
+          "Heavy Slam": 98,
+          "Heat Crash": 48
+        },
+        "abilityEvents": {},
+        "poisonEvents": 0
+      },
+      "errors": [],
+      "sourceCommit": "54352d2738b45ac27235a5af04ac615ab6e3dee4",
+      "workflowRun": "49032790527"
+    }
+  ],
+  "missing": []
+}
