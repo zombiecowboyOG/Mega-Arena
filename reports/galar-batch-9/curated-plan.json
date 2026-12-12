@@ -1,5 +1,5 @@
 {
-  "status": "eight approved; Calyrex retests pending",
+  "status": "eight approved; Calyrex defensive retest pending",
   "canonicalChanges": false,
   "plan": {
     "regielekimega": {
@@ -405,5 +405,91 @@
     "gamesPerConfiguration": 100,
     "baselineRun": "49040896501",
     "notes": "Keep all baseline stats, EVs, nature, lineups, opponents and seeds except the one explicit Amoonguss redirection partner in the corresponding Doubles variant. Stored Power must be legal; no experimental learnset additions. Existing combat AI already estimates Stored Power from positive stages; retain shared setup scoring, log Calm Mind and Stored Power use and distinguish effect of partner by comparing setup-only and redirection variants."
+  },
+  "defensiveRetest": {
+    "matrix": [
+      {
+        "focus": "calyrexmega",
+        "format": "singles",
+        "variant": "cosmic-power-control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "cosmic-power-control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "singles",
+        "variant": "cosmic-power-legendary"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "cosmic-power-legendary"
+      }
+    ],
+    "cases": {
+      "calyrexmega:singles:cosmic-power-control": {
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Cosmic Power",
+          "Leech Seed"
+        ]
+      },
+      "calyrexmega:doubles:cosmic-power-control": {
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Cosmic Power",
+          "Protect"
+        ]
+      },
+      "calyrexmega:singles:cosmic-power-legendary": {
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Cosmic Power",
+          "Leech Seed"
+        ]
+      },
+      "calyrexmega:doubles:cosmic-power-legendary": {
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Cosmic Power",
+          "Protect"
+        ]
+      }
+    },
+    "gamesPerConfiguration": 100,
+    "baselineRun": "49040896501",
+    "priorRetestRun": "49041452406",
+    "notes": "Match baseline lineups, opponents and seeds. Cosmic Power must pass existing legal move pool; no learnset addition. Generic AI setup recognition corrected for both sides; compare results with awareness that Cosmic Power scoring changed. No dedicated redirection partner because previous redirection variant did not improve win rate."
   }
 }

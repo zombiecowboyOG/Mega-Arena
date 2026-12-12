@@ -8,7 +8,7 @@ import {palaceTurnChoice} from './palace.js';
 import {publicBattleView} from './ai-public-state.js';
 import {hitChance,conditionalPower,attackBlocked,finishValue,usefulSwitch} from './ai-combat.js';
 const recovery=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest']);
-const setup=new Set(['bellydrum','dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
+const setup=new Set(['bellydrum','dragondance','swordsdance','nastyplot','quiverdance','calmmind','cosmicpower','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
 const hazards=new Set(['stealthrock','spikes','toxicspikes','stickyweb']);
 const statusMoves=new Set(['lovelykiss','sing','darkvoid','toxic','willowisp','thunderwave','spore','sleeppowder','hypnosis','stunspore','glare','yawn']);
 const hpFraction=p=>{const [a,b]=String(p?.condition||'100/100').split(' ')[0].split('/').map(Number);return b>0?a/b:0;};

@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Dex,BattleStreams,Teams} from '@pkmn/sim';
 import {makeMod} from './roster.js';
-import {speedEstimate,movesFirst,tacticalScore,choosePair} from './tactics.js';
+import {speedEstimate,movesFirst,tacticalScore,choosePair,setupMove} from './tactics.js';
 import {ArenaAI} from './arena-ai.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),move=n=>dex.moves.get(n);
 const mon=(spe,hp=1,extra={})=>({baseStats:{spe,atk:100,spa:100,def:80,spd:80},hp,boosts:{},...extra});
@@ -74,3 +74,5 @@ test('redirection rescues a worthwhile setup that would be unsafe alone, without
  assert.notEqual(pick({...setup,setup:{...setup.setup,boost:3}},powder)[0],'quiver dance');
  assert.notEqual(pick({...setup,setup:{...setup.setup,immediateKO:true}},powder)[0],'quiver dance');
 });
+
+test('Cosmic Power is recognized as setup and avoids danger or capped defenses',()=>{const m=move('Cosmic Power'),foe=mon(70),self=mon(80);assert.equal(setupMove(m),true);assert.ok(tacticalScore(m,95,self,foe,{incoming:.1,bestDamage:.2})>tacticalScore(m,95,self,foe,{incoming:.8,bestDamage:.2}));assert.ok(tacticalScore(m,95,{...self,boosts:{def:6,spd:6}},foe,{incoming:.1,bestDamage:.2})<0);});

@@ -98,3 +98,5 @@ test('Instruct coordinates only with a legal own planned attack and correct turn
  assert.ok(instructPairBonus({...q,instruct:{...q.instruct,context:{trickRoom:false}}},attack,[{hp:1}])<0);
  assert.equal(choosePair([q,{score:60}],[attack],{foes:[{hp:1}],rng:()=>0})[0],q);
 });
+
+test('Cosmic Power uses the same setup scoring as Calm Mind',()=>{const form=dex.species.get('Calyrex-Mega'),foe={types:['Normal'],baseStats:{def:80,spd:80},hp:1};const ctx={hp:1,difficulty:'hard',danger:0,boosts:{}};assert.equal(scoreMove(dex,dex.moves.get('Cosmic Power'),form,foe,ctx),scoreMove(dex,dex.moves.get('Calm Mind'),form,foe,ctx));});

@@ -24,7 +24,7 @@ export function movesFirst(self,foe,ctx={},priority=0){
  return ctx.trickRoom?a<b:a>b;
 }
 const heals=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest','healorder']);
-const setups=new Set(['bellydrum','dragondance','swordsdance','nastyplot','quiverdance','calmmind','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
+const setups=new Set(['bellydrum','dragondance','swordsdance','nastyplot','quiverdance','calmmind','cosmicpower','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
 const speedControl=new Set(['tailwind','trickroom','icywind','electroweb','bulldoze','glaciate','scaryface','thunderwave','stringshot','quash']);
 const guards=new Set(['protect','detect','spikyshield','kingsshield','banefulbunker','silktrap','burningbulwark','obstruct']);
 export const guardMove=m=>guards.has(m?.id);
@@ -59,6 +59,7 @@ export function tacticalScore(move,baseScore,self,foe,ctx={}){
   return baseScore+(incoming<.3&&hp<.65?45:0);
  }
  if(setups.has(move.id)){
+  if(move.id==='cosmicpower'&&(self.boosts?.def||0)>=6&&(self.boosts?.spd||0)>=6)return -120;
   if(threatening||incoming>.48||hp<.48)return -85;
   if(ctx.bestDamage>=targetHP*.95)return -40;
   const offensive=Math.max(self.boosts?.atk||0,self.boosts?.spa||0),speed=self.boosts?.spe||0;
