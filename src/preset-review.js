@@ -21,6 +21,8 @@ export function effectiveMoveType(m,form,item,ability){
  return m.type;
 }
 export const johtoBatchPresets={
+ "wishiwashimega": {"ability":"Schooling","nature":"Calm","role":"specialwall","evs":{"hp":252,"spd":252,"def":4},"singles":["Surf","Rest","U-turn","Ice Beam"],"doubles":["U-turn","Ice Beam","Muddy Water","Helping Hand"],"doublesNature":"Calm","doublesEvs":{"hp":252,"spd":252,"def":4},"singlesSpeedIV":31,"doublesSpeedIV":31},
+ "araquanidmega": {"ability":"Water Absorb","nature":"Careful","role":"specialwall","evs":{"hp":252,"spd":252,"def":4},"singles":["Liquidation","Leech Life","Rest","Sticky Web"],"doubles":["Liquidation","Leech Life","Wide Guard","Icy Wind"],"doublesNature":"Careful","doublesEvs":{"hp":252,"spd":252,"def":4},"singlesSpeedIV":31,"doublesSpeedIV":31},
  "sunfloramega": {
   "ability": "Chlorophyll",
   "nature": "Quiet",

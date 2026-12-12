@@ -1,0 +1,269 @@
+{
+  "benchmarkRun": "48995770540",
+  "approved": [
+    "wishiwashimega",
+    "araquanidmega"
+  ],
+  "approvedFormats": {
+    "wishiwashimega": [
+      "singles",
+      "doubles"
+    ],
+    "araquanidmega": [
+      "singles",
+      "doubles"
+    ],
+    "toxapexmega": [
+      "singles"
+    ],
+    "mudsdalemega": [
+      "singles"
+    ],
+    "emolgamega": [
+      "singles"
+    ]
+  },
+  "approvedSets": {
+    "wishiwashimega": {
+      "singles": {
+        "species": "Wishiwashi",
+        "item": "Wishiwashite",
+        "ability": "Schooling",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Surf",
+          "Rest",
+          "U-turn",
+          "Ice Beam"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Wishiwashi",
+        "item": "Wishiwashite",
+        "ability": "Schooling",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "U-turn",
+          "Ice Beam",
+          "Muddy Water",
+          "Helping Hand"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "araquanidmega": {
+      "singles": {
+        "species": "Araquanid",
+        "item": "Araquanidite",
+        "ability": "Water Absorb",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Liquidation",
+          "Leech Life",
+          "Rest",
+          "Sticky Web"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Araquanid",
+        "item": "Araquanidite",
+        "ability": "Water Absorb",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Liquidation",
+          "Leech Life",
+          "Wide Guard",
+          "Icy Wind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "toxapexmega": {
+      "singles": {
+        "species": "Toxapex",
+        "item": "Toxapexite",
+        "ability": "Regenerator",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sludge Wave",
+          "Surf",
+          "Recover",
+          "Toxic Spikes"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "mudsdalemega": {
+      "singles": {
+        "species": "Mudsdale",
+        "item": "Mudsdalite",
+        "ability": "Own Tempo",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Close Combat",
+          "Rest",
+          "Stealth Rock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "emolgamega": {
+      "singles": {
+        "species": "Emolga",
+        "item": "Emolgaite",
+        "ability": "Static",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Air Slash",
+          "Energy Ball",
+          "Signal Beam"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "toxapexmega",
+      "format": "doubles",
+      "variant": "poison-partner"
+    },
+    {
+      "focus": "toxapexmega",
+      "format": "doubles",
+      "variant": "poison-moves"
+    },
+    {
+      "focus": "mudsdalemega",
+      "format": "doubles",
+      "variant": "room"
+    },
+    {
+      "focus": "lurantismega",
+      "format": "singles",
+      "variant": "corrected"
+    },
+    {
+      "focus": "lurantismega",
+      "format": "doubles",
+      "variant": "corrected"
+    },
+    {
+      "focus": "lurantismega",
+      "format": "doubles",
+      "variant": "room"
+    },
+    {
+      "focus": "shiinoticmega",
+      "format": "singles",
+      "variant": "spore"
+    },
+    {
+      "focus": "shiinoticmega",
+      "format": "doubles",
+      "variant": "spore"
+    },
+    {
+      "focus": "emolgamega",
+      "format": "doubles",
+      "variant": "tailwind"
+    }
+  ],
+  "canonicalChanges": false,
+  "notes": "Approved baseline presets retained; retest candidates isolated from released gameplay. No stat or ability changes."
+}
