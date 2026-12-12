@@ -5,6 +5,8 @@ import {makeMod,customMegas,id} from './roster.js';
 import {buildCatalog} from './builds.js';
 import {coherentMoves} from './randbats.js';
 import {validateTeam} from './validation.js';
+import {remainingMegaEntries} from './remaining-mega-entries.generated.js';
+const pendingBalance=new Set(remainingMegaEntries.map(([base])=>base));
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 const custom=new Set(customMegas.map(m=>id(m.name)));
 test('official builds are sourced from Randbats whenever compatible data is available',()=>{
@@ -12,7 +14,7 @@ test('official builds are sourced from Randbats whenever compatible data is avai
  console.log('Randbats coverage: '+sourced.length+'/'+official.length+'; dedicated: '+sourced.filter(p=>!p.source.includes('adaptation')).length+'; adaptations: '+sourced.filter(p=>p.source.includes('adaptation')).length);
  console.log('Fallback species: '+official.filter(p=>!p.source.includes('Randbats')).map(p=>p.label).join(', '));
  assert.ok(sourced.length>official.length*.8);
- for(const p of catalog.filter(p=>custom.has(p.id)))assert.equal(p.source,'Approved custom Mega build');
+ for(const p of catalog.filter(p=>custom.has(p.id)))assert.equal(p.source,pendingBalance.has(p.base)?'Approved design · competitive playtest pending':'Approved custom Mega build',p.label);
  for(const name of ['gengarmega','venusaurmega','charizardmegax','groudonprimal','kyogreprimal','hypno','garchomp']){
   const p=catalog.find(p=>p.id===name);assert.ok(p?.source.includes('Randbats'),name+' must use Randbats');
  }

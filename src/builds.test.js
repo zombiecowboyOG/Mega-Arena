@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import {Dex,Teams} from '@pkmn/sim';
 import {regularUnlockId,makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isTotemForm,isMegaEquivalentItem,occupiesMegaSlot,megaBase,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove,unevolvedItems} from './roster.js';
 import {normalSpecies,buildCatalog,randomTeam,poolFor,doublesCatalog} from './builds.js';
+import {lateBattleStates} from './late-mega-mechanics.js';
+import {remainingMegaEntries} from './remaining-mega-entries.generated.js';
+const pendingBalance=new Set(remainingMegaEntries.map(([base])=>base));
+const battleOnlyMegaNames=new Set(['Darmanitan-Zen-Mega','Darmanitan-Galar-Zen-Mega','Meloetta-Pirouette-Mega','Aegislash-Blade-Mega',...[...lateBattleStates].map(base=>base+'-Mega')]);
 
 const dex=Dex.mod('megaarena',makeMod(Dex));
 const catalog=buildCatalog(Dex,dex);
@@ -24,8 +28,20 @@ test('catalog contains every released Mega and supports separate base and Mega s
    assert.equal(dex.items.get('Darmanitanite').megaStone[base],base+'-Mega');
    continue;
   }
+  if(lateBattleStates.has(m.base)){
+   assert.ok(!p,m.name+' must not have an independent preset');
+   const primary=byId.get(idFor(megaBase(form)+'-Mega'));
+   assert.ok(primary?.mega,m.name+' missing primary Mega preset');
+   assert.deepEqual(form.baseStats,m.stats,m.name+' battle-state stats');
+   assert.equal(form.abilities[0],m.ability,m.name+' battle-state ability');
+   assert.equal(dex.items.get(m.stone).megaStone[m.base],m.name);
+   continue;
+  }
   assert.ok(p?.mega,'Missing Mega preset: '+m.name);
-  if(customMegas.some(c=>c.name===m.name))assert.ok(p.curated,'Missing custom Mega preset: '+m.name);
+  if(customMegas.some(c=>c.name===m.name)){
+   if(pendingBalance.has(m.base))assert.equal(p.source,'Approved design · competitive playtest pending',m.name);
+   else assert.ok(p.curated,'Missing custom Mega preset: '+m.name);
+  }
   assert.equal(p.set.species,megaBase(form));
   assert.ok(occupiesMegaSlot(dex,p.set));
   assert.equal(p.megaAbility,form.abilities[0]);
@@ -81,7 +97,7 @@ test('Mega roster and selectable builds follow National Dex order',()=>{
  assert.ok(roster.some(m=>m.name==='Jolteon-Mega'));
  assert.ok(roster.every((m,i)=>!i||roster[i-1].num<=m.num));
  assert.ok(catalog.every((m,i)=>!i||catalog[i-1].num<=m.num));
- assert.deepEqual(catalog.filter(p=>p.mega).map(p=>p.label),roster.filter(p=>!['Darmanitan-Zen-Mega','Darmanitan-Galar-Zen-Mega','Meloetta-Pirouette-Mega','Aegislash-Blade-Mega'].includes(p.name)).map(p=>p.name));
+ assert.deepEqual(catalog.filter(p=>p.mega).map(p=>p.label),roster.filter(p=>!battleOnlyMegaNames.has(p.name)).map(p=>p.name));
  assert.ok(roster.some(p=>p.name==='Darmanitan-Zen-Mega'),'Zen Mode remains documented in the battle roster');
 });
 test('other generational gimmicks are excluded from presets and imported teams',()=>{
