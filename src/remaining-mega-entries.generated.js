@@ -917,7 +917,9 @@ export const remainingMegaEntries=[
       115
     ],
     495,
-    ["Dazzling Gleam"],
+    [
+      "Dazzling Gleam"
+    ],
     []
   ],
   [
@@ -985,7 +987,9 @@ export const remainingMegaEntries=[
       136
     ],
     499,
-    ["Body Slam"],
+    [
+      "Body Slam"
+    ],
     []
   ],
   [
@@ -1019,7 +1023,9 @@ export const remainingMegaEntries=[
       85
     ],
     501,
-    ["Dragon Claw"],
+    [
+      "Dragon Claw"
+    ],
     []
   ],
   [
@@ -1087,7 +1093,9 @@ export const remainingMegaEntries=[
       156
     ],
     505,
-    ["Iron Head"],
+    [
+      "Iron Head"
+    ],
     []
   ],
   [
@@ -1155,7 +1163,9 @@ export const remainingMegaEntries=[
       90
     ],
     509,
-    ["Scald"],
+    [
+      "Scald"
+    ],
     []
   ],
   [
@@ -1325,7 +1335,10 @@ export const remainingMegaEntries=[
       15
     ],
     520,
-    ["Sludge Bomb","Trick Room"],
+    [
+      "Sludge Bomb",
+      "Trick Room"
+    ],
     []
   ],
   [
