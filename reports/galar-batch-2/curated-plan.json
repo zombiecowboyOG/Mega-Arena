@@ -1,5 +1,5 @@
 {
-  "status": "pending competitive review",
+  "status": "seven approved; five retests pending",
   "canonicalChanges": false,
   "plan": {
     "thievulmega": {
@@ -235,5 +235,82 @@
     "eldegossmega": "Garchomp with Stomping Tantrum / Rock Slide to capitalize on Cotton Canopy; Pollen Puff support",
     "coalossalmega": "Heatran with resisted Lava Plume to enable Steam Engine; actual activation is not guaranteed"
   },
-  "notes": "Native Galar next six in current roster order. All twelve sets and teams require legal preflight, plus real Mega transformations. Boltund uses a legal Galvanize-converted physical Normal attack; no Return assumption. No canonical stats, abilities, types or learnsets changed."
+  "notes": "Native Galar next six in current roster order. All twelve sets and teams require legal preflight, plus real Mega transformations. Boltund uses a legal Galvanize-converted physical Normal attack; no Return assumption. No canonical stats, abilities, types or learnsets changed. Boltund uses recoil-free converted Normal attack if legal, otherwise Thunder Fang. Coalossal coverage alternatives are ordered by utility; exact chosen legal sets recorded in results.",
+  "retestRevisions": {
+    "thievulmega:doubles": {
+      "moves": [
+        "Dark Pulse",
+        "Psychic",
+        [
+          "Burning Jealousy",
+          "Grass Knot",
+          "Shadow Ball"
+        ],
+        "Protect"
+      ]
+    },
+    "dubwoolmega:singles": {
+      "nature": "Careful",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "def": 4
+      },
+      "moves": [
+        "Body Press",
+        "Body Slam",
+        "Payback",
+        [
+          "Wild Charge",
+          "Zen Headbutt",
+          "Thunder Wave"
+        ]
+      ]
+    },
+    "boltundmega:singles": {
+      "moves": [
+        [
+          "Body Slam",
+          "Facade",
+          "Strength",
+          "Thunder Fang"
+        ],
+        "Play Rough",
+        "Crunch",
+        "Volt Switch"
+      ]
+    },
+    "boltundmega:doubles": {
+      "moves": [
+        [
+          "Body Slam",
+          "Facade",
+          "Strength",
+          "Thunder Fang"
+        ],
+        "Play Rough",
+        "Crunch",
+        "Protect"
+      ]
+    },
+    "coalossalmega:singles": {
+      "nature": "Modest",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "moves": [
+        "Flamethrower",
+        "Power Gem",
+        "Earth Power",
+        [
+          "Scald",
+          "Solar Beam",
+          "Ancient Power",
+          "Flash Cannon"
+        ]
+      ]
+    }
+  }
 }

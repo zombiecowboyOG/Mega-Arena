@@ -1,0 +1,300 @@
+{
+  "benchmarkRun": "49017364657",
+  "approved": [
+    "eldegossmega",
+    "drednawmega"
+  ],
+  "approvedFormats": {
+    "thievulmega": [
+      "singles"
+    ],
+    "eldegossmega": [
+      "singles",
+      "doubles"
+    ],
+    "dubwoolmega": [
+      "doubles"
+    ],
+    "drednawmega": [
+      "singles",
+      "doubles"
+    ],
+    "coalossalmega": [
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "thievulmega": {
+      "singles": {
+        "species": "Thievul",
+        "item": "Thievulite",
+        "ability": "Stakeout",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Psychic",
+          "Grass Knot",
+          "Nasty Plot"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "eldegossmega": {
+      "singles": {
+        "species": "Eldegoss",
+        "item": "Eldegossite",
+        "ability": "Regenerator",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Giga Drain",
+          "Sleep Powder",
+          "Leech Seed",
+          "Synthesis"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Eldegoss",
+        "item": "Eldegossite",
+        "ability": "Regenerator",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Giga Drain",
+          "Pollen Puff",
+          "Sleep Powder",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "dubwoolmega": {
+      "doubles": {
+        "species": "Dubwool",
+        "item": "Dubwoolite",
+        "ability": "Fluffy",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Press",
+          "Cotton Guard",
+          "Body Slam",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "drednawmega": {
+      "singles": {
+        "species": "Drednaw",
+        "item": "Drednawite",
+        "ability": "Strong Jaw",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Liquidation",
+          "Crunch",
+          "Ice Fang",
+          "Shell Smash"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Drednaw",
+        "item": "Drednawite",
+        "ability": "Strong Jaw",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Liquidation",
+          "Crunch",
+          "Ice Fang",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "coalossalmega": {
+      "doubles": {
+        "species": "Coalossal",
+        "item": "Coalossalite",
+        "ability": "Steam Engine",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Heat Wave",
+          "Power Gem",
+          "Earth Power",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "thievulmega",
+      "format": "doubles",
+      "variant": "coverage"
+    },
+    {
+      "focus": "dubwoolmega",
+      "format": "singles",
+      "variant": "special-bulk"
+    },
+    {
+      "focus": "boltundmega",
+      "format": "singles",
+      "variant": "recoil-free"
+    },
+    {
+      "focus": "boltundmega",
+      "format": "doubles",
+      "variant": "recoil-free"
+    },
+    {
+      "focus": "coalossalmega",
+      "format": "singles",
+      "variant": "speed-offense"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "thievulmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Opportunist"
+    },
+    {
+      "focus": "eldegossmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 59,
+      "megaAbility": "Cotton Canopy"
+    },
+    {
+      "focus": "eldegossmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Cotton Canopy"
+    },
+    {
+      "focus": "dubwoolmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 51,
+      "megaAbility": "Fluffy"
+    },
+    {
+      "focus": "drednawmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 57.99999999999999,
+      "megaAbility": "Strong Jaw"
+    },
+    {
+      "focus": "drednawmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 63,
+      "megaAbility": "Strong Jaw"
+    },
+    {
+      "focus": "coalossalmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Steam Engine"
+    }
+  ],
+  "notes": "Seven approved baseline configurations; five matched retests pending. Only sets change, with all teammates, opponents, and seeds retained."
+}
