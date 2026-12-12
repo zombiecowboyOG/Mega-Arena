@@ -4,7 +4,9 @@
     "guzzlordmega",
     "necrozmamega",
     "marshadowmega",
-    "naganadelmega"
+    "naganadelmega",
+    "necrozmaduskmanemega",
+    "necrozmadawnwingsmega"
   ],
   "approvedFormats": {
     "guzzlordmega": [
@@ -20,6 +22,14 @@
       "doubles"
     ],
     "naganadelmega": [
+      "singles",
+      "doubles"
+    ],
+    "necrozmaduskmanemega": [
+      "singles",
+      "doubles"
+    ],
+    "necrozmadawnwingsmega": [
       "singles",
       "doubles"
     ]
@@ -240,50 +250,117 @@
           "spe": 31
         }
       }
+    },
+    "necrozmaduskmanemega": {
+      "singles": {
+        "species": "Necrozma-Dusk-Mane",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sunsteel Strike",
+          "Photon Geyser",
+          "Earthquake",
+          "Morning Sun"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Necrozma-Dusk-Mane",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sunsteel Strike",
+          "Photon Geyser",
+          "Knock Off",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "necrozmadawnwingsmega": {
+      "singles": {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
     }
   },
-  "pending": [
-    {
-      "focus": "necrozmaduskmanemega",
-      "format": "singles",
-      "variant": "offensive-standard"
-    },
-    {
-      "focus": "necrozmaduskmanemega",
-      "format": "singles",
-      "variant": "offensive-legendary"
-    },
-    {
-      "focus": "necrozmaduskmanemega",
-      "format": "doubles",
-      "variant": "offensive-standard"
-    },
-    {
-      "focus": "necrozmaduskmanemega",
-      "format": "doubles",
-      "variant": "offensive-legendary"
-    },
-    {
-      "focus": "necrozmadawnwingsmega",
-      "format": "singles",
-      "variant": "offensive-standard"
-    },
-    {
-      "focus": "necrozmadawnwingsmega",
-      "format": "singles",
-      "variant": "offensive-legendary"
-    },
-    {
-      "focus": "necrozmadawnwingsmega",
-      "format": "doubles",
-      "variant": "offensive-standard"
-    },
-    {
-      "focus": "necrozmadawnwingsmega",
-      "format": "doubles",
-      "variant": "offensive-legendary"
-    }
-  ],
+  "pending": [],
   "restrictedLegendary": [
     "necrozmamega",
     "necrozmaduskmanemega",
@@ -302,5 +379,98 @@
     "mewtwomegay"
   ],
   "canonicalChanges": false,
-  "notes": "Eight optimized baseline configurations approved and locked. Dusk Mane and Dawn Wings retests use the matching original opponent pool and seeds. Only Dawn Wings doubles changes teammates for Tailwind rather than Trick Room. No changes to Mega stats, abilities, types or learnsets."
+  "notes": "Eight optimized baseline configurations approved and locked. Dusk Mane and Dawn Wings retests use the matching original opponent pool and seeds. Only Dawn Wings doubles changes teammates for Tailwind rather than Trick Room. No changes to Mega stats, abilities, types or learnsets. Both fused forms approved from corrected mechanics replay only; prior fusion outcomes invalid due to wrong transformation. Restricted benchmark is primary balance reference, not a change in mode eligibility.",
+  "finalSelections": {
+    "necrozmaduskmanemega:singles": {
+      "variant": "audit-standard",
+      "winRate": 71.42857142857143
+    },
+    "necrozmaduskmanemega:doubles": {
+      "variant": "audit-standard",
+      "winRate": 70
+    },
+    "necrozmadawnwingsmega:singles": {
+      "variant": "audit-standard",
+      "winRate": 79
+    },
+    "necrozmadawnwingsmega:doubles": {
+      "variant": "audit-standard",
+      "winRate": 81
+    }
+  },
+  "auditRun": "49013698097",
+  "correctedComparisons": [
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "singles",
+      "variant": "audit-standard",
+      "winRate": 71.42857142857143,
+      "wins": 70,
+      "losses": 28,
+      "limited": 2
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "singles",
+      "variant": "audit-legendary",
+      "winRate": 73,
+      "wins": 73,
+      "losses": 27,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "doubles",
+      "variant": "audit-standard",
+      "winRate": 70,
+      "wins": 70,
+      "losses": 30,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "doubles",
+      "variant": "audit-legendary",
+      "winRate": 51,
+      "wins": 51,
+      "losses": 49,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "singles",
+      "variant": "audit-standard",
+      "winRate": 79,
+      "wins": 79,
+      "losses": 21,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "singles",
+      "variant": "audit-legendary",
+      "winRate": 70,
+      "wins": 70,
+      "losses": 30,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "doubles",
+      "variant": "audit-standard",
+      "winRate": 81,
+      "wins": 81,
+      "losses": 19,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "doubles",
+      "variant": "audit-legendary",
+      "winRate": 59,
+      "wins": 59,
+      "losses": 41,
+      "limited": 0
+    }
+  ]
 }

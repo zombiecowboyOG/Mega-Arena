@@ -1,0 +1,123 @@
+{
+  "status": "pending competitive review",
+  "canonicalChanges": false,
+  "plan": {
+    "stakatakamega": {
+      "ability": "Beast Boost",
+      "nature": "Brave",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Gyro Ball",
+        [
+          "Stone Edge",
+          "Rock Blast",
+          "Rock Slide"
+        ],
+        "Body Press",
+        "Trick Room"
+      ],
+      "doubles": [
+        "Gyro Ball",
+        "Rock Slide",
+        "Body Press",
+        "Protect"
+      ],
+      "doublesNature": "Brave",
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 0,
+      "doublesSpeedIV": 0
+    },
+    "blacephalonmega": {
+      "ability": "Beast Boost",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        [
+          "Mind Blown",
+          "Fire Blast",
+          "Flamethrower"
+        ],
+        "Shadow Ball",
+        [
+          "Psyshock",
+          "Psychic"
+        ],
+        "Calm Mind"
+      ],
+      "doubles": [
+        [
+          "Heat Wave",
+          "Flamethrower"
+        ],
+        "Shadow Ball",
+        [
+          "Psyshock",
+          "Psychic"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Timid",
+      "doublesEvs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 31
+    },
+    "melmetalmega": {
+      "ability": "Iron Fist",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "atk": 252,
+        "spd": 252,
+        "hp": 4
+      },
+      "singles": [
+        "Double Iron Bash",
+        "Thunder Punch",
+        "Ice Punch",
+        [
+          "Earthquake",
+          "Superpower",
+          "Brick Break"
+        ]
+      ],
+      "doubles": [
+        "Double Iron Bash",
+        "Thunder Punch",
+        "Ice Punch",
+        "Protect"
+      ],
+      "doublesNature": "Brave",
+      "doublesEvs": {
+        "atk": 252,
+        "spd": 252,
+        "hp": 4
+      },
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 0
+    }
+  },
+  "teamSupport": {
+    "stakatakamega": "dedicated non-Drought Trick Room doubles",
+    "melmetalmega": "dedicated non-Drought Trick Room doubles",
+    "blacephalonmega": "Prankster Tailwind Whimsicott doubles"
+  },
+  "notes": "Preflight validates all six sets and supporting teams. Mind Blown selected for Magic Guard singles; Heat Wave for safe doubles spread. Ordered alternatives are legal only; no new learnsets."
+}

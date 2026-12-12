@@ -1,5 +1,5 @@
 {
-  "status": "runtime transformation bug confirmed; corrected replay pending",
+  "status": "verified and approved",
   "findings": [
     "Shared Necrozmite mapping is present in finishLateForms; direct runtime check queued.",
     "Photon Geyser is inherited from simulator; dynamic category missing in AI damage estimate.",
@@ -53,5 +53,80 @@
     }
   ],
   "failedRun": 49010543079,
-  "failedDeployment": 49010543093
+  "failedDeployment": 49010543093,
+  "successfulRun": "49013698097",
+  "correctedComparisons": [
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "singles",
+      "variant": "audit-standard",
+      "winRate": 71.42857142857143,
+      "wins": 70,
+      "losses": 28,
+      "limited": 2
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "singles",
+      "variant": "audit-legendary",
+      "winRate": 73,
+      "wins": 73,
+      "losses": 27,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "doubles",
+      "variant": "audit-standard",
+      "winRate": 70,
+      "wins": 70,
+      "losses": 30,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "doubles",
+      "variant": "audit-legendary",
+      "winRate": 51,
+      "wins": 51,
+      "losses": 49,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "singles",
+      "variant": "audit-standard",
+      "winRate": 79,
+      "wins": 79,
+      "losses": 21,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "singles",
+      "variant": "audit-legendary",
+      "winRate": 70,
+      "wins": 70,
+      "losses": 30,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "doubles",
+      "variant": "audit-standard",
+      "winRate": 81,
+      "wins": 81,
+      "losses": 19,
+      "limited": 0
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "doubles",
+      "variant": "audit-legendary",
+      "winRate": 59,
+      "wins": 59,
+      "losses": 41,
+      "limited": 0
+    }
+  ]
 }
