@@ -1,0 +1,8300 @@
+{
+  "focus": "necrozmadawnwingsmega",
+  "format": "singles",
+  "variant": "legendary",
+  "megaStats": {
+    "hp": 97,
+    "atk": 113,
+    "def": 139,
+    "spa": 187,
+    "spd": 157,
+    "spe": 87
+  },
+  "megaAbility": "Lunar Surge",
+  "megaTypes": [
+    "Psychic",
+    "Ghost"
+  ],
+  "addedMoves": [],
+  "set": {
+    "species": "Necrozma-Dawn-Wings",
+    "item": "Necrozmite",
+    "ability": "Prism Armor",
+    "nature": "Modest",
+    "evs": {
+      "hp": 252,
+      "spa": 252,
+      "spd": 4
+    },
+    "moves": [
+      "Moongeist Beam",
+      "Photon Geyser",
+      "Earth Power",
+      "Moonlight"
+    ],
+    "level": 100,
+    "ivs": {
+      "hp": 31,
+      "atk": 0,
+      "def": 31,
+      "spa": 31,
+      "spd": 31,
+      "spe": 31
+    }
+  },
+  "panel": [
+    "lugiamega",
+    "hoohmega",
+    "dialgamega",
+    "palkiamega",
+    "giratinamega",
+    "reshirammega",
+    "zekrommega",
+    "xerneasmega",
+    "yveltalmega",
+    "mewtwomegay"
+  ],
+  "games": 100,
+  "wins": 26,
+  "losses": 74,
+  "draws": 0,
+  "limited": 0,
+  "winRate": 26,
+  "transformed": 93,
+  "survived": 14,
+  "transformedCompleted": 93,
+  "averageDamage": 109.7196776579869,
+  "averageTurns": 21.99,
+  "averageActivations": 0,
+  "rolePerformance": {
+    "samples": 93,
+    "totals": {
+      "activeTurns": 337,
+      "switchIns": 70,
+      "attackAttempts": 236,
+      "damagingActions": 223,
+      "directKOs": 73,
+      "setupKOs": 0,
+      "revengeKOs": 7,
+      "priorityKOs": 0,
+      "physicalTaken": 4276.633165829145,
+      "specialTaken": 5149.246231155779,
+      "healing": 2545.7286432160804,
+      "allyHealing": 0,
+      "friendlyDamage": 0,
+      "selfBoostStages": 0,
+      "allyBoostStages": 0,
+      "foeDebuffStages": 3,
+      "foeStatuses": 0,
+      "protectionEvents": 0,
+      "pivotExits": 0,
+      "hazardsSet": 0,
+      "hazardsRemoved": 0,
+      "hazardDamage": 0,
+      "damage": 10203.930022192782,
+      "multiKOBattles": 18
+    },
+    "averages": {
+      "activeTurns": 3.6236559139784945,
+      "switchIns": 0.7526881720430108,
+      "attackAttempts": 2.5376344086021505,
+      "damagingActions": 2.3978494623655915,
+      "directKOs": 0.7849462365591398,
+      "setupKOs": 0,
+      "revengeKOs": 0.07526881720430108,
+      "priorityKOs": 0,
+      "physicalTaken": 45.9853028583779,
+      "specialTaken": 55.3682390446858,
+      "healing": 27.373426271140648,
+      "allyHealing": 0,
+      "friendlyDamage": 0,
+      "selfBoostStages": 0,
+      "allyBoostStages": 0,
+      "foeDebuffStages": 0.03225806451612903,
+      "foeStatuses": 0,
+      "protectionEvents": 0,
+      "pivotExits": 0,
+      "hazardsSet": 0,
+      "hazardsRemoved": 0,
+      "hazardDamage": 0,
+      "damage": 109.7196776579869,
+      "multiKOBattles": 0.1935483870967742
+    },
+    "damagePerAttack": 43.236991619460944
+  },
+  "errors": [],
+  "focusTeamSets": [
+    [
+      {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Cinccino",
+        "item": "Loaded Dice",
+        "ability": "Technician",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bullet Seed",
+          "Tail Slap",
+          "Tidy Up",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Muk-Alola",
+        "item": "Leftovers",
+        "ability": "Poison Touch",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Knock Off",
+          "Poison Jab",
+          "Rest",
+          "Sleep Talk"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Vikavolt",
+        "item": "Heavy-Duty Boots",
+        "ability": "Levitate",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bug Buzz",
+          "Energy Ball",
+          "Sticky Web",
+          "Volt Switch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Swampert",
+        "item": "Leftovers",
+        "ability": "Damp",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Flip Turn",
+          "Stealth Rock",
+          "Yawn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Dialga",
+        "item": "Leftovers",
+        "ability": "Pressure",
+        "nature": "Rash",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Draco Meteor",
+          "Fire Blast",
+          "Heavy Slam",
+          "Stealth Rock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Maushold",
+        "item": "Wide Lens",
+        "ability": "Technician",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bite",
+          "Encore",
+          "Population Bomb",
+          "Tidy Up"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Landorus-Therian",
+        "item": "Leftovers",
+        "ability": "Intimidate",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Stealth Rock",
+          "Taunt",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Sharpedo",
+        "item": "Life Orb",
+        "ability": "Speed Boost",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Crunch",
+          "Liquidation",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Magearna",
+        "item": "Choice Specs",
+        "ability": "Soul-Heart",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aura Sphere",
+          "Flash Cannon",
+          "Fleur Cannon",
+          "Volt Switch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Noivern",
+        "item": "Choice Specs",
+        "ability": "Infiltrator",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Boomburst",
+          "Draco Meteor",
+          "Flamethrower",
+          "Hurricane"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Maushold",
+        "item": "Wide Lens",
+        "ability": "Technician",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bite",
+          "Encore",
+          "Population Bomb",
+          "Tidy Up"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Muk-Alola",
+        "item": "Leftovers",
+        "ability": "Poison Touch",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Knock Off",
+          "Poison Jab",
+          "Rest",
+          "Sleep Talk"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Zapdos",
+        "item": "Heavy-Duty Boots",
+        "ability": "Static",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Heat Wave",
+          "Hurricane",
+          "Roost",
+          "Thunderbolt"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Cobalion",
+        "item": "Leftovers",
+        "ability": "Justified",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Iron Head",
+          "Stone Edge",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Rotom-Wash",
+        "item": "Leftovers",
+        "ability": "Levitate",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Discharge",
+          "Hydro Pump",
+          "Volt Switch",
+          "Will-O-Wisp"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Skuntank",
+        "item": "Focus Sash",
+        "ability": "Aftermath",
+        "nature": "Jolly",
+        "evs": {
+          "hp": 252,
+          "spe": 252,
+          "def": 4
+        },
+        "moves": [
+          "Gunk Shot",
+          "Sucker Punch",
+          "Taunt",
+          "Toxic Spikes"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Cinccino",
+        "item": "Loaded Dice",
+        "ability": "Technician",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bullet Seed",
+          "Tail Slap",
+          "Tidy Up",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Zapdos",
+        "item": "Heavy-Duty Boots",
+        "ability": "Static",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Heat Wave",
+          "Hurricane",
+          "Roost",
+          "Thunderbolt"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Poliwrath",
+        "item": "Leftovers",
+        "ability": "Water Absorb",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bulk Up",
+          "Drain Punch",
+          "Ice Punch",
+          "Liquidation"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Magearna",
+        "item": "Choice Specs",
+        "ability": "Soul-Heart",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aura Sphere",
+          "Flash Cannon",
+          "Fleur Cannon",
+          "Volt Switch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Qwilfish-Hisui",
+        "item": "Eviolite",
+        "ability": "Intimidate",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Crunch",
+          "Gunk Shot",
+          "Spikes",
+          "Taunt"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Maushold",
+        "item": "Wide Lens",
+        "ability": "Technician",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bite",
+          "Encore",
+          "Population Bomb",
+          "Tidy Up"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Rotom-Wash",
+        "item": "Leftovers",
+        "ability": "Levitate",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Discharge",
+          "Hydro Pump",
+          "Volt Switch",
+          "Will-O-Wisp"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Enamorus",
+        "item": "Heavy-Duty Boots",
+        "ability": "Cute Charm",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Calm Mind",
+          "Earth Power",
+          "Moonblast",
+          "Mystical Fire"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Kartana",
+        "item": "Choice Band",
+        "ability": "Beast Boost",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Knock Off",
+          "Leaf Blade",
+          "Sacred Sword",
+          "Smart Strike"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Qwilfish-Hisui",
+        "item": "Eviolite",
+        "ability": "Intimidate",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Crunch",
+          "Gunk Shot",
+          "Spikes",
+          "Taunt"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Thundurus",
+        "item": "Choice Specs",
+        "ability": "Defiant",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Volt Switch",
+          "Focus Blast",
+          "Grass Knot"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Lucario",
+        "item": "Choice Band",
+        "ability": "Justified",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Extreme Speed",
+          "Meteor Mash",
+          "Stone Edge"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Cramorant",
+        "item": "Heavy-Duty Boots",
+        "ability": "Gulp Missile",
+        "nature": "Gentle",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Defog",
+          "Roost",
+          "Surf"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Ursaluna-Bloodmoon",
+        "item": "Leftovers",
+        "ability": "Mind's Eye",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Blood Moon",
+          "Calm Mind",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Morpeko",
+        "item": "Leftovers",
+        "ability": "Hunger Switch",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aura Wheel",
+          "Knock Off",
+          "Protect",
+          "Rapid Spin"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Golbat",
+        "item": "Eviolite",
+        "ability": "Infiltrator",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Roost",
+          "U-turn",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Tinkaton",
+        "item": "Leftovers",
+        "ability": "Mold Breaker",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Gigaton Hammer",
+          "Knock Off",
+          "Play Rough",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Koraidon",
+        "item": "Choice Band",
+        "ability": "Orichalcum Pulse",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Flare Blitz",
+          "Outrage",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Tapu Fini",
+        "item": "Leftovers",
+        "ability": "Misty Surge",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Calm Mind",
+          "Hydro Pump",
+          "Moonblast",
+          "Surf"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Morpeko",
+        "item": "Leftovers",
+        "ability": "Hunger Switch",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aura Wheel",
+          "Knock Off",
+          "Protect",
+          "Rapid Spin"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Toxapex",
+        "item": "Leftovers",
+        "ability": "Regenerator",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Haze",
+          "Liquidation",
+          "Recover",
+          "Toxic Spikes"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Zapdos-Galar",
+        "item": "Choice Band",
+        "ability": "Defiant",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Close Combat",
+          "Knock Off",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Magearna",
+        "item": "Choice Specs",
+        "ability": "Soul-Heart",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aura Sphere",
+          "Flash Cannon",
+          "Fleur Cannon",
+          "Volt Switch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Flygon",
+        "item": "Choice Band",
+        "ability": "Levitate",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Outrage",
+          "Stone Edge",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Meowscarada",
+        "item": "Focus Sash",
+        "ability": "Protean",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flower Trick",
+          "Knock Off",
+          "Toxic Spikes",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Salazzle",
+        "item": "Leftovers",
+        "ability": "Corrosion",
+        "nature": "Timid",
+        "evs": {
+          "hp": 252,
+          "spe": 252,
+          "def": 4
+        },
+        "moves": [
+          "Flamethrower",
+          "Protect",
+          "Substitute",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Silvally-Steel",
+        "item": "Steel Memory",
+        "ability": "RKS System",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Defog",
+          "Parting Shot",
+          "Thunder Wave",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Poliwrath",
+        "item": "Leftovers",
+        "ability": "Water Absorb",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bulk Up",
+          "Drain Punch",
+          "Ice Punch",
+          "Liquidation"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Thundurus-Therian",
+        "item": "Choice Specs",
+        "ability": "Volt Absorb",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Focus Blast",
+          "Psychic",
+          "Sludge Wave",
+          "Volt Switch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Necrozma-Dawn-Wings",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moongeist Beam",
+          "Photon Geyser",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Cyclizar",
+        "item": "Heavy-Duty Boots",
+        "ability": "Regenerator",
+        "nature": "Timid",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Draco Meteor",
+          "Knock Off",
+          "Rapid Spin",
+          "Taunt"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Tinkaton",
+        "item": "Leftovers",
+        "ability": "Mold Breaker",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Gigaton Hammer",
+          "Knock Off",
+          "Play Rough",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Vespiquen",
+        "item": "Heavy-Duty Boots",
+        "ability": "Pressure",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Hurricane",
+          "Roost",
+          "Spikes",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Tapu Fini",
+        "item": "Leftovers",
+        "ability": "Misty Surge",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Calm Mind",
+          "Hydro Pump",
+          "Moonblast",
+          "Surf"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Magearna",
+        "item": "Choice Specs",
+        "ability": "Soul-Heart",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aura Sphere",
+          "Flash Cannon",
+          "Fleur Cannon",
+          "Volt Switch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ]
+  ],
+  "opponentTeamSets": [
+    [
+      {
+        "species": "Lugia",
+        "item": "Lugianite",
+        "ability": "Multiscale",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Surf",
+          "Psyshock",
+          "Roost",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Koraidon",
+        "item": "Choice Band",
+        "ability": "Orichalcum Pulse",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Flare Blitz",
+          "Outrage",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Celesteela",
+        "item": "Weakness Policy",
+        "ability": "Beast Boost",
+        "nature": "Rash",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Air Slash",
+          "Autotomize",
+          "Earthquake",
+          "Flash Cannon"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Heatran",
+        "item": "Air Balloon",
+        "ability": "Flash Fire",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earth Power",
+          "Flash Cannon",
+          "Lava Plume",
+          "Stealth Rock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Hydreigon",
+        "item": "Choice Specs",
+        "ability": "Levitate",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Draco Meteor",
+          "Fire Blast",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Weezing-Galar",
+        "item": "Leftovers",
+        "ability": "Levitate",
+        "nature": "Lax",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Defog",
+          "Gunk Shot",
+          "Strange Steam",
+          "Will-O-Wisp"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Ho-Oh",
+        "item": "Hoohnite",
+        "ability": "Regenerator",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sacred Fire",
+          "Brave Bird",
+          "Earthquake",
+          "Recover"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Swampert",
+        "item": "Leftovers",
+        "ability": "Damp",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Flip Turn",
+          "Stealth Rock",
+          "Yawn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Hydreigon",
+        "item": "Choice Specs",
+        "ability": "Levitate",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Draco Meteor",
+          "Fire Blast",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Magearna",
+        "item": "Choice Specs",
+        "ability": "Soul-Heart",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aura Sphere",
+          "Flash Cannon",
+          "Fleur Cannon",
+          "Volt Switch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Silvally-Steel",
+        "item": "Steel Memory",
+        "ability": "RKS System",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Defog",
+          "Parting Shot",
+          "Thunder Wave",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Giratina-Origin",
+        "item": "Griseous Core",
+        "ability": "Levitate",
+        "nature": "Naive",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Defog",
+          "Draco Meteor",
+          "Poltergeist",
+          "Shadow Sneak"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Dialga",
+        "item": "Dialgite",
+        "ability": "Pressure",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Draco Meteor",
+          "Flash Cannon",
+          "Thunderbolt",
+          "Stealth Rock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Ho-Oh",
+        "item": "Heavy-Duty Boots",
+        "ability": "Regenerator",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Earthquake",
+          "Recover",
+          "Sacred Fire"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Toedscruel",
+        "item": "Leftovers",
+        "ability": "Mycelium Might",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Earth Power",
+          "Leaf Storm",
+          "Spore",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Cramorant",
+        "item": "Heavy-Duty Boots",
+        "ability": "Gulp Missile",
+        "nature": "Gentle",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Defog",
+          "Roost",
+          "Surf"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Bastiodon",
+        "item": "Chesto Berry",
+        "ability": "Soundproof",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Press",
+          "Foul Play",
+          "Iron Defense",
+          "Rest"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Thundurus-Therian",
+        "item": "Choice Specs",
+        "ability": "Volt Absorb",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Focus Blast",
+          "Psychic",
+          "Sludge Wave",
+          "Volt Switch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Palkia",
+        "item": "Palkite",
+        "ability": "Pressure",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Spacial Rend",
+          "Hydro Pump",
+          "Thunderbolt",
+          "Earth Power"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Escavalier",
+        "item": "Choice Band",
+        "ability": "Overcoat",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Iron Head",
+          "Knock Off",
+          "Megahorn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Silvally-Fairy",
+        "item": "Fairy Memory",
+        "ability": "RKS System",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Defog",
+          "Parting Shot",
+          "Thunder Wave",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Stunfisk-Galar",
+        "item": "Leftovers",
+        "ability": "Mimicry",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Stealth Rock",
+          "Stone Edge",
+          "Thunder Wave"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Noivern",
+        "item": "Choice Specs",
+        "ability": "Infiltrator",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Boomburst",
+          "Draco Meteor",
+          "Flamethrower",
+          "Hurricane"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Bronzong",
+        "item": "Chesto Berry",
+        "ability": "Levitate",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Iron Defense",
+          "Iron Head",
+          "Psychic Noise",
+          "Rest"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    ],
+    [
+      {
+        "species": "Giratina",
+        "item": "Giratinite",
+        "ability": "Pressure",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Poltergeist",
+          "Dragon Tail",
+          "Will-O-Wisp",
+          "Pain Split"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Magearna",
+        "item": "Choice Specs",
+        "ability": "Soul-Heart",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aura Sphere",
+          "Flash Cannon",
+          "Fleur Cannon",
+          "Volt Switch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Meowscarada",
+        "item": "Focus Sash",
+        "ability": "Protean",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flower Trick",
+          "Knock Off",
+          "Toxic Spikes",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Ho-Oh",
+        "item": "Heavy-Duty Boots",
+        "ability": "Regenerator",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Earthquake",
+          "Recover",
+          "Sacred Fire"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Stakataka",
+        "item": "Choice Band",
+        "ability": "Beast Boost",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Press",
+          "Earthquake",
+          "Gyro Ball",
+          "Stone Edge"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      {
+        "species": "Mantine",
+        "item": "Heavy-Duty Boots",
+        "ability": "Swift Swim",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Defog",
+          "Hurricane",
+          "Roost",
+          "Scald"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Reshiram",
+        "item": "Reshiramite",
+        "ability": "Turboblaze",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Blue Flare",
+          "Dragon Pulse",
+          "Earth Power",
+          "Roost"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Weezing-Galar",
+        "item": "Leftovers",
+        "ability": "Levitate",
+        "nature": "Lax",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Defog",
+          "Gunk Shot",
+          "Strange Steam",
+          "Will-O-Wisp"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Solgaleo",
+        "item": "Leftovers",
+        "ability": "Full Metal Body",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Morning Sun",
+          "Psychic Fangs",
+          "Sunsteel Strike"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Greninja",
+        "item": "Choice Specs",
+        "ability": "Protean",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Ice Beam",
+          "Hydro Pump",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Claydol",
+        "item": "Leftovers",
+        "ability": "Levitate",
+        "nature": "Gentle",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Psychic",
+          "Stealth Rock",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Tapu Bulu",
+        "item": "Leftovers",
+        "ability": "Grassy Surge",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "High Horsepower",
+          "Swords Dance",
+          "Wood Hammer"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Zekrom",
+        "item": "Zekromite",
+        "ability": "Teravolt",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Bolt Strike",
+          "Dragon Claw",
+          "Dragon Dance",
+          "Crunch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Celesteela",
+        "item": "Weakness Policy",
+        "ability": "Beast Boost",
+        "nature": "Rash",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Air Slash",
+          "Autotomize",
+          "Earthquake",
+          "Flash Cannon"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Swampert",
+        "item": "Leftovers",
+        "ability": "Damp",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Flip Turn",
+          "Stealth Rock",
+          "Yawn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Silvally-Fire",
+        "item": "Fire Memory",
+        "ability": "RKS System",
+        "nature": "Timid",
+        "evs": {
+          "hp": 252,
+          "spe": 252,
+          "def": 4
+        },
+        "moves": [
+          "Defog",
+          "Parting Shot",
+          "Thunder Wave",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Tapu Bulu",
+        "item": "Leftovers",
+        "ability": "Grassy Surge",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "High Horsepower",
+          "Swords Dance",
+          "Wood Hammer"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Arceus-Steel",
+        "item": "Iron Plate",
+        "ability": "Multitype",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Calm Mind",
+          "Earth Power",
+          "Judgment",
+          "Recover"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Xerneas",
+        "item": "Xerneasite",
+        "ability": "Fairy Aura",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Moonblast",
+          "Thunderbolt",
+          "Focus Blast",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Duraludon",
+        "item": "Eviolite",
+        "ability": "Light Metal",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flash Cannon",
+          "Draco Meteor",
+          "Body Press",
+          "Stealth Rock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Araquanid",
+        "item": "Heavy-Duty Boots",
+        "ability": "Water Bubble",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Leech Life",
+          "Liquidation",
+          "Mirror Coat",
+          "Sticky Web"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Excadrill",
+        "item": "Leftovers",
+        "ability": "Mold Breaker",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Iron Head",
+          "Rapid Spin",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Archeops",
+        "item": "Heavy-Duty Boots",
+        "ability": "Defeatist",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dual Wingbeat",
+          "Earthquake",
+          "Roost",
+          "Stone Edge"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Dragapult",
+        "item": "Choice Specs",
+        "ability": "Infiltrator",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Draco Meteor",
+          "Fire Blast",
+          "Shadow Ball",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Yveltal",
+        "item": "Yveltalite",
+        "ability": "Dark Aura",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Oblivion Wing",
+          "Heat Wave",
+          "Roost"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Togedemaru",
+        "item": "Leftovers",
+        "ability": "Iron Barbs",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Iron Head",
+          "U-turn",
+          "Wish",
+          "Zing Zap"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Claydol",
+        "item": "Leftovers",
+        "ability": "Levitate",
+        "nature": "Gentle",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Psychic",
+          "Stealth Rock",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Primarina",
+        "item": "Leftovers",
+        "ability": "Torrent",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Calm Mind",
+          "Draining Kiss",
+          "Psychic",
+          "Sparkling Aria"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Toxicroak",
+        "item": "Life Orb",
+        "ability": "Dry Skin",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Gunk Shot",
+          "Sucker Punch",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Silvally-Steel",
+        "item": "Steel Memory",
+        "ability": "RKS System",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Defog",
+          "Parting Shot",
+          "Thunder Wave",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ],
+    [
+      {
+        "species": "Mewtwo",
+        "item": "Mewtwonite Y",
+        "ability": "Unnerve",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aura Sphere",
+          "Calm Mind",
+          "Fire Blast",
+          "Psystrike"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Drapion",
+        "item": "Choice Band",
+        "ability": "Sniper",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aqua Tail",
+          "Earthquake",
+          "Knock Off",
+          "Poison Jab"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Corviknight",
+        "item": "Leftovers",
+        "ability": "Mirror Armor",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Defog",
+          "Roost",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Koraidon",
+        "item": "Choice Band",
+        "ability": "Orichalcum Pulse",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Flare Blitz",
+          "Outrage",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Heatran",
+        "item": "Air Balloon",
+        "ability": "Flash Fire",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earth Power",
+          "Flash Cannon",
+          "Lava Plume",
+          "Stealth Rock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      {
+        "species": "Whimsicott",
+        "item": "Heavy-Duty Boots",
+        "ability": "Prankster",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Encore",
+          "Giga Drain",
+          "Moonblast",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    ]
+  ],
+  "rows": [
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 64.49581506576325,
+      "activations": 0,
+      "turns": 24,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 3,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 2,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 20.603015075376884,
+        "specialTaken": 67.08542713567839,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 64.49581506576325,
+        "multiKOBattles": 0
+      },
+      "scenario": 0,
+      "opponent": "lugiamega",
+      "lineup": 0,
+      "seed": [
+        36109,
+        43819,
+        14926,
+        28630
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 173.5880391847686,
+      "activations": 0,
+      "turns": 19,
+      "moves": 5,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 8,
+        "switchIns": 0,
+        "attackAttempts": 5,
+        "damagingActions": 5,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 100,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 173.5880391847686,
+        "multiKOBattles": 0
+      },
+      "scenario": 1,
+      "opponent": "hoohmega",
+      "lineup": 1,
+      "seed": [
+        64277,
+        16981,
+        37304,
+        31982
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 159.40594059405942,
+      "activations": 0,
+      "turns": 27,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 1,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 159.40594059405942,
+        "multiKOBattles": 0
+      },
+      "scenario": 2,
+      "opponent": "dialgamega",
+      "lineup": 2,
+      "seed": [
+        26908,
+        55678,
+        59683,
+        35334
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": true,
+      "damage": 186.04279424549202,
+      "activations": 0,
+      "turns": 20,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 3,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 78.64321608040201,
+        "specialTaken": 9.045226130653269,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 186.04279424549202,
+        "multiKOBattles": 0
+      },
+      "scenario": 3,
+      "opponent": "palkiamega",
+      "lineup": 3,
+      "seed": [
+        55075,
+        28839,
+        16526,
+        38686
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 209.38202857985763,
+      "activations": 0,
+      "turns": 28,
+      "moves": 5,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 6,
+        "switchIns": 1,
+        "attackAttempts": 5,
+        "damagingActions": 5,
+        "directKOs": 2,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 93.96984924623115,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 209.38202857985763,
+        "multiKOBattles": 1
+      },
+      "scenario": 4,
+      "opponent": "giratinamega",
+      "lineup": 4,
+      "seed": [
+        17706,
+        2001,
+        38905,
+        42038
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 95.73099415204678,
+      "activations": 0,
+      "turns": 19,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 4,
+        "switchIns": 1,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 135.92964824120602,
+        "healing": 48.24120603015076,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 95.73099415204679,
+        "multiKOBattles": 0
+      },
+      "scenario": 5,
+      "opponent": "reshirammega",
+      "lineup": 5,
+      "seed": [
+        45873,
+        40698,
+        61284,
+        45390
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 14,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 6,
+      "opponent": "zekrommega",
+      "lineup": 6,
+      "seed": [
+        8504,
+        13860,
+        18127,
+        48742
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 34.411764705882355,
+      "activations": 0,
+      "turns": 34,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 2,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 64.82412060301507,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 34.41176470588235,
+        "multiKOBattles": 0
+      },
+      "scenario": 7,
+      "opponent": "xerneasmega",
+      "lineup": 7,
+      "seed": [
+        36671,
+        52557,
+        40505,
+        52095
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 17.25888324873096,
+      "activations": 0,
+      "turns": 21,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 2,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 99.99999999999999,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 17.258883248730967,
+        "multiKOBattles": 0
+      },
+      "scenario": 8,
+      "opponent": "yveltalmega",
+      "lineup": 8,
+      "seed": [
+        64838,
+        25718,
+        62884,
+        55447
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 242.02077431539186,
+      "activations": 0,
+      "turns": 24,
+      "moves": 4,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 4,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 87.68844221105527,
+        "specialTaken": 19.597989949748737,
+        "healing": 65.82914572864323,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 242.02077431539186,
+        "multiKOBattles": 0
+      },
+      "scenario": 9,
+      "opponent": "mewtwomegay",
+      "lineup": 9,
+      "seed": [
+        27469,
+        64416,
+        19727,
+        58799
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 64.24870466321244,
+      "activations": 0,
+      "turns": 18,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 3,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 9.296482412060302,
+        "specialTaken": 78.39195979899498,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 64.24870466321244,
+        "multiKOBattles": 0
+      },
+      "scenario": 10,
+      "opponent": "lugiamega",
+      "lineup": 0,
+      "seed": [
+        55636,
+        37577,
+        42106,
+        62151
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 244.22049654622404,
+      "activations": 0,
+      "turns": 33,
+      "moves": 15,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 18,
+        "switchIns": 1,
+        "attackAttempts": 7,
+        "damagingActions": 7,
+        "directKOs": 2,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 500.0000000000001,
+        "specialTaken": 0,
+        "healing": 400,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 244.22049654622404,
+        "multiKOBattles": 1
+      },
+      "scenario": 11,
+      "opponent": "hoohmega",
+      "lineup": 1,
+      "seed": [
+        18267,
+        10739,
+        64485,
+        65503
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 186.63366336633663,
+      "activations": 0,
+      "turns": 16,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 0,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 2,
+        "setupKOs": 0,
+        "revengeKOs": 1,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 66.58291457286433,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 186.63366336633663,
+        "multiKOBattles": 1
+      },
+      "scenario": 12,
+      "opponent": "dialgamega",
+      "lineup": 2,
+      "seed": [
+        46435,
+        49436,
+        21328,
+        3319
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 148.31230023145596,
+      "activations": 0,
+      "turns": 16,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 4,
+        "switchIns": 2,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 75.37688442211055,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 148.31230023145596,
+        "multiKOBattles": 0
+      },
+      "scenario": 13,
+      "opponent": "palkiamega",
+      "lineup": 3,
+      "seed": [
+        9066,
+        22597,
+        43706,
+        6672
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 271.5372962712854,
+      "activations": 0,
+      "turns": 30,
+      "moves": 15,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 14,
+        "switchIns": 0,
+        "attackAttempts": 7,
+        "damagingActions": 7,
+        "directKOs": 3,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 92.96482412060301,
+        "specialTaken": 321.35678391959794,
+        "healing": 392.2110552763819,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 271.5372962712854,
+        "multiKOBattles": 1
+      },
+      "scenario": 14,
+      "opponent": "giratinamega",
+      "lineup": 4,
+      "seed": [
+        37233,
+        61295,
+        549,
+        10024
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 93.33333333333334,
+      "activations": 0,
+      "turns": 19,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 0,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 87.68844221105527,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 93.33333333333333,
+        "multiKOBattles": 0
+      },
+      "scenario": 15,
+      "opponent": "reshirammega",
+      "lineup": 5,
+      "seed": [
+        65400,
+        34456,
+        22928,
+        13376
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 18,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 16,
+      "opponent": "zekrommega",
+      "lineup": 6,
+      "seed": [
+        28031,
+        7618,
+        45307,
+        16728
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 29.187817258883246,
+      "activations": 0,
+      "turns": 29,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 1,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 20.85427135678392,
+        "specialTaken": 54.52261306532663,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 29.18781725888325,
+        "multiKOBattles": 0
+      },
+      "scenario": 17,
+      "opponent": "xerneasmega",
+      "lineup": 7,
+      "seed": [
+        56198,
+        46315,
+        2150,
+        20080
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 13,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 65.32663316582915,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 18,
+      "opponent": "yveltalmega",
+      "lineup": 8,
+      "seed": [
+        18829,
+        19476,
+        24529,
+        23432
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": true,
+      "damage": 42.25,
+      "activations": 0,
+      "turns": 35,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 1,
+        "switchIns": 0,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 87.68844221105527,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 42.25,
+        "multiKOBattles": 0
+      },
+      "scenario": 19,
+      "opponent": "mewtwomegay",
+      "lineup": 9,
+      "seed": [
+        46996,
+        58174,
+        46908,
+        26784
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 23.38461538461538,
+      "activations": 0,
+      "turns": 19,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 3,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 86.4321608040201,
+        "healing": 66.58291457286433,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 23.384615384615387,
+        "multiKOBattles": 0
+      },
+      "scenario": 20,
+      "opponent": "lugiamega",
+      "lineup": 3,
+      "seed": [
+        9627,
+        31335,
+        3750,
+        30137
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 39.56043956043956,
+      "activations": 0,
+      "turns": 16,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 39.560439560439555,
+        "multiKOBattles": 0
+      },
+      "scenario": 21,
+      "opponent": "hoohmega",
+      "lineup": 4,
+      "seed": [
+        37794,
+        4497,
+        26129,
+        33489
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 332.34349808962213,
+      "activations": 0,
+      "turns": 32,
+      "moves": 13,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 13,
+        "switchIns": 0,
+        "attackAttempts": 9,
+        "damagingActions": 9,
+        "directKOs": 2,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 230.9045226130653,
+        "specialTaken": 31.909547738693462,
+        "healing": 200,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 332.3434980896222,
+        "multiKOBattles": 1
+      },
+      "scenario": 22,
+      "opponent": "dialgamega",
+      "lineup": 5,
+      "seed": [
+        425,
+        43194,
+        48508,
+        36841
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 42.441860465116285,
+      "activations": 0,
+      "turns": 15,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 43.969849246231156,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 42.44186046511628,
+        "multiKOBattles": 0
+      },
+      "scenario": 23,
+      "opponent": "palkiamega",
+      "lineup": 6,
+      "seed": [
+        28592,
+        16355,
+        5351,
+        40193
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 100,
+      "activations": 0,
+      "turns": 15,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 1,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 54.77386934673367,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 100,
+        "multiKOBattles": 0
+      },
+      "scenario": 24,
+      "opponent": "giratinamega",
+      "lineup": 7,
+      "seed": [
+        56760,
+        55053,
+        27730,
+        43545
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 24,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 33.41708542713568,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 25,
+      "opponent": "reshirammega",
+      "lineup": 8,
+      "seed": [
+        19391,
+        28214,
+        50109,
+        46897
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 27.477477477477475,
+      "activations": 0,
+      "turns": 14,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 27.47747747747748,
+        "multiKOBattles": 0
+      },
+      "scenario": 26,
+      "opponent": "zekrommega",
+      "lineup": 9,
+      "seed": [
+        47558,
+        1376,
+        6951,
+        50250
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 26,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 57.03517587939699,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 27,
+      "opponent": "xerneasmega",
+      "lineup": 0,
+      "seed": [
+        10189,
+        40073,
+        29330,
+        53602
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 200,
+      "activations": 0,
+      "turns": 17,
+      "moves": 6,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 7,
+        "switchIns": 0,
+        "attackAttempts": 5,
+        "damagingActions": 5,
+        "directKOs": 2,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 27.1356783919598,
+        "specialTaken": 0,
+        "healing": 39.447236180904525,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 200,
+        "multiKOBattles": 1
+      },
+      "scenario": 28,
+      "opponent": "yveltalmega",
+      "lineup": 1,
+      "seed": [
+        38356,
+        13235,
+        51709,
+        56954
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 84.1642228739003,
+      "activations": 0,
+      "turns": 20,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 1,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 80.15075376884423,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 84.1642228739003,
+        "multiKOBattles": 0
+      },
+      "scenario": 29,
+      "opponent": "mewtwomegay",
+      "lineup": 2,
+      "seed": [
+        987,
+        51932,
+        8552,
+        60306
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 25.84615384615384,
+      "activations": 0,
+      "turns": 18,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 24.371859296482413,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 25.84615384615384,
+        "multiKOBattles": 0
+      },
+      "scenario": 30,
+      "opponent": "lugiamega",
+      "lineup": 3,
+      "seed": [
+        29154,
+        25093,
+        30931,
+        63658
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 36.53846153846154,
+      "activations": 0,
+      "turns": 13,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 36.53846153846153,
+        "multiKOBattles": 0
+      },
+      "scenario": 31,
+      "opponent": "hoohmega",
+      "lineup": 4,
+      "seed": [
+        57321,
+        63791,
+        53310,
+        1474
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 129.95049504950495,
+      "activations": 0,
+      "turns": 20,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 4,
+        "switchIns": 2,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 2,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 63.31658291457286,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 129.95049504950495,
+        "multiKOBattles": 1
+      },
+      "scenario": 32,
+      "opponent": "dialgamega",
+      "lineup": 5,
+      "seed": [
+        19952,
+        36952,
+        10152,
+        4826
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 42.151162790697676,
+      "activations": 0,
+      "turns": 14,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 43.969849246231156,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 42.15116279069768,
+        "multiKOBattles": 0
+      },
+      "scenario": 33,
+      "opponent": "palkiamega",
+      "lineup": 6,
+      "seed": [
+        48119,
+        10114,
+        32531,
+        8179
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": false,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 26,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 34,
+      "opponent": "giratinamega",
+      "lineup": 7,
+      "seed": [
+        10750,
+        48811,
+        54910,
+        11531
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 151.7543859649123,
+      "activations": 0,
+      "turns": 36,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 4,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 106.03015075376885,
+        "healing": 6.0301507537688455,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 151.75438596491227,
+        "multiKOBattles": 0
+      },
+      "scenario": 35,
+      "opponent": "reshirammega",
+      "lineup": 8,
+      "seed": [
+        38918,
+        21972,
+        11753,
+        14883
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 14,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 51.005025125628144,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 36,
+      "opponent": "zekrommega",
+      "lineup": 9,
+      "seed": [
+        1549,
+        60670,
+        34132,
+        18235
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 21.57360406091371,
+      "activations": 0,
+      "turns": 25,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 1,
+        "switchIns": 0,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 21.57360406091371,
+        "multiKOBattles": 0
+      },
+      "scenario": 37,
+      "opponent": "xerneasmega",
+      "lineup": 0,
+      "seed": [
+        29716,
+        33831,
+        56511,
+        21587
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 100,
+      "activations": 0,
+      "turns": 16,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 0,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 71.60804020100502,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 100,
+        "multiKOBattles": 0
+      },
+      "scenario": 38,
+      "opponent": "yveltalmega",
+      "lineup": 1,
+      "seed": [
+        57883,
+        6993,
+        13354,
+        24939
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 15,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 1,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 75.37688442211055,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 39,
+      "opponent": "mewtwomegay",
+      "lineup": 2,
+      "seed": [
+        20514,
+        45690,
+        35732,
+        28292
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 28,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 72.61306532663316,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 40,
+      "opponent": "lugiamega",
+      "lineup": 6,
+      "seed": [
+        48681,
+        18851,
+        58111,
+        31644
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {
+          "ability: Orichalcum Pulse": 1
+        },
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 15,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 73.61809045226131,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 41,
+      "opponent": "hoohmega",
+      "lineup": 7,
+      "seed": [
+        11312,
+        57549,
+        14954,
+        34996
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 222.48274277977248,
+      "activations": 0,
+      "turns": 18,
+      "moves": 5,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 8,
+        "switchIns": 2,
+        "attackAttempts": 4,
+        "damagingActions": 4,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 9.547738693467336,
+        "specialTaken": 98.49246231155779,
+        "healing": 32.663316582914575,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 222.48274277977248,
+        "multiKOBattles": 0
+      },
+      "scenario": 42,
+      "opponent": "dialgamega",
+      "lineup": 8,
+      "seed": [
+        39479,
+        30710,
+        37333,
+        38348
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 159.24170616113744,
+      "activations": 0,
+      "turns": 21,
+      "moves": 6,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 7,
+        "switchIns": 2,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 85.92964824120602,
+        "specialTaken": 135.92964824120602,
+        "healing": 150,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 159.24170616113744,
+        "multiKOBattles": 0
+      },
+      "scenario": 43,
+      "opponent": "palkiamega",
+      "lineup": 9,
+      "seed": [
+        2110,
+        3872,
+        59712,
+        41700
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 235.03179726564787,
+      "activations": 0,
+      "turns": 40,
+      "moves": 9,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 13,
+        "switchIns": 4,
+        "attackAttempts": 8,
+        "damagingActions": 6,
+        "directKOs": 3,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 90.95477386934674,
+        "specialTaken": 0,
+        "healing": 50.00000000000001,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 235.03179726564787,
+        "multiKOBattles": 1
+      },
+      "scenario": 44,
+      "opponent": "giratinamega",
+      "lineup": 0,
+      "seed": [
+        30277,
+        42569,
+        16555,
+        45052
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 142.0277437780498,
+      "activations": 0,
+      "turns": 23,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 1,
+        "switchIns": 0,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 1,
+        "priorityKOs": 0,
+        "physicalTaken": 54.77386934673367,
+        "specialTaken": 45.22613065326633,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 142.02774377804977,
+        "multiKOBattles": 0
+      },
+      "scenario": 45,
+      "opponent": "reshirammega",
+      "lineup": 1,
+      "seed": [
+        58444,
+        15730,
+        38933,
+        48404
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": false,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 11,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 46,
+      "opponent": "zekrommega",
+      "lineup": 2,
+      "seed": [
+        21075,
+        54428,
+        61312,
+        51757
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 134.73468303624128,
+      "activations": 0,
+      "turns": 18,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 3,
+        "switchIns": 0,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 80.40201005025125,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 134.7346830362413,
+        "multiKOBattles": 0
+      },
+      "scenario": 47,
+      "opponent": "xerneasmega",
+      "lineup": 3,
+      "seed": [
+        49243,
+        27589,
+        18155,
+        55109
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 59.89010989010989,
+      "activations": 0,
+      "turns": 18,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 0,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 63.31658291457286,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 59.89010989010989,
+        "multiKOBattles": 0
+      },
+      "scenario": 48,
+      "opponent": "yveltalmega",
+      "lineup": 4,
+      "seed": [
+        11874,
+        751,
+        40534,
+        58461
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 37.56476683937824,
+      "activations": 0,
+      "turns": 13,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 1,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 46.231155778894475,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 37.56476683937824,
+        "multiKOBattles": 0
+      },
+      "scenario": 49,
+      "opponent": "mewtwomegay",
+      "lineup": 5,
+      "seed": [
+        40041,
+        39448,
+        62913,
+        61813
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 16.346153846153843,
+      "activations": 0,
+      "turns": 20,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 75.87939698492463,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 16.346153846153854,
+        "multiKOBattles": 0
+      },
+      "scenario": 50,
+      "opponent": "lugiamega",
+      "lineup": 6,
+      "seed": [
+        2672,
+        12609,
+        19756,
+        65165
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 245.79207920792078,
+      "activations": 0,
+      "turns": 19,
+      "moves": 7,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 8,
+        "switchIns": 0,
+        "attackAttempts": 6,
+        "damagingActions": 6,
+        "directKOs": 3,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 58.040201005025125,
+        "healing": 50,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 1,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 245.79207920792075,
+        "multiKOBattles": 1
+      },
+      "scenario": 51,
+      "opponent": "hoohmega",
+      "lineup": 7,
+      "seed": [
+        30839,
+        51307,
+        42134,
+        2981
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 320.3392221409721,
+      "activations": 0,
+      "turns": 27,
+      "moves": 8,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 10,
+        "switchIns": 1,
+        "attackAttempts": 6,
+        "damagingActions": 6,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 157.7889447236181,
+        "healing": 82.66331658291458,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 320.3392221409721,
+        "multiKOBattles": 0
+      },
+      "scenario": 52,
+      "opponent": "dialgamega",
+      "lineup": 8,
+      "seed": [
+        59006,
+        24468,
+        64513,
+        6334
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 31,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 1,
+        "switchIns": 1,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 83.41708542713567,
+        "specialTaken": 0,
+        "healing": 49.99999999999999,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 53,
+      "opponent": "palkiamega",
+      "lineup": 9,
+      "seed": [
+        21637,
+        63166,
+        21356,
+        9686
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 140.25741039392915,
+      "activations": 0,
+      "turns": 39,
+      "moves": 4,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 6,
+        "switchIns": 2,
+        "attackAttempts": 4,
+        "damagingActions": 4,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 1,
+        "priorityKOs": 0,
+        "physicalTaken": 93.96984924623116,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 140.25741039392918,
+        "multiKOBattles": 0
+      },
+      "scenario": 54,
+      "opponent": "giratinamega",
+      "lineup": 0,
+      "seed": [
+        49804,
+        36327,
+        43735,
+        13038
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 151.9298245614035,
+      "activations": 0,
+      "turns": 25,
+      "moves": 4,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 5,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 5.778894472361809,
+        "specialTaken": 140.20100502512562,
+        "healing": 45.97989949748744,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 151.9298245614035,
+        "multiKOBattles": 0
+      },
+      "scenario": 55,
+      "opponent": "reshirammega",
+      "lineup": 1,
+      "seed": [
+        12435,
+        9489,
+        578,
+        16390
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": false,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 13,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 56,
+      "opponent": "zekrommega",
+      "lineup": 2,
+      "seed": [
+        40602,
+        48186,
+        22957,
+        19742
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 294.80292624664077,
+      "activations": 0,
+      "turns": 24,
+      "moves": 9,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 9,
+        "switchIns": 1,
+        "attackAttempts": 6,
+        "damagingActions": 6,
+        "directKOs": 3,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 30.402010050251263,
+        "specialTaken": 196.4824120603015,
+        "healing": 150,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 294.80292624664077,
+        "multiKOBattles": 1
+      },
+      "scenario": 57,
+      "opponent": "xerneasmega",
+      "lineup": 3,
+      "seed": [
+        3233,
+        21347,
+        45336,
+        23094
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 19.289340101522832,
+      "activations": 0,
+      "turns": 14,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 75.37688442211055,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 19.289340101522846,
+        "multiKOBattles": 0
+      },
+      "scenario": 58,
+      "opponent": "yveltalmega",
+      "lineup": 4,
+      "seed": [
+        31401,
+        60045,
+        2178,
+        26446
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 187.5444839857651,
+      "activations": 0,
+      "turns": 15,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 3,
+        "switchIns": 0,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 2,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 69.59798994974875,
+        "specialTaken": 30.402010050251256,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 187.5444839857651,
+        "multiKOBattles": 1
+      },
+      "scenario": 59,
+      "opponent": "mewtwomegay",
+      "lineup": 5,
+      "seed": [
+        59568,
+        33206,
+        24557,
+        29799
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 20,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 52.76381909547739,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 60,
+      "opponent": "lugiamega",
+      "lineup": 9,
+      "seed": [
+        22199,
+        6368,
+        46936,
+        33151
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 285.6810397724103,
+      "activations": 0,
+      "turns": 26,
+      "moves": 9,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 13,
+        "switchIns": 3,
+        "attackAttempts": 9,
+        "damagingActions": 7,
+        "directKOs": 2,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 100,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 285.6810397724103,
+        "multiKOBattles": 1
+      },
+      "scenario": 61,
+      "opponent": "hoohmega",
+      "lineup": 0,
+      "seed": [
+        50366,
+        45065,
+        3779,
+        36503
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 140.56655665566558,
+      "activations": 0,
+      "turns": 22,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 0,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 1,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 68.84422110552764,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 1,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 140.56655665566558,
+        "multiKOBattles": 0
+      },
+      "scenario": 62,
+      "opponent": "dialgamega",
+      "lineup": 1,
+      "seed": [
+        12997,
+        18226,
+        26158,
+        39855
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 41.92546583850931,
+      "activations": 0,
+      "turns": 16,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 41.92546583850932,
+        "multiKOBattles": 0
+      },
+      "scenario": 63,
+      "opponent": "palkiamega",
+      "lineup": 2,
+      "seed": [
+        41164,
+        56924,
+        48537,
+        43207
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 75.97107102226556,
+      "activations": 0,
+      "turns": 36,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 75.97107102226556,
+        "multiKOBattles": 0
+      },
+      "scenario": 64,
+      "opponent": "giratinamega",
+      "lineup": 3,
+      "seed": [
+        3795,
+        30085,
+        5379,
+        46559
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 98.59649122807018,
+      "activations": 0,
+      "turns": 14,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 98.59649122807018,
+        "multiKOBattles": 0
+      },
+      "scenario": 65,
+      "opponent": "reshirammega",
+      "lineup": 4,
+      "seed": [
+        31962,
+        3247,
+        27758,
+        49912
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 117.30016360874137,
+      "activations": 0,
+      "turns": 24,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 3,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 2,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 117.30016360874137,
+        "multiKOBattles": 1
+      },
+      "scenario": 66,
+      "opponent": "zekrommega",
+      "lineup": 5,
+      "seed": [
+        60129,
+        41944,
+        50137,
+        53264
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 43.160377358490564,
+      "activations": 0,
+      "turns": 31,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 1,
+        "priorityKOs": 0,
+        "physicalTaken": 61.30653266331658,
+        "specialTaken": 26.381909547738694,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 43.160377358490564,
+        "multiKOBattles": 0
+      },
+      "scenario": 67,
+      "opponent": "xerneasmega",
+      "lineup": 6,
+      "seed": [
+        22760,
+        15105,
+        6980,
+        56616
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {
+          "ability: Orichalcum Pulse": 1
+        },
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": false,
+      "fainted": false,
+      "damage": 0,
+      "activations": 0,
+      "turns": 15,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 68,
+      "opponent": "yveltalmega",
+      "lineup": 7,
+      "seed": [
+        50927,
+        53803,
+        29359,
+        59968
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 100,
+      "activations": 0,
+      "turns": 19,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 0,
+        "attackAttempts": 2,
+        "damagingActions": 1,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 100,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 100,
+        "multiKOBattles": 0
+      },
+      "scenario": 69,
+      "opponent": "mewtwomegay",
+      "lineup": 8,
+      "seed": [
+        13559,
+        26964,
+        51738,
+        63320
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 22,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 40.20100502512563,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 70,
+      "opponent": "lugiamega",
+      "lineup": 9,
+      "seed": [
+        41726,
+        126,
+        8580,
+        1136
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 94.58642944357229,
+      "activations": 0,
+      "turns": 17,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 5,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 2,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 24.371859296482413,
+        "specialTaken": 75.62814070351759,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 94.5864294435723,
+        "multiKOBattles": 0
+      },
+      "scenario": 71,
+      "opponent": "hoohmega",
+      "lineup": 0,
+      "seed": [
+        4357,
+        38823,
+        30959,
+        4488
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": true,
+      "damage": 138.16464979831315,
+      "activations": 0,
+      "turns": 23,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 2,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 138.16464979831318,
+        "multiKOBattles": 1
+      },
+      "scenario": 72,
+      "opponent": "dialgamega",
+      "lineup": 1,
+      "seed": [
+        32524,
+        11984,
+        53338,
+        7841
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 21,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 61.80904522613066,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 73,
+      "opponent": "palkiamega",
+      "lineup": 2,
+      "seed": [
+        60691,
+        50682,
+        10181,
+        11193
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 297.44924569507987,
+      "activations": 0,
+      "turns": 36,
+      "moves": 18,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 17,
+        "switchIns": 0,
+        "attackAttempts": 10,
+        "damagingActions": 10,
+        "directKOs": 3,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 434.17085427135675,
+        "specialTaken": 0,
+        "healing": 398.24120603015075,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 297.44924569507987,
+        "multiKOBattles": 1
+      },
+      "scenario": 74,
+      "opponent": "giratinamega",
+      "lineup": 3,
+      "seed": [
+        23322,
+        23843,
+        32560,
+        14545
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 100,
+      "activations": 0,
+      "turns": 16,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 100,
+        "multiKOBattles": 0
+      },
+      "scenario": 75,
+      "opponent": "reshirammega",
+      "lineup": 4,
+      "seed": [
+        51489,
+        62541,
+        54939,
+        17897
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": false,
+      "fainted": true,
+      "damage": 0,
+      "activations": 0,
+      "turns": 23,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 76,
+      "opponent": "zekrommega",
+      "lineup": 5,
+      "seed": [
+        14120,
+        35702,
+        11782,
+        21249
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": false,
+      "fainted": false,
+      "damage": 0,
+      "activations": 0,
+      "turns": 13,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 77,
+      "opponent": "xerneasmega",
+      "lineup": 6,
+      "seed": [
+        42287,
+        8863,
+        34160,
+        24601
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {
+          "ability: Orichalcum Pulse": 1
+        },
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": false,
+      "fainted": false,
+      "damage": 0,
+      "activations": 0,
+      "turns": 14,
+      "moves": 0,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 0,
+        "damagingActions": 0,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 0,
+        "multiKOBattles": 0
+      },
+      "scenario": 78,
+      "opponent": "yveltalmega",
+      "lineup": 7,
+      "seed": [
+        4918,
+        47561,
+        56539,
+        27953
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 210.84379387404152,
+      "activations": 0,
+      "turns": 18,
+      "moves": 4,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 5,
+        "switchIns": 1,
+        "attackAttempts": 4,
+        "damagingActions": 4,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 1,
+        "priorityKOs": 0,
+        "physicalTaken": 75.37688442211055,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 210.84379387404152,
+        "multiKOBattles": 0
+      },
+      "scenario": 79,
+      "opponent": "mewtwomegay",
+      "lineup": 8,
+      "seed": [
+        33085,
+        20722,
+        13382,
+        31306
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 21.153846153846157,
+      "activations": 0,
+      "turns": 29,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 4,
+        "switchIns": 2,
+        "attackAttempts": 2,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 55.27638190954774,
+        "specialTaken": 32.41206030150754,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 21.153846153846153,
+        "multiKOBattles": 0
+      },
+      "scenario": 80,
+      "opponent": "lugiamega",
+      "lineup": 2,
+      "seed": [
+        61252,
+        59420,
+        35761,
+        34658
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 48.44230769230768,
+      "activations": 0,
+      "turns": 20,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 3,
+        "switchIns": 1,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 50.502512562814076,
+        "specialTaken": 76.88442211055276,
+        "healing": 27.386934673366838,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 48.44230769230768,
+        "multiKOBattles": 0
+      },
+      "scenario": 81,
+      "opponent": "hoohmega",
+      "lineup": 3,
+      "seed": [
+        23884,
+        32581,
+        58140,
+        38010
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": true,
+      "damage": 163.1874457570981,
+      "activations": 0,
+      "turns": 32,
+      "moves": 5,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 6,
+        "switchIns": 2,
+        "attackAttempts": 4,
+        "damagingActions": 4,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 54.2713567839196,
+        "specialTaken": 71.10552763819096,
+        "healing": 50.00000000000001,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 163.1874457570981,
+        "multiKOBattles": 0
+      },
+      "scenario": 82,
+      "opponent": "dialgamega",
+      "lineup": 4,
+      "seed": [
+        52051,
+        5742,
+        14983,
+        41362
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 39.13043478260869,
+      "activations": 0,
+      "turns": 25,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 39.130434782608695,
+        "multiKOBattles": 0
+      },
+      "scenario": 83,
+      "opponent": "palkiamega",
+      "lineup": 5,
+      "seed": [
+        14682,
+        44440,
+        37361,
+        44714
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 122.20867869332034,
+      "activations": 0,
+      "turns": 33,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 3,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 77.8894472361809,
+        "specialTaken": 16.08040201005025,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 1,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 122.20867869332034,
+        "multiKOBattles": 0
+      },
+      "scenario": 84,
+      "opponent": "giratinamega",
+      "lineup": 6,
+      "seed": [
+        42849,
+        17601,
+        59740,
+        48066
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 91.2280701754386,
+      "activations": 0,
+      "turns": 16,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 100,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 91.2280701754386,
+        "multiKOBattles": 0
+      },
+      "scenario": 85,
+      "opponent": "reshirammega",
+      "lineup": 7,
+      "seed": [
+        5480,
+        56299,
+        16583,
+        51419
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": true,
+      "damage": 41.52046783625731,
+      "activations": 0,
+      "turns": 26,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 1,
+        "switchIns": 0,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 100,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 41.52046783625731,
+        "multiKOBattles": 0
+      },
+      "scenario": 86,
+      "opponent": "zekrommega",
+      "lineup": 8,
+      "seed": [
+        33647,
+        29460,
+        38962,
+        54771
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 180.15730138118286,
+      "activations": 0,
+      "turns": 19,
+      "moves": 4,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 5,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 150,
+        "healing": 50,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 180.15730138118286,
+        "multiKOBattles": 0
+      },
+      "scenario": 87,
+      "opponent": "xerneasmega",
+      "lineup": 9,
+      "seed": [
+        61814,
+        2622,
+        61341,
+        58123
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": true,
+      "damage": 300.96781391197635,
+      "activations": 0,
+      "turns": 55,
+      "moves": 6,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 6,
+        "switchIns": 0,
+        "attackAttempts": 6,
+        "damagingActions": 5,
+        "directKOs": 2,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 41.20603015075377,
+        "specialTaken": 58.79396984924623,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 300.96781391197635,
+        "multiKOBattles": 1
+      },
+      "scenario": 88,
+      "opponent": "yveltalmega",
+      "lineup": 0,
+      "seed": [
+        24445,
+        41319,
+        18184,
+        61475
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 166.8555240793201,
+      "activations": 0,
+      "turns": 17,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 3,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 2,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 69.09547738693468,
+        "specialTaken": 30.904522613065325,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 166.8555240793201,
+        "multiKOBattles": 0
+      },
+      "scenario": 89,
+      "opponent": "mewtwomegay",
+      "lineup": 1,
+      "seed": [
+        52612,
+        14480,
+        40562,
+        64827
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 23.076923076923084,
+      "activations": 0,
+      "turns": 24,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 4,
+        "switchIns": 2,
+        "attackAttempts": 2,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 54.27135678391959,
+        "specialTaken": 8.793969849246231,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 23.076923076923073,
+        "multiKOBattles": 0
+      },
+      "scenario": 90,
+      "opponent": "lugiamega",
+      "lineup": 2,
+      "seed": [
+        15243,
+        53178,
+        62941,
+        2643
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 25.538461538461544,
+      "activations": 0,
+      "turns": 21,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 3,
+        "switchIns": 1,
+        "attackAttempts": 2,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 28.391959798994975,
+        "specialTaken": 71.60804020100502,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 25.538461538461533,
+        "multiKOBattles": 0
+      },
+      "scenario": 91,
+      "opponent": "hoohmega",
+      "lineup": 3,
+      "seed": [
+        43410,
+        26339,
+        19784,
+        5995
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 126.39058472391805,
+      "activations": 0,
+      "turns": 23,
+      "moves": 2,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 4,
+        "switchIns": 1,
+        "attackAttempts": 2,
+        "damagingActions": 2,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 0,
+        "specialTaken": 75.37688442211055,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 126.39058472391807,
+        "multiKOBattles": 0
+      },
+      "scenario": 92,
+      "opponent": "dialgamega",
+      "lineup": 4,
+      "seed": [
+        6042,
+        65037,
+        42163,
+        9348
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 190.14212359095197,
+      "activations": 0,
+      "turns": 34,
+      "moves": 9,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 9,
+        "switchIns": 1,
+        "attackAttempts": 6,
+        "damagingActions": 6,
+        "directKOs": 4,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 71.10552763819095,
+        "specialTaken": 92.71356783919597,
+        "healing": 142.71356783919597,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 190.14212359095197,
+        "multiKOBattles": 1
+      },
+      "scenario": 93,
+      "opponent": "palkiamega",
+      "lineup": 5,
+      "seed": [
+        34209,
+        38198,
+        64542,
+        12700
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 176.07400184191994,
+      "activations": 0,
+      "turns": 25,
+      "moves": 4,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 4,
+        "switchIns": 0,
+        "attackAttempts": 4,
+        "damagingActions": 4,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 76.3819095477387,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 176.0740018419199,
+        "multiKOBattles": 0
+      },
+      "scenario": 94,
+      "opponent": "giratinamega",
+      "lineup": 6,
+      "seed": [
+        62376,
+        11359,
+        21385,
+        16052
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 43.895348837209305,
+      "activations": 0,
+      "turns": 20,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 0,
+        "switchIns": 0,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 100,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 43.8953488372093,
+        "multiKOBattles": 0
+      },
+      "scenario": 95,
+      "opponent": "reshirammega",
+      "lineup": 7,
+      "seed": [
+        25007,
+        50057,
+        43764,
+        19404
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 38.888888888888886,
+      "activations": 0,
+      "turns": 13,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 1,
+        "switchIns": 0,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 100,
+        "specialTaken": 0,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 38.888888888888886,
+        "multiKOBattles": 0
+      },
+      "scenario": 96,
+      "opponent": "zekrommega",
+      "lineup": 8,
+      "seed": [
+        53174,
+        23218,
+        606,
+        22756
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 137.170936135049,
+      "activations": 0,
+      "turns": 15,
+      "moves": 3,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 4,
+        "switchIns": 1,
+        "attackAttempts": 3,
+        "damagingActions": 3,
+        "directKOs": 0,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 39.698492462311556,
+        "specialTaken": 60.301507537688444,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 137.17093613504898,
+        "multiKOBattles": 0
+      },
+      "scenario": 97,
+      "opponent": "xerneasmega",
+      "lineup": 9,
+      "seed": [
+        15805,
+        61916,
+        22985,
+        26108
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "win",
+      "transformed": true,
+      "fainted": false,
+      "damage": 437.1335657017612,
+      "activations": 0,
+      "turns": 18,
+      "moves": 11,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 11,
+        "switchIns": 0,
+        "attackAttempts": 10,
+        "damagingActions": 10,
+        "directKOs": 6,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 86.68341708542712,
+        "specialTaken": 0,
+        "healing": 47.73869346733668,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 437.1335657017612,
+        "multiKOBattles": 1
+      },
+      "scenario": 98,
+      "opponent": "yveltalmega",
+      "lineup": 0,
+      "seed": [
+        43972,
+        35077,
+        45364,
+        29461
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    },
+    {
+      "outcome": "loss",
+      "transformed": true,
+      "fainted": true,
+      "damage": 100,
+      "activations": 0,
+      "turns": 24,
+      "moves": 1,
+      "roleMetricsVersion": 1,
+      "roleMetrics": {
+        "activeTurns": 2,
+        "switchIns": 1,
+        "attackAttempts": 1,
+        "damagingActions": 1,
+        "directKOs": 1,
+        "setupKOs": 0,
+        "revengeKOs": 0,
+        "priorityKOs": 0,
+        "physicalTaken": 43.969849246231156,
+        "specialTaken": 18.09045226130653,
+        "healing": 0,
+        "allyHealing": 0,
+        "friendlyDamage": 0,
+        "selfBoostStages": 0,
+        "allyBoostStages": 0,
+        "foeDebuffStages": 0,
+        "foeStatuses": 0,
+        "protectionEvents": 0,
+        "pivotExits": 0,
+        "hazardsSet": 0,
+        "hazardsRemoved": 0,
+        "hazardDamage": 0,
+        "damage": 100,
+        "multiKOBattles": 0
+      },
+      "scenario": 99,
+      "opponent": "mewtwomegay",
+      "lineup": 1,
+      "seed": [
+        6603,
+        8238,
+        2207,
+        32813
+      ],
+      "utility": {
+        "moves": {},
+        "abilityEvents": {},
+        "poisonEvents": 0
+      }
+    }
+  ],
+  "sourceCommit": "3617cdab8f961df1e8255f6a937277f7af0da0d5",
+  "workflowRun": "49008765055"
+}
