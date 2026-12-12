@@ -59,33 +59,30 @@ test('AI accounts for known defensive abilities, weather and terrain',()=>{
  assert.ok(scoreMove(dex,dex.moves.get('Toxic'),form,{...foe,ability:'Dead Host'},{difficulty:'hard'})<0);
 });
 
-test('team-preview lead scoring can bench the Mega and selects two distinct Doubles leads',()=>{
+test('closed-preview leads depend only on the AI party and strategy',()=>{
  const party=[
   {details:'Jolteon, L100',item:'Jolteonite',ability:'Volt Absorb',condition:'100/100',moves:['Thunderbolt','Protect']},
   {details:'Swampert, L100',item:'Leftovers',ability:'Torrent',condition:'100/100',moves:['Surf','Earthquake','Stealth Rock','Protect']},
   {details:'Ludicolo, L100',item:'Life Orb',ability:'Swift Swim',condition:'100/100',moves:['Energy Ball','Scald','Fake Out','Protect']}
  ];
- const foes=['Golem, L100','Rhyperior, L100'];
- for(const difficulty of ['normal','hard']){
-  const single=chooseLeads(dex,party,foes,{difficulty});
-  assert.equal(single.length,1);assert.notEqual(single[0],1);
-  const doubles=chooseLeads(dex,party,foes,{difficulty,doubles:true});
-  assert.deepEqual([...doubles].sort(),[2,3]);
+ for(const difficulty of ['easy','normal','hard'])for(const doubles of [false,true]){
+  const expected=chooseLeads(dex,party,[],{difficulty,doubles,rng:()=>.2});
+  assert.deepEqual(chooseLeads(dex,party,['Golem, L100','Rhyperior, L100'],{difficulty,doubles,rng:()=>.2}),expected);
+  assert.deepEqual(chooseLeads(dex,party,['Pelipper, L100','Charizard, L100'],{difficulty,doubles,rng:()=>.2}),expected);
+  assert.equal(expected.length,doubles?2:1);assert.equal(new Set(expected).size,expected.length);
  }
- assert.deepEqual(chooseLeads(dex,party,foes,{difficulty:'easy',rng:()=>.99}),[3]);
- assert.deepEqual(chooseLeads(dex,[party[0]],foes,{difficulty:'hard'}),[1]);
+ assert.deepEqual(chooseLeads(dex,[party[0]],[],{difficulty:'hard'}),[1]);
 });
-test('AI reads public preview species and emits a full team order',()=>{
- const ai=Object.create(ArenaAI.prototype);
- ai.arenaDex=dex;ai.difficulty='hard';ai.rng=()=>.1;ai.previewSpecies=new Map();
- ai.observe('|poke|p1|Golem, L100|');
- ai.observe('|poke|p1|Rhyperior, L100|');
- assert.deepEqual(ai.previewSpecies.get('p1'),['Golem, L100','Rhyperior, L100']);
- const party=[
-  {details:'Jolteon',item:'Jolteonite',ability:'Volt Absorb',condition:'100/100',moves:['Thunderbolt']},
-  {details:'Swampert',item:'Leftovers',ability:'Torrent',condition:'100/100',moves:['Surf','Stealth Rock']}
- ];
+test('AI ignores opponent preview messages, retaining no opponent team preview map',()=>{
+ const ai=new ArenaAI({},dex,{battle:{gameType:'singles'}},{difficulty:'hard',rng:()=>.1});
+ ai.observe('|poke|p1|Golem, L100|');ai.observe('|poke|p1|Rhyperior, L100|');
+ assert.equal(ai.previewSpecies,undefined);
+ const party=[{details:'Jolteon',item:'Jolteonite',ability:'Volt Absorb',condition:'100/100',moves:['Thunderbolt']},{details:'Swampert',item:'Leftovers',ability:'Torrent',condition:'100/100',moves:['Surf','Stealth Rock']}];
  let choice;ai.choose=x=>{choice=x;};
- ai.choosePreview({side:{id:'p2',pokemon:party}});
- assert.equal(choice,'team 21');
+ ai.receiveRequest({teamPreview:true,side:{id:'p2',pokemon:party}});
+ const first=choice;
+ ai.observe('|clearpoke|');ai.observe('|poke|p1|Charizard, L100|');
+ ai.receiveRequest({teamPreview:true,side:{id:'p2',pokemon:party}});
+ assert.equal(choice,first);assert.match(choice,/^team (12|21)$/);
+ assert.equal(ai.arenaBattle,undefined);
 });

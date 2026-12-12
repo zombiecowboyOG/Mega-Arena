@@ -5,6 +5,7 @@ import {makeTrainerTeam} from './trainers.js';
 import {requireValidTeam} from './validation.js';
 import {alivePokemon,leadChoice,megaSuffix,moveChoice} from './doubles.js';
 import {ArenaAI,scoreAction,estimateAttack,predictedForm,chooseLeads} from './arena-ai.js';
+import {publicBattleView,isPublicBattleView} from './ai-public-state.js';
 import {movesFirst,guardMove,spreadMove} from './tactics.js';
 import {trickRoomEdge} from './strategy.js';
 import {usefulSwitch} from './ai-combat.js';
@@ -46,6 +47,7 @@ export function multiRewards(p){const n=validMulti(p)?Object.values(p.records).f
 const targeted=new Set(['normal','any','adjacentFoe','adjacentAlly','adjacentAllyOrSelf']);
 export function multiTargets(battle,side,target){
  if(!targeted.has(target))return null;
+ if(isPublicBattleView(battle))return battle.targetGeometry?.targets[target]||[];
  const own=battle.sides.find(s=>s.id===side)?.active[0];if(!own)return [];
  const candidates=battle.sides.flatMap(s=>s.active.filter(Boolean)).filter(p=>!p.fainted&&p.hp>0).map(p=>({p,loc:own.getLocOf(p),ally:battle.gameType==='freeforall'?p.side.id===side:own.isAlly(p),self:p===own}));
  return candidates.filter(x=>(target==='adjacentFoe'?!x.ally:target==='adjacentAlly'?x.ally&&!x.self:target==='adjacentAllyOrSelf'?x.ally:!x.self)&&(!battle.validTargetLoc||battle.validTargetLoc(x.loc,own,target))).map(({p,loc,ally,self})=>({loc,ally,self,side:p.side.id,name:(p.illusion||p).species.name,hp:Math.ceil(100*p.hp/p.maxhp)}));
@@ -64,17 +66,18 @@ export function multiChoices(battle,side,request,{mega=false}={}){
   const targets=multiTargets(battle,side,m.target),suffix=mega?megaSuffix(active):'';
   if(targets===null)out.push({command:moveChoice(i+1,null,suffix),label:m.move,move:m});
   else if(targets.length)for(const t of targets)out.push({command:moveChoice(i+1,t.loc,suffix),label:m.move+' → '+t.name+(t.ally?' (ally)':''),move:m,target:t});
-  else{const own=battle.sides.find(s=>s.id===side)?.active[0],self=own?.getLocOf(own)||-1,preferred=m.target==='adjacentAlly'?self===-1?-2:-1:m.target==='adjacentAllyOrSelf'?self:1,loc=own&&battle.validTargetLoc?[preferred,1,2,3,-1,-2,-3].find(n=>battle.validTargetLoc(n,own,m.target))||preferred:preferred;out.push({command:moveChoice(i+1,loc,suffix),label:m.move+' (empty target)',move:m});}
+  else{const safe=isPublicBattleView(battle),own=safe?null:battle.sides.find(s=>s.id===side)?.active[0],self=safe?battle.targetGeometry?.selfLoc||-1:own?.getLocOf(own)||-1,preferred=m.target==='adjacentAlly'?self===-1?-2:-1:m.target==='adjacentAllyOrSelf'?self:1,loc=safe?([preferred,1,2,3,-1,-2,-3].find(n=>battle.targetGeometry?.legal[m.target]?.includes(n))||preferred):own&&battle.validTargetLoc?[preferred,1,2,3,-1,-2,-3].find(n=>battle.validTargetLoc(n,own,m.target))||preferred:preferred;out.push({command:moveChoice(i+1,loc,suffix),label:m.move+' (empty target)',move:m});}
  }
  if(!active.trapped)out.push(...switches);
  return out;
 }
 export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.random,observer=null){
+ const party=r.side?.pokemon||[];
+ if(r.teamPreview){const picks=chooseLeads(dex,party,[],{difficulty,rng});return picks.length?leadChoice(picks,party.length):'default';}
  const ai=observer||new ArenaAI({},dex,{battle},{difficulty,rng});
- const party=r.side?.pokemon||[],own=battle?.sides?.find(s=>s.id===side),self=own?.active?.[0];
- const opponents=(battle?.sides||[]).filter(s=>s&&s!==own&&(battle.gameType==='freeforall'||Number(s.id.slice(1))%2!==Number(side.slice(1))%2));
- const preview=opponents.flatMap(s=>ai.previewSpecies.get(s.id)||[]);
- if(r.teamPreview){const picks=chooseLeads(dex,party,preview,{difficulty,rng});return picks.length?leadChoice(picks,party.length):'default';}
+ battle=isPublicBattleView(battle)?publicBattleView(battle,side):observer?observer.viewFor(side):publicBattleView(battle,side);
+ const own=battle.sides.find(s=>s.id===side),self=own?.active?.[0];
+ const opponents=battle.sides.filter(s=>s&&s!==own&&(battle.gameType==='freeforall'||Number(s.id.slice(1))%2!==Number(side.slice(1))%2));
  const targets=multiTargets(battle,side,'adjacentFoe')||[],ally=(multiTargets(battle,side,'adjacentAlly')||[])[0];
  const publicMon=t=>{const s=battle.sides.find(s=>s.id===t?.side),p=s?.active[0];return ai.publicFoe(p,s);};
  const foes=targets.map(publicMon),primary=targets[0]?.side||opponents[0]?.id;
@@ -157,7 +160,7 @@ export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest
   if(line.startsWith('|request|')){const r=JSON.parse(line.slice(9)||'null');if(checkRoyal(side))return;if(!r||r.wait)continue;if(side==='p1'){request=lastRequest=r;onRequest(r,stream.battle);}else{
    let command;
    if(aiRecovery.get(side)==='await-request'){aiRecovery.set(side,'default-sent');command='default';}
-   else{aiRecovery.delete(side);command=chooseAI(dex,stream.battle,side,r,difficulty,Math.random,observers[side])||'default';}
+   else{aiRecovery.delete(side);command=chooseAI(dex,observers[side].viewFor(side,!!r.teamPreview),side,r,difficulty,Math.random,observers[side])||'default';}
    lastAIChoice.set(side,command);await write(side,command);
   }continue;}
   if(side!=='p1'||!line.startsWith('|'))continue;
