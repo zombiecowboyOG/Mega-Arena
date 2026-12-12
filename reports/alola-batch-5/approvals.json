@@ -1,0 +1,255 @@
+{
+  "benchmarkRun": "48999344549",
+  "approved": [
+    "palossandmega"
+  ],
+  "approvedFormats": {
+    "palossandmega": [
+      "singles",
+      "doubles"
+    ],
+    "pyukumukumega": [
+      "singles"
+    ],
+    "silvallymega": [
+      "singles",
+      "doubles"
+    ],
+    "miniormega": [
+      "singles"
+    ]
+  },
+  "approvedSets": {
+    "palossandmega": {
+      "singles": {
+        "species": "Palossand",
+        "item": "Palossandite",
+        "ability": "Water Compaction",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Shadow Ball",
+          "Earth Power",
+          "Shore Up",
+          "Stealth Rock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Palossand",
+        "item": "Palossandite",
+        "ability": "Water Compaction",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Shadow Ball",
+          "Earth Power",
+          "Shore Up",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "pyukumukumega": {
+      "singles": {
+        "species": "Pyukumuku",
+        "item": "Pyukumukuite",
+        "ability": "Unaware",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Recover",
+          "Toxic",
+          "Rest",
+          "Taunt"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "silvallymega": {
+      "singles": {
+        "species": "Silvally",
+        "item": "Silvallyite",
+        "ability": "RKS System",
+        "nature": "Naive",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Hyper Voice",
+          "Multi-Attack",
+          "Draco Meteor",
+          "Flamethrower"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Silvally",
+        "item": "Silvallyite",
+        "ability": "RKS System",
+        "nature": "Naive",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Multi-Attack",
+          "Draco Meteor",
+          "Flamethrower",
+          "Hyper Voice"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "miniormega": {
+      "singles": {
+        "species": "Minior",
+        "item": "Miniorite",
+        "ability": "Shields Down",
+        "nature": "Naive",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Power Gem",
+          "Acrobatics",
+          "Calm Mind",
+          "Earth Power"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "provisional": {
+    "silvallymega": "Normal-type stone only; alternative Memory typings pending"
+  },
+  "pending": [
+    {
+      "focus": "pyukumukumega",
+      "format": "doubles",
+      "variant": "support"
+    },
+    {
+      "focus": "miniormega",
+      "format": "doubles",
+      "variant": "smash-redirect"
+    },
+    {
+      "focus": "komalamega",
+      "format": "singles",
+      "variant": "bulky"
+    },
+    {
+      "focus": "komalamega",
+      "format": "doubles",
+      "variant": "room"
+    },
+    {
+      "focus": "turtonatormega",
+      "format": "singles",
+      "variant": "reliable"
+    },
+    {
+      "focus": "turtonatormega",
+      "format": "doubles",
+      "variant": "room"
+    },
+    {
+      "focus": "silvallymega",
+      "format": "singles",
+      "variant": "steel"
+    },
+    {
+      "focus": "silvallymega",
+      "format": "doubles",
+      "variant": "steel"
+    },
+    {
+      "focus": "silvallymega",
+      "format": "singles",
+      "variant": "fairy"
+    },
+    {
+      "focus": "silvallymega",
+      "format": "doubles",
+      "variant": "fairy"
+    },
+    {
+      "focus": "silvallymega",
+      "format": "singles",
+      "variant": "ground"
+    },
+    {
+      "focus": "silvallymega",
+      "format": "doubles",
+      "variant": "ground"
+    }
+  ],
+  "canonicalChanges": false,
+  "notes": "Approved baseline builds locked, unapproved baseline configurations preserved pending retest. No Mega stat, ability or type revisions."
+}
