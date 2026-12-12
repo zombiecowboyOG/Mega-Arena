@@ -1,5 +1,5 @@
 {
-  "status": "pending competitive review",
+  "status": "eight approved; four retests pending",
   "canonicalChanges": false,
   "plan": {
     "centiskorchmega": {
@@ -252,5 +252,53 @@
     "hatterenemega": "non-Drought Trick Room",
     "alcremiemega": "Garchomp immediate physical damage and spread coverage, Decorate and healing support"
   },
-  "notes": "Native Galar next six, regional evolutions deferred. Legal sets/teams and real transformations required before benchmark. No added moves, stats or ability changes. Sugar Rush and Grappling Master require move utility telemetry; Polteageist Water STAB not assumed."
+  "notes": "Native Galar next six, regional evolutions deferred. Legal sets/teams and real transformations required before benchmark. No added moves, stats or ability changes. Sugar Rush and Grappling Master require move utility telemetry; Polteageist Water STAB not assumed. Octolock and Grappling Master AI evaluation uses public trap flags, likely survivability, existing defensive drops and immediate KO opportunity. Polteageist Scald is injected only in its experimental benchmark. Alcremie retains moves with physical Defense investment. All reference teams and seeds preserved.",
+  "retestRevisions": {
+    "grapploctmega:singles": {
+      "moves": [
+        "Drain Punch",
+        "Liquidation",
+        "Octolock",
+        "Sucker Punch"
+      ]
+    },
+    "grapploctmega:doubles": {
+      "moves": [
+        "Drain Punch",
+        "Liquidation",
+        "Octolock",
+        "Protect"
+      ]
+    },
+    "polteageistmega:doubles": {
+      "moves": [
+        "Shadow Ball",
+        "Giga Drain",
+        "Scald",
+        "Protect"
+      ]
+    },
+    "alcremiemega:singles": {
+      "nature": "Bold",
+      "evs": {
+        "hp": 252,
+        "def": 252,
+        "spa": 4
+      },
+      "moves": [
+        "Draining Kiss",
+        "Mystical Fire",
+        "Recover",
+        "Calm Mind"
+      ]
+    }
+  },
+  "auditFlags": [
+    {
+      "focus": "hatterenemega",
+      "format": "doubles",
+      "winRate": 77,
+      "reason": "Dedicated Trick Room; monitor during eventual balance audit"
+    }
+  ]
 }

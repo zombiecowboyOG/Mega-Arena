@@ -1,0 +1,338 @@
+{
+  "benchmarkRun": "49021079390",
+  "approved": [
+    "centiskorchmega",
+    "hatterenemega",
+    "grimmsnarlmega"
+  ],
+  "approvedFormats": {
+    "centiskorchmega": [
+      "singles",
+      "doubles"
+    ],
+    "polteageistmega": [
+      "singles"
+    ],
+    "hatterenemega": [
+      "singles",
+      "doubles"
+    ],
+    "grimmsnarlmega": [
+      "singles",
+      "doubles"
+    ],
+    "alcremiemega": [
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "centiskorchmega": {
+      "singles": {
+        "species": "Centiskorch",
+        "item": "Centiskorchite",
+        "ability": "Flash Fire",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Fire Lash",
+          "Leech Life",
+          "Power Whip",
+          "Coil"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Centiskorch",
+        "item": "Centiskorchite",
+        "ability": "Flash Fire",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Fire Lash",
+          "Leech Life",
+          "Power Whip",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "polteageistmega": {
+      "singles": {
+        "species": "Polteageist",
+        "item": "Polteageistite",
+        "ability": "Weak Armor",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Shadow Ball",
+          "Giga Drain",
+          "Stored Power",
+          "Shell Smash"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "hatterenemega": {
+      "singles": {
+        "species": "Hatterene",
+        "item": "Hatterenite",
+        "ability": "Magic Bounce",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Expanding Force",
+          "Dazzling Gleam",
+          "Mystical Fire",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Hatterene",
+        "item": "Hatterenite",
+        "ability": "Magic Bounce",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Expanding Force",
+          "Dazzling Gleam",
+          "Mystical Fire",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "grimmsnarlmega": {
+      "singles": {
+        "species": "Grimmsnarl",
+        "item": "Grimmsnarlite",
+        "ability": "Prankster",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Spirit Break",
+          "Darkest Lariat",
+          "Drain Punch",
+          "Bulk Up"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Grimmsnarl",
+        "item": "Grimmsnarlite",
+        "ability": "Prankster",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Spirit Break",
+          "Darkest Lariat",
+          "Drain Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "alcremiemega": {
+      "doubles": {
+        "species": "Alcremie",
+        "item": "Alcremiite",
+        "ability": "Sweet Veil",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Draining Kiss",
+          "Decorate",
+          "Recover",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "grapploctmega",
+      "format": "singles",
+      "variant": "octolock-ai"
+    },
+    {
+      "focus": "grapploctmega",
+      "format": "doubles",
+      "variant": "octolock-ai"
+    },
+    {
+      "focus": "polteageistmega",
+      "format": "doubles",
+      "variant": "scald"
+    },
+    {
+      "focus": "alcremiemega",
+      "format": "singles",
+      "variant": "physical-bulk"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "centiskorchmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 68,
+      "megaAbility": "Thermal Coil"
+    },
+    {
+      "focus": "centiskorchmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 62,
+      "megaAbility": "Thermal Coil"
+    },
+    {
+      "focus": "polteageistmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Storm Drain"
+    },
+    {
+      "focus": "hatterenemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Psychic Surge"
+    },
+    {
+      "focus": "hatterenemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 77,
+      "megaAbility": "Psychic Surge"
+    },
+    {
+      "focus": "grimmsnarlmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 63,
+      "megaAbility": "Fur Coat"
+    },
+    {
+      "focus": "grimmsnarlmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Fur Coat"
+    },
+    {
+      "focus": "alcremiemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Sugar Rush"
+    }
+  ],
+  "auditFlags": [
+    {
+      "focus": "hatterenemega",
+      "format": "doubles",
+      "winRate": 77,
+      "reason": "Dedicated Trick Room; monitor during eventual balance audit"
+    }
+  ],
+  "notes": "Eight configurations approved; four retests. Scald is an experimental Polteageist learnset addition confined to benchmark process. Grapploct sets unchanged; Octolock AI uses observable states and discounted future utility."
+}

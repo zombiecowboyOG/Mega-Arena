@@ -40,6 +40,7 @@ export function abilityFactor(move,form,foe,context={}){
  if(context.dynamicAware&&attack==='solarpower'&&move.category==='Special'&&['sunnyday','desolateland'].includes(context.weather))f*=1.5;
  if(['hugepower','purepower'].includes(attack)&&move.category==='Physical')f*=2;
  if(attack==='strongjaw'&&move.flags?.bite)f*=1.5;
+ if(attack==='grapplingmaster'&&move.flags?.contact&&(foe.bound||foe.octolocked||foe.visiblyTrapped))f*=1.3;
  if(attack==='ironfist'&&move.flags?.punch)f*=1.2;
  if(attack==='toughclaws'&&move.flags?.contact)f*=1.3;
  if(attack==='technician'&&(context.effectivePower??move.basePower)>0&&(context.effectivePower??move.basePower)<=60)f*=1.5;
@@ -175,6 +176,18 @@ export function scoreMove(dex,move,form,foe,context={}){
   if(move.id==='dnashiftspeed'&&context.speedDisadvantage&&incoming<hp*.25&&next.spe>now.spe*1.4&&damage<foeHP)return 85;
   if(move.id==='dnashiftnormal'&&incoming<hp*.28&&hp>.55&&Math.max(next.atk,next.spa)>Math.max(now.atk,now.spa)*1.25)return 90;
   return -60;
+ }
+ // Octolock exchanges a turn for trapping and end-of-turn defensive drops.
+ // Value only visible effects and discounted future attacks; avoid repeat,
+ // reflection, immunity to status and likely immediate knockout.
+ if(move.id==='octolock'&&id(context.ability)==='grapplingmaster'&&context.difficulty!=='easy'){
+  const fa=id(foe.ability||''),inc=context.incoming??.25;
+  if(foe.octolocked||foe.substitute||foe.types?.includes('Ghost')||['goodasgold','magicbounce','contrary'].includes(fa)||hp<.30||inc>=hp*.85)return -130;
+  if((context.bestDamage||0)>=foeHP*.95||foeHP<.30)return -85;
+  const dropsBlocked=['clearbody','whitesmoke','fullmetalbody','mirrorarmor'].includes(fa)||id(foe.item||'')==='clearamulet'||(foe.boosts?.def??0)<=-6&&(foe.boosts?.spd??0)<=-6;
+  const safe=inc<hp*.25?1:inc<hp*.5?.7:.35;
+  const gain=(dropsBlocked?55:145)*safe;
+  return Math.max(10,gain*(context.doubles?.85:1)+(foe.visiblyTrapped||foe.bound?0:18));
  }
  if(context.supportAware){const score=supportTrialScore(move,form,foe,context);if(score!==null)return score;}
  if(context.counterAware&&['wobbuffet','wobbuffetmega'].includes(form.id)){const score=counterattackScore(dex,move,form,foe,context);if(score!==null)return score;}
@@ -393,7 +406,7 @@ export class ArenaAI extends RandomPlayerAI {
   const known=this.observedAbilities.get(key)||(new Set(abilities).size===1?abilities[0]:'');
   const record=this.observedMoves.get(key),item=this.observedItems.get(key);
   // Public health is a percentage, not the opposing exact HP or EV spread.
-  return {types:this.observedTypes?.get(key)||s?.types||[],weightkg:s?.weightkg,mega:!!s?.isMega,baseStats:s?.baseStats||{hp:85,atk:85,def:85,spa:85,spd:85,spe:85},hp:p.maxhp?Math.ceil(100*p.hp/p.maxhp)/100:1,status:p.status||'',boosts:p.boosts||{},ability:known,grounded:!(this.observedTypes?.get(key)||s?.types||[]).includes('Flying')&&id(known)!=='levitate'&&id(item||'')!=='airballoon',item,itemKnown:this.observedItems.has(key),moves:[...(record?.moves||[])].map(n=>this.arenaDex.moves.get(n)),lastMove:record?.last||'',lastMoveCategory:record?.last?this.arenaDex.moves.get(record.last).category:'',powerSplit:!!p.volatiles?.powersplit,substitute:!!p.volatiles?.substitute,taunt:!!p.volatiles?.taunt,encore:!!p.volatiles?.encore,seeded:!!p.volatiles?.leechseed,bound:!!p.volatiles?.partiallytrapped,yawn:!!p.volatiles?.yawn,protectLast:!!p.volatiles?.stall,conditions:side?.sideConditions||{},tailwind:!!side?.sideConditions?.tailwind};
+  return {types:this.observedTypes?.get(key)||s?.types||[],weightkg:s?.weightkg,mega:!!s?.isMega,baseStats:s?.baseStats||{hp:85,atk:85,def:85,spa:85,spd:85,spe:85},hp:p.maxhp?Math.ceil(100*p.hp/p.maxhp)/100:1,status:p.status||'',boosts:p.boosts||{},ability:known,grounded:!(this.observedTypes?.get(key)||s?.types||[]).includes('Flying')&&id(known)!=='levitate'&&id(item||'')!=='airballoon',item,itemKnown:this.observedItems.has(key),moves:[...(record?.moves||[])].map(n=>this.arenaDex.moves.get(n)),lastMove:record?.last||'',lastMoveCategory:record?.last?this.arenaDex.moves.get(record.last).category:'',powerSplit:!!p.volatiles?.powersplit,substitute:!!p.volatiles?.substitute,taunt:!!p.volatiles?.taunt,encore:!!p.volatiles?.encore,seeded:!!p.volatiles?.leechseed,bound:!!p.volatiles?.partiallytrapped,octolocked:!!p.volatiles?.octolock,visiblyTrapped:!!(p.volatiles?.trapped||p.volatiles?.meanlook),yawn:!!p.volatiles?.yawn,protectLast:!!p.volatiles?.stall,conditions:side?.sideConditions||{},tailwind:!!side?.sideConditions?.tailwind};
  }
  incoming(form,own,foe,ctx){
   if(!foe.types.length)return 0;
