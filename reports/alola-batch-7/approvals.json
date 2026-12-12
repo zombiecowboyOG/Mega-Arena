@@ -2,7 +2,11 @@
   "benchmarkRun": "49003945073",
   "approved": [
     "tapubulumega",
-    "tapufinimega"
+    "tapufinimega",
+    "tapukokomega",
+    "tapulelemega",
+    "solgaleomega",
+    "lunalamega"
   ],
   "approvedFormats": {
     "tapubulumega": [
@@ -10,6 +14,22 @@
       "doubles"
     ],
     "tapufinimega": [
+      "singles",
+      "doubles"
+    ],
+    "tapukokomega": [
+      "singles",
+      "doubles"
+    ],
+    "tapulelemega": [
+      "singles",
+      "doubles"
+    ],
+    "solgaleomega": [
+      "singles",
+      "doubles"
+    ],
+    "lunalamega": [
       "singles",
       "doubles"
     ]
@@ -122,80 +142,225 @@
           "spe": 31
         }
       }
+    },
+    "tapukokomega": {
+      "singles": {
+        "species": "Tapu Koko",
+        "item": "Tapu Kokonite",
+        "ability": "Electric Surge",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Dazzling Gleam",
+          "Volt Switch",
+          "Grass Knot"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Tapu Koko",
+        "item": "Tapu Kokonite",
+        "ability": "Electric Surge",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Dazzling Gleam",
+          "Electroweb",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "tapulelemega": {
+      "singles": {
+        "species": "Tapu Lele",
+        "item": "Tapu Lelite",
+        "ability": "Psychic Surge",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Moonblast",
+          "Focus Blast",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Tapu Lele",
+        "item": "Tapu Lelite",
+        "ability": "Psychic Surge",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Moonblast",
+          "Focus Blast",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "solgaleomega": {
+      "singles": {
+        "species": "Solgaleo",
+        "item": "Solgaleoite",
+        "ability": "Full Metal Body",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sunsteel Strike",
+          "Psychic Fangs",
+          "Close Combat",
+          "Morning Sun"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Solgaleo",
+        "item": "Solgaleoite",
+        "ability": "Full Metal Body",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sunsteel Strike",
+          "Psychic Fangs",
+          "Close Combat",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "lunalamega": {
+      "singles": {
+        "species": "Lunala",
+        "item": "Lunalaite",
+        "ability": "Shadow Shield",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Moongeist Beam",
+          "Moonblast",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Lunala",
+        "item": "Lunalaite",
+        "ability": "Shadow Shield",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Moongeist Beam",
+          "Moonblast",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
     }
   },
-  "pending": [
-    {
-      "focus": "tapukokomega",
-      "format": "singles",
-      "variant": "special"
-    },
-    {
-      "focus": "tapukokomega",
-      "format": "singles",
-      "variant": "mixed"
-    },
-    {
-      "focus": "tapukokomega",
-      "format": "doubles",
-      "variant": "special"
-    },
-    {
-      "focus": "tapukokomega",
-      "format": "doubles",
-      "variant": "mixed"
-    },
-    {
-      "focus": "tapulelemega",
-      "format": "singles",
-      "variant": "immediate"
-    },
-    {
-      "focus": "tapulelemega",
-      "format": "doubles",
-      "variant": "immediate"
-    },
-    {
-      "focus": "solgaleomega",
-      "format": "singles",
-      "variant": "standard"
-    },
-    {
-      "focus": "solgaleomega",
-      "format": "singles",
-      "variant": "legendary"
-    },
-    {
-      "focus": "solgaleomega",
-      "format": "doubles",
-      "variant": "standard"
-    },
-    {
-      "focus": "solgaleomega",
-      "format": "doubles",
-      "variant": "legendary"
-    },
-    {
-      "focus": "lunalamega",
-      "format": "singles",
-      "variant": "standard"
-    },
-    {
-      "focus": "lunalamega",
-      "format": "singles",
-      "variant": "legendary"
-    },
-    {
-      "focus": "lunalamega",
-      "format": "doubles",
-      "variant": "standard"
-    },
-    {
-      "focus": "lunalamega",
-      "format": "doubles",
-      "variant": "legendary"
-    }
-  ],
+  "pending": [],
   "legendaryPanel": [
     "lugiamega",
     "hoohmega",
@@ -209,5 +374,118 @@
     "mewtwomegay"
   ],
   "canonicalChanges": false,
-  "notes": "Approved Bulu and Fini baseline sets locked. Standard retests preserve opposing lineups, focus teammates and seeds; restricted legendary comparison substitutes the ten specified legendary Mega opponent teams, retaining focus teammates and seeds."
+  "notes": "Approved Bulu and Fini baseline sets locked. Standard retests preserve opposing lineups, focus teammates and seeds; restricted legendary comparison substitutes the ten specified legendary Mega opponent teams, retaining focus teammates and seeds. All retested species approved. Koko special build selected in both formats, Lele uses legal Psychic in lieu of Expanding Force. Solgaleo and Lunala evaluated against restricted legendary peers; this classification is for balance comparisons only, not a change to mode eligibility. No canonical changes.",
+  "finalSelections": {
+    "tapukokomega:singles": {
+      "variant": "special",
+      "winRate": 56.00000000000001
+    },
+    "tapukokomega:doubles": {
+      "variant": "special",
+      "winRate": 42
+    },
+    "tapulelemega:singles": {
+      "variant": "immediate",
+      "winRate": 71
+    },
+    "tapulelemega:doubles": {
+      "variant": "immediate",
+      "winRate": 49
+    },
+    "solgaleomega:singles": {
+      "variant": "legendary",
+      "winRate": 68
+    },
+    "solgaleomega:doubles": {
+      "variant": "legendary",
+      "winRate": 36
+    },
+    "lunalamega:singles": {
+      "variant": "legendary",
+      "winRate": 64
+    },
+    "lunalamega:doubles": {
+      "variant": "legendary",
+      "winRate": 68
+    }
+  },
+  "retestRun": "49005134226",
+  "restrictedLegendary": [
+    "solgaleomega",
+    "lunalamega"
+  ],
+  "legendaryComparisons": [
+    {
+      "focus": "solgaleomega",
+      "format": "singles",
+      "variant": "standard",
+      "winRate": 78.57142857142857,
+      "wins": 77,
+      "losses": 21,
+      "limited": 2
+    },
+    {
+      "focus": "solgaleomega",
+      "format": "singles",
+      "variant": "legendary",
+      "winRate": 68,
+      "wins": 68,
+      "losses": 32,
+      "limited": 0
+    },
+    {
+      "focus": "solgaleomega",
+      "format": "doubles",
+      "variant": "standard",
+      "winRate": 73,
+      "wins": 73,
+      "losses": 27,
+      "limited": 0
+    },
+    {
+      "focus": "solgaleomega",
+      "format": "doubles",
+      "variant": "legendary",
+      "winRate": 36,
+      "wins": 36,
+      "losses": 64,
+      "limited": 0
+    },
+    {
+      "focus": "lunalamega",
+      "format": "singles",
+      "variant": "standard",
+      "winRate": 67,
+      "wins": 67,
+      "losses": 33,
+      "limited": 0
+    },
+    {
+      "focus": "lunalamega",
+      "format": "singles",
+      "variant": "legendary",
+      "winRate": 64,
+      "wins": 64,
+      "losses": 36,
+      "limited": 0
+    },
+    {
+      "focus": "lunalamega",
+      "format": "doubles",
+      "variant": "standard",
+      "winRate": 68,
+      "wins": 68,
+      "losses": 32,
+      "limited": 0
+    },
+    {
+      "focus": "lunalamega",
+      "format": "doubles",
+      "variant": "legendary",
+      "winRate": 68,
+      "wins": 68,
+      "losses": 32,
+      "limited": 0
+    }
+  ]
 }

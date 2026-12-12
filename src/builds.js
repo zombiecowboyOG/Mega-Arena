@@ -4,7 +4,7 @@ import {customMegas,officialMegas,id,isMegaForm,megaBase,rayquazaMegaSet,isPrima
 import {randbatsBuild,coherentMoves} from './randbats.js';
 import {lateBattleStates} from './late-mega-mechanics.js';
 import {remainingMegaEntries} from './remaining-mega-entries.generated.js';
-const pendingBalance=new Set(remainingMegaEntries.map(([base])=>base).filter(base=>!['Wishiwashi','Araquanid','Mudsdale','Lurantis','Shiinotic','Emolga','Toxapex','Passimian','Bewear','Comfey','Salazzle','Tsareena','Oranguru','Palossand','Pyukumuku','Silvally','Minior','Minior-Meteor','Komala','Turtonator','Mimikyu','Togedemaru','Bruxish','Dhelmise','Kommo-o','Tapu Bulu','Tapu Fini'].includes(base)));
+const pendingBalance=new Set(remainingMegaEntries.map(([base])=>base).filter(base=>!['Wishiwashi','Araquanid','Mudsdale','Lurantis','Shiinotic','Emolga','Toxapex','Passimian','Bewear','Comfey','Salazzle','Tsareena','Oranguru','Palossand','Pyukumuku','Silvally','Minior','Minior-Meteor','Komala','Turtonator','Mimikyu','Togedemaru','Bruxish','Dhelmise','Kommo-o','Tapu Bulu','Tapu Fini','Tapu Koko','Tapu Lele','Solgaleo','Lunala'].includes(base)));
 import {refinePreset,johtoBatchPresets} from './preset-review.js';
 import {marowakRoomTeam} from './marowak-room.js';
 import {reviewedSingles,reviewedDoubles} from './league-reviewed-presets.js';
@@ -451,7 +451,7 @@ export function buildCatalog(Dex,dex){
  for(const s of normalSpecies(Dex)){const p=s.evos?.length?unevolvedPreset(Dex,dex,s):createPreset(Dex,dex,s,s);if(p)list.push(p);}
  for(const m of customMegas){if(['Darmanitan-Zen','Darmanitan-Galar-Zen','Meloetta-Pirouette','Aegislash-Blade'].includes(m.base)||lateBattleStates.has(m.base))continue;const p=createPreset(Dex,dex,m.base.startsWith('Sawsbuck-')?dex.species.get(m.base):Dex.species.get(m.base),dex.species.get(m.name),m.stone);if(p)list.push(p);}
  for(const upstream of officialMegas(Dex)){const s=dex.species.get(upstream.id);const p=createPreset(Dex,dex,Dex.species.get(megaBase(s)),s,s.requiredItem||s.requiredItems?.[0]||'',true);if(p)list.push(p);}
- return list.map(p=>({...applyReviewedSet(p,reviewedSingles),bst:Object.values(dex.species.get(p.label).baseStats).reduce((sum,n)=>sum+n,0),legendary:(Dex.species.get(p.family).tags||[]).some(t=>t==='Restricted Legendary'||t==='Sub-Legendary'||t==='Legendary'),mythical:(Dex.species.get(p.family).tags||[]).includes('Mythical')})).sort((a,b)=>a.num-b.num||Number(a.mega)-Number(b.mega)||a.label.localeCompare(b.label));
+ return list.map(p=>({...applyReviewedSet(p,reviewedSingles),bst:Object.values(dex.species.get(p.label).baseStats).reduce((sum,n)=>sum+n,0),restrictedLegendary:(Dex.species.get(p.family).tags||[]).includes('Restricted Legendary'),legendary:(Dex.species.get(p.family).tags||[]).some(t=>t==='Restricted Legendary'||t==='Sub-Legendary'||t==='Legendary'),mythical:(Dex.species.get(p.family).tags||[]).includes('Mythical')})).sort((a,b)=>a.num-b.num||Number(a.mega)-Number(b.mega)||a.label.localeCompare(b.label));
 }
 export function randomTeam(catalog,size=6,rng=Math.random,selectedMegaId=null,{rarityWeighted=false}={}){
  const pick=xs=>pickSpeciesFirst(xs,rng,rarityWeighted?bstAppearanceWeight:null);
