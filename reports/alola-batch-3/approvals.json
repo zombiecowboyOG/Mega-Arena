@@ -2,7 +2,11 @@
   "benchmarkRun": "48995770540",
   "approved": [
     "wishiwashimega",
-    "araquanidmega"
+    "araquanidmega",
+    "mudsdalemega",
+    "lurantismega",
+    "shiinoticmega",
+    "emolgamega"
   ],
   "approvedFormats": {
     "wishiwashimega": [
@@ -17,10 +21,20 @@
       "singles"
     ],
     "mudsdalemega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "emolgamega": [
-      "singles"
+      "singles",
+      "doubles"
+    ],
+    "lurantismega": [
+      "singles",
+      "doubles"
+    ],
+    "shiinoticmega": [
+      "singles",
+      "doubles"
     ]
   },
   "approvedSets": {
@@ -186,6 +200,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Mudsdale",
+        "item": "Mudsdalite",
+        "ability": "Own Tempo",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "High Horsepower",
+          "Close Combat",
+          "Rock Slide",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
       }
     },
     "emolgamega": {
@@ -214,6 +254,140 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Emolga",
+        "item": "Emolgaite",
+        "ability": "Static",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Energy Ball",
+          "Air Slash",
+          "Electroweb"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "lurantismega": {
+      "singles": {
+        "species": "Lurantis",
+        "item": "Lurantisite",
+        "ability": "Contrary",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Leaf Blade",
+          "Leech Life",
+          "Synthesis",
+          "Superpower"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Lurantis",
+        "item": "Lurantisite",
+        "ability": "Contrary",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Leaf Blade",
+          "Leech Life",
+          "Superpower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "shiinoticmega": {
+      "singles": {
+        "species": "Shiinotic",
+        "item": "Shiinoticite",
+        "ability": "Illuminate",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Energy Ball",
+          "Shadow Ball",
+          "Strength Sap",
+          "Spore"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Shiinotic",
+        "item": "Shiinoticite",
+        "ability": "Illuminate",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Energy Ball",
+          "Shadow Ball",
+          "Spore",
+          "Pollen Puff"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     }
   },
@@ -221,49 +395,32 @@
     {
       "focus": "toxapexmega",
       "format": "doubles",
-      "variant": "poison-partner"
+      "variant": "room-control"
     },
     {
       "focus": "toxapexmega",
       "format": "doubles",
-      "variant": "poison-moves"
+      "variant": "room-offense"
     },
     {
-      "focus": "mudsdalemega",
+      "focus": "toxapexmega",
       "format": "doubles",
-      "variant": "room"
-    },
-    {
-      "focus": "lurantismega",
-      "format": "singles",
-      "variant": "corrected"
-    },
-    {
-      "focus": "lurantismega",
-      "format": "doubles",
-      "variant": "corrected"
-    },
-    {
-      "focus": "lurantismega",
-      "format": "doubles",
-      "variant": "room"
-    },
-    {
-      "focus": "shiinoticmega",
-      "format": "singles",
-      "variant": "spore"
-    },
-    {
-      "focus": "shiinoticmega",
-      "format": "doubles",
-      "variant": "spore"
-    },
-    {
-      "focus": "emolgamega",
-      "format": "doubles",
-      "variant": "tailwind"
+      "variant": "room-poison"
     }
   ],
-  "canonicalChanges": false,
-  "notes": "Approved baseline presets retained; retest candidates isolated from released gameplay. No stat or ability changes."
+  "canonicalChanges": true,
+  "notes": "Approved competitive presets and team compositions installed. All Mega stats and abilities unchanged. Toxapex doubles remains pending.",
+  "retestRun": "48997182555",
+  "approvedRetests": {
+    "mudsdalemega": "Trick Room 76%, Brave max Attack and HP",
+    "lurantismega": "Synthesis singles 56%, Protect and dedicated Trick Room doubles 72%",
+    "shiinoticmega": "Spore singles 56%, doubles 50%",
+    "emolgamega": "Original sets retained, Whimsicott doubles partner 46%"
+  },
+  "rejectedRetests": {
+    "toxapexmega": [
+      "Salazzle poison partner 36%",
+      "Toxic/Venoshock with Salazzle 33%"
+    ]
+  }
 }

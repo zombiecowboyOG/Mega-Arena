@@ -60,7 +60,7 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
  if(!Number.isInteger(size)||size<1||size>6)throw Error('Team size must be 1–6.');
  const team=[mega],pool=regulars(dex,catalog);
  // Approved Gourgeist Super, Toucannon and Gumshoos Trick Room retests: reproduce the tested six-member lineup.
- if(format==='doubles'&&['gourgeistsupermega','toucannonmega','gumshoosmega','sandslashalolamega','mukalolamega','exeggutoralolamega','stunfiskgalarmega','slowbrogalarmega','avalugghisuimega'].includes(megaId)){
+ if(format==='doubles'&&['gourgeistsupermega','toucannonmega','gumshoosmega','sandslashalolamega','mukalolamega','exeggutoralolamega','stunfiskgalarmega','slowbrogalarmega','avalugghisuimega','mudsdalemega','lurantismega'].includes(megaId)){
   const slow=(species,item,ability,nature,evs,moves,atk=31)=>({species,item,ability,nature,evs,moves,level:100,ivs:{hp:31,atk,def:31,spa:31,spd:31,spe:0}});
   return [copy(mega.set),cresseliaSet(),
    slow('Hariyama','Flame Orb','Guts','Brave',{hp:252,atk:252,spd:4},['Fake Out','Close Combat','Facade','Wide Guard']),
@@ -137,7 +137,7 @@ export function complementaryTeam(dex,catalog,megaId,size=6,rng=Math.random,form
   }
  }
  // Approved Hisuian Typhlosion Tailwind partnership.
- if(format==='doubles'&&megaId==='typhlosionhisuimega'&&size>=2){
+ if(format==='doubles'&&['typhlosionhisuimega','emolgamega'].includes(megaId)&&size>=2){
   const partner=pool.find(p=>p.id==='whimsicott');
   if(partner){
    const existing=team.findIndex((p,i)=>i>0&&family(p)===family(partner));
