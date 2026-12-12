@@ -1325,7 +1325,7 @@ export const remainingMegaEntries=[
       15
     ],
     520,
-    [],
+    ["Sludge Bomb","Trick Room"],
     []
   ],
   [

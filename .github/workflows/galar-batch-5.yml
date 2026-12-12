@@ -1,12 +1,6 @@
 name: Native Galar batch 5 - matched playtests
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/galar-batch-5.yml'
-      - 'src/galar-batch-5-benchmark.test.js'
-      - 'src/galar-batch-5-preflight.test.js'
 permissions:
   contents: read
 jobs:

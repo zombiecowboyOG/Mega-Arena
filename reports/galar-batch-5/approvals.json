@@ -1,16 +1,22 @@
 {
   "benchmarkRun": "49024753755",
   "approved": [
+    "pincurchinmega",
+    "frosmothmega",
     "eiscuemega",
     "indeedeemega",
-    "morpekomega"
+    "indeedeefmega",
+    "morpekomega",
+    "stonjournermega"
   ],
   "approvedFormats": {
     "pincurchinmega": [
-      "doubles"
+      "doubles",
+      "singles"
     ],
     "frosmothmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "eiscuemega": [
       "singles",
@@ -21,9 +27,14 @@
       "doubles"
     ],
     "indeedeefmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "morpekomega": [
+      "singles",
+      "doubles"
+    ],
+    "stonjournermega": [
       "singles",
       "doubles"
     ]
@@ -55,6 +66,32 @@
           "spd": 31,
           "spe": 0
         }
+      },
+      "singles": {
+        "species": "Pincurchin",
+        "item": "Pincurchinite",
+        "ability": "Electric Surge",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Sludge Bomb",
+          "Recover",
+          "Trick Room"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
       }
     },
     "frosmothmega": {
@@ -73,6 +110,32 @@
           "Bug Buzz",
           "Giga Drain",
           "Quiver Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Frosmoth",
+        "item": "Frosmothite",
+        "ability": "Ice Scales",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Blizzard",
+          "Bug Buzz",
+          "Giga Drain",
+          "Protect"
         ],
         "level": 100,
         "ivs": {
@@ -222,6 +285,33 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Indeedee-F",
+        "item": "Indeedeite",
+        "ability": "Psychic Surge",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Follow Me",
+          "Helping Hand",
+          "Heal Pulse"
+        ],
+        "level": 100,
+        "gender": "F",
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "morpekomega": {
@@ -277,36 +367,64 @@
           "spe": 31
         }
       }
+    },
+    "stonjournermega": {
+      "singles": {
+        "species": "Stonjourner",
+        "item": "Stonjournerite",
+        "ability": "Power Spot",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stone Edge",
+          "Earthquake",
+          "Heavy Slam",
+          "Body Press"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Stonjourner",
+        "item": "Stonjournerite",
+        "ability": "Power Spot",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Rock Slide",
+          "High Horsepower",
+          "Heavy Slam",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
     }
   },
-  "pending": [
-    {
-      "focus": "pincurchinmega",
-      "format": "singles",
-      "variant": "room-sludge"
-    },
-    {
-      "focus": "frosmothmega",
-      "format": "doubles",
-      "variant": "blizzard"
-    },
-    {
-      "focus": "stonjournermega",
-      "format": "singles",
-      "variant": "sand"
-    },
-    {
-      "focus": "stonjournermega",
-      "format": "doubles",
-      "variant": "sand"
-    },
-    {
-      "focus": "indeedeefmega",
-      "format": "doubles",
-      "variant": "heal-pulse"
-    }
-  ],
-  "canonicalChanges": false,
+  "pending": [],
+  "canonicalChanges": true,
   "finalSelections": [
     {
       "focus": "pincurchinmega",
@@ -370,7 +488,129 @@
       "variant": "control",
       "winRate": 63,
       "megaAbility": "Ravenous"
+    },
+    {
+      "focus": "pincurchinmega",
+      "format": "singles",
+      "variant": "room-sludge",
+      "winRate": 46,
+      "megaAbility": "Toxic Chain"
+    },
+    {
+      "focus": "frosmothmega",
+      "format": "doubles",
+      "variant": "blizzard",
+      "winRate": 46,
+      "megaAbility": "Ice Scales"
+    },
+    {
+      "focus": "stonjournermega",
+      "format": "singles",
+      "variant": "sand",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Positive Charge"
+    },
+    {
+      "focus": "stonjournermega",
+      "format": "doubles",
+      "variant": "sand",
+      "winRate": 50,
+      "megaAbility": "Positive Charge"
+    },
+    {
+      "focus": "indeedeefmega",
+      "format": "doubles",
+      "variant": "heal-pulse",
+      "winRate": 51,
+      "megaAbility": "Friend Guard"
     }
   ],
-  "notes": "Nine configurations approved. Eiscue Noice and Morpeko Hangry validated as battle-only states. Stonjourner Positive Charge canonical. Pincurchin Sludge Bomb and, if unavailable, Trick Room are benchmark-only learnset trials; Stonjourner and female Indeedee partner changes are likewise experimental until approved."
+  "notes": "Nine configurations approved. Eiscue Noice and Morpeko Hangry validated as battle-only states. Stonjourner Positive Charge canonical. Pincurchin Sludge Bomb and, if unavailable, Trick Room are benchmark-only learnset trials; Stonjourner and female Indeedee partner changes are likewise experimental until approved. All fourteen configurations approved; Pincurchin additions and Stonjourner/Indeedee-F revised partnerships permanently approved.",
+  "finalRetestRun": "49025667389",
+  "learnsetAdditions": {
+    "Pincurchin": [
+      "Sludge Bomb",
+      "Trick Room"
+    ]
+  },
+  "approvedPartners": {
+    "stonjournermega:singles": {
+      "species": "Tyranitar",
+      "item": "Smooth Rock",
+      "ability": "Sand Stream",
+      "nature": "Careful",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "atk": 4
+      },
+      "moves": [
+        "Rock Slide",
+        "Crunch",
+        "Ice Punch",
+        "Stealth Rock"
+      ],
+      "level": 100,
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    },
+    "stonjournermega:doubles": {
+      "species": "Tyranitar",
+      "item": "Smooth Rock",
+      "ability": "Sand Stream",
+      "nature": "Careful",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "atk": 4
+      },
+      "moves": [
+        "Rock Slide",
+        "Crunch",
+        "Ice Punch",
+        "Protect"
+      ],
+      "level": 100,
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    },
+    "indeedeefmega:doubles": {
+      "species": "Garchomp",
+      "item": "Life Orb",
+      "ability": "Rough Skin",
+      "nature": "Adamant",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "moves": [
+        "Dragon Claw",
+        "Stomping Tantrum",
+        "Rock Slide",
+        "Protect"
+      ],
+      "level": 100,
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    }
+  }
 }
