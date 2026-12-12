@@ -1,5 +1,5 @@
 {
-  "status": "rerun after shared-stone forme correction",
+  "status": "nine approved; targeted retests pending",
   "canonicalChanges": false,
   "plan": {
     "zacianmega": {
@@ -315,5 +315,52 @@
       }
     ]
   },
-  "notes": "Presets optimized for existing Mega stats and abilities. No new moves or design changes; legal move alternatives checked before battles. Standard team generation retained for matched comparison. Initial workflow 49034157281 failed the Rapid Strike Urshifu real transformation assertion, despite legal presets. Shared new distinct-form Mega targets are explicitly Gen 9 so the simulator uses the exact stone map. Existing battle preflight retained; explicit Urshifuite map regression added. No stats, types, abilities, moves or test seeds changed."
+  "notes": "Presets optimized for existing Mega stats and abilities. No new moves or design changes; legal move alternatives checked before battles. Standard team generation retained for matched comparison. Initial workflow 49034157281 failed the Rapid Strike Urshifu real transformation assertion, despite legal presets. Shared new distinct-form Mega targets are explicitly Gen 9 so the simulator uses the exact stone map. Existing battle preflight retained; explicit Urshifuite map regression added. No stats, types, abilities, moves or test seeds changed.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "zamazentamega",
+        "format": "singles",
+        "variant": "special-bulk-control"
+      },
+      {
+        "focus": "eternatusmega",
+        "format": "singles",
+        "variant": "replicate-control"
+      },
+      {
+        "focus": "eternatusmega",
+        "format": "doubles",
+        "variant": "replicate-control"
+      },
+      {
+        "focus": "eternatusmega",
+        "format": "singles",
+        "variant": "toxic-control"
+      },
+      {
+        "focus": "zamazentamega",
+        "format": "singles",
+        "variant": "special-bulk-legendary"
+      },
+      {
+        "focus": "eternatusmega",
+        "format": "singles",
+        "variant": "replicate-legendary"
+      },
+      {
+        "focus": "eternatusmega",
+        "format": "doubles",
+        "variant": "replicate-legendary"
+      },
+      {
+        "focus": "eternatusmega",
+        "format": "singles",
+        "variant": "toxic-legendary"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "baselineRun": "49036091761",
+    "notes": "Zamazenta matched special bulk investment for special attackers; Iron Defense compensates for lost Defense investment. Retain both coverage attacks. Eternatus independent battle and AI seeds with identical lineups and sets to test reproducibility; also matched Toxic over Flamethrower in Singles to test Corrosion utility. Neither experimental set is permanent unless approved."
+  }
 }

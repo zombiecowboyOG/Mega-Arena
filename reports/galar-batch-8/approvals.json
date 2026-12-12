@@ -1,0 +1,380 @@
+{
+  "benchmarkRun": "49036091761",
+  "approved": [
+    "zacianmega",
+    "urshifumega",
+    "urshifurapidstrikemega",
+    "zarudemega"
+  ],
+  "approvedFormats": {
+    "zacianmega": [
+      "singles",
+      "doubles"
+    ],
+    "zamazentamega": [
+      "doubles"
+    ],
+    "urshifumega": [
+      "singles",
+      "doubles"
+    ],
+    "urshifurapidstrikemega": [
+      "singles",
+      "doubles"
+    ],
+    "zarudemega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "zacianmega": {
+      "singles": {
+        "species": "Zacian",
+        "item": "Zacianite",
+        "ability": "Intrepid Sword",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Play Rough",
+          "Close Combat",
+          "Crunch",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Zacian",
+        "item": "Zacianite",
+        "ability": "Intrepid Sword",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Play Rough",
+          "Close Combat",
+          "Crunch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "zamazentamega": {
+      "doubles": {
+        "species": "Zamazenta",
+        "item": "Zamazentaite",
+        "ability": "Dauntless Shield",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spe": 4
+        },
+        "moves": [
+          "Body Press",
+          "Iron Defense",
+          "Wide Guard",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "urshifumega": {
+      "singles": {
+        "species": "Urshifu",
+        "item": "Urshifuite",
+        "ability": "Unseen Fist",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Wicked Blow",
+          "Close Combat",
+          "Sucker Punch",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Urshifu",
+        "item": "Urshifuite",
+        "ability": "Unseen Fist",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Wicked Blow",
+          "Close Combat",
+          "Sucker Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "urshifurapidstrikemega": {
+      "singles": {
+        "species": "Urshifu-Rapid-Strike",
+        "item": "Urshifuite",
+        "ability": "Unseen Fist",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Surging Strikes",
+          "Close Combat",
+          "Aqua Jet",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Urshifu-Rapid-Strike",
+        "item": "Urshifuite",
+        "ability": "Unseen Fist",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Surging Strikes",
+          "Close Combat",
+          "Aqua Jet",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "zarudemega": {
+      "singles": {
+        "species": "Zarude",
+        "item": "Zarudite",
+        "ability": "Leaf Guard",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Power Whip",
+          "Darkest Lariat",
+          "Drain Punch",
+          "Jungle Healing"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Zarude",
+        "item": "Zarudite",
+        "ability": "Leaf Guard",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Power Whip",
+          "Darkest Lariat",
+          "Drain Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "zamazentamega",
+      "format": "singles"
+    },
+    {
+      "focus": "eternatusmega",
+      "format": "singles"
+    },
+    {
+      "focus": "eternatusmega",
+      "format": "doubles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "zacianmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 73.73737373737373,
+      "megaAbility": "Justicar"
+    },
+    {
+      "focus": "zacianmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 70,
+      "megaAbility": "Justicar"
+    },
+    {
+      "focus": "zamazentamega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 68,
+      "megaAbility": "Royal Guardian"
+    },
+    {
+      "focus": "urshifumega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 67,
+      "megaAbility": "Sniper"
+    },
+    {
+      "focus": "urshifumega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 57.99999999999999,
+      "megaAbility": "Sniper"
+    },
+    {
+      "focus": "urshifurapidstrikemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 67,
+      "megaAbility": "Technician"
+    },
+    {
+      "focus": "urshifurapidstrikemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 67,
+      "megaAbility": "Technician"
+    },
+    {
+      "focus": "zarudemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 59,
+      "megaAbility": "Triage"
+    },
+    {
+      "focus": "zarudemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Triage"
+    }
+  ],
+  "restrictedResults": [
+    {
+      "focus": "zacianmega",
+      "format": "singles",
+      "variant": "legendary",
+      "winRate": 48,
+      "megaAbility": "Justicar"
+    },
+    {
+      "focus": "zacianmega",
+      "format": "doubles",
+      "variant": "legendary",
+      "winRate": 46,
+      "megaAbility": "Justicar"
+    },
+    {
+      "focus": "zamazentamega",
+      "format": "doubles",
+      "variant": "legendary",
+      "winRate": 60,
+      "megaAbility": "Royal Guardian"
+    }
+  ],
+  "notes": "Nine configurations approved. Zamazenta Singles and both Eternatus formats pending. Zarude approved as tested; Jungle Healing unused in baseline. No stats, types, abilities or learnsets changed."
+}
