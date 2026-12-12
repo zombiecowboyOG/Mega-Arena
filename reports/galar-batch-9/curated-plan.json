@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "eight approved; Calyrex retests pending",
   "canonicalChanges": false,
   "plan": {
     "regielekimega": {
@@ -266,5 +266,144 @@
       }
     ]
   },
-  "notes": "Existing site roster only. Glastrier and Spectrier test existing enhanced configurations without changing their designs. Glastrier uses established Cresselia Trick Room doubles team. Legal move alternatives checked before battles."
+  "notes": "Existing site roster only. Glastrier and Spectrier test existing enhanced configurations without changing their designs. Glastrier uses established Cresselia Trick Room doubles team. Legal move alternatives checked before battles.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "calyrexmega",
+        "format": "singles",
+        "variant": "stored-power-control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "setup-control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "redirection-control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "singles",
+        "variant": "stored-power-legendary"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "setup-legendary"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "redirection-legendary"
+      }
+    ],
+    "cases": {
+      "calyrexmega:singles:stored-power-control": {
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Calm Mind",
+          "Leech Seed"
+        ]
+      },
+      "calyrexmega:doubles:setup-control": {
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Calm Mind",
+          "Protect"
+        ]
+      },
+      "calyrexmega:doubles:redirection-control": {
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Calm Mind",
+          "Protect"
+        ],
+        "partner": {
+          "species": "Amoonguss",
+          "item": "Rocky Helmet",
+          "ability": "Regenerator",
+          "nature": "Calm",
+          "evs": {
+            "hp": 252,
+            "spd": 252,
+            "def": 4
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "moves": [
+            "Rage Powder",
+            "Spore",
+            "Pollen Puff",
+            "Protect"
+          ],
+          "level": 100
+        }
+      },
+      "calyrexmega:singles:stored-power-legendary": {
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Calm Mind",
+          "Leech Seed"
+        ]
+      },
+      "calyrexmega:doubles:setup-legendary": {
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Calm Mind",
+          "Protect"
+        ]
+      },
+      "calyrexmega:doubles:redirection-legendary": {
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Calm Mind",
+          "Protect"
+        ],
+        "partner": {
+          "species": "Amoonguss",
+          "item": "Rocky Helmet",
+          "ability": "Regenerator",
+          "nature": "Calm",
+          "evs": {
+            "hp": 252,
+            "spd": 252,
+            "def": 4
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "moves": [
+            "Rage Powder",
+            "Spore",
+            "Pollen Puff",
+            "Protect"
+          ],
+          "level": 100
+        }
+      }
+    },
+    "gamesPerConfiguration": 100,
+    "baselineRun": "49040896501",
+    "notes": "Keep all baseline stats, EVs, nature, lineups, opponents and seeds except the one explicit Amoonguss redirection partner in the corresponding Doubles variant. Stored Power must be legal; no experimental learnset additions. Existing combat AI already estimates Stored Power from positive stages; retain shared setup scoring, log Calm Mind and Stored Power use and distinguish effect of partner by comparing setup-only and redirection variants."
+  }
 }

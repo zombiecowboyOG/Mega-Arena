@@ -1,0 +1,315 @@
+{
+  "benchmarkRun": "49040896501",
+  "approved": [
+    "regielekimega",
+    "regidragomega",
+    "glastriermega",
+    "spectriermega"
+  ],
+  "approvedFormats": {
+    "regielekimega": [
+      "singles",
+      "doubles"
+    ],
+    "regidragomega": [
+      "singles",
+      "doubles"
+    ],
+    "glastriermega": [
+      "singles",
+      "doubles"
+    ],
+    "spectriermega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "regielekimega": {
+      "singles": {
+        "species": "Regieleki",
+        "item": "Regielekiite",
+        "ability": "Transistor",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Volt Switch",
+          "Rapid Spin",
+          "Thunder Wave"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Regieleki",
+        "item": "Regielekiite",
+        "ability": "Transistor",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Electroweb",
+          "Volt Switch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "regidragomega": {
+      "singles": {
+        "species": "Regidrago",
+        "item": "Regidragoite",
+        "ability": "Dragon's Maw",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dragon Energy",
+          "Draco Meteor",
+          "Earth Power",
+          "Dragon Pulse"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Regidrago",
+        "item": "Regidragoite",
+        "ability": "Dragon's Maw",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dragon Energy",
+          "Dragon Pulse",
+          "Earth Power",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "glastriermega": {
+      "singles": {
+        "species": "Glastrier",
+        "item": "Glastrierite",
+        "ability": "Chilling Neigh",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Icicle Crash",
+          "High Horsepower",
+          "Close Combat",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "doubles": {
+        "species": "Glastrier",
+        "item": "Glastrierite",
+        "ability": "Chilling Neigh",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Icicle Crash",
+          "High Horsepower",
+          "Close Combat",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "spectriermega": {
+      "singles": {
+        "species": "Spectrier",
+        "item": "Spectrierite",
+        "ability": "Grim Neigh",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Shadow Ball",
+          "Draining Kiss",
+          "Nasty Plot",
+          "Will-O-Wisp"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Spectrier",
+        "item": "Spectrierite",
+        "ability": "Grim Neigh",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Shadow Ball",
+          "Draining Kiss",
+          "Will-O-Wisp",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "calyrexmega",
+      "format": "singles"
+    },
+    {
+      "focus": "calyrexmega",
+      "format": "doubles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "regielekimega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 62,
+      "megaAbility": "Transistor"
+    },
+    {
+      "focus": "regielekimega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 50,
+      "megaAbility": "Transistor"
+    },
+    {
+      "focus": "regidragomega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 51,
+      "megaAbility": "Dragon's Maw"
+    },
+    {
+      "focus": "regidragomega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 62,
+      "megaAbility": "Dragon's Maw"
+    },
+    {
+      "focus": "glastriermega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Chilling Neigh"
+    },
+    {
+      "focus": "glastriermega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 64,
+      "megaAbility": "Chilling Neigh"
+    },
+    {
+      "focus": "spectriermega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Grim Neigh"
+    },
+    {
+      "focus": "spectriermega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 62,
+      "megaAbility": "Grim Neigh"
+    }
+  ],
+  "notes": "Eight configurations approved. Calyrex setup variants pending. No permanent species, ability or learnset changes."
+}
