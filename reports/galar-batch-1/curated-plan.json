@@ -1,6 +1,6 @@
 {
   "status": "pending competitive review",
-  "canonicalChanges": false,
+  "canonicalChanges": true,
   "plan": {
     "rillaboommega": {
       "ability": "Grassy Surge",
@@ -209,5 +209,11 @@
     "corviknightmega": "Prankster Tailwind Whimsicott doubles; Tailwind activates Wind Rider",
     "orbeetlemega": "Gravity-powered Hypnosis; complementary team"
   },
-  "notes": "War Drums uses single-target Drum Beating; Striker uses Pyro Ball and kicking coverage; Sniper Snipe Shot / Focus Energy. Preflight validates twelve sets, teams and real Mega transformations before benchmarking. Legal alternatives only."
+  "notes": "Punk Rock uses single-target sound-based Drum Beating; user-approved replacement of War Drums; Striker uses Pyro Ball and kicking coverage; Sniper Snipe Shot / Focus Energy. Preflight validates twelve sets, teams and real Mega transformations before benchmarking. Legal alternatives only.",
+  "abilityRevision": {
+    "focus": "rillaboommega",
+    "previous": "War Drums",
+    "approved": "Punk Rock",
+    "retest": "matched Singles and Doubles; prior baseline retained"
+  }
 }

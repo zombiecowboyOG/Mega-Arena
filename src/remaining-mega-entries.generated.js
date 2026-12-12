@@ -805,7 +805,7 @@ export const remainingMegaEntries=[
     "Rillaboom",
     "Rillaboomite",
     "Grass/Fighting",
-    "War Drums",
+    "Punk Rock",
     [
       100,
       145,
