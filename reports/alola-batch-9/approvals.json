@@ -1,0 +1,306 @@
+{
+  "benchmarkRun": "49008765055",
+  "approved": [
+    "guzzlordmega",
+    "necrozmamega",
+    "marshadowmega",
+    "naganadelmega"
+  ],
+  "approvedFormats": {
+    "guzzlordmega": [
+      "singles",
+      "doubles"
+    ],
+    "necrozmamega": [
+      "singles",
+      "doubles"
+    ],
+    "marshadowmega": [
+      "singles",
+      "doubles"
+    ],
+    "naganadelmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "guzzlordmega": {
+      "singles": {
+        "species": "Guzzlord",
+        "item": "Guzzlordite",
+        "ability": "Beast Boost",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Crunch",
+          "Dragon Claw",
+          "Heat Crash",
+          "Drain Punch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Guzzlord",
+        "item": "Guzzlordite",
+        "ability": "Beast Boost",
+        "nature": "Brave",
+        "evs": {
+          "atk": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Crunch",
+          "Dragon Claw",
+          "Heavy Slam",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "necrozmamega": {
+      "singles": {
+        "species": "Necrozma",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Photon Geyser",
+          "Power Gem",
+          "Earth Power",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Necrozma",
+        "item": "Necrozmite",
+        "ability": "Prism Armor",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Photon Geyser",
+          "Power Gem",
+          "Earth Power",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "marshadowmega": {
+      "singles": {
+        "species": "Marshadow",
+        "item": "Marshadowite",
+        "ability": "Technician",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Spectral Thief",
+          "Close Combat",
+          "Shadow Sneak",
+          "Ice Punch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Marshadow",
+        "item": "Marshadowite",
+        "ability": "Technician",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Spectral Thief",
+          "Close Combat",
+          "Shadow Sneak",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "naganadelmega": {
+      "singles": {
+        "species": "Naganadel",
+        "item": "Naganadelite",
+        "ability": "Beast Boost",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sludge Bomb",
+          "Draco Meteor",
+          "Flamethrower",
+          "Toxic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Naganadel",
+        "item": "Naganadelite",
+        "ability": "Beast Boost",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Sludge Bomb",
+          "Dragon Pulse",
+          "Heat Wave",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "singles",
+      "variant": "offensive-standard"
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "singles",
+      "variant": "offensive-legendary"
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "doubles",
+      "variant": "offensive-standard"
+    },
+    {
+      "focus": "necrozmaduskmanemega",
+      "format": "doubles",
+      "variant": "offensive-legendary"
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "singles",
+      "variant": "offensive-standard"
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "singles",
+      "variant": "offensive-legendary"
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "doubles",
+      "variant": "offensive-standard"
+    },
+    {
+      "focus": "necrozmadawnwingsmega",
+      "format": "doubles",
+      "variant": "offensive-legendary"
+    }
+  ],
+  "restrictedLegendary": [
+    "necrozmamega",
+    "necrozmaduskmanemega",
+    "necrozmadawnwingsmega"
+  ],
+  "legendaryPanel": [
+    "lugiamega",
+    "hoohmega",
+    "dialgamega",
+    "palkiamega",
+    "giratinamega",
+    "reshirammega",
+    "zekrommega",
+    "xerneasmega",
+    "yveltalmega",
+    "mewtwomegay"
+  ],
+  "canonicalChanges": false,
+  "notes": "Eight optimized baseline configurations approved and locked. Dusk Mane and Dawn Wings retests use the matching original opponent pool and seeds. Only Dawn Wings doubles changes teammates for Tailwind rather than Trick Room. No changes to Mega stats, abilities, types or learnsets."
+}
