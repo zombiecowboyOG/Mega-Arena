@@ -1,7 +1,9 @@
 {
   "benchmarkRun": "48999344549",
   "approved": [
-    "palossandmega"
+    "palossandmega",
+    "pyukumukumega",
+    "silvallymega"
   ],
   "approvedFormats": {
     "palossandmega": [
@@ -9,13 +11,20 @@
       "doubles"
     ],
     "pyukumukumega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "silvallymega": [
       "singles",
       "doubles"
     ],
     "miniormega": [
+      "singles"
+    ],
+    "komalamega": [
+      "doubles"
+    ],
+    "turtonatormega": [
       "singles"
     ]
   },
@@ -90,6 +99,32 @@
           "Toxic",
           "Rest",
           "Taunt"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Pyukumuku",
+        "item": "Pyukumukuite",
+        "ability": "Unaware",
+        "nature": "Bold",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Recover",
+          "Toxic",
+          "Helping Hand",
+          "Protect"
         ],
         "level": 100,
         "ivs": {
@@ -183,73 +218,276 @@
           "spe": 31
         }
       }
+    },
+    "komalamega": {
+      "doubles": {
+        "species": "Komala",
+        "item": "Komalaite",
+        "ability": "Comatose",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Slam",
+          "Wood Hammer",
+          "Superpower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "turtonatormega": {
+      "singles": {
+        "species": "Turtonator",
+        "item": "Turtonatorite",
+        "ability": "Shell Armor",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flamethrower",
+          "Dragon Pulse",
+          "Rest",
+          "Rapid Spin"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
     }
   },
-  "provisional": {
-    "silvallymega": "Normal-type stone only; alternative Memory typings pending"
-  },
+  "provisional": {},
   "pending": [
-    {
-      "focus": "pyukumukumega",
-      "format": "doubles",
-      "variant": "support"
-    },
     {
       "focus": "miniormega",
       "format": "doubles",
-      "variant": "smash-redirect"
+      "variant": "direct"
     },
     {
       "focus": "komalamega",
       "format": "singles",
-      "variant": "bulky"
-    },
-    {
-      "focus": "komalamega",
-      "format": "doubles",
-      "variant": "room"
-    },
-    {
-      "focus": "turtonatormega",
-      "format": "singles",
-      "variant": "reliable"
+      "variant": "wish"
     },
     {
       "focus": "turtonatormega",
       "format": "doubles",
-      "variant": "room"
+      "variant": "room-no-sun"
     },
     {
-      "focus": "silvallymega",
-      "format": "singles",
-      "variant": "steel"
-    },
-    {
-      "focus": "silvallymega",
+      "focus": "turtonatormega",
       "format": "doubles",
-      "variant": "steel"
-    },
-    {
-      "focus": "silvallymega",
-      "format": "singles",
-      "variant": "fairy"
-    },
-    {
-      "focus": "silvallymega",
-      "format": "doubles",
-      "variant": "fairy"
-    },
-    {
-      "focus": "silvallymega",
-      "format": "singles",
-      "variant": "ground"
-    },
-    {
-      "focus": "silvallymega",
-      "format": "doubles",
-      "variant": "ground"
+      "variant": "room-sun-control"
     }
   ],
   "canonicalChanges": false,
-  "notes": "Approved baseline builds locked, unapproved baseline configurations preserved pending retest. No Mega stat, ability or type revisions."
+  "notes": "Approved sets locked; Silvally approved based on Normal, Steel, Fairy and Ground comparisons, other types unbenchmarked. No Mega stat, ability or typing revisions.",
+  "memoryBenchmarks": [
+    {
+      "format": "singles",
+      "variant": "steel",
+      "winRate": 54,
+      "set": {
+        "species": "Silvally",
+        "item": "Silvallyite Steel",
+        "ability": "RKS System",
+        "nature": "Naive",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Hyper Voice",
+          "Multi-Attack",
+          "Draco Meteor",
+          "Flamethrower"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    {
+      "format": "doubles",
+      "variant": "steel",
+      "winRate": 52,
+      "set": {
+        "species": "Silvally",
+        "item": "Silvallyite Steel",
+        "ability": "RKS System",
+        "nature": "Naive",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Multi-Attack",
+          "Draco Meteor",
+          "Flamethrower",
+          "Hyper Voice"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    {
+      "format": "singles",
+      "variant": "fairy",
+      "winRate": 56.00000000000001,
+      "set": {
+        "species": "Silvally",
+        "item": "Silvallyite Fairy",
+        "ability": "RKS System",
+        "nature": "Naive",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Hyper Voice",
+          "Multi-Attack",
+          "Draco Meteor",
+          "Flamethrower"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    {
+      "format": "doubles",
+      "variant": "fairy",
+      "winRate": 61,
+      "set": {
+        "species": "Silvally",
+        "item": "Silvallyite Fairy",
+        "ability": "RKS System",
+        "nature": "Naive",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Multi-Attack",
+          "Draco Meteor",
+          "Flamethrower",
+          "Hyper Voice"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    {
+      "format": "singles",
+      "variant": "ground",
+      "winRate": 54,
+      "set": {
+        "species": "Silvally",
+        "item": "Silvallyite Ground",
+        "ability": "RKS System",
+        "nature": "Naive",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Hyper Voice",
+          "Multi-Attack",
+          "Draco Meteor",
+          "Flamethrower"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    {
+      "format": "doubles",
+      "variant": "ground",
+      "winRate": 55.00000000000001,
+      "set": {
+        "species": "Silvally",
+        "item": "Silvallyite Ground",
+        "ability": "RKS System",
+        "nature": "Naive",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Multi-Attack",
+          "Draco Meteor",
+          "Flamethrower",
+          "Hyper Voice"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  ],
+  "retestRun": "49000566840"
 }

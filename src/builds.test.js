@@ -5,7 +5,7 @@ import {regularUnlockId,makeMod,customMegas,officialMegas,checkReleaseSet,releas
 import {normalSpecies,buildCatalog,randomTeam,poolFor,doublesCatalog} from './builds.js';
 import {lateBattleStates} from './late-mega-mechanics.js';
 import {remainingMegaEntries} from './remaining-mega-entries.generated.js';
-const pendingBalance=new Set(remainingMegaEntries.map(([base])=>base).filter(base=>!['Wishiwashi','Araquanid','Mudsdale','Lurantis','Shiinotic','Emolga','Toxapex','Passimian','Bewear','Comfey','Salazzle','Tsareena','Oranguru','Palossand'].includes(base)));
+const pendingBalance=new Set(remainingMegaEntries.map(([base])=>base).filter(base=>!['Wishiwashi','Araquanid','Mudsdale','Lurantis','Shiinotic','Emolga','Toxapex','Passimian','Bewear','Comfey','Salazzle','Tsareena','Oranguru','Palossand','Pyukumuku','Silvally'].includes(base)));
 const battleOnlyMegaNames=new Set(['Darmanitan-Zen-Mega','Darmanitan-Galar-Zen-Mega','Meloetta-Pirouette-Mega','Aegislash-Blade-Mega',...[...lateBattleStates].map(base=>base+'-Mega')]);
 
 const dex=Dex.mod('megaarena',makeMod(Dex));
