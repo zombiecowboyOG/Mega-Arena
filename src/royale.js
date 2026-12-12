@@ -230,7 +230,7 @@ export function validRoyale(p){
  return !!p&&p.version===1&&(p.infiniteCredits===undefined||p.infiniteCredits&&count(p.infiniteCredits.pokemon)&&count(p.infiniteCredits.megas))&&(p.infiniteDefeated===undefined||Array.isArray(p.infiniteDefeated)&&new Set(p.infiniteDefeated).size===p.infiniteDefeated.length&&p.infiniteDefeated.every(k=>typeof k==='string'&&(/^infinite-[a-z0-9]+$/.test(k)||formerPwtKeys.has(k)))&&ROYALE_FORMATS.some(f=>p[f]?.cleared===26))&&ROYALE_FORMATS.every(f=>{const r=p[f];return !!r&&['cleared','infiniteWins','streak','best'].every(k=>count(r[k]))&&r.cleared<=26&&(r.infiniteSeed===undefined||count(r.infiniteSeed)&&r.infiniteSeed<=0xffffffff)&&r.streak<=r.best&&r.best<=r.infiniteWins&&(r.cleared===26||r.infiniteWins===0);});
 }
 export function loadRoyale(raw){try{const p=JSON.parse(raw);if(validRoyale(p))return p;}catch{}return freshRoyale();}
-export function royaleBattleSize(stage){return stage>=20?6:stage>=10?5:stage>=4?4:3;}
+export function royaleBattleSize(){return 6;}
 export function royaleDifficulty(stage){return 'hard';}
 export function royaleEncounter(p,format){
  if(!validRoyale(p)||!ROYALE_FORMATS.includes(format))throw Error('Invalid Royale progression.');
@@ -239,7 +239,8 @@ export function royaleEncounter(p,format){
  let t=infinite?infiniteEncounter(p,format):royaleTrainers[stage];
  if(!t)return {format,stage,infinite:true,complete:true,infiniteWins:r.infiniteWins,trainer:null,size:6,difficulty:'hard'};
  if(t.key==='za-urbain'&&format==='doubles')t=royaleRival;
- const size=royaleBattleSize(stage),party=[...t.party.slice(0,size-1),t.ace];
+ const size=royaleBattleSize(stage),party=[...t.party];
+ if(party.length!==size||new Set(party.map(id)).size!==size||id(party.at(-1))!==id(t.ace))throw Error('Invalid full Royale roster for '+t.name);
  return {format,stage,infinite,infiniteWins:r.infiniteWins,trainer:{...t,party},size,difficulty:royaleDifficulty(stage)};
 }
 export function royaleOpponentTeam(Dex,dex,catalog,encounter){
@@ -260,7 +261,7 @@ export function royaleRewardSources(p){
  if(!validRoyale(p))return [];
  return ROYALE_FORMATS.flatMap(format=>ROYALE_MILESTONES.flatMap(rank=>{
   const index=ROYALE_RANKS.indexOf(rank);if(p[format].cleared<=index)return [];
-  const t=royaleTrainers[index],size=royaleBattleSize(index);
-  return [{key:'royale:'+format+':'+rank,label:'Z-A Royale · '+format+' · Rank '+rank,team:[...t.party.slice(0,size-1),t.ace].map(id),mega:t.preferredMega,pokemon:1,megas:1}];
+  const t=royaleTrainers[index];
+  return [{key:'royale:'+format+':'+rank,label:'Z-A Royale · '+format+' · Rank '+rank,team:t.party.map(id),mega:t.preferredMega,pokemon:1,megas:1}];
  }));
 }

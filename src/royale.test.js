@@ -11,7 +11,7 @@ import {infinitePool,infiniteStatus,sharedMegaAce,infiniteDefeated} from './infi
 import {namedInfiniteRows,namedInfiniteTrainers} from './named-infinite-trainers.js';
 import {trainerSpriteCandidates} from './trainer-sprites.js';
 import {pwtEligiblePool,pwtPool,pwtNewTrainers,pwtOpponentTeam} from './pwt.js';
-import {freshRoyale,loadRoyale,validRoyale,royaleTrainers,royaleEncounter,royaleOpponentTeam,finishRoyale,royaleRewardSources,ROYALE_RANKS} from './royale.js';
+import {freshRoyale,loadRoyale,validRoyale,royaleTrainers,royaleEncounter,royaleOpponentTeam,finishRoyale,royaleRewardSources,royaleBattleSize,ROYALE_RANKS} from './royale.js';
 test('26 approved ranks and distinct national ace reservations',()=>{
  assert.equal(royaleTrainers.map(t=>t.rank).join(''),ROYALE_RANKS);
  assert.equal(royaleTrainers.map(t=>t.ace).join('|'),'Slowbro|Slurpuff|Furfrou|Espeon|Drampa|Ariados|Diggersby|Florges|Audino|Kangaskhan|Aggron|Victreebel|Scrafty|Emolga|Clawitzer|Medicham|Froslass|Pyroar|Dragalge|Malamar|Eelektross|Hawlucha|Scolipede|Clefable|Pangoro|Feraligatr');
@@ -25,6 +25,8 @@ test('progression is independent, only wins advance, first-clear credits are not
  for(const outcome of ['loss','draw','forfeit','error'])assert.deepEqual(finishRoyale(p,first,outcome),p);
  for(let i=0;i<26;i++){const e=royaleEncounter(p,'singles');assert.equal(e.stage,i);p=finishRoyale(p,e,'win');assert.deepEqual(finishRoyale(p,e,'win'),p);}
  assert.equal(p.doubles.cleared,0);assert.equal(royaleRewardSources(p).length,5);
+ assert.ok(royaleRewardSources(p).every(r=>r.team.length===6&&r.pokemon===1&&r.megas===1));
+ for(let i=0;i<=26;i++)assert.equal(royaleBattleSize(i),6);
  const pool=infinitePool();assert.ok(pool.length>0);
  const firstInfinite=royaleEncounter(p,'singles');assert.equal(firstInfinite.infinite,true);
  const retry=finishRoyale(p,firstInfinite,'loss');assert.equal(royaleEncounter(retry,'singles').trainer.key,firstInfinite.trainer.key);
@@ -42,7 +44,11 @@ test('every opponent has a legal team for both formats and only the reserved rel
   for(let i=0;i<26+infinitePool().length;i++){
    const e=royaleEncounter(p,format),team=royaleOpponentTeam(Dex,dex,builds,e);
    assert.equal(e.difficulty,'hard',e.trainer.name+' '+format);
-   assert.equal(team.length,e.size,e.trainer.name);
+   assert.equal(e.size,6,e.trainer.name+' encounter size');
+   assert.equal(e.trainer.party.length,6,e.trainer.name+' full roster');
+   assert.equal(team.length,6,e.trainer.name+' actual team size');
+   assert.equal(new Set(team.map(s=>id(dex.species.get(s.species).baseSpecies||s.species))).size,6,e.trainer.name+' distinct species');
+   if(i<26)assert.deepEqual(e.trainer.party,royaleTrainers[i].party,e.trainer.name+' unchanged roster');
    assert.deepEqual(validateTeam(Dex,dex,team),[],e.trainer.name+' '+format);
    assert.equal(id(team.at(-1).species),id(e.trainer.ace));
    const mega=trainerAceMega(e.trainer,builds);if(mega!=='none')assert.equal(mega.split(':')[0],String(team.length-1));
