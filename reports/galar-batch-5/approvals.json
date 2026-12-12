@@ -1,0 +1,376 @@
+{
+  "benchmarkRun": "49024753755",
+  "approved": [
+    "eiscuemega",
+    "indeedeemega",
+    "morpekomega"
+  ],
+  "approvedFormats": {
+    "pincurchinmega": [
+      "doubles"
+    ],
+    "frosmothmega": [
+      "singles"
+    ],
+    "eiscuemega": [
+      "singles",
+      "doubles"
+    ],
+    "indeedeemega": [
+      "singles",
+      "doubles"
+    ],
+    "indeedeefmega": [
+      "singles"
+    ],
+    "morpekomega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "pincurchinmega": {
+      "doubles": {
+        "species": "Pincurchin",
+        "item": "Pincurchinite",
+        "ability": "Electric Surge",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Venoshock",
+          "Poison Jab",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "frosmothmega": {
+      "singles": {
+        "species": "Frosmoth",
+        "item": "Frosmothite",
+        "ability": "Ice Scales",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Ice Beam",
+          "Bug Buzz",
+          "Giga Drain",
+          "Quiver Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "eiscuemega": {
+      "singles": {
+        "species": "Eiscue",
+        "item": "Eiscuite",
+        "ability": "Ice Face",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Icicle Crash",
+          "Liquidation",
+          "Head Smash",
+          "Belly Drum"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Eiscue",
+        "item": "Eiscuite",
+        "ability": "Ice Face",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Icicle Crash",
+          "Liquidation",
+          "Zen Headbutt",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "indeedeemega": {
+      "singles": {
+        "species": "Indeedee",
+        "item": "Indeedeite",
+        "ability": "Psychic Surge",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Expanding Force",
+          "Hyper Voice",
+          "Dazzling Gleam",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "gender": "M",
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Indeedee",
+        "item": "Indeedeite",
+        "ability": "Psychic Surge",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Expanding Force",
+          "Hyper Voice",
+          "Dazzling Gleam",
+          "Protect"
+        ],
+        "level": 100,
+        "gender": "M",
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "indeedeefmega": {
+      "singles": {
+        "species": "Indeedee-F",
+        "item": "Indeedeite",
+        "ability": "Psychic Surge",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Hyper Voice",
+          "Dazzling Gleam",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "gender": "F",
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "morpekomega": {
+      "singles": {
+        "species": "Morpeko",
+        "item": "Morpekoite",
+        "ability": "Hunger Switch",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aura Wheel",
+          "Crunch",
+          "Seed Bomb",
+          "Parting Shot"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Morpeko",
+        "item": "Morpekoite",
+        "ability": "Hunger Switch",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aura Wheel",
+          "Crunch",
+          "Fake Out",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "pincurchinmega",
+      "format": "singles",
+      "variant": "room-sludge"
+    },
+    {
+      "focus": "frosmothmega",
+      "format": "doubles",
+      "variant": "blizzard"
+    },
+    {
+      "focus": "stonjournermega",
+      "format": "singles",
+      "variant": "sand"
+    },
+    {
+      "focus": "stonjournermega",
+      "format": "doubles",
+      "variant": "sand"
+    },
+    {
+      "focus": "indeedeefmega",
+      "format": "doubles",
+      "variant": "heal-pulse"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "pincurchinmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 64,
+      "megaAbility": "Toxic Chain"
+    },
+    {
+      "focus": "frosmothmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Ice Scales"
+    },
+    {
+      "focus": "eiscuemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 66.66666666666666,
+      "megaAbility": "Ice Face"
+    },
+    {
+      "focus": "eiscuemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Ice Face"
+    },
+    {
+      "focus": "indeedeemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 48,
+      "megaAbility": "Psychic Surge"
+    },
+    {
+      "focus": "indeedeemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Psychic Surge"
+    },
+    {
+      "focus": "indeedeefmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 51.515151515151516,
+      "megaAbility": "Friend Guard"
+    },
+    {
+      "focus": "morpekomega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Ravenous"
+    },
+    {
+      "focus": "morpekomega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 63,
+      "megaAbility": "Ravenous"
+    }
+  ],
+  "notes": "Nine configurations approved. Eiscue Noice and Morpeko Hangry validated as battle-only states. Stonjourner Positive Charge canonical. Pincurchin Sludge Bomb and, if unavailable, Trick Room are benchmark-only learnset trials; Stonjourner and female Indeedee partner changes are likewise experimental until approved."
+}

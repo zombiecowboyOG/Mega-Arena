@@ -1,5 +1,5 @@
 {
-  "status": "pending competitive review",
+  "status": "nine approved; five retests pending",
   "canonicalChanges": false,
   "plan": {
     "pincurchinmega": {
@@ -28,17 +28,8 @@
       ],
       "doubles": [
         "Thunderbolt",
-        [
-          "Sludge Bomb",
-          "Venoshock",
-          "Scald",
-          "Hydro Pump"
-        ],
-        [
-          "Poison Jab",
-          "Recover",
-          "Sucker Punch"
-        ],
+        "Venoshock",
+        "Poison Jab",
         "Protect"
       ],
       "doublesNature": "Quiet",
@@ -132,29 +123,15 @@
         "spd": 4
       },
       "singles": [
-        [
-          "Icicle Crash",
-          "Ice Spinner"
-        ],
+        "Icicle Crash",
         "Liquidation",
-        [
-          "Ice Shard",
-          "Head Smash",
-          "Zen Headbutt"
-        ],
+        "Head Smash",
         "Belly Drum"
       ],
       "doubles": [
-        [
-          "Icicle Crash",
-          "Ice Spinner"
-        ],
+        "Icicle Crash",
         "Liquidation",
-        [
-          "Ice Shard",
-          "Zen Headbutt",
-          "Head Smash"
-        ],
+        "Zen Headbutt",
         "Protect"
       ],
       "doublesNature": "Adamant",
@@ -176,29 +153,15 @@
         "spd": 4
       },
       "singles": [
-        [
-          "Expanding Force",
-          "Psychic"
-        ],
+        "Expanding Force",
         "Hyper Voice",
-        [
-          "Dazzling Gleam",
-          "Shadow Ball",
-          "Mystical Fire"
-        ],
+        "Dazzling Gleam",
         "Calm Mind"
       ],
       "doubles": [
-        [
-          "Expanding Force",
-          "Psychic"
-        ],
+        "Expanding Force",
         "Hyper Voice",
-        [
-          "Dazzling Gleam",
-          "Shadow Ball",
-          "Mystical Fire"
-        ],
+        "Dazzling Gleam",
         "Protect"
       ],
       "doublesNature": "Timid",
@@ -222,11 +185,7 @@
       "singles": [
         "Psychic",
         "Hyper Voice",
-        [
-          "Dazzling Gleam",
-          "Shadow Ball",
-          "Mystical Fire"
-        ],
+        "Dazzling Gleam",
         "Calm Mind"
       ],
       "doubles": [
@@ -255,29 +214,13 @@
       },
       "singles": [
         "Aura Wheel",
-        [
-          "Crunch",
-          "Throat Chop",
-          "Bite"
-        ],
-        [
-          "Seed Bomb",
-          "Brick Break",
-          "Psychic Fangs"
-        ],
-        [
-          "Parting Shot",
-          "Volt Switch",
-          "U-turn"
-        ]
+        "Crunch",
+        "Seed Bomb",
+        "Parting Shot"
       ],
       "doubles": [
         "Aura Wheel",
-        [
-          "Crunch",
-          "Throat Chop",
-          "Bite"
-        ],
+        "Crunch",
         "Fake Out",
         "Protect"
       ],
@@ -299,6 +242,130 @@
     "indeedeemega": "Armarouge Expanding Force",
     "indeedeefmega": "Armarouge Expanding Force; Follow Me and Helping Hand"
   },
-  "notes": "Seven selectable Mega builds (six species); Eiscue Noice is a battle-only form, not separately selectable, verified via actual Ice Face break and snow restoration with separate form telemetry; Morpeko Hangry likewise recorded. Live Stonjourner Positive Charge retained for baseline. No added moves, stats or ability changes. Move fallback slots preflight-validated. Stonjourner Positive Charge confirmed canonical by user. First workflow failed before simulations: Indeedee-F incorrectly resolved to Indeedee-Mega. Explicit generation, sex-specific stone map and packed gender added; original battle matrix unchanged.",
-  "failedWorkflow": "49024256712"
+  "notes": "Seven selectable Mega builds (six species); Eiscue Noice is a battle-only form, not separately selectable, verified via actual Ice Face break and snow restoration with separate form telemetry; Morpeko Hangry likewise recorded. Live Stonjourner Positive Charge retained for baseline. No added moves, stats or ability changes. Move fallback slots preflight-validated. Stonjourner Positive Charge confirmed canonical by user. First workflow failed before simulations: Indeedee-F incorrectly resolved to Indeedee-Mega. Explicit generation, sex-specific stone map and packed gender added; original battle matrix unchanged. Retests retain exact original opponent teams, seeds and remaining teammates. Stonjourner sand and female Indeedee Garchomp support replace one teammate only, moving an existing same-family teammate to first partner if necessary. Learnset and partner changes are confined to benchmark process until approved. Sludge Bomb and Trick Room are added experimentally only when absent in legal pool. No base stat, type, or ability changes.",
+  "failedWorkflow": "49024256712",
+  "retestRevisions": {
+    "pincurchinmega:singles": {
+      "moves": [
+        "Thunderbolt",
+        "Sludge Bomb",
+        "Recover",
+        "Trick Room"
+      ],
+      "experimentalMoves": [
+        "Sludge Bomb",
+        "Trick Room"
+      ]
+    },
+    "frosmothmega:doubles": {
+      "moves": [
+        "Blizzard",
+        "Bug Buzz",
+        "Giga Drain",
+        "Protect"
+      ]
+    },
+    "stonjournermega:singles": {
+      "moves": [
+        "Stone Edge",
+        "Earthquake",
+        "Heavy Slam",
+        "Body Press"
+      ],
+      "partner": {
+        "species": "Tyranitar",
+        "item": "Smooth Rock",
+        "ability": "Sand Stream",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Rock Slide",
+          "Crunch",
+          "Ice Punch",
+          "Stealth Rock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "stonjournermega:doubles": {
+      "moves": [
+        "Rock Slide",
+        "High Horsepower",
+        "Heavy Slam",
+        "Protect"
+      ],
+      "partner": {
+        "species": "Tyranitar",
+        "item": "Smooth Rock",
+        "ability": "Sand Stream",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Rock Slide",
+          "Crunch",
+          "Ice Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "indeedeefmega:doubles": {
+      "moves": [
+        "Psychic",
+        "Follow Me",
+        "Helping Hand",
+        "Heal Pulse"
+      ],
+      "partner": {
+        "species": "Garchomp",
+        "item": "Life Orb",
+        "ability": "Rough Skin",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dragon Claw",
+          "Stomping Tantrum",
+          "Rock Slide",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  }
 }
