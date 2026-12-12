@@ -75,7 +75,7 @@ export function makeLateMoves(Dex){
  };
  for(const key of guards){
   const original=Dex.data.Moves[key]?.condition;if(!original?.onTryHit)continue;
-  out[key]={inherit:true,condition:{...original,onTryHit(target,source,move){const result=original.onTryHit.call(this,target,source,move);if(result===this.NOT_FAIL&&target.hasAbility('counterstance')&&foe(target,source)&&contact(this,move,source,target)&&oncePerTarget(this,target.abilityState,move,source))this.boost({atk:1},target,target);return result;}}};
+  out[key]={inherit:true,condition:{...original,onTryHit(target,source,move){const result=original.onTryHit.call(this,target,source,move);if((result===null||result===false||(this.NOT_FAIL!==undefined&&result===this.NOT_FAIL))&&move.flags?.protect&&target.hasAbility('counterstance')&&live(target)&&foe(target,source)&&contact(this,move,source,target)&&target.boosts.atk<6&&oncePerTarget(this,target.abilityState,move,source)){activate(this,target,'Counterstance');this.boost({atk:1},target,target);}return result;}}};
  }
  return out;
 }

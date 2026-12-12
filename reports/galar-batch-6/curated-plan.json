@@ -1,5 +1,5 @@
 {
-  "status": "pending competitive review",
+  "status": "eight approved; four retests pending",
   "canonicalChanges": false,
   "plan": {
     "obstagoonmega": {
@@ -94,10 +94,7 @@
       ],
       "doubles": [
         "Shadow Ball",
-        [
-          "Power Gem",
-          "Ancient Power"
-        ],
+        "Power Gem",
         "Earth Power",
         "Protect"
       ],
@@ -122,22 +119,13 @@
       "singles": [
         "Meteor Assault",
         "Leaf Blade",
-        [
-          "Knock Off",
-          "Night Slash"
-        ],
-        [
-          "Brave Bird",
-          "Poison Jab"
-        ]
+        "Knock Off",
+        "Brave Bird"
       ],
       "doubles": [
         "Meteor Assault",
         "Leaf Blade",
-        [
-          "Knock Off",
-          "Night Slash"
-        ],
+        "Knock Off",
         "Protect"
       ],
       "doublesNature": "Adamant",
@@ -160,24 +148,14 @@
       },
       "singles": [
         "Ice Beam",
-        [
-          "Psychic",
-          "Psyshock"
-        ],
+        "Psychic",
         "Focus Blast",
         "Nasty Plot"
       ],
       "doubles": [
         "Ice Beam",
-        [
-          "Psychic",
-          "Psyshock"
-        ],
-        [
-          "Focus Blast",
-          "Thunderbolt",
-          "Shadow Ball"
-        ],
+        "Psychic",
+        "Focus Blast",
         "Protect"
       ],
       "doublesNature": "Timid",
@@ -200,26 +178,13 @@
       },
       "singles": [
         "Earthquake",
-        [
-          "Poltergeist",
-          "Shadow Claw"
-        ],
+        "Poltergeist",
         "Will-O-Wisp",
-        [
-          "Pain Split",
-          "Stealth Rock"
-        ]
+        "Stealth Rock"
       ],
       "doubles": [
-        [
-          "High Horsepower",
-          "Stomping Tantrum",
-          "Earthquake"
-        ],
-        [
-          "Poltergeist",
-          "Shadow Claw"
-        ],
+        "Earthquake",
+        "Poltergeist",
         "Will-O-Wisp",
         "Protect"
       ],
@@ -240,5 +205,48 @@
     "mrrimemega": "Volcarona Quiver Dance and Fiery Dance via Dancer",
     "runerigusmega": "non-Drought Trick Room"
   },
-  "notes": "All six deferred regional evolutions. No stat, type, ability or learnset changes. Obstagoon Obstruct synergizes with Counterstance; Sirfetch'd Meteor Assault is recharge-free under Relentless. Candidate move alternatives preflight-validated. Perrserker Brave speed 0 retains bulky steel attacker role, Metagross supplies Steel spread support via Steely Spirit. All original Galar 5 approvals and exact revised partner sets locked."
+  "notes": "All six deferred regional evolutions. No stat, type, ability or learnset changes. Obstagoon Obstruct synergizes with Counterstance; Sirfetch'd Meteor Assault is recharge-free under Relentless. Candidate move alternatives preflight-validated. Perrserker Brave speed 0 retains bulky steel attacker role, Metagross supplies Steel spread support via Steely Spirit. All original Galar 5 approvals and exact revised partner sets locked. Counterstance protection condition now accepts explicit blocked-hit sentinel and logs activation; AI values likely contact blocks, rejects consecutive guards and immediate Singles KOs. Dedicated regression verifies contact/noncontact with Obstruct and Protect. Matched seeds, lineups and sets preserved except approved trial moves/nature/EVs. Bullet Punch remains experimental until approval.",
+  "retestRevisions": {
+    "obstagoonmega:singles": {
+      "moves": [
+        "Knock Off",
+        "Double-Edge",
+        "Obstruct",
+        "Close Combat"
+      ]
+    },
+    "obstagoonmega:doubles": {
+      "moves": [
+        "Knock Off",
+        "Double-Edge",
+        "Close Combat",
+        "Obstruct"
+      ]
+    },
+    "perrserkermega:singles": {
+      "moves": [
+        "Iron Head",
+        "Close Combat",
+        "Knock Off",
+        "Bullet Punch"
+      ],
+      "experimentalMoves": [
+        "Bullet Punch"
+      ]
+    },
+    "cursolamega:singles": {
+      "nature": "Bold",
+      "evs": {
+        "hp": 252,
+        "def": 252,
+        "spa": 4
+      },
+      "moves": [
+        "Shadow Ball",
+        "Power Gem",
+        "Earth Power",
+        "Strength Sap"
+      ]
+    }
+  }
 }

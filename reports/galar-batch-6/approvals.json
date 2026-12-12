@@ -1,0 +1,330 @@
+{
+  "benchmarkRun": "49026242801",
+  "approved": [
+    "sirfetchdmega",
+    "mrrimemega",
+    "runerigusmega"
+  ],
+  "approvedFormats": {
+    "perrserkermega": [
+      "doubles"
+    ],
+    "cursolamega": [
+      "doubles"
+    ],
+    "sirfetchdmega": [
+      "singles",
+      "doubles"
+    ],
+    "mrrimemega": [
+      "singles",
+      "doubles"
+    ],
+    "runerigusmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "perrserkermega": {
+      "doubles": {
+        "species": "Perrserker",
+        "item": "Perrserkerite",
+        "ability": "Tough Claws",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Iron Head",
+          "Close Combat",
+          "Fake Out",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "cursolamega": {
+      "doubles": {
+        "species": "Cursola",
+        "item": "Cursolaite",
+        "ability": "Weak Armor",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Shadow Ball",
+          "Power Gem",
+          "Earth Power",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "sirfetchdmega": {
+      "singles": {
+        "species": "Sirfetch’d",
+        "item": "Sirfetchite",
+        "ability": "Scrappy",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Meteor Assault",
+          "Leaf Blade",
+          "Knock Off",
+          "Brave Bird"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Sirfetch’d",
+        "item": "Sirfetchite",
+        "ability": "Scrappy",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Meteor Assault",
+          "Leaf Blade",
+          "Knock Off",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "mrrimemega": {
+      "singles": {
+        "species": "Mr. Rime",
+        "item": "Rimite",
+        "ability": "Screen Cleaner",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Ice Beam",
+          "Psychic",
+          "Focus Blast",
+          "Nasty Plot"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Mr. Rime",
+        "item": "Rimite",
+        "ability": "Screen Cleaner",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Ice Beam",
+          "Psychic",
+          "Focus Blast",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "runerigusmega": {
+      "singles": {
+        "species": "Runerigus",
+        "item": "Runerigusite",
+        "ability": "Wandering Spirit",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Poltergeist",
+          "Will-O-Wisp",
+          "Stealth Rock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "doubles": {
+        "species": "Runerigus",
+        "item": "Runerigusite",
+        "ability": "Wandering Spirit",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Poltergeist",
+          "Will-O-Wisp",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "obstagoonmega",
+      "format": "singles",
+      "variant": "counterstance-ai"
+    },
+    {
+      "focus": "obstagoonmega",
+      "format": "doubles",
+      "variant": "counterstance-ai"
+    },
+    {
+      "focus": "perrserkermega",
+      "format": "singles",
+      "variant": "bullet-punch"
+    },
+    {
+      "focus": "cursolamega",
+      "format": "singles",
+      "variant": "physical-bulk"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "perrserkermega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 48,
+      "megaAbility": "Steely Spirit"
+    },
+    {
+      "focus": "cursolamega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 69,
+      "megaAbility": "Solid Rock"
+    },
+    {
+      "focus": "sirfetchdmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 65,
+      "megaAbility": "Relentless"
+    },
+    {
+      "focus": "sirfetchdmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Relentless"
+    },
+    {
+      "focus": "mrrimemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 59,
+      "megaAbility": "Dancer"
+    },
+    {
+      "focus": "mrrimemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 48,
+      "megaAbility": "Dancer"
+    },
+    {
+      "focus": "runerigusmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 53,
+      "megaAbility": "Wandering Spirit"
+    },
+    {
+      "focus": "runerigusmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 63,
+      "megaAbility": "Wandering Spirit"
+    }
+  ],
+  "notes": "Eight configurations approved. Counterstance retains canonical contact-block Attack boost; protection-hook handling and AI utility corrected with real-battle regression. Bullet Punch experimental if absent. No stat, type or ability changes."
+}

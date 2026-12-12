@@ -149,8 +149,28 @@ export function supportTrialScore(move,form,foe,ctx={}){
  }
  return null;
 }
+// Estimate the expected payoff of a successful contact block using revealed attacks only,
+// or a discounted physical-attacker inference when the opponent has not revealed a damaging move.
+export function counterstanceGuardScore(dex,move,form,foe,ctx={}){
+ if(id(ctx.ability)!=='counterstance'||!guardMove(move)||ctx.difficulty==='easy')return null;
+ const hp=ctx.hp??1,inc=ctx.incoming??.25,boost=ctx.boosts?.atk||0;
+ if(ctx.protectLast||hp<.22||boost>=4||foe.status==='slp'||foe.status==='frz'||id(foe.ability||'')==='unseenfist')return -120;
+ if(!ctx.doubles&&(ctx.bestDamage||0)>=(foe.hp??1)*.95)return -85;
+ const known=(foe.moves||[]).filter(damageCategory),last=known.find(m=>id(m.id||m.name)===id(foe.lastMove||''));
+ const locked=foe.itemKnown&&['choiceband','choicespecs','choicescarf'].includes(id(foe.item||''))&&last;
+ const self={types:form.types,baseStats:form.baseStats,hp,ability:ctx.ability,boosts:ctx.boosts,item:ctx.item,grounded:ctx.grounded};
+ const blockable=m=>m.flags?.contact&&m.flags?.protect&&!['feint','hyperspacefury','hyperspacehole'].includes(m.id)&&id(foe.item||'')!=='protectivepads'&&id(foe.ability||'')!=='longreach';
+ const possible=locked?[last]:known;
+ const values=possible.map(m=>({m,v:Math.max(0,offense(dex,m,foe,self,{ability:foe.ability,item:foe.item,hp:foe.hp,status:foe.status,boosts:foe.boosts,weather:ctx.weather,terrain:ctx.terrain}))}));
+ const strongest=Math.max(0,...values.map(x=>x.v)),contactThreat=Math.max(0,...values.filter(x=>blockable(x.m)).map(x=>x.v));
+ const likelihood=possible.length?(strongest>0?contactThreat/strongest*(last&&blockable(last)?1:.75):0):((foe.baseStats?.atk||0)>(foe.baseStats?.spa||0)+15?.60:.15);
+ if(likelihood<.20)return -75;
+ const payoff=move.id==='obstruct'?165:120;
+ return 25+likelihood*(payoff-boost*24)+Math.min(45,inc*55)-(ctx.doubles?15:0)-(hp<.45?35:0);
+}
 export function scoreMove(dex,move,form,foe,context={}){
  const hp=context.hp??1,foeHP=foe.hp??1,hard=context.difficulty==='hard';
+ const guard=counterstanceGuardScore(dex,move,form,foe,context);if(guard!==null)return guard;
  if(move.id.startsWith('dnashift')){
   const target=({dnashiftnormal:'Deoxys-Mega',dnashiftattack:'Deoxys-Attack-Mega',dnashiftdefense:'Deoxys-Defense-Mega',dnashiftspeed:'Deoxys-Speed-Mega'})[move.id];
   if(!target||target===form.name)return -1000;
@@ -224,6 +244,7 @@ export const estimateAttack=(dex,move,form,foe,ctx={})=>offense(dex,move,form,fo
 export function scoreAction(dex,move,form,foe,ctx={}){
  const base=scoreMove(dex,move,form,foe,ctx);
  if(ctx.difficulty==='easy')return base;
+ if(counterstanceGuardScore(dex,move,form,foe,ctx)!==null)return base;
  if(ctx.supportAware&&supportTrialScore(move,form,foe,ctx)!==null)return base;
  if(ctx.counterAware&&['wobbuffet','wobbuffetmega'].includes(form.id)&&['counter','mirrorcoat','destinybond'].includes(move.id))return base;
  const self=ctx.self||{...form,hp:ctx.hp??1,boosts:ctx.boosts,ability:ctx.ability,item:ctx.item};
