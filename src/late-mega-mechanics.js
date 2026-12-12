@@ -120,6 +120,10 @@ export function finishLateForms(Dex,Pokedex,Items,customMegas,id,newEntries=[]){
  for(const [stone,rows] of Object.entries(Object.groupBy(customMegas,m=>m.stone))){
   if(rows.length<2||!rows.some(m=>newlyAdded.has(m.base))||groups.some(g=>g.includes(rows[0].base)))continue;
   const item=Items[id(stone)];if(!item)continue;
+  // The simulator only honors the exact starting-form Mega Stone key for
+  // Gen 9+ Mega targets; otherwise it falls back to the species family.
+  // These are new Arena Megas, not Gen 6/7 historical forms.
+  for(const m of rows){const mega=Pokedex[id(m.name)];if(mega)mega.gen=9;}
   item.megaStone=Object.fromEntries(rows.map(m=>[m.base,m.name]));
   item.megaEvolves=Dex.species.get(rows[0].base).baseSpecies;
   item.onTakeItem=function(item,pokemon,source){return ![pokemon,source].some(p=>p&&p.species?.num===Dex.species.get(rows[0].base).num);};

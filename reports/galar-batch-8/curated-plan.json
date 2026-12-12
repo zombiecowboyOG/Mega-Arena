@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "rerun after shared-stone forme correction",
   "canonicalChanges": false,
   "plan": {
     "zacianmega": {
@@ -315,5 +315,5 @@
       }
     ]
   },
-  "notes": "Presets optimized for existing Mega stats and abilities. No new moves or design changes; legal move alternatives checked before battles. Standard team generation retained for matched comparison."
+  "notes": "Presets optimized for existing Mega stats and abilities. No new moves or design changes; legal move alternatives checked before battles. Standard team generation retained for matched comparison. Initial workflow 49034157281 failed the Rapid Strike Urshifu real transformation assertion, despite legal presets. Shared new distinct-form Mega targets are explicitly Gen 9 so the simulator uses the exact stone map. Existing battle preflight retained; explicit Urshifuite map regression added. No stats, types, abilities, moves or test seeds changed."
 }
