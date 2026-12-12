@@ -1,28 +1,35 @@
 {
   "benchmarkRun": "49017364657",
   "approved": [
+    "thievulmega",
     "eldegossmega",
     "dubwoolmega",
     "drednawmega",
-    "coalossalmega"
+    "coalossalmega",
+    "boltundmega"
   ],
   "approvedFormats": {
     "thievulmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "eldegossmega": [
       "singles",
       "doubles"
     ],
     "dubwoolmega": [
-      "singles",
-      "doubles"
+      "doubles",
+      "singles"
     ],
     "drednawmega": [
       "singles",
       "doubles"
     ],
     "coalossalmega": [
+      "doubles",
+      "singles"
+    ],
+    "boltundmega": [
       "singles",
       "doubles"
     ]
@@ -44,6 +51,32 @@
           "Psychic",
           "Grass Knot",
           "Nasty Plot"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Thievul",
+        "item": "Thievulite",
+        "ability": "Stakeout",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Dazzling Gleam",
+          "Snarl",
+          "Protect"
         ],
         "level": 100,
         "ivs": {
@@ -271,25 +304,63 @@
           "spe": 31
         }
       }
+    },
+    "boltundmega": {
+      "singles": {
+        "species": "Boltund",
+        "item": "Boltundite",
+        "ability": "Strong Jaw",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Slam",
+          "Play Rough",
+          "Crunch",
+          "Volt Switch"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Boltund",
+        "item": "Boltundite",
+        "ability": "Strong Jaw",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Slam",
+          "Play Rough",
+          "Crunch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
     }
   },
-  "pending": [
-    {
-      "focus": "thievulmega",
-      "format": "doubles",
-      "variant": "fairy-stab"
-    },
-    {
-      "focus": "boltundmega",
-      "format": "singles",
-      "variant": "body-slam"
-    },
-    {
-      "focus": "boltundmega",
-      "format": "doubles",
-      "variant": "body-slam"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": true,
   "finalSelections": [
     {
@@ -354,9 +425,30 @@
       "variant": "speed-offense",
       "winRate": 55.00000000000001,
       "megaAbility": "Steam Engine"
+    },
+    {
+      "focus": "thievulmega",
+      "format": "doubles",
+      "variant": "fairy-stab",
+      "winRate": 48,
+      "megaAbility": "Opportunist"
+    },
+    {
+      "focus": "boltundmega",
+      "format": "singles",
+      "variant": "body-slam",
+      "winRate": 44,
+      "megaAbility": "Galvanize"
+    },
+    {
+      "focus": "boltundmega",
+      "format": "doubles",
+      "variant": "body-slam",
+      "winRate": 51,
+      "megaAbility": "Galvanize"
     }
   ],
-  "notes": "Seven approved baseline configurations; five matched retests pending. Only sets change, with all teammates, opponents, and seeds retained. Dubwool and Coalossal revised Singles approved. User-approved learnset additions implemented; three final matched retests pending.",
+  "notes": "Seven approved baseline configurations; five matched retests pending. Only sets change, with all teammates, opponents, and seeds retained. Dubwool and Coalossal revised Singles approved. User-approved learnset additions implemented; three final matched retests pending. All twelve configurations approved; Dazzling Gleam and Body Slam permanently retained.",
   "retestRun": "49018318968",
   "learnsetAdditions": {
     "Thievul": [
@@ -365,5 +457,6 @@
     "Boltund": [
       "Body Slam"
     ]
-  }
+  },
+  "learnsetRetestRun": "49018756884"
 }
