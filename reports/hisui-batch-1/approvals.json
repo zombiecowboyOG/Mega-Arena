@@ -1,0 +1,318 @@
+{
+  "benchmarkRun": "49050485469",
+  "approved": [
+    "wyrdeermega",
+    "ursalunamega",
+    "basculegionfmega"
+  ],
+  "approvedFormats": {
+    "wyrdeermega": [
+      "singles",
+      "doubles"
+    ],
+    "kleavormega": [
+      "singles"
+    ],
+    "ursalunamega": [
+      "singles",
+      "doubles"
+    ],
+    "basculegionmega": [
+      "singles"
+    ],
+    "basculegionfmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "wyrdeermega": {
+      "singles": {
+        "species": "Wyrdeer",
+        "item": "Wyrdeerite",
+        "ability": "Intimidate",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Shadow Ball",
+          "Thunderbolt",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Wyrdeer",
+        "item": "Wyrdeerite",
+        "ability": "Intimidate",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Shadow Ball",
+          "Trick Room",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "kleavormega": {
+      "singles": {
+        "species": "Kleavor",
+        "item": "Kleavorite",
+        "ability": "Sharpness",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Stone Axe",
+          "X-Scissor",
+          "Close Combat",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "ursalunamega": {
+      "singles": {
+        "species": "Ursaluna",
+        "item": "Ursalunite",
+        "ability": "Bulletproof",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Headlong Rush",
+          "Body Slam",
+          "Ice Punch",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "doubles": {
+        "species": "Ursaluna",
+        "item": "Ursalunite",
+        "ability": "Bulletproof",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "High Horsepower",
+          "Body Slam",
+          "Ice Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "basculegionmega": {
+      "singles": {
+        "species": "Basculegion",
+        "item": "Basculegionite",
+        "ability": "Adaptability",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Wave Crash",
+          "Last Respects",
+          "Aqua Jet",
+          "Flip Turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "basculegionfmega": {
+      "singles": {
+        "species": "Basculegion-F",
+        "item": "Basculegionite",
+        "ability": "Adaptability",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Hydro Pump",
+          "Shadow Ball",
+          "Ice Beam",
+          "Flip Turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Basculegion-F",
+        "item": "Basculegionite",
+        "ability": "Adaptability",
+        "nature": "Modest",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Muddy Water",
+          "Shadow Ball",
+          "Ice Beam",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "kleavormega",
+      "format": "doubles"
+    },
+    {
+      "focus": "basculegionmega",
+      "format": "doubles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "wyrdeermega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Armor Tail"
+    },
+    {
+      "focus": "wyrdeermega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Armor Tail"
+    },
+    {
+      "focus": "kleavormega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Anger Shell"
+    },
+    {
+      "focus": "ursalunamega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Earth Eater"
+    },
+    {
+      "focus": "ursalunamega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 69,
+      "megaAbility": "Earth Eater"
+    },
+    {
+      "focus": "basculegionmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Riptide"
+    },
+    {
+      "focus": "basculegionfmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Riptide"
+    },
+    {
+      "focus": "basculegionfmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Riptide"
+    }
+  ],
+  "notes": "Eight sets approved. Kleavor and male Basculegion doubles pending targeted retest. Riptide independently checked before retest."
+}

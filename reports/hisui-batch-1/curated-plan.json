@@ -1,5 +1,5 @@
 {
-  "status": "corrected baseline pending",
+  "status": "eight approved; two doubles retests pending",
   "canonicalChanges": false,
   "candidates": {
     "wyrdeermega": {
@@ -300,5 +300,61 @@
     "Ursaluna-Bloodmoon"
   ],
   "failedRun": "49049718125",
-  "correction": "Replace unavailable Hyper Voice with legal special coverage; cross-check all five learnsets and run a direct legal-pool gate before any catalog construction. Keep approved stats/abilities/typing/learnsets unchanged."
+  "correction": "Replace unavailable Hyper Voice with legal special coverage; cross-check all five learnsets and run a direct legal-pool gate before any catalog construction. Keep approved stats/abilities/typing/learnsets unchanged.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "kleavormega",
+        "format": "doubles",
+        "variant": "redirection-control"
+      },
+      {
+        "focus": "basculegionmega",
+        "format": "doubles",
+        "variant": "adamant-crunch-control"
+      }
+    ],
+    "cases": {
+      "kleavormega:doubles:redirection-control": {
+        "partner": {
+          "species": "Amoonguss",
+          "item": "Rocky Helmet",
+          "ability": "Regenerator",
+          "nature": "Calm",
+          "evs": {
+            "hp": 252,
+            "spd": 252,
+            "def": 4
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "moves": [
+            "Rage Powder",
+            "Spore",
+            "Pollen Puff",
+            "Protect"
+          ],
+          "level": 100
+        }
+      },
+      "basculegionmega:doubles:adamant-crunch-control": {
+        "nature": "Adamant",
+        "moves": [
+          "Wave Crash",
+          "Crunch",
+          "Aqua Jet",
+          "Protect"
+        ]
+      }
+    },
+    "baselineRun": "49050485469",
+    "gamesPerConfiguration": 100,
+    "notes": "Same battle and AI seeds, same opponents; Kleavor only substitutes Amoonguss for one supporting teammate (or reorders existing Amoonguss); Basculegion changes nature and Crunch only. Riptide actual Mega switch-in regression test for both forms before benchmarking. No permanent canonical changes."
+  }
 }
