@@ -1,5 +1,5 @@
 {
-  "status": "eight approved; experimental Calyrex stat retest pending",
+  "status": "eight approved; experimental Calyrex Fairy typing retest pending",
   "canonicalChanges": false,
   "plan": {
     "regielekimega": {
@@ -623,5 +623,119 @@
     "calmMindRetestRun": "49041452406",
     "defensiveRetestRun": "49044314088",
     "notes": "Test-only redistribution of 15 Attack to 5 Special Attack and 10 Speed. HP and 600 BST unchanged. Singles original Psychic build; Doubles Calm Mind/Stored Power setup-only build. Original baseline supporting lineups, opponents, seeds and AI seeds preserved; AI includes previously committed Cosmic Power recognition. No permanent roster or learnset changes. Compare Singles to original, Doubles to prior setup-only variant as well as baseline."
+  },
+  "fairyRetest": {
+    "matrix": [
+      {
+        "focus": "calyrexmega",
+        "format": "singles",
+        "variant": "fairy-typing-control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "fairy-typing-control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "singles",
+        "variant": "fairy-typing-legendary"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "fairy-typing-legendary"
+      }
+    ],
+    "cases": {
+      "calyrexmega:singles:fairy-typing-control": {
+        "types": [
+          "Psychic",
+          "Fairy"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Dazzling Gleam",
+          "Calm Mind",
+          "Leech Seed"
+        ],
+        "experimentalMoves": [
+          "Dazzling Gleam"
+        ]
+      },
+      "calyrexmega:doubles:fairy-typing-control": {
+        "types": [
+          "Psychic",
+          "Fairy"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stored Power",
+          "Dazzling Gleam",
+          "Calm Mind",
+          "Protect"
+        ],
+        "experimentalMoves": [
+          "Dazzling Gleam"
+        ]
+      },
+      "calyrexmega:singles:fairy-typing-legendary": {
+        "types": [
+          "Psychic",
+          "Fairy"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Dazzling Gleam",
+          "Calm Mind",
+          "Leech Seed"
+        ],
+        "experimentalMoves": [
+          "Dazzling Gleam"
+        ]
+      },
+      "calyrexmega:doubles:fairy-typing-legendary": {
+        "types": [
+          "Psychic",
+          "Fairy"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stored Power",
+          "Dazzling Gleam",
+          "Calm Mind",
+          "Protect"
+        ],
+        "experimentalMoves": [
+          "Dazzling Gleam"
+        ]
+      }
+    },
+    "gamesPerConfiguration": 100,
+    "baselineRun": "49040896501",
+    "statRetestRun": "49044899788",
+    "notes": "Test-only Psychic/Fairy typing. Revert to original 600 BST stats. Replace Giga Drain with Dazzling Gleam, adding it only in test memory if absent from the native legal pool. Preserve original benchmark supporting lineups, opponents, seeds, and Simple ability. No permanent species or learnset changes. Compare to original and prior Calm Mind setups; typing and coverage are tested jointly."
   }
 }
