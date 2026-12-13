@@ -1,0 +1,256 @@
+{
+  "benchmarkRun": "49150483632",
+  "approved": [
+    "mabosstiffmega"
+  ],
+  "approvedFormats": {
+    "belliboltmega": [
+      "doubles"
+    ],
+    "kilowattrelmega": [
+      "singles"
+    ],
+    "mabosstiffmega": [
+      "singles",
+      "doubles"
+    ],
+    "grafaiaimega": [
+      "singles"
+    ],
+    "brambleghastmega": [
+      "singles"
+    ]
+  },
+  "approvedSets": {
+    "belliboltmega": {
+      "doubles": {
+        "species": "Bellibolt",
+        "item": "Belliboltite",
+        "ability": "Electromorphosis",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Muddy Water",
+          "Electroweb",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "kilowattrelmega": {
+      "singles": {
+        "species": "Kilowattrel",
+        "item": "Kilowattrelite",
+        "ability": "Volt Absorb",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Hurricane",
+          "Volt Switch",
+          "Roost"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "mabosstiffmega": {
+      "singles": {
+        "species": "Mabosstiff",
+        "item": "Mabosstiffite",
+        "ability": "Intimidate",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Crunch",
+          "Play Rough",
+          "Psychic Fangs",
+          "Trailblaze"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Mabosstiff",
+        "item": "Mabosstiffite",
+        "ability": "Intimidate",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Crunch",
+          "Play Rough",
+          "Helping Hand",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "grafaiaimega": {
+      "singles": {
+        "species": "Grafaiai",
+        "item": "Grafaiaiite",
+        "ability": "Prankster",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Poison Jab",
+          "Knock Off",
+          "Parting Shot",
+          "Encore"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "brambleghastmega": {
+      "singles": {
+        "species": "Brambleghast",
+        "item": "Brambleghastite",
+        "ability": "Wind Rider",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Power Whip",
+          "Poltergeist",
+          "Rapid Spin",
+          "Strength Sap"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "belliboltmega",
+      "format": "singles"
+    },
+    {
+      "focus": "kilowattrelmega",
+      "format": "doubles"
+    },
+    {
+      "focus": "grafaiaimega",
+      "format": "doubles"
+    },
+    {
+      "focus": "brambleghastmega",
+      "format": "doubles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "belliboltmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Electromorphosis"
+    },
+    {
+      "focus": "kilowattrelmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Wind Power"
+    },
+    {
+      "focus": "mabosstiffmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Guard Dog"
+    },
+    {
+      "focus": "mabosstiffmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 59,
+      "megaAbility": "Guard Dog"
+    },
+    {
+      "focus": "grafaiaimega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 59.183673469387756,
+      "megaAbility": "Toxic Chain"
+    },
+    {
+      "focus": "brambleghastmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Rough Skin"
+    }
+  ],
+  "notes": "Six sets approved. Four experimental sets pending: Bellibolt diagnostic Volt Switch instead of Slack Off, Hurricane Kilowattrel, Gunk Shot/Super Fang Grafaiai, Seed Bomb/Strength Sap Brambleghast. No canonical species or learnset changes."
+}

@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "six approved; four targeted retests pending",
   "canonicalChanges": false,
   "candidates": {
     "belliboltmega": {
@@ -289,5 +289,66 @@
     "gamesPerConfiguration": 100,
     "standardPanel": 20
   },
-  "notes": "Next five Paldea-native species. Bellibolt bulky Electromorphosis attacker with recovery; Kilowattrel fast Wind Power attacker with Tailwind; Mabosstiff physical attacker with pre-Mega Intimidate and Guard Dog; Grafaiai Toxic Chain offensive utility; Brambleghast physical attacker and hazard removal. Base abilities apply before transformation. Legal move slots, actual transformations, prior approvals and AI regression gate simulations. No species or learnset changes."
+  "notes": "Next five Paldea-native species. Bellibolt bulky Electromorphosis attacker with recovery; Kilowattrel fast Wind Power attacker with Tailwind; Mabosstiff physical attacker with pre-Mega Intimidate and Guard Dog; Grafaiai Toxic Chain offensive utility; Brambleghast physical attacker and hazard removal. Base abilities apply before transformation. Legal move slots, actual transformations, prior approvals and AI regression gate simulations. No species or learnset changes.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "belliboltmega",
+        "format": "singles",
+        "variant": "voltswitch-control"
+      },
+      {
+        "focus": "kilowattrelmega",
+        "format": "doubles",
+        "variant": "hurricane-control"
+      },
+      {
+        "focus": "grafaiaimega",
+        "format": "doubles",
+        "variant": "gunkshot-control"
+      },
+      {
+        "focus": "brambleghastmega",
+        "format": "doubles",
+        "variant": "strengthsap-control"
+      }
+    ],
+    "cases": {
+      "belliboltmega:singles:voltswitch-control": {
+        "moves": [
+          "Parabolic Charge",
+          "Acid Spray",
+          "Muddy Water",
+          "Volt Switch"
+        ]
+      },
+      "kilowattrelmega:doubles:hurricane-control": {
+        "moves": [
+          "Thunderbolt",
+          "Hurricane",
+          "Tailwind",
+          "Protect"
+        ]
+      },
+      "grafaiaimega:doubles:gunkshot-control": {
+        "moves": [
+          "Super Fang",
+          "Knock Off",
+          "Gunk Shot",
+          "Protect"
+        ]
+      },
+      "brambleghastmega:doubles:strengthsap-control": {
+        "moves": [
+          "Seed Bomb",
+          "Poltergeist",
+          "Strength Sap",
+          "Protect"
+        ]
+      }
+    },
+    "baselineRun": "49150483632",
+    "gamesPerConfiguration": 100,
+    "notes": "All moves verified legal in baseline pools. Same teams, opponents, seeds, EVs, IVs, natures. Bellibolt test is diagnostic only, Slack Off remains legal and original preset unchanged pending decision. No species changes."
+  }
 }
