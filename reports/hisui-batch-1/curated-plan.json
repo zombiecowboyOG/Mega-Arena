@@ -1,0 +1,297 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "wyrdeermega": {
+      "stats": [
+        103,
+        125,
+        102,
+        140,
+        90,
+        65
+      ],
+      "ability": "Armor Tail",
+      "types": [
+        "Normal",
+        "Psychic"
+      ]
+    },
+    "kleavormega": {
+      "stats": [
+        70,
+        155,
+        120,
+        45,
+        95,
+        115
+      ],
+      "ability": "Anger Shell",
+      "types": [
+        "Bug",
+        "Rock"
+      ]
+    },
+    "ursalunamega": {
+      "stats": [
+        130,
+        160,
+        135,
+        55,
+        120,
+        50
+      ],
+      "ability": "Earth Eater",
+      "types": [
+        "Ground",
+        "Normal"
+      ]
+    },
+    "basculegionmega": {
+      "stats": [
+        120,
+        147,
+        85,
+        80,
+        100,
+        98
+      ],
+      "ability": "Riptide",
+      "types": [
+        "Water",
+        "Ghost"
+      ]
+    },
+    "basculegionfmega": {
+      "stats": [
+        120,
+        92,
+        85,
+        145,
+        100,
+        88
+      ],
+      "ability": "Riptide",
+      "types": [
+        "Water",
+        "Ghost"
+      ]
+    }
+  },
+  "presets": {
+    "wyrdeermega": {
+      "ability": "Intimidate",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Psychic",
+        "Hyper Voice",
+        [
+          "Thunderbolt",
+          "Earth Power"
+        ],
+        [
+          "Calm Mind",
+          "Thunder Wave"
+        ]
+      ],
+      "doubles": [
+        "Psychic",
+        "Hyper Voice",
+        "Trick Room",
+        "Protect"
+      ],
+      "doublesNature": "Quiet",
+      "doublesSpeedIV": 0
+    },
+    "kleavormega": {
+      "ability": "Sharpness",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "hp": 4
+      },
+      "singles": [
+        "Stone Axe",
+        "X-Scissor",
+        "Close Combat",
+        "U-turn"
+      ],
+      "doubles": [
+        [
+          "Rock Slide",
+          "Stone Axe"
+        ],
+        "X-Scissor",
+        "Close Combat",
+        "Protect"
+      ]
+    },
+    "ursalunamega": {
+      "ability": "Bulletproof",
+      "nature": "Brave",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        [
+          "Headlong Rush",
+          "Earthquake"
+        ],
+        [
+          "Body Slam",
+          "Double-Edge"
+        ],
+        "Ice Punch",
+        "Swords Dance"
+      ],
+      "doubles": [
+        "High Horsepower",
+        [
+          "Body Slam",
+          "Double-Edge"
+        ],
+        "Ice Punch",
+        "Protect"
+      ],
+      "singlesSpeedIV": 0,
+      "doublesSpeedIV": 0
+    },
+    "basculegionmega": {
+      "ability": "Adaptability",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Wave Crash",
+        [
+          "Last Respects",
+          "Phantom Force"
+        ],
+        "Aqua Jet",
+        [
+          "Flip Turn",
+          "Crunch"
+        ]
+      ],
+      "doubles": [
+        "Wave Crash",
+        [
+          "Last Respects",
+          "Phantom Force"
+        ],
+        "Aqua Jet",
+        "Protect"
+      ]
+    },
+    "basculegionfmega": {
+      "ability": "Adaptability",
+      "nature": "Modest",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        [
+          "Hydro Pump",
+          "Surf"
+        ],
+        "Shadow Ball",
+        "Ice Beam",
+        [
+          "Flip Turn",
+          "Aqua Jet"
+        ]
+      ],
+      "doubles": [
+        [
+          "Muddy Water",
+          "Hydro Pump"
+        ],
+        "Shadow Ball",
+        "Ice Beam",
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "wyrdeermega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "wyrdeermega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "kleavormega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "kleavormega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "ursalunamega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "ursalunamega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "basculegionmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "basculegionmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "basculegionfmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "basculegionfmega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Previously approved Hisuian regional forms excluded (reports/hisui-regional/approvals.json). First five native Hisui forms. Ursaluna uses dedicated doubles Trick Room. Both Basculegion forms separately benchmarked. Moves are verified by preflight; legal fallback options listed. No stat, typing, ability or learnset changes.",
+  "remainingNative": [
+    "Sneasler",
+    "Overqwil",
+    "Enamorus",
+    "Enamorus-Therian",
+    "Ursaluna-Bloodmoon"
+  ]
+}
