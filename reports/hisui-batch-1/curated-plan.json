@@ -1,5 +1,5 @@
 {
-  "status": "five approved; five corrected retests pending",
+  "status": "nine approved; Kleavor bulky Doubles retest pending",
   "canonicalChanges": false,
   "candidates": {
     "wyrdeermega": {
@@ -195,13 +195,11 @@
       ],
       "doubles": [
         "Wave Crash",
-        [
-          "Last Respects",
-          "Phantom Force"
-        ],
+        "Crunch",
         "Aqua Jet",
         "Protect"
-      ]
+      ],
+      "doublesNature": "Adamant"
     },
     "basculegionfmega": {
       "ability": "Adaptability",
@@ -375,5 +373,28 @@
     "gamesPerConfiguration": 100,
     "notes": "Riptide now records the actual incoming opponent at BeforeSwitchIn and processes pending targets after the switch log at SwitchIn, once each, with holder and target liveness/activity checks. Keep existing ability semantics. Both Basculegion forms reopened; male doubles Adamant Crunch also included. Same teams, opponents, seeds except approved experimental Amoonguss support for Kleavor. Both forms must pass existing real-battle regression before benchmark. No permanent roster stat/type/learnset changes.",
     "failedRun": "49051671796"
+  },
+  "bulkRetest": {
+    "matrix": [
+      {
+        "focus": "kleavormega",
+        "format": "doubles",
+        "variant": "bulky-adamant-control"
+      }
+    ],
+    "cases": {
+      "kleavormega:doubles:bulky-adamant-control": {
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spe": 4
+        }
+      }
+    },
+    "baselineRun": "49050485469",
+    "priorRetestRun": "49053539711",
+    "gamesPerConfiguration": 100,
+    "notes": "Use original Kleavor lineups, opponents, battle and AI seeds. Reject dedicated Amoonguss variant. Keep live Kleavor preset until approval. Only nature and EVs altered in memory. Track Anger Shell setup stages."
   }
 }
