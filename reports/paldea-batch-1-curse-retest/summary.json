@@ -1,0 +1,165 @@
+{
+  "sourceCommit": "baa3dfec9a768508c17dd1fef88fcf9214234e89",
+  "workflowRun": "49126809725",
+  "summary": [
+    {
+      "focus": "oinkolognemega",
+      "format": "singles",
+      "variant": "curse-control",
+      "baselineRun": "49070588257",
+      "baselineVariant": "control",
+      "baselineWinRate": 45,
+      "set": {
+        "species": "Oinkologne",
+        "item": "Oinkolognite",
+        "ability": "Thick Fat",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Double-Edge",
+          "Play Rough",
+          "Stomping Tantrum",
+          "Curse"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 110,
+        "atk": 140,
+        "def": 100,
+        "spa": 59,
+        "spd": 105,
+        "spe": 75
+      },
+      "megaAbility": "Lingering Aroma",
+      "megaTypes": [
+        "Normal",
+        "Fairy"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 48,
+      "losses": 52,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 48,
+      "transformed": 88,
+      "survived": 23,
+      "transformedCompleted": 88,
+      "averageDamage": 104.34024293470287,
+      "averageTurns": 30.56,
+      "averageActivations": 0.4659090909090909,
+      "rolePerformance": {
+        "samples": 88,
+        "totals": {
+          "activeTurns": 252,
+          "switchIns": 74,
+          "attackAttempts": 189,
+          "damagingActions": 172,
+          "directKOs": 65,
+          "setupKOs": 5,
+          "revengeKOs": 18,
+          "priorityKOs": 0,
+          "physicalTaken": 2231.8396226415102,
+          "specialTaken": 2680.6603773584907,
+          "healing": 24.52830188679245,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 18,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 3,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 9181.941378253852,
+          "multiKOBattles": 15
+        },
+        "averages": {
+          "activeTurns": 2.8636363636363638,
+          "switchIns": 0.8409090909090909,
+          "attackAttempts": 2.147727272727273,
+          "damagingActions": 1.9545454545454546,
+          "directKOs": 0.7386363636363636,
+          "setupKOs": 0.056818181818181816,
+          "revengeKOs": 0.20454545454545456,
+          "priorityKOs": 0,
+          "physicalTaken": 25.361813893653526,
+          "specialTaken": 30.46204974271012,
+          "healing": 0.2787307032590051,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.20454545454545456,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.03409090909090909,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 104.34024293470287,
+          "multiKOBattles": 0.17045454545454544
+        },
+        "damagePerAttack": 48.58170041404155
+      },
+      "utility": {
+        "moves": {
+          "Double-Edge": 74,
+          "Play Rough": 58,
+          "Stomping Tantrum": 57,
+          "Curse": 9
+        },
+        "abilityEvents": {
+          "ability: Lingering Aroma": 41
+        },
+        "poisonEvents": 18,
+        "partnerMoves": {},
+        "setupStages": {
+          "atk:1": 9,
+          "def:1": 9
+        }
+      },
+      "errors": [],
+      "sourceCommit": "baa3dfec9a768508c17dd1fef88fcf9214234e89",
+      "workflowRun": "49126809725"
+    }
+  ],
+  "missing": []
+}
