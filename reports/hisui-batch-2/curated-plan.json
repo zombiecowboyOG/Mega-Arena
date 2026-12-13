@@ -1,0 +1,329 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "sneaslermega": {
+      "stats": [
+        80,
+        155,
+        90,
+        45,
+        105,
+        135
+      ],
+      "ability": "Poison Touch",
+      "types": [
+        "Fighting",
+        "Poison"
+      ]
+    },
+    "overqwilmega": {
+      "stats": [
+        85,
+        150,
+        125,
+        65,
+        90,
+        95
+      ],
+      "ability": "Toxic Debris",
+      "types": [
+        "Dark",
+        "Poison"
+      ]
+    },
+    "enamorusmega": {
+      "stats": [
+        74,
+        145,
+        85,
+        160,
+        90,
+        126
+      ],
+      "ability": "Contrary",
+      "types": [
+        "Fairy",
+        "Flying"
+      ]
+    },
+    "enamorustherianmega": {
+      "stats": [
+        74,
+        125,
+        145,
+        160,
+        130,
+        46
+      ],
+      "ability": "Living Continent",
+      "types": [
+        "Fairy",
+        "Flying"
+      ]
+    },
+    "ursalunabloodmoonmega": {
+      "stats": [
+        113,
+        70,
+        145,
+        175,
+        95,
+        57
+      ],
+      "ability": "Mind's Eye",
+      "types": [
+        "Ground",
+        "Normal"
+      ]
+    }
+  },
+  "presets": {
+    "sneaslermega": {
+      "ability": "Poison Touch",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Close Combat",
+        "Dire Claw",
+        [
+          "U-turn",
+          "Shadow Claw"
+        ],
+        [
+          "Swords Dance",
+          "Fake Out"
+        ]
+      ],
+      "doubles": [
+        "Close Combat",
+        "Dire Claw",
+        "Fake Out",
+        "Protect"
+      ]
+    },
+    "overqwilmega": {
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        [
+          "Barb Barrage",
+          "Poison Jab"
+        ],
+        [
+          "Crunch",
+          "Throat Chop"
+        ],
+        [
+          "Aqua Jet",
+          "Liquidation"
+        ],
+        [
+          "Spikes",
+          "Toxic Spikes"
+        ]
+      ],
+      "doubles": [
+        [
+          "Barb Barrage",
+          "Poison Jab"
+        ],
+        [
+          "Crunch",
+          "Throat Chop"
+        ],
+        [
+          "Liquidation",
+          "Aqua Jet"
+        ],
+        "Protect"
+      ]
+    },
+    "enamorusmega": {
+      "ability": "Contrary",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Moonblast",
+        "Earth Power",
+        [
+          "Mystical Fire",
+          "Psychic"
+        ],
+        [
+          "Sludge Bomb",
+          "Grass Knot",
+          "Taunt"
+        ]
+      ],
+      "doubles": [
+        [
+          "Springtide Storm",
+          "Moonblast"
+        ],
+        "Earth Power",
+        [
+          "Mystical Fire",
+          "Psychic"
+        ],
+        "Protect"
+      ]
+    },
+    "enamorustherianmega": {
+      "ability": "Overcoat",
+      "nature": "Quiet",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Moonblast",
+        "Earth Power",
+        [
+          "Mystical Fire",
+          "Psychic"
+        ],
+        [
+          "Calm Mind",
+          "Taunt"
+        ]
+      ],
+      "doubles": [
+        [
+          "Springtide Storm",
+          "Moonblast"
+        ],
+        "Earth Power",
+        [
+          "Mystical Fire",
+          "Psychic"
+        ],
+        "Protect"
+      ],
+      "singlesNature": "Modest",
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 0
+    },
+    "ursalunabloodmoonmega": {
+      "ability": "Mind's Eye",
+      "nature": "Quiet",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Blood Moon",
+        "Earth Power",
+        "Hyper Voice",
+        "Moonlight"
+      ],
+      "doubles": [
+        "Blood Moon",
+        "Earth Power",
+        "Hyper Voice",
+        "Protect"
+      ],
+      "singlesNature": "Modest",
+      "singlesSpeedIV": 31,
+      "doublesSpeedIV": 0
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "sneaslermega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "sneaslermega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "overqwilmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "overqwilmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "enamorusmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "enamorusmega",
+        "format": "singles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "enamorusmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "enamorusmega",
+        "format": "doubles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "enamorustherianmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "enamorustherianmega",
+        "format": "singles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "enamorustherianmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "enamorustherianmega",
+        "format": "doubles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "ursalunabloodmoonmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "ursalunabloodmoonmega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20,
+    "restrictedPanel": 10
+  },
+  "notes": "Final five Hisui-native forms. Both Enamorus forms use extra legendary opponent panels. Therian and Bloodmoon Ursaluna receive dedicated doubles Trick Room. No species changes. Move-legality, actual transformations, exact prior approved sets and Riptide regression checks gate simulations."
+}

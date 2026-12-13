@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; Kleavor Stone Axe doubles retest pending",
+  "status": "all ten configurations approved",
   "canonicalChanges": false,
   "candidates": {
     "wyrdeermega": {
@@ -130,12 +130,9 @@
         "U-turn"
       ],
       "doubles": [
-        [
-          "Rock Slide",
-          "Stone Axe"
-        ],
+        "Rock Slide",
         "X-Scissor",
-        "Close Combat",
+        "Stone Axe",
         "Protect"
       ]
     },
@@ -419,5 +416,12 @@
     "priorRetestRun": "49053905554",
     "gamesPerConfiguration": 100,
     "notes": "Original Jolly EV spread, original teams, opponents, battle seeds and AI seeds. Replace Close Combat with Stone Axe only. Both rock attacks are retained intentionally for spread vs single-target utility. No permanent changes pending approval."
+  },
+  "finalDecision": {
+    "run": "49054130298",
+    "focus": "kleavormega",
+    "format": "doubles",
+    "variant": "stone-axe-control",
+    "winRate": 49
   }
 }

@@ -4,7 +4,8 @@
     "wyrdeermega",
     "ursalunamega",
     "basculegionmega",
-    "basculegionfmega"
+    "basculegionfmega",
+    "kleavormega"
   ],
   "approvedFormats": {
     "wyrdeermega": [
@@ -12,7 +13,8 @@
       "doubles"
     ],
     "kleavormega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "ursalunamega": [
       "singles",
@@ -98,6 +100,32 @@
           "X-Scissor",
           "Close Combat",
           "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Kleavor",
+        "item": "Kleavorite",
+        "ability": "Sharpness",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Rock Slide",
+          "X-Scissor",
+          "Stone Axe",
+          "Protect"
         ],
         "level": 100,
         "ivs": {
@@ -273,12 +301,7 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "kleavormega",
-      "format": "doubles"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -347,9 +370,17 @@
       "winRate": 57.99999999999999,
       "megaAbility": "Riptide",
       "run": "49053539711"
+    },
+    {
+      "focus": "kleavormega",
+      "format": "doubles",
+      "variant": "stone-axe-control",
+      "winRate": 49,
+      "megaAbility": "Anger Shell",
+      "run": "49054130298"
     }
   ],
-  "notes": "Nine sets approved, including both Basculegion forms after verified Riptide correction. Male Doubles Adamant/Crunch accepted. Kleavor Doubles redirection rejected; bulky EV retest pending. No canonical species design changes.",
+  "notes": "All ten configurations approved. Kleavor Doubles Stone Axe replaces Close Combat; original nature and EVs retained. Both Basculegion forms use verified Riptide. No canonical species changes.",
   "supersededSelections": [
     {
       "focus": "basculegionmega",
@@ -373,5 +404,6 @@
       "megaAbility": "Riptide"
     }
   ],
-  "retestRun": "49053539711"
+  "retestRun": "49053539711",
+  "finalRetestRun": "49054130298"
 }
