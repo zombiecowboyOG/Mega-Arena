@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; Kleavor bulky Doubles retest pending",
+  "status": "nine approved; Kleavor Stone Axe doubles retest pending",
   "canonicalChanges": false,
   "candidates": {
     "wyrdeermega": {
@@ -396,5 +396,28 @@
     "priorRetestRun": "49053539711",
     "gamesPerConfiguration": 100,
     "notes": "Use original Kleavor lineups, opponents, battle and AI seeds. Reject dedicated Amoonguss variant. Keep live Kleavor preset until approval. Only nature and EVs altered in memory. Track Anger Shell setup stages."
+  },
+  "stoneRetest": {
+    "matrix": [
+      {
+        "focus": "kleavormega",
+        "format": "doubles",
+        "variant": "stone-axe-control"
+      }
+    ],
+    "cases": {
+      "kleavormega:doubles:stone-axe-control": {
+        "moves": [
+          "Rock Slide",
+          "X-Scissor",
+          "Stone Axe",
+          "Protect"
+        ]
+      }
+    },
+    "baselineRun": "49050485469",
+    "priorRetestRun": "49053905554",
+    "gamesPerConfiguration": 100,
+    "notes": "Original Jolly EV spread, original teams, opponents, battle seeds and AI seeds. Replace Close Combat with Stone Axe only. Both rock attacks are retained intentionally for spread vs single-target utility. No permanent changes pending approval."
   }
 }
