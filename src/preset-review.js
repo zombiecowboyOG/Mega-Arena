@@ -21,7 +21,7 @@ export function effectiveMoveType(m,form,item,ability){
  return m.type;
 }
 export const johtoBatchPresets={
- "wyrdeermega": {"ability":"Intimidate","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Psychic","Hyper Voice",["Thunderbolt","Earth Power"],["Calm Mind","Thunder Wave"]],"doubles":["Psychic","Hyper Voice","Trick Room","Protect"],"doublesNature":"Quiet","doublesSpeedIV":0},
+ "wyrdeermega": {"ability":"Intimidate","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Psychic","Shadow Ball",["Thunderbolt","Earth Power","Energy Ball"],["Calm Mind","Thunder Wave"]],"doubles":["Psychic",["Shadow Ball","Energy Ball","Thunderbolt"],"Trick Room","Protect"],"doublesNature":"Quiet","doublesSpeedIV":0},
  "kleavormega": {"ability":"Sharpness","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"hp":4},"singles":["Stone Axe","X-Scissor","Close Combat","U-turn"],"doubles":[["Rock Slide","Stone Axe"],"X-Scissor","Close Combat","Protect"]},
  "ursalunamega": {"ability":"Bulletproof","nature":"Brave","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":[["Headlong Rush","Earthquake"],["Body Slam","Double-Edge"],"Ice Punch","Swords Dance"],"doubles":["High Horsepower",["Body Slam","Double-Edge"],"Ice Punch","Protect"],"singlesSpeedIV":0,"doublesSpeedIV":0},
  "basculegionmega": {"ability":"Adaptability","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"spd":4},"singles":["Wave Crash",["Last Respects","Phantom Force"],"Aqua Jet",["Flip Turn","Crunch"]],"doubles":["Wave Crash",["Last Respects","Phantom Force"],"Aqua Jet","Protect"]},

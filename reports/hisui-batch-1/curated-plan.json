@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "corrected baseline pending",
   "canonicalChanges": false,
   "candidates": {
     "wyrdeermega": {
@@ -90,10 +90,11 @@
       },
       "singles": [
         "Psychic",
-        "Hyper Voice",
+        "Shadow Ball",
         [
           "Thunderbolt",
-          "Earth Power"
+          "Earth Power",
+          "Energy Ball"
         ],
         [
           "Calm Mind",
@@ -102,7 +103,11 @@
       ],
       "doubles": [
         "Psychic",
-        "Hyper Voice",
+        [
+          "Shadow Ball",
+          "Energy Ball",
+          "Thunderbolt"
+        ],
         "Trick Room",
         "Protect"
       ],
@@ -293,5 +298,7 @@
     "Enamorus",
     "Enamorus-Therian",
     "Ursaluna-Bloodmoon"
-  ]
+  ],
+  "failedRun": "49049718125",
+  "correction": "Replace unavailable Hyper Voice with legal special coverage; cross-check all five learnsets and run a direct legal-pool gate before any catalog construction. Keep approved stats/abilities/typing/learnsets unchanged."
 }
