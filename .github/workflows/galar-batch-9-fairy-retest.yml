@@ -17,16 +17,16 @@ jobs:
         include:
           - focus: calyrexmega
             format: singles
-            variant: fairy-typing-control
+            variant: fairy-control
           - focus: calyrexmega
             format: doubles
-            variant: fairy-typing-control
+            variant: fairy-control
           - focus: calyrexmega
             format: singles
-            variant: fairy-typing-legendary
+            variant: fairy-legendary
           - focus: calyrexmega
             format: doubles
-            variant: fairy-typing-legendary
+            variant: fairy-legendary
     runs-on: ubuntu-latest
     env:
       EXPERIMENT_FOCUS: ${{ matrix.focus }}
@@ -66,7 +66,7 @@ jobs:
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs';
           mkdirSync('reports/galar-batch-9-fairy-retest',{recursive:true});
-          const entries=[{"focus":"calyrexmega","format":"singles","variant":"fairy-typing-control"},{"focus":"calyrexmega","format":"doubles","variant":"fairy-typing-control"},{"focus":"calyrexmega","format":"singles","variant":"fairy-typing-legendary"},{"focus":"calyrexmega","format":"doubles","variant":"fairy-typing-legendary"}],summary=[],missing=[];
+          const entries=[{"focus":"calyrexmega","format":"singles","variant":"fairy-control"},{"focus":"calyrexmega","format":"doubles","variant":"fairy-control"},{"focus":"calyrexmega","format":"singles","variant":"fairy-legendary"},{"focus":"calyrexmega","format":"doubles","variant":"fairy-legendary"}],summary=[],missing=[];
           for(const e of entries){
             const file='reports/galar-batch-9-fairy-retest/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
             if(!existsSync(file)){missing.push(e);continue;}

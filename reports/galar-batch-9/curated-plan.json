@@ -1,5 +1,5 @@
 {
-  "status": "eight approved; experimental Calyrex Fairy typing retest pending",
+  "status": "eight approved; experimental Calyrex Psychic/Fairy retest pending",
   "canonicalChanges": false,
   "plan": {
     "regielekimega": {
@@ -629,26 +629,26 @@
       {
         "focus": "calyrexmega",
         "format": "singles",
-        "variant": "fairy-typing-control"
+        "variant": "fairy-control"
       },
       {
         "focus": "calyrexmega",
         "format": "doubles",
-        "variant": "fairy-typing-control"
+        "variant": "fairy-control"
       },
       {
         "focus": "calyrexmega",
         "format": "singles",
-        "variant": "fairy-typing-legendary"
+        "variant": "fairy-legendary"
       },
       {
         "focus": "calyrexmega",
         "format": "doubles",
-        "variant": "fairy-typing-legendary"
+        "variant": "fairy-legendary"
       }
     ],
     "cases": {
-      "calyrexmega:singles:fairy-typing-control": {
+      "calyrexmega:singles:fairy-control": {
         "types": [
           "Psychic",
           "Fairy"
@@ -669,7 +669,7 @@
           "Dazzling Gleam"
         ]
       },
-      "calyrexmega:doubles:fairy-typing-control": {
+      "calyrexmega:doubles:fairy-control": {
         "types": [
           "Psychic",
           "Fairy"
@@ -690,7 +690,7 @@
           "Dazzling Gleam"
         ]
       },
-      "calyrexmega:singles:fairy-typing-legendary": {
+      "calyrexmega:singles:fairy-legendary": {
         "types": [
           "Psychic",
           "Fairy"
@@ -711,7 +711,7 @@
           "Dazzling Gleam"
         ]
       },
-      "calyrexmega:doubles:fairy-typing-legendary": {
+      "calyrexmega:doubles:fairy-legendary": {
         "types": [
           "Psychic",
           "Fairy"
@@ -735,7 +735,9 @@
     },
     "gamesPerConfiguration": 100,
     "baselineRun": "49040896501",
+    "calmMindRetestRun": "49041452406",
+    "defensiveRetestRun": "49044314088",
     "statRetestRun": "49044899788",
-    "notes": "Test-only Psychic/Fairy typing. Revert to original 600 BST stats. Replace Giga Drain with Dazzling Gleam, adding it only in test memory if absent from the native legal pool. Preserve original benchmark supporting lineups, opponents, seeds, and Simple ability. No permanent species or learnset changes. Compare to original and prior Calm Mind setups; typing and coverage are tested jointly."
+    "notes": "Test-only Psychic/Fairy typing, original 100/80/100/125/115/80 stats and Simple. Replace Giga Drain with Dazzling Gleam; use existing legal move pool, injecting Dazzling Gleam in memory only if absent. Record actual addedMoves. No Cosmic Power. Original lineups, opponents, seeds and AI seeds preserved. This tests typing and corresponding STAB move together rather than isolating typing alone. No permanent roster or learnset changes."
   }
 }
