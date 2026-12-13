@@ -1,0 +1,162 @@
+{
+  "sourceCommit": "60fdeb2e6c7e37ff923d03e407f70a354695e404",
+  "workflowRun": "49147112234",
+  "summary": [
+    {
+      "focus": "spidopsmega",
+      "format": "doubles",
+      "variant": "pounce-control",
+      "baselineRun": "49129256624",
+      "baselineVariant": "control",
+      "baselineWinRate": 37,
+      "set": {
+        "species": "Spidops",
+        "item": "Spidopsite",
+        "ability": "Stakeout",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Leech Life",
+          "Knock Off",
+          "Pounce",
+          "Silk Trap"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 60,
+        "atk": 100,
+        "def": 127,
+        "spa": 52,
+        "spd": 120,
+        "spe": 45
+      },
+      "megaAbility": "Silk Snare",
+      "megaTypes": [
+        "Bug"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 40,
+      "losses": 60,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 40,
+      "transformed": 87,
+      "survived": 19,
+      "transformedCompleted": 87,
+      "averageDamage": 51.45306487097812,
+      "averageTurns": 15.33,
+      "averageActivations": 0.5632183908045977,
+      "rolePerformance": {
+        "samples": 87,
+        "totals": {
+          "activeTurns": 337,
+          "switchIns": 26,
+          "attackAttempts": 238,
+          "damagingActions": 212,
+          "directKOs": 45,
+          "setupKOs": 0,
+          "revengeKOs": 7,
+          "priorityKOs": 0,
+          "physicalTaken": 3662.654320987653,
+          "specialTaken": 4176.543209876543,
+          "healing": 1102.1604938271605,
+          "allyHealing": 30.406628603258596,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 3,
+          "foeStatuses": 10,
+          "protectionEvents": 69,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 4476.4166437750955,
+          "multiKOBattles": 10
+        },
+        "averages": {
+          "activeTurns": 3.8735632183908044,
+          "switchIns": 0.2988505747126437,
+          "attackAttempts": 2.735632183908046,
+          "damagingActions": 2.4367816091954024,
+          "directKOs": 0.5172413793103449,
+          "setupKOs": 0,
+          "revengeKOs": 0.08045977011494253,
+          "priorityKOs": 0,
+          "physicalTaken": 42.09947495388107,
+          "specialTaken": 48.006243791684405,
+          "healing": 12.668511423300696,
+          "allyHealing": 0.3495014781983747,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.034482758620689655,
+          "foeStatuses": 0.11494252873563218,
+          "protectionEvents": 0.7931034482758621,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 51.45306487097811,
+          "multiKOBattles": 0.11494252873563218
+        },
+        "damagePerAttack": 18.80847329317267
+      },
+      "utility": {
+        "moves": {
+          "Knock Off": 119,
+          "Silk Trap": 86,
+          "Leech Life": 107,
+          "Pounce": 11,
+          "Struggle": 1
+        },
+        "abilityEvents": {
+          "ability: Silk Snare": 49
+        },
+        "poisonEvents": 1,
+        "partnerMoves": {},
+        "setupStages": {}
+      },
+      "errors": [],
+      "sourceCommit": "60fdeb2e6c7e37ff923d03e407f70a354695e404",
+      "workflowRun": "49147112234"
+    }
+  ],
+  "missing": []
+}
