@@ -1,5 +1,5 @@
 {
-  "status": "seven approved; three revised sets and two Singles verifications pending",
+  "status": "seven approved and Singles verifications complete; three second retests pending",
   "canonicalChanges": false,
   "candidates": {
     "spidopsmega": {
@@ -373,5 +373,54 @@
     "baselineRun": "49129256624",
     "gamesPerConfiguration": 100,
     "notes": "Correct shared AI score gate for First Impression and Fake Out before support scoring. Verify first-turn legality in both formats and all difficulties. Same original lineups, opponents, seeds, nature, EVs, IVs. Revised moves legal in baseline pools. AI change applies to both sides; comparisons include global AI correction as well as revised sets."
+  },
+  "secondRetest": {
+    "matrix": [
+      {
+        "focus": "spidopsmega",
+        "format": "doubles",
+        "variant": "electroweb-control"
+      },
+      {
+        "focus": "lokixmega",
+        "format": "doubles",
+        "variant": "firstimpression-control"
+      },
+      {
+        "focus": "pawmotmega",
+        "format": "singles",
+        "variant": "supercellslam-control"
+      }
+    ],
+    "cases": {
+      "spidopsmega:doubles:electroweb-control": {
+        "moves": [
+          "Lunge",
+          "Knock Off",
+          "Electroweb",
+          "Silk Trap"
+        ]
+      },
+      "lokixmega:doubles:firstimpression-control": {
+        "moves": [
+          "Leech Life",
+          "First Impression",
+          "Knock Off",
+          "Protect"
+        ]
+      },
+      "pawmotmega:singles:supercellslam-control": {
+        "moves": [
+          "Close Combat",
+          "Supercell Slam",
+          "Mach Punch",
+          "Ice Punch"
+        ]
+      }
+    },
+    "baselineRun": "49129256624",
+    "priorRetestRun": "49142391101",
+    "gamesPerConfiguration": 100,
+    "notes": "Electroweb, First Impression and Supercell Slam confirmed in baseline legal pools. Same original teams, opponents, seeds, nature, EVs and IVs. Retain corrected AI on both sides. Compare directly to first corrected retest as well as original baseline. No canonical changes."
   }
 }

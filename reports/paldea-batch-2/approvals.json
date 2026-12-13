@@ -231,31 +231,26 @@
       "format": "singles"
     }
   ],
-  "verificationPending": [
-    {
-      "focus": "spidopsmega",
-      "format": "singles"
-    },
-    {
-      "focus": "lokixmega",
-      "format": "singles"
-    }
-  ],
+  "verificationPending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
       "focus": "spidopsmega",
       "format": "singles",
-      "variant": "control",
+      "variant": "verify-control",
       "winRate": 54,
-      "megaAbility": "Silk Snare"
+      "megaAbility": "Silk Snare",
+      "originalWinRate": 54,
+      "run": "49142391101"
     },
     {
       "focus": "lokixmega",
       "format": "singles",
-      "variant": "control",
-      "winRate": 60,
-      "megaAbility": "Tinted Lens"
+      "variant": "verify-control",
+      "winRate": 64,
+      "megaAbility": "Tinted Lens",
+      "originalWinRate": 60,
+      "run": "49142391101"
     },
     {
       "focus": "pawmotmega",
@@ -293,5 +288,21 @@
       "megaAbility": "Well-Baked Body"
     }
   ],
-  "notes": "Seven sets approved. Three revised sets pending; two approved singles sets undergo verification after First Impression AI fix. No species changes."
+  "notes": "Seven sets remain approved. Spidops and Lokix Singles verified after AI fix. Electroweb, First Impression and Supercell Slam revisions pending. No species changes.",
+  "verifications": [
+    {
+      "focus": "spidopsmega",
+      "format": "singles",
+      "winRate": 54,
+      "baselineWinRate": 54,
+      "run": "49142391101"
+    },
+    {
+      "focus": "lokixmega",
+      "format": "singles",
+      "winRate": 64,
+      "baselineWinRate": 60,
+      "run": "49142391101"
+    }
+  ]
 }
