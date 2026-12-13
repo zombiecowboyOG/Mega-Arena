@@ -1,0 +1,293 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "belliboltmega": {
+      "stats": [
+        109,
+        64,
+        121,
+        138,
+        108,
+        55
+      ],
+      "ability": "Electromorphosis",
+      "types": [
+        "Electric"
+      ]
+    },
+    "kilowattrelmega": {
+      "stats": [
+        70,
+        70,
+        85,
+        150,
+        80,
+        135
+      ],
+      "ability": "Wind Power",
+      "types": [
+        "Electric",
+        "Flying"
+      ]
+    },
+    "mabosstiffmega": {
+      "stats": [
+        80,
+        155,
+        120,
+        60,
+        100,
+        90
+      ],
+      "ability": "Guard Dog",
+      "types": [
+        "Dark"
+      ]
+    },
+    "grafaiaimega": {
+      "stats": [
+        63,
+        125,
+        85,
+        100,
+        92,
+        120
+      ],
+      "ability": "Toxic Chain",
+      "types": [
+        "Poison",
+        "Normal"
+      ]
+    },
+    "brambleghastmega": {
+      "stats": [
+        55,
+        150,
+        100,
+        80,
+        95,
+        100
+      ],
+      "ability": "Rough Skin",
+      "types": [
+        "Grass",
+        "Ghost"
+      ]
+    }
+  },
+  "presets": {
+    "belliboltmega": {
+      "ability": "Electromorphosis",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Parabolic Charge",
+        [
+          "Acid Spray",
+          "Thunderbolt"
+        ],
+        [
+          "Muddy Water",
+          "Water Pulse",
+          "Chilling Water"
+        ],
+        "Slack Off"
+      ],
+      "doubles": [
+        "Thunderbolt",
+        [
+          "Muddy Water",
+          "Chilling Water",
+          "Water Pulse"
+        ],
+        [
+          "Electroweb",
+          "Acid Spray"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Quiet",
+      "doublesSpeedIV": 0
+    },
+    "kilowattrelmega": {
+      "ability": "Volt Absorb",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Thunderbolt",
+        "Hurricane",
+        "Volt Switch",
+        "Roost"
+      ],
+      "doubles": [
+        "Thunderbolt",
+        [
+          "Air Slash",
+          "Hurricane"
+        ],
+        "Tailwind",
+        "Protect"
+      ]
+    },
+    "mabosstiffmega": {
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Crunch",
+        "Play Rough",
+        [
+          "Psychic Fangs",
+          "Fire Fang"
+        ],
+        [
+          "Trailblaze",
+          "Howl",
+          "Taunt"
+        ]
+      ],
+      "doubles": [
+        "Crunch",
+        "Play Rough",
+        [
+          "Helping Hand",
+          "Psychic Fangs",
+          "Fire Fang"
+        ],
+        "Protect"
+      ]
+    },
+    "grafaiaimega": {
+      "ability": "Prankster",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Poison Jab",
+        "Knock Off",
+        "Parting Shot",
+        [
+          "Encore",
+          "Taunt"
+        ]
+      ],
+      "doubles": [
+        "Poison Jab",
+        "Knock Off",
+        [
+          "Encore",
+          "Taunt"
+        ],
+        "Protect"
+      ]
+    },
+    "brambleghastmega": {
+      "ability": "Wind Rider",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Power Whip",
+        [
+          "Poltergeist",
+          "Shadow Sneak"
+        ],
+        "Rapid Spin",
+        [
+          "Strength Sap",
+          "Spikes"
+        ]
+      ],
+      "doubles": [
+        "Power Whip",
+        [
+          "Poltergeist",
+          "Phantom Force"
+        ],
+        "Shadow Sneak",
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "belliboltmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "belliboltmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "kilowattrelmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "kilowattrelmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "mabosstiffmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "mabosstiffmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "grafaiaimega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "grafaiaimega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "brambleghastmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "brambleghastmega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Next five Paldea-native species. Bellibolt bulky Electromorphosis attacker with recovery; Kilowattrel fast Wind Power attacker with Tailwind; Mabosstiff physical attacker with pre-Mega Intimidate and Guard Dog; Grafaiai Toxic Chain offensive utility; Brambleghast physical attacker and hazard removal. Base abilities apply before transformation. Legal move slots, actual transformations, prior approvals and AI regression gate simulations. No species or learnset changes."
+}

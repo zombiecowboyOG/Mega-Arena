@@ -1,5 +1,5 @@
 {
-  "status": "seven approved; three targeted retests pending",
+  "status": "all ten configurations approved",
   "canonicalChanges": false,
   "candidates": {
     "arbolivamega": {
@@ -88,17 +88,10 @@
         "spd": 4
       },
       "singles": [
-        "Giga Drain",
+        "Energy Ball",
         "Hyper Voice",
-        [
-          "Earth Power",
-          "Dazzling Gleam"
-        ],
-        [
-          "Strength Sap",
-          "Synthesis",
-          "Leech Seed"
-        ]
+        "Earth Power",
+        "Strength Sap"
       ],
       "doubles": [
         [
@@ -167,10 +160,7 @@
       "doubles": [
         "Salt Cure",
         "Body Press",
-        [
-          "Wide Guard",
-          "Recover"
-        ],
+        "Recover",
         "Protect"
       ],
       "doublesNature": "Sassy",
@@ -198,14 +188,13 @@
         ]
       ],
       "doubles": [
-        "Armor Cannon",
+        "Heat Wave",
         "Psychic",
-        [
-          "Wide Guard",
-          "Trick Room"
-        ],
+        "Trick Room",
         "Protect"
-      ]
+      ],
+      "doublesNature": "Quiet",
+      "doublesSpeedIV": 0
     },
     "ceruledgemega": {
       "ability": "Flash Fire",
@@ -338,5 +327,28 @@
     "baselineRun": "49148012046",
     "gamesPerConfiguration": 100,
     "notes": "Moves verified legal in baseline pools. Same teams, opponents, seeds and EVs. Armarouge alone changes nature to Quiet and Speed IV to 0 to support Trick Room. No species changes."
-  }
+  },
+  "finalDecisions": [
+    {
+      "run": "49149485937",
+      "focus": "arbolivamega",
+      "format": "singles",
+      "variant": "energyball-control",
+      "winRate": 46.464646464646464
+    },
+    {
+      "run": "49149485937",
+      "focus": "garganaclmega",
+      "format": "doubles",
+      "variant": "recover-control",
+      "winRate": 46
+    },
+    {
+      "run": "49149485937",
+      "focus": "armarougemega",
+      "format": "doubles",
+      "variant": "trickroom-control",
+      "winRate": 51
+    }
+  ]
 }

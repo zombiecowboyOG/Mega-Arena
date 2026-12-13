@@ -2,21 +2,27 @@
   "benchmarkRun": "49148012046",
   "approved": [
     "squawkabillymega",
-    "ceruledgemega"
+    "ceruledgemega",
+    "arbolivamega",
+    "garganaclmega",
+    "armarougemega"
   ],
   "approvedFormats": {
     "arbolivamega": [
-      "doubles"
+      "doubles",
+      "singles"
     ],
     "squawkabillymega": [
       "singles",
       "doubles"
     ],
     "garganaclmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "armarougemega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "ceruledgemega": [
       "singles",
@@ -49,6 +55,32 @@
           "spa": 31,
           "spd": 31,
           "spe": 0
+        }
+      },
+      "singles": {
+        "species": "Arboliva",
+        "item": "Arbolivaite",
+        "ability": "Seed Sower",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Energy Ball",
+          "Hyper Voice",
+          "Earth Power",
+          "Strength Sap"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
         }
       }
     },
@@ -132,6 +164,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Garganacl",
+        "item": "Garganaclite",
+        "ability": "Purifying Salt",
+        "nature": "Sassy",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Salt Cure",
+          "Body Press",
+          "Recover",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
       }
     },
     "armarougemega": {
@@ -159,6 +217,32 @@
           "spa": 31,
           "spd": 31,
           "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Armarouge",
+        "item": "Armarougite",
+        "ability": "Flash Fire",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Heat Wave",
+          "Psychic",
+          "Trick Room",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
         }
       }
     },
@@ -217,20 +301,7 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "arbolivamega",
-      "format": "singles"
-    },
-    {
-      "focus": "garganaclmega",
-      "format": "doubles"
-    },
-    {
-      "focus": "armarougemega",
-      "format": "doubles"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -281,7 +352,32 @@
       "variant": "control",
       "winRate": 51,
       "megaAbility": "Weak Armor"
+    },
+    {
+      "focus": "arbolivamega",
+      "format": "singles",
+      "variant": "energyball-control",
+      "winRate": 46.464646464646464,
+      "megaAbility": "Gooey",
+      "run": "49149485937"
+    },
+    {
+      "focus": "garganaclmega",
+      "format": "doubles",
+      "variant": "recover-control",
+      "winRate": 46,
+      "megaAbility": "Purifying Salt",
+      "run": "49149485937"
+    },
+    {
+      "focus": "armarougemega",
+      "format": "doubles",
+      "variant": "trickroom-control",
+      "winRate": 51,
+      "megaAbility": "Bulletproof",
+      "run": "49149485937"
     }
   ],
-  "notes": "Seven sets approved. Three experimental sets pending: Energy Ball Arboliva Singles, Recover Garganacl Doubles, Quiet 0 Speed Heat Wave/Trick Room Armarouge Doubles. No species changes."
+  "notes": "All ten configurations approved. Energy Ball Arboliva Singles, Recover Garganacl Doubles, Quiet 0 Speed Heat Wave/Trick Room Armarouge Doubles accepted. No canonical species changes.",
+  "finalRetestRun": "49149485937"
 }
