@@ -1,0 +1,623 @@
+{
+  "sourceCommit": "040a6c3d26147c72797571bc5e35bf8bc84bea93",
+  "workflowRun": "49049055312",
+  "summary": [
+    {
+      "focus": "calyrexmega",
+      "format": "singles",
+      "variant": "fairy-typing-control",
+      "baselineRun": "49040896501",
+      "baselineVariant": "control",
+      "baselineWinRate": 57.14285714285714,
+      "set": {
+        "species": "Calyrex",
+        "item": "Calyrexite",
+        "ability": "Unnerve",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Dazzling Gleam",
+          "Calm Mind",
+          "Leech Seed"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 100,
+        "atk": 80,
+        "def": 100,
+        "spa": 125,
+        "spd": 115,
+        "spe": 80
+      },
+      "megaAbility": "Simple",
+      "megaTypes": [
+        "Psychic",
+        "Fairy"
+      ],
+      "addedMoves": [
+        "Dazzling Gleam"
+      ],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 59,
+      "losses": 40,
+      "draws": 0,
+      "limited": 1,
+      "winRate": 59.59595959595959,
+      "transformed": 74,
+      "survived": 26,
+      "transformedCompleted": 73,
+      "averageDamage": 97.04339998980535,
+      "averageTurns": 31,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 74,
+        "totals": {
+          "activeTurns": 253,
+          "switchIns": 43,
+          "attackAttempts": 160,
+          "damagingActions": 158,
+          "directKOs": 73,
+          "setupKOs": 22,
+          "revengeKOs": 10,
+          "priorityKOs": 0,
+          "physicalTaken": 2278.2178217821784,
+          "specialTaken": 2702.970297029703,
+          "healing": 401.73267326732673,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 68,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 6,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 7181.211599245596,
+          "multiKOBattles": 16
+        },
+        "averages": {
+          "activeTurns": 3.418918918918919,
+          "switchIns": 0.581081081081081,
+          "attackAttempts": 2.1621621621621623,
+          "damagingActions": 2.135135135135135,
+          "directKOs": 0.9864864864864865,
+          "setupKOs": 0.2972972972972973,
+          "revengeKOs": 0.13513513513513514,
+          "priorityKOs": 0,
+          "physicalTaken": 30.786727321380788,
+          "specialTaken": 36.526625635536526,
+          "healing": 5.428819909017929,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.918918918918919,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.08108108108108109,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 97.04339998980535,
+          "multiKOBattles": 0.21621621621621623
+        },
+        "damagePerAttack": 44.882572495284975
+      },
+      "utility": {
+        "moves": {
+          "Psychic": 96,
+          "Leech Seed": 39,
+          "Dazzling Gleam": 64,
+          "Calm Mind": 28
+        },
+        "abilityEvents": {},
+        "poisonEvents": 19,
+        "partnerMoves": {},
+        "setupStages": {
+          "spa:2": 17,
+          "spd:2": 17,
+          "spa:0": 11,
+          "spd:0": 11
+        }
+      },
+      "errors": [],
+      "sourceCommit": "040a6c3d26147c72797571bc5e35bf8bc84bea93",
+      "workflowRun": "49049055312"
+    },
+    {
+      "focus": "calyrexmega",
+      "format": "doubles",
+      "variant": "fairy-typing-control",
+      "baselineRun": "49040896501",
+      "baselineVariant": "control",
+      "baselineWinRate": 40,
+      "set": {
+        "species": "Calyrex",
+        "item": "Calyrexite",
+        "ability": "Unnerve",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stored Power",
+          "Dazzling Gleam",
+          "Calm Mind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 100,
+        "atk": 80,
+        "def": 100,
+        "spa": 125,
+        "spd": 115,
+        "spe": 80
+      },
+      "megaAbility": "Simple",
+      "megaTypes": [
+        "Psychic",
+        "Fairy"
+      ],
+      "addedMoves": [
+        "Dazzling Gleam"
+      ],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 52,
+      "losses": 48,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 52,
+      "transformed": 93,
+      "survived": 34,
+      "transformedCompleted": 93,
+      "averageDamage": 137.6724992055171,
+      "averageTurns": 12.81,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 93,
+        "totals": {
+          "activeTurns": 345,
+          "switchIns": 22,
+          "attackAttempts": 240,
+          "damagingActions": 221,
+          "directKOs": 110,
+          "setupKOs": 16,
+          "revengeKOs": 6,
+          "priorityKOs": 0,
+          "physicalTaken": 3850.2475247524744,
+          "specialTaken": 3254.20792079208,
+          "healing": 0,
+          "allyHealing": 24.640804597701155,
+          "friendlyDamage": 0,
+          "selfBoostStages": 76,
+          "allyBoostStages": 1,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 57,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 12803.542426113088,
+          "multiKOBattles": 28
+        },
+        "averages": {
+          "activeTurns": 3.7096774193548385,
+          "switchIns": 0.23655913978494625,
+          "attackAttempts": 2.5806451612903225,
+          "damagingActions": 2.3763440860215055,
+          "directKOs": 1.1827956989247312,
+          "setupKOs": 0.17204301075268819,
+          "revengeKOs": 0.06451612903225806,
+          "priorityKOs": 0,
+          "physicalTaken": 41.40051101884381,
+          "specialTaken": 34.99148301926968,
+          "healing": 0,
+          "allyHealing": 0.26495488814732426,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.8172043010752689,
+          "allyBoostStages": 0.010752688172043012,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0.6129032258064516,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 137.67249920551708,
+          "multiKOBattles": 0.3010752688172043
+        },
+        "damagePerAttack": 53.348093442137866
+      },
+      "utility": {
+        "moves": {
+          "Dazzling Gleam": 206,
+          "Calm Mind": 20,
+          "Stored Power": 34,
+          "Protect": 68
+        },
+        "abilityEvents": {},
+        "poisonEvents": 6,
+        "partnerMoves": {},
+        "setupStages": {
+          "spa:2": 19,
+          "spd:2": 19,
+          "spa:0": 1,
+          "spd:0": 1
+        }
+      },
+      "errors": [],
+      "sourceCommit": "040a6c3d26147c72797571bc5e35bf8bc84bea93",
+      "workflowRun": "49049055312"
+    },
+    {
+      "focus": "calyrexmega",
+      "format": "singles",
+      "variant": "fairy-typing-legendary",
+      "baselineRun": "49040896501",
+      "baselineVariant": "legendary",
+      "baselineWinRate": 28.999999999999996,
+      "set": {
+        "species": "Calyrex",
+        "item": "Calyrexite",
+        "ability": "Unnerve",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Dazzling Gleam",
+          "Calm Mind",
+          "Leech Seed"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 100,
+        "atk": 80,
+        "def": 100,
+        "spa": 125,
+        "spd": 115,
+        "spe": 80
+      },
+      "megaAbility": "Simple",
+      "megaTypes": [
+        "Psychic",
+        "Fairy"
+      ],
+      "addedMoves": [
+        "Dazzling Gleam"
+      ],
+      "panel": [
+        "lugiamega",
+        "hoohmega",
+        "dialgamega",
+        "palkiamega",
+        "giratinamega",
+        "reshirammega",
+        "zekrommega",
+        "xerneasmega",
+        "yveltalmega",
+        "mewtwomegay"
+      ],
+      "games": 100,
+      "wins": 28,
+      "losses": 72,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 28.000000000000004,
+      "transformed": 92,
+      "survived": 10,
+      "transformedCompleted": 92,
+      "averageDamage": 72.81956922661864,
+      "averageTurns": 27.64,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 92,
+        "totals": {
+          "activeTurns": 277,
+          "switchIns": 33,
+          "attackAttempts": 178,
+          "damagingActions": 176,
+          "directKOs": 41,
+          "setupKOs": 11,
+          "revengeKOs": 12,
+          "priorityKOs": 0,
+          "physicalTaken": 4227.722772277227,
+          "specialTaken": 3861.8811881188108,
+          "healing": 1082.9207920792078,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 80,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 8,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 6699.400368848914,
+          "multiKOBattles": 6
+        },
+        "averages": {
+          "activeTurns": 3.010869565217391,
+          "switchIns": 0.358695652173913,
+          "attackAttempts": 1.934782608695652,
+          "damagingActions": 1.9130434782608696,
+          "directKOs": 0.44565217391304346,
+          "setupKOs": 0.11956521739130435,
+          "revengeKOs": 0.13043478260869565,
+          "priorityKOs": 0,
+          "physicalTaken": 45.95350839431768,
+          "specialTaken": 41.97696943607403,
+          "healing": 11.770878174773998,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.8695652173913043,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.08695652173913043,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 72.81956922661863,
+          "multiKOBattles": 0.06521739130434782
+        },
+        "damagePerAttack": 37.637080723870305
+      },
+      "utility": {
+        "moves": {
+          "Dazzling Gleam": 69,
+          "Leech Seed": 77,
+          "Psychic": 110,
+          "Calm Mind": 20
+        },
+        "abilityEvents": {},
+        "poisonEvents": 22,
+        "partnerMoves": {},
+        "setupStages": {
+          "spa:2": 20,
+          "spd:2": 20
+        }
+      },
+      "errors": [],
+      "sourceCommit": "040a6c3d26147c72797571bc5e35bf8bc84bea93",
+      "workflowRun": "49049055312"
+    },
+    {
+      "focus": "calyrexmega",
+      "format": "doubles",
+      "variant": "fairy-typing-legendary",
+      "baselineRun": "49040896501",
+      "baselineVariant": "legendary",
+      "baselineWinRate": 35,
+      "set": {
+        "species": "Calyrex",
+        "item": "Calyrexite",
+        "ability": "Unnerve",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stored Power",
+          "Dazzling Gleam",
+          "Calm Mind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 100,
+        "atk": 80,
+        "def": 100,
+        "spa": 125,
+        "spd": 115,
+        "spe": 80
+      },
+      "megaAbility": "Simple",
+      "megaTypes": [
+        "Psychic",
+        "Fairy"
+      ],
+      "addedMoves": [
+        "Dazzling Gleam"
+      ],
+      "panel": [
+        "lugiamega",
+        "hoohmega",
+        "dialgamega",
+        "palkiamega",
+        "giratinamega",
+        "reshirammega",
+        "zekrommega",
+        "xerneasmega",
+        "yveltalmega",
+        "mewtwomegay"
+      ],
+      "games": 100,
+      "wins": 47,
+      "losses": 53,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 47,
+      "transformed": 96,
+      "survived": 28,
+      "transformedCompleted": 96,
+      "averageDamage": 139.38146945916478,
+      "averageTurns": 12.75,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 96,
+        "totals": {
+          "activeTurns": 392,
+          "switchIns": 26,
+          "attackAttempts": 277,
+          "damagingActions": 246,
+          "directKOs": 98,
+          "setupKOs": 17,
+          "revengeKOs": 8,
+          "priorityKOs": 0,
+          "physicalTaken": 5015.594059405943,
+          "specialTaken": 3078.217821782177,
+          "healing": 168.81188118811886,
+          "allyHealing": 73.39966141520725,
+          "friendlyDamage": 0,
+          "selfBoostStages": 88,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 82,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 13380.62106807982,
+          "multiKOBattles": 23
+        },
+        "averages": {
+          "activeTurns": 4.083333333333333,
+          "switchIns": 0.2708333333333333,
+          "attackAttempts": 2.8854166666666665,
+          "damagingActions": 2.5625,
+          "directKOs": 1.0208333333333333,
+          "setupKOs": 0.17708333333333334,
+          "revengeKOs": 0.08333333333333333,
+          "priorityKOs": 0,
+          "physicalTaken": 52.24577145214524,
+          "specialTaken": 32.064768976897675,
+          "healing": 1.7584570957095715,
+          "allyHealing": 0.7645798064084088,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.9166666666666666,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0.8541666666666666,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 139.38146945916478,
+          "multiKOBattles": 0.23958333333333334
+        },
+        "damagePerAttack": 48.30549122050476
+      },
+      "utility": {
+        "moves": {
+          "Protect": 97,
+          "Dazzling Gleam": 243,
+          "Calm Mind": 22,
+          "Stored Power": 34
+        },
+        "abilityEvents": {},
+        "poisonEvents": 7,
+        "partnerMoves": {},
+        "setupStages": {
+          "spa:2": 22,
+          "spd:2": 22
+        }
+      },
+      "errors": [],
+      "sourceCommit": "040a6c3d26147c72797571bc5e35bf8bc84bea93",
+      "workflowRun": "49049055312"
+    }
+  ],
+  "missing": []
+}
