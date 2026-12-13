@@ -1,5 +1,5 @@
 {
-  "status": "six approved; four targeted retests pending",
+  "status": "eight approved; two second retests pending",
   "canonicalChanges": false,
   "candidates": {
     "belliboltmega": {
@@ -88,15 +88,8 @@
       },
       "singles": [
         "Parabolic Charge",
-        [
-          "Acid Spray",
-          "Thunderbolt"
-        ],
-        [
-          "Muddy Water",
-          "Water Pulse",
-          "Chilling Water"
-        ],
+        "Acid Spray",
+        "Muddy Water",
         "Slack Off"
       ],
       "doubles": [
@@ -132,10 +125,7 @@
       ],
       "doubles": [
         "Thunderbolt",
-        [
-          "Air Slash",
-          "Hurricane"
-        ],
+        "Hurricane",
         "Tailwind",
         "Protect"
       ]
@@ -350,5 +340,41 @@
     "baselineRun": "49150483632",
     "gamesPerConfiguration": 100,
     "notes": "All moves verified legal in baseline pools. Same teams, opponents, seeds, EVs, IVs, natures. Bellibolt test is diagnostic only, Slack Off remains legal and original preset unchanged pending decision. No species changes."
+  },
+  "secondRetest": {
+    "matrix": [
+      {
+        "focus": "grafaiaimega",
+        "format": "doubles",
+        "variant": "doubleedge-control"
+      },
+      {
+        "focus": "brambleghastmega",
+        "format": "doubles",
+        "variant": "shadowsneak-control"
+      }
+    ],
+    "cases": {
+      "grafaiaimega:doubles:doubleedge-control": {
+        "moves": [
+          "Double-Edge",
+          "Knock Off",
+          "Gunk Shot",
+          "Protect"
+        ]
+      },
+      "brambleghastmega:doubles:shadowsneak-control": {
+        "moves": [
+          "Power Whip",
+          "Shadow Sneak",
+          "Strength Sap",
+          "Protect"
+        ]
+      }
+    },
+    "baselineRun": "49150483632",
+    "priorRetestRun": "49151262328",
+    "gamesPerConfiguration": 100,
+    "notes": "Double-Edge and Power Whip/Shadow Sneak confirmed legal in baseline pools. Same original teams, opponents, seeds, nature, EVs and IVs. No species changes."
   }
 }
