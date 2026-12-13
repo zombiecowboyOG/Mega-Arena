@@ -1,0 +1,164 @@
+{
+  "sourceCommit": "302c1fa91cfa580c4ddf78b94da456b7fd2e6371",
+  "workflowRun": "49054130298",
+  "summary": [
+    {
+      "focus": "kleavormega",
+      "format": "doubles",
+      "variant": "stone-axe-control",
+      "baselineRun": "49050485469",
+      "baselineVariant": "control",
+      "baselineWinRate": 45,
+      "set": {
+        "species": "Kleavor",
+        "item": "Kleavorite",
+        "ability": "Sharpness",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Rock Slide",
+          "X-Scissor",
+          "Stone Axe",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 70,
+        "atk": 155,
+        "def": 120,
+        "spa": 45,
+        "spd": 95,
+        "spe": 115
+      },
+      "megaAbility": "Anger Shell",
+      "megaTypes": [
+        "Bug",
+        "Rock"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 49,
+      "losses": 51,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 49,
+      "transformed": 79,
+      "survived": 18,
+      "transformedCompleted": 79,
+      "averageDamage": 89.45488698689394,
+      "averageTurns": 13.09,
+      "averageActivations": 0.35443037974683544,
+      "rolePerformance": {
+        "samples": 79,
+        "totals": {
+          "activeTurns": 168,
+          "switchIns": 14,
+          "attackAttempts": 159,
+          "damagingActions": 137,
+          "directKOs": 70,
+          "setupKOs": 19,
+          "revengeKOs": 7,
+          "priorityKOs": 0,
+          "physicalTaken": 2400.354609929078,
+          "specialTaken": 3279.432624113475,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 2,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 40,
+          "pivotExits": 0,
+          "hazardsSet": 17,
+          "hazardsRemoved": 0,
+          "hazardDamage": 497.45775368339514,
+          "damage": 7066.936071964621,
+          "multiKOBattles": 17
+        },
+        "averages": {
+          "activeTurns": 2.1265822784810124,
+          "switchIns": 0.17721518987341772,
+          "attackAttempts": 2.0126582278481013,
+          "damagingActions": 1.7341772151898733,
+          "directKOs": 0.8860759493670886,
+          "setupKOs": 0.24050632911392406,
+          "revengeKOs": 0.08860759493670886,
+          "priorityKOs": 0,
+          "physicalTaken": 30.384235568722506,
+          "specialTaken": 41.511805368524996,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.02531645569620253,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0.5063291139240507,
+          "pivotExits": 0,
+          "hazardsSet": 0.21518987341772153,
+          "hazardsRemoved": 0,
+          "hazardDamage": 6.2969335909290525,
+          "damage": 89.45488698689394,
+          "multiKOBattles": 0.21518987341772153
+        },
+        "damagePerAttack": 44.446138817387556
+      },
+      "utility": {
+        "moves": {
+          "Rock Slide": 74,
+          "Stone Axe": 25,
+          "X-Scissor": 60,
+          "Protect": 47
+        },
+        "abilityEvents": {},
+        "poisonEvents": 3,
+        "partnerMoves": {},
+        "setupStages": {
+          "atk:1": 28,
+          "spa:1": 28,
+          "spe:1": 28
+        }
+      },
+      "errors": [],
+      "sourceCommit": "302c1fa91cfa580c4ddf78b94da456b7fd2e6371",
+      "workflowRun": "49054130298"
+    }
+  ],
+  "missing": []
+}
