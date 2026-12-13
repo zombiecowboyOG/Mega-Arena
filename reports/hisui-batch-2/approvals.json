@@ -1,0 +1,371 @@
+{
+  "benchmarkRun": "49055269965",
+  "approved": [
+    "sneaslermega",
+    "overqwilmega",
+    "enamorustherianmega",
+    "ursalunabloodmoonmega"
+  ],
+  "approvedFormats": {
+    "sneaslermega": [
+      "singles",
+      "doubles"
+    ],
+    "overqwilmega": [
+      "singles",
+      "doubles"
+    ],
+    "enamorusmega": [
+      "singles"
+    ],
+    "enamorustherianmega": [
+      "singles",
+      "doubles"
+    ],
+    "ursalunabloodmoonmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "sneaslermega": {
+      "singles": {
+        "species": "Sneasler",
+        "item": "Sneaslerite",
+        "ability": "Poison Touch",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Dire Claw",
+          "U-turn",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Sneasler",
+        "item": "Sneaslerite",
+        "ability": "Poison Touch",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Dire Claw",
+          "Fake Out",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "overqwilmega": {
+      "singles": {
+        "species": "Overqwil",
+        "item": "Overqwilite",
+        "ability": "Intimidate",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Barb Barrage",
+          "Crunch",
+          "Aqua Jet",
+          "Spikes"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Overqwil",
+        "item": "Overqwilite",
+        "ability": "Intimidate",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Barb Barrage",
+          "Crunch",
+          "Liquidation",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "enamorusmega": {
+      "singles": {
+        "species": "Enamorus",
+        "item": "Enamorite",
+        "ability": "Contrary",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moonblast",
+          "Earth Power",
+          "Mystical Fire",
+          "Sludge Bomb"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "enamorustherianmega": {
+      "singles": {
+        "species": "Enamorus-Therian",
+        "item": "Enamorite",
+        "ability": "Overcoat",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Moonblast",
+          "Earth Power",
+          "Mystical Fire",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Enamorus-Therian",
+        "item": "Enamorite",
+        "ability": "Overcoat",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Springtide Storm",
+          "Earth Power",
+          "Mystical Fire",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "ursalunabloodmoonmega": {
+      "singles": {
+        "species": "Ursaluna-Bloodmoon",
+        "item": "Ursalunite",
+        "ability": "Mind's Eye",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Blood Moon",
+          "Earth Power",
+          "Hyper Voice",
+          "Moonlight"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Ursaluna-Bloodmoon",
+        "item": "Ursalunite",
+        "ability": "Mind's Eye",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Blood Moon",
+          "Earth Power",
+          "Hyper Voice",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "enamorusmega",
+      "format": "doubles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "sneaslermega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Poison Touch"
+    },
+    {
+      "focus": "sneaslermega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Poison Touch"
+    },
+    {
+      "focus": "overqwilmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Toxic Debris"
+    },
+    {
+      "focus": "overqwilmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Toxic Debris"
+    },
+    {
+      "focus": "enamorusmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 63,
+      "megaAbility": "Contrary"
+    },
+    {
+      "focus": "enamorustherianmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 64,
+      "megaAbility": "Living Continent"
+    },
+    {
+      "focus": "enamorustherianmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 77,
+      "megaAbility": "Living Continent"
+    },
+    {
+      "focus": "ursalunabloodmoonmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 68,
+      "megaAbility": "Mind's Eye"
+    },
+    {
+      "focus": "ursalunabloodmoonmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 72,
+      "megaAbility": "Mind's Eye"
+    }
+  ],
+  "restrictedResults": [
+    {
+      "focus": "enamorusmega",
+      "format": "singles",
+      "winRate": 40
+    },
+    {
+      "focus": "enamorusmega",
+      "format": "doubles",
+      "winRate": 39
+    },
+    {
+      "focus": "enamorustherianmega",
+      "format": "singles",
+      "winRate": 32
+    },
+    {
+      "focus": "enamorustherianmega",
+      "format": "doubles",
+      "winRate": 46
+    }
+  ],
+  "notes": "Nine sets approved. Enamorus Doubles mixed Superpower/Contrary trial pending. Superpower verified in baseline workflow legal move pool. No permanent species changes."
+}

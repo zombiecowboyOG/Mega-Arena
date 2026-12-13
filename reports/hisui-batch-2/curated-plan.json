@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "nine approved; mixed Contrary Doubles retest pending",
   "canonicalChanges": false,
   "candidates": {
     "sneaslermega": {
@@ -325,5 +325,52 @@
     "standardPanel": 20,
     "restrictedPanel": 10
   },
-  "notes": "Final five Hisui-native forms. Both Enamorus forms use extra legendary opponent panels. Therian and Bloodmoon Ursaluna receive dedicated doubles Trick Room. No species changes. Move-legality, actual transformations, exact prior approved sets and Riptide regression checks gate simulations."
+  "notes": "Final five Hisui-native forms. Both Enamorus forms use extra legendary opponent panels. Therian and Bloodmoon Ursaluna receive dedicated doubles Trick Room. No species changes. Move-legality, actual transformations, exact prior approved sets and Riptide regression checks gate simulations.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "enamorusmega",
+        "format": "doubles",
+        "variant": "mixed-contrary-control"
+      },
+      {
+        "focus": "enamorusmega",
+        "format": "doubles",
+        "variant": "mixed-contrary-legendary"
+      }
+    ],
+    "cases": {
+      "enamorusmega:doubles:mixed-contrary-control": {
+        "nature": "Naive",
+        "evs": {
+          "atk": 128,
+          "spa": 128,
+          "spe": 252
+        },
+        "moves": [
+          "Springtide Storm",
+          "Earth Power",
+          "Superpower",
+          "Protect"
+        ]
+      },
+      "enamorusmega:doubles:mixed-contrary-legendary": {
+        "nature": "Naive",
+        "evs": {
+          "atk": 128,
+          "spa": 128,
+          "spe": 252
+        },
+        "moves": [
+          "Springtide Storm",
+          "Earth Power",
+          "Superpower",
+          "Protect"
+        ]
+      }
+    },
+    "baselineRun": "49055269965",
+    "gamesPerConfiguration": 100,
+    "notes": "Superpower confirmed legal in baseline legal pool. Restore Attack IV to 31 for mixed build. Same focus teams, opponent teams, battle seeds and AI seeds as baseline; only focus set changes experimentally. Track actual Superpower usage and positive boosts."
+  }
 }
