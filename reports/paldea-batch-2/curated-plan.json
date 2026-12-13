@@ -1,5 +1,5 @@
 {
-  "status": "seven approved and Singles verifications complete; three second retests pending",
+  "status": "nine approved; Spidops Pounce Doubles retest pending",
   "canonicalChanges": false,
   "candidates": {
     "spidopsmega": {
@@ -138,13 +138,9 @@
         ]
       ],
       "doubles": [
+        "Leech Life",
         "First Impression",
-        "Sucker Punch",
-        [
-          "Knock Off",
-          "Leech Life",
-          "Throat Chop"
-        ],
+        "Knock Off",
         "Protect"
       ]
     },
@@ -159,16 +155,9 @@
       },
       "singles": [
         "Close Combat",
-        [
-          "Double Shock",
-          "Thunder Punch"
-        ],
+        "Supercell Slam",
         "Mach Punch",
-        [
-          "Ice Punch",
-          "Play Rough",
-          "Seed Bomb"
-        ]
+        "Ice Punch"
       ],
       "doubles": [
         "Close Combat",
@@ -422,5 +411,28 @@
     "priorRetestRun": "49142391101",
     "gamesPerConfiguration": 100,
     "notes": "Electroweb, First Impression and Supercell Slam confirmed in baseline legal pools. Same original teams, opponents, seeds, nature, EVs and IVs. Retain corrected AI on both sides. Compare directly to first corrected retest as well as original baseline. No canonical changes."
+  },
+  "pounceRetest": {
+    "matrix": [
+      {
+        "focus": "spidopsmega",
+        "format": "doubles",
+        "variant": "pounce-control"
+      }
+    ],
+    "cases": {
+      "spidopsmega:doubles:pounce-control": {
+        "moves": [
+          "Leech Life",
+          "Knock Off",
+          "Pounce",
+          "Silk Trap"
+        ]
+      }
+    },
+    "baselineRun": "49129256624",
+    "priorRetestRun": "49146583609",
+    "gamesPerConfiguration": 100,
+    "notes": "Leech Life and Pounce verified legal in baseline pool. Keep Knock Off and Silk Trap. Same original teams, opponents, seeds, nature, EVs and IVs. Corrected AI on both sides. No species changes."
   }
 }

@@ -2,17 +2,21 @@
   "benchmarkRun": "49129256624",
   "approved": [
     "mausholdmega",
-    "dachsbunmega"
+    "dachsbunmega",
+    "lokixmega",
+    "pawmotmega"
   ],
   "approvedFormats": {
     "spidopsmega": [
       "singles"
     ],
     "lokixmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "pawmotmega": [
-      "doubles"
+      "doubles",
+      "singles"
     ],
     "mausholdmega": [
       "singles",
@@ -78,6 +82,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Lokix",
+        "item": "Lokixite",
+        "ability": "Tinted Lens",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Leech Life",
+          "First Impression",
+          "Knock Off",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "pawmotmega": {
@@ -96,6 +126,32 @@
           "Thunder Punch",
           "Fake Out",
           "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "singles": {
+        "species": "Pawmot",
+        "item": "Pawmotite",
+        "ability": "Volt Absorb",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Supercell Slam",
+          "Mach Punch",
+          "Ice Punch"
         ],
         "level": 100,
         "ivs": {
@@ -221,14 +277,6 @@
     {
       "focus": "spidopsmega",
       "format": "doubles"
-    },
-    {
-      "focus": "lokixmega",
-      "format": "doubles"
-    },
-    {
-      "focus": "pawmotmega",
-      "format": "singles"
     }
   ],
   "verificationPending": [],
@@ -286,9 +334,25 @@
       "variant": "control",
       "winRate": 61,
       "megaAbility": "Well-Baked Body"
+    },
+    {
+      "focus": "lokixmega",
+      "format": "doubles",
+      "variant": "firstimpression-control",
+      "winRate": 45,
+      "megaAbility": "Tinted Lens",
+      "run": "49146583609"
+    },
+    {
+      "focus": "pawmotmega",
+      "format": "singles",
+      "variant": "supercellslam-control",
+      "winRate": 45,
+      "megaAbility": "Lightning Rod",
+      "run": "49146583609"
     }
   ],
-  "notes": "Seven sets remain approved. Spidops and Lokix Singles verified after AI fix. Electroweb, First Impression and Supercell Slam revisions pending. No species changes.",
+  "notes": "Nine sets approved. Lokix Doubles Leech Life/First Impression and Pawmot Singles Supercell Slam accepted. Spidops Doubles Leech Life/Pounce retest pending. No canonical species changes.",
   "verifications": [
     {
       "focus": "spidopsmega",
@@ -304,5 +368,6 @@
       "baselineWinRate": 60,
       "run": "49142391101"
     }
-  ]
+  ],
+  "secondRetestRun": "49146583609"
 }
