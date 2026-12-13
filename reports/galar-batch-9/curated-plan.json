@@ -1,5 +1,5 @@
 {
-  "status": "eight approved; corrected experimental Cosmic Power retest pending",
+  "status": "eight approved; experimental Calyrex stat retest pending",
   "canonicalChanges": false,
   "plan": {
     "regielekimega": {
@@ -504,5 +504,124 @@
     "priorRetestRun": "49041452406",
     "notes": "Previous run failed because Cosmic Power is absent from the base legal pool. Add it only to the in-memory test roster before creating the simulator mod; require the full team to validate. Preserve original lineups, opponents, seeds, stats and abilities. Live learnset unchanged; permanent addition requires approval.",
     "failedRun": "49042014977"
+  },
+  "statRetest": {
+    "matrix": [
+      {
+        "focus": "calyrexmega",
+        "format": "singles",
+        "variant": "stat-revision-control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "stat-revision-control"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "singles",
+        "variant": "stat-revision-legendary"
+      },
+      {
+        "focus": "calyrexmega",
+        "format": "doubles",
+        "variant": "stat-revision-legendary"
+      }
+    ],
+    "cases": {
+      "calyrexmega:singles:stat-revision-control": {
+        "stats": {
+          "hp": 100,
+          "atk": 65,
+          "def": 100,
+          "spa": 130,
+          "spd": 115,
+          "spe": 90
+        },
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Giga Drain",
+          "Calm Mind",
+          "Leech Seed"
+        ]
+      },
+      "calyrexmega:doubles:stat-revision-control": {
+        "stats": {
+          "hp": 100,
+          "atk": 65,
+          "def": 100,
+          "spa": 130,
+          "spd": 115,
+          "spe": 90
+        },
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Calm Mind",
+          "Protect"
+        ]
+      },
+      "calyrexmega:singles:stat-revision-legendary": {
+        "stats": {
+          "hp": 100,
+          "atk": 65,
+          "def": 100,
+          "spa": 130,
+          "spd": 115,
+          "spe": 90
+        },
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Giga Drain",
+          "Calm Mind",
+          "Leech Seed"
+        ]
+      },
+      "calyrexmega:doubles:stat-revision-legendary": {
+        "stats": {
+          "hp": 100,
+          "atk": 65,
+          "def": 100,
+          "spa": 130,
+          "spd": 115,
+          "spe": 90
+        },
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stored Power",
+          "Giga Drain",
+          "Calm Mind",
+          "Protect"
+        ]
+      }
+    },
+    "gamesPerConfiguration": 100,
+    "baselineRun": "49040896501",
+    "calmMindRetestRun": "49041452406",
+    "defensiveRetestRun": "49044314088",
+    "notes": "Test-only redistribution of 15 Attack to 5 Special Attack and 10 Speed. HP and 600 BST unchanged. Singles original Psychic build; Doubles Calm Mind/Stored Power setup-only build. Original baseline supporting lineups, opponents, seeds and AI seeds preserved; AI includes previously committed Cosmic Power recognition. No permanent roster or learnset changes. Compare Singles to original, Doubles to prior setup-only variant as well as baseline."
   }
 }
