@@ -21,6 +21,15 @@ jobs:
           - focus: basculegionmega
             format: doubles
             variant: adamant-crunch-control
+          - focus: basculegionmega
+            format: singles
+            variant: riptide-control
+          - focus: basculegionfmega
+            format: singles
+            variant: riptide-control
+          - focus: basculegionfmega
+            format: doubles
+            variant: riptide-control
     runs-on: ubuntu-latest
     env:
       EXPERIMENT_FOCUS: ${{ matrix.focus }}
@@ -60,7 +69,7 @@ jobs:
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs';
           mkdirSync('reports/hisui-batch-1-retest',{recursive:true});
-          const entries=[{"focus":"kleavormega","format":"doubles","variant":"redirection-control"},{"focus":"basculegionmega","format":"doubles","variant":"adamant-crunch-control"}],summary=[],missing=[];
+          const entries=[{"focus":"kleavormega","format":"doubles","variant":"redirection-control"},{"focus":"basculegionmega","format":"doubles","variant":"adamant-crunch-control"},{"focus":"basculegionmega","format":"singles","variant":"riptide-control"},{"focus":"basculegionfmega","format":"singles","variant":"riptide-control"},{"focus":"basculegionfmega","format":"doubles","variant":"riptide-control"}],summary=[],missing=[];
           for(const e of entries){
             const file='reports/hisui-batch-1-retest/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
             if(!existsSync(file)){missing.push(e);continue;}

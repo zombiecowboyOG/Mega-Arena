@@ -2,8 +2,7 @@
   "benchmarkRun": "49050485469",
   "approved": [
     "wyrdeermega",
-    "ursalunamega",
-    "basculegionfmega"
+    "ursalunamega"
   ],
   "approvedFormats": {
     "wyrdeermega": [
@@ -14,13 +13,6 @@
       "singles"
     ],
     "ursalunamega": [
-      "singles",
-      "doubles"
-    ],
-    "basculegionmega": [
-      "singles"
-    ],
-    "basculegionfmega": [
       "singles",
       "doubles"
     ]
@@ -161,88 +153,6 @@
           "spe": 0
         }
       }
-    },
-    "basculegionmega": {
-      "singles": {
-        "species": "Basculegion",
-        "item": "Basculegionite",
-        "ability": "Adaptability",
-        "nature": "Jolly",
-        "evs": {
-          "atk": 252,
-          "spe": 252,
-          "spd": 4
-        },
-        "moves": [
-          "Wave Crash",
-          "Last Respects",
-          "Aqua Jet",
-          "Flip Turn"
-        ],
-        "level": 100,
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        }
-      }
-    },
-    "basculegionfmega": {
-      "singles": {
-        "species": "Basculegion-F",
-        "item": "Basculegionite",
-        "ability": "Adaptability",
-        "nature": "Modest",
-        "evs": {
-          "spa": 252,
-          "spe": 252,
-          "spd": 4
-        },
-        "moves": [
-          "Hydro Pump",
-          "Shadow Ball",
-          "Ice Beam",
-          "Flip Turn"
-        ],
-        "level": 100,
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        }
-      },
-      "doubles": {
-        "species": "Basculegion-F",
-        "item": "Basculegionite",
-        "ability": "Adaptability",
-        "nature": "Modest",
-        "evs": {
-          "spa": 252,
-          "spe": 252,
-          "spd": 4
-        },
-        "moves": [
-          "Muddy Water",
-          "Shadow Ball",
-          "Ice Beam",
-          "Protect"
-        ],
-        "level": 100,
-        "ivs": {
-          "hp": 31,
-          "atk": 0,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        }
-      }
     }
   },
   "pending": [
@@ -252,6 +162,18 @@
     },
     {
       "focus": "basculegionmega",
+      "format": "singles"
+    },
+    {
+      "focus": "basculegionmega",
+      "format": "doubles"
+    },
+    {
+      "focus": "basculegionfmega",
+      "format": "singles"
+    },
+    {
+      "focus": "basculegionfmega",
       "format": "doubles"
     }
   ],
@@ -291,7 +213,10 @@
       "variant": "control",
       "winRate": 69,
       "megaAbility": "Earth Eater"
-    },
+    }
+  ],
+  "notes": "Five configurations remain approved. Both Basculegion forms reopened because prior Riptide implementation did not affect actual incoming opponents. Intended ability unchanged; implementation corrected. Prior results preserved as superseded.",
+  "supersededSelections": [
     {
       "focus": "basculegionmega",
       "format": "singles",
@@ -313,6 +238,5 @@
       "winRate": 52,
       "megaAbility": "Riptide"
     }
-  ],
-  "notes": "Eight sets approved. Kleavor and male Basculegion doubles pending targeted retest. Riptide independently checked before retest."
+  ]
 }

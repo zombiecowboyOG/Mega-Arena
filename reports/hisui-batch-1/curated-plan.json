@@ -1,5 +1,5 @@
 {
-  "status": "eight approved; two doubles retests pending",
+  "status": "five approved; five corrected retests pending",
   "canonicalChanges": false,
   "candidates": {
     "wyrdeermega": {
@@ -312,6 +312,21 @@
         "focus": "basculegionmega",
         "format": "doubles",
         "variant": "adamant-crunch-control"
+      },
+      {
+        "focus": "basculegionmega",
+        "format": "singles",
+        "variant": "riptide-control"
+      },
+      {
+        "focus": "basculegionfmega",
+        "format": "singles",
+        "variant": "riptide-control"
+      },
+      {
+        "focus": "basculegionfmega",
+        "format": "doubles",
+        "variant": "riptide-control"
       }
     ],
     "cases": {
@@ -351,10 +366,14 @@
           "Aqua Jet",
           "Protect"
         ]
-      }
+      },
+      "basculegionmega:singles:riptide-control": {},
+      "basculegionfmega:singles:riptide-control": {},
+      "basculegionfmega:doubles:riptide-control": {}
     },
     "baselineRun": "49050485469",
     "gamesPerConfiguration": 100,
-    "notes": "Same battle and AI seeds, same opponents; Kleavor only substitutes Amoonguss for one supporting teammate (or reorders existing Amoonguss); Basculegion changes nature and Crunch only. Riptide actual Mega switch-in regression test for both forms before benchmarking. No permanent canonical changes."
+    "notes": "Riptide now records the actual incoming opponent at BeforeSwitchIn and processes pending targets after the switch log at SwitchIn, once each, with holder and target liveness/activity checks. Keep existing ability semantics. Both Basculegion forms reopened; male doubles Adamant Crunch also included. Same teams, opponents, seeds except approved experimental Amoonguss support for Kleavor. Both forms must pass existing real-battle regression before benchmark. No permanent roster stat/type/learnset changes.",
+    "failedRun": "49051671796"
   }
 }
