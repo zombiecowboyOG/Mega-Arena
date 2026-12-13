@@ -1,0 +1,303 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "spidopsmega": {
+      "stats": [
+        60,
+        100,
+        127,
+        52,
+        120,
+        45
+      ],
+      "ability": "Silk Snare",
+      "types": [
+        "Bug"
+      ]
+    },
+    "lokixmega": {
+      "stats": [
+        71,
+        132,
+        93,
+        52,
+        75,
+        127
+      ],
+      "ability": "Tinted Lens",
+      "types": [
+        "Bug",
+        "Dark"
+      ]
+    },
+    "pawmotmega": {
+      "stats": [
+        70,
+        135,
+        90,
+        95,
+        75,
+        125
+      ],
+      "ability": "Lightning Rod",
+      "types": [
+        "Electric",
+        "Fighting"
+      ]
+    },
+    "mausholdmega": {
+      "stats": [
+        74,
+        100,
+        95,
+        65,
+        105,
+        131
+      ],
+      "ability": "Parental Bond",
+      "types": [
+        "Normal"
+      ]
+    },
+    "dachsbunmega": {
+      "stats": [
+        57,
+        105,
+        145,
+        50,
+        115,
+        105
+      ],
+      "ability": "Well-Baked Body",
+      "types": [
+        "Fairy"
+      ]
+    }
+  },
+  "presets": {
+    "spidopsmega": {
+      "ability": "Stakeout",
+      "nature": "Careful",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "atk": 4
+      },
+      "singles": [
+        "Sticky Web",
+        [
+          "Knock Off",
+          "Throat Chop"
+        ],
+        "U-turn",
+        [
+          "Spikes",
+          "First Impression",
+          "Circle Throw"
+        ]
+      ],
+      "doubles": [
+        [
+          "First Impression",
+          "Lunge",
+          "Leech Life"
+        ],
+        [
+          "Knock Off",
+          "Throat Chop"
+        ],
+        [
+          "Sticky Web",
+          "Spikes"
+        ],
+        [
+          "Silk Trap",
+          "Protect"
+        ]
+      ]
+    },
+    "lokixmega": {
+      "ability": "Tinted Lens",
+      "nature": "Adamant",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "First Impression",
+        "Sucker Punch",
+        "U-turn",
+        [
+          "Knock Off",
+          "Leech Life",
+          "Throat Chop"
+        ]
+      ],
+      "doubles": [
+        "First Impression",
+        "Sucker Punch",
+        [
+          "Knock Off",
+          "Leech Life",
+          "Throat Chop"
+        ],
+        "Protect"
+      ]
+    },
+    "pawmotmega": {
+      "ability": "Volt Absorb",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Close Combat",
+        [
+          "Double Shock",
+          "Thunder Punch"
+        ],
+        "Mach Punch",
+        [
+          "Ice Punch",
+          "Play Rough",
+          "Seed Bomb"
+        ]
+      ],
+      "doubles": [
+        "Close Combat",
+        [
+          "Thunder Punch",
+          "Wild Charge",
+          "Double Shock"
+        ],
+        "Fake Out",
+        "Protect"
+      ]
+    },
+    "mausholdmega": {
+      "ability": "Technician",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Population Bomb",
+        [
+          "Bite",
+          "Crunch"
+        ],
+        "Tidy Up",
+        [
+          "Play Rough",
+          "Encore",
+          "Trailblaze"
+        ]
+      ],
+      "doubles": [
+        "Population Bomb",
+        [
+          "Bite",
+          "Crunch"
+        ],
+        "Follow Me",
+        "Protect"
+      ]
+    },
+    "dachsbunmega": {
+      "ability": "Well-Baked Body",
+      "nature": "Impish",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "def": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Body Press",
+        "Play Rough",
+        [
+          "Wish",
+          "Rest"
+        ],
+        "Protect"
+      ],
+      "doubles": [
+        "Body Press",
+        "Play Rough",
+        [
+          "Helping Hand",
+          "Yawn",
+          "Snarl"
+        ],
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "spidopsmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "spidopsmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "lokixmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "lokixmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "pawmotmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "pawmotmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "mausholdmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "mausholdmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "dachsbunmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "dachsbunmega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Next five Paldea-native species. Spidops hazard support, Lokix priority/pivot, Pawmot physical offense and Lightning Rod, Maushold Population Bomb and support with Parental Bond on compatible single-hit attacks only, Dachsbun Body Press defense. Move-legality and actual transformations checked before simulations. No species, ability, or learnset changes."
+}

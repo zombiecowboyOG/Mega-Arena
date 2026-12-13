@@ -4,7 +4,8 @@
     "skeledirgemega",
     "quaquavalmega",
     "oinkolognefmega",
-    "meowscaradamega"
+    "meowscaradamega",
+    "oinkolognemega"
   ],
   "approvedFormats": {
     "meowscaradamega": [
@@ -20,7 +21,8 @@
       "doubles"
     ],
     "oinkolognemega": [
-      "doubles"
+      "doubles",
+      "singles"
     ],
     "oinkolognefmega": [
       "singles",
@@ -216,6 +218,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "singles": {
+        "species": "Oinkologne",
+        "item": "Oinkolognite",
+        "ability": "Thick Fat",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Double-Edge",
+          "Play Rough",
+          "Stomping Tantrum",
+          "Curse"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "oinkolognefmega": {
@@ -273,12 +301,7 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "oinkolognemega",
-      "format": "singles"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -344,8 +367,17 @@
       "winRate": 51,
       "megaAbility": "Long Reach",
       "run": "49071726285"
+    },
+    {
+      "focus": "oinkolognemega",
+      "format": "singles",
+      "variant": "curse-control",
+      "winRate": 48,
+      "megaAbility": "Lingering Aroma",
+      "run": "49126809725"
     }
   ],
-  "notes": "Nine sets approved. Meowscarada Doubles U-turn accepted. Male Oinkologne Singles Curse retest pending. No species design changes.",
-  "retestRun": "49071726285"
+  "notes": "All ten configurations approved. Male Oinkologne Singles Double-Edge and Curse accepted, original nature and EVs retained. No species design changes.",
+  "retestRun": "49071726285",
+  "finalRetestRun": "49126809725"
 }
