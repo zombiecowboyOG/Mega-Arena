@@ -1,5 +1,5 @@
 {
-  "status": "eight approved; experimental Calyrex Psychic/Fairy retest pending",
+  "status": "all ten configurations approved",
   "canonicalChanges": false,
   "plan": {
     "regielekimega": {
@@ -738,6 +738,14 @@
     "calmMindRetestRun": "49041452406",
     "defensiveRetestRun": "49044314088",
     "statRetestRun": "49044899788",
-    "notes": "Test-only Psychic/Fairy typing, original 100/80/100/125/115/80 stats and Simple. Replace Giga Drain with Dazzling Gleam; use existing legal move pool, injecting Dazzling Gleam in memory only if absent. Record actual addedMoves. No Cosmic Power. Original lineups, opponents, seeds and AI seeds preserved. This tests typing and corresponding STAB move together rather than isolating typing alone. No permanent roster or learnset changes."
+    "notes": "Test-only Psychic/Fairy typing, original 100/80/100/125/115/80 stats and Simple. Replace Giga Drain with Dazzling Gleam; use existing legal move pool, injecting Dazzling Gleam in memory only if absent. Record actual addedMoves. No Cosmic Power. Original lineups, opponents, seeds and AI seeds preserved. This tests typing and corresponding STAB move together rather than isolating typing alone. No permanent roster or learnset changes.",
+    "status": "superseded by final approval; not adopted regardless of test outcome"
+  },
+  "finalDecision": {
+    "focus": "calyrexmega",
+    "selected": "original control for both formats",
+    "benchmarkRun": "49040896501",
+    "reason": "User accepts lower standalone strength; do not optimize toward stronger restricted legends.",
+    "experimentalChangesAdopted": false
   }
 }

@@ -4,7 +4,8 @@
     "regielekimega",
     "regidragomega",
     "glastriermega",
-    "spectriermega"
+    "spectriermega",
+    "calyrexmega"
   ],
   "approvedFormats": {
     "regielekimega": [
@@ -20,6 +21,10 @@
       "doubles"
     ],
     "spectriermega": [
+      "singles",
+      "doubles"
+    ],
+    "calyrexmega": [
       "singles",
       "doubles"
     ]
@@ -240,18 +245,63 @@
           "spe": 31
         }
       }
+    },
+    "calyrexmega": {
+      "singles": {
+        "species": "Calyrex",
+        "item": "Calyrexite",
+        "ability": "Unnerve",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Giga Drain",
+          "Calm Mind",
+          "Leech Seed"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Calyrex",
+        "item": "Calyrexite",
+        "ability": "Unnerve",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Psychic",
+          "Giga Drain",
+          "Pollen Puff",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
     }
   },
-  "pending": [
-    {
-      "focus": "calyrexmega",
-      "format": "singles"
-    },
-    {
-      "focus": "calyrexmega",
-      "format": "doubles"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -309,7 +359,35 @@
       "variant": "control",
       "winRate": 62,
       "megaAbility": "Grim Neigh"
+    },
+    {
+      "focus": "calyrexmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 57.14285714285714,
+      "megaAbility": "Simple"
+    },
+    {
+      "focus": "calyrexmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 40,
+      "megaAbility": "Simple"
     }
   ],
-  "notes": "Eight configurations approved. Calyrex setup variants pending. No permanent species, ability or learnset changes."
+  "notes": "All ten configurations approved. User explicitly accepts original Calyrex's modest individual power; original Psychic/Grass, Simple, 100/80/100/125/115/80 stats and both original presets retained. No experimental stat, ability, type or learnset changes adopted. Fairy retest superseded by final approval.",
+  "restrictedResults": [
+    {
+      "focus": "calyrexmega",
+      "format": "singles",
+      "winRate": 28.999999999999996,
+      "variant": "legendary"
+    },
+    {
+      "focus": "calyrexmega",
+      "format": "doubles",
+      "winRate": 35,
+      "variant": "legendary"
+    }
+  ]
 }
