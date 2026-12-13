@@ -1,0 +1,318 @@
+{
+  "benchmarkRun": "49070588257",
+  "approved": [
+    "skeledirgemega",
+    "quaquavalmega",
+    "oinkolognefmega"
+  ],
+  "approvedFormats": {
+    "meowscaradamega": [
+      "singles"
+    ],
+    "skeledirgemega": [
+      "singles",
+      "doubles"
+    ],
+    "quaquavalmega": [
+      "singles",
+      "doubles"
+    ],
+    "oinkolognemega": [
+      "doubles"
+    ],
+    "oinkolognefmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "meowscaradamega": {
+      "singles": {
+        "species": "Meowscarada",
+        "item": "Meowscaradaite",
+        "ability": "Protean",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flower Trick",
+          "Knock Off",
+          "U-turn",
+          "Triple Axel"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "skeledirgemega": {
+      "singles": {
+        "species": "Skeledirge",
+        "item": "Skeledirgite",
+        "ability": "Unaware",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Torch Song",
+          "Shadow Ball",
+          "Slack Off",
+          "Will-O-Wisp"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Skeledirge",
+        "item": "Skeledirgite",
+        "ability": "Unaware",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Torch Song",
+          "Shadow Ball",
+          "Snarl",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "quaquavalmega": {
+      "singles": {
+        "species": "Quaquaval",
+        "item": "Quaquavalite",
+        "ability": "Moxie",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aqua Step",
+          "Close Combat",
+          "Ice Spinner",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Quaquaval",
+        "item": "Quaquavalite",
+        "ability": "Moxie",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aqua Step",
+          "Close Combat",
+          "Aqua Jet",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "oinkolognemega": {
+      "doubles": {
+        "species": "Oinkologne",
+        "item": "Oinkolognite",
+        "ability": "Thick Fat",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Slam",
+          "Play Rough",
+          "Stomping Tantrum",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "oinkolognefmega": {
+      "singles": {
+        "species": "Oinkologne-F",
+        "item": "Oinkolognite",
+        "ability": "Thick Fat",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Body Slam",
+          "Play Rough",
+          "Yawn",
+          "Rest"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Oinkologne-F",
+        "item": "Oinkolognite",
+        "ability": "Thick Fat",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Body Slam",
+          "Play Rough",
+          "Helping Hand",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "meowscaradamega",
+      "format": "doubles"
+    },
+    {
+      "focus": "oinkolognemega",
+      "format": "singles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "meowscaradamega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Long Reach"
+    },
+    {
+      "focus": "skeledirgemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 64.64646464646465,
+      "megaAbility": "Unaware"
+    },
+    {
+      "focus": "skeledirgemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 48,
+      "megaAbility": "Unaware"
+    },
+    {
+      "focus": "quaquavalmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 64,
+      "megaAbility": "Moxie"
+    },
+    {
+      "focus": "quaquavalmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 62,
+      "megaAbility": "Moxie"
+    },
+    {
+      "focus": "oinkolognemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Lingering Aroma"
+    },
+    {
+      "focus": "oinkolognefmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 50,
+      "megaAbility": "Lingering Aroma"
+    },
+    {
+      "focus": "oinkolognefmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Lingering Aroma"
+    }
+  ],
+  "notes": "Eight sets approved. Meowscarada doubles U-turn and male Oinkologne singles Double-Edge/Trailblaze trials pending. All three moves verified legal in baseline workflow. No permanent species changes."
+}

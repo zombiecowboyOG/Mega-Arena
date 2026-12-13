@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "eight approved; two targeted retests pending",
   "canonicalChanges": false,
   "candidates": {
     "meowscaradamega": {
@@ -283,5 +283,40 @@
     "gamesPerConfiguration": 100,
     "standardPanel": 20
   },
-  "notes": "First five Paldea-native forms by regional roster order. Both Oinkologne forms independently tested; all three regional Tauros forms already approved in reports/paldea-regional/approvals.json. No species changes. Move-legality, actual transformations, previous approved sets and Riptide checks gate simulations."
+  "notes": "First five Paldea-native forms by regional roster order. Both Oinkologne forms independently tested; all three regional Tauros forms already approved in reports/paldea-regional/approvals.json. No species changes. Move-legality, actual transformations, previous approved sets and Riptide checks gate simulations.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "meowscaradamega",
+        "format": "doubles",
+        "variant": "uturn-control"
+      },
+      {
+        "focus": "oinkolognemega",
+        "format": "singles",
+        "variant": "trailblaze-control"
+      }
+    ],
+    "cases": {
+      "meowscaradamega:doubles:uturn-control": {
+        "moves": [
+          "Flower Trick",
+          "Knock Off",
+          "U-turn",
+          "Protect"
+        ]
+      },
+      "oinkolognemega:singles:trailblaze-control": {
+        "moves": [
+          "Double-Edge",
+          "Play Rough",
+          "Stomping Tantrum",
+          "Trailblaze"
+        ]
+      }
+    },
+    "baselineRun": "49070588257",
+    "gamesPerConfiguration": 100,
+    "notes": "All proposed moves confirmed in baseline legal pools. Same focus teams, opponent teams, battle seeds and AI seeds. Original nature, IVs, EVs unchanged. Only movesets experimentally adjusted."
+  }
 }
