@@ -1,0 +1,287 @@
+{
+  "benchmarkRun": "49148012046",
+  "approved": [
+    "squawkabillymega",
+    "ceruledgemega"
+  ],
+  "approvedFormats": {
+    "arbolivamega": [
+      "doubles"
+    ],
+    "squawkabillymega": [
+      "singles",
+      "doubles"
+    ],
+    "garganaclmega": [
+      "singles"
+    ],
+    "armarougemega": [
+      "singles"
+    ],
+    "ceruledgemega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "arbolivamega": {
+      "doubles": {
+        "species": "Arboliva",
+        "item": "Arbolivaite",
+        "ability": "Seed Sower",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Energy Ball",
+          "Hyper Voice",
+          "Earth Power",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "squawkabillymega": {
+      "singles": {
+        "species": "Squawkabilly",
+        "item": "Squawkabillyite",
+        "ability": "Intimidate",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Double-Edge",
+          "U-turn",
+          "Parting Shot"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Squawkabilly",
+        "item": "Squawkabillyite",
+        "ability": "Intimidate",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Double-Edge",
+          "Tailwind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "garganaclmega": {
+      "singles": {
+        "species": "Garganacl",
+        "item": "Garganaclite",
+        "ability": "Purifying Salt",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Salt Cure",
+          "Body Press",
+          "Iron Defense",
+          "Recover"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "armarougemega": {
+      "singles": {
+        "species": "Armarouge",
+        "item": "Armarougite",
+        "ability": "Flash Fire",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Armor Cannon",
+          "Psychic",
+          "Aura Sphere",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "ceruledgemega": {
+      "singles": {
+        "species": "Ceruledge",
+        "item": "Ceruledgite",
+        "ability": "Flash Fire",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bitter Blade",
+          "Shadow Sneak",
+          "Close Combat",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Ceruledge",
+        "item": "Ceruledgite",
+        "ability": "Flash Fire",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bitter Blade",
+          "Shadow Sneak",
+          "Close Combat",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "arbolivamega",
+      "format": "singles"
+    },
+    {
+      "focus": "garganaclmega",
+      "format": "doubles"
+    },
+    {
+      "focus": "armarougemega",
+      "format": "doubles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "arbolivamega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Gooey"
+    },
+    {
+      "focus": "squawkabillymega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 53,
+      "megaAbility": "Gale Wings"
+    },
+    {
+      "focus": "squawkabillymega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 51,
+      "megaAbility": "Gale Wings"
+    },
+    {
+      "focus": "garganaclmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 63,
+      "megaAbility": "Purifying Salt"
+    },
+    {
+      "focus": "armarougemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 47,
+      "megaAbility": "Bulletproof"
+    },
+    {
+      "focus": "ceruledgemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 65.65656565656566,
+      "megaAbility": "Weak Armor"
+    },
+    {
+      "focus": "ceruledgemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 51,
+      "megaAbility": "Weak Armor"
+    }
+  ],
+  "notes": "Seven sets approved. Three experimental sets pending: Energy Ball Arboliva Singles, Recover Garganacl Doubles, Quiet 0 Speed Heat Wave/Trick Room Armarouge Doubles. No species changes."
+}

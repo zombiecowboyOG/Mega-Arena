@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "seven approved; three targeted retests pending",
   "canonicalChanges": false,
   "candidates": {
     "arbolivamega": {
@@ -286,5 +286,57 @@
     "gamesPerConfiguration": 100,
     "standardPanel": 20
   },
-  "notes": "Five next Paldea-native forms. Arboliva bulky special recovery and slow doubles, Squawkabilly priority Flying and Tailwind, Garganacl Salt Cure defensive wall and Wide Guard, Armarouge bulky special coverage and Wide Guard, Ceruledge physical sweeper with Bitter Blade. Base abilities are pre-transformation abilities. Move-legality, actual transformations, previous approvals, First Impression regression gate simulations. No species or learnset changes."
+  "notes": "Five next Paldea-native forms. Arboliva bulky special recovery and slow doubles, Squawkabilly priority Flying and Tailwind, Garganacl Salt Cure defensive wall and Wide Guard, Armarouge bulky special coverage and Wide Guard, Ceruledge physical sweeper with Bitter Blade. Base abilities are pre-transformation abilities. Move-legality, actual transformations, previous approvals, First Impression regression gate simulations. No species or learnset changes.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "arbolivamega",
+        "format": "singles",
+        "variant": "energyball-control"
+      },
+      {
+        "focus": "garganaclmega",
+        "format": "doubles",
+        "variant": "recover-control"
+      },
+      {
+        "focus": "armarougemega",
+        "format": "doubles",
+        "variant": "trickroom-control"
+      }
+    ],
+    "cases": {
+      "arbolivamega:singles:energyball-control": {
+        "moves": [
+          "Energy Ball",
+          "Hyper Voice",
+          "Earth Power",
+          "Strength Sap"
+        ]
+      },
+      "garganaclmega:doubles:recover-control": {
+        "moves": [
+          "Salt Cure",
+          "Body Press",
+          "Recover",
+          "Protect"
+        ]
+      },
+      "armarougemega:doubles:trickroom-control": {
+        "moves": [
+          "Heat Wave",
+          "Psychic",
+          "Trick Room",
+          "Protect"
+        ],
+        "nature": "Quiet",
+        "ivs": {
+          "spe": 0
+        }
+      }
+    },
+    "baselineRun": "49148012046",
+    "gamesPerConfiguration": 100,
+    "notes": "Moves verified legal in baseline pools. Same teams, opponents, seeds and EVs. Armarouge alone changes nature to Quiet and Speed IV to 0 to support Trick Room. No species changes."
+  }
 }
