@@ -1,0 +1,287 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "meowscaradamega": {
+      "stats": [
+        76,
+        145,
+        85,
+        96,
+        85,
+        143
+      ],
+      "ability": "Long Reach",
+      "types": [
+        "Grass",
+        "Dark"
+      ]
+    },
+    "skeledirgemega": {
+      "stats": [
+        104,
+        75,
+        135,
+        145,
+        105,
+        66
+      ],
+      "ability": "Unaware",
+      "types": [
+        "Fire",
+        "Ghost"
+      ]
+    },
+    "quaquavalmega": {
+      "stats": [
+        85,
+        150,
+        105,
+        90,
+        95,
+        105
+      ],
+      "ability": "Moxie",
+      "types": [
+        "Water",
+        "Fighting"
+      ]
+    },
+    "oinkolognemega": {
+      "stats": [
+        110,
+        140,
+        100,
+        59,
+        105,
+        75
+      ],
+      "ability": "Lingering Aroma",
+      "types": [
+        "Normal",
+        "Fairy"
+      ]
+    },
+    "oinkolognefmega": {
+      "stats": [
+        115,
+        110,
+        105,
+        59,
+        130,
+        70
+      ],
+      "ability": "Lingering Aroma",
+      "types": [
+        "Normal",
+        "Fairy"
+      ]
+    }
+  },
+  "presets": {
+    "meowscaradamega": {
+      "ability": "Protean",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Flower Trick",
+        "Knock Off",
+        "U-turn",
+        [
+          "Triple Axel",
+          "Play Rough",
+          "Low Kick"
+        ]
+      ],
+      "doubles": [
+        "Flower Trick",
+        "Knock Off",
+        [
+          "Triple Axel",
+          "Play Rough",
+          "Low Kick"
+        ],
+        "Protect"
+      ]
+    },
+    "skeledirgemega": {
+      "ability": "Unaware",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Torch Song",
+        "Shadow Ball",
+        "Slack Off",
+        "Will-O-Wisp"
+      ],
+      "doubles": [
+        "Torch Song",
+        "Shadow Ball",
+        [
+          "Snarl",
+          "Will-O-Wisp"
+        ],
+        "Protect"
+      ]
+    },
+    "quaquavalmega": {
+      "ability": "Moxie",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Aqua Step",
+        "Close Combat",
+        [
+          "Ice Spinner",
+          "Ice Punch"
+        ],
+        "Swords Dance"
+      ],
+      "doubles": [
+        "Aqua Step",
+        "Close Combat",
+        "Aqua Jet",
+        "Protect"
+      ]
+    },
+    "oinkolognemega": {
+      "ability": "Thick Fat",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        [
+          "Body Slam",
+          "Double-Edge"
+        ],
+        "Play Rough",
+        [
+          "Stomping Tantrum",
+          "High Horsepower",
+          "Seed Bomb"
+        ],
+        [
+          "Yawn",
+          "Rest"
+        ]
+      ],
+      "doubles": [
+        [
+          "Body Slam",
+          "Double-Edge"
+        ],
+        "Play Rough",
+        [
+          "Stomping Tantrum",
+          "High Horsepower",
+          "Seed Bomb"
+        ],
+        "Protect"
+      ]
+    },
+    "oinkolognefmega": {
+      "ability": "Thick Fat",
+      "nature": "Careful",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "atk": 4
+      },
+      "singles": [
+        "Body Slam",
+        "Play Rough",
+        "Yawn",
+        [
+          "Rest",
+          "Protect"
+        ]
+      ],
+      "doubles": [
+        "Body Slam",
+        "Play Rough",
+        [
+          "Helping Hand",
+          "Yawn"
+        ],
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "meowscaradamega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "meowscaradamega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "skeledirgemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "skeledirgemega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "quaquavalmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "quaquavalmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "oinkolognemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "oinkolognemega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "oinkolognefmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "oinkolognefmega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "First five Paldea-native forms by regional roster order. Both Oinkologne forms independently tested; all three regional Tauros forms already approved in reports/paldea-regional/approvals.json. No species changes. Move-legality, actual transformations, previous approved sets and Riptide checks gate simulations."
+}

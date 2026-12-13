@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; Enamorus Tailwind Doubles retest pending",
+  "status": "all ten configurations approved",
   "canonicalChanges": false,
   "candidates": {
     "sneaslermega": {
@@ -173,15 +173,9 @@
         ]
       ],
       "doubles": [
-        [
-          "Springtide Storm",
-          "Moonblast"
-        ],
+        "Springtide Storm",
         "Earth Power",
-        [
-          "Mystical Fire",
-          "Psychic"
-        ],
+        "Tailwind",
         "Protect"
       ]
     },
@@ -408,5 +402,12 @@
     "priorRetestRun": "49066219679",
     "gamesPerConfiguration": 100,
     "notes": "Restore original Timid special build including original IVs and EVs. Replace Mystical Fire with verified legal Tailwind only. Original lineups, opponents, battle seeds and AI seeds retained. No permanent species or preset changes."
+  },
+  "finalDecision": {
+    "run": "49069546653",
+    "focus": "enamorusmega",
+    "format": "doubles",
+    "variant": "tailwind-control",
+    "winRate": 52
   }
 }

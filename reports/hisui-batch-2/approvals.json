@@ -4,7 +4,8 @@
     "sneaslermega",
     "overqwilmega",
     "enamorustherianmega",
-    "ursalunabloodmoonmega"
+    "ursalunabloodmoonmega",
+    "enamorusmega"
   ],
   "approvedFormats": {
     "sneaslermega": [
@@ -16,7 +17,8 @@
       "doubles"
     ],
     "enamorusmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "enamorustherianmega": [
       "singles",
@@ -162,6 +164,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Enamorus",
+        "item": "Enamorite",
+        "ability": "Contrary",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Springtide Storm",
+          "Earth Power",
+          "Tailwind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "enamorustherianmega": {
@@ -273,12 +301,7 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "enamorusmega",
-      "format": "doubles"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -343,6 +366,14 @@
       "variant": "control",
       "winRate": 72,
       "megaAbility": "Mind's Eye"
+    },
+    {
+      "focus": "enamorusmega",
+      "format": "doubles",
+      "variant": "tailwind-control",
+      "winRate": 52,
+      "megaAbility": "Contrary",
+      "run": "49069546653"
     }
   ],
   "restrictedResults": [
@@ -354,7 +385,8 @@
     {
       "focus": "enamorusmega",
       "format": "doubles",
-      "winRate": 39
+      "winRate": 36,
+      "run": "49069546653"
     },
     {
       "focus": "enamorustherianmega",
@@ -367,5 +399,6 @@
       "winRate": 46
     }
   ],
-  "notes": "Nine sets approved. Enamorus Doubles mixed Superpower/Contrary trial pending. Superpower verified in baseline workflow legal move pool. No permanent species changes."
+  "notes": "All ten configurations approved. Enamorus Doubles Tailwind replaces Mystical Fire; original nature and EVs retained. No canonical species changes.",
+  "finalRetestRun": "49069546653"
 }
