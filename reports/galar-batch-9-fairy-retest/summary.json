@@ -1,11 +1,11 @@
 {
-  "sourceCommit": "040a6c3d26147c72797571bc5e35bf8bc84bea93",
-  "workflowRun": "49049055312",
+  "sourceCommit": "070e4df1db4ccae8c04aa99ae4d9722a71a60091",
+  "workflowRun": "49049073882",
   "summary": [
     {
       "focus": "calyrexmega",
       "format": "singles",
-      "variant": "fairy-typing-control",
+      "variant": "fairy-control",
       "baselineRun": "49040896501",
       "baselineVariant": "control",
       "baselineWinRate": 57.14285714285714,
@@ -159,13 +159,13 @@
         }
       },
       "errors": [],
-      "sourceCommit": "040a6c3d26147c72797571bc5e35bf8bc84bea93",
-      "workflowRun": "49049055312"
+      "sourceCommit": "070e4df1db4ccae8c04aa99ae4d9722a71a60091",
+      "workflowRun": "49049073882"
     },
     {
       "focus": "calyrexmega",
       "format": "doubles",
-      "variant": "fairy-typing-control",
+      "variant": "fairy-control",
       "baselineRun": "49040896501",
       "baselineVariant": "control",
       "baselineWinRate": 40,
@@ -319,13 +319,13 @@
         }
       },
       "errors": [],
-      "sourceCommit": "040a6c3d26147c72797571bc5e35bf8bc84bea93",
-      "workflowRun": "49049055312"
+      "sourceCommit": "070e4df1db4ccae8c04aa99ae4d9722a71a60091",
+      "workflowRun": "49049073882"
     },
     {
       "focus": "calyrexmega",
       "format": "singles",
-      "variant": "fairy-typing-legendary",
+      "variant": "fairy-legendary",
       "baselineRun": "49040896501",
       "baselineVariant": "legendary",
       "baselineWinRate": 28.999999999999996,
@@ -467,13 +467,13 @@
         }
       },
       "errors": [],
-      "sourceCommit": "040a6c3d26147c72797571bc5e35bf8bc84bea93",
-      "workflowRun": "49049055312"
+      "sourceCommit": "070e4df1db4ccae8c04aa99ae4d9722a71a60091",
+      "workflowRun": "49049073882"
     },
     {
       "focus": "calyrexmega",
       "format": "doubles",
-      "variant": "fairy-typing-legendary",
+      "variant": "fairy-legendary",
       "baselineRun": "49040896501",
       "baselineVariant": "legendary",
       "baselineWinRate": 35,
@@ -615,8 +615,8 @@
         }
       },
       "errors": [],
-      "sourceCommit": "040a6c3d26147c72797571bc5e35bf8bc84bea93",
-      "workflowRun": "49049055312"
+      "sourceCommit": "070e4df1db4ccae8c04aa99ae4d9722a71a60091",
+      "workflowRun": "49049073882"
     }
   ],
   "missing": []
