@@ -170,6 +170,8 @@ export function counterstanceGuardScore(dex,move,form,foe,ctx={}){
  return 25+likelihood*(payoff-boost*24)+Math.min(45,inc*55)-(ctx.doubles?15:0)-(hp<.45?35:0);
 }
 export function scoreMove(dex,move,form,foe,context={}){
+ // Fake Out and First Impression work only on the user's first active turn.
+ if(['fakeout','firstimpression'].includes(move.id)&&context.activeTurns>1)return -1000;
  const hp=context.hp??1,foeHP=foe.hp??1,hard=context.difficulty==='hard';
  const guard=counterstanceGuardScore(dex,move,form,foe,context);if(guard!==null)return guard;
  if(move.id.startsWith('dnashift')){
@@ -219,7 +221,7 @@ export function scoreMove(dex,move,form,foe,context={}){
   if(hard&&foeHP<.28&&move.priority>0)total+=45;
   if(hard&&['uturn','voltswitch','flipturn'].includes(move.id)&&context.hasBench)total+=12;
   if(hard&&move.id==='knockoff')total+=10;
-  if(move.id==='fakeout'&&context.activeTurns>1)return -1000;
+
   if(['explosion','selfdestruct','mistyexplosion','finalgambit'].includes(move.id)&&hp>.3)total*=.22;
   if(['suckerpunch','thunderclap'].includes(move.id))total*=.82;
   if(move.id==='lastresort'&&!context.lastResortReady)return -1000;

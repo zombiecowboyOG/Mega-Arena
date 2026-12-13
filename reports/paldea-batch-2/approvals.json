@@ -1,0 +1,297 @@
+{
+  "benchmarkRun": "49129256624",
+  "approved": [
+    "mausholdmega",
+    "dachsbunmega"
+  ],
+  "approvedFormats": {
+    "spidopsmega": [
+      "singles"
+    ],
+    "lokixmega": [
+      "singles"
+    ],
+    "pawmotmega": [
+      "doubles"
+    ],
+    "mausholdmega": [
+      "singles",
+      "doubles"
+    ],
+    "dachsbunmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "spidopsmega": {
+      "singles": {
+        "species": "Spidops",
+        "item": "Spidopsite",
+        "ability": "Stakeout",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Sticky Web",
+          "Knock Off",
+          "U-turn",
+          "Spikes"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "lokixmega": {
+      "singles": {
+        "species": "Lokix",
+        "item": "Lokixite",
+        "ability": "Tinted Lens",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "First Impression",
+          "Sucker Punch",
+          "U-turn",
+          "Knock Off"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "pawmotmega": {
+      "doubles": {
+        "species": "Pawmot",
+        "item": "Pawmotite",
+        "ability": "Volt Absorb",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Thunder Punch",
+          "Fake Out",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "mausholdmega": {
+      "singles": {
+        "species": "Maushold",
+        "item": "Mausholdite",
+        "ability": "Technician",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Population Bomb",
+          "Bite",
+          "Tidy Up",
+          "Play Rough"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Maushold",
+        "item": "Mausholdite",
+        "ability": "Technician",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Population Bomb",
+          "Bite",
+          "Follow Me",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "dachsbunmega": {
+      "singles": {
+        "species": "Dachsbun",
+        "item": "Dachsbunite",
+        "ability": "Well-Baked Body",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Press",
+          "Play Rough",
+          "Wish",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Dachsbun",
+        "item": "Dachsbunite",
+        "ability": "Well-Baked Body",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Press",
+          "Play Rough",
+          "Helping Hand",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "spidopsmega",
+      "format": "doubles"
+    },
+    {
+      "focus": "lokixmega",
+      "format": "doubles"
+    },
+    {
+      "focus": "pawmotmega",
+      "format": "singles"
+    }
+  ],
+  "verificationPending": [
+    {
+      "focus": "spidopsmega",
+      "format": "singles"
+    },
+    {
+      "focus": "lokixmega",
+      "format": "singles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "spidopsmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Silk Snare"
+    },
+    {
+      "focus": "lokixmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Tinted Lens"
+    },
+    {
+      "focus": "pawmotmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Lightning Rod"
+    },
+    {
+      "focus": "mausholdmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 53,
+      "megaAbility": "Parental Bond"
+    },
+    {
+      "focus": "mausholdmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 49,
+      "megaAbility": "Parental Bond"
+    },
+    {
+      "focus": "dachsbunmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Well-Baked Body"
+    },
+    {
+      "focus": "dachsbunmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Well-Baked Body"
+    }
+  ],
+  "notes": "Seven sets approved. Three revised sets pending; two approved singles sets undergo verification after First Impression AI fix. No species changes."
+}

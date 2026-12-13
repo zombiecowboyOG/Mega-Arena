@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "seven approved; three revised sets and two Singles verifications pending",
   "canonicalChanges": false,
   "candidates": {
     "spidopsmega": {
@@ -299,5 +299,79 @@
     "gamesPerConfiguration": 100,
     "standardPanel": 20
   },
-  "notes": "Next five Paldea-native species. Spidops hazard support, Lokix priority/pivot, Pawmot physical offense and Lightning Rod, Maushold Population Bomb and support with Parental Bond on compatible single-hit attacks only, Dachsbun Body Press defense. Move-legality and actual transformations checked before simulations. No species, ability, or learnset changes."
+  "notes": "Next five Paldea-native species. Spidops hazard support, Lokix priority/pivot, Pawmot physical offense and Lightning Rod, Maushold Population Bomb and support with Parental Bond on compatible single-hit attacks only, Dachsbun Body Press defense. Move-legality and actual transformations checked before simulations. No species, ability, or learnset changes.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "spidopsmega",
+        "format": "doubles",
+        "variant": "lunge-control"
+      },
+      {
+        "focus": "lokixmega",
+        "format": "doubles",
+        "variant": "leechlife-control"
+      },
+      {
+        "focus": "pawmotmega",
+        "format": "singles",
+        "variant": "thunderpunch-control"
+      },
+      {
+        "focus": "spidopsmega",
+        "format": "singles",
+        "variant": "verify-control"
+      },
+      {
+        "focus": "lokixmega",
+        "format": "singles",
+        "variant": "verify-control"
+      }
+    ],
+    "cases": {
+      "spidopsmega:doubles:lunge-control": {
+        "moves": [
+          "Lunge",
+          "Knock Off",
+          "Struggle Bug",
+          "Silk Trap"
+        ]
+      },
+      "lokixmega:doubles:leechlife-control": {
+        "moves": [
+          "Leech Life",
+          "Sucker Punch",
+          "Knock Off",
+          "Protect"
+        ]
+      },
+      "pawmotmega:singles:thunderpunch-control": {
+        "moves": [
+          "Close Combat",
+          "Thunder Punch",
+          "Mach Punch",
+          "Ice Punch"
+        ]
+      },
+      "spidopsmega:singles:verify-control": {
+        "moves": [
+          "Sticky Web",
+          "Knock Off",
+          "U-turn",
+          "Spikes"
+        ]
+      },
+      "lokixmega:singles:verify-control": {
+        "moves": [
+          "First Impression",
+          "Sucker Punch",
+          "U-turn",
+          "Knock Off"
+        ]
+      }
+    },
+    "baselineRun": "49129256624",
+    "gamesPerConfiguration": 100,
+    "notes": "Correct shared AI score gate for First Impression and Fake Out before support scoring. Verify first-turn legality in both formats and all difficulties. Same original lineups, opponents, seeds, nature, EVs, IVs. Revised moves legal in baseline pools. AI change applies to both sides; comparisons include global AI correction as well as revised sets."
+  }
 }
