@@ -64,7 +64,8 @@ jobs:
           path: reports/galar-batch-9-cosmic-retest
       - run: |
           node --input-type=module <<'JS'
-          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs';
+          mkdirSync('reports/galar-batch-9-cosmic-retest',{recursive:true});
           const entries=[{"focus":"calyrexmega","format":"singles","variant":"cosmic-power-control"},{"focus":"calyrexmega","format":"doubles","variant":"cosmic-power-control"},{"focus":"calyrexmega","format":"singles","variant":"cosmic-power-legendary"},{"focus":"calyrexmega","format":"doubles","variant":"cosmic-power-legendary"}],summary=[],missing=[];
           for(const e of entries){
             const file='reports/galar-batch-9-cosmic-retest/'+e.focus+'-'+e.format+'-'+e.variant+'.json';
