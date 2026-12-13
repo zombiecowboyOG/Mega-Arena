@@ -1,0 +1,312 @@
+{
+  "sourceCommit": "f49d10e59e1291f30e1091b76b6350403720c041",
+  "workflowRun": "49066219679",
+  "summary": [
+    {
+      "focus": "enamorusmega",
+      "format": "doubles",
+      "variant": "mixed-contrary-control",
+      "baselineRun": "49055269965",
+      "baselineVariant": "control",
+      "baselineWinRate": 45,
+      "set": {
+        "species": "Enamorus",
+        "item": "Enamorite",
+        "ability": "Contrary",
+        "nature": "Naive",
+        "evs": {
+          "atk": 128,
+          "spa": 128,
+          "spe": 252
+        },
+        "moves": [
+          "Springtide Storm",
+          "Earth Power",
+          "Superpower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 74,
+        "atk": 145,
+        "def": 85,
+        "spa": 160,
+        "spd": 90,
+        "spe": 126
+      },
+      "megaAbility": "Contrary",
+      "megaTypes": [
+        "Fairy",
+        "Flying"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 44,
+      "losses": 56,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 44,
+      "transformed": 92,
+      "survived": 15,
+      "transformedCompleted": 92,
+      "averageDamage": 127.84687203652447,
+      "averageTurns": 13.65,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 92,
+        "totals": {
+          "activeTurns": 170,
+          "switchIns": 6,
+          "attackAttempts": 208,
+          "damagingActions": 169,
+          "directKOs": 90,
+          "setupKOs": 42,
+          "revengeKOs": 10,
+          "priorityKOs": 0,
+          "physicalTaken": 2693.7716262975778,
+          "specialTaken": 4783.737024221454,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 77,
+          "allyBoostStages": 2,
+          "foeDebuffStages": 25,
+          "foeStatuses": 0,
+          "protectionEvents": 16,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 11761.912227360253,
+          "multiKOBattles": 22
+        },
+        "averages": {
+          "activeTurns": 1.8478260869565217,
+          "switchIns": 0.06521739130434782,
+          "attackAttempts": 2.260869565217391,
+          "damagingActions": 1.8369565217391304,
+          "directKOs": 0.9782608695652174,
+          "setupKOs": 0.45652173913043476,
+          "revengeKOs": 0.10869565217391304,
+          "priorityKOs": 0,
+          "physicalTaken": 29.28012637279976,
+          "specialTaken": 51.997141567624496,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.8369565217391305,
+          "allyBoostStages": 0.021739130434782608,
+          "foeDebuffStages": 0.2717391304347826,
+          "foeStatuses": 0,
+          "protectionEvents": 0.17391304347826086,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 127.84687203652449,
+          "multiKOBattles": 0.2391304347826087
+        },
+        "damagePerAttack": 56.54765493923199
+      },
+      "utility": {
+        "moves": {
+          "Protect": 20,
+          "Earth Power": 54,
+          "Superpower": 49,
+          "Springtide Storm": 105
+        },
+        "abilityEvents": {},
+        "poisonEvents": 4,
+        "partnerMoves": {},
+        "setupStages": {
+          "atk:1": 69,
+          "def:1": 38,
+          "spe:1": 4,
+          "spa:1": 3
+        }
+      },
+      "errors": [],
+      "sourceCommit": "f49d10e59e1291f30e1091b76b6350403720c041",
+      "workflowRun": "49066219679"
+    },
+    {
+      "focus": "enamorusmega",
+      "format": "doubles",
+      "variant": "mixed-contrary-legendary",
+      "baselineRun": "49055269965",
+      "baselineVariant": "legendary",
+      "baselineWinRate": 39,
+      "set": {
+        "species": "Enamorus",
+        "item": "Enamorite",
+        "ability": "Contrary",
+        "nature": "Naive",
+        "evs": {
+          "atk": 128,
+          "spa": 128,
+          "spe": 252
+        },
+        "moves": [
+          "Springtide Storm",
+          "Earth Power",
+          "Superpower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 74,
+        "atk": 145,
+        "def": 85,
+        "spa": 160,
+        "spd": 90,
+        "spe": 126
+      },
+      "megaAbility": "Contrary",
+      "megaTypes": [
+        "Fairy",
+        "Flying"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "lugiamega",
+        "hoohmega",
+        "dialgamega",
+        "palkiamega",
+        "giratinamega",
+        "reshirammega",
+        "zekrommega",
+        "xerneasmega",
+        "yveltalmega",
+        "mewtwomegay"
+      ],
+      "games": 100,
+      "wins": 34,
+      "losses": 66,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 34,
+      "transformed": 89,
+      "survived": 9,
+      "transformedCompleted": 89,
+      "averageDamage": 97.48555088216939,
+      "averageTurns": 12.99,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 89,
+        "totals": {
+          "activeTurns": 135,
+          "switchIns": 8,
+          "attackAttempts": 169,
+          "damagingActions": 137,
+          "directKOs": 55,
+          "setupKOs": 23,
+          "revengeKOs": 5,
+          "priorityKOs": 0,
+          "physicalTaken": 3111.764705882353,
+          "specialTaken": 4253.979238754325,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 78,
+          "allyBoostStages": 1,
+          "foeDebuffStages": 33,
+          "foeStatuses": 0,
+          "protectionEvents": 14,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 8676.214028513075,
+          "multiKOBattles": 12
+        },
+        "averages": {
+          "activeTurns": 1.5168539325842696,
+          "switchIns": 0.0898876404494382,
+          "attackAttempts": 1.898876404494382,
+          "damagingActions": 1.5393258426966292,
+          "directKOs": 0.6179775280898876,
+          "setupKOs": 0.25842696629213485,
+          "revengeKOs": 0.056179775280898875,
+          "priorityKOs": 0,
+          "physicalTaken": 34.9636483807006,
+          "specialTaken": 47.797519536565446,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.8764044943820225,
+          "allyBoostStages": 0.011235955056179775,
+          "foeDebuffStages": 0.3707865168539326,
+          "foeStatuses": 0,
+          "protectionEvents": 0.15730337078651685,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 97.48555088216939,
+          "multiKOBattles": 0.1348314606741573
+        },
+        "damagePerAttack": 51.33854454741465
+      },
+      "utility": {
+        "moves": {
+          "Springtide Storm": 84,
+          "Superpower": 43,
+          "Earth Power": 42,
+          "Protect": 20
+        },
+        "abilityEvents": {},
+        "poisonEvents": 2,
+        "partnerMoves": {},
+        "setupStages": {
+          "atk:1": 56,
+          "def:1": 39,
+          "accuracy:1": 2
+        }
+      },
+      "errors": [],
+      "sourceCommit": "f49d10e59e1291f30e1091b76b6350403720c041",
+      "workflowRun": "49066219679"
+    }
+  ],
+  "missing": []
+}
