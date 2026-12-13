@@ -1,5 +1,5 @@
 {
-  "status": "eight approved; two targeted retests pending",
+  "status": "nine approved; male Oinkologne Curse Singles retest pending",
   "canonicalChanges": false,
   "candidates": {
     "meowscaradamega": {
@@ -101,11 +101,7 @@
       "doubles": [
         "Flower Trick",
         "Knock Off",
-        [
-          "Triple Axel",
-          "Play Rough",
-          "Low Kick"
-        ],
+        "U-turn",
         "Protect"
       ]
     },
@@ -318,5 +314,28 @@
     "baselineRun": "49070588257",
     "gamesPerConfiguration": 100,
     "notes": "All proposed moves confirmed in baseline legal pools. Same focus teams, opponent teams, battle seeds and AI seeds. Original nature, IVs, EVs unchanged. Only movesets experimentally adjusted."
+  },
+  "curseRetest": {
+    "matrix": [
+      {
+        "focus": "oinkolognemega",
+        "format": "singles",
+        "variant": "curse-control"
+      }
+    ],
+    "cases": {
+      "oinkolognemega:singles:curse-control": {
+        "moves": [
+          "Double-Edge",
+          "Play Rough",
+          "Stomping Tantrum",
+          "Curse"
+        ]
+      }
+    },
+    "baselineRun": "49070588257",
+    "priorRetestRun": "49071726285",
+    "gamesPerConfiguration": 100,
+    "notes": "Curse confirmed legal in baseline pool. Retain Double-Edge from Trailblaze trial; replace Trailblaze with Curse. Original teams, opponents, seeds, EVs, IVs and nature retained. Only experimental Oinkologne moveset changes; Meowscarada Doubles finalized."
   }
 }

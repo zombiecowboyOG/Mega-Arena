@@ -21,7 +21,7 @@ export function effectiveMoveType(m,form,item,ability){
  return m.type;
 }
 export const johtoBatchPresets={
- "meowscaradamega": {"ability":"Protean","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"spd":4},"singles":["Flower Trick","Knock Off","U-turn",["Triple Axel","Play Rough","Low Kick"]],"doubles":["Flower Trick","Knock Off",["Triple Axel","Play Rough","Low Kick"],"Protect"]},
+ "meowscaradamega": {"ability":"Protean","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"spd":4},"singles":["Flower Trick","Knock Off","U-turn",["Triple Axel","Play Rough","Low Kick"]],"doubles":["Flower Trick","Knock Off","U-turn","Protect"]},
  "skeledirgemega": {"ability":"Unaware","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Torch Song","Shadow Ball","Slack Off","Will-O-Wisp"],"doubles":["Torch Song","Shadow Ball",["Snarl","Will-O-Wisp"],"Protect"]},
  "quaquavalmega": {"ability":"Moxie","nature":"Jolly","role":"physical","evs":{"atk":252,"spe":252,"spd":4},"singles":["Aqua Step","Close Combat",["Ice Spinner","Ice Punch"],"Swords Dance"],"doubles":["Aqua Step","Close Combat","Aqua Jet","Protect"]},
  "oinkolognemega": {"ability":"Thick Fat","nature":"Adamant","role":"bulkyPhysical","evs":{"hp":252,"atk":252,"spd":4},"singles":[["Body Slam","Double-Edge"],"Play Rough",["Stomping Tantrum","High Horsepower","Seed Bomb"],["Yawn","Rest"]],"doubles":[["Body Slam","Double-Edge"],"Play Rough",["Stomping Tantrum","High Horsepower","Seed Bomb"],"Protect"]},

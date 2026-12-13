@@ -3,11 +3,13 @@
   "approved": [
     "skeledirgemega",
     "quaquavalmega",
-    "oinkolognefmega"
+    "oinkolognefmega",
+    "meowscaradamega"
   ],
   "approvedFormats": {
     "meowscaradamega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "skeledirgemega": [
       "singles",
@@ -42,6 +44,32 @@
           "Knock Off",
           "U-turn",
           "Triple Axel"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Meowscarada",
+        "item": "Meowscaradaite",
+        "ability": "Protean",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flower Trick",
+          "Knock Off",
+          "U-turn",
+          "Protect"
         ],
         "level": 100,
         "ivs": {
@@ -247,10 +275,6 @@
   },
   "pending": [
     {
-      "focus": "meowscaradamega",
-      "format": "doubles"
-    },
-    {
       "focus": "oinkolognemega",
       "format": "singles"
     }
@@ -312,7 +336,16 @@
       "variant": "control",
       "winRate": 56.00000000000001,
       "megaAbility": "Lingering Aroma"
+    },
+    {
+      "focus": "meowscaradamega",
+      "format": "doubles",
+      "variant": "uturn-control",
+      "winRate": 51,
+      "megaAbility": "Long Reach",
+      "run": "49071726285"
     }
   ],
-  "notes": "Eight sets approved. Meowscarada doubles U-turn and male Oinkologne singles Double-Edge/Trailblaze trials pending. All three moves verified legal in baseline workflow. No permanent species changes."
+  "notes": "Nine sets approved. Meowscarada Doubles U-turn accepted. Male Oinkologne Singles Curse retest pending. No species design changes.",
+  "retestRun": "49071726285"
 }
