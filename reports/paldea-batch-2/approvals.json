@@ -4,11 +4,13 @@
     "mausholdmega",
     "dachsbunmega",
     "lokixmega",
-    "pawmotmega"
+    "pawmotmega",
+    "spidopsmega"
   ],
   "approvedFormats": {
     "spidopsmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "lokixmega": [
       "singles",
@@ -44,6 +46,32 @@
           "Knock Off",
           "U-turn",
           "Spikes"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Spidops",
+        "item": "Spidopsite",
+        "ability": "Stakeout",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Leech Life",
+          "Knock Off",
+          "Pounce",
+          "Silk Trap"
         ],
         "level": 100,
         "ivs": {
@@ -273,12 +301,7 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "spidopsmega",
-      "format": "doubles"
-    }
-  ],
+  "pending": [],
   "verificationPending": [],
   "canonicalChanges": false,
   "finalSelections": [
@@ -350,9 +373,17 @@
       "winRate": 45,
       "megaAbility": "Lightning Rod",
       "run": "49146583609"
+    },
+    {
+      "focus": "spidopsmega",
+      "format": "doubles",
+      "variant": "pounce-control",
+      "winRate": 40,
+      "megaAbility": "Silk Snare",
+      "run": "49147112234"
     }
   ],
-  "notes": "Nine sets approved. Lokix Doubles Leech Life/First Impression and Pawmot Singles Supercell Slam accepted. Spidops Doubles Leech Life/Pounce retest pending. No canonical species changes.",
+  "notes": "All ten configurations approved. Spidops Doubles Leech Life/Pounce accepted at 40% alongside its verified 54% Singles. No species design changes.",
   "verifications": [
     {
       "focus": "spidopsmega",
@@ -369,5 +400,6 @@
       "run": "49142391101"
     }
   ],
-  "secondRetestRun": "49146583609"
+  "secondRetestRun": "49146583609",
+  "finalRetestRun": "49147112234"
 }

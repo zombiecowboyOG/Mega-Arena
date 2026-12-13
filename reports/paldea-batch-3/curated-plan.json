@@ -1,0 +1,290 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "arbolivamega": {
+      "stats": [
+        78,
+        69,
+        125,
+        150,
+        144,
+        44
+      ],
+      "ability": "Gooey",
+      "types": [
+        "Grass",
+        "Normal"
+      ]
+    },
+    "squawkabillymega": {
+      "stats": [
+        82,
+        125,
+        70,
+        45,
+        70,
+        125
+      ],
+      "ability": "Gale Wings",
+      "types": [
+        "Normal",
+        "Flying"
+      ]
+    },
+    "garganaclmega": {
+      "stats": [
+        100,
+        125,
+        155,
+        45,
+        130,
+        45
+      ],
+      "ability": "Purifying Salt",
+      "types": [
+        "Rock"
+      ]
+    },
+    "armarougemega": {
+      "stats": [
+        85,
+        65,
+        125,
+        155,
+        110,
+        85
+      ],
+      "ability": "Bulletproof",
+      "types": [
+        "Fire",
+        "Psychic"
+      ]
+    },
+    "ceruledgemega": {
+      "stats": [
+        75,
+        155,
+        105,
+        60,
+        120,
+        110
+      ],
+      "ability": "Weak Armor",
+      "types": [
+        "Fire",
+        "Ghost"
+      ]
+    }
+  },
+  "presets": {
+    "arbolivamega": {
+      "ability": "Seed Sower",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Giga Drain",
+        "Hyper Voice",
+        [
+          "Earth Power",
+          "Dazzling Gleam"
+        ],
+        [
+          "Strength Sap",
+          "Synthesis",
+          "Leech Seed"
+        ]
+      ],
+      "doubles": [
+        [
+          "Energy Ball",
+          "Giga Drain"
+        ],
+        "Hyper Voice",
+        [
+          "Earth Power",
+          "Dazzling Gleam"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Quiet",
+      "doublesSpeedIV": 0
+    },
+    "squawkabillymega": {
+      "ability": "Intimidate",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Brave Bird",
+        [
+          "Double-Edge",
+          "Facade",
+          "Body Slam"
+        ],
+        "U-turn",
+        [
+          "Parting Shot",
+          "Taunt",
+          "Roost"
+        ]
+      ],
+      "doubles": [
+        "Brave Bird",
+        [
+          "Double-Edge",
+          "Facade",
+          "Body Slam"
+        ],
+        "Tailwind",
+        "Protect"
+      ]
+    },
+    "garganaclmega": {
+      "ability": "Purifying Salt",
+      "nature": "Careful",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "def": 4
+      },
+      "singles": [
+        "Salt Cure",
+        "Body Press",
+        "Iron Defense",
+        "Recover"
+      ],
+      "doubles": [
+        "Salt Cure",
+        "Body Press",
+        [
+          "Wide Guard",
+          "Recover"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Sassy",
+      "doublesSpeedIV": 0
+    },
+    "armarougemega": {
+      "ability": "Flash Fire",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Armor Cannon",
+        "Psychic",
+        [
+          "Aura Sphere",
+          "Energy Ball"
+        ],
+        [
+          "Calm Mind",
+          "Will-O-Wisp"
+        ]
+      ],
+      "doubles": [
+        "Armor Cannon",
+        "Psychic",
+        [
+          "Wide Guard",
+          "Trick Room"
+        ],
+        "Protect"
+      ]
+    },
+    "ceruledgemega": {
+      "ability": "Flash Fire",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Bitter Blade",
+        "Shadow Sneak",
+        "Close Combat",
+        "Swords Dance"
+      ],
+      "doubles": [
+        "Bitter Blade",
+        "Shadow Sneak",
+        "Close Combat",
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "arbolivamega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "arbolivamega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "squawkabillymega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "squawkabillymega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "garganaclmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "garganaclmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "armarougemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "armarougemega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "ceruledgemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "ceruledgemega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Five next Paldea-native forms. Arboliva bulky special recovery and slow doubles, Squawkabilly priority Flying and Tailwind, Garganacl Salt Cure defensive wall and Wide Guard, Armarouge bulky special coverage and Wide Guard, Ceruledge physical sweeper with Bitter Blade. Base abilities are pre-transformation abilities. Move-legality, actual transformations, previous approvals, First Impression regression gate simulations. No species or learnset changes."
+}

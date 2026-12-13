@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; Spidops Pounce Doubles retest pending",
+  "status": "all ten configurations approved",
   "canonicalChanges": false,
   "candidates": {
     "spidopsmega": {
@@ -99,23 +99,10 @@
         ]
       ],
       "doubles": [
-        [
-          "First Impression",
-          "Lunge",
-          "Leech Life"
-        ],
-        [
-          "Knock Off",
-          "Throat Chop"
-        ],
-        [
-          "Sticky Web",
-          "Spikes"
-        ],
-        [
-          "Silk Trap",
-          "Protect"
-        ]
+        "Leech Life",
+        "Knock Off",
+        "Pounce",
+        "Silk Trap"
       ]
     },
     "lokixmega": {
@@ -434,5 +421,12 @@
     "priorRetestRun": "49146583609",
     "gamesPerConfiguration": 100,
     "notes": "Leech Life and Pounce verified legal in baseline pool. Keep Knock Off and Silk Trap. Same original teams, opponents, seeds, nature, EVs and IVs. Corrected AI on both sides. No species changes."
+  },
+  "finalDecision": {
+    "run": "49147112234",
+    "focus": "spidopsmega",
+    "format": "doubles",
+    "variant": "pounce-control",
+    "winRate": 40
   }
 }
