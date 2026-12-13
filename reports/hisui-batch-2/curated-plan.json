@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; mixed Contrary Doubles retest pending",
+  "status": "nine approved; Enamorus Tailwind Doubles retest pending",
   "canonicalChanges": false,
   "candidates": {
     "sneaslermega": {
@@ -372,5 +372,41 @@
     "baselineRun": "49055269965",
     "gamesPerConfiguration": 100,
     "notes": "Superpower confirmed legal in baseline legal pool. Restore Attack IV to 31 for mixed build. Same focus teams, opponent teams, battle seeds and AI seeds as baseline; only focus set changes experimentally. Track actual Superpower usage and positive boosts."
+  },
+  "tailwindRetest": {
+    "matrix": [
+      {
+        "focus": "enamorusmega",
+        "format": "doubles",
+        "variant": "tailwind-control"
+      },
+      {
+        "focus": "enamorusmega",
+        "format": "doubles",
+        "variant": "tailwind-legendary"
+      }
+    ],
+    "cases": {
+      "enamorusmega:doubles:tailwind-control": {
+        "moves": [
+          "Springtide Storm",
+          "Earth Power",
+          "Tailwind",
+          "Protect"
+        ]
+      },
+      "enamorusmega:doubles:tailwind-legendary": {
+        "moves": [
+          "Springtide Storm",
+          "Earth Power",
+          "Tailwind",
+          "Protect"
+        ]
+      }
+    },
+    "baselineRun": "49055269965",
+    "priorRetestRun": "49066219679",
+    "gamesPerConfiguration": 100,
+    "notes": "Restore original Timid special build including original IVs and EVs. Replace Mystical Fire with verified legal Tailwind only. Original lineups, opponents, battle seeds and AI seeds retained. No permanent species or preset changes."
   }
 }
