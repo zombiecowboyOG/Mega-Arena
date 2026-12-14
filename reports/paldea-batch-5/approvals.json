@@ -1,0 +1,361 @@
+{
+  "benchmarkRun": "49208071102",
+  "approved": [
+    "toedscruelmega",
+    "klawfmega",
+    "rabscamega",
+    "tinkatonmega"
+  ],
+  "approvedFormats": {
+    "toedscruelmega": [
+      "singles",
+      "doubles"
+    ],
+    "klawfmega": [
+      "singles",
+      "doubles"
+    ],
+    "rabscamega": [
+      "singles",
+      "doubles"
+    ],
+    "espathramega": [
+      "doubles"
+    ],
+    "tinkatonmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "toedscruelmega": {
+      "singles": {
+        "species": "Toedscruel",
+        "item": "Toedscruelite",
+        "ability": "Mycelium Might",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earth Power",
+          "Giga Drain",
+          "Spore",
+          "Rapid Spin"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Toedscruel",
+        "item": "Toedscruelite",
+        "ability": "Mycelium Might",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Earth Power",
+          "Giga Drain",
+          "Spore",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "klawfmega": {
+      "singles": {
+        "species": "Klawf",
+        "item": "Klawfite",
+        "ability": "Anger Shell",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stone Edge",
+          "Knock Off",
+          "High Horsepower",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Klawf",
+        "item": "Klawfite",
+        "ability": "Anger Shell",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Rock Slide",
+          "Knock Off",
+          "High Horsepower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "rabscamega": {
+      "singles": {
+        "species": "Rabsca",
+        "item": "Rabscaite",
+        "ability": "Synchronize",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bug Buzz",
+          "Psychic",
+          "Earth Power",
+          "Recover"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Rabsca",
+        "item": "Rabscaite",
+        "ability": "Synchronize",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Bug Buzz",
+          "Psychic",
+          "Trick Room",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "espathramega": {
+      "doubles": {
+        "species": "Espathra",
+        "item": "Espathraite",
+        "ability": "Speed Boost",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Lumina Crash",
+          "Dazzling Gleam",
+          "Helping Hand",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "tinkatonmega": {
+      "singles": {
+        "species": "Tinkaton",
+        "item": "Tinkatonite",
+        "ability": "Mold Breaker",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Gigaton Hammer",
+          "Play Rough",
+          "Knock Off",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Tinkaton",
+        "item": "Tinkatonite",
+        "ability": "Mold Breaker",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Gigaton Hammer",
+          "Play Rough",
+          "Fake Out",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "espathramega",
+      "format": "singles"
+    }
+  ],
+  "verificationPending": [
+    {
+      "focus": "toedscruelmega",
+      "format": "singles",
+      "purpose": "maximum-Speed Spore stress test"
+    },
+    {
+      "focus": "toedscruelmega",
+      "format": "doubles",
+      "purpose": "maximum-Speed Spore stress test"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "toedscruelmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 46.93877551020408,
+      "megaAbility": "Effect Spore"
+    },
+    {
+      "focus": "toedscruelmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Effect Spore"
+    },
+    {
+      "focus": "klawfmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Anger Shell"
+    },
+    {
+      "focus": "klawfmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 57.99999999999999,
+      "megaAbility": "Anger Shell"
+    },
+    {
+      "focus": "rabscamega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Good as Gold"
+    },
+    {
+      "focus": "rabscamega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Good as Gold"
+    },
+    {
+      "focus": "espathramega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 51,
+      "megaAbility": "Opportunist"
+    },
+    {
+      "focus": "tinkatonmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Steelworker"
+    },
+    {
+      "focus": "tinkatonmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Steelworker"
+    }
+  ],
+  "notes": "Nine sets approved. Espathra Roost retest pending. Additional noncanonical maximum-Speed Toedscruel stress tests investigate user's Spore concern; original approved presets retained."
+}

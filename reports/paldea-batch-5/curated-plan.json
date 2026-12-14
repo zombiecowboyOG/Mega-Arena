@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "nine approved; Espathra Roost retest and two Toedscruel fast Spore stress tests pending",
   "canonicalChanges": false,
   "candidates": {
     "toedscruelmega": {
@@ -276,5 +276,71 @@
     "gamesPerConfiguration": 100,
     "standardPanel": 20
   },
-  "notes": "Next five Paldea-native species. Toedscruel slow Spore and special bulk; Klawf Anger Shell physical attacker; Rabsca Good as Gold special attacker/Trick Room; Espathra Opportunist special pressure; Tinkaton Steelworker boosted Gigaton Hammer. Base abilities apply before transformation. Legal move slots, actual transformations, prior approvals and AI regression gate simulations. No species or learnset changes."
+  "notes": "Next five Paldea-native species. Toedscruel slow Spore and special bulk; Klawf Anger Shell physical attacker; Rabsca Good as Gold special attacker/Trick Room; Espathra Opportunist special pressure; Tinkaton Steelworker boosted Gigaton Hammer. Base abilities apply before transformation. Legal move slots, actual transformations, prior approvals and AI regression gate simulations. No species or learnset changes.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "espathramega",
+        "format": "singles",
+        "variant": "roost-control"
+      },
+      {
+        "focus": "toedscruelmega",
+        "format": "singles",
+        "variant": "fastspore-control"
+      },
+      {
+        "focus": "toedscruelmega",
+        "format": "doubles",
+        "variant": "fastspore-control"
+      }
+    ],
+    "cases": {
+      "espathramega:singles:roost-control": {
+        "moves": [
+          "Lumina Crash",
+          "Dazzling Gleam",
+          "Shadow Ball",
+          "Roost"
+        ]
+      },
+      "toedscruelmega:singles:fastspore-control": {
+        "moves": [
+          "Earth Power",
+          "Giga Drain",
+          "Spore",
+          "Rapid Spin"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 4,
+          "spa": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "spe": 31
+        }
+      },
+      "toedscruelmega:doubles:fastspore-control": {
+        "moves": [
+          "Earth Power",
+          "Giga Drain",
+          "Spore",
+          "Protect"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 4,
+          "spa": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "spe": 31
+        }
+      }
+    },
+    "baselineRun": "49208071102",
+    "gamesPerConfiguration": 100,
+    "notes": "Espathra Roost verified legal. Toedscruel stress tests retain original teams, opponents, moves and seeds; use Timid, 252 SpA/252 Spe/4 HP, 31 Speed IV for 229 Mega Speed at level 100. Compare win rate, Spore use, foe statuses, active turns; original approved presets unchanged. No species or learnset changes."
+  }
 }
