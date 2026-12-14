@@ -1,5 +1,5 @@
 {
-  "status": "eight approved; two second retests pending",
+  "status": "nine approved; Grafaiai mixed Doubles retest pending",
   "canonicalChanges": false,
   "candidates": {
     "belliboltmega": {
@@ -213,12 +213,9 @@
         ]
       ],
       "doubles": [
-        "Power Whip",
-        [
-          "Poltergeist",
-          "Phantom Force"
-        ],
-        "Shadow Sneak",
+        "Seed Bomb",
+        "Poltergeist",
+        "Strength Sap",
         "Protect"
       ]
     }
@@ -376,5 +373,37 @@
     "priorRetestRun": "49151262328",
     "gamesPerConfiguration": 100,
     "notes": "Double-Edge and Power Whip/Shadow Sneak confirmed legal in baseline pools. Same original teams, opponents, seeds, nature, EVs and IVs. No species changes."
+  },
+  "mixedRetest": {
+    "matrix": [
+      {
+        "focus": "grafaiaimega",
+        "format": "doubles",
+        "variant": "mixed-control"
+      }
+    ],
+    "cases": {
+      "grafaiaimega:doubles:mixed-control": {
+        "moves": [
+          "Sludge Wave",
+          "Knock Off",
+          "Super Fang",
+          "Protect"
+        ],
+        "nature": "Naive",
+        "evs": {
+          "atk": 128,
+          "spa": 128,
+          "spe": 252
+        }
+      }
+    },
+    "baselineRun": "49150483632",
+    "priorRetestRuns": [
+      "49151262328",
+      "49151709380"
+    ],
+    "gamesPerConfiguration": 100,
+    "notes": "Sludge Wave, Knock Off, Super Fang, Protect verified legal in baseline pool. Retain original teams, opponents, seeds and IVs; test requested Naive and 128 Atk/128 SpA/252 Spe EVs. Existing role metrics include friendly damage. Sludge Wave can harm and poison allies; evaluate alongside win rate. No species changes."
   }
 }

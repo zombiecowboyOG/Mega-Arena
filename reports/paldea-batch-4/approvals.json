@@ -3,7 +3,8 @@
   "approved": [
     "mabosstiffmega",
     "belliboltmega",
-    "kilowattrelmega"
+    "kilowattrelmega",
+    "brambleghastmega"
   ],
   "approvedFormats": {
     "belliboltmega": [
@@ -22,7 +23,8 @@
       "singles"
     ],
     "brambleghastmega": [
-      "singles"
+      "singles",
+      "doubles"
     ]
   },
   "approvedSets": {
@@ -242,16 +244,38 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Brambleghast",
+        "item": "Brambleghastite",
+        "ability": "Wind Rider",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Seed Bomb",
+          "Poltergeist",
+          "Strength Sap",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     }
   },
   "pending": [
     {
       "focus": "grafaiaimega",
-      "format": "doubles"
-    },
-    {
-      "focus": "brambleghastmega",
       "format": "doubles"
     }
   ],
@@ -314,8 +338,17 @@
       "winRate": 44,
       "megaAbility": "Wind Power",
       "run": "49151262328"
+    },
+    {
+      "focus": "brambleghastmega",
+      "format": "doubles",
+      "variant": "strengthsap-control",
+      "winRate": 42,
+      "megaAbility": "Rough Skin",
+      "run": "49151262328"
     }
   ],
-  "notes": "Eight sets approved. Bellibolt original Slack Off set retained at 70%; Volt Switch diagnostic at 71% does not warrant restricting recovery. Kilowattrel Hurricane Doubles accepted. Grafaiai Double-Edge and Brambleghast Power Whip/Shadow Sneak retests pending. No species changes.",
-  "retestRun": "49151262328"
+  "notes": "Nine sets approved. Brambleghast first retest Seed Bomb/Poltergeist/Strength Sap/Protect retained at 42%. Grafaiai mixed Sludge Wave retest pending; track friendly damage. No canonical changes.",
+  "retestRun": "49151262328",
+  "secondRetestRun": "49151709380"
 }
