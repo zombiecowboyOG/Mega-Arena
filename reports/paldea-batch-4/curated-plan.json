@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; Grafaiai mixed Doubles retest pending",
+  "status": "all ten configurations approved",
   "canonicalChanges": false,
   "candidates": {
     "belliboltmega": {
@@ -182,12 +182,9 @@
         ]
       ],
       "doubles": [
-        "Poison Jab",
+        "Super Fang",
         "Knock Off",
-        [
-          "Encore",
-          "Taunt"
-        ],
+        "Gunk Shot",
         "Protect"
       ]
     },
@@ -405,5 +402,12 @@
     ],
     "gamesPerConfiguration": 100,
     "notes": "Sludge Wave, Knock Off, Super Fang, Protect verified legal in baseline pool. Retain original teams, opponents, seeds and IVs; test requested Naive and 128 Atk/128 SpA/252 Spe EVs. Existing role metrics include friendly damage. Sludge Wave can harm and poison allies; evaluate alongside win rate. No species changes."
+  },
+  "finalDecision": {
+    "run": "49151262328",
+    "focus": "grafaiaimega",
+    "format": "doubles",
+    "variant": "gunkshot-control",
+    "winRate": 39
   }
 }

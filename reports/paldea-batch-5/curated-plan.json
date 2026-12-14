@@ -1,0 +1,280 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "toedscruelmega": {
+      "stats": [
+        80,
+        70,
+        120,
+        130,
+        160,
+        55
+      ],
+      "ability": "Effect Spore",
+      "types": [
+        "Ground",
+        "Grass"
+      ]
+    },
+    "klawfmega": {
+      "stats": [
+        70,
+        140,
+        140,
+        35,
+        85,
+        80
+      ],
+      "ability": "Anger Shell",
+      "types": [
+        "Rock"
+      ]
+    },
+    "rabscamega": {
+      "stats": [
+        75,
+        50,
+        110,
+        145,
+        145,
+        45
+      ],
+      "ability": "Good as Gold",
+      "types": [
+        "Bug",
+        "Psychic"
+      ]
+    },
+    "espathramega": {
+      "stats": [
+        95,
+        60,
+        85,
+        136,
+        85,
+        120
+      ],
+      "ability": "Opportunist",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "tinkatonmega": {
+      "stats": [
+        85,
+        105,
+        110,
+        70,
+        130,
+        106
+      ],
+      "ability": "Steelworker",
+      "types": [
+        "Fairy",
+        "Steel"
+      ]
+    }
+  },
+  "presets": {
+    "toedscruelmega": {
+      "ability": "Mycelium Might",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Earth Power",
+        "Giga Drain",
+        "Spore",
+        "Rapid Spin"
+      ],
+      "doubles": [
+        "Earth Power",
+        "Giga Drain",
+        "Spore",
+        "Protect"
+      ],
+      "doublesNature": "Quiet",
+      "doublesSpeedIV": 0
+    },
+    "klawfmega": {
+      "ability": "Anger Shell",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        [
+          "Stone Edge",
+          "Rock Slide"
+        ],
+        "Knock Off",
+        [
+          "High Horsepower",
+          "Stomping Tantrum",
+          "Brick Break"
+        ],
+        [
+          "Swords Dance",
+          "Stealth Rock"
+        ]
+      ],
+      "doubles": [
+        "Rock Slide",
+        "Knock Off",
+        [
+          "High Horsepower",
+          "Stomping Tantrum",
+          "Brick Break"
+        ],
+        "Protect"
+      ]
+    },
+    "rabscamega": {
+      "ability": "Synchronize",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Bug Buzz",
+        "Psychic",
+        [
+          "Earth Power",
+          "Power Gem",
+          "Shadow Ball"
+        ],
+        [
+          "Recover",
+          "Calm Mind"
+        ]
+      ],
+      "doubles": [
+        "Bug Buzz",
+        "Psychic",
+        "Trick Room",
+        "Protect"
+      ],
+      "doublesNature": "Quiet",
+      "doublesSpeedIV": 0
+    },
+    "espathramega": {
+      "ability": "Speed Boost",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Lumina Crash",
+        "Dazzling Gleam",
+        [
+          "Shadow Ball",
+          "Energy Ball"
+        ],
+        "Calm Mind"
+      ],
+      "doubles": [
+        "Lumina Crash",
+        "Dazzling Gleam",
+        [
+          "Helping Hand",
+          "Hypnosis",
+          "Calm Mind"
+        ],
+        "Protect"
+      ]
+    },
+    "tinkatonmega": {
+      "ability": "Mold Breaker",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Gigaton Hammer",
+        "Play Rough",
+        "Knock Off",
+        "Swords Dance"
+      ],
+      "doubles": [
+        "Gigaton Hammer",
+        "Play Rough",
+        "Fake Out",
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "toedscruelmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "toedscruelmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "klawfmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "klawfmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "rabscamega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "rabscamega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "espathramega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "espathramega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "tinkatonmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "tinkatonmega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Next five Paldea-native species. Toedscruel slow Spore and special bulk; Klawf Anger Shell physical attacker; Rabsca Good as Gold special attacker/Trick Room; Espathra Opportunist special pressure; Tinkaton Steelworker boosted Gigaton Hammer. Base abilities apply before transformation. Legal move slots, actual transformations, prior approvals and AI regression gate simulations. No species or learnset changes."
+}

@@ -4,7 +4,8 @@
     "mabosstiffmega",
     "belliboltmega",
     "kilowattrelmega",
-    "brambleghastmega"
+    "brambleghastmega",
+    "grafaiaimega"
   ],
   "approvedFormats": {
     "belliboltmega": [
@@ -20,7 +21,8 @@
       "doubles"
     ],
     "grafaiaimega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "brambleghastmega": [
       "singles",
@@ -216,6 +218,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Grafaiai",
+        "item": "Grafaiaiite",
+        "ability": "Prankster",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Super Fang",
+          "Knock Off",
+          "Gunk Shot",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "brambleghastmega": {
@@ -273,12 +301,7 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "grafaiaimega",
-      "format": "doubles"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -346,9 +369,18 @@
       "winRate": 42,
       "megaAbility": "Rough Skin",
       "run": "49151262328"
+    },
+    {
+      "focus": "grafaiaimega",
+      "format": "doubles",
+      "variant": "gunkshot-control",
+      "winRate": 39,
+      "megaAbility": "Toxic Chain",
+      "run": "49151262328"
     }
   ],
-  "notes": "Nine sets approved. Brambleghast first retest Seed Bomb/Poltergeist/Strength Sap/Protect retained at 42%. Grafaiai mixed Sludge Wave retest pending; track friendly damage. No canonical changes.",
+  "notes": "All ten configurations approved. Grafaiai first retest Gunk Shot/Super Fang retained at 39%, alongside 59.2% Singles. No canonical species changes.",
   "retestRun": "49151262328",
-  "secondRetestRun": "49151709380"
+  "secondRetestRun": "49151709380",
+  "finalRetestRun": "49196940566"
 }
