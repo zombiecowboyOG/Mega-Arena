@@ -1,0 +1,160 @@
+{
+  "sourceCommit": "00025f95302b5c3ee9a1261d112633e9ee94dbea",
+  "workflowRun": "49196940566",
+  "summary": [
+    {
+      "focus": "grafaiaimega",
+      "format": "doubles",
+      "variant": "mixed-control",
+      "baselineRun": "49150483632",
+      "baselineVariant": "control",
+      "baselineWinRate": 36,
+      "set": {
+        "species": "Grafaiai",
+        "item": "Grafaiaiite",
+        "ability": "Prankster",
+        "nature": "Naive",
+        "evs": {
+          "atk": 128,
+          "spa": 128,
+          "spe": 252
+        },
+        "moves": [
+          "Sludge Wave",
+          "Knock Off",
+          "Super Fang",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 63,
+        "atk": 125,
+        "def": 85,
+        "spa": 100,
+        "spd": 92,
+        "spe": 120
+      },
+      "megaAbility": "Toxic Chain",
+      "megaTypes": [
+        "Poison",
+        "Normal"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 36,
+      "losses": 64,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 36,
+      "transformed": 88,
+      "survived": 12,
+      "transformedCompleted": 88,
+      "averageDamage": 58.737782513124834,
+      "averageTurns": 12.77,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 88,
+        "totals": {
+          "activeTurns": 176,
+          "switchIns": 15,
+          "attackAttempts": 155,
+          "damagingActions": 134,
+          "directKOs": 34,
+          "setupKOs": 0,
+          "revengeKOs": 5,
+          "priorityKOs": 0,
+          "physicalTaken": 3129.96254681648,
+          "specialTaken": 4634.456928838951,
+          "healing": 17.97752808988764,
+          "allyHealing": 6.1302681992337185,
+          "friendlyDamage": 112.67056635996887,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 34,
+          "protectionEvents": 72,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 5168.924861154986,
+          "multiKOBattles": 8
+        },
+        "averages": {
+          "activeTurns": 2,
+          "switchIns": 0.17045454545454544,
+          "attackAttempts": 1.7613636363636365,
+          "damagingActions": 1.5227272727272727,
+          "directKOs": 0.38636363636363635,
+          "setupKOs": 0,
+          "revengeKOs": 0.056818181818181816,
+          "priorityKOs": 0,
+          "physicalTaken": 35.567756213823635,
+          "specialTaken": 52.66428328226081,
+          "healing": 0.20429009193054137,
+          "allyHealing": 0.0696621386276559,
+          "friendlyDamage": 1.2803473449996463,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.38636363636363635,
+          "protectionEvents": 0.8181818181818182,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 58.737782513124834,
+          "multiKOBattles": 0.09090909090909091
+        },
+        "damagePerAttack": 33.34790233003216
+      },
+      "utility": {
+        "moves": {
+          "Super Fang": 82,
+          "Knock Off": 35,
+          "Sludge Wave": 38,
+          "Protect": 69
+        },
+        "abilityEvents": {},
+        "poisonEvents": 34,
+        "partnerMoves": {},
+        "setupStages": {}
+      },
+      "errors": [],
+      "sourceCommit": "00025f95302b5c3ee9a1261d112633e9ee94dbea",
+      "workflowRun": "49196940566"
+    }
+  ],
+  "missing": []
+}
