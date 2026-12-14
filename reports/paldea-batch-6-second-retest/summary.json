@@ -1,0 +1,330 @@
+{
+  "sourceCommit": "36dc48fb9c4edc332b39a1fc28bdecccea6d897e",
+  "workflowRun": "49310278625",
+  "summary": [
+    {
+      "focus": "wugtriomega",
+      "format": "doubles",
+      "variant": "tantrum-control",
+      "baselineRun": "49210301303",
+      "baselineVariant": "control",
+      "baselineWinRate": 42,
+      "set": {
+        "species": "Wugtrio",
+        "item": "Wugtrioite",
+        "ability": "Gooey",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Triple Dive",
+          "Aqua Jet",
+          "Stomping Tantrum",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 35,
+        "atk": 130,
+        "def": 70,
+        "spa": 50,
+        "spd": 90,
+        "spe": 150
+      },
+      "megaAbility": "Technician",
+      "megaTypes": [
+        "Water"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 41,
+      "losses": 59,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 41,
+      "transformed": 87,
+      "survived": 15,
+      "transformedCompleted": 87,
+      "averageDamage": 70.50696627332327,
+      "averageTurns": 12.53,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 87,
+        "totals": {
+          "activeTurns": 132,
+          "switchIns": 8,
+          "attackAttempts": 148,
+          "damagingActions": 107,
+          "directKOs": 53,
+          "setupKOs": 0,
+          "revengeKOs": 9,
+          "priorityKOs": 14,
+          "physicalTaken": 3153.5545023696677,
+          "specialTaken": 4016.5876777251183,
+          "healing": 0,
+          "allyHealing": 6.104651162790699,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 4,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 26,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 6134.106065779124,
+          "multiKOBattles": 9
+        },
+        "averages": {
+          "activeTurns": 1.5172413793103448,
+          "switchIns": 0.09195402298850575,
+          "attackAttempts": 1.7011494252873562,
+          "damagingActions": 1.2298850574712643,
+          "directKOs": 0.6091954022988506,
+          "setupKOs": 0,
+          "revengeKOs": 0.10344827586206896,
+          "priorityKOs": 0.16091954022988506,
+          "physicalTaken": 36.247752900800776,
+          "specialTaken": 46.167674456610555,
+          "healing": 0,
+          "allyHealing": 0.07016840417000803,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.04597701149425287,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0.2988505747126437,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 70.50696627332327,
+          "multiKOBattles": 0.10344827586206896
+        },
+        "damagePerAttack": 41.4466626066157
+      },
+      "utility": {
+        "moves": {
+          "Triple Dive": 101,
+          "Protect": 36,
+          "Stomping Tantrum": 11,
+          "Aqua Jet": 36
+        },
+        "abilityEvents": {},
+        "poisonEvents": 5,
+        "partnerMoves": {},
+        "setupStages": {},
+        "formMoves": {
+          "wugtriomega:Triple Dive": 101,
+          "wugtriomega:Protect": 36,
+          "wugtriomega:Stomping Tantrum": 11,
+          "wugtriomega:Aqua Jet": 36
+        },
+        "formEntries": {
+          "wugtriomega": 159
+        }
+      },
+      "errors": [],
+      "sourceCommit": "36dc48fb9c4edc332b39a1fc28bdecccea6d897e",
+      "workflowRun": "49310278625"
+    },
+    {
+      "focus": "cyclizarmega",
+      "format": "singles",
+      "variant": "uturn-control",
+      "baselineRun": "49210301303",
+      "baselineVariant": "control",
+      "baselineWinRate": 41,
+      "set": {
+        "species": "Cyclizar",
+        "item": "Cyclizarite",
+        "ability": "Regenerator",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Double-Edge",
+          "Dragon Claw",
+          "Knock Off",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 70,
+        "atk": 115,
+        "def": 95,
+        "spa": 100,
+        "spd": 90,
+        "spe": 131
+      },
+      "megaAbility": "Hospitality",
+      "megaTypes": [
+        "Dragon",
+        "Normal"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 50,
+      "losses": 50,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 50,
+      "transformed": 89,
+      "survived": 27,
+      "transformedCompleted": 89,
+      "averageDamage": 96.9992011673948,
+      "averageTurns": 27.69,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 89,
+        "totals": {
+          "activeTurns": 213,
+          "switchIns": 99,
+          "attackAttempts": 244,
+          "damagingActions": 239,
+          "directKOs": 55,
+          "setupKOs": 0,
+          "revengeKOs": 12,
+          "priorityKOs": 0,
+          "physicalTaken": 1783.2740213523132,
+          "specialTaken": 2456.583629893238,
+          "healing": 30.249110320284696,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 1,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 80,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 8632.928903898137,
+          "multiKOBattles": 14
+        },
+        "averages": {
+          "activeTurns": 2.393258426966292,
+          "switchIns": 1.1123595505617978,
+          "attackAttempts": 2.741573033707865,
+          "damagingActions": 2.6853932584269664,
+          "directKOs": 0.6179775280898876,
+          "setupKOs": 0,
+          "revengeKOs": 0.1348314606741573,
+          "priorityKOs": 0,
+          "physicalTaken": 20.036786756767565,
+          "specialTaken": 27.602063257227396,
+          "healing": 0.33987764404814264,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.011235955056179775,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0.898876404494382,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 96.9992011673948,
+          "multiKOBattles": 0.15730337078651685
+        },
+        "damagePerAttack": 35.38085616351695
+      },
+      "utility": {
+        "moves": {
+          "Double-Edge": 83,
+          "Dragon Claw": 21,
+          "U-turn": 82,
+          "Knock Off": 58
+        },
+        "abilityEvents": {},
+        "poisonEvents": 8,
+        "partnerMoves": {},
+        "setupStages": {},
+        "formMoves": {
+          "cyclizarmega:Double-Edge": 83,
+          "cyclizarmega:Dragon Claw": 21,
+          "cyclizarmega:U-turn": 82,
+          "cyclizarmega:Knock Off": 58
+        },
+        "formEntries": {
+          "cyclizarmega": 151
+        }
+      },
+      "errors": [],
+      "sourceCommit": "36dc48fb9c4edc332b39a1fc28bdecccea6d897e",
+      "workflowRun": "49310278625"
+    }
+  ],
+  "missing": []
+}
