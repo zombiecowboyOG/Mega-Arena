@@ -1,5 +1,5 @@
 {
-  "status": "three approved; seven targeted retests pending",
+  "status": "eight approved; two second retests pending",
   "canonicalChanges": false,
   "candidates": {
     "wugtriomega": {
@@ -104,20 +104,9 @@
       },
       "singles": [
         "Triple Dive",
-        [
-          "Aqua Jet",
-          "Liquidation"
-        ],
-        [
-          "Throat Chop",
-          "Sucker Punch",
-          "Stomping Tantrum"
-        ],
-        [
-          "Memento",
-          "Sucker Punch",
-          "Protect"
-        ]
+        "Aqua Jet",
+        "Throat Chop",
+        "Stomping Tantrum"
       ],
       "doubles": [
         "Triple Dive",
@@ -194,14 +183,9 @@
         "Shift Gear"
       ],
       "doubles": [
-        "Gunk Shot",
+        "Poison Jab",
         "Iron Head",
-        [
-          "High Horsepower",
-          "Stomping Tantrum",
-          "Temper Flare",
-          "Bulldoze"
-        ],
+        "High Horsepower",
         "Protect"
       ]
     },
@@ -226,11 +210,7 @@
       "doubles": [
         "Breaking Swipe",
         "Knock Off",
-        [
-          "Helping Hand",
-          "Taunt",
-          "Shed Tail"
-        ],
+        "U-turn",
         "Protect"
       ]
     }
@@ -396,5 +376,46 @@
     "baselineRun": "49210301303",
     "gamesPerConfiguration": 100,
     "notes": "Moves verified legal. Matched teams, opponents, seeds and natures. Cyclizar Singles changes EVs to offensive spread. Palafin hard AI values Flip Turn before Hero, permits ordinary switch if pivot not viable, and records Hero moves. AI change affects both sides; no canonical changes."
+  },
+  "secondRetest": {
+    "matrix": [
+      {
+        "focus": "wugtriomega",
+        "format": "doubles",
+        "variant": "tantrum-control"
+      },
+      {
+        "focus": "cyclizarmega",
+        "format": "singles",
+        "variant": "uturn-control"
+      }
+    ],
+    "cases": {
+      "wugtriomega:doubles:tantrum-control": {
+        "moves": [
+          "Triple Dive",
+          "Aqua Jet",
+          "Stomping Tantrum",
+          "Protect"
+        ]
+      },
+      "cyclizarmega:singles:uturn-control": {
+        "moves": [
+          "Double-Edge",
+          "Dragon Claw",
+          "Knock Off",
+          "U-turn"
+        ],
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        }
+      }
+    },
+    "baselineRun": "49210301303",
+    "priorRetestRun": "49215199167",
+    "gamesPerConfiguration": 100,
+    "notes": "Retain original opponents, teams, seeds and natures, plus verified Palafin AI corrections. Wugtrio adds Ground coverage. Cyclizar retains offensive Singles EVs, tests U-turn over unused Shift Gear. No canonical changes."
   }
 }

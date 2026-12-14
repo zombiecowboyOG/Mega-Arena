@@ -1,7 +1,9 @@
 {
   "benchmarkRun": "49210301303",
   "approved": [
-    "bombirdiermega"
+    "bombirdiermega",
+    "revavroommega",
+    "palafinmega"
   ],
   "approvedFormats": {
     "bombirdiermega": [
@@ -9,7 +11,18 @@
       "doubles"
     ],
     "revavroommega": [
+      "singles",
+      "doubles"
+    ],
+    "wugtriomega": [
       "singles"
+    ],
+    "palafinmega": [
+      "singles",
+      "doubles"
+    ],
+    "cyclizarmega": [
+      "doubles"
     ]
   },
   "approvedSets": {
@@ -93,37 +106,153 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Revavroom",
+        "item": "Revavroomite",
+        "ability": "Filter",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Poison Jab",
+          "Iron Head",
+          "High Horsepower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "wugtriomega": {
+      "singles": {
+        "species": "Wugtrio",
+        "item": "Wugtrioite",
+        "ability": "Gooey",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Triple Dive",
+          "Aqua Jet",
+          "Throat Chop",
+          "Stomping Tantrum"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "palafinmega": {
+      "singles": {
+        "species": "Palafin",
+        "item": "Palafinite",
+        "ability": "Zero to Hero",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Jet Punch",
+          "Flip Turn",
+          "Wave Crash",
+          "Close Combat"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Palafin",
+        "item": "Palafinite",
+        "ability": "Zero to Hero",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Jet Punch",
+          "Flip Turn",
+          "Wave Crash",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "cyclizarmega": {
+      "doubles": {
+        "species": "Cyclizar",
+        "item": "Cyclizarite",
+        "ability": "Regenerator",
+        "nature": "Jolly",
+        "evs": {
+          "hp": 252,
+          "spe": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Breaking Swipe",
+          "Knock Off",
+          "U-turn",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     }
   },
   "pending": [
     {
       "focus": "wugtriomega",
-      "format": "singles"
-    },
-    {
-      "focus": "wugtriomega",
-      "format": "doubles"
-    },
-    {
-      "focus": "palafinmega",
-      "format": "singles"
-    },
-    {
-      "focus": "palafinmega",
-      "format": "doubles"
-    },
-    {
-      "focus": "revavroommega",
       "format": "doubles"
     },
     {
       "focus": "cyclizarmega",
       "format": "singles"
-    },
-    {
-      "focus": "cyclizarmega",
-      "format": "doubles"
     }
   ],
   "canonicalChanges": false,
@@ -148,7 +277,48 @@
       "variant": "control",
       "winRate": 54,
       "megaAbility": "Motor Drive"
+    },
+    {
+      "focus": "wugtriomega",
+      "format": "singles",
+      "variant": "tantrum-control",
+      "winRate": 47,
+      "megaAbility": "Technician",
+      "run": "49215199167"
+    },
+    {
+      "focus": "palafinmega",
+      "format": "singles",
+      "variant": "hero-ai-control",
+      "winRate": 45,
+      "megaAbility": "Zero to Hero",
+      "run": "49215199167"
+    },
+    {
+      "focus": "palafinmega",
+      "format": "doubles",
+      "variant": "hero-ai-control",
+      "winRate": 44,
+      "megaAbility": "Zero to Hero",
+      "run": "49215199167"
+    },
+    {
+      "focus": "revavroommega",
+      "format": "doubles",
+      "variant": "poisonjab-control",
+      "winRate": 45,
+      "megaAbility": "Motor Drive",
+      "run": "49215199167"
+    },
+    {
+      "focus": "cyclizarmega",
+      "format": "doubles",
+      "variant": "uturn-control",
+      "winRate": 44,
+      "megaAbility": "Hospitality",
+      "run": "49215199167"
     }
   ],
-  "notes": "Three sets approved. Seven matched retests pending including Palafin AI and form-aware telemetry. No canonical changes."
+  "notes": "Eight configurations approved. Palafin AI and Hero telemetry verified. Wugtrio Doubles coverage and Cyclizar Singles offensive pivot second retests pending. No canonical changes.",
+  "retestRun": "49215199167"
 }
