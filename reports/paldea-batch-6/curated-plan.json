@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "three approved; seven targeted retests pending",
   "canonicalChanges": false,
   "candidates": {
     "wugtriomega": {
@@ -291,5 +291,110 @@
     "gamesPerConfiguration": 100,
     "standardPanel": 20
   },
-  "notes": "Five families, including Palafin's two linked Mega battle states. Wugtrio Technician Triple Dive; Bombirdier Rocky Payload Rock coverage; Palafin pivot and Zero to Hero with real switch-out and re-entry verification; Revavroom Shift Gear and Motor Drive; Cyclizar Hospitality pivot/support. Base abilities apply before transformation. Legal move slots, real transformations, previous approvals and AI regression gate simulations. No canonical changes."
+  "notes": "Five families, including Palafin's two linked Mega battle states. Wugtrio Technician Triple Dive; Bombirdier Rocky Payload Rock coverage; Palafin pivot and Zero to Hero with real switch-out and re-entry verification; Revavroom Shift Gear and Motor Drive; Cyclizar Hospitality pivot/support. Base abilities apply before transformation. Legal move slots, real transformations, previous approvals and AI regression gate simulations. No canonical changes.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "wugtriomega",
+        "format": "singles",
+        "variant": "tantrum-control"
+      },
+      {
+        "focus": "wugtriomega",
+        "format": "doubles",
+        "variant": "helpinghand-control"
+      },
+      {
+        "focus": "palafinmega",
+        "format": "singles",
+        "variant": "hero-ai-control"
+      },
+      {
+        "focus": "palafinmega",
+        "format": "doubles",
+        "variant": "hero-ai-control"
+      },
+      {
+        "focus": "revavroommega",
+        "format": "doubles",
+        "variant": "poisonjab-control"
+      },
+      {
+        "focus": "cyclizarmega",
+        "format": "singles",
+        "variant": "shiftgear-control"
+      },
+      {
+        "focus": "cyclizarmega",
+        "format": "doubles",
+        "variant": "uturn-control"
+      }
+    ],
+    "cases": {
+      "wugtriomega:singles:tantrum-control": {
+        "moves": [
+          "Triple Dive",
+          "Aqua Jet",
+          "Throat Chop",
+          "Stomping Tantrum"
+        ]
+      },
+      "wugtriomega:doubles:helpinghand-control": {
+        "moves": [
+          "Triple Dive",
+          "Aqua Jet",
+          "Helping Hand",
+          "Protect"
+        ]
+      },
+      "palafinmega:singles:hero-ai-control": {
+        "moves": [
+          "Jet Punch",
+          "Flip Turn",
+          "Wave Crash",
+          "Close Combat"
+        ]
+      },
+      "palafinmega:doubles:hero-ai-control": {
+        "moves": [
+          "Jet Punch",
+          "Flip Turn",
+          "Wave Crash",
+          "Protect"
+        ]
+      },
+      "revavroommega:doubles:poisonjab-control": {
+        "moves": [
+          "Poison Jab",
+          "Iron Head",
+          "High Horsepower",
+          "Protect"
+        ]
+      },
+      "cyclizarmega:singles:shiftgear-control": {
+        "moves": [
+          "Double-Edge",
+          "Dragon Claw",
+          "Knock Off",
+          "Shift Gear"
+        ],
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        }
+      },
+      "cyclizarmega:doubles:uturn-control": {
+        "moves": [
+          "Breaking Swipe",
+          "Knock Off",
+          "U-turn",
+          "Protect"
+        ]
+      }
+    },
+    "baselineRun": "49210301303",
+    "gamesPerConfiguration": 100,
+    "notes": "Moves verified legal. Matched teams, opponents, seeds and natures. Cyclizar Singles changes EVs to offensive spread. Palafin hard AI values Flip Turn before Hero, permits ordinary switch if pivot not viable, and records Hero moves. AI change affects both sides; no canonical changes."
+  }
 }

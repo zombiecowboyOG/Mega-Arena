@@ -220,6 +220,8 @@ export function scoreMove(dex,move,form,foe,context={}){
   let total=score;
   if(hard&&foeHP<.28&&move.priority>0)total+=45;
   if(hard&&['uturn','voltswitch','flipturn'].includes(move.id)&&context.hasBench)total+=12;
+  // Unlock Zero to Hero before spending turns attacking in the weaker form.
+  if(hard&&move.id==='flipturn'&&context.hasBench&&['palafin','palafinmega'].includes(form.id)&&id(context.ability||form.abilities?.[0])==='zerotohero')total+=165;
   if(hard&&move.id==='knockoff')total+=10;
 
   if(['explosion','selfdestruct','mistyexplosion','finalgambit'].includes(move.id)&&hp>.3)total*=.22;
@@ -569,7 +571,7 @@ export class ArenaAI extends RandomPlayerAI {
    }
    if(level!=='easy'&&!suffix&&canAISwitch(a)&&turn-(this.switchTurns.get(i)??-100)>(level==='hard'?1:2)){
     const current=rate(p),bestMove=Math.max(-1000,...candidates.map(c=>c.score));
-    for(const sw of availableSwitches(party)){const gain=rate(sw.p)-current;if(gain>(level==='hard'?40:70)&&(ctx.incoming>=ctx.hp*(level==='hard' ? .7 : .95)||bestMove<15)&&Math.max(0,...Object.values(ctx.boosts))<2)candidates.push({choice:'switch '+sw.index,switchIndex:sw.index,score:Math.min(190,45+gain)});}
+    for(const sw of availableSwitches(party)){const gain=rate(sw.p)-current;if(level==='hard'&&['palafin','palafinmega'].includes(form.id)&&id(ctx.ability)==='zerotohero'&&!(a.moves||[]).some(m=>!m.disabled&&m.id==='flipturn'&&visible.some(v=>offense(dex,dex.moves.get('flipturn'),form,v,ctx)>0)))candidates.push({choice:'switch '+sw.index,switchIndex:sw.index,score:Math.max(55,170+Math.min(40,gain))});else if(gain>(level==='hard'?40:70)&&(ctx.incoming>=ctx.hp*(level==='hard' ? .7 : .95)||bestMove<15)&&Math.max(0,...Object.values(ctx.boosts))<2)candidates.push({choice:'switch '+sw.index,switchIndex:sw.index,score:Math.min(190,45+gain)});}
    }
    if(!candidates.length){const slot=(a.moves||[]).findIndex(m=>!m.disabled),index=Math.max(0,slot),targets=requestedTargets(a.moves?.[index],i,own,foes);return [{choice:moveChoice(index+1,targets?.[0]?.loc||0,suffix),score:-1000,mega:!!suffix}];}
    if(level==='easy')return candidates.map(c=>({...c,score:this.rng()*100}));
@@ -608,7 +610,8 @@ export class ArenaAI extends RandomPlayerAI {
   if(level!=='easy'&&!mega&&canAISwitch(a)&&candidates.length&&turn-this.lastSwitchTurn>(level==='hard'?1:2)&&foe.types.length){
    const next=chooseSwitch(),currentRating=switchRating({p:own});
    const canFinishFirst=moves.some(x=>damageCategory(x.move)&&estimateAttack(dex,x.move,form,foe,context)>=foe.hp&&movesFirst(context.self,foe,context,x.move.priority||0)&&hitChance(x.move,form,foe,context)>=.9);
-   if(next&&usefulSwitch({gain:switchRating(next)-currentRating,currentHP:context.hp,incoming:context.incoming,bestScore:ranked[0].score,canFinishFirst,boosts:context.boosts,difficulty:level})){
+   if(next&&level==='hard'&&['palafin','palafinmega'].includes(form.id)&&id(context.ability)==='zerotohero'&&!canFinishFirst&&!moves.some(x=>x.move.id==='flipturn'&&offense(dex,x.move,form,foe,context)>0)){this.lastSwitchTurn=turn;this.choose('switch '+(next.i+1));return;}
+    if(next&&usefulSwitch({gain:switchRating(next)-currentRating,currentHP:context.hp,incoming:context.incoming,bestScore:ranked[0].score,canFinishFirst,boosts:context.boosts,difficulty:level})){
     this.lastSwitchTurn=turn;this.choose('switch '+(next.i+1));return;
    }
   }

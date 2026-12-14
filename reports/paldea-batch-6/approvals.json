@@ -1,0 +1,154 @@
+{
+  "benchmarkRun": "49210301303",
+  "approved": [
+    "bombirdiermega"
+  ],
+  "approvedFormats": {
+    "bombirdiermega": [
+      "singles",
+      "doubles"
+    ],
+    "revavroommega": [
+      "singles"
+    ]
+  },
+  "approvedSets": {
+    "bombirdiermega": {
+      "singles": {
+        "species": "Bombirdier",
+        "item": "Bombirdierite",
+        "ability": "Rocky Payload",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Knock Off",
+          "Stone Edge",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Bombirdier",
+        "item": "Bombirdierite",
+        "ability": "Rocky Payload",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Knock Off",
+          "Rock Slide",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "revavroommega": {
+      "singles": {
+        "species": "Revavroom",
+        "item": "Revavroomite",
+        "ability": "Filter",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Gunk Shot",
+          "Iron Head",
+          "High Horsepower",
+          "Shift Gear"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "wugtriomega",
+      "format": "singles"
+    },
+    {
+      "focus": "wugtriomega",
+      "format": "doubles"
+    },
+    {
+      "focus": "palafinmega",
+      "format": "singles"
+    },
+    {
+      "focus": "palafinmega",
+      "format": "doubles"
+    },
+    {
+      "focus": "revavroommega",
+      "format": "doubles"
+    },
+    {
+      "focus": "cyclizarmega",
+      "format": "singles"
+    },
+    {
+      "focus": "cyclizarmega",
+      "format": "doubles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "bombirdiermega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 57.57575757575758,
+      "megaAbility": "Rocky Payload"
+    },
+    {
+      "focus": "bombirdiermega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 49,
+      "megaAbility": "Rocky Payload"
+    },
+    {
+      "focus": "revavroommega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Motor Drive"
+    }
+  ],
+  "notes": "Three sets approved. Seven matched retests pending including Palafin AI and form-aware telemetry. No canonical changes."
+}
