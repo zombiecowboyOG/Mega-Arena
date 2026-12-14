@@ -1,0 +1,291 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "orthwormmega": {
+      "stats": [
+        70,
+        110,
+        180,
+        60,
+        95,
+        65
+      ],
+      "ability": "Earth Eater",
+      "types": [
+        "Steel",
+        "Ground"
+      ]
+    },
+    "houndstonemega": {
+      "stats": [
+        72,
+        135,
+        125,
+        50,
+        128,
+        78
+      ],
+      "ability": "Cursed Body",
+      "types": [
+        "Ghost"
+      ]
+    },
+    "flamigomega": {
+      "stats": [
+        82,
+        145,
+        99,
+        75,
+        89,
+        110
+      ],
+      "ability": "Costar",
+      "types": [
+        "Flying",
+        "Fighting"
+      ]
+    },
+    "cetitanmega": {
+      "stats": [
+        170,
+        143,
+        95,
+        45,
+        85,
+        83
+      ],
+      "ability": "Water Veil",
+      "types": [
+        "Ice",
+        "Water"
+      ]
+    },
+    "veluzamega": {
+      "stats": [
+        90,
+        142,
+        93,
+        81,
+        87,
+        85
+      ],
+      "ability": "Sharpness",
+      "types": [
+        "Water",
+        "Psychic"
+      ]
+    }
+  },
+  "presets": {
+    "orthwormmega": {
+      "ability": "Earth Eater",
+      "nature": "Impish",
+      "role": "physicalwall",
+      "evs": {
+        "hp": 252,
+        "def": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Body Press",
+        "Iron Defense",
+        "Earthquake",
+        [
+          "Shed Tail",
+          "Stealth Rock",
+          "Spikes"
+        ]
+      ],
+      "doubles": [
+        "Body Press",
+        [
+          "Iron Head",
+          "Heavy Slam"
+        ],
+        [
+          "High Horsepower",
+          "Earthquake",
+          "Stomping Tantrum"
+        ],
+        "Protect"
+      ],
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4
+      },
+      "doublesNature": "Adamant",
+      "doublesRole": "bulkyPhysical"
+    },
+    "houndstonemega": {
+      "ability": "Fluffy",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Last Respects",
+        [
+          "Body Press",
+          "Crunch"
+        ],
+        "Will-O-Wisp",
+        [
+          "Shadow Sneak",
+          "Play Rough"
+        ]
+      ],
+      "doubles": [
+        "Last Respects",
+        "Shadow Sneak",
+        "Will-O-Wisp",
+        "Protect"
+      ]
+    },
+    "flamigomega": {
+      "ability": "Scrappy",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Brave Bird",
+        "Close Combat",
+        "U-turn",
+        [
+          "Roost",
+          "Throat Chop",
+          "Liquidation"
+        ]
+      ],
+      "doubles": [
+        "Brave Bird",
+        "Close Combat",
+        "Tailwind",
+        "Protect"
+      ]
+    },
+    "cetitanmega": {
+      "ability": "Thick Fat",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Ice Spinner",
+        [
+          "Liquidation",
+          "Aqua Tail",
+          "Waterfall"
+        ],
+        "Ice Shard",
+        [
+          "Earthquake",
+          "Stomping Tantrum"
+        ]
+      ],
+      "doubles": [
+        "Ice Spinner",
+        [
+          "Liquidation",
+          "Aqua Tail",
+          "Waterfall"
+        ],
+        "Ice Shard",
+        "Protect"
+      ]
+    },
+    "veluzamega": {
+      "ability": "Sharpness",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Aqua Cutter",
+        "Psycho Cut",
+        "Fillet Away",
+        "Aqua Jet"
+      ],
+      "doubles": [
+        "Aqua Cutter",
+        "Psycho Cut",
+        [
+          "Night Slash",
+          "Aqua Jet"
+        ],
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "orthwormmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "orthwormmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "houndstonemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "houndstonemega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "flamigomega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "flamigomega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "cetitanmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "cetitanmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "veluzamega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "veluzamega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Orthworm physical defense and Earth Eater; Houndstone Last Respects scaling and burn support (watch late-game pressure); Flamigo Costar with Tailwind support; Cetitan physical STAB and priority; Veluza Sharpness and Fillet Away. Legal move slots, real transformations, prior approvals, Palafin regression and AI checks gate simulations. No canonical changes."
+}

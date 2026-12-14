@@ -1,5 +1,5 @@
 {
-  "status": "eight approved; two second retests pending",
+  "status": "all ten configurations approved",
   "canonicalChanges": false,
   "candidates": {
     "wugtriomega": {
@@ -111,10 +111,7 @@
       "doubles": [
         "Triple Dive",
         "Aqua Jet",
-        [
-          "Sucker Punch",
-          "Throat Chop"
-        ],
+        "Sucker Punch",
         "Protect"
       ]
     },
@@ -199,20 +196,27 @@
         "atk": 4
       },
       "singles": [
-        [
-          "Dragon Claw",
-          "Breaking Swipe"
-        ],
+        "Double-Edge",
+        "Dragon Claw",
         "Knock Off",
-        "Rapid Spin",
-        "Shed Tail"
+        "U-turn"
       ],
       "doubles": [
         "Breaking Swipe",
         "Knock Off",
         "U-turn",
         "Protect"
-      ]
+      ],
+      "singlesEvs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "doublesEvs": {
+        "hp": 252,
+        "spe": 252,
+        "atk": 4
+      }
     }
   },
   "benchmark": {
@@ -417,5 +421,23 @@
     "priorRetestRun": "49215199167",
     "gamesPerConfiguration": 100,
     "notes": "Retain original opponents, teams, seeds and natures, plus verified Palafin AI corrections. Wugtrio adds Ground coverage. Cyclizar retains offensive Singles EVs, tests U-turn over unused Shift Gear. No canonical changes."
-  }
+  },
+  "finalDecisions": [
+    {
+      "focus": "wugtriomega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 42,
+      "megaAbility": "Technician",
+      "run": "49210301303"
+    },
+    {
+      "focus": "cyclizarmega",
+      "format": "singles",
+      "variant": "uturn-control",
+      "winRate": 50,
+      "megaAbility": "Hospitality",
+      "run": "49310278625"
+    }
+  ]
 }

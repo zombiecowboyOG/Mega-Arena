@@ -3,7 +3,9 @@
   "approved": [
     "bombirdiermega",
     "revavroommega",
-    "palafinmega"
+    "wugtriomega",
+    "palafinmega",
+    "cyclizarmega"
   ],
   "approvedFormats": {
     "bombirdiermega": [
@@ -15,14 +17,16 @@
       "doubles"
     ],
     "wugtriomega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "palafinmega": [
       "singles",
       "doubles"
     ],
     "cyclizarmega": [
-      "doubles"
+      "doubles",
+      "singles"
     ]
   },
   "approvedSets": {
@@ -160,6 +164,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Wugtrio",
+        "item": "Wugtrioite",
+        "ability": "Gooey",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Triple Dive",
+          "Aqua Jet",
+          "Sucker Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "palafinmega": {
@@ -242,19 +272,36 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "singles": {
+        "species": "Cyclizar",
+        "item": "Cyclizarite",
+        "ability": "Regenerator",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Double-Edge",
+          "Dragon Claw",
+          "Knock Off",
+          "U-turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     }
   },
-  "pending": [
-    {
-      "focus": "wugtriomega",
-      "format": "doubles"
-    },
-    {
-      "focus": "cyclizarmega",
-      "format": "singles"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -317,8 +364,25 @@
       "winRate": 44,
       "megaAbility": "Hospitality",
       "run": "49215199167"
+    },
+    {
+      "focus": "wugtriomega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 42,
+      "megaAbility": "Technician",
+      "run": "49210301303"
+    },
+    {
+      "focus": "cyclizarmega",
+      "format": "singles",
+      "variant": "uturn-control",
+      "winRate": 50,
+      "megaAbility": "Hospitality",
+      "run": "49310278625"
     }
   ],
-  "notes": "Eight configurations approved. Palafin AI and Hero telemetry verified. Wugtrio Doubles coverage and Cyclizar Singles offensive pivot second retests pending. No canonical changes.",
-  "retestRun": "49215199167"
+  "notes": "All ten configurations approved. Wugtrio original Sucker Punch Doubles retained at 42%. Cyclizar U-turn Singles accepted at 50%; separate offensive Singles and bulky Doubles EV spreads retained. No canonical changes.",
+  "retestRun": "49215199167",
+  "finalRetestRun": "49310278625"
 }
