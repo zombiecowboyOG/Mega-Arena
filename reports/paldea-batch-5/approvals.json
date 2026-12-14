@@ -4,7 +4,8 @@
     "toedscruelmega",
     "klawfmega",
     "rabscamega",
-    "tinkatonmega"
+    "tinkatonmega",
+    "espathramega"
   ],
   "approvedFormats": {
     "toedscruelmega": [
@@ -20,7 +21,8 @@
       "doubles"
     ],
     "espathramega": [
-      "doubles"
+      "doubles",
+      "singles"
     ],
     "tinkatonmega": [
       "singles",
@@ -216,6 +218,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "singles": {
+        "species": "Espathra",
+        "item": "Espathraite",
+        "ability": "Speed Boost",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Lumina Crash",
+          "Dazzling Gleam",
+          "Shadow Ball",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "tinkatonmega": {
@@ -273,24 +301,8 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "espathramega",
-      "format": "singles"
-    }
-  ],
-  "verificationPending": [
-    {
-      "focus": "toedscruelmega",
-      "format": "singles",
-      "purpose": "maximum-Speed Spore stress test"
-    },
-    {
-      "focus": "toedscruelmega",
-      "format": "doubles",
-      "purpose": "maximum-Speed Spore stress test"
-    }
-  ],
+  "pending": [],
+  "verificationPending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -355,7 +367,38 @@
       "variant": "control",
       "winRate": 56.00000000000001,
       "megaAbility": "Steelworker"
+    },
+    {
+      "focus": "espathramega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 44,
+      "megaAbility": "Opportunist",
+      "run": "49208071102"
     }
   ],
-  "notes": "Nine sets approved. Espathra Roost retest pending. Additional noncanonical maximum-Speed Toedscruel stress tests investigate user's Spore concern; original approved presets retained."
+  "notes": "All ten configurations approved. Espathra original Calm Mind set retained at 44%. Toedscruel maximum-Speed stress tests 51% Singles and 48% Doubles; retain bulky originals. No canonical species changes.",
+  "finalRetestRun": "49209675624",
+  "verifications": [
+    {
+      "focus": "toedscruelmega",
+      "format": "singles",
+      "variant": "fastspore-control",
+      "baselineWinRate": 46.93877551020408,
+      "winRate": 51,
+      "sporeUses": 48,
+      "run": "49209675624",
+      "decision": "retain original approved bulky set"
+    },
+    {
+      "focus": "toedscruelmega",
+      "format": "doubles",
+      "variant": "fastspore-control",
+      "baselineWinRate": 55.00000000000001,
+      "winRate": 48,
+      "sporeUses": 72,
+      "run": "49209675624",
+      "decision": "retain original approved bulky set"
+    }
+  ]
 }

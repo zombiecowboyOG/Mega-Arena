@@ -1,0 +1,295 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "wugtriomega": {
+      "stats": [
+        35,
+        130,
+        70,
+        50,
+        90,
+        150
+      ],
+      "ability": "Technician",
+      "types": [
+        "Water"
+      ]
+    },
+    "bombirdiermega": {
+      "stats": [
+        70,
+        138,
+        105,
+        60,
+        105,
+        107
+      ],
+      "ability": "Rocky Payload",
+      "types": [
+        "Flying",
+        "Dark"
+      ]
+    },
+    "palafinmega": {
+      "stats": [
+        100,
+        80,
+        102,
+        73,
+        92,
+        110
+      ],
+      "ability": "Zero to Hero",
+      "types": [
+        "Water"
+      ]
+    },
+    "revavroommega": {
+      "stats": [
+        80,
+        149,
+        110,
+        54,
+        92,
+        115
+      ],
+      "ability": "Motor Drive",
+      "types": [
+        "Steel",
+        "Poison"
+      ]
+    },
+    "cyclizarmega": {
+      "stats": [
+        70,
+        115,
+        95,
+        100,
+        90,
+        131
+      ],
+      "ability": "Hospitality",
+      "types": [
+        "Dragon",
+        "Normal"
+      ]
+    }
+  },
+  "battleStates": {
+    "palafinheromega": {
+      "stats": [
+        100,
+        170,
+        127,
+        126,
+        117,
+        110
+      ],
+      "ability": "Zero to Hero",
+      "types": [
+        "Water"
+      ]
+    }
+  },
+  "presets": {
+    "wugtriomega": {
+      "ability": "Gooey",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Triple Dive",
+        [
+          "Aqua Jet",
+          "Liquidation"
+        ],
+        [
+          "Throat Chop",
+          "Sucker Punch",
+          "Stomping Tantrum"
+        ],
+        [
+          "Memento",
+          "Sucker Punch",
+          "Protect"
+        ]
+      ],
+      "doubles": [
+        "Triple Dive",
+        "Aqua Jet",
+        [
+          "Sucker Punch",
+          "Throat Chop"
+        ],
+        "Protect"
+      ]
+    },
+    "bombirdiermega": {
+      "ability": "Rocky Payload",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Brave Bird",
+        "Knock Off",
+        "Stone Edge",
+        "U-turn"
+      ],
+      "doubles": [
+        "Brave Bird",
+        "Knock Off",
+        "Rock Slide",
+        "Protect"
+      ]
+    },
+    "palafinmega": {
+      "ability": "Zero to Hero",
+      "nature": "Adamant",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Jet Punch",
+        "Flip Turn",
+        "Wave Crash",
+        "Close Combat"
+      ],
+      "doubles": [
+        "Jet Punch",
+        "Flip Turn",
+        "Wave Crash",
+        "Protect"
+      ]
+    },
+    "revavroommega": {
+      "ability": "Filter",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Gunk Shot",
+        "Iron Head",
+        [
+          "High Horsepower",
+          "Stomping Tantrum",
+          "Temper Flare",
+          "Bulldoze"
+        ],
+        "Shift Gear"
+      ],
+      "doubles": [
+        "Gunk Shot",
+        "Iron Head",
+        [
+          "High Horsepower",
+          "Stomping Tantrum",
+          "Temper Flare",
+          "Bulldoze"
+        ],
+        "Protect"
+      ]
+    },
+    "cyclizarmega": {
+      "ability": "Regenerator",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "hp": 252,
+        "spe": 252,
+        "atk": 4
+      },
+      "singles": [
+        [
+          "Dragon Claw",
+          "Breaking Swipe"
+        ],
+        "Knock Off",
+        "Rapid Spin",
+        "Shed Tail"
+      ],
+      "doubles": [
+        "Breaking Swipe",
+        "Knock Off",
+        [
+          "Helping Hand",
+          "Taunt",
+          "Shed Tail"
+        ],
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "wugtriomega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "wugtriomega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "bombirdiermega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "bombirdiermega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "palafinmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "palafinmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "revavroommega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "revavroommega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "cyclizarmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "cyclizarmega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Five families, including Palafin's two linked Mega battle states. Wugtrio Technician Triple Dive; Bombirdier Rocky Payload Rock coverage; Palafin pivot and Zero to Hero with real switch-out and re-entry verification; Revavroom Shift Gear and Motor Drive; Cyclizar Hospitality pivot/support. Base abilities apply before transformation. Legal move slots, real transformations, previous approvals and AI regression gate simulations. No canonical changes."
+}

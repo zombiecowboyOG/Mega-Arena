@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; Espathra Roost retest and two Toedscruel fast Spore stress tests pending",
+  "status": "all ten configurations approved; Toedscruel stress tests accepted",
   "canonicalChanges": false,
   "candidates": {
     "toedscruelmega": {
@@ -180,10 +180,7 @@
       "singles": [
         "Lumina Crash",
         "Dazzling Gleam",
-        [
-          "Shadow Ball",
-          "Energy Ball"
-        ],
+        "Shadow Ball",
         "Calm Mind"
       ],
       "doubles": [
@@ -342,5 +339,34 @@
     "baselineRun": "49208071102",
     "gamesPerConfiguration": 100,
     "notes": "Espathra Roost verified legal. Toedscruel stress tests retain original teams, opponents, moves and seeds; use Timid, 252 SpA/252 Spe/4 HP, 31 Speed IV for 229 Mega Speed at level 100. Compare win rate, Spore use, foe statuses, active turns; original approved presets unchanged. No species or learnset changes."
-  }
+  },
+  "finalDecision": {
+    "run": "49208071102",
+    "focus": "espathramega",
+    "format": "singles",
+    "variant": "control",
+    "winRate": 44
+  },
+  "verifications": [
+    {
+      "focus": "toedscruelmega",
+      "format": "singles",
+      "variant": "fastspore-control",
+      "baselineWinRate": 46.93877551020408,
+      "winRate": 51,
+      "sporeUses": 48,
+      "run": "49209675624",
+      "decision": "retain original approved bulky set"
+    },
+    {
+      "focus": "toedscruelmega",
+      "format": "doubles",
+      "variant": "fastspore-control",
+      "baselineWinRate": 55.00000000000001,
+      "winRate": 48,
+      "sporeUses": 72,
+      "run": "49209675624",
+      "decision": "retain original approved bulky set"
+    }
+  ]
 }
