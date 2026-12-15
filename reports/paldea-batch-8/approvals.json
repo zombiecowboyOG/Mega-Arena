@@ -1,0 +1,259 @@
+{
+  "benchmarkRun": "49443349153",
+  "approved": [
+    "annihilapemega",
+    "clodsiremega"
+  ],
+  "approvedFormats": {
+    "annihilapemega": [
+      "singles",
+      "doubles"
+    ],
+    "clodsiremega": [
+      "singles",
+      "doubles"
+    ],
+    "farigirafmega": [
+      "singles"
+    ],
+    "dudunsparcemega": [
+      "singles"
+    ]
+  },
+  "approvedSets": {
+    "annihilapemega": {
+      "singles": {
+        "species": "Annihilape",
+        "item": "Annihilapite",
+        "ability": "Defiant",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Rage Fist",
+          "Drain Punch",
+          "Bulk Up",
+          "Taunt"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Annihilape",
+        "item": "Annihilapite",
+        "ability": "Defiant",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Rage Fist",
+          "Drain Punch",
+          "Close Combat",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "clodsiremega": {
+      "singles": {
+        "species": "Clodsire",
+        "item": "Clodsirite",
+        "ability": "Water Absorb",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Recover",
+          "Toxic",
+          "Stealth Rock"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Clodsire",
+        "item": "Clodsirite",
+        "ability": "Water Absorb",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "High Horsepower",
+          "Poison Jab",
+          "Recover",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "farigirafmega": {
+      "singles": {
+        "species": "Farigiraf",
+        "item": "Farigirafite",
+        "ability": "Armor Tail",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Hyper Voice",
+          "Psyshock",
+          "Shadow Ball",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "dudunsparcemega": {
+      "singles": {
+        "species": "Dudunsparce",
+        "item": "Dudunsparcite",
+        "ability": "Serene Grace",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Hyper Drill",
+          "Earthquake",
+          "Coil",
+          "Roost"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "dondozomega",
+      "format": "singles"
+    },
+    {
+      "focus": "dondozomega",
+      "format": "doubles"
+    },
+    {
+      "focus": "farigirafmega",
+      "format": "doubles"
+    },
+    {
+      "focus": "dudunsparcemega",
+      "format": "doubles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "annihilapemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 59,
+      "megaAbility": "Berserk",
+      "run": "49443349153"
+    },
+    {
+      "focus": "annihilapemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Berserk",
+      "run": "49443349153"
+    },
+    {
+      "focus": "clodsiremega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Poison Point",
+      "run": "49443349153"
+    },
+    {
+      "focus": "clodsiremega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 49,
+      "megaAbility": "Poison Point",
+      "run": "49443349153"
+    },
+    {
+      "focus": "farigirafmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Armor Tail",
+      "run": "49443349153"
+    },
+    {
+      "focus": "dudunsparcemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 53,
+      "megaAbility": "Simple",
+      "run": "49443349153"
+    }
+  ],
+  "notes": "Six configurations approved. Dondozo RestTalk Singles and Body Press Doubles, Dudunsparce Body Press Doubles, Farigiraf independent-seed verification pending. No canonical changes."
+}

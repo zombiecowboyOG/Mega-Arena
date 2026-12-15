@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "six approved; four retests pending",
   "canonicalChanges": false,
   "candidates": {
     "dondozomega": {
@@ -126,18 +126,12 @@
         "Rage Fist",
         "Drain Punch",
         "Bulk Up",
-        [
-          "Taunt",
-          "Rest"
-        ]
+        "Taunt"
       ],
       "doubles": [
         "Rage Fist",
         "Drain Punch",
-        [
-          "Close Combat",
-          "Taunt"
-        ],
+        "Close Combat",
         "Protect"
       ],
       "doublesNature": "Adamant",
@@ -160,10 +154,7 @@
         "Earthquake",
         "Recover",
         "Toxic",
-        [
-          "Stealth Rock",
-          "Spikes"
-        ]
+        "Stealth Rock"
       ],
       "doubles": [
         "High Horsepower",
@@ -191,14 +182,8 @@
       },
       "singles": [
         "Hyper Voice",
-        [
-          "Psyshock",
-          "Psychic"
-        ],
-        [
-          "Shadow Ball",
-          "Energy Ball"
-        ],
+        "Psyshock",
+        "Shadow Ball",
         "Calm Mind"
       ],
       "doubles": [
@@ -291,5 +276,67 @@
     "gamesPerConfiguration": 100,
     "standardPanel": 20
   },
-  "notes": "Dondozo Unaware tank with Curse and Yawn; Annihilape Rage Fist / Drain Punch bulky attacker despite special-only Berserk; Clodsire defensive Toxic and Recover with physical Doubles option; Farigiraf Armor Tail special Trick Room attacker; Dudunsparce Simple Coil and Hyper Drill, track setup use and excessive sweep potential. Tatsugiri is official, excluded from custom balance batch. Legal move slots, real transformations, previous approvals and AI regression checks gate simulations. No canonical changes."
+  "notes": "Dondozo Unaware tank with Curse and Yawn; Annihilape Rage Fist / Drain Punch bulky attacker despite special-only Berserk; Clodsire defensive Toxic and Recover with physical Doubles option; Farigiraf Armor Tail special Trick Room attacker; Dudunsparce Simple Coil and Hyper Drill, track setup use and excessive sweep potential. Tatsugiri is official, excluded from custom balance batch. Legal move slots, real transformations, previous approvals and AI regression checks gate simulations. No canonical changes.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "dondozomega",
+        "format": "singles",
+        "variant": "resttalk-control"
+      },
+      {
+        "focus": "dondozomega",
+        "format": "doubles",
+        "variant": "bodypress-control"
+      },
+      {
+        "focus": "farigirafmega",
+        "format": "doubles",
+        "variant": "verify-control"
+      },
+      {
+        "focus": "dudunsparcemega",
+        "format": "doubles",
+        "variant": "bodypress-control"
+      }
+    ],
+    "cases": {
+      "dondozomega:singles:resttalk-control": {
+        "moves": [
+          "Liquidation",
+          "Sleep Talk",
+          "Curse",
+          "Rest"
+        ]
+      },
+      "dondozomega:doubles:bodypress-control": {
+        "moves": [
+          "Liquidation",
+          "Order Up",
+          "Body Press",
+          "Protect"
+        ]
+      },
+      "farigirafmega:doubles:verify-control": {
+        "moves": [
+          "Hyper Voice",
+          "Psychic",
+          "Trick Room",
+          "Protect"
+        ],
+        "replicate": true
+      },
+      "dudunsparcemega:doubles:bodypress-control": {
+        "moves": [
+          "Hyper Drill",
+          "Body Press",
+          "Coil",
+          "Protect"
+        ]
+      }
+    },
+    "baselineRun": "49443349153",
+    "gamesPerConfiguration": 100,
+    "notes": "Dondozo and Dudunsparce use original matched teams, opposing teams, seeds, EVs, IVs and natures. Farigiraf uses identical set and team panel with independent battle and AI RNG seeds; no other changes. All proposed moves were verified against legal pools. No canonical changes."
+  }
 }
