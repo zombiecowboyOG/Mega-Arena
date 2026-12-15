@@ -21,7 +21,7 @@ export function effectiveMoveType(m,form,item,ability){
  return m.type;
 }
 export const johtoBatchPresets={
- "dondozomega": {"ability":"Unaware","nature":"Careful","role":"bulkyPhysical","evs":{"hp":252,"spd":252,"atk":4},"singles":["Liquidation",["Order Up","Dragon Tail"],"Curse","Rest"],"doubles":["Liquidation",["Order Up","Dragon Tail"],"Yawn","Protect"],"doublesNature":"Brave","doublesEvs":{"hp":252,"atk":252,"spd":4},"doublesSpeedIV":0},
+ "dondozomega": {"ability":"Unaware","nature":"Careful","role":"bulkyPhysical","evs":{"hp":252,"spd":252,"atk":4},"singles":["Liquidation","Sleep Talk","Curse","Rest"],"doubles":["Liquidation","Order Up","Body Press","Protect"],"doublesNature":"Brave","doublesEvs":{"hp":252,"atk":252,"spd":4},"doublesSpeedIV":0},
  "annihilapemega": {"ability":"Defiant","nature":"Careful","role":"bulkyPhysical","evs":{"hp":252,"spd":252,"atk":4},"singles":["Rage Fist","Drain Punch","Bulk Up","Taunt"],"doubles":["Rage Fist","Drain Punch","Close Combat","Protect"],"doublesNature":"Adamant","doublesEvs":{"hp":252,"atk":252,"spd":4}},
  "clodsiremega": {"ability":"Water Absorb","nature":"Careful","role":"specialwall","evs":{"hp":252,"spd":252,"def":4},"singles":["Earthquake","Recover","Toxic","Stealth Rock"],"doubles":["High Horsepower","Poison Jab","Recover","Protect"],"doublesNature":"Brave","doublesEvs":{"hp":252,"atk":252,"spd":4},"doublesSpeedIV":0,"doublesRole":"bulkyPhysical"},
  "farigirafmega": {"ability":"Armor Tail","nature":"Modest","role":"bulkySpecial","evs":{"hp":252,"spa":252,"spd":4},"singles":["Hyper Voice","Psyshock","Shadow Ball","Calm Mind"],"doubles":["Hyper Voice","Psychic","Trick Room","Protect"],"doublesNature":"Quiet","doublesSpeedIV":0},

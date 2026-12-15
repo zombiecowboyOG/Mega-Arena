@@ -1,5 +1,5 @@
 {
-  "status": "six approved; four retests pending",
+  "status": "nine approved; Dudunsparce Doubles second retest pending",
   "canonicalChanges": false,
   "candidates": {
     "dondozomega": {
@@ -89,20 +89,14 @@
       },
       "singles": [
         "Liquidation",
-        [
-          "Order Up",
-          "Dragon Tail"
-        ],
+        "Sleep Talk",
         "Curse",
         "Rest"
       ],
       "doubles": [
         "Liquidation",
-        [
-          "Order Up",
-          "Dragon Tail"
-        ],
-        "Yawn",
+        "Order Up",
+        "Body Press",
         "Protect"
       ],
       "doublesNature": "Brave",
@@ -338,5 +332,28 @@
     "baselineRun": "49443349153",
     "gamesPerConfiguration": 100,
     "notes": "Dondozo and Dudunsparce use original matched teams, opposing teams, seeds, EVs, IVs and natures. Farigiraf uses identical set and team panel with independent battle and AI RNG seeds; no other changes. All proposed moves were verified against legal pools. No canonical changes."
+  },
+  "secondRetest": {
+    "matrix": [
+      {
+        "focus": "dudunsparcemega",
+        "format": "doubles",
+        "variant": "roost-control"
+      }
+    ],
+    "cases": {
+      "dudunsparcemega:doubles:roost-control": {
+        "moves": [
+          "Hyper Drill",
+          "Rock Slide",
+          "Coil",
+          "Roost"
+        ]
+      }
+    },
+    "baselineRun": "49443349153",
+    "priorRetestRun": "49443967452",
+    "gamesPerConfiguration": 100,
+    "notes": "Restore Rock Slide and replace original Protect with Roost. Original nature, EVs, IVs, teammates, opponents, battle and AI RNG seeds preserved. Roost verified legal. No canonical changes."
   }
 }

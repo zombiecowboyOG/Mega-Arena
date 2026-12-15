@@ -2,7 +2,9 @@
   "benchmarkRun": "49443349153",
   "approved": [
     "annihilapemega",
-    "clodsiremega"
+    "clodsiremega",
+    "farigirafmega",
+    "dondozomega"
   ],
   "approvedFormats": {
     "annihilapemega": [
@@ -14,10 +16,15 @@
       "doubles"
     ],
     "farigirafmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "dudunsparcemega": [
       "singles"
+    ],
+    "dondozomega": [
+      "singles",
+      "doubles"
     ]
   },
   "approvedSets": {
@@ -155,6 +162,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Farigiraf",
+        "item": "Farigirafite",
+        "ability": "Armor Tail",
+        "nature": "Quiet",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Hyper Voice",
+          "Psychic",
+          "Trick Room",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
       }
     },
     "dudunsparcemega": {
@@ -184,21 +217,63 @@
           "spe": 31
         }
       }
+    },
+    "dondozomega": {
+      "singles": {
+        "species": "Dondozo",
+        "item": "Dondozoite",
+        "ability": "Unaware",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "atk": 4
+        },
+        "moves": [
+          "Liquidation",
+          "Sleep Talk",
+          "Curse",
+          "Rest"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Dondozo",
+        "item": "Dondozoite",
+        "ability": "Unaware",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Liquidation",
+          "Order Up",
+          "Body Press",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
     }
   },
   "pending": [
-    {
-      "focus": "dondozomega",
-      "format": "singles"
-    },
-    {
-      "focus": "dondozomega",
-      "format": "doubles"
-    },
-    {
-      "focus": "farigirafmega",
-      "format": "doubles"
-    },
     {
       "focus": "dudunsparcemega",
       "format": "doubles"
@@ -253,7 +328,32 @@
       "winRate": 53,
       "megaAbility": "Simple",
       "run": "49443349153"
+    },
+    {
+      "focus": "dondozomega",
+      "format": "singles",
+      "variant": "resttalk-control",
+      "winRate": 51,
+      "megaAbility": "Unaware",
+      "run": "49443967452"
+    },
+    {
+      "focus": "dondozomega",
+      "format": "doubles",
+      "variant": "bodypress-control",
+      "winRate": 46,
+      "megaAbility": "Unaware",
+      "run": "49443967452"
+    },
+    {
+      "focus": "farigirafmega",
+      "format": "doubles",
+      "variant": "verify-control",
+      "winRate": 65,
+      "megaAbility": "Armor Tail",
+      "run": "49443967452"
     }
   ],
-  "notes": "Six configurations approved. Dondozo RestTalk Singles and Body Press Doubles, Dudunsparce Body Press Doubles, Farigiraf independent-seed verification pending. No canonical changes."
+  "notes": "Nine configurations approved. Dondozo RestTalk Singles and Body Press Doubles finalized. Farigiraf Doubles verified at 65%, pooled 66% across 200 battles. Dudunsparce Doubles Roost retest pending. No canonical changes.",
+  "retestRun": "49443967452"
 }
