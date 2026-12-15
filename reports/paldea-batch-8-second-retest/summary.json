@@ -1,0 +1,176 @@
+{
+  "sourceCommit": "224b239b3cb5c984e8da35c5ee3d53b8d8127d25",
+  "workflowRun": "49444640694",
+  "summary": [
+    {
+      "focus": "dudunsparcemega",
+      "format": "doubles",
+      "variant": "roost-control",
+      "baselineRun": "49443349153",
+      "baselineVariant": "control",
+      "baselineWinRate": 44,
+      "set": {
+        "species": "Dudunsparce",
+        "item": "Dudunsparcite",
+        "ability": "Serene Grace",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Hyper Drill",
+          "Rock Slide",
+          "Coil",
+          "Roost"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      },
+      "megaStats": {
+        "hp": 125,
+        "atk": 130,
+        "def": 105,
+        "spa": 105,
+        "spd": 100,
+        "spe": 55
+      },
+      "megaAbility": "Simple",
+      "megaTypes": [
+        "Normal"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 48,
+      "losses": 52,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 48,
+      "transformed": 96,
+      "survived": 32,
+      "transformedCompleted": 96,
+      "averageDamage": 191.0146017572171,
+      "averageTurns": 13.07,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 96,
+        "totals": {
+          "activeTurns": 642,
+          "switchIns": 15,
+          "attackAttempts": 439,
+          "damagingActions": 409,
+          "directKOs": 145,
+          "setupKOs": 57,
+          "revengeKOs": 2,
+          "priorityKOs": 0,
+          "physicalTaken": 4442.290748898679,
+          "specialTaken": 5433.259911894273,
+          "healing": 3985.6828193832603,
+          "allyHealing": 166.97282350481325,
+          "friendlyDamage": 0,
+          "selfBoostStages": 276,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 4,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 18337.40176869284,
+          "multiKOBattles": 38
+        },
+        "averages": {
+          "activeTurns": 6.6875,
+          "switchIns": 0.15625,
+          "attackAttempts": 4.572916666666667,
+          "damagingActions": 4.260416666666667,
+          "directKOs": 1.5104166666666667,
+          "setupKOs": 0.59375,
+          "revengeKOs": 0.020833333333333332,
+          "priorityKOs": 0,
+          "physicalTaken": 46.27386196769458,
+          "specialTaken": 56.59645741556534,
+          "healing": 41.51752936857563,
+          "allyHealing": 1.7393002448418047,
+          "friendlyDamage": 0,
+          "selfBoostStages": 2.875,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.041666666666666664,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 191.01460175721706,
+          "multiKOBattles": 0.3958333333333333
+        },
+        "damagePerAttack": 41.770846853514435
+      },
+      "utility": {
+        "moves": {
+          "Rock Slide": 118,
+          "Hyper Drill": 318,
+          "Roost": 95,
+          "Coil": 47,
+          "Struggle": 3
+        },
+        "abilityEvents": {},
+        "poisonEvents": 0,
+        "partnerMoves": {},
+        "setupStages": {
+          "atk:2": 47,
+          "def:2": 45,
+          "accuracy:2": 46,
+          "def:0": 2,
+          "accuracy:0": 1
+        },
+        "formMoves": {
+          "dudunsparcemega:Rock Slide": 118,
+          "dudunsparcemega:Hyper Drill": 318,
+          "dudunsparcemega:Roost": 95,
+          "dudunsparcemega:Coil": 47,
+          "dudunsparcemega:Struggle": 3
+        },
+        "formEntries": {
+          "dudunsparcemega": 160
+        }
+      },
+      "errors": [],
+      "sourceCommit": "224b239b3cb5c984e8da35c5ee3d53b8d8127d25",
+      "workflowRun": "49444640694"
+    }
+  ],
+  "missing": []
+}
