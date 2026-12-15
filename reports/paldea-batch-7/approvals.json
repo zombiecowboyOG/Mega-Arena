@@ -1,0 +1,358 @@
+{
+  "benchmarkRun": "49325900984",
+  "approved": [
+    "orthwormmega",
+    "houndstonemega",
+    "flamigomega",
+    "cetitanmega"
+  ],
+  "approvedFormats": {
+    "orthwormmega": [
+      "singles",
+      "doubles"
+    ],
+    "houndstonemega": [
+      "singles",
+      "doubles"
+    ],
+    "flamigomega": [
+      "singles",
+      "doubles"
+    ],
+    "cetitanmega": [
+      "singles",
+      "doubles"
+    ],
+    "veluzamega": [
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "orthwormmega": {
+      "singles": {
+        "species": "Orthworm",
+        "item": "Orthwormite",
+        "ability": "Earth Eater",
+        "nature": "Impish",
+        "evs": {
+          "hp": 252,
+          "def": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Body Press",
+          "Iron Defense",
+          "Earthquake",
+          "Shed Tail"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Orthworm",
+        "item": "Orthwormite",
+        "ability": "Earth Eater",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 4
+        },
+        "moves": [
+          "Body Press",
+          "Iron Head",
+          "High Horsepower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "houndstonemega": {
+      "singles": {
+        "species": "Houndstone",
+        "item": "Houndstonite",
+        "ability": "Fluffy",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Last Respects",
+          "Body Press",
+          "Will-O-Wisp",
+          "Shadow Sneak"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Houndstone",
+        "item": "Houndstonite",
+        "ability": "Fluffy",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Last Respects",
+          "Shadow Sneak",
+          "Will-O-Wisp",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "flamigomega": {
+      "singles": {
+        "species": "Flamigo",
+        "item": "Flamigoite",
+        "ability": "Scrappy",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Close Combat",
+          "U-turn",
+          "Roost"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Flamigo",
+        "item": "Flamigoite",
+        "ability": "Scrappy",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Brave Bird",
+          "Close Combat",
+          "Tailwind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "cetitanmega": {
+      "singles": {
+        "species": "Cetitan",
+        "item": "Cetitanite",
+        "ability": "Thick Fat",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Ice Spinner",
+          "Liquidation",
+          "Ice Shard",
+          "Earthquake"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Cetitan",
+        "item": "Cetitanite",
+        "ability": "Thick Fat",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Ice Spinner",
+          "Liquidation",
+          "Ice Shard",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "veluzamega": {
+      "doubles": {
+        "species": "Veluza",
+        "item": "Veluzaite",
+        "ability": "Sharpness",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aqua Cutter",
+          "Psycho Cut",
+          "Night Slash",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "veluzamega",
+      "format": "singles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "orthwormmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 50,
+      "megaAbility": "Earth Eater",
+      "run": "49325900984"
+    },
+    {
+      "focus": "orthwormmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 45,
+      "megaAbility": "Earth Eater",
+      "run": "49325900984"
+    },
+    {
+      "focus": "houndstonemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 48,
+      "megaAbility": "Cursed Body",
+      "run": "49325900984"
+    },
+    {
+      "focus": "houndstonemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 45,
+      "megaAbility": "Cursed Body",
+      "run": "49325900984"
+    },
+    {
+      "focus": "flamigomega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.00000000000001,
+      "megaAbility": "Costar",
+      "run": "49325900984"
+    },
+    {
+      "focus": "flamigomega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Costar",
+      "run": "49325900984"
+    },
+    {
+      "focus": "cetitanmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Water Veil",
+      "run": "49325900984"
+    },
+    {
+      "focus": "cetitanmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 53,
+      "megaAbility": "Water Veil",
+      "run": "49325900984"
+    },
+    {
+      "focus": "veluzamega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 48,
+      "megaAbility": "Sharpness",
+      "run": "49325900984"
+    }
+  ],
+  "notes": "Nine configurations approved. Veluza Singles unchanged set pending cost-aware Fillet Away AI test. No canonical changes."
+}

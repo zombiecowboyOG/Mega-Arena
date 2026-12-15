@@ -46,6 +46,7 @@ export function statusBlocked(move,foe,ctx={}){
 export function setupValue(move,self,foe,ctx={}){
  const hp=self.hp??1,inc=ctx.incoming??.25,damage=ctx.bestDamage??0;
  if(hp<.42||inc>=hp*.75||damage<.10||id(foe.ability||'')==='unaware')return -115;
+ if(move.id==='filletaway'){const old=self.boosts||{};if(hp<=.5||hp-.5-inc<.15||Math.max(old.atk||0,old.spa||0,old.spe||0)>=2||damage>=foe.hp*.92&&movesFirst(self,foe,ctx)||foe.moves?.some(m=>['haze','clearsmog','roar','whirlwind','encore','taunt'].includes(m.id)))return -120;return 85+Math.min(105,damage*220)+(ctx.speedDisadvantage?45:0)+(inc<.12?30:0)-inc*180-(ctx.doubles?20:0);}
  const boost=move.boosts||{},old=self.boosts||{};
  const relevant=Object.keys(boost).filter(k=>boost[k]>0);
  if(relevant.length&&relevant.every(k=>(old[k]||0)>=4))return -120;
@@ -63,7 +64,7 @@ export function strategicMoveScore(move,score,self,foe,ctx={}){
  const boosts=foe.boosts||{},positive=Math.max(0,boosts.atk||0,boosts.spa||0,boosts.spe||0);
  const ownBoost=Math.max(0,self.boosts?.atk||0,self.boosts?.spa||0,self.boosts?.spe||0);
  const before=movesFirst(self,foe,ctx,move.priority||0);
- if(setupMove(move)||m==='bellydrum')return setupValue(move,self,foe,ctx);
+ if(setupMove(move)||m==='bellydrum'||m==='filletaway')return setupValue(move,self,foe,ctx);
  if(hazards.has(m))return hazardValue(move,ctx);
  if(statusIds.has(m)){
   if(statusBlocked(move,foe,ctx))return -180;

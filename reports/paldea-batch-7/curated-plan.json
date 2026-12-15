@@ -1,5 +1,5 @@
 {
-  "status": "baseline pending",
+  "status": "nine approved; Fillet Away AI retest pending",
   "canonicalChanges": false,
   "candidates": {
     "orthwormmega": {
@@ -287,5 +287,27 @@
     "gamesPerConfiguration": 100,
     "standardPanel": 20
   },
-  "notes": "Orthworm physical defense and Earth Eater; Houndstone Last Respects scaling and burn support (watch late-game pressure); Flamigo Costar with Tailwind support; Cetitan physical STAB and priority; Veluza Sharpness and Fillet Away. Legal move slots, real transformations, prior approvals, Palafin regression and AI checks gate simulations. No canonical changes."
+  "notes": "Orthworm physical defense and Earth Eater; Houndstone Last Respects scaling and burn support (watch late-game pressure); Flamigo Costar with Tailwind support; Cetitan physical STAB and priority; Veluza Sharpness and Fillet Away. Legal move slots, real transformations, prior approvals, Palafin regression and AI checks gate simulations. No canonical changes.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "veluzamega",
+        "format": "singles",
+        "variant": "fillet-ai-control"
+      }
+    ],
+    "cases": {
+      "veluzamega:singles:fillet-ai-control": {
+        "moves": [
+          "Aqua Cutter",
+          "Psycho Cut",
+          "Fillet Away",
+          "Aqua Jet"
+        ]
+      }
+    },
+    "baselineRun": "49325900984",
+    "gamesPerConfiguration": 100,
+    "notes": "Original Veluza set, teams, opponents, EVs, IVs, nature and RNG seeds preserved. Fillet Away AI explicitly accounts for half-max-HP cost, incoming damage, existing boosts, immediate KO and revealed disruption. Generic doubles coordination deliberately excluded for this HP-sacrificing move. Both sides use updated AI; record actual uses and setup boosts. No canonical changes."
+  }
 }

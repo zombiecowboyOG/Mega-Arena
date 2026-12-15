@@ -8,7 +8,7 @@ import {palaceTurnChoice} from './palace.js';
 import {publicBattleView} from './ai-public-state.js';
 import {hitChance,conditionalPower,attackBlocked,finishValue,usefulSwitch} from './ai-combat.js';
 const recovery=new Set(['recover','roost','softboiled','slackoff','shoreup','synthesis','moonlight','morningsun','healorder','milkdrink','strengthsap','rest']);
-const setup=new Set(['bellydrum','dragondance','swordsdance','nastyplot','quiverdance','calmmind','cosmicpower','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
+const setup=new Set(['filletaway','bellydrum','dragondance','swordsdance','nastyplot','quiverdance','calmmind','cosmicpower','bulkup','coil','shellsmash','agility','rockpolish','irondefense','amnesia','curse','growth','tailglow','workup']);
 const hazards=new Set(['stealthrock','spikes','toxicspikes','stickyweb']);
 const statusMoves=new Set(['lovelykiss','sing','darkvoid','toxic','willowisp','thunderwave','spore','sleeppowder','hypnosis','stunspore','glare','yawn']);
 const hpFraction=p=>{const [a,b]=String(p?.condition||'100/100').split(' ')[0].split('/').map(Number);return b>0?a/b:0;};
@@ -231,6 +231,8 @@ export function scoreMove(dex,move,form,foe,context={}){
  }
  if(move.id==='focusenergy'&&id(context.ability)==='sniper')return context.focusEnergy?-150:hp>.55&&(context.incoming||0)<.4?110:10;
  if(recovery.has(move.id))return hp<.34?230:hp<.60?hard?130:95:hp<.8?35:-60;
+ // Fillet Away costs half of maximum HP, so evaluate the remaining HP, not the starting HP.
+ if(move.id==='filletaway'){const inc=context.incoming??.25,b=context.boosts||{};if(hp<=.5||hp-.5-inc<.15||Math.max(b.atk||0,b.spa||0,b.spe||0)>=2)return -1000;return hard?125:70;}
  if(setup.has(move.id)){const stages=Math.max(context.boosts?.atk||0,context.boosts?.spa||0,context.boosts?.spe||0,context.boosts?.def||0,context.boosts?.spd||0);return hard&&hp>.62&&foeHP>.45&&stages<2&&context.danger<2?95:18;}
  if(hazards.has(move.id)){const current=context.foeConditions?.[move.id];return !current&&context.foeRemaining>2?hard?105:56:-45;}
  if(statusMoves.has(move.id)){
