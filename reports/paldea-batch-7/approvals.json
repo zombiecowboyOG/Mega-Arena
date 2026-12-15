@@ -4,7 +4,8 @@
     "orthwormmega",
     "houndstonemega",
     "flamigomega",
-    "cetitanmega"
+    "cetitanmega",
+    "veluzamega"
   ],
   "approvedFormats": {
     "orthwormmega": [
@@ -24,7 +25,8 @@
       "doubles"
     ],
     "veluzamega": [
-      "doubles"
+      "doubles",
+      "singles"
     ]
   },
   "approvedSets": {
@@ -270,15 +272,36 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "singles": {
+        "species": "Veluza",
+        "item": "Veluzaite",
+        "ability": "Sharpness",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Aqua Cutter",
+          "Psycho Cut",
+          "Fillet Away",
+          "Aqua Jet"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     }
   },
-  "pending": [
-    {
-      "focus": "veluzamega",
-      "format": "singles"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -352,7 +375,16 @@
       "winRate": 48,
       "megaAbility": "Sharpness",
       "run": "49325900984"
+    },
+    {
+      "focus": "veluzamega",
+      "format": "singles",
+      "variant": "fillet-ai-control",
+      "winRate": 54,
+      "megaAbility": "Sharpness",
+      "run": "49442688757"
     }
   ],
-  "notes": "Nine configurations approved. Veluza Singles unchanged set pending cost-aware Fillet Away AI test. No canonical changes."
+  "notes": "All ten configurations approved. Veluza retains original Singles set after HP-aware Fillet Away AI retest (54%, 13 attempts, 11 successful setups). No canonical changes.",
+  "finalRetestRun": "49442688757"
 }

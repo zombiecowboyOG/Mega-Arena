@@ -1,0 +1,295 @@
+{
+  "status": "baseline pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "dondozomega": {
+      "stats": [
+        150,
+        125,
+        145,
+        75,
+        95,
+        40
+      ],
+      "ability": "Unaware",
+      "types": [
+        "Water",
+        "Dragon"
+      ]
+    },
+    "annihilapemega": {
+      "stats": [
+        110,
+        125,
+        100,
+        105,
+        105,
+        90
+      ],
+      "ability": "Berserk",
+      "types": [
+        "Fighting",
+        "Ghost"
+      ]
+    },
+    "clodsiremega": {
+      "stats": [
+        130,
+        105,
+        95,
+        55,
+        130,
+        15
+      ],
+      "ability": "Poison Point",
+      "types": [
+        "Poison",
+        "Ground"
+      ]
+    },
+    "farigirafmega": {
+      "stats": [
+        120,
+        95,
+        100,
+        145,
+        100,
+        60
+      ],
+      "ability": "Armor Tail",
+      "types": [
+        "Normal",
+        "Psychic"
+      ]
+    },
+    "dudunsparcemega": {
+      "stats": [
+        125,
+        130,
+        105,
+        105,
+        100,
+        55
+      ],
+      "ability": "Simple",
+      "types": [
+        "Normal"
+      ]
+    }
+  },
+  "presets": {
+    "dondozomega": {
+      "ability": "Unaware",
+      "nature": "Careful",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "atk": 4
+      },
+      "singles": [
+        "Liquidation",
+        [
+          "Order Up",
+          "Dragon Tail"
+        ],
+        "Curse",
+        "Rest"
+      ],
+      "doubles": [
+        "Liquidation",
+        [
+          "Order Up",
+          "Dragon Tail"
+        ],
+        "Yawn",
+        "Protect"
+      ],
+      "doublesNature": "Brave",
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "doublesSpeedIV": 0
+    },
+    "annihilapemega": {
+      "ability": "Defiant",
+      "nature": "Careful",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "atk": 4
+      },
+      "singles": [
+        "Rage Fist",
+        "Drain Punch",
+        "Bulk Up",
+        [
+          "Taunt",
+          "Rest"
+        ]
+      ],
+      "doubles": [
+        "Rage Fist",
+        "Drain Punch",
+        [
+          "Close Combat",
+          "Taunt"
+        ],
+        "Protect"
+      ],
+      "doublesNature": "Adamant",
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      }
+    },
+    "clodsiremega": {
+      "ability": "Water Absorb",
+      "nature": "Careful",
+      "role": "specialwall",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "def": 4
+      },
+      "singles": [
+        "Earthquake",
+        "Recover",
+        "Toxic",
+        [
+          "Stealth Rock",
+          "Spikes"
+        ]
+      ],
+      "doubles": [
+        "High Horsepower",
+        "Poison Jab",
+        "Recover",
+        "Protect"
+      ],
+      "doublesNature": "Brave",
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "doublesSpeedIV": 0,
+      "doublesRole": "bulkyPhysical"
+    },
+    "farigirafmega": {
+      "ability": "Armor Tail",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Hyper Voice",
+        [
+          "Psyshock",
+          "Psychic"
+        ],
+        [
+          "Shadow Ball",
+          "Energy Ball"
+        ],
+        "Calm Mind"
+      ],
+      "doubles": [
+        "Hyper Voice",
+        "Psychic",
+        "Trick Room",
+        "Protect"
+      ],
+      "doublesNature": "Quiet",
+      "doublesSpeedIV": 0
+    },
+    "dudunsparcemega": {
+      "ability": "Serene Grace",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Hyper Drill",
+        "Earthquake",
+        "Coil",
+        "Roost"
+      ],
+      "doubles": [
+        "Hyper Drill",
+        "Rock Slide",
+        "Coil",
+        "Protect"
+      ],
+      "doublesNature": "Brave",
+      "doublesSpeedIV": 0
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "dondozomega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "dondozomega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "annihilapemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "annihilapemega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "clodsiremega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "clodsiremega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "farigirafmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "farigirafmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "dudunsparcemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "dudunsparcemega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Dondozo Unaware tank with Curse and Yawn; Annihilape Rage Fist / Drain Punch bulky attacker despite special-only Berserk; Clodsire defensive Toxic and Recover with physical Doubles option; Farigiraf Armor Tail special Trick Room attacker; Dudunsparce Simple Coil and Hyper Drill, track setup use and excessive sweep potential. Tatsugiri is official, excluded from custom balance batch. Legal move slots, real transformations, previous approvals and AI regression checks gate simulations. No canonical changes."
+}

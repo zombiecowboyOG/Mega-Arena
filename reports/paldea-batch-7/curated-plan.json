@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; Fillet Away AI retest pending",
+  "status": "all ten configurations approved",
   "canonicalChanges": false,
   "candidates": {
     "orthwormmega": {
@@ -223,10 +223,7 @@
       "doubles": [
         "Aqua Cutter",
         "Psycho Cut",
-        [
-          "Night Slash",
-          "Aqua Jet"
-        ],
+        "Night Slash",
         "Protect"
       ]
     }
@@ -309,5 +306,13 @@
     "baselineRun": "49325900984",
     "gamesPerConfiguration": 100,
     "notes": "Original Veluza set, teams, opponents, EVs, IVs, nature and RNG seeds preserved. Fillet Away AI explicitly accounts for half-max-HP cost, incoming damage, existing boosts, immediate KO and revealed disruption. Generic doubles coordination deliberately excluded for this HP-sacrificing move. Both sides use updated AI; record actual uses and setup boosts. No canonical changes."
+  },
+  "finalDecision": {
+    "focus": "veluzamega",
+    "format": "singles",
+    "variant": "fillet-ai-control",
+    "winRate": 54,
+    "megaAbility": "Sharpness",
+    "run": "49442688757"
   }
 }
