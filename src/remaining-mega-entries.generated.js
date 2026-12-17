@@ -3272,6 +3272,6 @@ export const remainingMegaEntries=[
     ],
     660,
     [],
-    []
+    ["Recover"]
   ]
 ];
