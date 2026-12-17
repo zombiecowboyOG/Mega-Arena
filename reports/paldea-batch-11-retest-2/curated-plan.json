@@ -1,0 +1,87 @@
+{
+  "status": "second targeted retest pending",
+  "originalBenchmark": "50111017116",
+  "previousRetest": "50116042672",
+  "canonicalChanges": false,
+  "matrix": [
+    {
+      "focus": "ironjugulismega",
+      "format": "singles",
+      "variant": "spa128-spe128-control"
+    },
+    {
+      "focus": "ironjugulismega",
+      "format": "doubles",
+      "variant": "spa128-spe128-control"
+    },
+    {
+      "focus": "gholdengomega",
+      "format": "singles",
+      "variant": "spa148-control"
+    },
+    {
+      "focus": "gholdengomega",
+      "format": "doubles",
+      "variant": "spa148-control"
+    }
+  ],
+  "cases": {
+    "ironjugulismega:singles:spa128-spe128-control": {
+      "moves": [
+        "Dark Pulse",
+        "Hurricane",
+        "Earth Power",
+        "Dragon Pulse"
+      ],
+      "stats": {
+        "atk": 114,
+        "spa": 128,
+        "spe": 128
+      },
+      "previousVariant": "spa138-control"
+    },
+    "ironjugulismega:doubles:spa128-spe128-control": {
+      "moves": [
+        "Dark Pulse",
+        "Air Slash",
+        "Tailwind",
+        "Protect"
+      ],
+      "stats": {
+        "atk": 114,
+        "spa": 128,
+        "spe": 128
+      },
+      "previousVariant": "spa138-control"
+    },
+    "gholdengomega:singles:spa148-control": {
+      "moves": [
+        "Make It Rain",
+        "Shadow Ball",
+        "Nasty Plot",
+        "Recover"
+      ],
+      "stats": {
+        "atk": 85,
+        "spa": 148
+      },
+      "replicate": true,
+      "previousVariant": "verify-control"
+    },
+    "gholdengomega:doubles:spa148-control": {
+      "moves": [
+        "Make It Rain",
+        "Shadow Ball",
+        "Thunderbolt",
+        "Protect"
+      ],
+      "stats": {
+        "atk": 85,
+        "spa": 148
+      },
+      "previousVariant": null
+    }
+  },
+  "gamesPerConfiguration": 100,
+  "notes": "Iron Jugulis 94/114/106/128/100/128 and Gholdengo 87/85/120/148/111/99 experimental; original moves, typings, abilities, HP and BST unchanged. Replay identical teams, opponents and RNG seeds from previous comparison (including independent Gholdengo Singles seed). Gholdengo Doubles uses original baseline. No permanent changes."
+}
