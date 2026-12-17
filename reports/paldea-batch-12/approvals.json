@@ -24,6 +24,7 @@
       "doubles"
     ],
     "ironvaliantmega": [
+      "singles",
       "doubles"
     ]
   },
@@ -245,6 +246,32 @@
       }
     },
     "ironvaliantmega": {
+      "singles": {
+        "species": "Iron Valiant",
+        "item": "IronValiantite",
+        "ability": "Quark Drive",
+        "nature": "Naive",
+        "evs": {
+          "atk": 128,
+          "spa": 128,
+          "spe": 252
+        },
+        "moves": [
+          "Moonblast",
+          "Aura Sphere",
+          "Knock Off",
+          "Psychic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
       "doubles": {
         "species": "Iron Valiant",
         "item": "IronValiantite",
@@ -333,6 +360,21 @@
         "Dark",
         "Ice"
       ]
+    },
+    "ironvaliantmega": {
+      "stats": {
+        "hp": 74,
+        "atk": 140,
+        "def": 110,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
+      "ability": "Trace",
+      "types": [
+        "Fairy",
+        "Fighting"
+      ]
     }
   },
   "pending": [
@@ -340,7 +382,7 @@
   ],
   "pendingFormats": {
     "ironvaliantmega": [
-      "singles"
+      "doubles"
     ]
   },
   "canonicalChanges": true,
@@ -427,10 +469,8 @@
     },
     {
       "focus": "ironvaliantmega",
-      "format": "doubles",
-      "variant": "offense-speed-control",
-      "winRate": 48,
-      "megaAbility": "Trace",
+      "format": "singles",
+      "variant": "aurasphere-control",
       "megaStats": {
         "hp": 74,
         "atk": 140,
@@ -439,9 +479,27 @@
         "spd": 100,
         "spe": 126
       },
+      "megaAbility": "Trace",
+      "winRate": 69,
+      "run": "50133239383"
+    },
+    {
+      "focus": "ironvaliantmega",
+      "format": "doubles",
+      "variant": "offense-speed-control",
+      "megaStats": {
+        "hp": 74,
+        "atk": 140,
+        "def": 110,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
+      "megaAbility": "Trace",
+      "winRate": 48,
       "run": "50126994016",
-      "designPending": true
+      "movePoolDecisionPending": true
     }
   ],
-  "notes": "Ting-Lu, Chi-Yu, Roaring Moon and Chien-Pao fully approved. Chien-Pao canonically adopts 80/155/120/60/100/155 with Hyper Cutter and Sucker Punch in Doubles (55% Singles, 46% independent Doubles; 42.5% pooled). Iron Valiant Synchronize rejected; 48% Doubles with Trace and revised experimental stats provisionally approved. Retest Singles with Aura Sphere instead of Close Combat and Trace. Iron Valiant design still pending; no new species-specific move bans."
+  "notes": "Chien-Pao, Ting-Lu, Chi-Yu and Roaring Moon fully approved. Iron Valiant revised stats 74/140/110/140/100/126 and Trace approved and canonical. Aura Sphere Singles preset approved (69%); existing Close Combat Doubles preset (48%) remains live while Aura Sphere Doubles retest is pending. No Iron Valiant move ban until cross-format evidence."
 }

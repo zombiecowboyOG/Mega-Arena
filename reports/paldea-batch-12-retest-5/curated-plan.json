@@ -1,0 +1,27 @@
+{
+  "status": "Doubles retest pending",
+  "originalBenchmark": "50124360059",
+  "comparisonRetest": "50126994016",
+  "approvedSinglesRetest": "50133239383",
+  "canonicalChanges": "approved Iron Valiant stats and Singles preset; no move restriction yet",
+  "matrix": [
+    {
+      "focus": "ironvaliantmega",
+      "format": "doubles",
+      "variant": "aurasphere-control"
+    }
+  ],
+  "cases": {
+    "ironvaliantmega:doubles:aurasphere-control": {
+      "moves": [
+        "Dazzling Gleam",
+        "Aura Sphere",
+        "Knock Off",
+        "Protect"
+      ],
+      "previousVariant": "offense-speed-control"
+    }
+  },
+  "gamesPerConfiguration": 100,
+  "notes": "Retain now-approved Trace and 74/140/110/140/100/126. Compare Aura Sphere in place of Close Combat with prior revised-stat Doubles using identical lineup, opponent teams, battle/AI RNG. Close Combat remains legal until the result is reviewed."
+}
