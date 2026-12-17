@@ -1,0 +1,375 @@
+{
+  "benchmarkRun": "50124360059",
+  "approved": [
+    "tinglumega",
+    "chiyumega",
+    "roaringmoonmega"
+  ],
+  "approvedFormats": {
+    "chienpaomega": [
+      "singles"
+    ],
+    "tinglumega": [
+      "singles",
+      "doubles"
+    ],
+    "chiyumega": [
+      "singles",
+      "doubles"
+    ],
+    "roaringmoonmega": [
+      "singles",
+      "doubles"
+    ],
+    "ironvaliantmega": [
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "chienpaomega": {
+      "singles": {
+        "species": "Chien-Pao",
+        "item": "ChienPaoite",
+        "ability": "Sword of Ruin",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Icicle Crash",
+          "Crunch",
+          "Sacred Sword",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "tinglumega": {
+      "singles": {
+        "species": "Ting-Lu",
+        "item": "TingLuite",
+        "ability": "Vessel of Ruin",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Earthquake",
+          "Ruination",
+          "Stealth Rock",
+          "Whirlwind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Ting-Lu",
+        "item": "TingLuite",
+        "ability": "Vessel of Ruin",
+        "nature": "Careful",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Stomping Tantrum",
+          "Throat Chop",
+          "Ruination",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "chiyumega": {
+      "singles": {
+        "species": "Chi-Yu",
+        "item": "ChiYuite",
+        "ability": "Beads of Ruin",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Flamethrower",
+          "Dark Pulse",
+          "Nasty Plot",
+          "Psychic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Chi-Yu",
+        "item": "ChiYuite",
+        "ability": "Beads of Ruin",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Heat Wave",
+          "Dark Pulse",
+          "Nasty Plot",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "roaringmoonmega": {
+      "singles": {
+        "species": "Roaring Moon",
+        "item": "RoaringMoonite",
+        "ability": "Protosynthesis",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dragon Claw",
+          "Knock Off",
+          "Earthquake",
+          "Dragon Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Roaring Moon",
+        "item": "RoaringMoonite",
+        "ability": "Protosynthesis",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Dragon Claw",
+          "Knock Off",
+          "Tailwind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "ironvaliantmega": {
+      "doubles": {
+        "species": "Iron Valiant",
+        "item": "IronValiantite",
+        "ability": "Quark Drive",
+        "nature": "Naive",
+        "evs": {
+          "atk": 128,
+          "spa": 128,
+          "spe": 252
+        },
+        "moves": [
+          "Dazzling Gleam",
+          "Close Combat",
+          "Knock Off",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "approvedMegaDesigns": {
+    "tinglumega": {
+      "stats": {
+        "hp": 155,
+        "atk": 140,
+        "def": 155,
+        "spa": 65,
+        "spd": 110,
+        "spe": 45
+      },
+      "ability": "Vessel of Ruin",
+      "types": [
+        "Dark",
+        "Ground"
+      ]
+    },
+    "chiyumega": {
+      "stats": {
+        "hp": 55,
+        "atk": 85,
+        "def": 105,
+        "spa": 160,
+        "spd": 140,
+        "spe": 125
+      },
+      "ability": "Flame Body",
+      "types": [
+        "Dark",
+        "Fire"
+      ]
+    },
+    "roaringmoonmega": {
+      "stats": {
+        "hp": 105,
+        "atk": 165,
+        "def": 100,
+        "spa": 65,
+        "spd": 115,
+        "spe": 140
+      },
+      "ability": "Inner Focus",
+      "types": [
+        "Dragon",
+        "Dark"
+      ]
+    }
+  },
+  "pending": [
+    "chienpaomega",
+    "ironvaliantmega"
+  ],
+  "pendingFormats": {
+    "chienpaomega": [
+      "doubles"
+    ],
+    "ironvaliantmega": [
+      "singles"
+    ]
+  },
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "chienpaomega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Hyper Cutter",
+      "run": "50124360059"
+    },
+    {
+      "focus": "tinglumega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Vessel of Ruin",
+      "run": "50124360059"
+    },
+    {
+      "focus": "tinglumega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 51,
+      "megaAbility": "Vessel of Ruin",
+      "run": "50124360059"
+    },
+    {
+      "focus": "chiyumega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 57.99999999999999,
+      "megaAbility": "Flame Body",
+      "run": "50124360059"
+    },
+    {
+      "focus": "chiyumega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 43,
+      "megaAbility": "Flame Body",
+      "run": "50124360059"
+    },
+    {
+      "focus": "roaringmoonmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 66,
+      "megaAbility": "Inner Focus",
+      "run": "50124360059"
+    },
+    {
+      "focus": "roaringmoonmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Inner Focus",
+      "run": "50124360059"
+    },
+    {
+      "focus": "ironvaliantmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 50,
+      "megaAbility": "Trace",
+      "run": "50124360059"
+    }
+  ],
+  "notes": "Ting-Lu, Chi-Yu and Roaring Moon approved both formats. Chien-Pao Singles and Iron Valiant Doubles approved pending their other format retests. No stats, abilities, typings, learnsets or new move bans."
+}

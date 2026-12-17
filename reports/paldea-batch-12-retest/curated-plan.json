@@ -1,0 +1,39 @@
+{
+  "status": "targeted retest pending",
+  "benchmarkRun": "50124360059",
+  "baselineCommit": "9e3ca081e097db28d08e789f0ed3b509cd4f6c1b",
+  "canonicalChanges": false,
+  "matrix": [
+    {
+      "focus": "chienpaomega",
+      "format": "doubles",
+      "variant": "suckerpunch-control"
+    },
+    {
+      "focus": "ironvaliantmega",
+      "format": "singles",
+      "variant": "verify-control"
+    }
+  ],
+  "cases": {
+    "chienpaomega:doubles:suckerpunch-control": {
+      "moves": [
+        "Icicle Crash",
+        "Sucker Punch",
+        "Sacred Sword",
+        "Protect"
+      ]
+    },
+    "ironvaliantmega:singles:verify-control": {
+      "moves": [
+        "Moonblast",
+        "Close Combat",
+        "Knock Off",
+        "Psychic"
+      ],
+      "replicate": true
+    }
+  },
+  "gamesPerConfiguration": 100,
+  "notes": "Chien-Pao Doubles uses Sucker Punch instead of Crunch; matched original panel, teams, RNG and other build details. Iron Valiant Singles unchanged, independent battle and AI RNG seeds; same matchup panel and lineups. No new permanent balance changes."
+}
