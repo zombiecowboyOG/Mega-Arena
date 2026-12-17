@@ -1,5 +1,5 @@
 {
-  "status": "baseline benchmark pending",
+  "status": "five approved; five targeted retests pending",
   "canonicalChanges": false,
   "candidates": {
     "slitherwingmega": {
@@ -92,11 +92,7 @@
         "First Impression",
         "Close Combat",
         "U-turn",
-        [
-          "Flare Blitz",
-          "Wild Charge",
-          "Morning Sun"
-        ]
+        "Flare Blitz"
       ],
       "doubles": [
         "First Impression",
@@ -130,11 +126,7 @@
       "doubles": [
         "Thunderbolt",
         "Earth Power",
-        [
-          "Electroweb",
-          "Thunder Wave",
-          "Volt Switch"
-        ],
+        "Electroweb",
         "Protect"
       ]
     },
@@ -154,16 +146,9 @@
         "Knock Off"
       ],
       "doubles": [
-        [
-          "High Horsepower",
-          "Stomping Tantrum",
-          "Earthquake"
-        ],
+        "High Horsepower",
         "Iron Head",
-        [
-          "Ice Spinner",
-          "Rock Slide"
-        ],
+        "Ice Spinner",
         "Protect"
       ]
     },
@@ -180,10 +165,7 @@
         "Hydro Pump",
         "Freeze-Dry",
         "Ice Beam",
-        [
-          "Encore",
-          "Flip Turn"
-        ]
+        "Encore"
       ],
       "doubles": [
         "Hydro Pump",
@@ -276,5 +258,81 @@
     "gamesPerConfiguration": 100,
     "standardPanel": 20
   },
-  "notes": "Slither Wing Swarm physical priority and pivot attacker; Sandy Shocks Magnet Pull fast special attacker with hazards and speed-control options; Iron Treads Steam Engine physical attacker and Singles spinner; Iron Bundle Download fast special attacker with Freeze-Dry and Doubles speed control; Iron Hands Iron Fist bulky punch attacker and Doubles Fake Out support. Legal movesets, real Mega transformations and prior approvals gate simulations. No canonical changes."
+  "notes": "Slither Wing Swarm physical priority and pivot attacker; Sandy Shocks Magnet Pull fast special attacker with hazards and speed-control options; Iron Treads Steam Engine physical attacker and Singles spinner; Iron Bundle Download fast special attacker with Freeze-Dry and Doubles speed control; Iron Hands Iron Fist bulky punch attacker and Doubles Fake Out support. Legal movesets, real Mega transformations and prior approvals gate simulations. No canonical changes.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "slitherwingmega",
+        "format": "doubles",
+        "variant": "verify-control"
+      },
+      {
+        "focus": "sandyshocksmega",
+        "format": "singles",
+        "variant": "verify-control"
+      },
+      {
+        "focus": "ironbundlemega",
+        "format": "doubles",
+        "variant": "icebeam-control"
+      },
+      {
+        "focus": "ironhandsmega",
+        "format": "singles",
+        "variant": "closecombat-control"
+      },
+      {
+        "focus": "ironhandsmega",
+        "format": "doubles",
+        "variant": "closecombat-control"
+      }
+    ],
+    "cases": {
+      "slitherwingmega:doubles:verify-control": {
+        "moves": [
+          "First Impression",
+          "Close Combat",
+          "Leech Life",
+          "Protect"
+        ],
+        "replicate": true
+      },
+      "sandyshocksmega:singles:verify-control": {
+        "moves": [
+          "Thunderbolt",
+          "Earth Power",
+          "Volt Switch",
+          "Spikes"
+        ],
+        "replicate": true
+      },
+      "ironbundlemega:doubles:icebeam-control": {
+        "moves": [
+          "Hydro Pump",
+          "Freeze-Dry",
+          "Ice Beam",
+          "Protect"
+        ]
+      },
+      "ironhandsmega:singles:closecombat-control": {
+        "moves": [
+          "Close Combat",
+          "Thunder Punch",
+          "Ice Punch",
+          "Swords Dance"
+        ]
+      },
+      "ironhandsmega:doubles:closecombat-control": {
+        "moves": [
+          "Fake Out",
+          "Close Combat",
+          "Thunder Punch",
+          "Protect"
+        ]
+      }
+    },
+    "baselineRun": "50044128425",
+    "gamesPerConfiguration": 100,
+    "notes": "All candidate moves verified against actual simulator legal pools from baseline workflow preflight. Slither Wing and Sandy Shocks retain exact original sets, lineups and opponents with independent battle and AI RNG seeds. Iron Bundle replaces only Icy Wind with Ice Beam. Iron Hands replaces only Drain Punch with Close Combat in both formats to isolate sustained healing from raw power. Matched retests retain all other moves, EVs, IVs, nature, lineups, opposing lineups and both original RNG streams. No canonical changes."
+  }
 }
