@@ -4,7 +4,8 @@
     "hydrapplemega",
     "gougingfiremega",
     "ironbouldermega",
-    "ironcrownmega"
+    "ironcrownmega",
+    "ragingboltmega"
   ],
   "approvedFormats": {
     "hydrapplemega": [
@@ -16,6 +17,7 @@
       "doubles"
     ],
     "ragingboltmega": [
+      "singles",
       "doubles"
     ],
     "ironbouldermega": [
@@ -152,6 +154,32 @@
           "Thunderclap",
           "Dragon Pulse",
           "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "singles": {
+        "species": "Raging Bolt",
+        "item": "RagingBoltite",
+        "ability": "Protosynthesis",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Thunderclap",
+          "Dragon Pulse",
+          "Volt Switch"
         ],
         "level": 100,
         "ivs": {
@@ -333,16 +361,25 @@
         "Steel",
         "Psychic"
       ]
+    },
+    "ragingboltmega": {
+      "stats": {
+        "hp": 125,
+        "atk": 83,
+        "def": 111,
+        "spa": 157,
+        "spd": 123,
+        "spe": 91
+      },
+      "ability": "Transistor",
+      "types": [
+        "Electric",
+        "Dragon"
+      ]
     }
   },
-  "pending": [
-    "ragingboltmega"
-  ],
-  "pendingFormats": {
-    "ragingboltmega": [
-      "singles"
-    ]
-  },
+  "pending": [],
+  "pendingFormats": {},
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -416,7 +453,16 @@
       "winRate": 60,
       "megaAbility": "Psychic Surge",
       "run": "50152639155"
+    },
+    {
+      "focus": "ragingboltmega",
+      "format": "singles",
+      "variant": "volt-switch-control",
+      "winRate": 66,
+      "megaAbility": "Transistor",
+      "run": "50154401121"
     }
   ],
-  "notes": "Approve Hydrapple, Gouging Fire, Iron Boulder and Iron Crown in both formats, plus Raging Bolt Doubles. Raging Bolt Singles 72% triggers an unchanged independent-seed verification and matched Volt Switch-for-Calm Mind move trial. No species, ability or learnset changes. Iron Boulder and Iron Crown Singles each had one turn-limited match excluded from their win-rate denominator."
+  "notes": "All ten configurations approved. Raging Bolt Singles adopts Volt Switch over Calm Mind (66% matched); Doubles unchanged (60%). Original Calm Mind Singles scored 72% and 70% with independent seeds (71% pooled); retain Calm Mind in the legal move pool for now, as the marginal overperformance does not establish a necessary ban. No species, stats, ability or learnset changes. Iron Boulder and Iron Crown Singles each had one turn-limited match excluded from their win-rate denominator.",
+  "finalRetestRun": "50154401121"
 }
