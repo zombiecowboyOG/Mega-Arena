@@ -4,8 +4,7 @@ import {Dex,Teams} from '@pkmn/sim';
 import {regularUnlockId,makeMod,customMegas,officialMegas,checkReleaseSet,releasedMegas,isPrimalEquivalent,isTotemForm,isMegaEquivalentItem,occupiesMegaSlot,megaBase,isOtherGimmickForm,isOtherGimmickItem,isOtherGimmickMove,unevolvedItems} from './roster.js';
 import {normalSpecies,buildCatalog,randomTeam,poolFor,doublesCatalog} from './builds.js';
 import {lateBattleStates} from './late-mega-mechanics.js';
-import {remainingMegaEntries} from './remaining-mega-entries.generated.js';
-const pendingBalance=new Set(remainingMegaEntries.map(([base])=>base).filter(base=>!['Wishiwashi','Araquanid','Mudsdale','Lurantis','Shiinotic','Emolga','Toxapex','Passimian','Bewear','Comfey','Salazzle','Tsareena','Oranguru','Palossand','Pyukumuku','Silvally','Minior','Minior-Meteor','Komala','Turtonator','Mimikyu','Togedemaru','Bruxish','Dhelmise','Kommo-o','Tapu Bulu','Tapu Fini','Tapu Koko','Tapu Lele','Solgaleo','Lunala','Nihilego','Xurkitree','Buzzwole','Pheromosa','Celesteela','Kartana','Guzzlord','Necrozma','Marshadow','Naganadel','Necrozma-Dusk-Mane','Necrozma-Dawn-Wings','Stakataka','Blacephalon','Melmetal','Rillaboom','Cinderace','Inteleon','Corviknight','Orbeetle','Greedent','Eldegoss','Drednaw','Dubwool','Coalossal','Thievul','Boltund','Appletun','Barraskewda','Toxtricity','Cramorant','Flapple','Sandaconda','Centiskorch','Hatterene','Grimmsnarl','Grapploct','Alcremie','Polteageist','Eiscue','Eiscue-Noice','Indeedee','Morpeko','Pincurchin','Frosmoth','Stonjourner','Indeedee-F','Sirfetch’d','Mr. Rime','Runerigus','Obstagoon','Perrserker','Cursola','Dracozolt','Dracovish','Arctovish','Dragapult','Arctozolt','Copperajah','Zacian','Urshifu','Urshifu-Rapid-Strike','Zarude','Zamazenta','Eternatus','Regieleki','Regidrago','Glastrier','Spectrier','Calyrex','Wyrdeer','Ursaluna','Basculegion','Basculegion-F','Kleavor','Sneasler','Overqwil','Enamorus-Therian','Ursaluna-Bloodmoon','Enamorus','Skeledirge','Quaquaval','Oinkologne-F','Meowscarada','Oinkologne','Maushold','Dachsbun','Lokix','Pawmot','Spidops','Squawkabilly','Ceruledge','Arboliva','Garganacl','Armarouge','Mabosstiff','Bellibolt','Kilowattrel','Brambleghast','Grafaiai','Toedscruel','Klawf','Rabsca','Tinkaton','Espathra','Bombirdier','Palafin','Palafin-Hero','Revavroom','Wugtrio','Cyclizar','Orthworm','Houndstone','Flamigo','Cetitan','Veluza','Annihilape','Clodsire','Dondozo','Farigiraf','Dudunsparce','Kingambit','Great Tusk','Brute Bonnet','Flutter Mane','Scream Tail','Iron Treads','Slither Wing','Sandy Shocks','Iron Bundle','Iron Hands'].includes(base)));
+import {pendingBalance} from './balance-approval-test-data.js';
 const battleOnlyMegaNames=new Set(['Darmanitan-Zen-Mega','Darmanitan-Galar-Zen-Mega','Meloetta-Pirouette-Mega','Aegislash-Blade-Mega',...[...lateBattleStates].map(base=>base+'-Mega')]);
 
 const dex=Dex.mod('megaarena',makeMod(Dex));
@@ -39,8 +38,8 @@ test('catalog contains every released Mega and supports separate base and Mega s
   }
   assert.ok(p?.mega,'Missing Mega preset: '+m.name);
   if(customMegas.some(c=>c.name===m.name)){
-   if(pendingBalance.has(m.base))assert.equal(p.source,'Approved design · competitive playtest pending',m.name);
-   else assert.ok(p.curated,'Missing custom Mega preset: '+m.name);
+   assert.equal(p.source,pendingBalance.has(m.base)?'Approved design · competitive playtest pending':'Approved custom Mega build',m.name);
+   if(!pendingBalance.has(m.base))assert.ok(p.curated,'Missing custom Mega preset: '+m.name);
   }
   assert.equal(p.set.species,megaBase(form));
   assert.ok(occupiesMegaSlot(dex,p.set));

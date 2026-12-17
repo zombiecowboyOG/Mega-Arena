@@ -1,0 +1,421 @@
+{
+  "benchmarkRun": "50138752205",
+  "approved": [
+    "okidogimega",
+    "fezandipitimega",
+    "ogerponmega",
+    "archaludonmega"
+  ],
+  "approvedFormats": {
+    "okidogimega": [
+      "singles",
+      "doubles"
+    ],
+    "munkidorimega": [
+      "singles"
+    ],
+    "fezandipitimega": [
+      "singles",
+      "doubles"
+    ],
+    "ogerponmega": [
+      "singles",
+      "doubles"
+    ],
+    "archaludonmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "okidogimega": {
+      "singles": {
+        "species": "Okidogi",
+        "item": "Okidogiite",
+        "ability": "Toxic Chain",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Drain Punch",
+          "Gunk Shot",
+          "Knock Off",
+          "Bulk Up"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Okidogi",
+        "item": "Okidogiite",
+        "ability": "Toxic Chain",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Drain Punch",
+          "Gunk Shot",
+          "Knock Off",
+          "Snarl"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "munkidorimega": {
+      "singles": {
+        "species": "Munkidori",
+        "item": "Munkidoriite",
+        "ability": "Toxic Chain",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Sludge Bomb",
+          "Psychic",
+          "Focus Blast",
+          "Nasty Plot"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "fezandipitimega": {
+      "singles": {
+        "species": "Fezandipiti",
+        "item": "Fezandipitiite",
+        "ability": "Toxic Chain",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Gunk Shot",
+          "Play Rough",
+          "Swords Dance",
+          "Roost"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Fezandipiti",
+        "item": "Fezandipitiite",
+        "ability": "Toxic Chain",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Gunk Shot",
+          "Play Rough",
+          "Icy Wind",
+          "Roost"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "ogerponmega": {
+      "singles": {
+        "species": "Ogerpon",
+        "item": "Ogerponite",
+        "ability": "Defiant",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Ivy Cudgel",
+          "Knock Off",
+          "Superpower",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Ogerpon",
+        "item": "Ogerponite",
+        "ability": "Defiant",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Ivy Cudgel",
+          "Knock Off",
+          "Follow Me",
+          "Spiky Shield"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "archaludonmega": {
+      "singles": {
+        "species": "Archaludon",
+        "item": "Archaludonite",
+        "ability": "Stamina",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flash Cannon",
+          "Draco Meteor",
+          "Body Press",
+          "Thunderbolt"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Archaludon",
+        "item": "Archaludonite",
+        "ability": "Stamina",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Flash Cannon",
+          "Dragon Pulse",
+          "Thunderbolt",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "approvedMegaDesigns": {
+    "okidogimega": {
+      "stats": {
+        "hp": 88,
+        "atk": 160,
+        "def": 140,
+        "spa": 58,
+        "spd": 119,
+        "spe": 90
+      },
+      "ability": "Toxic Chain",
+      "types": [
+        "Poison",
+        "Fighting"
+      ]
+    },
+    "fezandipitimega": {
+      "stats": {
+        "hp": 88,
+        "atk": 120,
+        "def": 102,
+        "spa": 95,
+        "spd": 145,
+        "spe": 105
+      },
+      "ability": "Dazzling",
+      "types": [
+        "Poison",
+        "Fairy"
+      ]
+    },
+    "ogerponmega": {
+      "stats": {
+        "hp": 80,
+        "atk": 150,
+        "def": 104,
+        "spa": 65,
+        "spd": 116,
+        "spe": 135
+      },
+      "ability": "Defiant",
+      "types": [
+        "Grass"
+      ]
+    },
+    "archaludonmega": {
+      "stats": {
+        "hp": 90,
+        "atk": 120,
+        "def": 155,
+        "spa": 160,
+        "spd": 90,
+        "spe": 85
+      },
+      "ability": "Stalwart",
+      "types": [
+        "Steel",
+        "Dragon"
+      ]
+    }
+  },
+  "pending": [
+    "munkidorimega"
+  ],
+  "pendingFormats": {
+    "munkidorimega": [
+      "doubles"
+    ]
+  },
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "okidogimega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 68,
+      "megaAbility": "Toxic Chain",
+      "run": "50138752205"
+    },
+    {
+      "focus": "okidogimega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Toxic Chain",
+      "run": "50138752205"
+    },
+    {
+      "focus": "munkidorimega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Merciless",
+      "run": "50138752205"
+    },
+    {
+      "focus": "fezandipitimega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Dazzling",
+      "run": "50138752205"
+    },
+    {
+      "focus": "fezandipitimega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Dazzling",
+      "run": "50138752205"
+    },
+    {
+      "focus": "ogerponmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 65,
+      "megaAbility": "Defiant",
+      "run": "50138752205"
+    },
+    {
+      "focus": "ogerponmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Defiant",
+      "run": "50138752205"
+    },
+    {
+      "focus": "archaludonmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Stalwart",
+      "run": "50138752205"
+    },
+    {
+      "focus": "archaludonmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Stalwart",
+      "run": "50138752205"
+    }
+  ],
+  "notes": "Approve nine of ten configurations. Okidogi, Fezandipiti, Ogerpon and Archaludon fully approved; Munkidori Singles approved, Doubles pending a matched Toxic Chain/Icy Wind support trial with regular Fezandipiti. Preserve all Mega stats, abilities, typing and move pools."
+}
