@@ -1,0 +1,422 @@
+{
+  "benchmarkRun": "50152639155",
+  "approved": [
+    "hydrapplemega",
+    "gougingfiremega",
+    "ironbouldermega",
+    "ironcrownmega"
+  ],
+  "approvedFormats": {
+    "hydrapplemega": [
+      "singles",
+      "doubles"
+    ],
+    "gougingfiremega": [
+      "singles",
+      "doubles"
+    ],
+    "ragingboltmega": [
+      "doubles"
+    ],
+    "ironbouldermega": [
+      "singles",
+      "doubles"
+    ],
+    "ironcrownmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "hydrapplemega": {
+      "singles": {
+        "species": "Hydrapple",
+        "item": "Hydrapplite",
+        "ability": "Regenerator",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Fickle Beam",
+          "Giga Drain",
+          "Earth Power",
+          "Recover"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Hydrapple",
+        "item": "Hydrapplite",
+        "ability": "Regenerator",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Fickle Beam",
+          "Giga Drain",
+          "Earth Power",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "gougingfiremega": {
+      "singles": {
+        "species": "Gouging Fire",
+        "item": "GougingFirite",
+        "ability": "Protosynthesis",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Heat Crash",
+          "Dragon Claw",
+          "Dragon Dance",
+          "Morning Sun"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Gouging Fire",
+        "item": "GougingFirite",
+        "ability": "Protosynthesis",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Heat Crash",
+          "Dragon Claw",
+          "Dragon Dance",
+          "Burning Bulwark"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "ragingboltmega": {
+      "doubles": {
+        "species": "Raging Bolt",
+        "item": "RagingBoltite",
+        "ability": "Protosynthesis",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Thunderclap",
+          "Dragon Pulse",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "ironbouldermega": {
+      "singles": {
+        "species": "Iron Boulder",
+        "item": "IronBoulderite",
+        "ability": "Quark Drive",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Mighty Cleave",
+          "Zen Headbutt",
+          "Close Combat",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Iron Boulder",
+        "item": "IronBoulderite",
+        "ability": "Quark Drive",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Mighty Cleave",
+          "Zen Headbutt",
+          "Close Combat",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "ironcrownmega": {
+      "singles": {
+        "species": "Iron Crown",
+        "item": "IronCrownite",
+        "ability": "Quark Drive",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Tachyon Cutter",
+          "Expanding Force",
+          "Focus Blast",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Iron Crown",
+        "item": "IronCrownite",
+        "ability": "Quark Drive",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Tachyon Cutter",
+          "Expanding Force",
+          "Focus Blast",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "approvedMegaDesigns": {
+    "hydrapplemega": {
+      "stats": {
+        "hp": 106,
+        "atk": 95,
+        "def": 140,
+        "spa": 155,
+        "spd": 110,
+        "spe": 34
+      },
+      "ability": "Dragon's Maw",
+      "types": [
+        "Grass",
+        "Dragon"
+      ]
+    },
+    "gougingfiremega": {
+      "stats": {
+        "hp": 105,
+        "atk": 140,
+        "def": 151,
+        "spa": 75,
+        "spd": 118,
+        "spe": 101
+      },
+      "ability": "Battle Armor",
+      "types": [
+        "Fire",
+        "Dragon"
+      ]
+    },
+    "ironbouldermega": {
+      "stats": {
+        "hp": 90,
+        "atk": 145,
+        "def": 120,
+        "spa": 78,
+        "spd": 115,
+        "spe": 142
+      },
+      "ability": "Clear Body",
+      "types": [
+        "Rock",
+        "Psychic"
+      ]
+    },
+    "ironcrownmega": {
+      "stats": {
+        "hp": 90,
+        "atk": 82,
+        "def": 120,
+        "spa": 152,
+        "spd": 126,
+        "spe": 120
+      },
+      "ability": "Psychic Surge",
+      "types": [
+        "Steel",
+        "Psychic"
+      ]
+    }
+  },
+  "pending": [
+    "ragingboltmega"
+  ],
+  "pendingFormats": {
+    "ragingboltmega": [
+      "singles"
+    ]
+  },
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "hydrapplemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 59,
+      "megaAbility": "Dragon's Maw",
+      "run": "50152639155"
+    },
+    {
+      "focus": "hydrapplemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 50,
+      "megaAbility": "Dragon's Maw",
+      "run": "50152639155"
+    },
+    {
+      "focus": "gougingfiremega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 63,
+      "megaAbility": "Battle Armor",
+      "run": "50152639155"
+    },
+    {
+      "focus": "gougingfiremega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 59,
+      "megaAbility": "Battle Armor",
+      "run": "50152639155"
+    },
+    {
+      "focus": "ragingboltmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Transistor",
+      "run": "50152639155"
+    },
+    {
+      "focus": "ironbouldermega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 61.61616161616161,
+      "megaAbility": "Clear Body",
+      "run": "50152639155"
+    },
+    {
+      "focus": "ironbouldermega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 51,
+      "megaAbility": "Clear Body",
+      "run": "50152639155"
+    },
+    {
+      "focus": "ironcrownmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 65.65656565656566,
+      "megaAbility": "Psychic Surge",
+      "run": "50152639155"
+    },
+    {
+      "focus": "ironcrownmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Psychic Surge",
+      "run": "50152639155"
+    }
+  ],
+  "notes": "Approve Hydrapple, Gouging Fire, Iron Boulder and Iron Crown in both formats, plus Raging Bolt Doubles. Raging Bolt Singles 72% triggers an unchanged independent-seed verification and matched Volt Switch-for-Calm Mind move trial. No species, ability or learnset changes. Iron Boulder and Iron Crown Singles each had one turn-limited match excluded from their win-rate denominator."
+}
