@@ -1,0 +1,563 @@
+{
+  "sourceCommit": "7cf03acd392bbee34445132f0fc3ead6409c3a93",
+  "workflowRun": "50130671301",
+  "summary": [
+    {
+      "focus": "chienpaomega",
+      "format": "doubles",
+      "variant": "verify-bulk-control",
+      "baselineStats": {
+        "hp": 80,
+        "atk": 155,
+        "def": 105,
+        "spa": 90,
+        "spd": 85,
+        "spe": 155
+      },
+      "previousStats": {
+        "hp": 80,
+        "atk": 155,
+        "def": 120,
+        "spa": 60,
+        "spd": 100,
+        "spe": 155
+      },
+      "previousWinRate": 39,
+      "previousRun": "50126994016",
+      "previousVariant": "bulk-control",
+      "previousAbility": "Hyper Cutter",
+      "scenarioSeedBasis": "independent",
+      "independentSeed": true,
+      "baselineRun": "50124360059",
+      "baselineVariant": "control",
+      "baselineWinRate": 37,
+      "set": {
+        "species": "Chien-Pao",
+        "item": "ChienPaoite",
+        "ability": "Sword of Ruin",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Icicle Crash",
+          "Sucker Punch",
+          "Sacred Sword",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 80,
+        "atk": 155,
+        "def": 120,
+        "spa": 60,
+        "spd": 100,
+        "spe": 155
+      },
+      "megaAbility": "Hyper Cutter",
+      "megaTypes": [
+        "Dark",
+        "Ice"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 46,
+      "losses": 54,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 46,
+      "transformed": 89,
+      "survived": 13,
+      "transformedCompleted": 89,
+      "averageDamage": 80.66894699833647,
+      "averageTurns": 14.07,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 89,
+        "totals": {
+          "activeTurns": 166,
+          "switchIns": 13,
+          "attackAttempts": 183,
+          "damagingActions": 128,
+          "directKOs": 59,
+          "setupKOs": 0,
+          "revengeKOs": 8,
+          "priorityKOs": 13,
+          "physicalTaken": 3247.840531561462,
+          "specialTaken": 4022.591362126246,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 32,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 7179.536282851947,
+          "multiKOBattles": 9
+        },
+        "averages": {
+          "activeTurns": 1.8651685393258426,
+          "switchIns": 0.14606741573033707,
+          "attackAttempts": 2.056179775280899,
+          "damagingActions": 1.4382022471910112,
+          "directKOs": 0.6629213483146067,
+          "setupKOs": 0,
+          "revengeKOs": 0.0898876404494382,
+          "priorityKOs": 0.14606741573033707,
+          "physicalTaken": 36.49259024226362,
+          "specialTaken": 45.19765575422748,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0.3595505617977528,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 80.66894699833648,
+          "multiKOBattles": 0.10112359550561797
+        },
+        "damagePerAttack": 39.232438704109
+      },
+      "utility": {
+        "moves": {
+          "Icicle Crash": 101,
+          "Protect": 37,
+          "Sucker Punch": 42,
+          "Sacred Sword": 40
+        },
+        "abilityEvents": {},
+        "poisonEvents": 3,
+        "partnerMoves": {},
+        "setupStages": {},
+        "formMoves": {
+          "chienpaomega:Icicle Crash": 101,
+          "chienpaomega:Protect": 37,
+          "chienpaomega:Sucker Punch": 42,
+          "chienpaomega:Sacred Sword": 40
+        },
+        "formEntries": {
+          "chienpaomega": 165
+        }
+      },
+      "errors": [],
+      "sourceCommit": "7cf03acd392bbee34445132f0fc3ead6409c3a93",
+      "workflowRun": "50130671301"
+    },
+    {
+      "focus": "ironvaliantmega",
+      "format": "singles",
+      "variant": "synchronize-control",
+      "baselineStats": {
+        "hp": 74,
+        "atk": 145,
+        "def": 110,
+        "spa": 145,
+        "spd": 80,
+        "spe": 136
+      },
+      "previousStats": {
+        "hp": 74,
+        "atk": 140,
+        "def": 110,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
+      "previousWinRate": 75,
+      "previousRun": "50126994016",
+      "previousVariant": "offense-speed-control",
+      "previousAbility": "Trace",
+      "scenarioSeedBasis": "matched-previous",
+      "independentSeed": false,
+      "baselineRun": "50124360059",
+      "baselineVariant": "control",
+      "baselineWinRate": 75,
+      "set": {
+        "species": "Iron Valiant",
+        "item": "IronValiantite",
+        "ability": "Quark Drive",
+        "nature": "Naive",
+        "evs": {
+          "atk": 128,
+          "spa": 128,
+          "spe": 252
+        },
+        "moves": [
+          "Moonblast",
+          "Close Combat",
+          "Knock Off",
+          "Psychic"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 74,
+        "atk": 140,
+        "def": 110,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
+      "megaAbility": "Synchronize",
+      "megaTypes": [
+        "Fairy",
+        "Fighting"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 75,
+      "losses": 25,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 75,
+      "transformed": 82,
+      "survived": 36,
+      "transformedCompleted": 82,
+      "averageDamage": 150.04327861181633,
+      "averageTurns": 28.13,
+      "averageActivations": 0.12195121951219512,
+      "rolePerformance": {
+        "samples": 82,
+        "totals": {
+          "activeTurns": 273,
+          "switchIns": 52,
+          "attackAttempts": 277,
+          "damagingActions": 267,
+          "directKOs": 121,
+          "setupKOs": 0,
+          "revengeKOs": 6,
+          "priorityKOs": 0,
+          "physicalTaken": 2213.8408304498266,
+          "specialTaken": 2215.570934256055,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 13,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 12303.54884616894,
+          "multiKOBattles": 35
+        },
+        "averages": {
+          "activeTurns": 3.3292682926829267,
+          "switchIns": 0.6341463414634146,
+          "attackAttempts": 3.3780487804878048,
+          "damagingActions": 3.2560975609756095,
+          "directKOs": 1.475609756097561,
+          "setupKOs": 0,
+          "revengeKOs": 0.07317073170731707,
+          "priorityKOs": 0,
+          "physicalTaken": 26.998058907924715,
+          "specialTaken": 27.01915773482994,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.15853658536585366,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 150.04327861181633,
+          "multiKOBattles": 0.4268292682926829
+        },
+        "damagePerAttack": 44.41714384898534
+      },
+      "utility": {
+        "moves": {
+          "Moonblast": 79,
+          "Psychic": 39,
+          "Close Combat": 103,
+          "Knock Off": 56
+        },
+        "abilityEvents": {
+          "ability: Synchronize": 10
+        },
+        "poisonEvents": 5,
+        "partnerMoves": {},
+        "setupStages": {},
+        "formMoves": {
+          "ironvaliantmega:Moonblast": 79,
+          "ironvaliantmega:Psychic": 39,
+          "ironvaliantmega:Close Combat": 103,
+          "ironvaliantmega:Knock Off": 56
+        },
+        "formEntries": {
+          "ironvaliantmega": 128
+        }
+      },
+      "errors": [],
+      "sourceCommit": "7cf03acd392bbee34445132f0fc3ead6409c3a93",
+      "workflowRun": "50130671301"
+    },
+    {
+      "focus": "ironvaliantmega",
+      "format": "doubles",
+      "variant": "synchronize-control",
+      "baselineStats": {
+        "hp": 74,
+        "atk": 145,
+        "def": 110,
+        "spa": 145,
+        "spd": 80,
+        "spe": 136
+      },
+      "previousStats": {
+        "hp": 74,
+        "atk": 140,
+        "def": 110,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
+      "previousWinRate": 48,
+      "previousRun": "50126994016",
+      "previousVariant": "offense-speed-control",
+      "previousAbility": "Trace",
+      "scenarioSeedBasis": "matched-previous",
+      "independentSeed": false,
+      "baselineRun": "50124360059",
+      "baselineVariant": "control",
+      "baselineWinRate": 50,
+      "set": {
+        "species": "Iron Valiant",
+        "item": "IronValiantite",
+        "ability": "Quark Drive",
+        "nature": "Naive",
+        "evs": {
+          "atk": 128,
+          "spa": 128,
+          "spe": 252
+        },
+        "moves": [
+          "Dazzling Gleam",
+          "Close Combat",
+          "Knock Off",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 74,
+        "atk": 140,
+        "def": 110,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
+      "megaAbility": "Synchronize",
+      "megaTypes": [
+        "Fairy",
+        "Fighting"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 46,
+      "losses": 54,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 46,
+      "transformed": 90,
+      "survived": 14,
+      "transformedCompleted": 90,
+      "averageDamage": 103.98104526139429,
+      "averageTurns": 13.11,
+      "averageActivations": 0.05555555555555555,
+      "rolePerformance": {
+        "samples": 90,
+        "totals": {
+          "activeTurns": 152,
+          "switchIns": 11,
+          "attackAttempts": 177,
+          "damagingActions": 161,
+          "directKOs": 84,
+          "setupKOs": 0,
+          "revengeKOs": 12,
+          "priorityKOs": 0,
+          "physicalTaken": 3178.2006920415224,
+          "specialTaken": 4235.98615916955,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 35,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 9358.294073525485,
+          "multiKOBattles": 20
+        },
+        "averages": {
+          "activeTurns": 1.6888888888888889,
+          "switchIns": 0.12222222222222222,
+          "attackAttempts": 1.9666666666666666,
+          "damagingActions": 1.788888888888889,
+          "directKOs": 0.9333333333333333,
+          "setupKOs": 0,
+          "revengeKOs": 0.13333333333333333,
+          "priorityKOs": 0,
+          "physicalTaken": 35.31334102268358,
+          "specialTaken": 47.066512879661666,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0.3888888888888889,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 103.98104526139429,
+          "multiKOBattles": 0.2222222222222222
+        },
+        "damagePerAttack": 52.87171792952252
+      },
+      "utility": {
+        "moves": {
+          "Dazzling Gleam": 80,
+          "Close Combat": 81,
+          "Knock Off": 16,
+          "Protect": 33
+        },
+        "abilityEvents": {
+          "ability: Synchronize": 5
+        },
+        "poisonEvents": 7,
+        "partnerMoves": {},
+        "setupStages": {},
+        "formMoves": {
+          "ironvaliantmega:Dazzling Gleam": 80,
+          "ironvaliantmega:Close Combat": 81,
+          "ironvaliantmega:Knock Off": 16,
+          "ironvaliantmega:Protect": 33
+        },
+        "formEntries": {
+          "ironvaliantmega": 166
+        }
+      },
+      "errors": [],
+      "sourceCommit": "7cf03acd392bbee34445132f0fc3ead6409c3a93",
+      "workflowRun": "50130671301"
+    }
+  ],
+  "missing": []
+}
