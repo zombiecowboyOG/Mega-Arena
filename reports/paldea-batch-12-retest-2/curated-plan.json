@@ -1,0 +1,91 @@
+{
+  "status": "second targeted retest pending",
+  "originalBenchmark": "50124360059",
+  "previousRetest": "50125579006",
+  "canonicalChanges": false,
+  "matrix": [
+    {
+      "focus": "chienpaomega",
+      "format": "singles",
+      "variant": "bulk-control"
+    },
+    {
+      "focus": "chienpaomega",
+      "format": "doubles",
+      "variant": "bulk-control"
+    },
+    {
+      "focus": "ironvaliantmega",
+      "format": "singles",
+      "variant": "offense-speed-control"
+    },
+    {
+      "focus": "ironvaliantmega",
+      "format": "doubles",
+      "variant": "offense-speed-control"
+    }
+  ],
+  "cases": {
+    "chienpaomega:singles:bulk-control": {
+      "moves": [
+        "Icicle Crash",
+        "Crunch",
+        "Sacred Sword",
+        "Swords Dance"
+      ],
+      "stats": {
+        "def": 120,
+        "spa": 60,
+        "spd": 100
+      },
+      "previousVariant": null
+    },
+    "chienpaomega:doubles:bulk-control": {
+      "moves": [
+        "Icicle Crash",
+        "Sucker Punch",
+        "Sacred Sword",
+        "Protect"
+      ],
+      "stats": {
+        "def": 120,
+        "spa": 60,
+        "spd": 100
+      },
+      "previousVariant": "suckerpunch-control"
+    },
+    "ironvaliantmega:singles:offense-speed-control": {
+      "moves": [
+        "Moonblast",
+        "Close Combat",
+        "Knock Off",
+        "Psychic"
+      ],
+      "stats": {
+        "atk": 140,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
+      "replicate": true,
+      "previousVariant": "verify-control"
+    },
+    "ironvaliantmega:doubles:offense-speed-control": {
+      "moves": [
+        "Dazzling Gleam",
+        "Close Combat",
+        "Knock Off",
+        "Protect"
+      ],
+      "stats": {
+        "atk": 140,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
+      "previousVariant": null
+    }
+  },
+  "gamesPerConfiguration": 100,
+  "notes": "Chien-Pao 80/155/120/60/100/155; Iron Valiant 74/140/110/140/100/126. Retain each format's most recently tested moves (including Chien-Pao Sucker Punch in Doubles). Match original or preceding battle and AI seeds, partner and opponent sets. No permanent stat, ability, typing, or move pool changes."
+}
