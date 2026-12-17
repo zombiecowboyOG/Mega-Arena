@@ -1,0 +1,1489 @@
+{
+  "sourceCommit": "8439b3d2fce0f311e3942bcc648432cf861f27d2",
+  "workflowRun": "50157193859",
+  "summary": [
+    {
+      "focus": "wishiwashimega",
+      "format": "singles",
+      "variant": "control",
+      "megaStats": {
+        "hp": 45,
+        "atk": 40,
+        "def": 40,
+        "spa": 45,
+        "spd": 45,
+        "spe": 60
+      },
+      "megaAbility": "Schooling",
+      "battleForms": {
+        "Wishiwashi-Mega": {
+          "stats": {
+            "hp": 45,
+            "atk": 40,
+            "def": 40,
+            "spa": 45,
+            "spd": 45,
+            "spe": 60
+          },
+          "ability": "Schooling",
+          "types": [
+            "Water"
+          ]
+        },
+        "Wishiwashi-School-Mega": {
+          "stats": {
+            "hp": 45,
+            "atk": 160,
+            "def": 150,
+            "spa": 165,
+            "spd": 155,
+            "spe": 45
+          },
+          "ability": "Schooling",
+          "types": [
+            "Water"
+          ]
+        }
+      },
+      "megaTypes": [
+        "Water"
+      ],
+      "addedMoves": [],
+      "set": {
+        "species": "Wishiwashi",
+        "item": "Wishiwashite",
+        "ability": "Schooling",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Surf",
+          "Rest",
+          "U-turn",
+          "Ice Beam"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 54,
+      "losses": 46,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 54,
+      "transformed": 64,
+      "survived": 17,
+      "transformedCompleted": 64,
+      "averageDamage": 93.74637485050816,
+      "averageTurns": 24.18,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 64,
+        "totals": {
+          "activeTurns": 211,
+          "switchIns": 52,
+          "attackAttempts": 199,
+          "damagingActions": 195,
+          "directKOs": 51,
+          "setupKOs": 0,
+          "revengeKOs": 14,
+          "priorityKOs": 0,
+          "physicalTaken": 1934.013605442177,
+          "specialTaken": 3096.938775510204,
+          "healing": 6.122448979591837,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 1,
+          "protectionEvents": 0,
+          "pivotExits": 26,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 5999.767990432522,
+          "multiKOBattles": 16
+        },
+        "averages": {
+          "activeTurns": 3.296875,
+          "switchIns": 0.8125,
+          "attackAttempts": 3.109375,
+          "damagingActions": 3.046875,
+          "directKOs": 0.796875,
+          "setupKOs": 0,
+          "revengeKOs": 0.21875,
+          "priorityKOs": 0,
+          "physicalTaken": 30.218962585034017,
+          "specialTaken": 48.389668367346935,
+          "healing": 0.09566326530612246,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0.015625,
+          "protectionEvents": 0,
+          "pivotExits": 0.40625,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 93.74637485050816,
+          "multiKOBattles": 0.25
+        },
+        "damagePerAttack": 30.149587891620715
+      },
+      "utility": {
+        "moves": {
+          "U-turn": 42,
+          "Surf": 117,
+          "Ice Beam": 40
+        },
+        "abilityEvents": {},
+        "formMoves": {
+          "wishiwashischoolmega:U-turn": 34,
+          "wishiwashischoolmega:Surf": 108,
+          "wishiwashischoolmega:Ice Beam": 38,
+          "wishiwashimega:U-turn": 8,
+          "wishiwashimega:Surf": 9,
+          "wishiwashimega:Ice Beam": 2
+        },
+        "formEntries": {
+          "wishiwashi": 64,
+          "wishiwashischool": 64,
+          "wishiwashimega": 159,
+          "wishiwashischoolmega": 120
+        },
+        "poisonEvents": 1
+      },
+      "errors": [],
+      "sourceCommit": "8439b3d2fce0f311e3942bcc648432cf861f27d2",
+      "workflowRun": "50157193859"
+    },
+    {
+      "focus": "wishiwashimega",
+      "format": "doubles",
+      "variant": "control",
+      "megaStats": {
+        "hp": 45,
+        "atk": 40,
+        "def": 40,
+        "spa": 45,
+        "spd": 45,
+        "spe": 60
+      },
+      "megaAbility": "Schooling",
+      "battleForms": {
+        "Wishiwashi-Mega": {
+          "stats": {
+            "hp": 45,
+            "atk": 40,
+            "def": 40,
+            "spa": 45,
+            "spd": 45,
+            "spe": 60
+          },
+          "ability": "Schooling",
+          "types": [
+            "Water"
+          ]
+        },
+        "Wishiwashi-School-Mega": {
+          "stats": {
+            "hp": 45,
+            "atk": 160,
+            "def": 150,
+            "spa": 165,
+            "spd": 155,
+            "spe": 45
+          },
+          "ability": "Schooling",
+          "types": [
+            "Water"
+          ]
+        }
+      },
+      "megaTypes": [
+        "Water"
+      ],
+      "addedMoves": [],
+      "set": {
+        "species": "Wishiwashi",
+        "item": "Wishiwashite",
+        "ability": "Schooling",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "U-turn",
+          "Ice Beam",
+          "Muddy Water",
+          "Helping Hand"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 48,
+      "losses": 52,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 48,
+      "transformed": 86,
+      "survived": 32,
+      "transformedCompleted": 86,
+      "averageDamage": 61.09399968402708,
+      "averageTurns": 11.69,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 86,
+        "totals": {
+          "activeTurns": 241,
+          "switchIns": 20,
+          "attackAttempts": 161,
+          "damagingActions": 138,
+          "directKOs": 45,
+          "setupKOs": 0,
+          "revengeKOs": 6,
+          "priorityKOs": 0,
+          "physicalTaken": 2495.2380952380954,
+          "specialTaken": 3915.6462585034005,
+          "healing": 0,
+          "allyHealing": 31.07344632768362,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 3,
+          "foeDebuffStages": 16,
+          "foeStatuses": 1,
+          "protectionEvents": 0,
+          "pivotExits": 22,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 5254.083972826329,
+          "multiKOBattles": 13
+        },
+        "averages": {
+          "activeTurns": 2.802325581395349,
+          "switchIns": 0.23255813953488372,
+          "attackAttempts": 1.872093023255814,
+          "damagingActions": 1.6046511627906976,
+          "directKOs": 0.5232558139534884,
+          "setupKOs": 0,
+          "revengeKOs": 0.06976744186046512,
+          "priorityKOs": 0,
+          "physicalTaken": 29.01439645625692,
+          "specialTaken": 45.53077044771396,
+          "healing": 0,
+          "allyHealing": 0.36131914334515836,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.03488372093023256,
+          "foeDebuffStages": 0.18604651162790697,
+          "foeStatuses": 0.011627906976744186,
+          "protectionEvents": 0,
+          "pivotExits": 0.2558139534883721,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 61.09399968402708,
+          "multiKOBattles": 0.1511627906976744
+        },
+        "damagePerAttack": 32.634061943020676
+      },
+      "utility": {
+        "moves": {
+          "U-turn": 37,
+          "Helping Hand": 97,
+          "Muddy Water": 76,
+          "Ice Beam": 49
+        },
+        "abilityEvents": {},
+        "formMoves": {
+          "wishiwashischoolmega:U-turn": 37,
+          "wishiwashischoolmega:Helping Hand": 80,
+          "wishiwashischoolmega:Muddy Water": 73,
+          "wishiwashischoolmega:Ice Beam": 49,
+          "wishiwashimega:Helping Hand": 17,
+          "wishiwashimega:Muddy Water": 2,
+          "wishiwashischool:Muddy Water": 1
+        },
+        "formEntries": {
+          "wishiwashi": 86,
+          "wishiwashischool": 86,
+          "wishiwashimega": 165,
+          "wishiwashischoolmega": 132
+        },
+        "poisonEvents": 1
+      },
+      "errors": [],
+      "sourceCommit": "8439b3d2fce0f311e3942bcc648432cf861f27d2",
+      "workflowRun": "50157193859"
+    },
+    {
+      "focus": "terapagosmega",
+      "format": "singles",
+      "variant": "control",
+      "megaStats": {
+        "hp": 90,
+        "atk": 75,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "megaAbility": "Tera Shift",
+      "battleForms": {
+        "Terapagos-Mega": {
+          "stats": {
+            "hp": 90,
+            "atk": 75,
+            "def": 110,
+            "spa": 95,
+            "spd": 110,
+            "spe": 70
+          },
+          "ability": "Tera Shift",
+          "types": [
+            "Normal"
+          ]
+        },
+        "Terapagos-Terastal-Mega": {
+          "stats": {
+            "hp": 95,
+            "atk": 120,
+            "def": 130,
+            "spa": 135,
+            "spd": 140,
+            "spe": 80
+          },
+          "ability": "Tera Shell",
+          "types": [
+            "Normal"
+          ]
+        }
+      },
+      "megaTypes": [
+        "Normal"
+      ],
+      "addedMoves": [],
+      "set": {
+        "species": "Terapagos",
+        "item": "Terapagosite",
+        "ability": "Tera Shift",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Tera Starstorm",
+          "Earth Power",
+          "Calm Mind",
+          "Rest"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 60,
+      "losses": 40,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 60,
+      "transformed": 74,
+      "survived": 25,
+      "transformedCompleted": 74,
+      "averageDamage": 114.3618228989974,
+      "averageTurns": 27.39,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 74,
+        "totals": {
+          "activeTurns": 350,
+          "switchIns": 24,
+          "attackAttempts": 227,
+          "damagingActions": 176,
+          "directKOs": 72,
+          "setupKOs": 9,
+          "revengeKOs": 12,
+          "priorityKOs": 0,
+          "physicalTaken": 2540.8629441624366,
+          "specialTaken": 2477.1573604060914,
+          "healing": 156.6307106598985,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 92,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 6,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 8462.774894525808,
+          "multiKOBattles": 19
+        },
+        "averages": {
+          "activeTurns": 4.72972972972973,
+          "switchIns": 0.32432432432432434,
+          "attackAttempts": 3.0675675675675675,
+          "damagingActions": 2.3783783783783785,
+          "directKOs": 0.972972972972973,
+          "setupKOs": 0.12162162162162163,
+          "revengeKOs": 0.16216216216216217,
+          "priorityKOs": 0,
+          "physicalTaken": 34.33598573192482,
+          "specialTaken": 33.47509946494718,
+          "healing": 2.1166312251337636,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 1.2432432432432432,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.08108108108108109,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 114.3618228989974,
+          "multiKOBattles": 0.25675675675675674
+        },
+        "damagePerAttack": 37.28094667191986
+      },
+      "utility": {
+        "moves": {
+          "Tera Starstorm": 118,
+          "Earth Power": 105,
+          "Calm Mind": 110,
+          "Rest": 9,
+          "Struggle": 4
+        },
+        "abilityEvents": {
+          "ability: Tera Shift": 75,
+          "ability: Tera Shell": 22
+        },
+        "formMoves": {
+          "terapagosterastalmega:Tera Starstorm": 118,
+          "terapagosterastalmega:Earth Power": 105,
+          "terapagosterastalmega:Calm Mind": 110,
+          "terapagosterastalmega:Rest": 9,
+          "terapagosterastalmega:Struggle": 4
+        },
+        "formEntries": {
+          "terapagos": 75,
+          "terapagosterastal": 75,
+          "terapagosmega": 74,
+          "terapagosterastalmega": 147
+        },
+        "poisonEvents": 21
+      },
+      "errors": [],
+      "sourceCommit": "8439b3d2fce0f311e3942bcc648432cf861f27d2",
+      "workflowRun": "50157193859"
+    },
+    {
+      "focus": "terapagosmega",
+      "format": "singles",
+      "variant": "legendary",
+      "megaStats": {
+        "hp": 90,
+        "atk": 75,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "megaAbility": "Tera Shift",
+      "battleForms": {
+        "Terapagos-Mega": {
+          "stats": {
+            "hp": 90,
+            "atk": 75,
+            "def": 110,
+            "spa": 95,
+            "spd": 110,
+            "spe": 70
+          },
+          "ability": "Tera Shift",
+          "types": [
+            "Normal"
+          ]
+        },
+        "Terapagos-Terastal-Mega": {
+          "stats": {
+            "hp": 95,
+            "atk": 120,
+            "def": 130,
+            "spa": 135,
+            "spd": 140,
+            "spe": 80
+          },
+          "ability": "Tera Shell",
+          "types": [
+            "Normal"
+          ]
+        }
+      },
+      "megaTypes": [
+        "Normal"
+      ],
+      "addedMoves": [],
+      "set": {
+        "species": "Terapagos",
+        "item": "Terapagosite",
+        "ability": "Tera Shift",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Tera Starstorm",
+          "Earth Power",
+          "Calm Mind",
+          "Rest"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "panel": [
+        "lugiamega",
+        "hoohmega",
+        "dialgamega",
+        "palkiamega",
+        "giratinamega",
+        "reshirammega",
+        "zekrommega",
+        "xerneasmega",
+        "yveltalmega",
+        "mewtwomegay"
+      ],
+      "games": 100,
+      "wins": 50,
+      "losses": 50,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 50,
+      "transformed": 83,
+      "survived": 25,
+      "transformedCompleted": 83,
+      "averageDamage": 148.99866012861884,
+      "averageTurns": 29.55,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 83,
+        "totals": {
+          "activeTurns": 335,
+          "switchIns": 50,
+          "attackAttempts": 294,
+          "damagingActions": 258,
+          "directKOs": 89,
+          "setupKOs": 16,
+          "revengeKOs": 17,
+          "priorityKOs": 0,
+          "physicalTaken": 3798.730964467006,
+          "specialTaken": 2451.5228426395947,
+          "healing": 206.53817681895092,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 52,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 1,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 12366.888790675363,
+          "multiKOBattles": 24
+        },
+        "averages": {
+          "activeTurns": 4.036144578313253,
+          "switchIns": 0.6024096385542169,
+          "attackAttempts": 3.5421686746987953,
+          "damagingActions": 3.108433734939759,
+          "directKOs": 1.072289156626506,
+          "setupKOs": 0.1927710843373494,
+          "revengeKOs": 0.20481927710843373,
+          "priorityKOs": 0,
+          "physicalTaken": 45.76784294538561,
+          "specialTaken": 29.53641979083849,
+          "healing": 2.488411768903023,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.6265060240963856,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.012048192771084338,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 148.99866012861884,
+          "multiKOBattles": 0.2891566265060241
+        },
+        "damagePerAttack": 42.06424758733117
+      },
+      "utility": {
+        "moves": {
+          "Earth Power": 98,
+          "Tera Starstorm": 196,
+          "Calm Mind": 26,
+          "Rest": 2
+        },
+        "abilityEvents": {
+          "ability: Tera Shift": 83,
+          "ability: Tera Shell": 20
+        },
+        "formMoves": {
+          "terapagosterastalmega:Earth Power": 98,
+          "terapagosterastalmega:Tera Starstorm": 196,
+          "terapagosterastalmega:Calm Mind": 26,
+          "terapagosterastalmega:Rest": 2
+        },
+        "formEntries": {
+          "terapagos": 83,
+          "terapagosterastal": 83,
+          "terapagosmega": 83,
+          "terapagosterastalmega": 191
+        },
+        "poisonEvents": 30
+      },
+      "errors": [],
+      "sourceCommit": "8439b3d2fce0f311e3942bcc648432cf861f27d2",
+      "workflowRun": "50157193859"
+    },
+    {
+      "focus": "terapagosmega",
+      "format": "doubles",
+      "variant": "control",
+      "megaStats": {
+        "hp": 90,
+        "atk": 75,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "megaAbility": "Tera Shift",
+      "battleForms": {
+        "Terapagos-Mega": {
+          "stats": {
+            "hp": 90,
+            "atk": 75,
+            "def": 110,
+            "spa": 95,
+            "spd": 110,
+            "spe": 70
+          },
+          "ability": "Tera Shift",
+          "types": [
+            "Normal"
+          ]
+        },
+        "Terapagos-Terastal-Mega": {
+          "stats": {
+            "hp": 95,
+            "atk": 120,
+            "def": 130,
+            "spa": 135,
+            "spd": 140,
+            "spe": 80
+          },
+          "ability": "Tera Shell",
+          "types": [
+            "Normal"
+          ]
+        }
+      },
+      "megaTypes": [
+        "Normal"
+      ],
+      "addedMoves": [],
+      "set": {
+        "species": "Terapagos",
+        "item": "Terapagosite",
+        "ability": "Tera Shift",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Tera Starstorm",
+          "Earth Power",
+          "Calm Mind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 57,
+      "losses": 43,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 56.99999999999999,
+      "transformed": 99,
+      "survived": 44,
+      "transformedCompleted": 99,
+      "averageDamage": 221.81230355308222,
+      "averageTurns": 12.97,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 99,
+        "totals": {
+          "activeTurns": 607,
+          "switchIns": 12,
+          "attackAttempts": 504,
+          "damagingActions": 387,
+          "directKOs": 208,
+          "setupKOs": 43,
+          "revengeKOs": 7,
+          "priorityKOs": 0,
+          "physicalTaken": 3511.675126903553,
+          "specialTaken": 3246.700507614213,
+          "healing": 95.70378595600675,
+          "allyHealing": 161.10343501619013,
+          "friendlyDamage": 0,
+          "selfBoostStages": 82,
+          "allyBoostStages": 3,
+          "foeDebuffStages": 7,
+          "foeStatuses": 0,
+          "protectionEvents": 38,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 21959.418051755143,
+          "multiKOBattles": 61
+        },
+        "averages": {
+          "activeTurns": 6.1313131313131315,
+          "switchIns": 0.12121212121212122,
+          "attackAttempts": 5.090909090909091,
+          "damagingActions": 3.909090909090909,
+          "directKOs": 2.101010101010101,
+          "setupKOs": 0.43434343434343436,
+          "revengeKOs": 0.0707070707070707,
+          "priorityKOs": 0,
+          "physicalTaken": 35.471465928318715,
+          "specialTaken": 32.794954622365786,
+          "healing": 0.9667049086465329,
+          "allyHealing": 1.6273074244059609,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.8282828282828283,
+          "allyBoostStages": 0.030303030303030304,
+          "foeDebuffStages": 0.0707070707070707,
+          "foeStatuses": 0,
+          "protectionEvents": 0.3838383838383838,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 221.81230355308224,
+          "multiKOBattles": 0.6161616161616161
+        },
+        "damagePerAttack": 43.570273912212585
+      },
+      "utility": {
+        "moves": {
+          "Tera Starstorm": 305,
+          "Earth Power": 199,
+          "Calm Mind": 41,
+          "Protect": 62
+        },
+        "abilityEvents": {
+          "ability: Tera Shift": 99,
+          "ability: Tera Shell": 30
+        },
+        "formMoves": {
+          "terapagosterastalmega:Tera Starstorm": 305,
+          "terapagosterastalmega:Earth Power": 199,
+          "terapagosterastalmega:Calm Mind": 41,
+          "terapagosterastalmega:Protect": 62
+        },
+        "formEntries": {
+          "terapagos": 99,
+          "terapagosterastal": 99,
+          "terapagosmega": 99,
+          "terapagosterastalmega": 166
+        },
+        "poisonEvents": 5
+      },
+      "errors": [],
+      "sourceCommit": "8439b3d2fce0f311e3942bcc648432cf861f27d2",
+      "workflowRun": "50157193859"
+    },
+    {
+      "focus": "terapagosmega",
+      "format": "doubles",
+      "variant": "legendary",
+      "megaStats": {
+        "hp": 90,
+        "atk": 75,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "megaAbility": "Tera Shift",
+      "battleForms": {
+        "Terapagos-Mega": {
+          "stats": {
+            "hp": 90,
+            "atk": 75,
+            "def": 110,
+            "spa": 95,
+            "spd": 110,
+            "spe": 70
+          },
+          "ability": "Tera Shift",
+          "types": [
+            "Normal"
+          ]
+        },
+        "Terapagos-Terastal-Mega": {
+          "stats": {
+            "hp": 95,
+            "atk": 120,
+            "def": 130,
+            "spa": 135,
+            "spd": 140,
+            "spe": 80
+          },
+          "ability": "Tera Shell",
+          "types": [
+            "Normal"
+          ]
+        }
+      },
+      "megaTypes": [
+        "Normal"
+      ],
+      "addedMoves": [],
+      "set": {
+        "species": "Terapagos",
+        "item": "Terapagosite",
+        "ability": "Tera Shift",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Tera Starstorm",
+          "Earth Power",
+          "Calm Mind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "panel": [
+        "lugiamega",
+        "hoohmega",
+        "dialgamega",
+        "palkiamega",
+        "giratinamega",
+        "reshirammega",
+        "zekrommega",
+        "xerneasmega",
+        "yveltalmega",
+        "mewtwomegay"
+      ],
+      "games": 100,
+      "wins": 45,
+      "losses": 55,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 45,
+      "transformed": 100,
+      "survived": 34,
+      "transformedCompleted": 100,
+      "averageDamage": 196.30158226347365,
+      "averageTurns": 12.15,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 100,
+        "totals": {
+          "activeTurns": 599,
+          "switchIns": 10,
+          "attackAttempts": 492,
+          "damagingActions": 345,
+          "directKOs": 198,
+          "setupKOs": 40,
+          "revengeKOs": 13,
+          "priorityKOs": 0,
+          "physicalTaken": 3710.4060913705584,
+          "specialTaken": 4119.289340101523,
+          "healing": 394.41095600676823,
+          "allyHealing": 220.90125298781078,
+          "friendlyDamage": 0,
+          "selfBoostStages": 96,
+          "allyBoostStages": 3,
+          "foeDebuffStages": 8,
+          "foeStatuses": 0,
+          "protectionEvents": 47,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 19630.158226347365,
+          "multiKOBattles": 60
+        },
+        "averages": {
+          "activeTurns": 5.99,
+          "switchIns": 0.1,
+          "attackAttempts": 4.92,
+          "damagingActions": 3.45,
+          "directKOs": 1.98,
+          "setupKOs": 0.4,
+          "revengeKOs": 0.13,
+          "priorityKOs": 0,
+          "physicalTaken": 37.10406091370558,
+          "specialTaken": 41.192893401015226,
+          "healing": 3.944109560067682,
+          "allyHealing": 2.2090125298781076,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.96,
+          "allyBoostStages": 0.03,
+          "foeDebuffStages": 0.08,
+          "foeStatuses": 0,
+          "protectionEvents": 0.47,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 196.30158226347365,
+          "multiKOBattles": 0.6
+        },
+        "damagePerAttack": 39.89869558200684
+      },
+      "utility": {
+        "moves": {
+          "Earth Power": 277,
+          "Calm Mind": 48,
+          "Tera Starstorm": 215,
+          "Protect": 65
+        },
+        "abilityEvents": {
+          "ability: Tera Shift": 100,
+          "ability: Tera Shell": 12
+        },
+        "formMoves": {
+          "terapagosterastalmega:Earth Power": 277,
+          "terapagosterastalmega:Calm Mind": 48,
+          "terapagosterastalmega:Tera Starstorm": 215,
+          "terapagosterastalmega:Protect": 65
+        },
+        "formEntries": {
+          "terapagos": 100,
+          "terapagosterastal": 100,
+          "terapagosmega": 100,
+          "terapagosterastalmega": 176
+        },
+        "poisonEvents": 2
+      },
+      "errors": [],
+      "sourceCommit": "8439b3d2fce0f311e3942bcc648432cf861f27d2",
+      "workflowRun": "50157193859"
+    },
+    {
+      "focus": "pecharuntmega",
+      "format": "singles",
+      "variant": "control",
+      "megaStats": {
+        "hp": 88,
+        "atk": 88,
+        "def": 185,
+        "spa": 128,
+        "spd": 108,
+        "spe": 103
+      },
+      "megaAbility": "Poison Puppeteer",
+      "battleForms": {
+        "Pecharunt-Mega": {
+          "stats": {
+            "hp": 88,
+            "atk": 88,
+            "def": 185,
+            "spa": 128,
+            "spd": 108,
+            "spe": 103
+          },
+          "ability": "Poison Puppeteer",
+          "types": [
+            "Poison",
+            "Ghost"
+          ]
+        }
+      },
+      "megaTypes": [
+        "Poison",
+        "Ghost"
+      ],
+      "addedMoves": [],
+      "set": {
+        "species": "Pecharunt",
+        "item": "Pecharuntite",
+        "ability": "Poison Puppeteer",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Malignant Chain",
+          "Shadow Ball",
+          "Nasty Plot",
+          "Recover"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 79,
+      "losses": 21,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 79,
+      "transformed": 88,
+      "survived": 44,
+      "transformedCompleted": 88,
+      "averageDamage": 199.61457258354122,
+      "averageTurns": 26.93,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 88,
+        "totals": {
+          "activeTurns": 563,
+          "switchIns": 28,
+          "attackAttempts": 358,
+          "damagingActions": 337,
+          "directKOs": 204,
+          "setupKOs": 121,
+          "revengeKOs": 9,
+          "priorityKOs": 0,
+          "physicalTaken": 2855.526315789474,
+          "specialTaken": 6719.473684210528,
+          "healing": 5522.368421052632,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 130,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 21,
+          "foeStatuses": 12,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 17566.082387351627,
+          "multiKOBattles": 53
+        },
+        "averages": {
+          "activeTurns": 6.3977272727272725,
+          "switchIns": 0.3181818181818182,
+          "attackAttempts": 4.068181818181818,
+          "damagingActions": 3.8295454545454546,
+          "directKOs": 2.3181818181818183,
+          "setupKOs": 1.375,
+          "revengeKOs": 0.10227272727272728,
+          "priorityKOs": 0,
+          "physicalTaken": 32.44916267942585,
+          "specialTaken": 76.35765550239236,
+          "healing": 62.75418660287082,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 1.4772727272727273,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.23863636363636365,
+          "foeStatuses": 0.13636363636363635,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 199.61457258354122,
+          "multiKOBattles": 0.6022727272727273
+        },
+        "damagePerAttack": 49.067269238412365
+      },
+      "utility": {
+        "moves": {
+          "Malignant Chain": 126,
+          "Recover": 113,
+          "Shadow Ball": 232,
+          "Nasty Plot": 65
+        },
+        "abilityEvents": {},
+        "formMoves": {
+          "pecharuntmega:Malignant Chain": 126,
+          "pecharuntmega:Recover": 113,
+          "pecharuntmega:Shadow Ball": 232,
+          "pecharuntmega:Nasty Plot": 65
+        },
+        "formEntries": {
+          "pecharunt": 90,
+          "pecharuntmega": 160
+        },
+        "poisonEvents": 14
+      },
+      "errors": [],
+      "sourceCommit": "8439b3d2fce0f311e3942bcc648432cf861f27d2",
+      "workflowRun": "50157193859"
+    },
+    {
+      "focus": "pecharuntmega",
+      "format": "doubles",
+      "variant": "control",
+      "megaStats": {
+        "hp": 88,
+        "atk": 88,
+        "def": 185,
+        "spa": 128,
+        "spd": 108,
+        "spe": 103
+      },
+      "megaAbility": "Poison Puppeteer",
+      "battleForms": {
+        "Pecharunt-Mega": {
+          "stats": {
+            "hp": 88,
+            "atk": 88,
+            "def": 185,
+            "spa": 128,
+            "spd": 108,
+            "spe": 103
+          },
+          "ability": "Poison Puppeteer",
+          "types": [
+            "Poison",
+            "Ghost"
+          ]
+        }
+      },
+      "megaTypes": [
+        "Poison",
+        "Ghost"
+      ],
+      "addedMoves": [],
+      "set": {
+        "species": "Pecharunt",
+        "item": "Pecharuntite",
+        "ability": "Poison Puppeteer",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Malignant Chain",
+          "Shadow Ball",
+          "Parting Shot",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 60,
+      "losses": 40,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 60,
+      "transformed": 96,
+      "survived": 44,
+      "transformedCompleted": 96,
+      "averageDamage": 130.0490517965071,
+      "averageTurns": 12,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 96,
+        "totals": {
+          "activeTurns": 376,
+          "switchIns": 21,
+          "attackAttempts": 348,
+          "damagingActions": 265,
+          "directKOs": 107,
+          "setupKOs": 0,
+          "revengeKOs": 9,
+          "priorityKOs": 0,
+          "physicalTaken": 1825.2631578947367,
+          "specialTaken": 4863.1578947368425,
+          "healing": 25,
+          "allyHealing": 85.43147390152376,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 18,
+          "foeStatuses": 40,
+          "protectionEvents": 54,
+          "pivotExits": 4,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 12484.70897246468,
+          "multiKOBattles": 25
+        },
+        "averages": {
+          "activeTurns": 3.9166666666666665,
+          "switchIns": 0.21875,
+          "attackAttempts": 3.625,
+          "damagingActions": 2.7604166666666665,
+          "directKOs": 1.1145833333333333,
+          "setupKOs": 0,
+          "revengeKOs": 0.09375,
+          "priorityKOs": 0,
+          "physicalTaken": 19.01315789473684,
+          "specialTaken": 50.65789473684211,
+          "healing": 0.2604166666666667,
+          "allyHealing": 0.8899111864742059,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.1875,
+          "foeStatuses": 0.4166666666666667,
+          "protectionEvents": 0.5625,
+          "pivotExits": 0.041666666666666664,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 130.0490517965071,
+          "multiKOBattles": 0.2604166666666667
+        },
+        "damagePerAttack": 35.87560049558816
+      },
+      "utility": {
+        "moves": {
+          "Shadow Ball": 171,
+          "Malignant Chain": 177,
+          "Protect": 55,
+          "Parting Shot": 4
+        },
+        "abilityEvents": {},
+        "formMoves": {
+          "pecharuntmega:Shadow Ball": 171,
+          "pecharuntmega:Malignant Chain": 177,
+          "pecharuntmega:Protect": 55,
+          "pecharuntmega:Parting Shot": 4
+        },
+        "formEntries": {
+          "pecharunt": 97,
+          "pecharuntmega": 169
+        },
+        "poisonEvents": 42
+      },
+      "errors": [],
+      "sourceCommit": "8439b3d2fce0f311e3942bcc648432cf861f27d2",
+      "workflowRun": "50157193859"
+    }
+  ],
+  "missing": []
+}
