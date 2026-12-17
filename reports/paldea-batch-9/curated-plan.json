@@ -1,0 +1,266 @@
+{
+  "status": "baseline benchmark pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "kingambitmega": {
+      "stats": [
+        100,
+        155,
+        145,
+        60,
+        135,
+        55
+      ],
+      "ability": "Defiant",
+      "types": [
+        "Dark",
+        "Steel"
+      ]
+    },
+    "greattuskmega": {
+      "stats": [
+        115,
+        156,
+        155,
+        53,
+        85,
+        106
+      ],
+      "ability": "Unseen Fist",
+      "types": [
+        "Ground",
+        "Fighting"
+      ]
+    },
+    "screamtailmega": {
+      "stats": [
+        115,
+        65,
+        125,
+        90,
+        145,
+        130
+      ],
+      "ability": "Soundproof",
+      "types": [
+        "Fairy",
+        "Psychic"
+      ]
+    },
+    "brutebonnetmega": {
+      "stats": [
+        111,
+        157,
+        129,
+        79,
+        139,
+        55
+      ],
+      "ability": "Dark Aura",
+      "types": [
+        "Grass",
+        "Dark"
+      ]
+    },
+    "fluttermanemega": {
+      "stats": [
+        55,
+        60,
+        95,
+        155,
+        155,
+        150
+      ],
+      "ability": "Frisk",
+      "types": [
+        "Ghost",
+        "Fairy"
+      ]
+    }
+  },
+  "presets": {
+    "kingambitmega": {
+      "ability": "Defiant",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Kowtow Cleave",
+        "Iron Head",
+        "Sucker Punch",
+        "Swords Dance"
+      ],
+      "doubles": [
+        "Kowtow Cleave",
+        "Iron Head",
+        "Sucker Punch",
+        "Protect"
+      ],
+      "doublesNature": "Brave",
+      "doublesSpeedIV": 0
+    },
+    "greattuskmega": {
+      "ability": "Protosynthesis",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Headlong Rush",
+        "Close Combat",
+        "Rapid Spin",
+        "Knock Off"
+      ],
+      "doubles": [
+        "Headlong Rush",
+        "Close Combat",
+        "Rock Slide",
+        "Protect"
+      ]
+    },
+    "screamtailmega": {
+      "ability": "Protosynthesis",
+      "nature": "Timid",
+      "role": "fastSupport",
+      "evs": {
+        "hp": 252,
+        "spe": 252,
+        "def": 4
+      },
+      "singles": [
+        "Dazzling Gleam",
+        [
+          "Psychic",
+          "Psyshock"
+        ],
+        "Wish",
+        "Protect"
+      ],
+      "doubles": [
+        "Dazzling Gleam",
+        "Encore",
+        "Helping Hand",
+        "Protect"
+      ]
+    },
+    "brutebonnetmega": {
+      "ability": "Protosynthesis",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Crunch",
+        [
+          "Seed Bomb",
+          "Bullet Seed"
+        ],
+        "Sucker Punch",
+        "Spore"
+      ],
+      "doubles": [
+        "Crunch",
+        [
+          "Seed Bomb",
+          "Bullet Seed"
+        ],
+        "Spore",
+        "Protect"
+      ],
+      "doublesNature": "Brave",
+      "doublesSpeedIV": 0
+    },
+    "fluttermanemega": {
+      "ability": "Protosynthesis",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "hp": 4
+      },
+      "singles": [
+        "Moonblast",
+        "Shadow Ball",
+        [
+          "Mystical Fire",
+          "Power Gem"
+        ],
+        "Calm Mind"
+      ],
+      "doubles": [
+        "Dazzling Gleam",
+        "Shadow Ball",
+        "Icy Wind",
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "kingambitmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "kingambitmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "greattuskmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "greattuskmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "screamtailmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "screamtailmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "brutebonnetmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "brutebonnetmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "fluttermanemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "fluttermanemega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Kingambit bulky Defiant priority attacker; Great Tusk fast Unseen Fist physical attacker and Singles hazard removal; Scream Tail fast Soundproof support with Wish and Encore; Brute Bonnet Dark Aura bulky Spore attacker; Flutter Mane fast Frisk special attacker. Keep canonical Mega stats, typing and abilities unchanged. Legal curated sets, team validation, real Mega transformations and all preceding approvals gate simulations. Track speed control, sleep usage, setup and physical/special damage."
+}

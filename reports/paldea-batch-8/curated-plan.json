@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; Dudunsparce Doubles second retest pending",
+  "status": "all ten configurations approved",
   "canonicalChanges": false,
   "candidates": {
     "dondozomega": {
@@ -208,7 +208,7 @@
         "Hyper Drill",
         "Rock Slide",
         "Coil",
-        "Protect"
+        "Roost"
       ],
       "doublesNature": "Brave",
       "doublesSpeedIV": 0
@@ -355,5 +355,13 @@
     "priorRetestRun": "49443967452",
     "gamesPerConfiguration": 100,
     "notes": "Restore Rock Slide and replace original Protect with Roost. Original nature, EVs, IVs, teammates, opponents, battle and AI RNG seeds preserved. Roost verified legal. No canonical changes."
+  },
+  "finalDecision": {
+    "focus": "dudunsparcemega",
+    "format": "doubles",
+    "variant": "roost-control",
+    "winRate": 48,
+    "megaAbility": "Simple",
+    "run": "49444640694"
   }
 }

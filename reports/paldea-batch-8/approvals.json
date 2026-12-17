@@ -4,7 +4,8 @@
     "annihilapemega",
     "clodsiremega",
     "farigirafmega",
-    "dondozomega"
+    "dondozomega",
+    "dudunsparcemega"
   ],
   "approvedFormats": {
     "annihilapemega": [
@@ -20,7 +21,8 @@
       "doubles"
     ],
     "dudunsparcemega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "dondozomega": [
       "singles",
@@ -216,6 +218,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Dudunsparce",
+        "item": "Dudunsparcite",
+        "ability": "Serene Grace",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Hyper Drill",
+          "Rock Slide",
+          "Coil",
+          "Roost"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
       }
     },
     "dondozomega": {
@@ -273,12 +301,7 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "dudunsparcemega",
-      "format": "doubles"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -352,8 +375,17 @@
       "winRate": 65,
       "megaAbility": "Armor Tail",
       "run": "49443967452"
+    },
+    {
+      "focus": "dudunsparcemega",
+      "format": "doubles",
+      "variant": "roost-control",
+      "winRate": 48,
+      "megaAbility": "Simple",
+      "run": "49444640694"
     }
   ],
-  "notes": "Nine configurations approved. Dondozo RestTalk Singles and Body Press Doubles finalized. Farigiraf Doubles verified at 65%, pooled 66% across 200 battles. Dudunsparce Doubles Roost retest pending. No canonical changes.",
-  "retestRun": "49443967452"
+  "notes": "All ten configurations approved. Dondozo RestTalk Singles and Body Press Doubles finalized; Farigiraf Doubles verified at 65%, pooled 66% across 200 battles. Dudunsparce Doubles Roost finalized (48% vs 44% original control, 95 Roost uses, 47 Coil uses, no errors). No canonical changes.",
+  "retestRun": "49443967452",
+  "finalRetestRun": "49444640694"
 }
