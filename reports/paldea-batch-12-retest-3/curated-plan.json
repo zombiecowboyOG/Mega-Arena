@@ -1,0 +1,76 @@
+{
+  "status": "third targeted retest pending",
+  "originalBenchmark": "50124360059",
+  "priorRetest": "50126994016",
+  "canonicalChanges": false,
+  "matrix": [
+    {
+      "focus": "chienpaomega",
+      "format": "doubles",
+      "variant": "verify-bulk-control"
+    },
+    {
+      "focus": "ironvaliantmega",
+      "format": "singles",
+      "variant": "synchronize-control"
+    },
+    {
+      "focus": "ironvaliantmega",
+      "format": "doubles",
+      "variant": "synchronize-control"
+    }
+  ],
+  "cases": {
+    "chienpaomega:doubles:verify-bulk-control": {
+      "moves": [
+        "Icicle Crash",
+        "Sucker Punch",
+        "Sacred Sword",
+        "Protect"
+      ],
+      "stats": {
+        "def": 120,
+        "spa": 60,
+        "spd": 100
+      },
+      "replicate": true,
+      "independent": true,
+      "previousVariant": "bulk-control"
+    },
+    "ironvaliantmega:singles:synchronize-control": {
+      "moves": [
+        "Moonblast",
+        "Close Combat",
+        "Knock Off",
+        "Psychic"
+      ],
+      "stats": {
+        "atk": 140,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
+      "ability": "Synchronize",
+      "replicate": true,
+      "previousVariant": "offense-speed-control"
+    },
+    "ironvaliantmega:doubles:synchronize-control": {
+      "moves": [
+        "Dazzling Gleam",
+        "Close Combat",
+        "Knock Off",
+        "Protect"
+      ],
+      "stats": {
+        "atk": 140,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
+      "ability": "Synchronize",
+      "previousVariant": "offense-speed-control"
+    }
+  },
+  "gamesPerConfiguration": 100,
+  "notes": "Chien-Pao Doubles: same second-retest spread and Sucker Punch preset; new battle/AI RNG seeds. Iron Valiant both formats: same revised spread and existing respective sets, replace Trace with Synchronize in matched comparison. Preserve all team partners and opponents; no permanent changes."
+}

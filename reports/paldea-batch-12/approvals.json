@@ -301,19 +301,12 @@
       "doubles"
     ],
     "ironvaliantmega": [
-      "singles"
+      "singles",
+      "doubles"
     ]
   },
   "canonicalChanges": false,
   "finalSelections": [
-    {
-      "focus": "chienpaomega",
-      "format": "singles",
-      "variant": "control",
-      "winRate": 52,
-      "megaAbility": "Hyper Cutter",
-      "run": "50124360059"
-    },
     {
       "focus": "tinglumega",
       "format": "singles",
@@ -369,7 +362,24 @@
       "winRate": 50,
       "megaAbility": "Trace",
       "run": "50124360059"
+    },
+    {
+      "focus": "chienpaomega",
+      "format": "singles",
+      "variant": "bulk-control",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Hyper Cutter",
+      "megaStats": {
+        "hp": 80,
+        "atk": 155,
+        "def": 120,
+        "spa": 60,
+        "spd": 100,
+        "spe": 155
+      },
+      "run": "50126994016",
+      "designPending": true
     }
   ],
-  "notes": "Ting-Lu, Chi-Yu and Roaring Moon approved both formats. Chien-Pao Singles and Iron Valiant Doubles approved pending their other format retests. No stats, abilities, typings, learnsets or new move bans."
+  "notes": "Ting-Lu, Chi-Yu and Roaring Moon approved both formats. Chien-Pao Singles and Iron Valiant Doubles approved pending their other format retests. No stats, abilities, typings, learnsets or new move bans. Chien-Pao revised Singles performance (55%) approved pending Doubles verification and final design commit. Iron Valiant's approved Doubles move preset remains frozen, but both formats are pending Synchronize experimental ability comparison. No approved canonical design change yet."
 }
