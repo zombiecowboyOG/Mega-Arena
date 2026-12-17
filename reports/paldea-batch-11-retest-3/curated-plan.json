@@ -1,0 +1,52 @@
+{
+  "status": "third targeted retest pending",
+  "originalBenchmark": "50111017116",
+  "priorRetest": "50116994222",
+  "canonicalChanges": false,
+  "matrix": [
+    {
+      "focus": "ironjugulismega",
+      "format": "singles",
+      "variant": "verify-spa128-spe128"
+    },
+    {
+      "focus": "gholdengomega",
+      "format": "singles",
+      "variant": "thunderbolt-spa148"
+    }
+  ],
+  "cases": {
+    "ironjugulismega:singles:verify-spa128-spe128": {
+      "moves": [
+        "Dark Pulse",
+        "Hurricane",
+        "Earth Power",
+        "Dragon Pulse"
+      ],
+      "stats": {
+        "atk": 114,
+        "spa": 128,
+        "spe": 128
+      },
+      "replicate": true,
+      "independent": true,
+      "previousVariant": "spa128-spe128-control"
+    },
+    "gholdengomega:singles:thunderbolt-spa148": {
+      "moves": [
+        "Make It Rain",
+        "Shadow Ball",
+        "Thunderbolt",
+        "Recover"
+      ],
+      "stats": {
+        "atk": 85,
+        "spa": 148
+      },
+      "replicate": true,
+      "previousVariant": "spa148-control"
+    }
+  },
+  "gamesPerConfiguration": 100,
+  "notes": "Iron Jugulis second-retest experimental stats (94/114/106/128/100/128), independent Singles battle and AI RNG seeds; Gholdengo second-retest experimental stats (87/85/120/148/111/99), Thunderbolt replaces Nasty Plot, identical previous independent battle and AI RNG seeds. Both preserve teams, opponent panel and all other build choices. Doubles second-retest outcomes unchanged; no permanent changes."
+}
