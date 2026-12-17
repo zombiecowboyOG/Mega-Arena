@@ -1,0 +1,280 @@
+{
+  "status": "baseline benchmark pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "slitherwingmega": {
+      "stats": [
+        85,
+        165,
+        110,
+        85,
+        125,
+        100
+      ],
+      "types": [
+        "Bug",
+        "Fighting"
+      ],
+      "ability": "Swarm"
+    },
+    "sandyshocksmega": {
+      "stats": [
+        85,
+        81,
+        117,
+        156,
+        105,
+        126
+      ],
+      "types": [
+        "Electric",
+        "Ground"
+      ],
+      "ability": "Magnet Pull"
+    },
+    "irontreadsmega": {
+      "stats": [
+        90,
+        145,
+        150,
+        72,
+        105,
+        108
+      ],
+      "types": [
+        "Ground",
+        "Steel"
+      ],
+      "ability": "Steam Engine"
+    },
+    "ironbundlemega": {
+      "stats": [
+        56,
+        80,
+        134,
+        139,
+        91,
+        170
+      ],
+      "types": [
+        "Ice",
+        "Water"
+      ],
+      "ability": "Download"
+    },
+    "ironhandsmega": {
+      "stats": [
+        154,
+        160,
+        133,
+        60,
+        113,
+        50
+      ],
+      "types": [
+        "Fighting",
+        "Electric"
+      ],
+      "ability": "Iron Fist"
+    }
+  },
+  "presets": {
+    "slitherwingmega": {
+      "ability": "Protosynthesis",
+      "nature": "Adamant",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "First Impression",
+        "Close Combat",
+        "U-turn",
+        [
+          "Flare Blitz",
+          "Wild Charge",
+          "Morning Sun"
+        ]
+      ],
+      "doubles": [
+        "First Impression",
+        "Close Combat",
+        [
+          "Leech Life",
+          "Lunge",
+          "U-turn"
+        ],
+        "Protect"
+      ]
+    },
+    "sandyshocksmega": {
+      "ability": "Protosynthesis",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "hp": 4
+      },
+      "singles": [
+        "Thunderbolt",
+        "Earth Power",
+        "Volt Switch",
+        [
+          "Spikes",
+          "Stealth Rock"
+        ]
+      ],
+      "doubles": [
+        "Thunderbolt",
+        "Earth Power",
+        [
+          "Electroweb",
+          "Thunder Wave",
+          "Volt Switch"
+        ],
+        "Protect"
+      ]
+    },
+    "irontreadsmega": {
+      "ability": "Quark Drive",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Earthquake",
+        "Iron Head",
+        "Rapid Spin",
+        "Knock Off"
+      ],
+      "doubles": [
+        [
+          "High Horsepower",
+          "Stomping Tantrum",
+          "Earthquake"
+        ],
+        "Iron Head",
+        [
+          "Ice Spinner",
+          "Rock Slide"
+        ],
+        "Protect"
+      ]
+    },
+    "ironbundlemega": {
+      "ability": "Quark Drive",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "hp": 4
+      },
+      "singles": [
+        "Hydro Pump",
+        "Freeze-Dry",
+        "Ice Beam",
+        [
+          "Encore",
+          "Flip Turn"
+        ]
+      ],
+      "doubles": [
+        "Hydro Pump",
+        "Freeze-Dry",
+        "Icy Wind",
+        "Protect"
+      ]
+    },
+    "ironhandsmega": {
+      "ability": "Quark Drive",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Drain Punch",
+        "Thunder Punch",
+        "Ice Punch",
+        [
+          "Swords Dance",
+          "Bulk Up"
+        ]
+      ],
+      "doubles": [
+        "Fake Out",
+        "Drain Punch",
+        "Thunder Punch",
+        "Protect"
+      ],
+      "doublesNature": "Brave",
+      "doublesSpeedIV": 0
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "slitherwingmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "slitherwingmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "sandyshocksmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "sandyshocksmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "irontreadsmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "irontreadsmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironbundlemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironbundlemega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironhandsmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironhandsmega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Slither Wing Swarm physical priority and pivot attacker; Sandy Shocks Magnet Pull fast special attacker with hazards and speed-control options; Iron Treads Steam Engine physical attacker and Singles spinner; Iron Bundle Download fast special attacker with Freeze-Dry and Doubles speed control; Iron Hands Iron Fist bulky punch attacker and Doubles Fake Out support. Legal movesets, real Mega transformations and prior approvals gate simulations. No canonical changes."
+}

@@ -4,7 +4,8 @@
     "kingambitmega",
     "greattuskmega",
     "brutebonnetmega",
-    "fluttermanemega"
+    "fluttermanemega",
+    "screamtailmega"
   ],
   "approvedFormats": {
     "kingambitmega": [
@@ -16,7 +17,8 @@
       "doubles"
     ],
     "screamtailmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "brutebonnetmega": [
       "singles",
@@ -162,6 +164,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Scream Tail",
+        "item": "ScreamTailite",
+        "ability": "Protosynthesis",
+        "nature": "Timid",
+        "evs": {
+          "hp": 252,
+          "spe": 252,
+          "def": 4
+        },
+        "moves": [
+          "Dazzling Gleam",
+          "Psychic",
+          "Thunder Wave",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "brutebonnetmega": {
@@ -273,12 +301,7 @@
       }
     }
   },
-  "pending": [
-    {
-      "focus": "screamtailmega",
-      "format": "doubles"
-    }
-  ],
+  "pending": [],
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -352,8 +375,17 @@
       "winRate": 67,
       "megaAbility": "Frisk",
       "run": "49957033400"
+    },
+    {
+      "focus": "screamtailmega",
+      "format": "doubles",
+      "variant": "thunderwave-control",
+      "winRate": 49,
+      "megaAbility": "Soundproof",
+      "run": "49960260367"
     }
   ],
-  "notes": "Nine configurations approved. Flutter Mane Singles verified unchanged at 67%, pooled 65.5% across 200 battles. Scream Tail Doubles improved to 42%; original second retest failed move legality before battles. Corrected retest replaces Helping Hand with legal Thunder Wave. No canonical changes.",
-  "retestRun": "49957033400"
+  "notes": "All ten configurations approved. Flutter Mane Singles verified (65.5% pooled, 200 battles). Scream Tail Doubles finalized with Psychic and Thunder Wave (49% vs 42% Psychic/Helping Hand and 35% original; 95 Thunder Wave uses, 72 opposing status applications). No canonical changes.",
+  "retestRun": "49957033400",
+  "finalRetestRun": "49960260367"
 }

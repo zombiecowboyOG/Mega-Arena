@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; corrected Scream Tail Doubles second retest pending",
+  "status": "all ten configurations approved",
   "canonicalChanges": false,
   "candidates": {
     "kingambitmega": {
@@ -142,8 +142,8 @@
       ],
       "doubles": [
         "Dazzling Gleam",
-        "Encore",
-        "Helping Hand",
+        "Psychic",
+        "Thunder Wave",
         "Protect"
       ]
     },
@@ -314,5 +314,13 @@
       "variant": "icywind-control",
       "reason": "Icy Wind is absent from Scream Tail's legal movepool; no battles simulated. All 120 regression/preflight tests passed."
     }
+  },
+  "finalDecision": {
+    "focus": "screamtailmega",
+    "format": "doubles",
+    "variant": "thunderwave-control",
+    "winRate": 49,
+    "megaAbility": "Soundproof",
+    "run": "49960260367"
   }
 }
