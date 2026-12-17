@@ -1,5 +1,5 @@
 {
-  "status": "nine approved; Scream Tail Doubles second retest pending",
+  "status": "nine approved; corrected Scream Tail Doubles second retest pending",
   "canonicalChanges": false,
   "candidates": {
     "kingambitmega": {
@@ -292,15 +292,15 @@
       {
         "focus": "screamtailmega",
         "format": "doubles",
-        "variant": "icywind-control"
+        "variant": "thunderwave-control"
       }
     ],
     "cases": {
-      "screamtailmega:doubles:icywind-control": {
+      "screamtailmega:doubles:thunderwave-control": {
         "moves": [
           "Dazzling Gleam",
           "Psychic",
-          "Icy Wind",
+          "Thunder Wave",
           "Protect"
         ]
       }
@@ -308,6 +308,11 @@
     "baselineRun": "49957033400",
     "originalBaselineRun": "49953201661",
     "gamesPerConfiguration": 100,
-    "notes": "Replace only Helping Hand in Scream Tail's Psychic retest with Icy Wind. Preserve the matched lineups, opposing lineups, original battle and AI RNG streams, EVs, IVs and nature; confirm legality before simulating; compare to both original Encore baseline and Psychic retest."
+    "notes": "Replace only Helping Hand in Scream Tail's Psychic retest with verified legal Thunder Wave for speed control. Preserve original battle and AI RNG streams, all lineups, opposing lineups, EVs, IVs and nature. No added moves or design changes.",
+    "failedAttempt": {
+      "workflowRun": "49958022239",
+      "variant": "icywind-control",
+      "reason": "Icy Wind is absent from Scream Tail's legal movepool; no battles simulated. All 120 regression/preflight tests passed."
+    }
   }
 }

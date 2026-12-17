@@ -9,7 +9,7 @@ import {createFieldTracker,findFieldSlot} from './field.js';
 import {simulateBattle,summarize} from './playtest.js';
 const focus=process.env.EXPERIMENT_FOCUS,format=process.env.EXPERIMENT_FORMAT,variant=process.env.EXPERIMENT_VARIANT,offset=format==='doubles'?100000:0;
 const rng=seed=>()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
-const cases={"screamtailmega:doubles:icywind-control":{"moves":["Dazzling Gleam","Psychic","Icy Wind","Protect"]}};
+const cases={"screamtailmega:doubles:thunderwave-control":{"moves":["Dazzling Gleam","Psychic","Thunder Wave","Protect"]}};
 test('Paldea batch 9 second matched retest',{timeout:300000,skip:!variant||!cases[focus+':'+format+':'+variant]},async()=>{
  const ref=JSON.parse(readFileSync('reports/paldea-batch-9-retest/'+focus+'-'+format+'-psychic-control.json','utf8')),m=customMegas.find(x=>id(x.name)===focus);
  assert.equal(ref.workflowRun,'49957033400');assert.equal(ref.sourceCommit,'ac3308898d1aa42ec61349609690f20e832a12c2');assert.equal(ref.rows.length,100);assert.deepEqual(ref.errors,[]);assert.equal(m.ability,ref.megaAbility);const revision=cases[focus+':'+format+':'+variant];if(revision.experimentalMoves){const existing=poolFor(Dex,Dex.species.get(m.base));m.addedMoves=[...new Set([...m.addedMoves,...revision.experimentalMoves.filter(x=>!existing.has(id(x)))])];}assert.deepEqual(m.stats,ref.megaStats);assert.deepEqual(m.types,ref.megaTypes);

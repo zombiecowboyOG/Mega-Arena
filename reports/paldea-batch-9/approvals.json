@@ -354,6 +354,6 @@
       "run": "49957033400"
     }
   ],
-  "notes": "Nine configurations approved. Flutter Mane Singles verified unchanged at 67%, pooled 65.5% across 200 battles. Scream Tail Doubles improved to 42%; second matched retest replaces Helping Hand with Icy Wind, retaining Psychic. No canonical changes.",
+  "notes": "Nine configurations approved. Flutter Mane Singles verified unchanged at 67%, pooled 65.5% across 200 battles. Scream Tail Doubles improved to 42%; original second retest failed move legality before battles. Corrected retest replaces Helping Hand with legal Thunder Wave. No canonical changes.",
   "retestRun": "49957033400"
 }
