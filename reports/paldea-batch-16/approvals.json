@@ -1,0 +1,352 @@
+{
+  "benchmarkRun": "50157193859",
+  "approved": [
+    "wishiwashimega",
+    "wishiwashischoolmega",
+    "terapagosmega",
+    "terapagosterastalmega"
+  ],
+  "approvedFormats": {
+    "wishiwashimega": [
+      "singles",
+      "doubles"
+    ],
+    "terapagosmega": [
+      "singles",
+      "doubles"
+    ],
+    "pecharuntmega": [
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "wishiwashimega": {
+      "singles": {
+        "species": "Wishiwashi",
+        "item": "Wishiwashite",
+        "ability": "Schooling",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Surf",
+          "Rest",
+          "U-turn",
+          "Ice Beam"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Wishiwashi",
+        "item": "Wishiwashite",
+        "ability": "Schooling",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "U-turn",
+          "Ice Beam",
+          "Muddy Water",
+          "Helping Hand"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "terapagosmega": {
+      "singles": {
+        "species": "Terapagos",
+        "item": "Terapagosite",
+        "ability": "Tera Shift",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Tera Starstorm",
+          "Earth Power",
+          "Calm Mind",
+          "Rest"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Terapagos",
+        "item": "Terapagosite",
+        "ability": "Tera Shift",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Tera Starstorm",
+          "Earth Power",
+          "Calm Mind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "pecharuntmega": {
+      "doubles": {
+        "species": "Pecharunt",
+        "item": "Pecharuntite",
+        "ability": "Poison Puppeteer",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Malignant Chain",
+          "Shadow Ball",
+          "Parting Shot",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "approvedLegendaryFormats": {
+    "terapagosmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedLegendarySets": {
+    "terapagosmega": {
+      "singles": {
+        "species": "Terapagos",
+        "item": "Terapagosite",
+        "ability": "Tera Shift",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Tera Starstorm",
+          "Earth Power",
+          "Calm Mind",
+          "Rest"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Terapagos",
+        "item": "Terapagosite",
+        "ability": "Tera Shift",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Tera Starstorm",
+          "Earth Power",
+          "Calm Mind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "approvedMegaDesigns": {
+    "wishiwashimega": {
+      "stats": {
+        "hp": 45,
+        "atk": 40,
+        "def": 40,
+        "spa": 45,
+        "spd": 45,
+        "spe": 60
+      },
+      "ability": "Schooling",
+      "types": [
+        "Water"
+      ]
+    },
+    "wishiwashischoolmega": {
+      "stats": {
+        "hp": 45,
+        "atk": 160,
+        "def": 150,
+        "spa": 165,
+        "spd": 155,
+        "spe": 45
+      },
+      "ability": "Schooling",
+      "types": [
+        "Water"
+      ]
+    },
+    "terapagosmega": {
+      "stats": {
+        "hp": 90,
+        "atk": 75,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "ability": "Tera Shift",
+      "types": [
+        "Normal"
+      ]
+    },
+    "terapagosterastalmega": {
+      "stats": {
+        "hp": 95,
+        "atk": 120,
+        "def": 130,
+        "spa": 135,
+        "spd": 140,
+        "spe": 80
+      },
+      "ability": "Tera Shell",
+      "types": [
+        "Normal"
+      ]
+    }
+  },
+  "linkedBattleForms": {
+    "wishiwashischoolmega": "wishiwashimega",
+    "terapagosterastalmega": "terapagosmega"
+  },
+  "pending": [
+    "pecharuntmega"
+  ],
+  "pendingFormats": {
+    "pecharuntmega": [
+      "singles"
+    ]
+  },
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "wishiwashimega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Schooling",
+      "run": "50157193859"
+    },
+    {
+      "focus": "wishiwashimega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 48,
+      "megaAbility": "Schooling",
+      "run": "50157193859"
+    },
+    {
+      "focus": "terapagosmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Tera Shell",
+      "run": "50157193859"
+    },
+    {
+      "focus": "terapagosmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Tera Shell",
+      "run": "50157193859"
+    },
+    {
+      "focus": "pecharuntmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Poison Puppeteer",
+      "run": "50157193859"
+    },
+    {
+      "focus": "terapagosmega",
+      "format": "singles",
+      "variant": "legendary",
+      "winRate": 50,
+      "megaAbility": "Tera Shell",
+      "run": "50157193859"
+    },
+    {
+      "focus": "terapagosmega",
+      "format": "doubles",
+      "variant": "legendary",
+      "winRate": 45,
+      "megaAbility": "Tera Shell",
+      "run": "50157193859"
+    }
+  ],
+  "notes": "Wishiwashi family (54% Singles, 48% Doubles) and Terapagos family (60%/57% standard, 50%/45% restricted) approved including linked School and Terastal Mega forms, which never receive separate selectable presets. Actual battle transformations and form statistics verified. Pecharunt Doubles approved (60%); Singles (79%) pending matched Parting Shot alternatives replacing Nasty Plot or Recover separately. Preserve stats, abilities and move pools."
+}
