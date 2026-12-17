@@ -332,6 +332,21 @@
         "Steel",
         "Dragon"
       ]
+    },
+    "munkidorimega": {
+      "stats": {
+        "hp": 88,
+        "atk": 75,
+        "def": 91,
+        "spa": 155,
+        "spd": 115,
+        "spe": 131
+      },
+      "ability": "Toxic Chain",
+      "types": [
+        "Poison",
+        "Psychic"
+      ]
     }
   },
   "pending": [
@@ -342,7 +357,7 @@
       "doubles"
     ]
   },
-  "canonicalChanges": false,
+  "canonicalChanges": true,
   "finalSelections": [
     {
       "focus": "okidogimega",
@@ -363,10 +378,10 @@
     {
       "focus": "munkidorimega",
       "format": "singles",
-      "variant": "control",
-      "winRate": 56.99999999999999,
-      "megaAbility": "Merciless",
-      "run": "50138752205"
+      "variant": "toxic-chain-standard",
+      "winRate": 65,
+      "megaAbility": "Toxic Chain",
+      "run": "50145672766"
     },
     {
       "focus": "fezandipitimega",
@@ -417,5 +432,6 @@
       "run": "50138752205"
     }
   ],
-  "notes": "Approve nine of ten configurations. Okidogi, Fezandipiti, Ogerpon and Archaludon fully approved; Munkidori Singles approved, Doubles pending a matched Toxic Chain/Icy Wind support trial with regular Fezandipiti. Preserve all Mega stats, abilities, typing and move pools."
+  "notes": "Okidogi, Fezandipiti, Ogerpon and Archaludon fully approved. Munkidori's Toxic Chain Mega ability and unchanged stats/types/Singles set approved (65% Singles, 36% standard Doubles, 42% Fezandipiti-supported Doubles). Doubles moveset remains pending: compare legal Sludge Wave and Fake Out variants. Dazzling Gleam is not legal; no move pool alterations.",
+  "abilityRetestRun": "50145672766"
 }

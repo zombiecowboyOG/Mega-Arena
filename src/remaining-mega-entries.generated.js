@@ -3074,7 +3074,7 @@ export const remainingMegaEntries=[
     "Munkidori",
     "Munkidoriite",
     "Poison/Psychic",
-    "Merciless",
+    "Toxic Chain",
     [
       88,
       75,
