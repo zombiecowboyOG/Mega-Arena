@@ -1,5 +1,5 @@
 {
-  "status": "eight approved; two targeted retests pending",
+  "status": "nine approved; Scream Tail Doubles second retest pending",
   "canonicalChanges": false,
   "candidates": {
     "kingambitmega": {
@@ -183,10 +183,7 @@
       "singles": [
         "Moonblast",
         "Shadow Ball",
-        [
-          "Mystical Fire",
-          "Power Gem"
-        ],
+        "Mystical Fire",
         "Calm Mind"
       ],
       "doubles": [
@@ -289,5 +286,28 @@
     "baselineRun": "49953201661",
     "gamesPerConfiguration": 100,
     "notes": "Scream Tail replaces Encore with proven legal Psychic, preserving all other moves, EVs, IVs, nature, teams, rivals and both battle and AI RNG seed streams. Flutter Mane retains the complete original set, lineups and opponents; use independent deterministic battle and AI RNG streams. No canonical changes."
+  },
+  "secondRetest": {
+    "matrix": [
+      {
+        "focus": "screamtailmega",
+        "format": "doubles",
+        "variant": "icywind-control"
+      }
+    ],
+    "cases": {
+      "screamtailmega:doubles:icywind-control": {
+        "moves": [
+          "Dazzling Gleam",
+          "Psychic",
+          "Icy Wind",
+          "Protect"
+        ]
+      }
+    },
+    "baselineRun": "49957033400",
+    "originalBaselineRun": "49953201661",
+    "gamesPerConfiguration": 100,
+    "notes": "Replace only Helping Hand in Scream Tail's Psychic retest with Icy Wind. Preserve the matched lineups, opposing lineups, original battle and AI RNG streams, EVs, IVs and nature; confirm legality before simulating; compare to both original Encore baseline and Psychic retest."
   }
 }

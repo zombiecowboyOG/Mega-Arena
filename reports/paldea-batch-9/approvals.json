@@ -3,7 +3,8 @@
   "approved": [
     "kingambitmega",
     "greattuskmega",
-    "brutebonnetmega"
+    "brutebonnetmega",
+    "fluttermanemega"
   ],
   "approvedFormats": {
     "kingambitmega": [
@@ -22,7 +23,8 @@
       "doubles"
     ],
     "fluttermanemega": [
-      "doubles"
+      "doubles",
+      "singles"
     ]
   },
   "approvedSets": {
@@ -242,6 +244,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "singles": {
+        "species": "Flutter Mane",
+        "item": "FlutterManite",
+        "ability": "Protosynthesis",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Moonblast",
+          "Shadow Ball",
+          "Mystical Fire",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     }
   },
@@ -249,10 +277,6 @@
     {
       "focus": "screamtailmega",
       "format": "doubles"
-    },
-    {
-      "focus": "fluttermanemega",
-      "format": "singles"
     }
   ],
   "canonicalChanges": false,
@@ -320,7 +344,16 @@
       "winRate": 54,
       "megaAbility": "Frisk",
       "run": "49953201661"
+    },
+    {
+      "focus": "fluttermanemega",
+      "format": "singles",
+      "variant": "verify-control",
+      "winRate": 67,
+      "megaAbility": "Frisk",
+      "run": "49957033400"
     }
   ],
-  "notes": "Eight configurations approved. Scream Tail Doubles Psychic replacing Encore matched retest and Flutter Mane Singles independent RNG verification pending. No canonical changes."
+  "notes": "Nine configurations approved. Flutter Mane Singles verified unchanged at 67%, pooled 65.5% across 200 battles. Scream Tail Doubles improved to 42%; second matched retest replaces Helping Hand with Icy Wind, retaining Psychic. No canonical changes.",
+  "retestRun": "49957033400"
 }
