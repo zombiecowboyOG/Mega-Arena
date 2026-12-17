@@ -1,10 +1,11 @@
 {
   "benchmarkRun": "50124360059",
   "approved": [
+    "chienpaomega",
     "tinglumega",
     "chiyumega",
     "roaringmoonmega",
-    "chienpaomega"
+    "ironvaliantmega"
   ],
   "approvedFormats": {
     "chienpaomega": [
@@ -284,7 +285,7 @@
         },
         "moves": [
           "Dazzling Gleam",
-          "Close Combat",
+          "Aura Sphere",
           "Knock Off",
           "Protect"
         ],
@@ -377,14 +378,8 @@
       ]
     }
   },
-  "pending": [
-    "ironvaliantmega"
-  ],
-  "pendingFormats": {
-    "ironvaliantmega": [
-      "doubles"
-    ]
-  },
+  "pending": [],
+  "pendingFormats": {},
   "canonicalChanges": true,
   "finalSelections": [
     {
@@ -486,7 +481,9 @@
     {
       "focus": "ironvaliantmega",
       "format": "doubles",
-      "variant": "offense-speed-control",
+      "variant": "aurasphere-control",
+      "winRate": 48,
+      "megaAbility": "Trace",
       "megaStats": {
         "hp": 74,
         "atk": 140,
@@ -495,11 +492,19 @@
         "spd": 100,
         "spe": 126
       },
-      "megaAbility": "Trace",
-      "winRate": 48,
-      "run": "50126994016",
-      "movePoolDecisionPending": true
+      "run": "50134396635"
     }
   ],
-  "notes": "Chien-Pao, Ting-Lu, Chi-Yu and Roaring Moon fully approved. Iron Valiant revised stats 74/140/110/140/100/126 and Trace approved and canonical. Aura Sphere Singles preset approved (69%); existing Close Combat Doubles preset (48%) remains live while Aura Sphere Doubles retest is pending. No Iron Valiant move ban until cross-format evidence."
+  "notes": "All ten configurations approved. Chien-Pao revised bulk, Hyper Cutter and Sucker Punch Doubles (55% Singles; 46% independent Doubles, 42.5% pooled). Ting-Lu, Chi-Yu and Roaring Moon unchanged. Iron Valiant 74/140/110/140/100/126 with Trace and Aura Sphere in both formats (69% Singles, 48% Doubles). Remove Close Combat only from Iron Valiant's base and Mega move pools. Preserve prior move restrictions.",
+  "finalRetestRun": "50134396635",
+  "movePoolChanges": [
+    {
+      "species": "Iron Valiant",
+      "removedMoves": [
+        "Close Combat"
+      ],
+      "scope": "regular and Mega builds",
+      "reason": "User approved move restriction. Matched revised-stat Singles 75% with Close Combat vs 69% with Aura Sphere; matched Doubles 48% with either move."
+    }
+  ]
 }

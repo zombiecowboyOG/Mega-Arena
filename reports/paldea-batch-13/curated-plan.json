@@ -1,0 +1,275 @@
+{
+  "status": "baseline benchmark pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "koraidonmega": {
+      "stats": [
+        100,
+        155,
+        140,
+        100,
+        125,
+        150
+      ],
+      "types": [
+        "Fighting",
+        "Dragon"
+      ],
+      "ability": "Drought"
+    },
+    "miraidonmega": {
+      "stats": [
+        100,
+        100,
+        125,
+        155,
+        140,
+        150
+      ],
+      "types": [
+        "Electric",
+        "Dragon"
+      ],
+      "ability": "Electric Surge"
+    },
+    "walkingwakemega": {
+      "stats": [
+        99,
+        93,
+        115,
+        155,
+        100,
+        128
+      ],
+      "types": [
+        "Water",
+        "Dragon"
+      ],
+      "ability": "Hydration"
+    },
+    "ironleavesmega": {
+      "stats": [
+        90,
+        155,
+        110,
+        80,
+        125,
+        130
+      ],
+      "types": [
+        "Grass",
+        "Psychic"
+      ],
+      "ability": "Mirror Armor"
+    },
+    "sinistchamega": {
+      "stats": [
+        71,
+        60,
+        135,
+        151,
+        121,
+        70
+      ],
+      "types": [
+        "Grass",
+        "Ghost"
+      ],
+      "ability": "Heatproof"
+    }
+  },
+  "presets": {
+    "koraidonmega": {
+      "ability": "Orichalcum Pulse",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Collision Course",
+        "Dragon Claw",
+        "Flare Blitz",
+        "Swords Dance"
+      ],
+      "doubles": [
+        "Collision Course",
+        "Dragon Claw",
+        "Flare Blitz",
+        "Protect"
+      ]
+    },
+    "miraidonmega": {
+      "ability": "Hadron Engine",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "hp": 4
+      },
+      "singles": [
+        "Electro Drift",
+        "Dragon Pulse",
+        "Overheat",
+        "Calm Mind"
+      ],
+      "doubles": [
+        "Electro Drift",
+        "Dragon Pulse",
+        "Overheat",
+        "Protect"
+      ]
+    },
+    "walkingwakemega": {
+      "ability": "Protosynthesis",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "hp": 4
+      },
+      "singles": [
+        "Hydro Steam",
+        "Draco Meteor",
+        "Flamethrower",
+        "Flip Turn"
+      ],
+      "doubles": [
+        "Hydro Steam",
+        "Draco Meteor",
+        "Flamethrower",
+        "Protect"
+      ]
+    },
+    "ironleavesmega": {
+      "ability": "Quark Drive",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Leaf Blade",
+        "Psyblade",
+        "Close Combat",
+        "Swords Dance"
+      ],
+      "doubles": [
+        "Leaf Blade",
+        "Psyblade",
+        "Close Combat",
+        "Protect"
+      ]
+    },
+    "sinistchamega": {
+      "ability": "Hospitality",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Matcha Gotcha",
+        "Shadow Ball",
+        "Calm Mind",
+        "Strength Sap"
+      ],
+      "doubles": [
+        "Matcha Gotcha",
+        "Shadow Ball",
+        "Rage Powder",
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "koraidonmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "koraidonmega",
+        "format": "singles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "koraidonmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "koraidonmega",
+        "format": "doubles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "miraidonmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "miraidonmega",
+        "format": "singles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "miraidonmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "miraidonmega",
+        "format": "doubles",
+        "variant": "legendary"
+      },
+      {
+        "focus": "walkingwakemega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "walkingwakemega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironleavesmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironleavesmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "sinistchamega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "sinistchamega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20,
+    "restrictedPanel": 10,
+    "restrictedFocuses": [
+      "koraidonmega",
+      "miraidonmega"
+    ]
+  },
+  "notes": "Koraidon Drought and Miraidon Electric Surge tested on standard and restricted panels, consistent with earlier restricted Megas. Walking Wake Hydration versatile special attacker, Iron Leaves Mirror Armor physical sweeper, Sinistcha Heatproof bulky special/support. Presets checked against bundled Gen 9 battle set move evidence; preflight verifies actual simulator legality and Mega transformations. All prior restrictions including Iron Valiant Close Combat regression-tested. No canonical changes to Batch 13 candidates."
+}

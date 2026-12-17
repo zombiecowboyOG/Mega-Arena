@@ -2964,7 +2964,9 @@ export const remainingMegaEntries=[
     ],
     642,
     [],
-    []
+    [
+      "Close Combat"
+    ]
   ],
   [
     "Koraidon",
