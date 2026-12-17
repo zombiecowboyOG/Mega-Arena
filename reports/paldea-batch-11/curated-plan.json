@@ -1,0 +1,283 @@
+{
+  "status": "baseline benchmark pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "ironjugulismega": {
+      "stats": [
+        94,
+        80,
+        106,
+        152,
+        100,
+        138
+      ],
+      "types": [
+        "Dark",
+        "Flying"
+      ],
+      "ability": "Mega Launcher"
+    },
+    "ironmothmega": {
+      "stats": [
+        80,
+        70,
+        90,
+        165,
+        135,
+        130
+      ],
+      "types": [
+        "Fire",
+        "Poison"
+      ],
+      "ability": "Solar Power"
+    },
+    "ironthornsmega": {
+      "stats": [
+        100,
+        154,
+        140,
+        80,
+        116,
+        80
+      ],
+      "types": [
+        "Rock",
+        "Electric"
+      ],
+      "ability": "Battery"
+    },
+    "gholdengomega": {
+      "stats": [
+        87,
+        70,
+        120,
+        163,
+        111,
+        99
+      ],
+      "types": [
+        "Steel",
+        "Ghost"
+      ],
+      "ability": "Good as Gold"
+    },
+    "wochienmega": {
+      "stats": [
+        85,
+        95,
+        140,
+        120,
+        170,
+        60
+      ],
+      "types": [
+        "Dark",
+        "Grass"
+      ],
+      "ability": "Tablets of Ruin"
+    }
+  },
+  "presets": {
+    "ironjugulismega": {
+      "ability": "Quark Drive",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "hp": 4
+      },
+      "singles": [
+        "Dark Pulse",
+        [
+          "Hurricane",
+          "Air Slash"
+        ],
+        [
+          "Earth Power",
+          "Flamethrower"
+        ],
+        [
+          "Dragon Pulse",
+          "Focus Blast",
+          "Taunt"
+        ]
+      ],
+      "doubles": [
+        "Dark Pulse",
+        "Air Slash",
+        [
+          "Tailwind",
+          "Heat Wave"
+        ],
+        "Protect"
+      ]
+    },
+    "ironmothmega": {
+      "ability": "Quark Drive",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "hp": 4
+      },
+      "singles": [
+        "Fiery Dance",
+        [
+          "Sludge Wave",
+          "Sludge Bomb"
+        ],
+        "Energy Ball",
+        [
+          "Morning Sun",
+          "Dazzling Gleam"
+        ]
+      ],
+      "doubles": [
+        "Heat Wave",
+        "Sludge Bomb",
+        "Sunny Day",
+        "Protect"
+      ]
+    },
+    "ironthornsmega": {
+      "ability": "Quark Drive",
+      "nature": "Adamant",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Stone Edge",
+        "Wild Charge",
+        "Earthquake",
+        "Dragon Dance"
+      ],
+      "doubles": [
+        "Rock Slide",
+        [
+          "Thunder Punch",
+          "Wild Charge"
+        ],
+        [
+          "Ice Punch",
+          "High Horsepower",
+          "Stomping Tantrum"
+        ],
+        "Protect"
+      ],
+      "doublesEvs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "doublesRole": "bulkyPhysical"
+    },
+    "gholdengomega": {
+      "ability": "Good as Gold",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Make It Rain",
+        "Shadow Ball",
+        "Nasty Plot",
+        "Recover"
+      ],
+      "doubles": [
+        "Make It Rain",
+        "Shadow Ball",
+        "Thunderbolt",
+        "Protect"
+      ]
+    },
+    "wochienmega": {
+      "ability": "Tablets of Ruin",
+      "nature": "Calm",
+      "role": "specialwall",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "def": 4
+      },
+      "singles": [
+        "Giga Drain",
+        "Ruination",
+        "Leech Seed",
+        "Protect"
+      ],
+      "doubles": [
+        "Giga Drain",
+        "Snarl",
+        "Leech Seed",
+        "Protect"
+      ],
+      "doublesRole": "specialwall"
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "ironjugulismega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironjugulismega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironmothmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironmothmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironthornsmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironthornsmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "gholdengomega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "gholdengomega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "wochienmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "wochienmega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Iron Jugulis Mega Launcher fast special attacker with Dark Pulse and Tailwind; Iron Moth Solar Power special attacker and self-setter in Doubles; Iron Thorns Battery physical attacker with Dragon Dance and ally support; Gholdengo Good as Gold special attacker; Wo-Chien Tablets of Ruin defensive sustain and Doubles damage reduction. The existing Iron Hands Drain Punch restriction is enforced by regression checks. No new canonical changes to these five."
+}

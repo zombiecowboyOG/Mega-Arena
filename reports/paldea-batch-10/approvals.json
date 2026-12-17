@@ -1,21 +1,32 @@
 {
   "benchmarkRun": "50044128425",
   "approved": [
-    "irontreadsmega"
+    "slitherwingmega",
+    "sandyshocksmega",
+    "irontreadsmega",
+    "ironbundlemega",
+    "ironhandsmega"
   ],
   "approvedFormats": {
     "slitherwingmega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "sandyshocksmega": [
-      "doubles"
+      "doubles",
+      "singles"
     ],
     "irontreadsmega": [
       "singles",
       "doubles"
     ],
     "ironbundlemega": [
-      "singles"
+      "singles",
+      "doubles"
+    ],
+    "ironhandsmega": [
+      "singles",
+      "doubles"
     ]
   },
   "approvedSets": {
@@ -45,6 +56,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Slither Wing",
+        "item": "SlitherWingite",
+        "ability": "Protosynthesis",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "First Impression",
+          "Close Combat",
+          "Leech Life",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "sandyshocksmega": {
@@ -63,6 +100,32 @@
           "Earth Power",
           "Electroweb",
           "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "singles": {
+        "species": "Sandy Shocks",
+        "item": "SandyShocksite",
+        "ability": "Protosynthesis",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Thunderbolt",
+          "Earth Power",
+          "Volt Switch",
+          "Spikes"
         ],
         "level": 100,
         "ivs": {
@@ -155,32 +218,91 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "doubles": {
+        "species": "Iron Bundle",
+        "item": "IronBundlite",
+        "ability": "Quark Drive",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Hydro Pump",
+          "Freeze-Dry",
+          "Ice Beam",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "ironhandsmega": {
+      "singles": {
+        "species": "Iron Hands",
+        "item": "IronHandsite",
+        "ability": "Quark Drive",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Close Combat",
+          "Thunder Punch",
+          "Ice Punch",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Iron Hands",
+        "item": "IronHandsite",
+        "ability": "Quark Drive",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Fake Out",
+          "Close Combat",
+          "Thunder Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
       }
     }
   },
-  "pending": [
-    {
-      "focus": "slitherwingmega",
-      "format": "doubles"
-    },
-    {
-      "focus": "sandyshocksmega",
-      "format": "singles"
-    },
-    {
-      "focus": "ironbundlemega",
-      "format": "doubles"
-    },
-    {
-      "focus": "ironhandsmega",
-      "format": "singles"
-    },
-    {
-      "focus": "ironhandsmega",
-      "format": "doubles"
-    }
-  ],
-  "canonicalChanges": false,
+  "pending": [],
+  "canonicalChanges": true,
   "finalSelections": [
     {
       "focus": "slitherwingmega",
@@ -221,7 +343,58 @@
       "winRate": 61,
       "megaAbility": "Download",
       "run": "50044128425"
+    },
+    {
+      "focus": "slitherwingmega",
+      "format": "doubles",
+      "variant": "verify-control",
+      "winRate": 57.99999999999999,
+      "megaAbility": "Swarm",
+      "run": "50050770339"
+    },
+    {
+      "focus": "sandyshocksmega",
+      "format": "singles",
+      "variant": "verify-control",
+      "winRate": 65,
+      "megaAbility": "Magnet Pull",
+      "run": "50050770339"
+    },
+    {
+      "focus": "ironbundlemega",
+      "format": "doubles",
+      "variant": "icebeam-control",
+      "winRate": 48,
+      "megaAbility": "Download",
+      "run": "50050770339"
+    },
+    {
+      "focus": "ironhandsmega",
+      "format": "singles",
+      "variant": "closecombat-control",
+      "winRate": 61,
+      "megaAbility": "Iron Fist",
+      "run": "50050770339"
+    },
+    {
+      "focus": "ironhandsmega",
+      "format": "doubles",
+      "variant": "closecombat-control",
+      "winRate": 52,
+      "megaAbility": "Iron Fist",
+      "run": "50050770339"
     }
   ],
-  "notes": "Five configurations approved. Slither Wing Doubles and Sandy Shocks Singles independent-seed verification; Iron Bundle Doubles Ice Beam; Iron Hands Singles and Doubles Close Combat replacing Drain Punch pending matched retests. No canonical changes."
+  "notes": "All ten configurations approved. Slither Wing Doubles verified at 62.5% pooled; Sandy Shocks Singles verified at 65.5% pooled; Iron Bundle Doubles approved with Ice Beam at 48%; Iron Hands Close Combat builds approved at 61% Singles and 52% Doubles. User directed removal of Drain Punch from the Iron Hands movepool. No stat, typing, or ability changes.",
+  "finalRetestRun": "50050770339",
+  "movePoolChanges": [
+    {
+      "species": "Iron Hands",
+      "removedMoves": [
+        "Drain Punch"
+      ],
+      "scope": "regular and Mega builds",
+      "reason": "User-approved balance restriction after Drain Punch builds won 71% in both formats; tested Close Combat builds won 61% Singles and 52% Doubles."
+    }
+  ]
 }

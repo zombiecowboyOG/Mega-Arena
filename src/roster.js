@@ -951,6 +951,7 @@ export function makeMod(Dex){
   if(m.addedMoves.length){const raw=Dex.data?.Learnsets?.[id(m.base)];if(raw?.learnset)Learnsets[id(m.base)]={...raw,learnset:{...raw.learnset,...Object.fromEntries(m.addedMoves.map(move=>[id(move),['9M']]))}};}
  }
  for(const name of ['machop','machoke','machamp']){const raw=Dex.data?.Learnsets?.[name];if(raw?.learnset){const learnset={...raw.learnset};delete learnset.poweruppunch;Learnsets[name]={...raw,learnset};}}
+ {const raw=Dex.data?.Learnsets?.ironhands;if(raw?.learnset){const learnset={...raw.learnset};delete learnset.drainpunch;Learnsets.ironhands={...raw,learnset};}}
  finishLateForms(Dex,Pokedex,Items,customMegas,id,remainingMegaEntries);
  const shinyEntry={
  onModifySpecies(species,target){if(species?.id==='silvallymega'&&target)return {...species,types:[silvallyMemory(target.getItem())]};},
@@ -1001,4 +1002,5 @@ export function checkReleaseSet(Dex,dex,set){
  if(primalTarget(item)&&id(dex.species.get(primalTarget(item)).baseSpecies)!==species.id)throw Error(item.name+' must be held by its corresponding Pokémon.');
  if(species.evos?.length){const required=unevolvedItems[species.id];if(!required)throw Error(species.name+' is not an eligible unevolved Pokémon.');if(item.id!==id(required))throw Error(species.name+' must hold '+required+' to be eligible.');}
  if(['machop','machoke','machamp'].includes(species.id)&&set.moves.some(m=>id(m)==='poweruppunch'))throw Error('Power-Up Punch was removed from the Machop line.');
+ if(species.id==='ironhands'&&(set.moves||[]).some(m=>id(m)==='drainpunch'))throw Error('Drain Punch was removed from Iron Hands.');
 }

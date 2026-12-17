@@ -2790,7 +2790,9 @@ export const remainingMegaEntries=[
     ],
     631,
     [],
-    []
+    [
+      "Drain Punch"
+    ]
   ],
   [
     "Iron Jugulis",

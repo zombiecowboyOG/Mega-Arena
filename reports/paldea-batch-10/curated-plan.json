@@ -1,6 +1,6 @@
 {
-  "status": "five approved; five targeted retests pending",
-  "canonicalChanges": false,
+  "status": "all ten configurations approved",
+  "canonicalChanges": true,
   "candidates": {
     "slitherwingmega": {
       "stats": [
@@ -97,11 +97,7 @@
       "doubles": [
         "First Impression",
         "Close Combat",
-        [
-          "Leech Life",
-          "Lunge",
-          "U-turn"
-        ],
+        "Leech Life",
         "Protect"
       ]
     },
@@ -118,10 +114,7 @@
         "Thunderbolt",
         "Earth Power",
         "Volt Switch",
-        [
-          "Spikes",
-          "Stealth Rock"
-        ]
+        "Spikes"
       ],
       "doubles": [
         "Thunderbolt",
@@ -170,7 +163,7 @@
       "doubles": [
         "Hydro Pump",
         "Freeze-Dry",
-        "Icy Wind",
+        "Ice Beam",
         "Protect"
       ]
     },
@@ -184,17 +177,14 @@
         "spd": 4
       },
       "singles": [
-        "Drain Punch",
+        "Close Combat",
         "Thunder Punch",
         "Ice Punch",
-        [
-          "Swords Dance",
-          "Bulk Up"
-        ]
+        "Swords Dance"
       ],
       "doubles": [
         "Fake Out",
-        "Drain Punch",
+        "Close Combat",
         "Thunder Punch",
         "Protect"
       ],
@@ -334,5 +324,57 @@
     "baselineRun": "50044128425",
     "gamesPerConfiguration": 100,
     "notes": "All candidate moves verified against actual simulator legal pools from baseline workflow preflight. Slither Wing and Sandy Shocks retain exact original sets, lineups and opponents with independent battle and AI RNG seeds. Iron Bundle replaces only Icy Wind with Ice Beam. Iron Hands replaces only Drain Punch with Close Combat in both formats to isolate sustained healing from raw power. Matched retests retain all other moves, EVs, IVs, nature, lineups, opposing lineups and both original RNG streams. No canonical changes."
-  }
+  },
+  "movePoolChanges": [
+    {
+      "species": "Iron Hands",
+      "removedMoves": [
+        "Drain Punch"
+      ],
+      "scope": "regular and Mega builds",
+      "reason": "User-approved balance restriction after Drain Punch builds won 71% in both formats; tested Close Combat builds won 61% Singles and 52% Doubles."
+    }
+  ],
+  "finalDecisions": [
+    {
+      "focus": "slitherwingmega",
+      "format": "doubles",
+      "variant": "verify-control",
+      "winRate": 57.99999999999999,
+      "megaAbility": "Swarm",
+      "run": "50050770339"
+    },
+    {
+      "focus": "sandyshocksmega",
+      "format": "singles",
+      "variant": "verify-control",
+      "winRate": 65,
+      "megaAbility": "Magnet Pull",
+      "run": "50050770339"
+    },
+    {
+      "focus": "ironbundlemega",
+      "format": "doubles",
+      "variant": "icebeam-control",
+      "winRate": 48,
+      "megaAbility": "Download",
+      "run": "50050770339"
+    },
+    {
+      "focus": "ironhandsmega",
+      "format": "singles",
+      "variant": "closecombat-control",
+      "winRate": 61,
+      "megaAbility": "Iron Fist",
+      "run": "50050770339"
+    },
+    {
+      "focus": "ironhandsmega",
+      "format": "doubles",
+      "variant": "closecombat-control",
+      "winRate": 52,
+      "megaAbility": "Iron Fist",
+      "run": "50050770339"
+    }
+  ]
 }
