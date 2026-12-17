@@ -64,16 +64,16 @@
     "tentacruelmega"
   ],
   "games": 100,
-  "wins": 70,
-  "losses": 30,
+  "wins": 69,
+  "losses": 31,
   "draws": 0,
   "limited": 0,
-  "winRate": 70,
+  "winRate": 69,
   "transformed": 97,
   "survived": 45,
   "transformedCompleted": 97,
   "averageDamage": 226.74939791647301,
-  "averageTurns": 11.77,
+  "averageTurns": 11.72,
   "averageActivations": 0,
   "rolePerformance": {
     "samples": 97,
@@ -138,9 +138,9 @@
       "Knock Off": 103,
       "Protect": 60
     },
-    "poisoned": 5,
+    "poisoned": 4,
     "asleep": 27,
-    "tailwind": 48,
+    "tailwind": 49,
     "trickRoom": 1,
     "focusCrits": 17,
     "focusAbilityEvents": 0,
@@ -6603,12 +6603,12 @@
       }
     },
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
       "fainted": true,
       "damage": 244.7238986058178,
       "activations": 0,
-      "turns": 21,
+      "turns": 18,
       "moves": 8,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -7802,7 +7802,7 @@
       "fainted": true,
       "damage": 0,
       "activations": 0,
-      "turns": 12,
+      "turns": 15,
       "moves": 0,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -7844,7 +7844,7 @@
         "moves": {},
         "poisoned": 0,
         "asleep": 0,
-        "tailwind": 0,
+        "tailwind": 1,
         "trickRoom": 0,
         "focusCrits": 0,
         "focusAbilityEvents": 0,
@@ -8976,7 +8976,7 @@
       "fainted": true,
       "damage": 105.04675586246583,
       "activations": 0,
-      "turns": 13,
+      "turns": 8,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -9019,7 +9019,7 @@
           "Photon Geyser": 1,
           "Sunsteel Strike": 1
         },
-        "poisoned": 2,
+        "poisoned": 1,
         "asleep": 0,
         "tailwind": 0,
         "trickRoom": 0,
@@ -10809,6 +10809,6 @@
       }
     }
   ],
-  "sourceCommit": "f5a33e9260d66c6e8c37c4863b310e35ba428857",
-  "workflowRun": "49024753714"
+  "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
+  "workflowRun": "50123540714"
 }
