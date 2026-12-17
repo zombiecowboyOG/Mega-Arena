@@ -1,0 +1,26 @@
+{
+  "status": "standard Singles independent verification pending",
+  "benchmarkRun": "50135971752",
+  "baselineCommit": "ab3c44df4f17a7543a8f3579fdc0a721732feccd",
+  "canonicalChanges": false,
+  "matrix": [
+    {
+      "focus": "miraidonmega",
+      "format": "singles",
+      "variant": "verify-control"
+    }
+  ],
+  "cases": {
+    "miraidonmega:singles:verify-control": {
+      "moves": [
+        "Electro Drift",
+        "Dragon Pulse",
+        "Overheat",
+        "Calm Mind"
+      ],
+      "replicate": true
+    }
+  },
+  "gamesPerConfiguration": 100,
+  "notes": "Miraidon standard Singles unchanged design and moves; same standard matchup panel, team lineups and opponents, independent battle and AI RNG seeds. Restricted Singles and both Doubles configurations already approved."
+}

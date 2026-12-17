@@ -1,0 +1,579 @@
+{
+  "benchmarkRun": "50135971752",
+  "approved": [
+    "koraidonmega",
+    "walkingwakemega",
+    "ironleavesmega",
+    "sinistchamega"
+  ],
+  "approvedFormats": {
+    "koraidonmega": [
+      "singles",
+      "doubles"
+    ],
+    "miraidonmega": [
+      "doubles"
+    ],
+    "walkingwakemega": [
+      "singles",
+      "doubles"
+    ],
+    "ironleavesmega": [
+      "singles",
+      "doubles"
+    ],
+    "sinistchamega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "koraidonmega": {
+      "singles": {
+        "species": "Koraidon",
+        "item": "Koraidonite",
+        "ability": "Orichalcum Pulse",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Collision Course",
+          "Dragon Claw",
+          "Flare Blitz",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Koraidon",
+        "item": "Koraidonite",
+        "ability": "Orichalcum Pulse",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Collision Course",
+          "Dragon Claw",
+          "Flare Blitz",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "miraidonmega": {
+      "doubles": {
+        "species": "Miraidon",
+        "item": "Miraidonite",
+        "ability": "Hadron Engine",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Electro Drift",
+          "Dragon Pulse",
+          "Overheat",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "walkingwakemega": {
+      "singles": {
+        "species": "Walking Wake",
+        "item": "WalkingWakite",
+        "ability": "Protosynthesis",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Hydro Steam",
+          "Draco Meteor",
+          "Flamethrower",
+          "Flip Turn"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Walking Wake",
+        "item": "WalkingWakite",
+        "ability": "Protosynthesis",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Hydro Steam",
+          "Draco Meteor",
+          "Flamethrower",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "ironleavesmega": {
+      "singles": {
+        "species": "Iron Leaves",
+        "item": "IronLeavesite",
+        "ability": "Quark Drive",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Leaf Blade",
+          "Psyblade",
+          "Close Combat",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Iron Leaves",
+        "item": "IronLeavesite",
+        "ability": "Quark Drive",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Leaf Blade",
+          "Psyblade",
+          "Close Combat",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "sinistchamega": {
+      "singles": {
+        "species": "Sinistcha",
+        "item": "Sinistchaite",
+        "ability": "Hospitality",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Matcha Gotcha",
+          "Shadow Ball",
+          "Calm Mind",
+          "Strength Sap"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Sinistcha",
+        "item": "Sinistchaite",
+        "ability": "Hospitality",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Matcha Gotcha",
+          "Shadow Ball",
+          "Rage Powder",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "approvedLegendaryFormats": {
+    "koraidonmega": [
+      "singles",
+      "doubles"
+    ],
+    "miraidonmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedLegendarySets": {
+    "koraidonmega": {
+      "singles": {
+        "species": "Koraidon",
+        "item": "Koraidonite",
+        "ability": "Orichalcum Pulse",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Collision Course",
+          "Dragon Claw",
+          "Flare Blitz",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Koraidon",
+        "item": "Koraidonite",
+        "ability": "Orichalcum Pulse",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Collision Course",
+          "Dragon Claw",
+          "Flare Blitz",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "miraidonmega": {
+      "singles": {
+        "species": "Miraidon",
+        "item": "Miraidonite",
+        "ability": "Hadron Engine",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Electro Drift",
+          "Dragon Pulse",
+          "Overheat",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Miraidon",
+        "item": "Miraidonite",
+        "ability": "Hadron Engine",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Electro Drift",
+          "Dragon Pulse",
+          "Overheat",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "approvedMegaDesigns": {
+    "koraidonmega": {
+      "stats": {
+        "hp": 100,
+        "atk": 155,
+        "def": 140,
+        "spa": 100,
+        "spd": 125,
+        "spe": 150
+      },
+      "ability": "Drought",
+      "types": [
+        "Fighting",
+        "Dragon"
+      ]
+    },
+    "walkingwakemega": {
+      "stats": {
+        "hp": 99,
+        "atk": 93,
+        "def": 115,
+        "spa": 155,
+        "spd": 100,
+        "spe": 128
+      },
+      "ability": "Hydration",
+      "types": [
+        "Water",
+        "Dragon"
+      ]
+    },
+    "ironleavesmega": {
+      "stats": {
+        "hp": 90,
+        "atk": 155,
+        "def": 110,
+        "spa": 80,
+        "spd": 125,
+        "spe": 130
+      },
+      "ability": "Mirror Armor",
+      "types": [
+        "Grass",
+        "Psychic"
+      ]
+    },
+    "sinistchamega": {
+      "stats": {
+        "hp": 71,
+        "atk": 60,
+        "def": 135,
+        "spa": 151,
+        "spd": 121,
+        "spe": 70
+      },
+      "ability": "Heatproof",
+      "types": [
+        "Grass",
+        "Ghost"
+      ]
+    }
+  },
+  "pending": [
+    "miraidonmega"
+  ],
+  "pendingFormats": {
+    "miraidonmega": [
+      "singles"
+    ]
+  },
+  "pendingPanels": {
+    "miraidonmega": [
+      "standard"
+    ]
+  },
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "koraidonmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Drought",
+      "run": "50135971752"
+    },
+    {
+      "focus": "koraidonmega",
+      "format": "singles",
+      "variant": "legendary",
+      "winRate": 44,
+      "megaAbility": "Drought",
+      "run": "50135971752"
+    },
+    {
+      "focus": "koraidonmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 65,
+      "megaAbility": "Drought",
+      "run": "50135971752"
+    },
+    {
+      "focus": "koraidonmega",
+      "format": "doubles",
+      "variant": "legendary",
+      "winRate": 49,
+      "megaAbility": "Drought",
+      "run": "50135971752"
+    },
+    {
+      "focus": "miraidonmega",
+      "format": "singles",
+      "variant": "legendary",
+      "winRate": 63,
+      "megaAbility": "Electric Surge",
+      "run": "50135971752"
+    },
+    {
+      "focus": "miraidonmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Electric Surge",
+      "run": "50135971752"
+    },
+    {
+      "focus": "miraidonmega",
+      "format": "doubles",
+      "variant": "legendary",
+      "winRate": 50,
+      "megaAbility": "Electric Surge",
+      "run": "50135971752"
+    },
+    {
+      "focus": "walkingwakemega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 62,
+      "megaAbility": "Hydration",
+      "run": "50135971752"
+    },
+    {
+      "focus": "walkingwakemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Hydration",
+      "run": "50135971752"
+    },
+    {
+      "focus": "ironleavesmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 61.224489795918366,
+      "megaAbility": "Mirror Armor",
+      "run": "50135971752"
+    },
+    {
+      "focus": "ironleavesmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 49,
+      "megaAbility": "Mirror Armor",
+      "run": "50135971752"
+    },
+    {
+      "focus": "sinistchamega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Heatproof",
+      "run": "50135971752"
+    },
+    {
+      "focus": "sinistchamega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Heatproof",
+      "run": "50135971752"
+    }
+  ],
+  "notes": "Koraidon, Walking Wake, Iron Leaves, Sinistcha approved. Miraidon standard Doubles and both restricted-panel configurations approved; standard Singles pending independent-seed verification. No new stats, abilities, typings, move pool changes or bans."
+}
