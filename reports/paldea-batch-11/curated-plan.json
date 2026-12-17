@@ -1,5 +1,5 @@
 {
-  "status": "baseline benchmark pending",
+  "status": "corrected baseline benchmark pending",
   "canonicalChanges": false,
   "candidates": {
     "ironjugulismega": {
@@ -125,10 +125,7 @@
       },
       "singles": [
         "Fiery Dance",
-        [
-          "Sludge Wave",
-          "Sludge Bomb"
-        ],
+        "Sludge Wave",
         "Energy Ball",
         [
           "Morning Sun",
@@ -137,7 +134,7 @@
       ],
       "doubles": [
         "Heat Wave",
-        "Sludge Bomb",
+        "Acid Spray",
         "Sunny Day",
         "Protect"
       ]
@@ -279,5 +276,9 @@
     "gamesPerConfiguration": 100,
     "standardPanel": 20
   },
-  "notes": "Iron Jugulis Mega Launcher fast special attacker with Dark Pulse and Tailwind; Iron Moth Solar Power special attacker and self-setter in Doubles; Iron Thorns Battery physical attacker with Dragon Dance and ally support; Gholdengo Good as Gold special attacker; Wo-Chien Tablets of Ruin defensive sustain and Doubles damage reduction. The existing Iron Hands Drain Punch restriction is enforced by regression checks. No new canonical changes to these five."
+  "notes": "Iron Jugulis Mega Launcher fast special attacker with Dark Pulse and Tailwind; Iron Moth Solar Power special attacker and self-setter in Doubles; Iron Thorns Battery physical attacker with Dragon Dance and ally support; Gholdengo Good as Gold special attacker; Wo-Chien Tablets of Ruin defensive sustain and Doubles damage reduction. The existing Iron Hands Drain Punch restriction is enforced by regression checks. No new canonical changes to these five.",
+  "correction": {
+    "previousRun": 50052929324,
+    "reason": "Benchmark blocked before simulation: Sludge Bomb was not legal for Iron Moth. Removed invalid Singles fallback and substituted legal single-target Acid Spray for Doubles (avoiding friendly fire from Sludge Wave). No canonical changes."
+  }
 }
