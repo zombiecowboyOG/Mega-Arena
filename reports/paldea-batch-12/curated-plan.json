@@ -1,0 +1,251 @@
+{
+  "status": "baseline benchmark pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "chienpaomega": {
+      "stats": [
+        80,
+        155,
+        105,
+        90,
+        85,
+        155
+      ],
+      "types": [
+        "Dark",
+        "Ice"
+      ],
+      "ability": "Hyper Cutter"
+    },
+    "tinglumega": {
+      "stats": [
+        155,
+        140,
+        155,
+        65,
+        110,
+        45
+      ],
+      "types": [
+        "Dark",
+        "Ground"
+      ],
+      "ability": "Vessel of Ruin"
+    },
+    "chiyumega": {
+      "stats": [
+        55,
+        85,
+        105,
+        160,
+        140,
+        125
+      ],
+      "types": [
+        "Dark",
+        "Fire"
+      ],
+      "ability": "Flame Body"
+    },
+    "roaringmoonmega": {
+      "stats": [
+        105,
+        165,
+        100,
+        65,
+        115,
+        140
+      ],
+      "types": [
+        "Dragon",
+        "Dark"
+      ],
+      "ability": "Inner Focus"
+    },
+    "ironvaliantmega": {
+      "stats": [
+        74,
+        145,
+        110,
+        145,
+        80,
+        136
+      ],
+      "types": [
+        "Fairy",
+        "Fighting"
+      ],
+      "ability": "Trace"
+    }
+  },
+  "presets": {
+    "chienpaomega": {
+      "ability": "Sword of Ruin",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Icicle Crash",
+        "Crunch",
+        "Sacred Sword",
+        "Swords Dance"
+      ],
+      "doubles": [
+        "Icicle Crash",
+        "Crunch",
+        "Sacred Sword",
+        "Protect"
+      ]
+    },
+    "tinglumega": {
+      "ability": "Vessel of Ruin",
+      "nature": "Careful",
+      "role": "specialwall",
+      "evs": {
+        "hp": 252,
+        "spd": 252,
+        "def": 4
+      },
+      "singles": [
+        "Earthquake",
+        "Ruination",
+        "Stealth Rock",
+        "Whirlwind"
+      ],
+      "doubles": [
+        "Stomping Tantrum",
+        "Throat Chop",
+        "Ruination",
+        "Protect"
+      ],
+      "doublesRole": "specialwall"
+    },
+    "chiyumega": {
+      "ability": "Beads of Ruin",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "hp": 4
+      },
+      "singles": [
+        "Flamethrower",
+        "Dark Pulse",
+        "Nasty Plot",
+        "Psychic"
+      ],
+      "doubles": [
+        "Heat Wave",
+        "Dark Pulse",
+        "Nasty Plot",
+        "Protect"
+      ]
+    },
+    "roaringmoonmega": {
+      "ability": "Protosynthesis",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Dragon Claw",
+        "Knock Off",
+        "Earthquake",
+        "Dragon Dance"
+      ],
+      "doubles": [
+        "Dragon Claw",
+        "Knock Off",
+        "Tailwind",
+        "Protect"
+      ]
+    },
+    "ironvaliantmega": {
+      "ability": "Quark Drive",
+      "nature": "Naive",
+      "role": "special",
+      "evs": {
+        "atk": 128,
+        "spa": 128,
+        "spe": 252
+      },
+      "singles": [
+        "Moonblast",
+        "Close Combat",
+        "Knock Off",
+        "Psychic"
+      ],
+      "doubles": [
+        "Dazzling Gleam",
+        "Close Combat",
+        "Knock Off",
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "chienpaomega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "chienpaomega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "tinglumega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "tinglumega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "chiyumega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "chiyumega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "roaringmoonmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "roaringmoonmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironvaliantmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "ironvaliantmega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Chien-Pao Hyper Cutter physical setup; Ting-Lu Vessel of Ruin bulky utility; Chi-Yu Flame Body fast special setup; Roaring Moon Inner Focus physical setup/Tailwind; Iron Valiant Trace mixed attacker. All moves evidenced by bundled Gen 9 random battle Singles/Doubles data; in-engine preflight checks legality, transformations and optimized teams. Existing species-specific move bans are regression-tested. No new canonical stats, abilities, typings, or learnset changes."
+}
