@@ -1,0 +1,60 @@
+{
+  "status": "targeted retest pending",
+  "benchmarkRun": "50111017116",
+  "baselineCommit": "ae1307bb8753a8ad9de2627cf4ecf978386f1552",
+  "canonicalChanges": false,
+  "notes": "Matched teams, opponents and scenario/AI seeds for Iron Jugulis with 14 Special Attack points moved to Attack, preserving HP and +100 BST and avoiding increased bulk. Independent seed for Gholdengo Singles; same teams, moves and panel. All approved configurations frozen.",
+  "matrix": [
+    {
+      "focus": "ironjugulismega",
+      "format": "singles",
+      "variant": "spa138-control"
+    },
+    {
+      "focus": "ironjugulismega",
+      "format": "doubles",
+      "variant": "spa138-control"
+    },
+    {
+      "focus": "gholdengomega",
+      "format": "singles",
+      "variant": "verify-control"
+    }
+  ],
+  "cases": {
+    "ironjugulismega:singles:spa138-control": {
+      "moves": [
+        "Dark Pulse",
+        "Hurricane",
+        "Earth Power",
+        "Dragon Pulse"
+      ],
+      "stats": {
+        "atk": 94,
+        "spa": 138
+      }
+    },
+    "ironjugulismega:doubles:spa138-control": {
+      "moves": [
+        "Dark Pulse",
+        "Air Slash",
+        "Tailwind",
+        "Protect"
+      ],
+      "stats": {
+        "atk": 94,
+        "spa": 138
+      }
+    },
+    "gholdengomega:singles:verify-control": {
+      "moves": [
+        "Make It Rain",
+        "Shadow Ball",
+        "Nasty Plot",
+        "Recover"
+      ],
+      "replicate": true
+    }
+  },
+  "gamesPerConfiguration": 100
+}

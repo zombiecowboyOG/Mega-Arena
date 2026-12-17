@@ -1,0 +1,352 @@
+{
+  "benchmarkRun": "50111017116",
+  "approved": [
+    "ironmothmega",
+    "ironthornsmega",
+    "wochienmega"
+  ],
+  "approvedFormats": {
+    "ironmothmega": [
+      "singles",
+      "doubles"
+    ],
+    "ironthornsmega": [
+      "singles",
+      "doubles"
+    ],
+    "gholdengomega": [
+      "doubles"
+    ],
+    "wochienmega": [
+      "singles",
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "ironmothmega": {
+      "singles": {
+        "species": "Iron Moth",
+        "item": "IronMothite",
+        "ability": "Quark Drive",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Fiery Dance",
+          "Sludge Wave",
+          "Energy Ball",
+          "Morning Sun"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Iron Moth",
+        "item": "IronMothite",
+        "ability": "Quark Drive",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Heat Wave",
+          "Acid Spray",
+          "Sunny Day",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "ironthornsmega": {
+      "singles": {
+        "species": "Iron Thorns",
+        "item": "IronThornsite",
+        "ability": "Quark Drive",
+        "nature": "Adamant",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Stone Edge",
+          "Wild Charge",
+          "Earthquake",
+          "Dragon Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Iron Thorns",
+        "item": "IronThornsite",
+        "ability": "Quark Drive",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Rock Slide",
+          "Thunder Punch",
+          "Ice Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "gholdengomega": {
+      "doubles": {
+        "species": "Gholdengo",
+        "item": "Gholdengoite",
+        "ability": "Good as Gold",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Make It Rain",
+          "Shadow Ball",
+          "Thunderbolt",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "wochienmega": {
+      "singles": {
+        "species": "Wo-Chien",
+        "item": "WoChienite",
+        "ability": "Tablets of Ruin",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Giga Drain",
+          "Ruination",
+          "Leech Seed",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Wo-Chien",
+        "item": "WoChienite",
+        "ability": "Tablets of Ruin",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Giga Drain",
+          "Snarl",
+          "Leech Seed",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "approvedMegaDesigns": {
+    "ironmothmega": {
+      "stats": {
+        "hp": 80,
+        "atk": 70,
+        "def": 90,
+        "spa": 165,
+        "spd": 135,
+        "spe": 130
+      },
+      "ability": "Solar Power",
+      "types": [
+        "Fire",
+        "Poison"
+      ]
+    },
+    "ironthornsmega": {
+      "stats": {
+        "hp": 100,
+        "atk": 154,
+        "def": 140,
+        "spa": 80,
+        "spd": 116,
+        "spe": 80
+      },
+      "ability": "Battery",
+      "types": [
+        "Rock",
+        "Electric"
+      ]
+    },
+    "gholdengomega": {
+      "stats": {
+        "hp": 87,
+        "atk": 70,
+        "def": 120,
+        "spa": 163,
+        "spd": 111,
+        "spe": 99
+      },
+      "ability": "Good as Gold",
+      "types": [
+        "Steel",
+        "Ghost"
+      ]
+    },
+    "wochienmega": {
+      "stats": {
+        "hp": 85,
+        "atk": 95,
+        "def": 140,
+        "spa": 120,
+        "spd": 170,
+        "spe": 60
+      },
+      "ability": "Tablets of Ruin",
+      "types": [
+        "Dark",
+        "Grass"
+      ]
+    }
+  },
+  "pending": [
+    "ironjugulismega",
+    "gholdengomega"
+  ],
+  "pendingFormats": {
+    "ironjugulismega": [
+      "singles",
+      "doubles"
+    ],
+    "gholdengomega": [
+      "singles"
+    ]
+  },
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "ironmothmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 55.00000000000001,
+      "megaAbility": "Solar Power",
+      "run": "50111017116"
+    },
+    {
+      "focus": "ironmothmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 46,
+      "megaAbility": "Solar Power",
+      "run": "50111017116"
+    },
+    {
+      "focus": "ironthornsmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 52,
+      "megaAbility": "Battery",
+      "run": "50111017116"
+    },
+    {
+      "focus": "ironthornsmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 47,
+      "megaAbility": "Battery",
+      "run": "50111017116"
+    },
+    {
+      "focus": "gholdengomega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Good as Gold",
+      "run": "50111017116"
+    },
+    {
+      "focus": "wochienmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 50,
+      "megaAbility": "Tablets of Ruin",
+      "run": "50111017116"
+    },
+    {
+      "focus": "wochienmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 65,
+      "megaAbility": "Tablets of Ruin",
+      "run": "50111017116"
+    }
+  ],
+  "notes": "Iron Moth, Iron Thorns, and Wo-Chien approved; Gholdengo Doubles approved. Iron Jugulis both formats and Gholdengo Singles pending verification. No canonical stat, ability, typing, or learnset changes."
+}
