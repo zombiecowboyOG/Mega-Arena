@@ -1,0 +1,373 @@
+{
+  "sourceCommit": "ca8f99f4f88720612c109019953194eb2ce75834",
+  "workflowRun": "50118603263",
+  "summary": [
+    {
+      "focus": "ironjugulismega",
+      "format": "singles",
+      "variant": "verify-spa128-spe128",
+      "baselineStats": {
+        "hp": 94,
+        "atk": 80,
+        "def": 106,
+        "spa": 152,
+        "spd": 100,
+        "spe": 138
+      },
+      "previousStats": {
+        "hp": 94,
+        "atk": 114,
+        "def": 106,
+        "spa": 128,
+        "spd": 100,
+        "spe": 128
+      },
+      "previousWinRate": 71,
+      "previousRun": "50116994222",
+      "previousVariant": "spa128-spe128-control",
+      "scenarioSeedBasis": "independent",
+      "independentSeed": true,
+      "baselineRun": "50111017116",
+      "baselineVariant": "control",
+      "baselineWinRate": 79,
+      "set": {
+        "species": "Iron Jugulis",
+        "item": "IronJugulisite",
+        "ability": "Quark Drive",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Hurricane",
+          "Earth Power",
+          "Dragon Pulse"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 94,
+        "atk": 114,
+        "def": 106,
+        "spa": 128,
+        "spd": 100,
+        "spe": 128
+      },
+      "megaAbility": "Mega Launcher",
+      "megaTypes": [
+        "Dark",
+        "Flying"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 74,
+      "losses": 26,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 74,
+      "transformed": 93,
+      "survived": 38,
+      "transformedCompleted": 93,
+      "averageDamage": 194.13897816382254,
+      "averageTurns": 26.41,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 93,
+        "totals": {
+          "activeTurns": 372,
+          "switchIns": 39,
+          "attackAttempts": 379,
+          "damagingActions": 327,
+          "directKOs": 169,
+          "setupKOs": 0,
+          "revengeKOs": 14,
+          "priorityKOs": 0,
+          "physicalTaken": 2026.3636363636365,
+          "specialTaken": 3308.787878787879,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 5,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 18054.924969235497,
+          "multiKOBattles": 45
+        },
+        "averages": {
+          "activeTurns": 4,
+          "switchIns": 0.41935483870967744,
+          "attackAttempts": 4.075268817204301,
+          "damagingActions": 3.5161290322580645,
+          "directKOs": 1.8172043010752688,
+          "setupKOs": 0,
+          "revengeKOs": 0.15053763440860216,
+          "priorityKOs": 0,
+          "physicalTaken": 21.788856304985337,
+          "specialTaken": 35.57836428804171,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.053763440860215055,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 194.13897816382254,
+          "multiKOBattles": 0.4838709677419355
+        },
+        "damagePerAttack": 47.638324457085744
+      },
+      "utility": {
+        "moves": {
+          "Dark Pulse": 164,
+          "Dragon Pulse": 55,
+          "Earth Power": 111,
+          "Hurricane": 49
+        },
+        "abilityEvents": {},
+        "poisonEvents": 25,
+        "partnerMoves": {},
+        "setupStages": {},
+        "formMoves": {
+          "ironjugulismega:Dark Pulse": 164,
+          "ironjugulismega:Dragon Pulse": 55,
+          "ironjugulismega:Earth Power": 111,
+          "ironjugulismega:Hurricane": 49
+        },
+        "formEntries": {
+          "ironjugulismega": 148
+        }
+      },
+      "errors": [],
+      "sourceCommit": "ca8f99f4f88720612c109019953194eb2ce75834",
+      "workflowRun": "50118603263"
+    },
+    {
+      "focus": "gholdengomega",
+      "format": "singles",
+      "variant": "thunderbolt-spa148",
+      "baselineStats": {
+        "hp": 87,
+        "atk": 70,
+        "def": 120,
+        "spa": 163,
+        "spd": 111,
+        "spe": 99
+      },
+      "previousStats": {
+        "hp": 87,
+        "atk": 85,
+        "def": 120,
+        "spa": 148,
+        "spd": 111,
+        "spe": 99
+      },
+      "previousWinRate": 74.74747474747475,
+      "previousRun": "50116994222",
+      "previousVariant": "spa148-control",
+      "scenarioSeedBasis": "matched-previous",
+      "independentSeed": false,
+      "baselineRun": "50111017116",
+      "baselineVariant": "control",
+      "baselineWinRate": 71.71717171717171,
+      "set": {
+        "species": "Gholdengo",
+        "item": "Gholdengoite",
+        "ability": "Good as Gold",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Make It Rain",
+          "Shadow Ball",
+          "Thunderbolt",
+          "Recover"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 87,
+        "atk": 85,
+        "def": 120,
+        "spa": 148,
+        "spd": 111,
+        "spe": 99
+      },
+      "megaAbility": "Good as Gold",
+      "megaTypes": [
+        "Steel",
+        "Ghost"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 72,
+      "losses": 26,
+      "draws": 0,
+      "limited": 2,
+      "winRate": 73.46938775510205,
+      "transformed": 88,
+      "survived": 43,
+      "transformedCompleted": 86,
+      "averageDamage": 164.555760093979,
+      "averageTurns": 30.98,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 88,
+        "totals": {
+          "activeTurns": 442,
+          "switchIns": 77,
+          "attackAttempts": 299,
+          "damagingActions": 294,
+          "directKOs": 124,
+          "setupKOs": 0,
+          "revengeKOs": 9,
+          "priorityKOs": 0,
+          "physicalTaken": 5593.386243386243,
+          "specialTaken": 4054.2328042328045,
+          "healing": 4758.201058201058,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 12,
+          "foeStatuses": 3,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 14480.906888270152,
+          "multiKOBattles": 31
+        },
+        "averages": {
+          "activeTurns": 5.0227272727272725,
+          "switchIns": 0.875,
+          "attackAttempts": 3.397727272727273,
+          "damagingActions": 3.340909090909091,
+          "directKOs": 1.4090909090909092,
+          "setupKOs": 0,
+          "revengeKOs": 0.10227272727272728,
+          "priorityKOs": 0,
+          "physicalTaken": 63.56120731120731,
+          "specialTaken": 46.07082732082733,
+          "healing": 54.07046657046657,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.13636363636363635,
+          "foeStatuses": 0.03409090909090909,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 164.555760093979,
+          "multiKOBattles": 0.3522727272727273
+        },
+        "damagePerAttack": 48.431126716622586
+      },
+      "utility": {
+        "moves": {
+          "Make It Rain": 125,
+          "Shadow Ball": 106,
+          "Recover": 102,
+          "Thunderbolt": 68
+        },
+        "abilityEvents": {},
+        "poisonEvents": 17,
+        "partnerMoves": {},
+        "setupStages": {},
+        "formMoves": {
+          "gholdengomega:Make It Rain": 125,
+          "gholdengomega:Shadow Ball": 106,
+          "gholdengomega:Recover": 102,
+          "gholdengomega:Thunderbolt": 68
+        },
+        "formEntries": {
+          "gholdengomega": 132
+        }
+      },
+      "errors": [],
+      "sourceCommit": "ca8f99f4f88720612c109019953194eb2ce75834",
+      "workflowRun": "50118603263"
+    }
+  ],
+  "missing": []
+}
