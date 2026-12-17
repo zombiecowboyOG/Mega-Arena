@@ -42,16 +42,16 @@
   ],
   "megaAbility": "Surge Surfer",
   "games": 100,
-  "wins": 41,
-  "losses": 59,
+  "wins": 40,
+  "losses": 60,
   "draws": 0,
   "limited": 0,
-  "winRate": 41,
+  "winRate": 40,
   "transformed": 95,
   "survived": 15,
   "transformedCompleted": 95,
   "averageDamage": 94.33785952577786,
-  "averageTurns": 13.19,
+  "averageTurns": 13.23,
   "averageActivations": 0,
   "rolePerformance": {
     "samples": 95,
@@ -637,7 +637,7 @@
       "fainted": true,
       "damage": 80.95827804806133,
       "activations": 0,
-      "turns": 10,
+      "turns": 9,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -1737,7 +1737,7 @@
       "fainted": true,
       "damage": 121.64692319923677,
       "activations": 0,
-      "turns": 10,
+      "turns": 8,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -2832,12 +2832,12 @@
       }
     },
     {
-      "outcome": "win",
+      "outcome": "loss",
       "transformed": true,
       "fainted": true,
       "damage": 29.53736654804271,
       "activations": 0,
-      "turns": 7,
+      "turns": 14,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -5637,6 +5637,6 @@
       }
     }
   ],
-  "sourceCommit": "f5a33e9260d66c6e8c37c4863b310e35ba428857",
-  "workflowRun": "49024753767"
+  "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
+  "workflowRun": "50123540718"
 }

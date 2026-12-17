@@ -50,8 +50,8 @@
   "transformed": 88,
   "survived": 6,
   "transformedCompleted": 88,
-  "averageDamage": 82.52072012009647,
-  "averageTurns": 15.78,
+  "averageDamage": 82.52415324286493,
+  "averageTurns": 15.71,
   "averageActivations": 0,
   "rolePerformance": {
     "samples": 88,
@@ -62,7 +62,7 @@
       "damagingActions": 115,
       "directKOs": 69,
       "setupKOs": 0,
-      "revengeKOs": 15,
+      "revengeKOs": 14,
       "priorityKOs": 3,
       "physicalTaken": 4653.301886792452,
       "specialTaken": 2622.1698113207544,
@@ -78,7 +78,7 @@
       "hazardsSet": 0,
       "hazardsRemoved": 0,
       "hazardDamage": 0,
-      "damage": 7261.823370568489,
+      "damage": 7262.125485372114,
       "multiKOBattles": 14
     },
     "averages": {
@@ -88,7 +88,7 @@
       "damagingActions": 1.3068181818181819,
       "directKOs": 0.7840909090909091,
       "setupKOs": 0,
-      "revengeKOs": 0.17045454545454544,
+      "revengeKOs": 0.1590909090909091,
       "priorityKOs": 0.03409090909090909,
       "physicalTaken": 52.87843053173241,
       "specialTaken": 29.79738421955403,
@@ -104,10 +104,10 @@
       "hazardsSet": 0,
       "hazardsRemoved": 0,
       "hazardDamage": 0,
-      "damage": 82.52072012009647,
+      "damage": 82.52415324286493,
       "multiKOBattles": 0.1590909090909091
     },
-    "damagePerAttack": 49.73851623677047
+    "damagePerAttack": 49.74058551624736
   },
   "roomMetrics": {
     "samples": 100,
@@ -3937,7 +3937,7 @@
       "fainted": true,
       "damage": 138.9190525851781,
       "activations": 0,
-      "turns": 12,
+      "turns": 10,
       "moves": 2,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -5035,9 +5035,9 @@
       "outcome": "loss",
       "transformed": true,
       "fainted": true,
-      "damage": 12.386706948640484,
+      "damage": 12.688821752265861,
       "activations": 0,
-      "turns": 13,
+      "turns": 8,
       "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -5047,7 +5047,7 @@
         "damagingActions": 1,
         "directKOs": 1,
         "setupKOs": 0,
-        "revengeKOs": 1,
+        "revengeKOs": 0,
         "priorityKOs": 1,
         "physicalTaken": 100,
         "specialTaken": 0,
@@ -5063,7 +5063,7 @@
         "hazardsSet": 0,
         "hazardsRemoved": 0,
         "hazardDamage": 0,
-        "damage": 12.386706948640484,
+        "damage": 12.688821752265861,
         "multiKOBattles": 0
       },
       "scenario": 89,
@@ -5637,6 +5637,6 @@
       }
     }
   ],
-  "sourceCommit": "f5a33e9260d66c6e8c37c4863b310e35ba428857",
-  "workflowRun": "49024753767"
+  "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
+  "workflowRun": "50123540718"
 }

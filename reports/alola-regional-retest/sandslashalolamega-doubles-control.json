@@ -73,7 +73,7 @@
       "allyBoostStages": 0,
       "foeDebuffStages": 0,
       "foeStatuses": 1,
-      "protectionEvents": 79,
+      "protectionEvents": 81,
       "pivotExits": 0,
       "hazardsSet": 0,
       "hazardsRemoved": 0,
@@ -99,7 +99,7 @@
       "allyBoostStages": 0,
       "foeDebuffStages": 0,
       "foeStatuses": 0.010309278350515464,
-      "protectionEvents": 0.8144329896907216,
+      "protectionEvents": 0.8350515463917526,
       "pivotExits": 0,
       "hazardsSet": 0,
       "hazardsRemoved": 0,
@@ -2858,7 +2858,7 @@
         "allyBoostStages": 0,
         "foeDebuffStages": 0,
         "foeStatuses": 0,
-        "protectionEvents": 0,
+        "protectionEvents": 2,
         "pivotExits": 0,
         "hazardsSet": 0,
         "hazardsRemoved": 0,
@@ -5637,6 +5637,6 @@
       }
     }
   ],
-  "sourceCommit": "f5a33e9260d66c6e8c37c4863b310e35ba428857",
-  "workflowRun": "49024753767"
+  "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
+  "workflowRun": "50123540718"
 }
