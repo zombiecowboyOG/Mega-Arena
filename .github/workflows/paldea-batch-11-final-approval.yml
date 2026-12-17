@@ -1,0 +1,21 @@
+name: Paldea batch 11 - final approval and move restrictions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/paldea-batch-11-final-approval.yml'
+      - 'src/paldea-batch-11-approval.test.js'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Verify full roster, approved builds, species-specific move bans and mechanics
+        run: node --test src/full-roster-release.test.js src/alola-batch-4-approval.test.js src/alola-batch-5-approval.test.js src/alola-batch-6-approval.test.js src/alola-batch-7-approval.test.js src/alola-batch-8-approval.test.js src/alola-batch-9-approval.test.js src/necrozma-mechanics.test.js src/alola-batch-10-approval.test.js src/galar-batch-1-approval.test.js src/galar-batch-1-preflight.test.js src/galar-batch-2-approval.test.js src/galar-batch-2-preflight.test.js src/galar-batch-3-approval.test.js src/galar-batch-3-preflight.test.js src/desert-prison-ai.test.js src/galar-batch-4-approval.test.js src/galar-batch-4-preflight.test.js src/octolock-ai.test.js src/galar-batch-5-approval.test.js src/galar-batch-5-preflight.test.js src/galar-batch-6-approval.test.js src/galar-batch-6-preflight.test.js src/counterstance.test.js src/galar-batch-7-approval.test.js src/galar-batch-7-preflight.test.js src/thermal-shock.test.js src/galar-batch-8-approval.test.js src/galar-batch-8-preflight.test.js src/galar-batch-9-approval.test.js src/galar-batch-9-preflight.test.js src/hisui-batch-1-preflight.test.js src/hisui-batch-1-approval.test.js src/hisui-batch-2-preflight.test.js src/hisui-batch-2-approval.test.js src/paldea-batch-1-preflight.test.js src/paldea-batch-1-approval.test.js src/paldea-batch-2-preflight.test.js src/paldea-batch-2-approval.test.js src/paldea-batch-3-preflight.test.js src/paldea-batch-3-approval.test.js src/paldea-batch-4-preflight.test.js src/paldea-batch-4-approval.test.js src/paldea-batch-5-preflight.test.js src/paldea-batch-5-approval.test.js src/paldea-batch-6-preflight.test.js src/paldea-batch-6-approval.test.js src/paldea-batch-7-preflight.test.js src/paldea-batch-7-approval.test.js src/paldea-batch-8-preflight.test.js src/paldea-batch-8-approval.test.js src/paldea-batch-9-preflight.test.js src/paldea-batch-9-approval.test.js src/paldea-batch-10-preflight.test.js src/paldea-batch-10-approval.test.js src/iron-hands-movepool.test.js src/paldea-batch-11-preflight.test.js src/paldea-batch-11-approval.test.js src/fillet-away-ai.test.js src/palafin-pivot-ai.test.js src/first-impression-ai.test.js src/riptide.test.js src/arena-ai.test.js src/ai-combat.test.js src/ai-fairness.test.js

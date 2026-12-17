@@ -2798,14 +2798,14 @@ export const remainingMegaEntries=[
     "Iron Jugulis",
     "IronJugulisite",
     "Dark/Flying",
-    "Mega Launcher",
+    "Infiltrator",
     [
       94,
-      80,
+      114,
       106,
-      152,
+      128,
       100,
-      138
+      128
     ],
     632,
     [],
@@ -2852,15 +2852,17 @@ export const remainingMegaEntries=[
     "Good as Gold",
     [
       87,
-      70,
+      85,
       120,
-      163,
+      148,
       111,
       99
     ],
     636,
     [],
-    []
+    [
+      "Recover"
+    ]
   ],
   [
     "Wo-Chien",

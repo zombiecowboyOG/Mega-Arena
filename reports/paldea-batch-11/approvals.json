@@ -1,11 +1,17 @@
 {
   "benchmarkRun": "50111017116",
   "approved": [
+    "ironjugulismega",
     "ironmothmega",
     "ironthornsmega",
+    "gholdengomega",
     "wochienmega"
   ],
   "approvedFormats": {
+    "ironjugulismega": [
+      "singles",
+      "doubles"
+    ],
     "ironmothmega": [
       "singles",
       "doubles"
@@ -15,6 +21,7 @@
       "doubles"
     ],
     "gholdengomega": [
+      "singles",
       "doubles"
     ],
     "wochienmega": [
@@ -157,6 +164,32 @@
           "spd": 31,
           "spe": 31
         }
+      },
+      "singles": {
+        "species": "Gholdengo",
+        "item": "Gholdengoite",
+        "ability": "Good as Gold",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Make It Rain",
+          "Shadow Ball",
+          "Thunderbolt",
+          "Nasty Plot"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
       }
     },
     "wochienmega": {
@@ -212,6 +245,60 @@
           "spe": 31
         }
       }
+    },
+    "ironjugulismega": {
+      "singles": {
+        "species": "Iron Jugulis",
+        "item": "IronJugulisite",
+        "ability": "Quark Drive",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Hurricane",
+          "Earth Power",
+          "Dragon Pulse"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Iron Jugulis",
+        "item": "IronJugulisite",
+        "ability": "Quark Drive",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Dark Pulse",
+          "Air Slash",
+          "Tailwind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
     }
   },
   "approvedMegaDesigns": {
@@ -248,9 +335,9 @@
     "gholdengomega": {
       "stats": {
         "hp": 87,
-        "atk": 70,
+        "atk": 85,
         "def": 120,
-        "spa": 163,
+        "spa": 148,
         "spd": 111,
         "spe": 99
       },
@@ -274,22 +361,26 @@
         "Dark",
         "Grass"
       ]
+    },
+    "ironjugulismega": {
+      "stats": {
+        "hp": 94,
+        "atk": 114,
+        "def": 106,
+        "spa": 128,
+        "spd": 100,
+        "spe": 128
+      },
+      "ability": "Infiltrator",
+      "types": [
+        "Dark",
+        "Flying"
+      ]
     }
   },
-  "pending": [
-    "ironjugulismega",
-    "gholdengomega"
-  ],
-  "pendingFormats": {
-    "ironjugulismega": [
-      "singles",
-      "doubles"
-    ],
-    "gholdengomega": [
-      "singles"
-    ]
-  },
-  "canonicalChanges": false,
+  "pending": [],
+  "pendingFormats": {},
+  "canonicalChanges": true,
   "finalSelections": [
     {
       "focus": "ironmothmega",
@@ -324,14 +415,6 @@
       "run": "50111017116"
     },
     {
-      "focus": "gholdengomega",
-      "format": "doubles",
-      "variant": "control",
-      "winRate": 54,
-      "megaAbility": "Good as Gold",
-      "run": "50111017116"
-    },
-    {
       "focus": "wochienmega",
       "format": "singles",
       "variant": "control",
@@ -346,7 +429,50 @@
       "winRate": 65,
       "megaAbility": "Tablets of Ruin",
       "run": "50111017116"
+    },
+    {
+      "focus": "ironjugulismega",
+      "format": "singles",
+      "variant": "infiltrator-control",
+      "winRate": 71,
+      "megaAbility": "Infiltrator",
+      "run": "50121338286"
+    },
+    {
+      "focus": "ironjugulismega",
+      "format": "doubles",
+      "variant": "infiltrator-control",
+      "winRate": 53,
+      "megaAbility": "Infiltrator",
+      "run": "50121338286"
+    },
+    {
+      "focus": "gholdengomega",
+      "format": "singles",
+      "variant": "no-recover-control",
+      "winRate": 67.67676767676768,
+      "megaAbility": "Good as Gold",
+      "run": "50121338286"
+    },
+    {
+      "focus": "gholdengomega",
+      "format": "doubles",
+      "variant": "spa148-control",
+      "winRate": 50,
+      "megaAbility": "Good as Gold",
+      "run": "50116994222"
     }
   ],
-  "notes": "Iron Moth, Iron Thorns, and Wo-Chien approved; Gholdengo Doubles approved. Iron Jugulis both formats and Gholdengo Singles pending verification. No canonical stat, ability, typing, or learnset changes."
+  "notes": "All ten configurations approved. Iron Jugulis adopts Infiltrator and 94/114/106/128/100/128 (71% Singles, 53% Doubles). Gholdengo adopts 87/85/120/148/111/99; 67.7% completed Singles without Recover and 50% Doubles. Ban Recover only for Gholdengo (base and Mega), preserve existing Iron Hands Drain Punch and Machop-line Power-Up Punch restrictions. Iron Moth, Iron Thorns and Wo-Chien unchanged. No other new move bans supported by this batch.",
+  "finalRetestRun": "50121338286",
+  "movePoolChanges": [
+    {
+      "species": "Gholdengo",
+      "removedMoves": [
+        "Recover"
+      ],
+      "scope": "regular and Mega builds",
+      "reason": "User approved species-specific balance bans; matched revised-stat Singles improved from 73.5% with Recover/Thunderbolt to 67.7% with Thunderbolt/Nasty Plot and no Recover. Retain Nasty Plot and Thunderbolt."
+    }
+  ]
 }
