@@ -1,0 +1,84 @@
+{
+  "status": "fourth targeted retest pending",
+  "originalBenchmark": "50111017116",
+  "priorRetests": [
+    "50116994222",
+    "50118603263"
+  ],
+  "canonicalChanges": false,
+  "matrix": [
+    {
+      "focus": "ironjugulismega",
+      "format": "singles",
+      "variant": "infiltrator-control"
+    },
+    {
+      "focus": "ironjugulismega",
+      "format": "doubles",
+      "variant": "infiltrator-control"
+    },
+    {
+      "focus": "gholdengomega",
+      "format": "singles",
+      "variant": "no-recover-control"
+    }
+  ],
+  "cases": {
+    "ironjugulismega:singles:infiltrator-control": {
+      "moves": [
+        "Dark Pulse",
+        "Hurricane",
+        "Earth Power",
+        "Dragon Pulse"
+      ],
+      "stats": {
+        "atk": 114,
+        "spa": 128,
+        "spe": 128
+      },
+      "ability": "Infiltrator",
+      "replicate": true,
+      "previousVariant": "verify-spa128-spe128",
+      "previousFolder": "paldea-batch-11-retest-3",
+      "previousRun": "50118603263",
+      "previousCommit": "ca8f99f4f88720612c109019953194eb2ce75834"
+    },
+    "ironjugulismega:doubles:infiltrator-control": {
+      "moves": [
+        "Dark Pulse",
+        "Air Slash",
+        "Tailwind",
+        "Protect"
+      ],
+      "stats": {
+        "atk": 114,
+        "spa": 128,
+        "spe": 128
+      },
+      "ability": "Infiltrator",
+      "previousVariant": "spa128-spe128-control",
+      "previousFolder": "paldea-batch-11-retest-2",
+      "previousRun": "50116994222",
+      "previousCommit": "439e7157fa779697d46d4734aff0a368562dc368"
+    },
+    "gholdengomega:singles:no-recover-control": {
+      "moves": [
+        "Make It Rain",
+        "Shadow Ball",
+        "Thunderbolt",
+        "Nasty Plot"
+      ],
+      "stats": {
+        "atk": 85,
+        "spa": 148
+      },
+      "replicate": true,
+      "previousVariant": "thunderbolt-spa148",
+      "previousFolder": "paldea-batch-11-retest-3",
+      "previousRun": "50118603263",
+      "previousCommit": "ca8f99f4f88720612c109019953194eb2ce75834"
+    }
+  },
+  "gamesPerConfiguration": 100,
+  "notes": "Iron Jugulis with current experimental spread (94/114/106/128/100/128), Infiltrator rather than Mega Launcher, replay comparable latest Singles and Doubles scenarios. Gholdengo with current experimental spread (87/85/120/148/111/99), retain Thunderbolt and restore Nasty Plot in place of Recover; matched latest Singles scenarios. Team partners, opponent teams, AI and battle seeds are identical to comparison runs. No permanent changes."
+}
