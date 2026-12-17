@@ -1,5 +1,5 @@
 {
-  "status": "baseline benchmark pending",
+  "status": "eight approved; two targeted retests pending",
   "canonicalChanges": false,
   "candidates": {
     "kingambitmega": {
@@ -136,10 +136,7 @@
       },
       "singles": [
         "Dazzling Gleam",
-        [
-          "Psychic",
-          "Psyshock"
-        ],
+        "Psychic",
         "Wish",
         "Protect"
       ],
@@ -161,19 +158,13 @@
       },
       "singles": [
         "Crunch",
-        [
-          "Seed Bomb",
-          "Bullet Seed"
-        ],
+        "Seed Bomb",
         "Sucker Punch",
         "Spore"
       ],
       "doubles": [
         "Crunch",
-        [
-          "Seed Bomb",
-          "Bullet Seed"
-        ],
+        "Seed Bomb",
         "Spore",
         "Protect"
       ],
@@ -262,5 +253,41 @@
     "gamesPerConfiguration": 100,
     "standardPanel": 20
   },
-  "notes": "Kingambit bulky Defiant priority attacker; Great Tusk fast Unseen Fist physical attacker and Singles hazard removal; Scream Tail fast Soundproof support with Wish and Encore; Brute Bonnet Dark Aura bulky Spore attacker; Flutter Mane fast Frisk special attacker. Keep canonical Mega stats, typing and abilities unchanged. Legal curated sets, team validation, real Mega transformations and all preceding approvals gate simulations. Track speed control, sleep usage, setup and physical/special damage."
+  "notes": "Kingambit bulky Defiant priority attacker; Great Tusk fast Unseen Fist physical attacker and Singles hazard removal; Scream Tail fast Soundproof support with Wish and Encore; Brute Bonnet Dark Aura bulky Spore attacker; Flutter Mane fast Frisk special attacker. Keep canonical Mega stats, typing and abilities unchanged. Legal curated sets, team validation, real Mega transformations and all preceding approvals gate simulations. Track speed control, sleep usage, setup and physical/special damage.",
+  "retest": {
+    "matrix": [
+      {
+        "focus": "screamtailmega",
+        "format": "doubles",
+        "variant": "psychic-control"
+      },
+      {
+        "focus": "fluttermanemega",
+        "format": "singles",
+        "variant": "verify-control"
+      }
+    ],
+    "cases": {
+      "screamtailmega:doubles:psychic-control": {
+        "moves": [
+          "Dazzling Gleam",
+          "Psychic",
+          "Helping Hand",
+          "Protect"
+        ]
+      },
+      "fluttermanemega:singles:verify-control": {
+        "moves": [
+          "Moonblast",
+          "Shadow Ball",
+          "Mystical Fire",
+          "Calm Mind"
+        ],
+        "replicate": true
+      }
+    },
+    "baselineRun": "49953201661",
+    "gamesPerConfiguration": 100,
+    "notes": "Scream Tail replaces Encore with proven legal Psychic, preserving all other moves, EVs, IVs, nature, teams, rivals and both battle and AI RNG seed streams. Flutter Mane retains the complete original set, lineups and opponents; use independent deterministic battle and AI RNG streams. No canonical changes."
+  }
 }

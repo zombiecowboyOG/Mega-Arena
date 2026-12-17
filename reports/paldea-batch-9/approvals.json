@@ -1,0 +1,326 @@
+{
+  "benchmarkRun": "49953201661",
+  "approved": [
+    "kingambitmega",
+    "greattuskmega",
+    "brutebonnetmega"
+  ],
+  "approvedFormats": {
+    "kingambitmega": [
+      "singles",
+      "doubles"
+    ],
+    "greattuskmega": [
+      "singles",
+      "doubles"
+    ],
+    "screamtailmega": [
+      "singles"
+    ],
+    "brutebonnetmega": [
+      "singles",
+      "doubles"
+    ],
+    "fluttermanemega": [
+      "doubles"
+    ]
+  },
+  "approvedSets": {
+    "kingambitmega": {
+      "singles": {
+        "species": "Kingambit",
+        "item": "Kingambitite",
+        "ability": "Defiant",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Kowtow Cleave",
+          "Iron Head",
+          "Sucker Punch",
+          "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Kingambit",
+        "item": "Kingambitite",
+        "ability": "Defiant",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Kowtow Cleave",
+          "Iron Head",
+          "Sucker Punch",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "greattuskmega": {
+      "singles": {
+        "species": "Great Tusk",
+        "item": "GreatTuskite",
+        "ability": "Protosynthesis",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Headlong Rush",
+          "Close Combat",
+          "Rapid Spin",
+          "Knock Off"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Great Tusk",
+        "item": "GreatTuskite",
+        "ability": "Protosynthesis",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Headlong Rush",
+          "Close Combat",
+          "Rock Slide",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "screamtailmega": {
+      "singles": {
+        "species": "Scream Tail",
+        "item": "ScreamTailite",
+        "ability": "Protosynthesis",
+        "nature": "Timid",
+        "evs": {
+          "hp": 252,
+          "spe": 252,
+          "def": 4
+        },
+        "moves": [
+          "Dazzling Gleam",
+          "Psychic",
+          "Wish",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    },
+    "brutebonnetmega": {
+      "singles": {
+        "species": "Brute Bonnet",
+        "item": "BruteBonnetite",
+        "ability": "Protosynthesis",
+        "nature": "Adamant",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Crunch",
+          "Seed Bomb",
+          "Sucker Punch",
+          "Spore"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Brute Bonnet",
+        "item": "BruteBonnetite",
+        "ability": "Protosynthesis",
+        "nature": "Brave",
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Crunch",
+          "Seed Bomb",
+          "Spore",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 0
+        }
+      }
+    },
+    "fluttermanemega": {
+      "doubles": {
+        "species": "Flutter Mane",
+        "item": "FlutterManite",
+        "ability": "Protosynthesis",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Dazzling Gleam",
+          "Shadow Ball",
+          "Icy Wind",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      }
+    }
+  },
+  "pending": [
+    {
+      "focus": "screamtailmega",
+      "format": "doubles"
+    },
+    {
+      "focus": "fluttermanemega",
+      "format": "singles"
+    }
+  ],
+  "canonicalChanges": false,
+  "finalSelections": [
+    {
+      "focus": "kingambitmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 60,
+      "megaAbility": "Defiant",
+      "run": "49953201661"
+    },
+    {
+      "focus": "kingambitmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Defiant",
+      "run": "49953201661"
+    },
+    {
+      "focus": "greattuskmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 62.62626262626263,
+      "megaAbility": "Unseen Fist",
+      "run": "49953201661"
+    },
+    {
+      "focus": "greattuskmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 53,
+      "megaAbility": "Unseen Fist",
+      "run": "49953201661"
+    },
+    {
+      "focus": "screamtailmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 54.54545454545454,
+      "megaAbility": "Soundproof",
+      "run": "49953201661"
+    },
+    {
+      "focus": "brutebonnetmega",
+      "format": "singles",
+      "variant": "control",
+      "winRate": 61,
+      "megaAbility": "Dark Aura",
+      "run": "49953201661"
+    },
+    {
+      "focus": "brutebonnetmega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 56.99999999999999,
+      "megaAbility": "Dark Aura",
+      "run": "49953201661"
+    },
+    {
+      "focus": "fluttermanemega",
+      "format": "doubles",
+      "variant": "control",
+      "winRate": 54,
+      "megaAbility": "Frisk",
+      "run": "49953201661"
+    }
+  ],
+  "notes": "Eight configurations approved. Scream Tail Doubles Psychic replacing Encore matched retest and Flutter Mane Singles independent RNG verification pending. No canonical changes."
+}
