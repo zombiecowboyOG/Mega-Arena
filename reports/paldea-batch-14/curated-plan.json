@@ -1,0 +1,250 @@
+{
+  "status": "baseline benchmark pending",
+  "canonicalChanges": false,
+  "candidates": {
+    "okidogimega": {
+      "stats": [
+        88,
+        160,
+        140,
+        58,
+        119,
+        90
+      ],
+      "types": [
+        "Poison",
+        "Fighting"
+      ],
+      "ability": "Toxic Chain"
+    },
+    "munkidorimega": {
+      "stats": [
+        88,
+        75,
+        91,
+        155,
+        115,
+        131
+      ],
+      "types": [
+        "Poison",
+        "Psychic"
+      ],
+      "ability": "Merciless"
+    },
+    "fezandipitimega": {
+      "stats": [
+        88,
+        120,
+        102,
+        95,
+        145,
+        105
+      ],
+      "types": [
+        "Poison",
+        "Fairy"
+      ],
+      "ability": "Dazzling"
+    },
+    "ogerponmega": {
+      "stats": [
+        80,
+        150,
+        104,
+        65,
+        116,
+        135
+      ],
+      "types": [
+        "Grass"
+      ],
+      "ability": "Defiant"
+    },
+    "archaludonmega": {
+      "stats": [
+        90,
+        120,
+        155,
+        160,
+        90,
+        85
+      ],
+      "types": [
+        "Steel",
+        "Dragon"
+      ],
+      "ability": "Stalwart"
+    }
+  },
+  "presets": {
+    "okidogimega": {
+      "ability": "Toxic Chain",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Drain Punch",
+        "Gunk Shot",
+        "Knock Off",
+        "Bulk Up"
+      ],
+      "doubles": [
+        "Drain Punch",
+        "Gunk Shot",
+        "Knock Off",
+        "Snarl"
+      ],
+      "doublesRole": "bulkyPhysical"
+    },
+    "munkidorimega": {
+      "ability": "Toxic Chain",
+      "nature": "Timid",
+      "role": "special",
+      "evs": {
+        "spa": 252,
+        "spe": 252,
+        "hp": 4
+      },
+      "singles": [
+        "Sludge Bomb",
+        "Psychic",
+        "Focus Blast",
+        "Nasty Plot"
+      ],
+      "doubles": [
+        "Sludge Bomb",
+        "Psychic",
+        "Focus Blast",
+        "Protect"
+      ]
+    },
+    "fezandipitimega": {
+      "ability": "Toxic Chain",
+      "nature": "Adamant",
+      "role": "bulkyPhysical",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Gunk Shot",
+        "Play Rough",
+        "Swords Dance",
+        "Roost"
+      ],
+      "doubles": [
+        "Gunk Shot",
+        "Play Rough",
+        "Icy Wind",
+        "Roost"
+      ]
+    },
+    "ogerponmega": {
+      "ability": "Defiant",
+      "nature": "Jolly",
+      "role": "physical",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Ivy Cudgel",
+        "Knock Off",
+        "Superpower",
+        "Swords Dance"
+      ],
+      "doubles": [
+        "Ivy Cudgel",
+        "Knock Off",
+        "Follow Me",
+        "Spiky Shield"
+      ]
+    },
+    "archaludonmega": {
+      "ability": "Stamina",
+      "nature": "Modest",
+      "role": "bulkySpecial",
+      "evs": {
+        "hp": 252,
+        "spa": 252,
+        "spd": 4
+      },
+      "singles": [
+        "Flash Cannon",
+        "Draco Meteor",
+        "Body Press",
+        "Thunderbolt"
+      ],
+      "doubles": [
+        "Flash Cannon",
+        "Dragon Pulse",
+        "Thunderbolt",
+        "Protect"
+      ]
+    }
+  },
+  "benchmark": {
+    "matrix": [
+      {
+        "focus": "okidogimega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "okidogimega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "munkidorimega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "munkidorimega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "fezandipitimega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "fezandipitimega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "ogerponmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "ogerponmega",
+        "format": "doubles",
+        "variant": "control"
+      },
+      {
+        "focus": "archaludonmega",
+        "format": "singles",
+        "variant": "control"
+      },
+      {
+        "focus": "archaludonmega",
+        "format": "doubles",
+        "variant": "control"
+      }
+    ],
+    "gamesPerConfiguration": 100,
+    "standardPanel": 20
+  },
+  "notes": "Okidogi Toxic Chain bulky physical attacker; Munkidori Merciless fast special offense using Sludge Bomb for poison; Fezandipiti Dazzling priority-protected bulky support/setup; Ogerpon Defiant fast attacker and Follow Me/Spiky Shield doubles option; Archaludon Stalwart bulky special attacker. All moves evidenced by bundled Gen 9 battle set data; actual engine preflight checks legality and transformation. No restricted box-art candidates here; restricted panels remain primary when balancing those candidates."
+}

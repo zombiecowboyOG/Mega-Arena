@@ -2,6 +2,7 @@
   "benchmarkRun": "50135971752",
   "approved": [
     "koraidonmega",
+    "miraidonmega",
     "walkingwakemega",
     "ironleavesmega",
     "sinistchamega"
@@ -12,6 +13,7 @@
       "doubles"
     ],
     "miraidonmega": [
+      "singles",
       "doubles"
     ],
     "walkingwakemega": [
@@ -98,6 +100,32 @@
           "Dragon Pulse",
           "Overheat",
           "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "singles": {
+        "species": "Miraidon",
+        "item": "Miraidonite",
+        "ability": "Hadron Engine",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Electro Drift",
+          "Dragon Pulse",
+          "Overheat",
+          "Calm Mind"
         ],
         "level": 100,
         "ivs": {
@@ -453,21 +481,26 @@
         "Grass",
         "Ghost"
       ]
+    },
+    "miraidonmega": {
+      "stats": {
+        "hp": 100,
+        "atk": 100,
+        "def": 125,
+        "spa": 155,
+        "spd": 140,
+        "spe": 150
+      },
+      "ability": "Electric Surge",
+      "types": [
+        "Electric",
+        "Dragon"
+      ]
     }
   },
-  "pending": [
-    "miraidonmega"
-  ],
-  "pendingFormats": {
-    "miraidonmega": [
-      "singles"
-    ]
-  },
-  "pendingPanels": {
-    "miraidonmega": [
-      "standard"
-    ]
-  },
+  "pending": [],
+  "pendingFormats": {},
+  "pendingPanels": {},
   "canonicalChanges": false,
   "finalSelections": [
     {
@@ -573,7 +606,17 @@
       "winRate": 52,
       "megaAbility": "Heatproof",
       "run": "50135971752"
+    },
+    {
+      "focus": "miraidonmega",
+      "format": "singles",
+      "variant": "verify-control",
+      "winRate": 72,
+      "megaAbility": "Electric Surge",
+      "run": "50137410789",
+      "pooledWinRate": 73.5
     }
   ],
-  "notes": "Koraidon, Walking Wake, Iron Leaves, Sinistcha approved. Miraidon standard Doubles and both restricted-panel configurations approved; standard Singles pending independent-seed verification. No new stats, abilities, typings, move pool changes or bans."
+  "notes": "All 14 configurations approved. Miraidon as-is: 73.5% standard Singles pooled, 57% standard Doubles, 63% restricted Singles, 50% restricted Doubles. Restricted-legendary matchups are the primary balance benchmark for box-art Megas per user guidance; standard results monitored but elevated expected. No stats, ability, typing, or learnset changes.",
+  "finalRetestRun": "50137410789"
 }
