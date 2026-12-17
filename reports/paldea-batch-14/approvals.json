@@ -4,7 +4,8 @@
     "okidogimega",
     "fezandipitimega",
     "ogerponmega",
-    "archaludonmega"
+    "archaludonmega",
+    "munkidorimega"
   ],
   "approvedFormats": {
     "okidogimega": [
@@ -12,7 +13,8 @@
       "doubles"
     ],
     "munkidorimega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "fezandipitimega": [
       "singles",
@@ -98,6 +100,32 @@
           "Psychic",
           "Focus Blast",
           "Nasty Plot"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Munkidori",
+        "item": "Munkidoriite",
+        "ability": "Toxic Chain",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Sludge Wave",
+          "Psychic",
+          "Focus Blast",
+          "Protect"
         ],
         "level": 100,
         "ivs": {
@@ -349,14 +377,8 @@
       ]
     }
   },
-  "pending": [
-    "munkidorimega"
-  ],
-  "pendingFormats": {
-    "munkidorimega": [
-      "doubles"
-    ]
-  },
+  "pending": [],
+  "pendingFormats": {},
   "canonicalChanges": true,
   "finalSelections": [
     {
@@ -430,8 +452,17 @@
       "winRate": 61,
       "megaAbility": "Stalwart",
       "run": "50138752205"
+    },
+    {
+      "focus": "munkidorimega",
+      "format": "doubles",
+      "variant": "sludge-wave-standard",
+      "winRate": 44,
+      "megaAbility": "Toxic Chain",
+      "run": "50151392846"
     }
   ],
-  "notes": "Okidogi, Fezandipiti, Ogerpon and Archaludon fully approved. Munkidori's Toxic Chain Mega ability and unchanged stats/types/Singles set approved (65% Singles, 36% standard Doubles, 42% Fezandipiti-supported Doubles). Doubles moveset remains pending: compare legal Sludge Wave and Fake Out variants. Dazzling Gleam is not legal; no move pool alterations.",
-  "abilityRetestRun": "50145672766"
+  "notes": "All ten standard configurations approved. Mega Munkidori retains 88/75/91/155/115/131 and Poison/Psychic with Toxic Chain; 65% Singles and 44% standard Doubles using Sludge Wave, Psychic, Focus Blast, Protect. The Fezandipiti-supported Sludge Wave test scored 41%. No move pool changes, no further stats or ability adjustments. Others unchanged.",
+  "abilityRetestRun": "50145672766",
+  "finalRetestRun": "50151392846"
 }
