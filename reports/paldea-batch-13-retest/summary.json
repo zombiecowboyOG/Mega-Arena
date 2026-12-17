@@ -1,0 +1,181 @@
+{
+  "sourceCommit": "5a3c90e7cff22c6d09ac96e6c22cb5369569e81f",
+  "workflowRun": "50137410789",
+  "summary": [
+    {
+      "focus": "miraidonmega",
+      "format": "singles",
+      "variant": "verify-control",
+      "baselineStats": {
+        "hp": 100,
+        "atk": 100,
+        "def": 125,
+        "spa": 155,
+        "spd": 140,
+        "spe": 150
+      },
+      "independentSeed": true,
+      "baselineRun": "50135971752",
+      "baselineVariant": "control",
+      "baselineWinRate": 75,
+      "set": {
+        "species": "Miraidon",
+        "item": "Miraidonite",
+        "ability": "Hadron Engine",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Electro Drift",
+          "Dragon Pulse",
+          "Overheat",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 100,
+        "atk": 100,
+        "def": 125,
+        "spa": 155,
+        "spd": 140,
+        "spe": 150
+      },
+      "megaAbility": "Electric Surge",
+      "megaTypes": [
+        "Electric",
+        "Dragon"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 72,
+      "losses": 28,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 72,
+      "transformed": 93,
+      "survived": 44,
+      "transformedCompleted": 93,
+      "averageDamage": 245.7025384932431,
+      "averageTurns": 27.13,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 93,
+        "totals": {
+          "activeTurns": 425,
+          "switchIns": 28,
+          "attackAttempts": 419,
+          "damagingActions": 395,
+          "directKOs": 218,
+          "setupKOs": 22,
+          "revengeKOs": 10,
+          "priorityKOs": 0,
+          "physicalTaken": 2486.842105263157,
+          "specialTaken": 2533.040935672515,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 86,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 22850.33607987161,
+          "multiKOBattles": 53
+        },
+        "averages": {
+          "activeTurns": 4.56989247311828,
+          "switchIns": 0.3010752688172043,
+          "attackAttempts": 4.505376344086022,
+          "damagingActions": 4.247311827956989,
+          "directKOs": 2.3440860215053765,
+          "setupKOs": 0.23655913978494625,
+          "revengeKOs": 0.10752688172043011,
+          "priorityKOs": 0,
+          "physicalTaken": 26.74023769100169,
+          "specialTaken": 27.23699930830661,
+          "healing": 0,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0.9247311827956989,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 245.7025384932431,
+          "multiKOBattles": 0.5698924731182796
+        },
+        "damagePerAttack": 54.53540830518284
+      },
+      "utility": {
+        "moves": {
+          "Electro Drift": 186,
+          "Dragon Pulse": 140,
+          "Overheat": 93,
+          "Calm Mind": 43
+        },
+        "abilityEvents": {},
+        "poisonEvents": 13,
+        "partnerMoves": {},
+        "setupStages": {
+          "spa:1": 43,
+          "spd:1": 43
+        },
+        "formMoves": {
+          "miraidonmega:Electro Drift": 186,
+          "miraidonmega:Dragon Pulse": 140,
+          "miraidonmega:Overheat": 93,
+          "miraidonmega:Calm Mind": 43
+        },
+        "formEntries": {
+          "miraidonmega": 142
+        }
+      },
+      "errors": [],
+      "sourceCommit": "5a3c90e7cff22c6d09ac96e6c22cb5369569e81f",
+      "workflowRun": "50137410789"
+    }
+  ],
+  "missing": []
+}
