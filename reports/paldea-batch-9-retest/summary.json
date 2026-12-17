@@ -1,0 +1,333 @@
+{
+  "sourceCommit": "ac3308898d1aa42ec61349609690f20e832a12c2",
+  "workflowRun": "49957033400",
+  "summary": [
+    {
+      "focus": "screamtailmega",
+      "format": "doubles",
+      "variant": "psychic-control",
+      "baselineRun": "49953201661",
+      "baselineVariant": "control",
+      "baselineWinRate": 35,
+      "set": {
+        "species": "Scream Tail",
+        "item": "ScreamTailite",
+        "ability": "Protosynthesis",
+        "nature": "Timid",
+        "evs": {
+          "hp": 252,
+          "spe": 252,
+          "def": 4
+        },
+        "moves": [
+          "Dazzling Gleam",
+          "Psychic",
+          "Helping Hand",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 115,
+        "atk": 65,
+        "def": 125,
+        "spa": 90,
+        "spd": 145,
+        "spe": 130
+      },
+      "megaAbility": "Soundproof",
+      "megaTypes": [
+        "Fairy",
+        "Psychic"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 42,
+      "losses": 58,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 42,
+      "transformed": 96,
+      "survived": 25,
+      "transformedCompleted": 96,
+      "averageDamage": 108.68698641255979,
+      "averageTurns": 12.83,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 96,
+        "totals": {
+          "activeTurns": 498,
+          "switchIns": 29,
+          "attackAttempts": 299,
+          "damagingActions": 283,
+          "directKOs": 66,
+          "setupKOs": 0,
+          "revengeKOs": 9,
+          "priorityKOs": 0,
+          "physicalTaken": 4007.3732718894016,
+          "specialTaken": 3707.142857142856,
+          "healing": 0,
+          "allyHealing": 18.190737169728337,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 11,
+          "foeStatuses": 0,
+          "protectionEvents": 48,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 10433.95069560574,
+          "multiKOBattles": 15
+        },
+        "averages": {
+          "activeTurns": 5.1875,
+          "switchIns": 0.3020833333333333,
+          "attackAttempts": 3.1145833333333335,
+          "damagingActions": 2.9479166666666665,
+          "directKOs": 0.6875,
+          "setupKOs": 0,
+          "revengeKOs": 0.09375,
+          "priorityKOs": 0,
+          "physicalTaken": 41.743471582181265,
+          "specialTaken": 38.616071428571416,
+          "healing": 0,
+          "allyHealing": 0.18948684551800352,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.11458333333333333,
+          "foeStatuses": 0,
+          "protectionEvents": 0.5,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 108.68698641255979,
+          "multiKOBattles": 0.15625
+        },
+        "damagePerAttack": 34.896156172594445
+      },
+      "utility": {
+        "moves": {
+          "Helping Hand": 151,
+          "Dazzling Gleam": 167,
+          "Psychic": 132,
+          "Protect": 73
+        },
+        "abilityEvents": {
+          "ability: Protosynthesis": 3
+        },
+        "poisonEvents": 2,
+        "partnerMoves": {},
+        "setupStages": {},
+        "formMoves": {
+          "screamtailmega:Helping Hand": 151,
+          "screamtailmega:Dazzling Gleam": 167,
+          "screamtailmega:Psychic": 132,
+          "screamtailmega:Protect": 73
+        },
+        "formEntries": {
+          "screamtailmega": 167
+        }
+      },
+      "errors": [],
+      "sourceCommit": "ac3308898d1aa42ec61349609690f20e832a12c2",
+      "workflowRun": "49957033400"
+    },
+    {
+      "focus": "fluttermanemega",
+      "format": "singles",
+      "variant": "verify-control",
+      "baselineRun": "49953201661",
+      "baselineVariant": "control",
+      "baselineWinRate": 64,
+      "set": {
+        "species": "Flutter Mane",
+        "item": "FlutterManite",
+        "ability": "Protosynthesis",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Moonblast",
+          "Shadow Ball",
+          "Mystical Fire",
+          "Calm Mind"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 55,
+        "atk": 60,
+        "def": 95,
+        "spa": 155,
+        "spd": 155,
+        "spe": 150
+      },
+      "megaAbility": "Frisk",
+      "megaTypes": [
+        "Ghost",
+        "Fairy"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 67,
+      "losses": 33,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 67,
+      "transformed": 82,
+      "survived": 32,
+      "transformedCompleted": 82,
+      "averageDamage": 150.17453912075396,
+      "averageTurns": 25.18,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 82,
+        "totals": {
+          "activeTurns": 253,
+          "switchIns": 42,
+          "attackAttempts": 261,
+          "damagingActions": 260,
+          "directKOs": 108,
+          "setupKOs": 0,
+          "revengeKOs": 8,
+          "priorityKOs": 0,
+          "physicalTaken": 2408.7301587301586,
+          "specialTaken": 2645.238095238095,
+          "healing": 29.761904761904752,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 56,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 12314.312207901825,
+          "multiKOBattles": 28
+        },
+        "averages": {
+          "activeTurns": 3.0853658536585367,
+          "switchIns": 0.5121951219512195,
+          "attackAttempts": 3.182926829268293,
+          "damagingActions": 3.1707317073170733,
+          "directKOs": 1.3170731707317074,
+          "setupKOs": 0,
+          "revengeKOs": 0.0975609756097561,
+          "priorityKOs": 0,
+          "physicalTaken": 29.374758033294615,
+          "specialTaken": 32.25900116144018,
+          "healing": 0.3629500580720092,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.6829268292682927,
+          "foeStatuses": 0,
+          "protectionEvents": 0,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 150.17453912075396,
+          "multiKOBattles": 0.34146341463414637
+        },
+        "damagePerAttack": 47.18127282721006
+      },
+      "utility": {
+        "moves": {
+          "Moonblast": 121,
+          "Mystical Fire": 52,
+          "Shadow Ball": 88
+        },
+        "abilityEvents": {
+          "ability: Protosynthesis": 1
+        },
+        "poisonEvents": 8,
+        "partnerMoves": {},
+        "setupStages": {},
+        "formMoves": {
+          "fluttermanemega:Moonblast": 121,
+          "fluttermanemega:Mystical Fire": 52,
+          "fluttermanemega:Shadow Ball": 88
+        },
+        "formEntries": {
+          "fluttermanemega": 132
+        }
+      },
+      "errors": [],
+      "sourceCommit": "ac3308898d1aa42ec61349609690f20e832a12c2",
+      "workflowRun": "49957033400"
+    }
+  ],
+  "missing": []
+}
