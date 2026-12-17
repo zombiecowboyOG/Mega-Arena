@@ -1,0 +1,34 @@
+{
+  "status": "fourth targeted retest pending",
+  "originalBenchmark": "50124360059",
+  "comparisonRetest": "50126994016",
+  "rejectedAbilityRetest": "50130671301",
+  "canonicalChanges": false,
+  "matrix": [
+    {
+      "focus": "ironvaliantmega",
+      "format": "singles",
+      "variant": "aurasphere-control"
+    }
+  ],
+  "cases": {
+    "ironvaliantmega:singles:aurasphere-control": {
+      "moves": [
+        "Moonblast",
+        "Aura Sphere",
+        "Knock Off",
+        "Psychic"
+      ],
+      "stats": {
+        "atk": 140,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
+      "replicate": true,
+      "previousVariant": "offense-speed-control"
+    }
+  },
+  "gamesPerConfiguration": 100,
+  "notes": "Iron Valiant: retain Trace and experimental 74/140/110/140/100/126 stats. Singles Close Combat replaced by Aura Sphere, validated against actual legal pool before simulation. Replay identical second-retest Trace matchup teams and battle/AI RNG seeds. No permanent Iron Valiant changes."
+}

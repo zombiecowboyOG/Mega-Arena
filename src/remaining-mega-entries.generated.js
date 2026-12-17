@@ -2889,9 +2889,9 @@ export const remainingMegaEntries=[
     [
       80,
       155,
-      105,
-      90,
-      85,
+      120,
+      60,
+      100,
       155
     ],
     638,

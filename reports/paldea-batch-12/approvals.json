@@ -3,11 +3,13 @@
   "approved": [
     "tinglumega",
     "chiyumega",
-    "roaringmoonmega"
+    "roaringmoonmega",
+    "chienpaomega"
   ],
   "approvedFormats": {
     "chienpaomega": [
-      "singles"
+      "singles",
+      "doubles"
     ],
     "tinglumega": [
       "singles",
@@ -42,6 +44,32 @@
           "Crunch",
           "Sacred Sword",
           "Swords Dance"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "doubles": {
+        "species": "Chien-Pao",
+        "item": "ChienPaoite",
+        "ability": "Sword of Ruin",
+        "nature": "Jolly",
+        "evs": {
+          "atk": 252,
+          "spe": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Icicle Crash",
+          "Sucker Punch",
+          "Sacred Sword",
+          "Protect"
         ],
         "level": 100,
         "ivs": {
@@ -290,22 +318,32 @@
         "Dragon",
         "Dark"
       ]
+    },
+    "chienpaomega": {
+      "stats": {
+        "hp": 80,
+        "atk": 155,
+        "def": 120,
+        "spa": 60,
+        "spd": 100,
+        "spe": 155
+      },
+      "ability": "Hyper Cutter",
+      "types": [
+        "Dark",
+        "Ice"
+      ]
     }
   },
   "pending": [
-    "chienpaomega",
     "ironvaliantmega"
   ],
   "pendingFormats": {
-    "chienpaomega": [
-      "doubles"
-    ],
     "ironvaliantmega": [
-      "singles",
-      "doubles"
+      "singles"
     ]
   },
-  "canonicalChanges": false,
+  "canonicalChanges": true,
   "finalSelections": [
     {
       "focus": "tinglumega",
@@ -356,14 +394,6 @@
       "run": "50124360059"
     },
     {
-      "focus": "ironvaliantmega",
-      "format": "doubles",
-      "variant": "control",
-      "winRate": 50,
-      "megaAbility": "Trace",
-      "run": "50124360059"
-    },
-    {
       "focus": "chienpaomega",
       "format": "singles",
       "variant": "bulk-control",
@@ -377,9 +407,41 @@
         "spd": 100,
         "spe": 155
       },
+      "run": "50126994016"
+    },
+    {
+      "focus": "chienpaomega",
+      "format": "doubles",
+      "variant": "verify-bulk-control",
+      "winRate": 46,
+      "megaAbility": "Hyper Cutter",
+      "megaStats": {
+        "hp": 80,
+        "atk": 155,
+        "def": 120,
+        "spa": 60,
+        "spd": 100,
+        "spe": 155
+      },
+      "run": "50130671301"
+    },
+    {
+      "focus": "ironvaliantmega",
+      "format": "doubles",
+      "variant": "offense-speed-control",
+      "winRate": 48,
+      "megaAbility": "Trace",
+      "megaStats": {
+        "hp": 74,
+        "atk": 140,
+        "def": 110,
+        "spa": 140,
+        "spd": 100,
+        "spe": 126
+      },
       "run": "50126994016",
       "designPending": true
     }
   ],
-  "notes": "Ting-Lu, Chi-Yu and Roaring Moon approved both formats. Chien-Pao Singles and Iron Valiant Doubles approved pending their other format retests. No stats, abilities, typings, learnsets or new move bans. Chien-Pao revised Singles performance (55%) approved pending Doubles verification and final design commit. Iron Valiant's approved Doubles move preset remains frozen, but both formats are pending Synchronize experimental ability comparison. No approved canonical design change yet."
+  "notes": "Ting-Lu, Chi-Yu, Roaring Moon and Chien-Pao fully approved. Chien-Pao canonically adopts 80/155/120/60/100/155 with Hyper Cutter and Sucker Punch in Doubles (55% Singles, 46% independent Doubles; 42.5% pooled). Iron Valiant Synchronize rejected; 48% Doubles with Trace and revised experimental stats provisionally approved. Retest Singles with Aura Sphere instead of Close Combat and Trace. Iron Valiant design still pending; no new species-specific move bans."
 }
