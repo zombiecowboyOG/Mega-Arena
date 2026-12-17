@@ -1,0 +1,373 @@
+{
+  "sourceCommit": "8970a672ebe266b1c443f020510477a03aadcf5a",
+  "workflowRun": "50158488786",
+  "summary": [
+    {
+      "focus": "pecharuntmega",
+      "format": "singles",
+      "variant": "parting-shot-over-nasty-plot",
+      "baselineStats": {
+        "hp": 88,
+        "atk": 88,
+        "def": 185,
+        "spa": 128,
+        "spd": 108,
+        "spe": 103
+      },
+      "baselineAbility": "Poison Puppeteer",
+      "baselineMoves": [
+        "Malignant Chain",
+        "Shadow Ball",
+        "Nasty Plot",
+        "Recover"
+      ],
+      "moveChange": {
+        "from": "Nasty Plot",
+        "to": "Parting Shot"
+      },
+      "independentSeed": false,
+      "baselineRun": "50157193859",
+      "baselineVariant": "control",
+      "baselineWinRate": 79,
+      "set": {
+        "species": "Pecharunt",
+        "item": "Pecharuntite",
+        "ability": "Poison Puppeteer",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Malignant Chain",
+          "Shadow Ball",
+          "Parting Shot",
+          "Recover"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 88,
+        "atk": 88,
+        "def": 185,
+        "spa": 128,
+        "spd": 108,
+        "spe": 103
+      },
+      "megaAbility": "Poison Puppeteer",
+      "megaTypes": [
+        "Poison",
+        "Ghost"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 74,
+      "losses": 26,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 74,
+      "transformed": 89,
+      "survived": 52,
+      "transformedCompleted": 89,
+      "averageDamage": 208.67497968492944,
+      "averageTurns": 29.97,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 89,
+        "totals": {
+          "activeTurns": 682,
+          "switchIns": 64,
+          "attackAttempts": 451,
+          "damagingActions": 436,
+          "directKOs": 165,
+          "setupKOs": 0,
+          "revengeKOs": 12,
+          "priorityKOs": 0,
+          "physicalTaken": 4005.000000000001,
+          "specialTaken": 7228.1578947368425,
+          "healing": 7022.894736842105,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 51,
+          "foeStatuses": 17,
+          "protectionEvents": 0,
+          "pivotExits": 11,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 18572.07319195872,
+          "multiKOBattles": 43
+        },
+        "averages": {
+          "activeTurns": 7.662921348314606,
+          "switchIns": 0.7191011235955056,
+          "attackAttempts": 5.067415730337078,
+          "damagingActions": 4.898876404494382,
+          "directKOs": 1.853932584269663,
+          "setupKOs": 0,
+          "revengeKOs": 0.1348314606741573,
+          "priorityKOs": 0,
+          "physicalTaken": 45.00000000000001,
+          "specialTaken": 81.21525724423418,
+          "healing": 78.90892962743938,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.5730337078651685,
+          "foeStatuses": 0.19101123595505617,
+          "protectionEvents": 0,
+          "pivotExits": 0.12359550561797752,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 208.67497968492944,
+          "multiKOBattles": 0.48314606741573035
+        },
+        "damagePerAttack": 41.17976317507477
+      },
+      "utility": {
+        "moves": {
+          "Malignant Chain": 144,
+          "Recover": 154,
+          "Shadow Ball": 307,
+          "Parting Shot": 11
+        },
+        "abilityEvents": {},
+        "poisonEvents": 19,
+        "partnerMoves": {},
+        "setupStages": {},
+        "formMoves": {
+          "pecharuntmega:Malignant Chain": 144,
+          "pecharuntmega:Recover": 154,
+          "pecharuntmega:Shadow Ball": 307,
+          "pecharuntmega:Parting Shot": 11
+        },
+        "formEntries": {
+          "pecharuntmega": 126
+        }
+      },
+      "errors": [],
+      "sourceCommit": "8970a672ebe266b1c443f020510477a03aadcf5a",
+      "workflowRun": "50158488786"
+    },
+    {
+      "focus": "pecharuntmega",
+      "format": "singles",
+      "variant": "parting-shot-over-recover",
+      "baselineStats": {
+        "hp": 88,
+        "atk": 88,
+        "def": 185,
+        "spa": 128,
+        "spd": 108,
+        "spe": 103
+      },
+      "baselineAbility": "Poison Puppeteer",
+      "baselineMoves": [
+        "Malignant Chain",
+        "Shadow Ball",
+        "Nasty Plot",
+        "Recover"
+      ],
+      "moveChange": {
+        "from": "Recover",
+        "to": "Parting Shot"
+      },
+      "independentSeed": false,
+      "baselineRun": "50157193859",
+      "baselineVariant": "control",
+      "baselineWinRate": 79,
+      "set": {
+        "species": "Pecharunt",
+        "item": "Pecharuntite",
+        "ability": "Poison Puppeteer",
+        "nature": "Modest",
+        "evs": {
+          "hp": 252,
+          "spa": 252,
+          "spd": 4
+        },
+        "moves": [
+          "Malignant Chain",
+          "Shadow Ball",
+          "Nasty Plot",
+          "Parting Shot"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 88,
+        "atk": 88,
+        "def": 185,
+        "spa": 128,
+        "spd": 108,
+        "spe": 103
+      },
+      "megaAbility": "Poison Puppeteer",
+      "megaTypes": [
+        "Poison",
+        "Ghost"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 63,
+      "losses": 37,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 63,
+      "transformed": 89,
+      "survived": 31,
+      "transformedCompleted": 89,
+      "averageDamage": 168.6045582840399,
+      "averageTurns": 27.04,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 89,
+        "totals": {
+          "activeTurns": 360,
+          "switchIns": 38,
+          "attackAttempts": 289,
+          "damagingActions": 278,
+          "directKOs": 144,
+          "setupKOs": 75,
+          "revengeKOs": 12,
+          "priorityKOs": 0,
+          "physicalTaken": 1877.6315789473686,
+          "specialTaken": 4159.473684210527,
+          "healing": 24.210526315789476,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 96,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 34,
+          "foeStatuses": 14,
+          "protectionEvents": 0,
+          "pivotExits": 8,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 15005.805687279553,
+          "multiKOBattles": 40
+        },
+        "averages": {
+          "activeTurns": 4.044943820224719,
+          "switchIns": 0.42696629213483145,
+          "attackAttempts": 3.247191011235955,
+          "damagingActions": 3.1235955056179776,
+          "directKOs": 1.6179775280898876,
+          "setupKOs": 0.8426966292134831,
+          "revengeKOs": 0.1348314606741573,
+          "priorityKOs": 0,
+          "physicalTaken": 21.0969840331165,
+          "specialTaken": 46.73565937315198,
+          "healing": 0.2720283855706683,
+          "allyHealing": 0,
+          "friendlyDamage": 0,
+          "selfBoostStages": 1.0786516853932584,
+          "allyBoostStages": 0,
+          "foeDebuffStages": 0.38202247191011235,
+          "foeStatuses": 0.15730337078651685,
+          "protectionEvents": 0,
+          "pivotExits": 0.0898876404494382,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 168.6045582840399,
+          "multiKOBattles": 0.449438202247191
+        },
+        "damagePerAttack": 51.92320307017147
+      },
+      "utility": {
+        "moves": {
+          "Malignant Chain": 98,
+          "Shadow Ball": 191,
+          "Nasty Plot": 48,
+          "Parting Shot": 8
+        },
+        "abilityEvents": {},
+        "poisonEvents": 17,
+        "partnerMoves": {},
+        "setupStages": {
+          "spa:2": 48
+        },
+        "formMoves": {
+          "pecharuntmega:Malignant Chain": 98,
+          "pecharuntmega:Shadow Ball": 191,
+          "pecharuntmega:Nasty Plot": 48,
+          "pecharuntmega:Parting Shot": 8
+        },
+        "formEntries": {
+          "pecharuntmega": 147
+        }
+      },
+      "errors": [],
+      "sourceCommit": "8970a672ebe266b1c443f020510477a03aadcf5a",
+      "workflowRun": "50158488786"
+    }
+  ],
+  "missing": []
+}
