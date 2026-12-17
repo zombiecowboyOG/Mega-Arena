@@ -1,0 +1,209 @@
+{
+  "sourceCommit": "3cb98bd7e2ae48869210cfb2ca7d755f959ad022",
+  "workflowRun": "50141423650",
+  "summary": [
+    {
+      "focus": "munkidorimega",
+      "format": "doubles",
+      "variant": "toxic-chain-support-control",
+      "partner": {
+        "species": "Fezandipiti",
+        "item": "Sitrus Berry",
+        "ability": "Toxic Chain",
+        "nature": "Calm",
+        "evs": {
+          "hp": 252,
+          "spd": 252,
+          "def": 4
+        },
+        "moves": [
+          "Gunk Shot",
+          "Moonblast",
+          "Icy Wind",
+          "Roost"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "baselineStats": {
+        "hp": 88,
+        "atk": 75,
+        "def": 91,
+        "spa": 155,
+        "spd": 115,
+        "spe": 131
+      },
+      "independentSeed": false,
+      "baselineRun": "50138752205",
+      "baselineVariant": "control",
+      "baselineWinRate": 33,
+      "set": {
+        "species": "Munkidori",
+        "item": "Munkidoriite",
+        "ability": "Toxic Chain",
+        "nature": "Timid",
+        "evs": {
+          "spa": 252,
+          "spe": 252,
+          "hp": 4
+        },
+        "moves": [
+          "Sludge Bomb",
+          "Psychic",
+          "Focus Blast",
+          "Protect"
+        ],
+        "level": 100,
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        }
+      },
+      "megaStats": {
+        "hp": 88,
+        "atk": 75,
+        "def": 91,
+        "spa": 155,
+        "spd": 115,
+        "spe": 131
+      },
+      "megaAbility": "Merciless",
+      "megaTypes": [
+        "Poison",
+        "Psychic"
+      ],
+      "addedMoves": [],
+      "panel": [
+        "pidgeotmega",
+        "blazikenmega",
+        "garchompmegaz",
+        "manectricmega",
+        "ampharosmega",
+        "gardevoirmega",
+        "charizardmegax",
+        "dragalgemega",
+        "slowbromega",
+        "salamencemega",
+        "greninjamega",
+        "emboarmega",
+        "scraftymega",
+        "venusaurmega",
+        "absolmegaz",
+        "venomothmega",
+        "dugtriomega",
+        "machampmega",
+        "charizardmegay",
+        "tentacruelmega"
+      ],
+      "games": 100,
+      "wins": 40,
+      "losses": 60,
+      "draws": 0,
+      "limited": 0,
+      "winRate": 40,
+      "transformed": 93,
+      "survived": 15,
+      "transformedCompleted": 93,
+      "averageDamage": 118.91073554947829,
+      "averageTurns": 13.6,
+      "averageActivations": 0,
+      "rolePerformance": {
+        "samples": 93,
+        "totals": {
+          "activeTurns": 296,
+          "switchIns": 24,
+          "attackAttempts": 253,
+          "damagingActions": 197,
+          "directKOs": 85,
+          "setupKOs": 0,
+          "revengeKOs": 9,
+          "priorityKOs": 0,
+          "physicalTaken": 4175.471698113209,
+          "specialTaken": 3180.5031446540875,
+          "healing": 0,
+          "allyHealing": 15.11230412737742,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 3,
+          "foeDebuffStages": 5,
+          "foeStatuses": 8,
+          "protectionEvents": 49,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 11058.698406101481,
+          "multiKOBattles": 22
+        },
+        "averages": {
+          "activeTurns": 3.182795698924731,
+          "switchIns": 0.25806451612903225,
+          "attackAttempts": 2.7204301075268815,
+          "damagingActions": 2.118279569892473,
+          "directKOs": 0.9139784946236559,
+          "setupKOs": 0,
+          "revengeKOs": 0.0967741935483871,
+          "priorityKOs": 0,
+          "physicalTaken": 44.89754514100225,
+          "specialTaken": 34.198958544667605,
+          "healing": 0,
+          "allyHealing": 0.16249789384276797,
+          "friendlyDamage": 0,
+          "selfBoostStages": 0,
+          "allyBoostStages": 0.03225806451612903,
+          "foeDebuffStages": 0.053763440860215055,
+          "foeStatuses": 0.08602150537634409,
+          "protectionEvents": 0.5268817204301075,
+          "pivotExits": 0,
+          "hazardsSet": 0,
+          "hazardsRemoved": 0,
+          "hazardDamage": 0,
+          "damage": 118.91073554947829,
+          "multiKOBattles": 0.23655913978494625
+        },
+        "damagePerAttack": 43.71027037984775
+      },
+      "utility": {
+        "moves": {
+          "Sludge Bomb": 78,
+          "Psychic": 108,
+          "Protect": 71,
+          "Focus Blast": 67
+        },
+        "abilityEvents": {},
+        "poisonEvents": 60,
+        "partnerMoves": {
+          "Moonblast": 182,
+          "Roost": 69,
+          "Gunk Shot": 121,
+          "Icy Wind": 7
+        },
+        "setupStages": {},
+        "formMoves": {
+          "munkidorimega:Sludge Bomb": 78,
+          "munkidorimega:Psychic": 108,
+          "munkidorimega:Protect": 71,
+          "munkidorimega:Focus Blast": 67
+        },
+        "formEntries": {
+          "munkidorimega": 171
+        }
+      },
+      "errors": [],
+      "sourceCommit": "3cb98bd7e2ae48869210cfb2ca7d755f959ad022",
+      "workflowRun": "50141423650"
+    }
+  ],
+  "missing": []
+}
