@@ -1,3 +1,4 @@
+import {SAVE_ERA} from './save-era.js';
 import {ROYALE_KEY,freshRoyale,validRoyale,loadRoyale} from './royale.js';
 import {PWT_KEY,freshPwt,validPwt,loadPwt} from './pwt.js';
 import {validCarriedStatuses} from './carried-status.js';
@@ -89,14 +90,15 @@ function validatePayload(d){
  return {teams:loadLibrary(JSON.stringify(teams)),presets:loadPersonalPresets(JSON.stringify(presets)),shinies:loadShinies(JSON.stringify(shinies)),nuzlocke:{...loadProgress(JSON.stringify(nuzlocke)),defeatedTrainers:trainerVictoryKeys(nuzlocke,stats)},stats:loadStats(JSON.stringify(stats)),replays:loadReplays(JSON.stringify(replays)),feats:loadFeats(JSON.stringify(feats)),collection:loadCollection(JSON.stringify(collection)),frontier:loadFrontier(JSON.stringify(frontier)),royale:loadRoyale(JSON.stringify(royale)),pwt:loadPwt(JSON.stringify(pwt)),preferences:{difficulty:preferences.difficulty,difficulty1:preferences.difficulty1,'battle-speed':preferences['battle-speed']}};
 }
 export function makeBackup(data,createdAt=new Date().toISOString()){
- return {format:BACKUP_FORMAT,version:1,createdAt,data:validatePayload(data)};
+ return {format:BACKUP_FORMAT,version:1,saveEra:SAVE_ERA,createdAt,data:validatePayload(data)};
 }
 export function parseBackup(text){
  if(typeof text!=='string'||text.length>MAX_BACKUP_BYTES)throw Error('Backup file is too large.');
  let doc;try{doc=JSON.parse(text)}catch{throw Error('Invalid backup JSON.');}
  assert(obj(doc)&&doc.format===BACKUP_FORMAT&&doc.version===1,'unsupported file format or version');
+ assert(doc.saveEra===SAVE_ERA,'this save is from before the worldwide reset or a different save era. Start a new save.');
  assert(str(doc.createdAt)&&Number.isFinite(Date.parse(doc.createdAt)),'missing creation date');
- return {format:BACKUP_FORMAT,version:1,createdAt:doc.createdAt,data:validatePayload(doc.data)};
+ return {format:BACKUP_FORMAT,version:1,saveEra:SAVE_ERA,createdAt:doc.createdAt,data:validatePayload(doc.data)};
 }
 export function backupSummary(doc){
  const d=doc.data;
