@@ -709,9 +709,16 @@ try{
   await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mega.world-1.shinies.v1'))||{version:1,unlocked:{}};s.daily={day:new Date().toISOString().slice(0,10),counts:[0,0,0],credits:1};delete s.unlocked.jolteon;localStorage.setItem('mega.world-1.shinies.v1',JSON.stringify(s));});
   await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'achievements');
   assert.equal(await page.locator('#daily-tasks .achievement-card').count(),3);assert.match(await page.locator('#daily-credits').textContent(),/^1 shiny/);
-  await page.selectOption('#daily-shiny-choice','jolteon');await page.locator('#daily-claim').click();
+  const beforeDailyClaim=await page.evaluate(()=>({shinies:JSON.parse(localStorage.getItem('mega.world-1.shinies.v1')),owned:JSON.parse(localStorage.getItem('mega.world-1.collection.v1')).pokemon}));
+  assert.equal(await page.locator('#daily-shiny-choice').count(),0);
+  await page.locator('#daily-claim').click();
   const dailySave=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.shinies.v1')));
-  assert.equal(dailySave.daily.credits,0);assert.equal(dailySave.unlocked.jolteon,true);
+  const newShinies=Object.keys(dailySave.unlocked).filter(k=>!Object.hasOwn(beforeDailyClaim.shinies.unlocked,k));
+  assert.equal(dailySave.daily.credits,0);assert.equal(newShinies.length,1);assert.ok(beforeDailyClaim.owned.includes(newShinies[0]));assert.ok(exchangeCatalog.some(p=>!p.mega&&p.id===newShinies[0]));assert.equal(dailySave.unlocked[newShinies[0]],true);
+  for(const [key,value] of Object.entries(beforeDailyClaim.shinies.unlocked))assert.deepEqual(dailySave.unlocked[key],value);
+  assert.ok(await page.locator('#daily-claim').isDisabled());
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'achievements');
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.shinies.v1'))),dailySave);
   // Multi Battle starts a native four-player encounter from an owned Doubles team.
   const multiBuilds=doublesCatalog(Dex,exchangeDex,exchangeCatalog),multiTeam=Teams.export(['jolteonmega','blastoise','nidoking'].map(k=>multiBuilds.find(p=>p.id===k).set));
   await page.evaluate(team=>{const lib=JSON.parse(localStorage.getItem('mega.world-1.teams.v1'));lib.teams.push({id:'multi-smoke',name:'Multi smoke',format:'doubles',text:team});localStorage.setItem('mega.world-1.teams.v1',JSON.stringify(lib));},multiTeam);
