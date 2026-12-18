@@ -31,13 +31,20 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true});
+async function assertCurrentTab(page,key){
+ const tab=page.locator('[data-tab="'+key+'"]');
+ assert.ok(await page.locator('#'+key).isVisible(),'Expected active tab: '+key);
+ assert.equal(await tab.getAttribute('aria-current'),'page');
+ assert.equal(await page.locator('nav [data-tab][aria-current="page"]').count(),1);
+ const group=await tab.evaluate(el=>el.closest('[data-nav-panel]').dataset.navPanel);
+ assert.equal(await page.locator('[data-nav-group="'+group+'"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('nav [data-nav-group][aria-pressed="true"]').count(),1);
+}
 async function navigate(page,key){
  const tab=page.locator('[data-tab="'+key+'"]');
  if(!await tab.isVisible()){const group=await tab.evaluate(el=>el.closest('[data-nav-panel]').dataset.navPanel);await page.locator('[data-nav-group="'+group+'"]').click();}
  await tab.click();
- assert.ok(await page.locator('#'+key).isVisible(),'Navigation opens '+key);
- assert.equal(await page.locator('nav [data-tab][aria-current="page"]').count(),1);
- assert.equal(await page.locator('nav [data-nav-group][aria-pressed="true"]').count(),1);
+ await assertCurrentTab(page,key);
 }
 try{
  // Verify the reset against the production bundle before ordinary battle fixtures.
@@ -219,7 +226,10 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run.status),'failed');
   let recorded=await page.evaluate(()=>localStorage.getItem('mega.world-1.stats.v1'));
   assert.ok(Object.values(JSON.parse(recorded).rows).some(row=>row.mode==='challenge'&&row.forfeits===1));
+  await assertCurrentTab(page,'nuzlocke');
+  assert.match(await page.locator('#challenge-status').textContent(),/Battle ended/);
   // A normal Battle-tab match is randomized practice, even if the player forfeits.
+  await navigate(page,'battle');
   if(!await page.locator('#match-settings').evaluate(el=>el.open))await page.locator('#match-settings > summary').click();
   await page.selectOption('#battle-mode','human');await page.selectOption('#battle-format',format);await page.selectOption('#side1-source','random');await page.selectOption('#side2-source','random');
   await page.locator('#start').click();await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
@@ -240,7 +250,7 @@ try{
   assert.ok(await page.locator('#damage-calc-target option').count()>0);
   assert.ok(await page.locator('#damage-calc-results h3').count()>0,await page.locator('#damage-calc-results').textContent());
   await page.locator('#damage-calculator > summary').click();
-  await page.locator('#stop').click();const afterPractice=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')));assert.deepEqual(afterPractice.rows,JSON.parse(recorded).rows);assert.ok(Object.values(afterPractice.expanded.battles).some(r=>r.mode==='practice'&&r.forfeits===1));recorded=JSON.stringify(afterPractice);
+  await page.locator('#stop').click();await assertCurrentTab(page,'battle');const afterPractice=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')));assert.deepEqual(afterPractice.rows,JSON.parse(recorded).rows);assert.ok(Object.values(afterPractice.expanded.battles).some(r=>r.mode==='practice'&&r.forfeits===1));recorded=JSON.stringify(afterPractice);
   const replays=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')));assert.ok(replays.replays.length>=1&&replays.replays.length<=5);assert.equal(replays.replays[0].mode,'practice');
   await page.locator('#open-replays').click();await page.locator('#replay-dialog').waitFor({state:'visible'});
   await page.locator('#replay-list .replay-card').first().getByRole('button',{name:'Watch',exact:true}).click();
@@ -366,7 +376,7 @@ try{
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')).run.status),'battle');
-  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')).run.status),'failed');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].mode),'frontier');
@@ -411,7 +421,7 @@ try{
    assert.ok((await page.locator('#matchup').textContent()).includes(name));
    assert.equal(await page.locator('#arena-message').textContent(),'Factory Head '+name+' wants to battle');
    assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
-   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+   page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0]);
    assert.equal(saved.mode,'frontier');assert.equal(saved.p2,name);
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')).run.status),'failed');
@@ -430,7 +440,7 @@ try{
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
   assert.equal(await page.locator('#arena-message').textContent(),'Dome Ace Tucker wants to battle');assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
-  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')).run.status),'failed');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].p2),'Tucker');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
@@ -457,7 +467,7 @@ try{
   assert.equal(await hazardGraphic.count(),1);assert.ok(await hazardGraphic.isVisible());
   const bounds=await hazardGraphic.boundingBox();assert.ok(bounds.width>0&&bounds.height>0);
   assert.equal(await page.locator('#hazards-'+(hazard.side==='p1'?'p2':'p1')+' svg').count(),0);
-  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
   assert.equal(await page.locator('.battlefield-hazards svg').count(),0);
   assert.ok(!(await page.locator('#effects-'+hazard.side).textContent()).includes(hazardName));
   const lucy={...pike,run:{...pike.run,status:'ready',wins:6},records:{['pike:'+format]:{best:6}}};
@@ -467,7 +477,7 @@ try{
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
   assert.equal(await page.locator('#arena-message').textContent(),'Pike Queen Lucy wants to battle');assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
-  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].p2),'Lucy');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   let pyramid=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'pyramid',format,team:dome.run.team,rng:()=>.47});
@@ -484,7 +494,7 @@ try{
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1'))),healed);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
-  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
   const brandon={...healed,run:{...healed.run,wins:6},records:{['pyramid:'+format]:{best:6}}};
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),brandon);
   await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
@@ -492,7 +502,7 @@ try{
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
   assert.equal(await page.locator('#arena-message').textContent(),'Pyramid King Brandon wants to battle');assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
-  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].p2),'Brandon');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   let arena=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'arena',format,team:dome.run.team});
@@ -509,7 +519,7 @@ try{
   await page.waitForFunction(()=>/Choose (your move|actions for both Pokémon)/.test(document.getElementById('prompt').textContent));
   assert.match(await page.locator('#arena-judging').textContent(),/Round 1\/3|Mind · Skill · Body/);
   assert.equal(await page.locator('#switches button:not([disabled])').count(),0);
-  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
   assert.ok(await page.locator('#arena-judging').isHidden());
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].p2),'Greta');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
@@ -529,7 +539,7 @@ try{
   await act.click();
   if(format==='doubles'){await act.click();await page.getByRole('button',{name:'Confirm both actions',exact:true}).click();}
   await page.waitForFunction(()=>/Your Pokémon choose|Choose a replacement|Choose replacements/.test(document.getElementById('prompt').textContent));
-  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].p2),'Spenser');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   let arcade=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'arcade',format,team:dome.run.team,rng:()=>.47});
@@ -548,7 +558,7 @@ try{
   assert.equal(await page.locator('#arena-message').textContent(),'Arcade Star Dahlia wants to battle');
   if(trainerSpriteData['frontier-dahlia']){assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Dahlia trainer sprite');assert.match(trainerSpriteData['frontier-dahlia'].src,/^data:image\/png;base64,/);}else{assert.ok(await page.locator('#opponent-trainer-sprite').isHidden());console.warn('Dahlia archive portrait unavailable; verified name-only fallback');}
   assert.ok(await page.locator('#arcade-modifier').isVisible());assert.ok((await page.locator('#arcade-modifier').textContent()).includes(arcadeEvent(arcade.run).name));
-  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
   assert.ok(await page.locator('#arcade-modifier').isHidden());
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].p2),'Dahlia');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
@@ -568,7 +578,7 @@ try{
   assert.equal(await page.locator('#arena-message').textContent(),'Castle Valet Darach wants to battle');
   assert.match(await page.locator('#party-p1').textContent(),/PAR/);
   if(trainerSpriteData['frontier-darach'])assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
-  page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].p2),'Darach');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
   if(format==='singles'){
@@ -583,7 +593,7 @@ try{
    assert.equal(await page.locator('#actions button').count(),1);await page.locator('#actions button').first().click();
    await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your move');
    assert.equal(await page.locator('#party-p1 .party-member').count(),1);assert.equal(await page.locator('#party-p2 .party-member').count(),1);
-   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+   page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
    for(let i=0;i<9;i++){if(hall.run.status==='halltype')hall=chooseHallType(hall,hallTypes.find(type=>!hall.run.hallCleared.includes(type)));hall=finishFrontier(enterFrontier(hall),'win');}
    await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),hall);
    await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
@@ -592,7 +602,7 @@ try{
    await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
    assert.equal(await page.locator('#arena-message').textContent(),'Hall Matron Argenta wants to battle');
    if(trainerSpriteData['frontier-argenta'])assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
-   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+   page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].p2),'Argenta');
   }
   if(format==='doubles'){
@@ -608,7 +618,7 @@ try{
    assert.ok(await page.locator('#p1sprite').isVisible());assert.ok(await page.locator('#p1bsprite').isHidden());
    assert.ok(await page.locator('#p2sprite').isVisible());assert.ok(await page.locator('#p2bsprite').isVisible());
    assert.equal(await page.locator('#p1bhealth').textContent(),'Empty position');assert.match(await page.locator('#p1health').textContent(),/brn/i);
-   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+   page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
    // Use the actual locked six-member draft; five slots are permanently fainted.
    // Reproduce the upstream artwork outage without disabling active/fainted-state assertions.
@@ -633,7 +643,7 @@ try{
    console.log('Lone-survivor artwork outage verified: '+JSON.stringify(artwork));
    await page.unroute(outage,abortArtwork);
    await page.unroute('**/pokeapi-sprites/**',abortArtwork);
-   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+   page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'nuzlocke');
   }
   // Separate Royale ladder, actual battle preview, forfeit, collection and reload.
   const starterBuilds=format==='doubles'?doublesCatalog(Dex,exchangeDex,exchangeCatalog):exchangeCatalog;
@@ -647,7 +657,7 @@ try{
   await page.waitForFunction(()=>['Choose your lead','Choose two leads'].includes(document.getElementById('prompt').textContent));
   assert.equal(await page.locator('#arena-message').textContent(),'Grade-Schooler Hugo wants to battle');
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
-  assert.equal(await page.locator('#royale').isVisible(),true);assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.royale.v1'))),royale);
+  await assertCurrentTab(page,'royale');assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.royale.v1'))),royale);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].mode),'royale');
   await page.locator('#royale-rewards').click();assert.ok(await page.locator('#collection-source option[value="royale:'+format+':V"]').count());
   for(let i=5;i<26;i++)royale=finishRoyale(royale,royaleEncounter(royale,format),'win');await page.evaluate(p=>localStorage.setItem('mega.world-1.royale.v1',JSON.stringify(p)),royale);await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'royale');await page.locator('#royale-format').selectOption(format);assert.match(await page.locator('#royale-progress').textContent(),/Infinite Royale/);
@@ -660,7 +670,7 @@ try{
   assert.match(await page.locator('#pwt-progress').textContent(),/Round 1\/3/);assert.equal(await page.locator('#pwt-bracket .panel').count(),3);
   await page.locator('#pwt-next').click();await page.locator('#start').click();await page.waitForFunction(()=>['Choose your lead','Choose two leads'].includes(document.getElementById('prompt').textContent));
   assert.match(await page.locator('#arena-message').textContent(),/wants to battle/);
-  page.once('dialog',d=>d.accept());await page.locator('#stop').click();assert.ok(await page.locator('#pwt').isVisible());assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.pwt.v1')).run.status),'failed');
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'pwt');assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.pwt.v1')).run.status),'failed');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].mode),'pwt');
   // Restricted drafts use the actual UI and stay separate from standard progress.
   await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1'));p.run=null;localStorage.setItem('mega.world-1.nuzlocke.v1',JSON.stringify(p));});
@@ -714,6 +724,7 @@ try{
   const attack=page.locator('#multi-actions button').filter({hasText:'→'}).first();if(await attack.count())await attack.click();else await page.locator('#multi-actions button').first().click();
   await page.waitForFunction(()=>document.querySelector('#multi-actions button')||document.querySelector('#multi-stop').hidden);
   if(await page.locator('#multi-stop').isVisible()){page.once('dialog',d=>d.accept());await page.locator('#multi-stop').click();}
+  await assertCurrentTab(page,'multi');
   const multiRecord=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.pwt.v1')).multi);
   assert.ok(multiRecord?.records,'Multi Battle did not record a result: '+await page.locator('#multi-status').textContent());
   assert.equal(Object.values(multiRecord.records).reduce((n,r)=>n+r.win+r.loss+r.draw+r.forfeit,0),1);
@@ -730,6 +741,7 @@ try{
   await page.locator('#multi-actions button').filter({hasText:'→'}).first().click();
   await page.waitForFunction(()=>document.querySelector('#multi-actions button')||document.querySelector('#multi-stop').hidden);
   if(await page.locator('#multi-stop').isVisible()){page.once('dialog',d=>d.accept());await page.locator('#multi-stop').click();}
+  await assertCurrentTab(page,'battleroyal');
   const royalRecord=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.pwt.v1')).battleRoyal);
   assert.ok(royalRecord?.records,'Battle Royal did not record a result: '+await page.locator('#multi-status').textContent());
   assert.equal(Object.values(royalRecord.records).reduce((n,r)=>n+r.win+r.loss+r.draw+r.forfeit,0),1);
@@ -748,6 +760,7 @@ try{
    await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
    await page.locator('#actions button').first().click();await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your move');
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+   await assertCurrentTab(page,'legendary');
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.pwt.v1')).legendary.records.mewtwo.forfeit),1);
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].mode),'legendary');
    await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'legendary');assert.match(await page.locator('#legendary-records').textContent(),/Mewtwo · 0 W.*1 forfeits/);
