@@ -23,15 +23,31 @@
 </div>
 </header>
 <main>
-<p id="world-reset-notice" class="panel" role="status" hidden>Mega Arena has restarted worldwide. Your collection and records now start fresh.</p>
-<nav aria-label="Main navigation" tabindex="0">
-<button data-tab="battle" class="selected" aria-current="page">
+<nav id="game-nav" aria-label="Main navigation">
+<div class="nav-groups" role="group" aria-label="Navigation categories">
+<button type="button" data-nav-group="play" aria-controls="nav-play" aria-pressed="true">Play</button>
+<button type="button" data-nav-group="collection" aria-controls="nav-collection" aria-pressed="false">Collection</button>
+<button type="button" data-nav-group="progress" aria-controls="nav-progress" aria-pressed="false">Progress</button>
+</div>
+<div id="nav-play" class="nav-pages" data-nav-panel="play"><button data-tab="battle" class="selected" aria-current="page">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 20 20 4M14 4h6v6M4 14v6h6M4 4l16 16M4 10V4h6M14 20h6v-6"/>
 </svg>
 <span>Practice</span>
 </button>
-<button data-tab="teams">
+<button data-tab="nuzlocke">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6"/>
+</svg>
+<span>Nuzlocke</span>
+</button>
+<button data-tab="frontier"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12M8 21V11h8v10M3 21h18M12 3v5"/></svg><span>Frontier</span></button>
+<button data-tab="royale"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h18L3 20h18M12 4v5M12 15v5"/></svg><span>Z-A Royale</span></button>
+<button data-tab="pwt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h10v8a5 5 0 0 1-10 0V3M7 5H3v3a5 5 0 0 0 4 5M17 5h4v3a5 5 0 0 1-4 5M12 16v4M7 21h10"/></svg><span>World Masters</span></button>
+<button data-tab="multi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6m12-6v6"/></svg><span>Multi Battles</span></button>
+<button data-tab="battleroyal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 5 9 7-9 7m18-14-9 7 9 7M12 2v20"/></svg><span>Battle Royal</span></button>
+<button data-tab="legendary"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg><span>Boss Battles</span></button></div>
+<div id="nav-collection" class="nav-pages" data-nav-panel="collection" hidden><button data-tab="teams">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/>
 </svg>
@@ -42,34 +58,21 @@
 <path d="m12 2 8 10-8 10-8-10zM8 12h8"/>
 </svg>
 <span>Pokédex</span>
-</button>
-<button data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-5M12 16V6M16 16v-8M20 16v-3"/></svg><span>Records</span></button>
-<button data-tab="nuzlocke">
-<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-<path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6"/>
-</svg>
-<span>Nuzlocke</span>
-</button>
-<button data-tab="frontier"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12M8 21V11h8v10M3 21h18M12 3v5"/></svg><span>Frontier</span></button>
-<button data-tab="royale"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h18L3 20h18M12 4v5M12 15v5"/></svg><span>Z-A Royale</span></button>
-<button data-tab="pwt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h10v8a5 5 0 0 1-10 0V3M7 5H3v3a5 5 0 0 0 4 5M17 5h4v3a5 5 0 0 1-4 5M12 16v4M7 21h10"/></svg><span>PWT</span></button>
-<button data-tab="multi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6m12-6v6"/></svg><span>Multi</span></button>
-<button data-tab="battleroyal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 5 9 7-9 7m18-14-9 7 9 7M12 2v20"/></svg><span>Battle Royal</span></button>
-<button data-tab="legendary"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg><span>Legendary Bosses</span></button>
+</button></div>
+<div id="nav-progress" class="nav-pages" data-nav-panel="progress" hidden><button data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-5M12 16V6M16 16v-8M20 16v-3"/></svg><span>Records</span></button>
 <button data-tab="achievements"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span>Achievements</span></button>
-<button data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span>Hall</span></button>
-<button data-tab="playtest">
+<button data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span>Hall of Fame</span></button>
+<button data-tab="playtest" hidden>
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 20V4M4 20h16M8 15v-4M12 15V7M16 15v-8M20 15V3"/>
 </svg>
-<span>Playtest</span>
-</button>
+<span>Lab</span>
+</button></div>
 </nav>
 <div id="achievement-notice" class="panel achievement-notice" hidden><span id="achievement-message" role="status" aria-live="polite"></span><div class="toolbar"><button id="achievement-view" type="button">View</button><button id="achievement-dismiss" type="button">Dismiss</button></div></div>
 <section id="battle" class="page">
 <div class="page-heading">
 <div>
-<span class="eyebrow">BATTLE ARENA</span>
 <h2>Practice</h2>
 
 <p id="practice-trainer-count" class="setup-info"></p>
@@ -80,7 +83,14 @@
 <button id="start">Start battle</button>
 <button id="stop" disabled>End battle</button>
 <button id="open-replays" type="button">Replays</button>
-<span id="status">Ready to start</span>
+<span id="status" role="status">Ready to start</span><div class="battle-speed-control">
+<label>Speed<select id="battle-speed">
+<option value="fast">Fast</option>
+<option value="normal" selected>Normal</option>
+<option value="slow">Slow</option>
+</select>
+</label>
+</div>
 </div>
 <div id="challenge-battle" class="panel challenge-battle" hidden>
 <div><p id="challenge-battle-label">
@@ -99,20 +109,18 @@
 <option value="spectate">AI vs AI</option>
 </select>
 </label>
-<label id="side1-label">Your team source<select id="side1-source">
+<div class="setup-source"><label id="side1-label">Your team<select id="side1-source">
 </select>
 </label>
 <label id="player-mega-label" hidden>Choose your Mega<select id="player-mega">
 </select>
 </label>
 <button id="load-trainer" hidden>Load this team into Teams</button>
-<p id="side1-info" class="setup-info">
-</p>
-<label>Opponent team<select id="side2-source">
+<p id="side1-info" class="setup-info"></p></div>
+<div class="setup-source"><label>Opponent team<select id="side2-source">
 </select>
 </label>
-<p id="side2-info" class="setup-info">
-</p>
+<p id="side2-info" class="setup-info"></p></div>
 </div>
 <div class="battle-settings">
 <label id="difficulty1-label" hidden>Side 1 difficulty<select id="difficulty1">
@@ -129,14 +137,6 @@
 </label>
 </div>
 </details>
-<div class="battle-speed-control">
-<label>Battle speed<select id="battle-speed">
-<option value="fast">Fast</option>
-<option value="normal" selected>Normal</option>
-<option value="slow">Slow</option>
-</select>
-</label>
-</div>
 <div id="matchup" class="matchup" hidden>
 </div>
 <div class="battlegrid">
@@ -170,7 +170,7 @@
 </div>
 <div class="double-foe double-slot" hidden><div class="health" id="p2bhealth">Opponent 2</div><div class="platform"><span class="sprite-frame battle-sprite-frame"><img id="p2bsprite" alt="Opponent Pokémon 2" hidden></span></div></div>
 <div class="double-own double-slot" hidden><div class="platform"><span class="sprite-frame battle-sprite-frame"><img id="p1bsprite" alt="Your Pokémon 2" hidden></span></div><div class="health" id="p1bhealth">Your Pokémon 2</div></div>
-<div id="arena-message" role="status" aria-live="polite">Ready for battle</div>
+<div id="arena-message" role="status" aria-live="polite"></div>
 <div id="arena-judging" class="panel" role="status" hidden></div>
 <div id="arcade-modifier" class="panel" role="status" hidden></div>
 </div>
@@ -180,8 +180,6 @@
 </div>
 </aside>
 </div>
-<details class="panel active-effects-panel"><summary>Active Pokémon effects</summary><div id="active-effects"></div></details>
-<details id="damage-calculator" class="panel damage-calculator"><summary>Damage calculator (optional)</summary><details class="rules-note compact-rules"><summary>Estimate assumptions</summary><p>Assumes a hit, no random critical hit or opponent action. Unknown opponent information is not read from the engine. Some conditional mechanics are unsupported.</p></details><div id="damage-calc-controls" hidden><div class="damage-calc-grid"><label>Attacker<select id="damage-calc-attacker"></select></label><label>Opponent target<select id="damage-calc-target"></select></label><label>Assumed HP EVs<input id="damage-calc-hp" type="number" min="0" max="252" step="4" value="0"></label><label>Assumed Defense EVs<input id="damage-calc-def" type="number" min="0" max="252" step="4" value="0"></label><label>Assumed Sp. Def EVs<input id="damage-calc-spd" type="number" min="0" max="252" step="4" value="0"></label><label>Assumed nature<select id="damage-calc-nature"><option>Serious</option><option>Bold</option><option>Calm</option><option>Relaxed</option><option>Sassy</option><option>Hasty</option><option>Naive</option></select></label><label>Opponent ability<select id="damage-calc-ability"></select></label></div></div><div id="damage-calc-results" aria-live="polite"><p>Open during a move-selection turn.</p></div></details>
 <div class="panel">
 <h2 id="prompt">Choose Start battle</h2>
 <div id="double-selection" hidden></div>
@@ -192,6 +190,9 @@
 <div id="switches" class="moves">
 </div>
 </div>
+<details class="panel active-effects-panel"><summary>Active Pokémon effects</summary><div id="active-effects"></div></details>
+<details id="damage-calculator" class="panel damage-calculator"><summary>Damage calculator</summary><details class="rules-note compact-rules"><summary>Estimate assumptions</summary><p>Assumes a hit, no random critical hit or opponent action. Unrevealed opponent stats are estimates; some conditional mechanics may vary.</p></details><div id="damage-calc-controls" hidden><div class="damage-calc-grid"><label>Attacker<select id="damage-calc-attacker"></select></label><label>Opponent target<select id="damage-calc-target"></select></label><label>Assumed HP EVs<input id="damage-calc-hp" type="number" min="0" max="252" step="4" value="0"></label><label>Assumed Defense EVs<input id="damage-calc-def" type="number" min="0" max="252" step="4" value="0"></label><label>Assumed Sp. Def EVs<input id="damage-calc-spd" type="number" min="0" max="252" step="4" value="0"></label><label>Assumed nature<select id="damage-calc-nature"><option>Serious</option><option>Bold</option><option>Calm</option><option>Relaxed</option><option>Sassy</option><option>Hasty</option><option>Naive</option></select></label><label>Opponent ability<select id="damage-calc-ability"></select></label></div></div><div id="damage-calc-results" aria-live="polite"><p>Open during a move-selection turn.</p></div></details>
+
 </div>
 <aside class="panel logpanel">
 <details id="log-details" open>
@@ -206,7 +207,7 @@
 <section id="teams" class="page" hidden>
 <div class="page-heading">
 <div>
-<span class="eyebrow">BUILD YOUR PARTY</span>
+
 <h2>Team builder</h2>
 
 </div>
@@ -223,20 +224,18 @@
 <div class="panel team-library">
 <div class="toolbar"><h2>Saved teams</h2><span id="team-collection-count" class="result-count"></span></div>
 <div class="team-library-fields">
-<label>Collection<select id="build-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
+<label>Format<select id="build-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
 <label>Saved team<select id="saved-team"></select></label>
 <label class="team-name-field">Team name<input id="team-name" maxlength="80" autocomplete="off" placeholder="Name your team"></label>
 </div>
 <p id="team-editor-status" role="status"></p>
-<div class="toolbar"><button id="new-team">New team</button><button id="duplicate-team" disabled>Duplicate</button><button id="delete-team" disabled>Delete</button></div>
-<details class="team-backup"><summary>Export or import team collections</summary><div class="toolbar"><button id="export-library">Export all teams</button><label class="import-library-label">Import backup<input id="import-library" type="file" accept=".json,application/json"></label></div><p>Imports merge with saved teams.</p></details>
+<div class="toolbar"><button id="new-team">New team</button><button id="duplicate-team" disabled hidden>Duplicate</button><button id="delete-team" disabled hidden>Delete</button></div>
 </div>
-<details class="panel full-backup" id="full-backup"><summary>Full save backup &amp; restore</summary><p>Export all browser save data as JSON. Save unfinished team edits first. Only backups from the current save era can be restored.</p><div class="toolbar"><button id="full-backup-export" type="button">Export full save</button><label class="import-library-label">Choose backup file<input id="full-backup-file" type="file" accept=".json,application/json"></label></div><p id="full-backup-status" role="status"></p><div id="full-backup-review" hidden><h3>Restore preview</h3><div id="full-backup-summary"></div><p><strong>Restoring replaces all existing save data, rather than merging. Export your current save first if you want to keep it.</strong> Battles in progress cannot be backed up or restored.</p><div class="toolbar"><button id="full-backup-restore" type="button">Replace save from backup</button><button id="full-backup-cancel" type="button">Cancel restore</button></div></div></details>
 <div class="panel starter-draft">
 <div class="toolbar">
-<h2>Choose your starter</h2>
+<h2>Draft a team</h2>
 <label>Draft restriction<select id="draft-league"><option value="standard">Standard</option><option value="monotype">Monotype</option><option value="generation">Generational</option></select></label><label hidden>Type / generation<select id="draft-league-value"></select></label>
-<button id="start-draft">Start new draft</button>
+<button id="start-draft">Start draft</button>
 </div>
 <p>Choose six Pokémon, then a Mega.</p>
 <div class="draft-progress" id="draft-progress" aria-label="Draft progress">
@@ -262,7 +261,7 @@
 </label>
 <label>Form<select id="build-filter">
 <option value="all">All final-stage Pokémon</option>
-<option value="mega">Current Megas</option>
+<option value="mega">Mega / Primal</option>
 <option value="normal">Regular Pokémon</option>
 </select>
 </label>
@@ -288,9 +287,8 @@
 </div>
 <div class="toolbar">
 <button id="save">Save team</button>
-<button id="save-as-team">Save as new</button>
-<button id="show-team-text">Import / Export</button>
-<button id="reset">Restore sample team</button>
+<button id="save-as-team" hidden>Save as new</button>
+<button id="reset">Use starter team</button>
 </div>
 <p id="saveinfo" role="status">
 </p>
@@ -305,14 +303,16 @@
 </details>
 </div>
 </div>
+<div class="save-tools"><h3>Save &amp; transfer</h3><details class="panel team-backup"><summary>Team collection files</summary><div class="toolbar"><button id="export-library">Export all teams</button><label class="import-library-label">Import teams<input id="import-library" type="file" accept=".json,application/json"></label></div><p>Imports merge with saved teams.</p></details>
+<details class="panel full-backup" id="full-backup"><summary>Game save backup</summary><p>Your progress is saved in this browser. Export a backup to keep it or transfer it to another device. Save team edits before exporting.</p><div class="toolbar"><button id="full-backup-export" type="button">Export full save</button><label class="import-library-label">Choose backup file<input id="full-backup-file" type="file" accept=".json,application/json"></label></div><p id="full-backup-status" role="status"></p><div id="full-backup-review" hidden><h3>Restore preview</h3><div id="full-backup-summary"></div><p><strong>Restoring replaces all existing save data, rather than merging. Export your current save first if you want to keep it.</strong> Battles in progress cannot be backed up or restored.</p><div class="toolbar"><button id="full-backup-restore" type="button">Replace save from backup</button><button id="full-backup-cancel" type="button">Cancel restore</button></div></div></details></div>
 </section>
 <section id="dex" class="page" hidden>
- <div class="page-heading"><div><span class="eyebrow">COLLECTION</span><h2>Collection Pokédex</h2><p>Encounter to reveal. Unlock to view battle data.</p></div><button id="dex-rewards" type="button">Claim collection rewards</button></div>
+ <div class="page-heading"><div><h2>Pokédex</h2><p>Encounter to reveal. Unlock to view battle data.</p></div><button id="dex-rewards" type="button">Claim rewards</button></div>
  <div id="dex-overview" class="panel"></div>
  <details class="panel" id="dex-region-progress"><summary>Regional completion</summary><p>Megas count in their base form’s region. Shiny completion counts owned regular forms.</p><div id="dex-regions"></div></details>
  <div class="panel roster-filters">
   <label>Region<select id="dex-region"><option value="all">All regions</option></select></label>
-  <label>Discovery<select id="roster-filter"><option value="all">All</option><option value="owned">Owned</option><option value="locked">Unowned</option><option value="encountered">Encountered, unowned</option><option value="unseen">Unseen</option><option value="shiny">Shiny unlocked</option></select></label>
+  <label>Discovery<select id="roster-filter"><option value="discovered" selected>Discovered</option><option value="all">All entries</option><option value="owned">Owned</option><option value="locked">Unowned</option><option value="encountered">Encountered, unowned</option><option value="unseen">Unseen</option><option value="shiny">Shiny unlocked</option></select></label>
   <label>Form<select id="dex-form"><option value="all">All forms</option><option value="normal">Pokémon</option><option value="mega">Mega / Primal</option></select></label>
   <label>Search discovered Pokémon<input id="roster-search" type="search" placeholder="Encountered or owned name" autocomplete="off"></label>
   <p id="roster-count" class="result-count" role="status"></p>
@@ -322,19 +322,19 @@
  <dialog id="dex-entry"><div class="toolbar"><h2 id="dex-entry-title"></h2><button id="dex-entry-close" type="button">Close</button></div><div id="dex-entry-body"></div></dialog>
 </section>
 <section id="multi" class="page" hidden><div id="four-trainer-content">
-<div class="page-heading"><div><span class="eyebrow">FOUR TRAINERS</span><h2 id="four-title">Multi Battles</h2><p id="four-description">Two teams of two trainers.</p></div><button id="multi-rewards" type="button">Claim rewards</button></div>
-<div class="panel"><div class="collection-grid"><label id="multi-partner-label">AI partner<select id="multi-partner"></select></label><label>Your team<select id="multi-team-source"></select></label><label>AI difficulty<select id="multi-difficulty"><option value="normal">Normal</option><option value="hard">Hard</option></select></label></div><img id="multi-partner-portrait" width="96" height="96" style="object-fit:contain;image-rendering:pixelated" alt="" hidden><p id="multi-partner-info"></p><details class="rules-note compact-rules"><summary>Rules &amp; rewards</summary><p id="four-rules"></p></details><div class="toolbar"><button id="multi-start" type="button">Begin Multi Battle</button><button id="multi-stop" type="button" hidden>Forfeit</button></div></div>
-<div class="panel"><h3 id="multi-matchup">Multi Battle arena</h3><div class="collection-grid"><div class="panel" id="multi-p2"></div><div class="panel" id="multi-p4"></div><div class="panel" id="multi-p1"></div><div class="panel" id="multi-p3"></div></div><div id="royal-scoreboard" hidden><h3>Battle Royal standings</h3><ul id="royal-scores"></ul></div><p id="multi-status" role="status"></p><div id="multi-actions" class="toolbar"></div><h3>Your party</h3><ul id="multi-own-party"></ul><details open><summary>Battle log</summary><div id="multi-log" style="max-height:240px;overflow:auto" aria-live="polite"></div></details></div>
+<div class="page-heading"><div><h2 id="four-title">Multi Battles</h2><p id="four-description">Two teams of two trainers.</p></div><button id="multi-rewards" type="button">Claim rewards</button></div>
+<div class="panel"><div class="collection-grid"><label id="multi-partner-label">AI partner<select id="multi-partner"></select></label><label>Your team<select id="multi-team-source"></select></label><label>AI difficulty<select id="multi-difficulty"><option value="normal">Normal</option><option value="hard">Hard</option></select></label></div><img id="multi-partner-portrait" width="96" height="96" style="object-fit:contain;image-rendering:pixelated" alt="" hidden><p id="multi-partner-info"></p><details class="rules-note compact-rules"><summary>Rules &amp; rewards</summary><p id="four-rules"></p></details><div class="toolbar"><button id="multi-start" type="button">Begin Multi Battle</button><button id="multi-stop" type="button" hidden>Forfeit</button></div><p id="multi-setup-message" role="status"></p></div>
+<div class="panel" id="four-arena" hidden><h3 id="multi-matchup">Multi Battle arena</h3><div class="collection-grid"><div class="panel" id="multi-p2"></div><div class="panel" id="multi-p4"></div><div class="panel" id="multi-p1"></div><div class="panel" id="multi-p3"></div></div><div id="royal-scoreboard" hidden><h3>Battle Royal standings</h3><ul id="royal-scores"></ul></div><p id="multi-status" role="status"></p><div id="multi-actions" class="toolbar"></div><h3>Your party</h3><ul id="multi-own-party"></ul><details open><summary>Battle log</summary><div id="multi-log" style="max-height:240px;overflow:auto" aria-live="polite"></div></details></div>
 <div class="panel"><h3 id="four-record-title">Partner records</h3><p id="multi-completion"></p><ul id="multi-records"></ul></div>
 </div></section>
 <section id="battleroyal" class="page" hidden></section>
-<section id="pwt" class="page" hidden><div class="page-heading"><div><span class="eyebrow">POKÉMON WORLD TOURNAMENT</span><h2>World Masters</h2><p>Eight entrants · Three wins · Full recovery</p></div><button id="pwt-rewards" type="button">Claim rewards</button></div><div class="panel"><div class="collection-grid"><label>Format <select id="pwt-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label><label hidden>Division <select id="pwt-division"></select></label><label>Owned team <select id="pwt-team-source"></select></label></div><details class="rules-note compact-rules"><summary>Team &amp; unlock requirements</summary><p>Use 3 Pokémon in Singles or 4 in Doubles, including one Mega or Primal. Defeat seven distinct trainers in Nuzlocke, Frontier or ranked/Infinite Royale.</p></details><p id="pwt-unlock"></p><p id="pwt-progress"></p><p id="pwt-status" role="status"></p><img id="pwt-portrait" hidden width="96" height="96" style="object-fit:contain;image-rendering:pixelated" alt=""><p id="pwt-opponent"></p><div class="toolbar"><button id="pwt-start" type="button">Begin tournament</button><button id="pwt-next" type="button" hidden>Next round</button><button id="pwt-abandon" type="button" hidden>Abandon</button></div></div><div id="pwt-bracket" class="collection-grid"></div><div class="panel"><h3>Titles and Mega assignments</h3><p id="pwt-ace-count"></p><p>First World Masters title in each format: three Pokémon and one Mega reward. Repeated titles grant no additional collection credits.</p><p id="pwt-endgame" role="status"></p><ul id="pwt-records"></ul></div></section>
-<section id="legendary" class="page" hidden><div class="page-heading"><div><span class="eyebrow">LEGENDARY ENCOUNTERS</span><h2>Legendary Boss Battles</h2></div><button id="legendary-rewards" type="button">Collection rewards</button></div><div class="panel"><label>Boss <select id="legendary-boss"></select></label><label>Owned team <select id="legendary-team-source"></select></label><p id="legendary-detail"></p><ul id="legendary-forms"></ul><p id="legendary-status" role="status"></p><button id="legendary-start" type="button">Challenge boss</button><details class="rules-note compact-rules"><summary>Boss rules &amp; rewards</summary><p>Hard difficulty. Use an owned Singles team. Boss HP and phase bonuses apply only here. First victory unlocks the signature Pokémon; later victories unlock released Mega/Primal forms, then other playable starting forms. Choose a special form when multiple are available.</p></details></div><div class="panel"><h3>Battle records</h3><ul id="legendary-records"></ul></div></section>
+<section id="pwt" class="page" hidden><div class="page-heading"><div><h2>World Masters</h2><p>Eight entrants · Three wins · Full recovery</p></div><button id="pwt-rewards" type="button">Claim rewards</button></div><div class="panel"><div class="collection-grid"><label>Format <select id="pwt-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label><label hidden>Division <select id="pwt-division"></select></label><label>Owned team <select id="pwt-team-source"></select></label></div><details class="rules-note compact-rules"><summary>Team &amp; unlock requirements</summary><p>Use 3 Pokémon in Singles or 4 in Doubles, including one Mega or Primal. Defeat seven distinct trainers in Nuzlocke, Frontier or ranked/Infinite Royale.</p></details><p id="pwt-unlock"></p><p id="pwt-progress"></p><p id="pwt-status" role="status"></p><img id="pwt-portrait" hidden width="96" height="96" style="object-fit:contain;image-rendering:pixelated" alt=""><p id="pwt-opponent"></p><div class="toolbar"><button id="pwt-start" type="button">Begin tournament</button><button id="pwt-next" type="button" hidden>Next round</button><button id="pwt-abandon" type="button" hidden>Abandon</button></div></div><div id="pwt-bracket" class="collection-grid"></div><div class="panel"><h3>Tournament rewards</h3><p>Win your first World Masters title in each format to earn three Pokémon and one Mega reward. Later championships count toward records and daily challenges.</p></div></section>
+<section id="legendary" class="page" hidden><div class="page-heading"><div><h2>Legendary Boss Battles</h2></div><button id="legendary-rewards" type="button">Claim rewards</button></div><div class="panel"><label>Boss <select id="legendary-boss"></select></label><label>Owned team <select id="legendary-team-source"></select></label><p id="legendary-detail"></p><ul id="legendary-forms"></ul><p id="legendary-status" role="status"></p><button id="legendary-start" type="button">Challenge boss</button><details class="rules-note compact-rules"><summary>Boss rules &amp; rewards</summary><p>Hard difficulty. Use an owned Singles team. Boss HP and phase bonuses apply only here. First victory unlocks the signature Pokémon; later victories unlock Mega/Primal forms, then other starting forms. Choose a special form when multiple are available.</p></details></div><div class="panel"><h3>Battle records</h3><ul id="legendary-records"></ul></div></section>
 <section id="royale" class="page" hidden>
 <div class="page-heading"><div><h2>Z-A Royale</h2><p>Rank Z–A · Infinite Royale · Hard AI</p></div></div>
 <div class="panel"><label>Format <select id="royale-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label> <label>Owned team <select id="royale-team-source"></select></label><p id="royale-progress"></p><img id="royale-portrait" hidden width="96" height="96" style="object-fit:contain;image-rendering:pixelated" alt=""><p id="royale-opponent"></p><p id="royale-status" role="status"></p><button id="royale-next" type="button">Challenge opponent</button> <button id="royale-rewards" type="button">Collection rewards</button><details class="rules-note compact-rules"><summary>Rank rules &amp; rewards</summary><p>Singles and Doubles rank progress is separate. Every ranked and Infinite Royale opponent uses a full six-Pokémon team. First clears of V, Q, K, F and A award 1 Pokémon + 1 Mega credit each. Use owned teams (at least two Pokémon in Doubles). Full recovery after each battle; losses do not erase clears. Infinite Royale shares challenger discoveries across formats and recruits defeated trainers into World Masters. Defeat every challenger to complete it.</p></details></div><div class="panel"><h2>Rank ladder</h2><ol id="royale-ranks"></ol></div></section>
 <section id="frontier" class="page" hidden>
-<div class="page-heading"><div><span class="eyebrow">BATTLE FRONTIER</span><h2>Frontier</h2></div><button id="frontier-rewards" type="button">Claim rewards</button></div>
+<div class="page-heading"><div><h2>Frontier</h2></div><button id="frontier-rewards" type="button">Claim rewards</button></div>
 <div class="panel"><div class="collection-grid"><label>Facility<select id="frontier-facility"><option value="tower">Battle Tower</option><option value="factory">Battle Factory</option><option value="dome">Battle Dome</option><option value="pike">Battle Pike</option><option value="pyramid">Battle Pyramid</option><option value="arena">Battle Arena</option><option value="palace">Battle Palace</option><option value="arcade">Battle Arcade</option><option value="castle">Battle Castle</option><option value="hall">Battle Hall</option></select></label><label>Format<select id="frontier-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label></div><p id="frontier-description"></p><label id="frontier-team-source-label">Owned team<select id="frontier-team-source"></select></label><details class="rules-note compact-rules"><summary>Facility rules</summary><p>Prepare 3 Singles or 4 Doubles Pokémon with one Mega/Primal, except Hall (1 Pokémon, Mega optional) and Factory (rentals; no shiny unlocks). Pyramid and Castle carry HP and status forward; other facilities restore the party. A loss, draw or forfeit ends a streak, but Symbols remain.</p></details><div class="toolbar"><button id="frontier-start" type="button">Begin streak</button><button id="frontier-abandon" type="button" hidden>Abandon streak</button><button id="frontier-next" type="button" hidden>Next battle</button></div><p id="frontier-status" role="status"></p><progress id="frontier-progress" max="14" value="0"></progress><p id="frontier-count"></p><div id="frontier-offers" hidden></div><div id="frontier-team"></div><div id="dome-bracket" class="panel" hidden></div><div id="pike-rooms" class="panel" hidden></div><div id="pyramid-explore" class="panel" hidden></div><div id="arcade-roulette" class="panel" hidden></div><div id="castle-services" class="panel" hidden></div><div id="battle-hall-types" class="panel" hidden></div><div id="frontier-exchange" class="panel" hidden><h3>Rental exchange</h3><p>Optional: exchange one rental for a Pokémon from your defeated opponent. Only legal swaps are offered; each keeps one Mega or Primal slot.</p><div class="collection-grid"><label>Return rental<select id="frontier-exchange-out"></select></label><label>Receive rental<select id="frontier-exchange-in"></select></label></div><div id="frontier-exchange-preview"></div><div class="toolbar"><button id="frontier-exchange-confirm" type="button">Exchange Pokémon</button><button id="frontier-exchange-skip" type="button">Keep current team</button></div></div></div>
 <div class="panel"><h3>Frontier Symbols</h3><p id="frontier-symbol-count"></p><details class="rules-note compact-rules"><summary>Symbol rewards</summary><p>First Silver: 1 Pokémon + 1 Mega credit. First Gold: 2 Pokémon + 1 Mega credit. Separate per facility and format. Unlocks are random; repeats grant no credits.</p></details><div id="frontier-records"></div></div>
 
@@ -342,7 +342,7 @@
 <section id="playtest" class="page" hidden>
 <div class="page-heading">
 <div>
-<span class="eyebrow">BALANCE LAB</span>
+
 <h2>Automated playtesting</h2>
 
 </div>
@@ -391,7 +391,7 @@
 <section id="nuzlocke" class="page" hidden>
 <div class="page-heading">
 <div>
-<span class="eyebrow">LEAGUE CHALLENGE</span>
+
 <h2>Regional Nuzlocke</h2>
 <p>Draft six Pokémon and one Mega to challenge a regional league.</p>
 </div>
@@ -459,15 +459,15 @@
 </div>
 <details class="rules-note compact-rules"><summary>Run rules</summary><p>Survivors recover after victories. With permanent fainting enabled, fainted Pokémon are lost for the run. Loss, draw, forfeit or leaving an unfinished battle ends the run. Progress saves between battles.</p></details>
 </section>
-<section id="achievements" class="page" hidden><div class="page-heading"><div><span class="eyebrow">PROGRESSION</span><h2>Achievements &amp; Daily Challenges</h2></div></div><div class="panel"><h3>Daily challenges</h3><p id="daily-date"></p><div id="daily-tasks"></div><p id="daily-credits"></p><label>Unlock shiny for an owned Pokémon<select id="daily-shiny-choice"></select></label><button id="daily-claim" type="button">Unlock shiny</button><p id="daily-status" role="status"></p><p>1 shiny credit per completed objective. Credits carry over.</p></div><details open id="achievement-panel" class="panel achievement-panel"><summary>Achievements <span id="achievement-count"></span></summary>
+<section id="achievements" class="page" hidden><div class="page-heading"><div><h2>Achievements &amp; Daily Challenges</h2></div></div><div class="panel"><h3>Daily challenges</h3><p id="daily-date"></p><div id="daily-tasks"></div><p id="daily-credits"></p><label>Unlock shiny for an owned Pokémon<select id="daily-shiny-choice"></select></label><button id="daily-claim" type="button">Unlock shiny</button><p id="daily-status" role="status"></p><p>1 shiny credit per completed objective. Credits carry over.</p></div><details open id="achievement-panel" class="panel achievement-panel"><summary>Achievements <span id="achievement-count"></span></summary>
 
 <progress id="achievement-total" aria-label="Total achievement progress" max="1" value="0"></progress>
-<details class="rules-note compact-rules"><summary>Achievement rules</summary><p>Player-controlled battles earn eligible feats; spectators, replays and automated tests do not. Specialized collective milestones award their listed credits. Previously earned legacy credits remain claimable.</p></details><div class="achievement-filters"><label>Show<select id="achievement-filter"><option value="all">All achievements</option><option value="earned">Earned</option><option value="locked">Locked</option></select></label><label>Category<select id="achievement-category"><option value="all">All categories</option><option>Trainers</option><option>League</option><option>Regions</option><option>Shinies</option><option>Battle Feats</option><option>Frontier</option><option>Specialized Leagues</option><option>Z-A Royale</option><option>World Masters</option><option>Battle Royal</option></select></label></div>
+<details class="rules-note compact-rules"><summary>Achievement rules</summary><p>Player-controlled battles earn eligible feats; spectator battles and replays do not. Specialized collective milestones award their listed credits. Only achievements with listed collection rewards grant unlock credits.</p></details><div class="achievement-filters"><label>Search<input id="achievement-search" type="search" placeholder="Find achievements" autocomplete="off"></label><label>Show<select id="achievement-filter"><option value="all">All achievements</option><option value="earned">Earned</option><option value="locked">Locked</option></select></label><label>Category<select id="achievement-category"><option value="all">All categories</option><option>Trainers</option><option>League</option><option>Regions</option><option>Shinies</option><option>Battle Feats</option><option>Frontier</option><option>Specialized Leagues</option><option>Z-A Royale</option><option>World Masters</option><option>Battle Royal</option><option>Legendary Bosses</option></select></label></div>
 <p id="achievement-storage-warning" hidden role="alert">Browser storage unavailable; export a full backup to preserve new battle feats.</p>
-<div id="achievement-list"></div></details></section>
+<div id="achievement-list"></div><div class="toolbar achievement-pagination" id="achievement-pagination"><button id="achievement-prev" type="button">Previous</button><span id="achievement-page-label" role="status"></span><button id="achievement-next" type="button">Next</button></div></details></section>
 <section id="hall" class="page" hidden>
-<div class="page-heading"><div><span class="eyebrow">LEAGUE RECORDS</span><h2>Hall of Fame</h2></div><button id="hall-export">Export records</button></div>
-<div id="hall-summary" class="hall-summary"></div><div class="toolbar"><button id="collection-from-hall" type="button">Claim Pokémon unlocks</button></div>
+<div class="page-heading"><div><h2>Hall of Fame</h2></div><button id="hall-export">Export records</button></div>
+<div id="hall-summary" class="hall-summary"></div><div class="toolbar"><button id="collection-from-hall" type="button">Claim rewards</button></div>
 
 <p id="hall-legacy" class="builder-help" hidden></p>
 <div class="panel hall-filters">
@@ -479,18 +479,18 @@
 
 </section>
 <section id="stats" class="page" hidden>
-<div class="page-heading"><div><span class="eyebrow">PERFORMANCE RECORDS</span><h2>Battle Records</h2></div><button id="stats-export">Export statistics</button></div>
+<div class="page-heading"><div><h2>Battle Records</h2></div><button id="stats-export">Export statistics</button></div>
 <div class="panel stats-filters"><label>Mode<select id="records-mode"><option value="all">All modes</option><option value="competitive" selected>Progression modes</option><option value="practice">Practice</option><option value="challenge">Nuzlocke</option><option value="frontier">Battle Frontier</option><option value="royale">Z-A Royale</option><option value="pwt">Pokémon World Tournament</option><option value="multi">Multi Battle</option><option value="battleroyal">Battle Royal</option><option value="legendary">Legendary Battles</option></select></label><label>Format<select id="records-format"><option value="all">All formats</option><option value="singles">Singles</option><option value="doubles">Doubles</option><option value="multi">Multi</option><option value="battleroyal">Battle Royal</option></select></label><label>Difficulty<select id="records-difficulty"><option value="all">All difficulties</option><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></label><label>Facility<select id="records-facility"><option value="all">All facilities</option><option value="tower">Tower</option><option value="factory">Factory</option><option value="dome">Dome</option><option value="pike">Pike</option><option value="pyramid">Pyramid</option><option value="arena">Arena</option><option value="palace">Palace</option><option value="arcade">Arcade</option><option value="castle">Castle</option><option value="hall">Hall</option></select></label></div><div id="records-summary" class="stats-summary"></div>
 <div class="stats-breakdowns"><div class="panel"><h3>By game mode</h3><div id="records-by-mode"></div></div><div class="panel"><h3>Personal bests</h3><div id="records-bests"></div></div></div>
 <div class="panel"><h3>Acquisition History</h3><div class="stats-filters"><label>Show<select id="acquisition-kind"><option value="all">Pokémon and Megas</option><option value="pokemon">Pokémon only</option><option value="megas">Megas only</option></select></label><label>Order<select id="acquisition-order"><option value="oldest">First acquired</option><option value="newest">Most recent</option></select></label></div><p id="acquisition-count" class="result-count" role="status"></p><ol id="acquisition-list" class="acquisition-list"></ol><details class="rules-note"><summary>Starting collection</summary><div id="acquisition-starters"></div></details></div>
-<div class="panel"><h3>Individual Pokémon and Mega forms</h3><div class="stats-filters"><label>Origin region<select id="records-region"><option value="all">All regions</option><option value="Kanto">Kanto</option><option value="Johto">Johto</option><option value="Hoenn">Hoenn</option><option value="Sinnoh">Sinnoh</option><option value="Unova">Unova</option><option value="Kalos">Kalos</option><option value="Alola">Alola</option><option value="Galar">Galar</option><option value="Hisui">Hisui</option><option value="Paldea">Paldea</option></select></label><label>Pokémon<select id="records-pokemon"><option value="all">All owned Pokémon</option></select></label></div><div id="records-by-pokemon"></div><details class="rules-note compact-rules"><summary>Metric definitions</summary><p>One appearance per entered form per battle. Base and Mega forms are separate. Damage uses percentage points of maximum HP; direct opposing damage and KOs are credited. Historical results lack individual telemetry and streak chronology. Personal bests use saved progression, not difficulty filters.</p></details></div>
-<h3>Regional Nuzlocke Mega performance</h3><div class="panel stats-filters"><label>Format<select id="stats-format"><option value="all">All formats</option><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
+<div class="panel"><h3>Individual Pokémon and Mega forms</h3><div class="stats-filters"><label>Origin region<select id="records-region"><option value="all">All regions</option><option value="Kanto">Kanto</option><option value="Johto">Johto</option><option value="Hoenn">Hoenn</option><option value="Sinnoh">Sinnoh</option><option value="Unova">Unova</option><option value="Kalos">Kalos</option><option value="Alola">Alola</option><option value="Galar">Galar</option><option value="Hisui">Hisui</option><option value="Paldea">Paldea</option></select></label><label>Pokémon<select id="records-pokemon"><option value="all">All owned Pokémon</option></select></label></div><div id="records-by-pokemon"></div><details class="rules-note compact-rules"><summary>Metric definitions</summary><p>One appearance per entered form per battle. Base and Mega forms are separate. Damage uses percentage points of maximum HP; direct opposing damage and KOs are credited. Personal bests use saved progression, not difficulty filters.</p></details></div>
+<details class="panel" id="regional-stats"><summary>Regional Nuzlocke breakdown</summary><div class="stats-filters"><label>Format<select id="stats-format"><option value="all">All formats</option><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
 <label>Difficulty (opponent)<select id="stats-difficulty"><option value="all">All difficulties</option><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></label>
 <label>Mega<select id="stats-mega"><option value="all">All Megas</option><option value="none">No Mega</option></select></label>
 <label>Opponent<select id="stats-opponent"><option value="all">All opponents</option></select></label>
 </div><p id="stats-status" role="status"></p><div id="stats-summary" class="stats-summary"></div>
 <div class="stats-breakdowns"><div class="panel"><h3>By Mega</h3><div id="stats-by-mega"></div></div><div class="panel"><h3>By opponent</h3><div id="stats-by-opponent"></div></div><div class="panel"><h3>By format</h3><div id="stats-by-format"></div></div><div class="panel"><h3>By difficulty</h3><div id="stats-by-difficulty"></div></div></div>
-<details class="rules-note"><summary>How statistics are measured</summary><p>Practice is tracked separately. Spectators and automated tests are excluded. Win rate includes forfeits, excludes draws and unfinished battles. Detailed Nuzlocke Mega metrics measure performance after evolution and use recorded samples only.</p></details>
+<details class="rules-note"><summary>How statistics are measured</summary><p>Practice is tracked separately. Spectator battles are excluded. Win rate includes forfeits, excludes draws and unfinished battles. Detailed Nuzlocke Mega metrics measure performance after evolution.</p></details></details>
 </section>
 </main>
 <dialog id="replay-dialog" aria-labelledby="replay-dialog-title">

@@ -64,8 +64,8 @@ test('acquisition history is preserved in a full backup and restore',()=>{
 test('pre-reset and foreign-era full backups cannot restore any data',()=>{
  const doc=makeBackup(data()),storage=store({'mega.stats.v1':'new save','other.app':'keep'});
  const {saveEra,...old}=doc;const before=[...storage.map];
- assert.throws(()=>parseBackup(JSON.stringify(old)),/worldwide reset/);
- assert.throws(()=>restoreBackup(storage,old),/worldwide reset/);
- assert.throws(()=>restoreBackup(storage,{...doc,saveEra:'another-era'}),/worldwide reset/);
+ assert.throws(()=>parseBackup(JSON.stringify(old)),/not compatible/);
+ assert.throws(()=>restoreBackup(storage,old),/not compatible/);
+ assert.throws(()=>restoreBackup(storage,{...doc,saveEra:'another-era'}),/not compatible/);
  assert.deepEqual([...storage.map],before);
 });

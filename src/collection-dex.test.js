@@ -13,9 +13,12 @@ test('unseen entries have no identifying metadata; encounters reveal only name a
  const page=(c,query='',state='all')=>dexPage(dexEntries(dex,sample,c,shiny),{query,state}).rows;
  assert.deepEqual(page(c,'charizard'),[]);
  assert.ok(page(c,'','unseen').length>0);
+ assert.ok(page(c,'','discovered').every(x=>x.state==='owned'));
  for(const x of page(c,'','unseen'))assert.deepEqual(x,{state:'unseen'});
  const next=recordEncounter(c,'charizard');
  assert.deepEqual(page(next,'charizard'),[{state:'encountered',name:'Charizard'}]);
+ assert.ok(page(next,'','discovered').every(x=>x.state!=='unseen'));
+ assert.ok(page(next,'','discovered').some(x=>x.state==='encountered'));
  assert.deepEqual(page(next,'charizardmegax'),[]);
  assert.equal(recordEncounter(next,'charizard'),next);
  assert.equal(recordEncounter(next,'jolteon'),next);

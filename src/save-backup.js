@@ -96,7 +96,7 @@ export function parseBackup(text){
  if(typeof text!=='string'||text.length>MAX_BACKUP_BYTES)throw Error('Backup file is too large.');
  let doc;try{doc=JSON.parse(text)}catch{throw Error('Invalid backup JSON.');}
  assert(obj(doc)&&doc.format===BACKUP_FORMAT&&doc.version===1,'unsupported file format or version');
- assert(doc.saveEra===SAVE_ERA,'this save is from before the worldwide reset or a different save era. Start a new save.');
+ assert(doc.saveEra===SAVE_ERA,'this backup is not compatible with the current game version.');
  assert(str(doc.createdAt)&&Number.isFinite(Date.parse(doc.createdAt)),'missing creation date');
  return {format:BACKUP_FORMAT,version:1,saveEra:SAVE_ERA,createdAt:doc.createdAt,data:validatePayload(doc.data)};
 }

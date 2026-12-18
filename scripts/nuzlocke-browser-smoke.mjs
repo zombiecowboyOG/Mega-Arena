@@ -31,6 +31,14 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true});
+async function navigate(page,key){
+ const tab=page.locator('[data-tab="'+key+'"]');
+ if(!await tab.isVisible()){const group=await tab.evaluate(el=>el.closest('[data-nav-panel]').dataset.navPanel);await page.locator('[data-nav-group="'+group+'"]').click();}
+ await tab.click();
+ assert.ok(await page.locator('#'+key).isVisible(),'Navigation opens '+key);
+ assert.equal(await page.locator('nav [data-tab][aria-current="page"]').count(),1);
+ assert.equal(await page.locator('nav [data-nav-group][aria-pressed="true"]').count(),1);
+}
 try{
  // Verify the reset against the production bundle before ordinary battle fixtures.
  {
@@ -45,7 +53,7 @@ try{
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
   await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
-  assert.ok(await page.locator('#world-reset-notice').isVisible());
+  assert.equal(await page.locator('#world-reset-notice').count(),0);
   assert.equal(await page.evaluate(keys=>keys.every(k=>localStorage.getItem(k)===null),LEGACY_SAVE_KEYS),true);
   assert.equal(await page.evaluate(()=>localStorage.getItem('other.app')),'keep');
   assert.match(await page.locator('#collection-count').textContent(),/^36 \/ \d+ Pokémon · 6 \/ \d+ Megas$/);
@@ -56,14 +64,19 @@ try{
   await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
   assert.equal(await page.locator('#difficulty').inputValue(),'hard');
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.difficulty')),null);
-  assert.equal(await page.locator('#world-reset-notice').isVisible(),false);
+  assert.equal(await page.locator('#world-reset-notice').count(),0);
   await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
   assert.equal(await page.locator('#difficulty').inputValue(),'hard');
-  assert.equal(await page.locator('#world-reset-notice').isVisible(),false);
+  assert.equal(await page.locator('#world-reset-notice').count(),0);
   assert.deepEqual(errors,[]);
+  await navigate(page,'dex');assert.equal(await page.locator('#roster-filter').inputValue(),'discovered');assert.equal(await page.locator('#roster [data-state="unseen"]').count(),0);
+  await navigate(page,'stats');await navigate(page,'battle');
+  await page.goto('http://127.0.0.1:'+server.address().port+'/?lab=1',{waitUntil:'domcontentloaded'});
+  await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
+  await navigate(page,'playtest');assert.equal(await page.locator('#test-opponent option[value="sinnoh-cynthia"]').evaluate(el=>el.disabled),false);assert.deepEqual(errors,[]);
   await context.close();
-  console.log('Worldwide reset, legacy isolation and new save persistence verified.');
+  console.log('Save era isolation, new save persistence and optional test lab verified.');
  }
  for(const format of ['singles','doubles']){
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
@@ -72,14 +85,16 @@ try{
   const url='http://127.0.0.1:'+server.address().port+'/';
   await page.goto(url,{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('nav [data-tab]').count(),14);
-  assert.ok(await page.locator('nav').evaluate(el=>el.scrollWidth>el.clientWidth),'Mobile navigation is horizontally scrollable');
+  assert.ok(await page.locator('nav').evaluate(el=>el.scrollWidth<=el.clientWidth),'Mobile navigation fits the viewport');
+  assert.equal(await page.locator('nav [data-tab]:visible').count(),8);
+  assert.equal(await page.locator('[data-tab="playtest"]').isVisible(),false);
   assert.ok(await page.locator('nav [data-tab="battle"]').evaluate(el=>el.getBoundingClientRect().height>=44),'Navigation has touch-sized controls');
   assert.equal(await page.locator('#collection-panel .compact-rules').evaluate(el=>el.open),false);
-  await page.locator('[data-tab="pwt"]').click();assert.ok(await page.locator('#pwt-start').isDisabled());assert.match(await page.locator('#pwt-unlock').textContent(),/seven trainers/);
-  await page.locator('[data-tab="multi"]').click();assert.ok(await page.locator('#multi-start').isDisabled());assert.match(await page.locator('#multi-completion').textContent(),/\/3 distinct trainers unlocked/);
-  await page.locator('[data-tab="battleroyal"]').click();assert.ok(await page.locator('#multi-start').isDisabled());
+  await navigate(page,'pwt');assert.equal(await page.locator('#pwt-ace-count').count(),0);assert.ok(await page.locator('#pwt-start').isDisabled());assert.match(await page.locator('#pwt-unlock').textContent(),/seven trainers/);
+  await navigate(page,'multi');assert.ok(await page.locator('#multi-start').isDisabled());assert.match(await page.locator('#multi-completion').textContent(),/\/3 distinct trainers unlocked/);
+  await navigate(page,'battleroyal');assert.ok(await page.locator('#multi-start').isDisabled());assert.equal(await page.locator('#four-arena').isVisible(),false);
 
-  await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
+  await navigate(page,'teams');await page.locator('#collection-panel > summary').click();
   assert.match(await page.locator('#collection-count').textContent(),/^36 \/ \d+ Pokémon · 6 \/ \d+ Megas$/);
   assert.equal(await page.locator('#build-choice option').count(),42);
   assert.equal(await page.locator('#build-choice option[value="charizardmegax"]').count(),0);
@@ -88,7 +103,7 @@ try{
   assert.equal(await page.locator('#collection-list').count(),0,'Duplicate collection browser must not leak names');
   await page.locator('#collection-browse').click();
   await page.locator('#dex').waitFor({state:'visible'});
-  assert.match(await page.locator('#dex-overview').textContent(),/36 \/ \d+/);
+  assert.match(await page.locator('#dex-overview').textContent(),/36 \/ \d+/);assert.equal(await page.locator('#roster-filter').inputValue(),'discovered');assert.equal(await page.locator('#roster [data-state="unseen"]').count(),0);
   assert.ok(await page.locator('#dex-regions .dex-progress-row').count()>=9);
   await page.selectOption('#roster-filter','unseen');
   assert.ok(await page.locator('#roster .dex-card').count()>0);
@@ -109,15 +124,15 @@ try{
   await page.locator('#dex-entry-close').click();
   // Simulate a persisted encountered form; its identity is visible, battle data is not.
   await page.evaluate(()=>{const c=JSON.parse(localStorage.getItem('mega.world-1.collection.v1'));localStorage.setItem('mega.world-1.collection.v1',JSON.stringify({...c,seen:['charizard']}));});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="dex"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'dex');
   await page.selectOption('#roster-filter','encountered');await page.locator('#roster-search').fill('Charizard');
   assert.equal(await page.locator('#roster .dex-card').count(),1);
   assert.equal(await page.locator('#roster .dex-card h3').textContent(),'Charizard');
   assert.equal(await page.locator('#roster .dex-card img').count(),1);
   assert.equal(await page.locator('#roster .dex-card button').count(),0);
-  await page.locator('[data-tab="teams"]').click();if(!await page.locator('#collection-panel').evaluate(el=>el.open))await page.locator('#collection-panel > summary').click();
+  await navigate(page,'teams');if(!await page.locator('#collection-panel').evaluate(el=>el.open))await page.locator('#collection-panel > summary').click();
   assert.match(await page.locator('#collection-pending').textContent(),/^1 Pokémon and 0 Mega unlocks available$/);
-  await page.locator('[data-tab="nuzlocke"]').click();
+  await navigate(page,'nuzlocke');
   await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
   await page.selectOption('#challenge-region','kanto');await page.selectOption('#challenge-format',format);
   assert.deepEqual(await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows)),['legacyChallenge']);
@@ -138,7 +153,7 @@ try{
   assert.equal(snapshot.run.picks.length,1);
   // Simulate an old/incomplete saved draft; reopening should regenerate only offers.
   await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1'));p.run.choices=[];localStorage.setItem('mega.world-1.nuzlocke.v1',JSON.stringify(p));});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'nuzlocke');
   await page.locator('#challenge-draft').waitFor({state:'visible'});
   assert.equal(await page.locator('#challenge-choices .draft-card').count(),3,await page.locator('#challenge-status').textContent());
   await page.locator('#challenge-resume-draft').click();
@@ -164,7 +179,7 @@ try{
   const defaultsBefore=await page.evaluate(()=>localStorage.getItem('mega.world-1.personal-presets.v1'));
   await page.locator('#set-editor-apply').click();
   await page.locator('#set-editor').waitFor({state:'hidden'});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'nuzlocke');
   await page.locator('#challenge-loadout .team-slot').first().waitFor({state:'visible'});
   const edited=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run.draftLoadout);
   const defaultsAfter=await page.evaluate(()=>localStorage.getItem('mega.world-1.personal-presets.v1'));
@@ -182,16 +197,16 @@ try{
   assert.ok(await page.locator('#p2sprite').isHidden());
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run.status),'ready');
   await page.locator('#challenge-return').click();
-  await page.locator('[data-tab="battle"]').click();
+  await navigate(page,'battle');
   assert.equal(await page.locator('#side2-source option').count(),1);
   assert.equal(await page.locator('#side2-source option[value="random"]').count(),1);
   assert.equal(await page.locator('#side1-source option[value="brock"]').count(),0);
   assert.equal(await page.locator('#side1-source option[value="sinnoh-cynthia"]').count(),0);
-  // Development playtests intentionally remain unrestricted.
-  assert.equal(await page.locator('#test-opponent option[value="sinnoh-cynthia"]').evaluate(el=>el.disabled),false);
+  // Public launch does not initialise the developer lab.
+  assert.equal(await page.locator('#test-opponent option[value="sinnoh-cynthia"]').count(),0);
   assert.ok(await page.locator('#opponent-trainer-frame').isHidden());
   // Reopen the preview and start a real regional battle. Merely opening it must not forfeit or advance the run.
-  await page.locator('[data-tab="nuzlocke"]').click();await page.locator('#challenge-next').click();
+  await navigate(page,'nuzlocke');await page.locator('#challenge-next').click();
   await page.locator('#start').click();
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run.status==='battle');
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
@@ -236,14 +251,14 @@ try{
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1'))),replays);
   await page.locator('#close-replays').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.world-1.stats.v1')),recorded);
-  await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#records-mode').count(),1);
+  await navigate(page,'stats');assert.equal(await page.locator('#records-mode').count(),1);
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.world-1.stats.v1')),recorded);
   // Achievements are retroactive: legacy Brock wins earn First Victory,
   // not a full league clear. Filtered cards and reload must preserve this.
-  await page.locator('[data-tab="achievements"]').click();
+  await navigate(page,'achievements');
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   assert.equal(await page.locator('[data-achievement="clears-1"]').getAttribute('data-earned'),'false');
-  assert.equal(await page.locator('#achievement-list .achievement-card').count(),181);
+  assert.equal(await page.locator('#achievement-list .achievement-card').count(),24);assert.match(await page.locator('#achievement-page-label').textContent(),/181 achievements/);await page.locator('#achievement-next').click();assert.match(await page.locator('#achievement-page-label').textContent(),/Page 2/);await page.locator('#achievement-prev').click();
   await page.selectOption('#achievement-category','Specialized Leagues');assert.equal(await page.locator('#achievement-list .achievement-card').count(),43);assert.equal(await page.locator('[data-achievement="specialized-all-monotype-singles-masterball"] progress').getAttribute('max'),'18');assert.equal(await page.locator('[data-achievement="specialized-all-generation-doubles-pokeball"] progress').getAttribute('max'),'9');
   await page.selectOption('#achievement-category','Battle Feats');assert.equal(await page.locator('#achievement-list .achievement-card').count(),25);
   assert.equal(await page.locator('[data-achievement="feat-horn-to-horn"]').getAttribute('data-earned'),'false');
@@ -253,7 +268,7 @@ try{
   assert.equal(await page.locator('#achievement-list [data-earned="false"]').count(),0);
   assert.ok(await page.locator('[data-achievement="trainers-1"]').isVisible());
   // Download an actual complete save, reject a malformed file, restore after a deliberate stats change.
-  await page.locator('[data-tab="teams"]').click();await page.locator('#full-backup summary').click();
+  await navigate(page,'teams');await page.locator('#full-backup summary').click();
   console.log('Regional statistics and practice isolation verified:',format);
   const downloaded=page.waitForEvent('download',{timeout:15000});
   // Attach a rejection handler immediately, including when the export button reports a validation error.
@@ -268,7 +283,7 @@ try{
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.world-1.stats.v1')),recorded);
   const {saveEra:oldEra,...preResetBackup}=backup;
   await page.locator('#full-backup-file').setInputFiles({name:'pre-reset.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(preResetBackup))});
-  await page.waitForFunction(()=>document.getElementById('full-backup-status').textContent.includes('worldwide reset'));
+  await page.waitForFunction(()=>document.getElementById('full-backup-status').textContent.includes('not compatible'));
   assert.equal(await page.evaluate(()=>localStorage.getItem('mega.world-1.stats.v1')),recorded);
   await page.evaluate(()=>localStorage.setItem('mega.world-1.stats.v1',JSON.stringify({version:1,rows:{}})));
   await page.locator('#full-backup-file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:backupBytes});
@@ -277,17 +292,17 @@ try{
   await Promise.all([page.waitForEvent('framenavigated',{predicate:frame=>frame===page.mainFrame(),timeout:15000}),page.locator('#full-backup-restore').click()]);
   await page.locator('#challenge-region option[value="kanto"]').waitFor({state:'attached'});
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows&&Object.keys(JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows).length>0);
-  await page.locator('[data-tab="nuzlocke"]').click();
+  await navigate(page,'nuzlocke');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run),backup.data.nuzlocke.run);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1'))),backup.data.stats);
-  await page.locator('[data-tab="achievements"]').click();
+  await navigate(page,'achievements');
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getAttribute('data-earned'),'true');
   // Simulate a historical aggregate-only crest. It proves one clear but
   // contains no recoverable draft; one random Pokémon and Mega are claimable.
   // It also proves enough distinct trainer wins for Rising Challenger (two credits).
   // Isolate this reward fixture from random shiny discoveries in the earlier battles.
   await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1'));p.badges={...p.badges,jolteonmega:{kanto:{difficulty:'easy',flawless:false,clears:1}}};localStorage.setItem('mega.world-1.nuzlocke.v1',JSON.stringify(p));localStorage.removeItem('mega.world-1.shinies.v1');localStorage.removeItem('mega.world-1.feats.v1');});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'teams');await page.locator('#collection-panel > summary').click();
   assert.match(await page.locator('#collection-pending').textContent(),/^2 Pokémon and 1 Mega unlocks available$/);
   assert.deepEqual(await page.locator('#collection-source option').evaluateAll(options=>options.map(o=>o.value).sort()),['achievement:trainers-1','legacy:jolteonmega:kanto']);
   await page.selectOption('#collection-source','legacy:jolteonmega:kanto');
@@ -322,31 +337,31 @@ try{
   assert.equal(secondClaim.claimed['legacy:jolteonmega:kanto'].megas,1);
   assert.equal(new Set(secondClaim.pokemon).size,secondClaim.pokemon.length);
   assert.deepEqual(secondClaim.history.map(e=>e.kind),['pokemon','megas']);
-  await page.locator('[data-tab="stats"]').click();assert.equal(await page.locator('#acquisition-list [data-acquisition]').count(),2);
+  await navigate(page,'stats');assert.equal(await page.locator('#acquisition-list [data-acquisition]').count(),2);
   await page.selectOption('#acquisition-kind','megas');assert.equal(await page.locator('#acquisition-list [data-acquisition]').count(),1);assert.equal(await page.locator('#acquisition-list [data-acquisition]').getAttribute('data-acquisition'),'2');
   await page.selectOption('#acquisition-kind','all');await page.selectOption('#acquisition-order','newest');assert.equal(await page.locator('#acquisition-list [data-acquisition]').first().getAttribute('data-acquisition'),'2');
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();await page.locator('#collection-panel > summary').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'teams');await page.locator('#collection-panel > summary').click();
   assert.match(await page.locator('#collection-pending').textContent(),/^1 Pokémon and 0 Mega unlocks available$/);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.collection.v1'))),secondClaim);
-  await page.locator('[data-tab="achievements"]').click();
+  await navigate(page,'achievements');
   assert.equal(await page.locator('[data-achievement="trainers-1"]').getByRole('button',{name:'Claim reward'}).count(),0);
-  assert.match(await page.locator('[data-achievement="trainers-1"]').textContent(),/Completion record only/);
+  assert.doesNotMatch(await page.locator('[data-achievement="trainers-1"]').textContent(),/Completion record only/);
   assert.equal(await page.locator('[data-achievement="trainers-10"]').getByRole('button',{name:'Claim reward'}).count(),0);
-  await page.locator('[data-tab="teams"]').click();
+  await navigate(page,'teams');
   await page.selectOption('#collection-source','achievement:trainers-1');await page.selectOption('#collection-kind','pokemon');await claimAndReveal('pokemon');
   const milestoneClaim=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.collection.v1')));
   assert.equal(milestoneClaim.claimed['achievement:trainers-1'].pokemon,1);assert.equal(milestoneClaim.claimed['achievement:trainers-10'],undefined);
-  assert.match(await page.locator('#collection-pending').textContent(),/^0 Pokémon and 0 Mega unlocks available$/);
+  assert.match(await page.locator('#collection-pending').textContent(),/^No rewards to claim yet/);
   await page.reload({waitUntil:'domcontentloaded'});assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.collection.v1'))),milestoneClaim);
   // Factory is accessible without owning rentals, and a real forfeited
   // Frontier battle never changes Nuzlocke stats or consumes credits.
   const beforeFrontier=await page.evaluate(()=>localStorage.getItem('mega.world-1.stats.v1'));
-  await page.locator('[data-tab="frontier"]').click();await page.selectOption('#frontier-facility','factory');await page.selectOption('#frontier-format',format);
+  await navigate(page,'frontier');await page.selectOption('#frontier-facility','factory');await page.selectOption('#frontier-format',format);
   await page.locator('#frontier-start').click();assert.equal(await page.locator('#frontier-offers button').count(),3);
   await page.locator('#frontier-offers button').first().click();await page.locator('#frontier-next').waitFor({state:'visible'});
   const rental=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')).run);
   assert.equal(rental.team.length,format==='singles'?3:4);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')).run),rental);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
@@ -363,7 +378,7 @@ try{
   const readyFixture={version:1,records:{},run:rental};
   const exchangeFixture=finishFrontier(enterFrontier(readyFixture),'win',undefined,opponent);
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),exchangeFixture);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.ok(await page.locator('#frontier-exchange').isVisible());assert.ok(await page.locator('#frontier-next').isHidden());
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1'))),exchangeFixture);
   const out=Number(await page.locator('#frontier-exchange-out').inputValue()),incoming=Number(await page.locator('#frontier-exchange-in').inputValue());
@@ -374,7 +389,7 @@ try{
   assert.ok(await page.locator('#frontier-exchange').isHidden());assert.ok(await page.locator('#frontier-next').isVisible());
   const secondOffer=finishFrontier(enterFrontier(swapped),'win',undefined,opponent);
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),secondOffer);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   await page.locator('#frontier-exchange-skip').click();
   const kept=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')));
   assert.equal(kept.run.status,'ready');assert.equal(kept.run.wins,2);assert.deepEqual(kept.run.team,swapped.run.team);assert.equal(kept.run.exchange,undefined);
@@ -384,7 +399,7 @@ try{
   // actual battle and replay must identify the same fixed named opponent.
   for(const [wins,name,rank] of [[6,'Noland','Silver'],[13,'Thorton','Gold']]){
    await page.evaluate(({wins,rental})=>{const p=JSON.parse(localStorage.getItem('mega.world-1.frontier.v1'));p.run={...rental,wins,status:'ready'};if(wins===13)p.records['factory:'+rental.format]={best:7,silver:{date:new Date().toISOString(),team:rental.team.map(s=>s.species.toLowerCase().replace(/[^a-z0-9]/g,'')),mega:rental.mega}};localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p));},{wins,rental});
-   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+   await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
    assert.ok((await page.locator('#frontier-status').textContent()).includes(name));
    await page.locator('#frontier-next').click();
    assert.ok((await page.locator('#p2health').textContent()).includes(name));
@@ -409,7 +424,7 @@ try{
   const dome=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'dome',format,team:randomTeam(ownedCatalog(freshCollection(),exchangeBuilds),format==='singles'?3:4,()=>.4),rng:()=>.4});
   let domeFinal=dome;for(let i=0;i<7;i++)domeFinal=finishFrontier(enterFrontier(domeFinal),'win');
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),domeFinal);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.ok(await page.locator('#dome-bracket').isVisible());assert.match(await page.locator('#dome-bracket').textContent(),/Tournament 2 of 4/);assert.match(await page.locator('#dome-bracket').textContent(),/Dome Ace Tucker/);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1'))),domeFinal);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
@@ -425,13 +440,13 @@ try{
   for(let seed=1;hazardDoor<0&&seed<20;seed++){fixture={...pike,run:{...pike.run,pikeSeed:seed}};hazardDoor=pikeRoomChoices(fixture.run).findIndex(r=>r.hazard);}
   assert.ok(hazardDoor>=0);const hazard=pikeRoomChoices(fixture.run)[hazardDoor];
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),fixture);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.equal(await page.locator('#pike-rooms button').count(),3);assert.ok(await page.locator('#frontier-next').isHidden());
   await page.locator('#pike-rooms button').nth(hazardDoor).click();
   assert.match(await page.locator('#pike-rooms').textContent(),new RegExp(hazard.name));
   const opened=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')));
   assert.equal(opened.run.pikeDoor,hazardDoor);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1'))),opened);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   try{await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));}
@@ -447,7 +462,7 @@ try{
   assert.ok(!(await page.locator('#effects-'+hazard.side).textContent()).includes(hazardName));
   const lucy={...pike,run:{...pike.run,status:'ready',wins:6},records:{['pike:'+format]:{best:6}}};
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),lucy);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.match(await page.locator('#pike-rooms').textContent(),/Pike Queen Lucy/);assert.ok(await page.locator('#frontier-next').isVisible());
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
@@ -458,21 +473,21 @@ try{
   let pyramid=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'pyramid',format,team:dome.run.team,rng:()=>.47});
   pyramid={...pyramid,run:{...pyramid.run,pyramid:{...pyramid.run.pyramid,hp:pyramid.run.team.map((_,i)=>i===0?0:50)}}};
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),pyramid);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.equal(await page.locator('#pyramid-explore [data-pyramid-tile]').count(),9);assert.ok(await page.locator('#frontier-next').isHidden());
   for(const tile of [1,2,5,8]){await page.locator('[data-pyramid-tile="'+tile+'"]').click();pyramid=movePyramid(pyramid,tile);}
   const explored=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')));assert.deepEqual(explored,pyramid);
   assert.ok(await page.locator('#frontier-next').isVisible());assert.ok(await page.locator('#pyramid-explore').getByText('Healing supplies:',{exact:false}).isVisible());
   const supply=page.locator('#pyramid-explore .pyramid-health button').first();assert.ok(await supply.isEnabled());await supply.click();
   const healed=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')));assert.equal(healed.run.pyramid.supplies,explored.run.pyramid.supplies-1);assert.equal(healed.run.pyramid.hp[0],50);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1'))),healed);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
   const brandon={...healed,run:{...healed.run,wins:6},records:{['pyramid:'+format]:{best:6}}};
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),brandon);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.match(await page.locator('#frontier-status').textContent(),/Brandon/);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
@@ -483,7 +498,7 @@ try{
   let arena=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'arena',format,team:dome.run.team});
   for(let i=0;i<6;i++)arena=finishFrontier(enterFrontier(arena),'win');
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),arena);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.match(await page.locator('#frontier-status').textContent(),/Greta/);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
@@ -501,7 +516,7 @@ try{
   let palace=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'palace',format,team:dome.run.team});
   for(let i=0;i<6;i++)palace=finishFrontier(enterFrontier(palace),'win');
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),palace);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.match(await page.locator('#frontier-status').textContent(),/Spenser/);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
@@ -520,12 +535,12 @@ try{
   let arcade=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'arcade',format,team:dome.run.team,rng:()=>.47});
   for(let i=0;i<6;i++)arcade=finishFrontier(enterFrontier(spinArcade(arcade)),'win');
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),arcade);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.match(await page.locator('#frontier-status').textContent(),/Dahlia/);
   assert.equal(await page.locator('#arcade-roulette .arcade-tile').count(),12);assert.ok(await page.locator('#frontier-next').isHidden());
   await page.getByRole('button',{name:'Spin roulette',exact:true}).click();arcade=spinArcade(arcade);
   assert.equal(await page.locator('#arcade-roulette .arcade-selected').textContent(),arcadeEvent(arcade.run).name);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1'))),arcade);
   assert.equal(await page.getByRole('button',{name:'Spin roulette',exact:true}).count(),0);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
@@ -541,12 +556,12 @@ try{
   for(let i=0;i<6;i++)castle=finishFrontier(enterFrontier(castle),'win');
   castle={...castle,run:{...castle.run,castle:{...castle.run.castle,hp:castle.run.team.map((_,i)=>i===0?0:50),conditions:castle.run.team.map((_,i)=>i===1?{id:'par'}:null)}}};
   await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),castle);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.match(await page.locator('#frontier-status').textContent(),/Darach/);
   await page.getByRole('button',{name:'Revive to 50% · 10 CP',exact:true}).click();castle=castlePurchase(castle,'revive',0);
   await page.getByRole('button',{name:'Scout opponent · 4 CP',exact:true}).click();castle=castlePurchase(castle,'scout');
   assert.match(await page.locator('#castle-services').textContent(),/Scouted opponent: Darach/);assert.match(await page.locator('#castle-services').textContent(),/Paralysis/);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1'))),castle);
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
@@ -559,7 +574,7 @@ try{
   if(format==='singles'){
    let hall=beginFrontier({version:1,run:null,records:{}},exchangeDex,exchangeBuilds,{facility:'hall',format,team:[dome.run.team[0]],rng:()=>.47});
    await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),hall);
-   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+   await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
    assert.equal(await page.locator('#battle-hall-types [data-hall-type]').count(),18);assert.ok(await page.locator('#frontier-format').isDisabled());assert.ok(await page.locator('#frontier-next').isHidden());
    await page.locator('#battle-hall-types [data-hall-type="Fire"]').click();hall=chooseHallType(hall,'Fire');
    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1'))),hall);
@@ -571,7 +586,7 @@ try{
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();
    for(let i=0;i<9;i++){if(hall.run.status==='halltype')hall=chooseHallType(hall,hallTypes.find(type=>!hall.run.hallCleared.includes(type)));hall=finishFrontier(enterFrontier(hall),'win');}
    await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),hall);
-   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+   await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
    assert.match(await page.locator('#frontier-status').textContent(),/Argenta/);
    await page.locator('#frontier-next').click();await page.locator('#start').click();
    await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
@@ -584,7 +599,7 @@ try{
    // A real one-survivor Pyramid match must offer only one lead and start 1v2.
    const solo={...healed,run:{...healed.run,pyramid:{...healed.run.pyramid,hp:healed.run.team.map((_,i)=>i===0?100:0),conditions:healed.run.team.map((_,i)=>i===0?{id:'brn'}:null)}}};
    await page.evaluate(p=>localStorage.setItem('mega.world-1.frontier.v1',JSON.stringify(p)),solo);
-   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="frontier"]').click();
+   await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'frontier');
    assert.ok(await page.locator('#frontier-next').isEnabled());await page.locator('#frontier-next').click();await page.locator('#start').click();
    await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
    assert.equal(await page.locator('#double-selection .double-options button').count(),1);
@@ -602,7 +617,7 @@ try{
    await page.route(outage,abortArtwork);
    await page.route('**/pokeapi-sprites/**',abortArtwork);
    await page.evaluate(run=>{const p=JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1'));p.run={...run,permanentFainting:true,faintedSlots:[1,2,3,4,5],conditions:[{id:'tox'},null,null,null,null,null],faints:5,status:'ready'};localStorage.setItem('mega.world-1.nuzlocke.v1',JSON.stringify(p));},locked);
-   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
+   await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'nuzlocke');
    assert.match(await page.locator('#challenge-faint-status').textContent(),/1\/6 available/);assert.equal(await page.locator('#challenge-team .party-fainted').count(),5);assert.match(await page.locator('#challenge-team').textContent(),/Bad poison/);
    await page.locator('#challenge-next').click();await page.locator('#start').click();
    await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
@@ -625,7 +640,7 @@ try{
   const royaleTeam=Teams.export(['jolteonmega','blastoise','nidoking'].map(id=>starterBuilds.find(p=>p.id===id).set));
   let royale=freshRoyale();for(let i=0;i<5;i++)royale=finishRoyale(royale,royaleEncounter(royale,format),'win');
   await page.evaluate(({royale,format,royaleTeam})=>{localStorage.setItem('mega.world-1.royale.v1',JSON.stringify(royale));const lib=JSON.parse(localStorage.getItem('mega.world-1.teams.v1'))||{version:1,teams:[],selected:{singles:null,doubles:null},format};lib.teams.push({id:'royale-smoke',name:'Royale smoke',format,text:royaleTeam});localStorage.setItem('mega.world-1.teams.v1',JSON.stringify(lib));},{royale,format,royaleTeam});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="royale"]').click();await page.locator('#royale-format').selectOption(format);
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'royale');await page.locator('#royale-format').selectOption(format);
   assert.equal(await page.locator('#royale-ranks li').count(),26);assert.match(await page.locator('#royale-progress').textContent(),/5\/26 rank clears/);assert.match(await page.locator('#royale-opponent').textContent(),/6 Pokémon/);
   await page.locator('#royale-format').selectOption(format==='singles'?'doubles':'singles');assert.match(await page.locator('#royale-progress').textContent(),/0\/26 rank clears/);assert.match(await page.locator('#royale-opponent').textContent(),/6 Pokémon/);await page.locator('#royale-format').selectOption(format);
   await page.locator('#royale-team-source').selectOption('royale-smoke');await page.locator('#royale-next').click();await page.locator('#start').click();
@@ -635,11 +650,11 @@ try{
   assert.equal(await page.locator('#royale').isVisible(),true);assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.royale.v1'))),royale);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].mode),'royale');
   await page.locator('#royale-rewards').click();assert.ok(await page.locator('#collection-source option[value="royale:'+format+':V"]').count());
-  for(let i=5;i<26;i++)royale=finishRoyale(royale,royaleEncounter(royale,format),'win');await page.evaluate(p=>localStorage.setItem('mega.world-1.royale.v1',JSON.stringify(p)),royale);await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="royale"]').click();await page.locator('#royale-format').selectOption(format);assert.match(await page.locator('#royale-progress').textContent(),/Infinite Royale/);
+  for(let i=5;i<26;i++)royale=finishRoyale(royale,royaleEncounter(royale,format),'win');await page.evaluate(p=>localStorage.setItem('mega.world-1.royale.v1',JSON.stringify(p)),royale);await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'royale');await page.locator('#royale-format').selectOption(format);assert.match(await page.locator('#royale-progress').textContent(),/Infinite Royale/);
   // PWT: locked team, bracket, actual trainer preview, forfeit and isolated replay.
   const pwtTeam=Teams.export(['jolteonmega','blastoise','nidoking','arcanine'].slice(0,format==='doubles'?4:3).map(id=>starterBuilds.find(p=>p.id===id).set));
   await page.evaluate(({format,pwtTeam})=>{const lib=JSON.parse(localStorage.getItem('mega.world-1.teams.v1'));lib.teams.push({id:'pwt-smoke',name:'PWT smoke',format,text:pwtTeam});localStorage.setItem('mega.world-1.teams.v1',JSON.stringify(lib));},{format,pwtTeam});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="pwt"]').click();await page.locator('#pwt-format').selectOption(format);
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'pwt');await page.locator('#pwt-format').selectOption(format);
   assert.equal(await page.locator('#pwt-division option').count(),1);assert.equal(await page.locator('#pwt-division').inputValue(),'masters');
   await page.locator('#pwt-team-source').selectOption('pwt-smoke');await page.locator('#pwt-start').click();
   assert.match(await page.locator('#pwt-progress').textContent(),/Round 1\/3/);assert.equal(await page.locator('#pwt-bracket .panel').count(),3);
@@ -649,25 +664,25 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].mode),'pwt');
   // Restricted drafts use the actual UI and stay separate from standard progress.
   await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1'));p.run=null;localStorage.setItem('mega.world-1.nuzlocke.v1',JSON.stringify(p));});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'nuzlocke');
   await page.selectOption('#challenge-region','kanto');await page.selectOption('#challenge-format',format);
   // With only starter ownership, a generation with no compatible Mega stays locked.
   await page.selectOption('#challenge-league','generation');await page.selectOption('#challenge-league-value','9');
   assert.ok(await page.locator('#challenge-start').isDisabled());
   // Give the restricted Water league enough owned families, not temporary rentals.
   await page.evaluate(({pokemon,megas})=>{const c=JSON.parse(localStorage.getItem('mega.world-1.collection.v1'))||{version:1,claimed:{}};localStorage.setItem('mega.world-1.collection.v1',JSON.stringify({...c,pokemon,megas}));},{pokemon:exchangeCatalog.filter(p=>!p.mega).map(p=>p.id),megas:exchangeCatalog.filter(p=>p.mega).map(p=>p.id)});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'nuzlocke');
   await page.selectOption('#challenge-region','kanto');await page.selectOption('#challenge-format',format);
   await page.selectOption('#challenge-league','monotype');await page.selectOption('#challenge-league-value','Water');
   assert.ok(await page.locator('#challenge-start').isEnabled());await page.locator('#challenge-start').click();
   for(let i=0;i<6;i++)await page.locator('#challenge-choices .draft-card').first().getByRole('button',{name:'Choose',exact:true}).click();
   const restricted=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run);
   assert.deepEqual(restricted.league,{kind:'monotype',value:'Water'});assert.ok(restricted.draftLoadout.team.every(s=>exchangeDex.species.get(s.species).types.includes('Water')));
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="nuzlocke"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'nuzlocke');
   assert.equal(await page.locator('#challenge-league-value').inputValue(),'Water');assert.equal(await page.locator('#challenge-loadout .team-slot').count(),6);
   // Give the browser test a complete collection to test a restricted owned draft.
   await page.evaluate(({pokemon,megas})=>{const c=JSON.parse(localStorage.getItem('mega.world-1.collection.v1'))||{version:1,claimed:{}};localStorage.setItem('mega.world-1.collection.v1',JSON.stringify({...c,pokemon,megas}));},{pokemon:exchangeCatalog.filter(p=>!p.mega).map(p=>p.id),megas:exchangeCatalog.filter(p=>p.mega).map(p=>p.id)});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="teams"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'teams');
   await page.locator('#start-draft').evaluate(b=>{for(let p=b.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
   await page.selectOption('#draft-league','generation');await page.selectOption('#draft-league-value','1');
   await page.locator('#start-draft').click();
@@ -675,14 +690,14 @@ try{
   assert.ok(await page.locator('#draft-mega option').count()>0);assert.equal(await page.locator('#draft-picked button').count(),6);
   // New daily objectives are fixed, categorized and survive browser reload.
   await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mega.world-1.shinies.v1'))||{version:1,unlocked:{}};delete s.daily;localStorage.setItem('mega.world-1.shinies.v1',JSON.stringify(s));});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="achievements"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'achievements');
   const selectedDaily=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.shinies.v1')).daily);
   assert.equal(selectedDaily.tasks.length,3);assert.deepEqual(await page.locator('#daily-tasks .achievement-card > small:first-child').allTextContents(),['Easy','Intermediate','Advanced']);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="achievements"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'achievements');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.shinies.v1')).daily),selectedDaily);
   // Daily credit claim is persisted with the shiny collection and restricted to owned forms.
   await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mega.world-1.shinies.v1'))||{version:1,unlocked:{}};s.daily={day:new Date().toISOString().slice(0,10),counts:[0,0,0],credits:1};delete s.unlocked.jolteon;localStorage.setItem('mega.world-1.shinies.v1',JSON.stringify(s));});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="achievements"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'achievements');
   assert.equal(await page.locator('#daily-tasks .achievement-card').count(),3);assert.match(await page.locator('#daily-credits').textContent(),/^1 shiny/);
   await page.selectOption('#daily-shiny-choice','jolteon');await page.locator('#daily-claim').click();
   const dailySave=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.shinies.v1')));
@@ -690,7 +705,7 @@ try{
   // Multi Battle starts a native four-player encounter from an owned Doubles team.
   const multiBuilds=doublesCatalog(Dex,exchangeDex,exchangeCatalog),multiTeam=Teams.export(['jolteonmega','blastoise','nidoking'].map(k=>multiBuilds.find(p=>p.id===k).set));
   await page.evaluate(team=>{const lib=JSON.parse(localStorage.getItem('mega.world-1.teams.v1'));lib.teams.push({id:'multi-smoke',name:'Multi smoke',format:'doubles',text:team});localStorage.setItem('mega.world-1.teams.v1',JSON.stringify(lib));},multiTeam);
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="multi"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'multi');
   await page.selectOption('#multi-team-source','multi-smoke');await page.locator('#multi-start').click();
   await page.locator('#multi-actions button').first().waitFor({state:'visible'});assert.match(await page.locator('#multi-status').textContent(),/Choose your lead/);
   await page.locator('#multi-actions button').first().click();await page.waitForFunction(()=>document.querySelector('#multi-status').textContent==='Choose your move or switch.');
@@ -704,7 +719,7 @@ try{
   assert.equal(Object.values(multiRecord.records).reduce((n,r)=>n+r.win+r.loss+r.draw+r.forfeit,0),1);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].mode),'multi');
   // Battle Royal shares the controls but not the alliances, score or records.
-  await page.locator('[data-tab="battleroyal"]').click();
+  await navigate(page,'battleroyal');
   assert.equal(await page.locator('#battleroyal #four-title').textContent(),'Battle Royal');assert.ok(await page.locator('#multi-partner-label').isHidden());
   await page.selectOption('#multi-team-source','multi-smoke');await page.locator('#multi-start').click();
   await page.locator('#multi-actions button').first().waitFor({state:'visible'});assert.match(await page.locator('#multi-status').textContent(),/Choose your lead/);
@@ -719,23 +734,23 @@ try{
   assert.ok(royalRecord?.records,'Battle Royal did not record a result: '+await page.locator('#multi-status').textContent());
   assert.equal(Object.values(royalRecord.records).reduce((n,r)=>n+r.win+r.loss+r.draw+r.forfeit,0),1);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].mode),'battleroyal');
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="battleroyal"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'battleroyal');
   assert.equal(await page.locator('#multi-records li').count(),2);
-  await page.locator('[data-tab="multi"]').click();assert.ok(await page.locator('#multi-partner-label').isVisible());
+  await navigate(page,'multi');assert.ok(await page.locator('#multi-partner-label').isVisible());
   // Legendary battles use the normal battle interface with a distinct save and replay.
-   await page.locator('[data-tab="legendary"]').click();assert.equal(await page.locator('#legendary-boss option').count(),32);
+   await navigate(page,'legendary');assert.equal(await page.locator('#legendary-boss option').count(),32);
     await page.selectOption('#legendary-boss','mewtwo');assert.ok(await page.locator('#legendary-start').isDisabled());assert.match(await page.locator('#legendary-detail').textContent(),/Normal or Hard/);
     await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1'));p.badges={...p.badges,jolteonmega:{...p.badges.jolteonmega,kanto:{difficulty:'normal',flawless:false,clears:1}}};localStorage.setItem('mega.world-1.nuzlocke.v1',JSON.stringify(p));});
    const legendaryTeam=Teams.export(['jolteonmega','blastoise','nidoking'].map(k=>exchangeCatalog.find(p=>p.id===k).set));
    await page.evaluate(team=>{const lib=JSON.parse(localStorage.getItem('mega.world-1.teams.v1'));lib.teams.push({id:'legendary-smoke',name:'Legendary smoke',format:'singles',text:team});localStorage.setItem('mega.world-1.teams.v1',JSON.stringify(lib));},legendaryTeam);
-   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="legendary"]').click();
+   await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'legendary');
    await page.selectOption('#legendary-team-source','legendary-smoke');await page.selectOption('#legendary-boss','mewtwo');await page.locator('#legendary-start').click();await page.locator('#start').click();
    await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
    await page.locator('#actions button').first().click();await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your move');
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.pwt.v1')).legendary.records.mewtwo.forfeit),1);
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].mode),'legendary');
-   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="legendary"]').click();assert.match(await page.locator('#legendary-records').textContent(),/Mewtwo · 0 W.*1 forfeits/);
+   await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'legendary');assert.match(await page.locator('#legendary-records').textContent(),/Mewtwo · 0 W.*1 forfeits/);
    assert.deepEqual(errors,[]);console.log('Browser regional, collection, Factory, Dome, Pike, Pyramid and lone-survivor Doubles tests passed:',format);
   await context.close();
  }
