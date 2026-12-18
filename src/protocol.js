@@ -3,6 +3,7 @@ export function sideOf(s=''){return s.slice(0,2)}
 export function speciesOf(s=''){return s.split(',')[0]}
 import {customMegas} from './roster.js';
 import {zaSpriteKeys,zaSprites,zaSpriteSource} from './za-sprites.js';
+const customBattleSprites=new Map([['butterfreemega','butterfree-mega'],['arcaninemega','arcanine-mega']]);
 const zaByKey=new Map(zaSprites.map(s=>[s.key,s.id]));
 const spriteId=species=>speciesOf(species).toLowerCase().replace(/[^a-z0-9]/g,'');
 // Exact alternate-form filenames, shared by base and custom Mega lookup.
@@ -27,7 +28,7 @@ export function spriteURL(species,back=false,{fallback=false,shiny=false,dexSpec
  // Accept both simulator names and normalized IDs.
  const aliases={meowsticmalemega:'meowstic-m-mega',meowsticfemalemega:'meowstic-f-mega',meowsticmega:'meowstic-m-mega',floetteeternalmega:'floette-mega',tatsugirimega:'tatsugiri-curly-mega'};
  const sharedMeowsticMega=['meowsticmega','meowsticmmega','meowsticfmega','meowsticmalemega','meowsticfemalemega'].includes(normalized);
- const customBattle=normalized==='butterfreemega'?'butterfree-mega':null;
+ const customBattle=customBattleSprites.get(normalized);
  const bundled=customBattle || (sharedMeowsticMega ? 'meowstic-m-mega' : zaSpriteKeys.get(normalized) || aliases[normalized]);
  if(!fallback&&bundled&&(!shiny||customBattle))return './sprites/'+bundled+(back?'-back':'')+(shiny?'-shiny':'')+'.png';
  if(!fallback&&shiny&&zaByKey.has(bundled))return 'https://raw.githubusercontent.com/PokeAPI/sprites/'+zaSpriteSource+'/sprites/pokemon/'+(back?'back/':'')+'shiny/'+zaByKey.get(bundled)+'.png';
