@@ -1099,7 +1099,7 @@ function renderDaily(){
  for(const [i,t] of tasks.entries()){const row=element('article');row.className='achievement-card'+(d.counts[i]===t.target?' achievement-earned':'');const progress=element('progress');progress.max=t.target;progress.value=d.counts[i];row.append(element('small',t.tier),element('strong',t.label),progress,element('small',d.counts[i]+' / '+t.target+(d.counts[i]===t.target?' · Completed':' · 1 shiny credit')));panel.append(row);}
  $('daily-date').textContent=d.day+' · Resets daily at 00:00 UTC';$('daily-credits').textContent=d.credits+' shiny credit'+(d.credits===1?'':'s');const choices=dailyShinyChoices(catalog,pokemonCollection,shinyCollection);$('daily-claim').disabled=!d.credits||!choices.length||!!session;
 }
-function initDaily(){ $('daily-claim').onclick=()=>{try{if(session)throw Error('Finish the current battle first.');dailyState();const choices=dailyShinyChoices(catalog,pokemonCollection,shinyCollection);if(!choices.length)throw Error('All owned Pokémon already have their shiny unlocked.');const key=choices[Math.floor(Math.random()*choices.length)].id,next=redeemDailyShiny(shinyCollection,catalog,pokemonCollection,key);arenaStorage.setItem(SHINY_STORAGE_KEY,JSON.stringify(next));shinyCollection.unlocked=next.unlocked;shinyCollection.daily=next.daily;$('daily-status').textContent='Shiny '+displaySpecies(dex.species.get(key).name)+' unlocked!';renderTeamSlots();refreshAchievements();renderDaily();}catch(e){$('daily-status').textContent=e.message;}};renderDaily();}
+function initDaily(){ $('daily-claim').onclick=()=>{try{if(session)throw Error('Finish the current battle first.');dailyState();const choices=dailyShinyChoices(catalog,pokemonCollection,shinyCollection);if(!choices.length)throw Error('All owned Pokémon already have their shiny unlocked.');const selected=choices[Math.floor(Math.random()*choices.length)],key=selected.id,next=redeemDailyShiny(shinyCollection,catalog,pokemonCollection,key);arenaStorage.setItem(SHINY_STORAGE_KEY,JSON.stringify(next));shinyCollection.unlocked=next.unlocked;shinyCollection.daily=next.daily;$('daily-status').textContent='Shiny '+displaySpecies(dex.species.get(key).name)+' unlocked!';revealRandomUnlock(selected,false,true);renderTeamSlots();refreshAchievements();renderDaily();}catch(e){$('daily-status').textContent=e.message;}};renderDaily();}
 function awardDaily(outcome){if(!session||session.watch||outcome!=='win')return;const old=dailyState(),next=recordDailyWin(old,{outcome,format:session.doubles?'doubles':'singles',mode:session.challenge?'challenge':session.frontier?'frontier':session.royale?(session.royale.legendary?'legendary':session.royale.pwt?'pwt':'royale'):'practice',metrics:session.daily?.summary()});shinyCollection.daily=next;persistShinies();if(next.credits>old.credits)$('daily-status').textContent='Daily challenge completed: '+(next.credits-old.credits)+' shiny credit(s) earned.';}
 let achievementPage=0;
 function renderAchievements(){
@@ -1177,14 +1177,14 @@ function renderCollection(){
  }
  if(!$('dex').hidden)filterRoster();
 }
-function revealRandomUnlock(selected,baseWasLocked){
+function revealRandomUnlock(selected,baseWasLocked,shiny=false){
  const dialog=$('unlock-reveal'),label=displaySpecies(selected.label);
- $('unlock-reveal-title').textContent=selected.mega?'Mega / Primal unlocked!':'Pokémon unlocked!';
- $('unlock-reveal-name').textContent=label;
- const sprite=pokemonImage(selected.label,'unlock-reveal-sprite');
- const img=sprite.querySelector('img');img.loading='eager';img.alt=label;
+ $('unlock-reveal-title').textContent=shiny?'Shiny unlocked!':selected.mega?'Mega / Primal unlocked!':'Pokémon unlocked!';
+ $('unlock-reveal-name').textContent=shiny?'Shiny '+label:label;
+ const sprite=pokemonImage(selected.label,'unlock-reveal-sprite',shiny);
+ const img=sprite.querySelector('img');img.loading='eager';img.alt=shiny?'Shiny '+label:label;
  $('unlock-reveal-art').replaceChildren(sprite);
- $('unlock-reveal-note').textContent=baseWasLocked?'Also unlocked: '+displaySpecies(selected.set.species)+'.':'Added to your Pokémon collection.';
+ $('unlock-reveal-note').textContent=shiny?'Added to your shiny collection.':baseWasLocked?'Also unlocked: '+displaySpecies(selected.set.species)+'.':'Added to your Pokémon collection.';
  if(!dialog.open)dialog.showModal();
 }
 function initCollection(){
