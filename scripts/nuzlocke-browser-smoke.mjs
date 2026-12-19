@@ -716,6 +716,13 @@ try{
   const newShinies=Object.keys(dailySave.unlocked).filter(k=>!Object.hasOwn(beforeDailyClaim.shinies.unlocked,k));
   assert.equal(dailySave.daily.credits,0);assert.equal(newShinies.length,1);assert.ok(beforeDailyClaim.owned.includes(newShinies[0]));assert.ok(exchangeCatalog.some(p=>!p.mega&&p.id===newShinies[0]));assert.equal(dailySave.unlocked[newShinies[0]],true);
   for(const [key,value] of Object.entries(beforeDailyClaim.shinies.unlocked))assert.deepEqual(dailySave.unlocked[key],value);
+  const shinyDialog=page.locator('#unlock-reveal');await shinyDialog.waitFor({state:'visible'});
+  const shinyLabel='Shiny '+displaySpecies(exchangeCatalog.find(p=>p.id===newShinies[0]).label);
+  assert.equal(await page.locator('#unlock-reveal-title').textContent(),'Shiny unlocked!');
+  assert.equal(await page.locator('#unlock-reveal-name').textContent(),shinyLabel);
+  assert.equal(await page.locator('#unlock-reveal-art img').getAttribute('alt'),shinyLabel);
+  assert.ok(await page.locator('#unlock-reveal-art img').isVisible());
+  await page.locator('#unlock-reveal-close').click();await shinyDialog.waitFor({state:'hidden'});
   assert.ok(await page.locator('#daily-claim').isDisabled());
   await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'achievements');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.shinies.v1'))),dailySave);
