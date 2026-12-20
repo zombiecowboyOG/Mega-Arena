@@ -3,7 +3,7 @@ export function sideOf(s=''){return s.slice(0,2)}
 export function speciesOf(s=''){return s.split(',')[0]}
 import {customMegas} from './roster.js';
 import {zaSpriteKeys,zaSprites,zaSpriteSource} from './za-sprites.js';
-const customBattleSprites=new Map([['butterfreemega','butterfree-mega'],['arcaninemega','arcanine-mega'],['jolteonmega','jolteon-mega'],['roserademega','roserade-mega']]);
+const customBattleSprites=new Map([['butterfreemega','butterfree-mega'],['arcaninemega','arcanine-mega'],['jolteonmega','jolteon-mega'],['roserademega','roserade-mega'],['miltankmega','miltank-mega']]);
 const zaByKey=new Map(zaSprites.map(s=>[s.key,s.id]));
 const spriteId=species=>speciesOf(species).toLowerCase().replace(/[^a-z0-9]/g,'');
 // Exact alternate-form filenames, shared by base and custom Mega lookup.
