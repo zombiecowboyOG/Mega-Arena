@@ -245,11 +245,11 @@ function pokemonImage(species,klass='pokemon-thumb',shiny=false){
  const img=element('img');img.className=klass;img.alt=shiny?'Shiny '+displaySpecies(species):'';img.loading='lazy';frame.append(img);
  applySprite(img,species,false,shiny);return frame;
 }
-function shinyToggle(species){
+function shinyToggle(species,onChange=()=>{}){
  const key=shinyKey(dex,species),unlocked=hasShiny(shinyCollection,key),enabled=shinyEnabled(shinyCollection,key);
  const b=button(unlocked?(enabled?'★ Shiny: On':'☆ Shiny: Off'):'Shiny locked',()=>{
   if(!toggleShiny(shinyCollection,key))return;
-  persistShinies();renderTeamSlots();updatePreview();
+  persistShinies();renderTeamSlots();updatePreview();filterRoster();onChange();
   if(shinyStorageError)$('saveinfo').textContent='Shiny preference could not be saved: browser storage unavailable.';
  },!unlocked);
  b.className='shiny-toggle';b.setAttribute('aria-pressed',String(enabled));
@@ -1796,7 +1796,7 @@ function showDexEntry(key){
  $('dex-entry-title').textContent=displaySpecies(p.label);body.replaceChildren();
  const head=element('div');head.className='roster-heading';
  const title=element('div');title.append(element('strong','Owned · #'+String(form.num).padStart(4,'0')),typeRow(form.types));
- head.append(pokemonImage(p.label,'roster-sprite',collectionShiny(p.set.species)),title);body.append(head);
+ head.append(pokemonImage(p.label,'roster-sprite',collectionShiny(p.set.species)),title);body.append(head);if(hasShiny(shinyCollection,shinyKey(dex,p.set.species)))body.append(shinyToggle(p.set.species,()=>showDexEntry(key)));
  const height=Number(form.heightm),weight=Number(form.weightkg);
  const custom=customMegas.find(m=>id(m.name)===key);
  const profile=element('p','Height: '+(height>0?height+' m':'Not recorded')+' · Weight: '+(weight>0?weight+' kg':'Not recorded')+(custom?' (current Arena data uses base-form measurements)':''));
@@ -1839,7 +1839,7 @@ function filterRoster(){
   }else{
    card.append(pokemonImage(row.name,'roster-sprite',row.state==='owned'&&row.shiny&&collectionShiny(row.name)),element('h3',displaySpecies(row.name)));
    if(row.state==='encountered')card.append(element('small','Encountered · Not owned'));
-   else{card.append(element('small','Owned'+(row.shiny?' · Shiny unlocked':'')),button('View entry',()=>showDexEntry(row.key)));}
+   else{card.append(element('small','Owned'+(row.shiny?' · Shiny unlocked':'')));if(row.shiny)card.append(shinyToggle(row.name));card.append(button('View entry',()=>showDexEntry(row.key)));}
   }
   list.append(card);
  }
