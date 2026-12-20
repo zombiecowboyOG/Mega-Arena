@@ -52,8 +52,18 @@ import {currentDaily,dailyDay,validDaily,dailyTasks,dailyEligibility,recordDaily
 import {SHINY_STORAGE_KEY,loadShinies,shinyKey,hasShiny,shinyEnabled,toggleShiny,createShinyBattle} from './shinies.js';
 // Embedded PNGs avoid separate asset requests and stale/missing public paths.
 function spriteURL(species,back=false,options){const url=resolveSpriteURL(species,back,{...options,dexSpecies:dex?.species.get(species)});return bundledSpriteData[url]||url;}
-// Small Mega Plusle keeps its original pixels; scale the displayed image, never the fallback.
-const compactSpriteURLs=new Set(['./sprites/plusle-mega.png','./sprites/plusle-mega-back.png','./sprites/plusle-mega-shiny.png','./sprites/plusle-mega-back-shiny.png'].flatMap(url=>[url,bundledSpriteData[url]]).filter(Boolean));
+// Preserve the original pixel art; adjust only the display size of dedicated Mega assets.
+const dedicatedMegaDisplayScales={butterfree:.8,jolteon:.75,roserade:.9,miltank:.75,carracosta:.9,plusle:.6667};
+const compactSpriteURLs=new Map(Object.entries(dedicatedMegaDisplayScales).flatMap(([name,scale])=>
+ ['', '-back', '-shiny', '-back-shiny'].flatMap(suffix=>{
+  const url='./sprites/'+name+'-mega'+suffix+'.png';
+  return [url,bundledSpriteData[url]].filter(Boolean).map(source=>[source,scale]);
+ })));
+function setSpriteDisplayScale(img,url){
+ const scale=compactSpriteURLs.get(url);
+ img.dataset.compactSprite=scale===undefined?'false':'true';
+ img.style.scale=scale===undefined?'':String(scale);
+}
 import {openArenaStorage} from './save-era.js';
 const {storage:arenaStorage}=openArenaStorage(()=>window.localStorage);
 const labMode=new URLSearchParams(location.search).get('lab')==='1'||import.meta.env.DEV;
@@ -219,11 +229,11 @@ function applySprite(img,species,back=false,shiny=false){
   for(const url of mirrorSpriteURLs(dex.species.get(base),view,{shiny:palette}))add(url,true);
  }
  let next=0;
- img.dataset.spriteMissing='0';img.dataset.shiny=shiny?'true':'false';img.dataset.compactSprite='false';
+ img.dataset.spriteMissing='0';img.dataset.shiny=shiny?'true':'false';setSpriteDisplayScale(img);
  const advance=()=>{
   const candidate=candidates[next++];
-  if(!candidate){img.onerror=null;img.dataset.spriteMissing='1';img.dataset.megaFallback='false';img.dataset.compactSprite='false';img.parentElement.title='Artwork unavailable: '+displaySpecies(species);img.src=missingSpriteArtwork(species);return;}
-  img.dataset.megaFallback=candidate.marked?'true':'false';img.dataset.compactSprite=compactSpriteURLs.has(candidate.url)?'true':'false';
+  if(!candidate){img.onerror=null;img.dataset.spriteMissing='1';img.dataset.megaFallback='false';setSpriteDisplayScale(img);img.parentElement.title='Artwork unavailable: '+displaySpecies(species);img.src=missingSpriteArtwork(species);return;}
+  img.dataset.megaFallback=candidate.marked?'true':'false';setSpriteDisplayScale(img,candidate.url);
   if(candidate.marked)img.parentElement.title='Mega Evolution (base sprite)';
   else img.parentElement.removeAttribute('title');
   img.src=candidate.url;
