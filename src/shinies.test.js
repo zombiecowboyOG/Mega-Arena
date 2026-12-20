@@ -46,7 +46,12 @@ test('shiny sprite resolver handles official Megas, ZA and custom fallback',()=>
  assert.match(spriteURL('Clefable-Mega',false,{shiny:true}),/pokemon\/shiny\/10278\.png$/);
  assert.match(spriteURL('Fearow-Mega',true,{shiny:true,fallback:true}),/gen5-back-shiny\/fearow\.png$/);
  assert.equal(spriteNeedsMegaMark('Fearow-Mega',true,{shiny:true,fallback:true}),true);
- assert.equal(spriteNeedsMegaMark('Fearow-Mega',true),true);
+ // Dedicated artwork needs no Mega marker; fallback still uses the marked base sprite.
+ assert.equal(spriteURL('Fearow-Mega',true),'./sprites/fearow-mega-back.png');
+ assert.equal(spriteURL('Fearow-Mega',false,{shiny:true}),'./sprites/fearow-mega-shiny.png');
+ assert.equal(spriteURL('Fearow-Mega',true,{shiny:true}),'./sprites/fearow-mega-back-shiny.png');
+ assert.equal(spriteNeedsMegaMark('Fearow-Mega',true),false);
+ assert.equal(spriteNeedsMegaMark('Fearow-Mega',true,{shiny:true}),false);
 });
 test('actual simulator triggers shiny entry hook for lead and switches',{timeout:15000},async()=>{
  const dex=Dex.mod('megaarena',makeMod(Dex));
