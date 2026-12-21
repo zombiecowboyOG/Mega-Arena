@@ -53,7 +53,7 @@ import {SHINY_STORAGE_KEY,loadShinies,shinyKey,hasShiny,shinyEnabled,toggleShiny
 // Embedded PNGs avoid separate asset requests and stale/missing public paths.
 function spriteURL(species,back=false,options){const url=resolveSpriteURL(species,back,{...options,dexSpecies:dex?.species.get(species)});return bundledSpriteData[url]||url;}
 // Preserve the original pixel art; adjust only the display size of dedicated Mega assets.
-const dedicatedMegaDisplayScales={butterfree:.8,jolteon:.75,roserade:.9,miltank:.8,carracosta:.9,plusle:.6667,espeon:.85,xatu:.8,ariados:.9,beautifly:.9};
+const dedicatedMegaDisplayScales={butterfree:.8,jolteon:.75,roserade:.9,miltank:.8,carracosta:.9,plusle:.6667,espeon:.85,xatu:.8,ariados:.9,beautifly:.9,emolga:.75};
 const compactSpriteURLs=new Map(Object.entries(dedicatedMegaDisplayScales).flatMap(([name,scale])=>
  ['', '-back', '-shiny', '-back-shiny'].flatMap(suffix=>{
   const url='./sprites/'+name+'-mega'+suffix+'.png';
