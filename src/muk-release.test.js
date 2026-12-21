@@ -28,7 +28,13 @@ test('Mega Muk release matches the approved Kantonian design',()=>{
   console.log('MUK_PRESET '+JSON.stringify({format,set:p.set}));
  }
  for(const back of [false,true])for(const shiny of [false,true]){
-  assert.equal(spriteURL(m.name,back,{shiny}),spriteURL(m.base,back,{shiny}));assert.ok(spriteNeedsMegaMark(m.name,back,{shiny}));
+  const dedicated='./sprites/muk-mega'+(back?'-back':'')+(shiny?'-shiny':'')+'.png';
+  assert.equal(spriteURL(m.name,back,{shiny}),dedicated);
+  assert.equal(spriteNeedsMegaMark(m.name,back,{shiny}),false);
+  assert.equal(spriteURL(m.name,back,{shiny,fallback:true}),spriteURL(m.base,back,{shiny}));
+  assert.equal(spriteNeedsMegaMark(m.name,back,{shiny,fallback:true}),true);
+  assert.equal(spriteURL('Muk-Alola-Mega',back,{shiny}),spriteURL('Muk-Alola',back,{shiny}));
+  assert.equal(spriteNeedsMegaMark('Muk-Alola-Mega',back,{shiny}),true);
  }
 });
 test('Muk Mega Evolves and gains Defense from an incoming attack',{timeout:15000},async()=>{
