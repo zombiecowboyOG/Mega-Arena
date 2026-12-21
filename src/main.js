@@ -1828,7 +1828,7 @@ function showDexEntry(key){
  head.append(pokemonImage(p.label,'roster-sprite',collectionShiny(p.set.species)),title);body.append(head);if(hasShiny(shinyCollection,shinyKey(dex,p.set.species)))body.append(shinyToggle(p.set.species,()=>showDexEntry(key)));
  const height=Number(form.heightm),weight=Number(form.weightkg);
  const custom=customMegas.find(m=>id(m.name)===key);
- const profile=element('p','Height: '+(height>0?height+' m':'Not recorded')+' · Weight: '+(weight>0?weight+' kg':'Not recorded')+(custom?' (current Arena data uses base-form measurements)':''));
+ const profile=element('p','Height: '+(height>0?height+' m':'Not recorded')+' · Weight: '+(weight>0?weight+' kg':'Not recorded')+(custom&&custom.heightm==null?' (base-form measurements until Mega dimensions are finalized)':''));
  body.append(profile);
  if(p.mega){
   body.append(element('h3','Form entry'));
