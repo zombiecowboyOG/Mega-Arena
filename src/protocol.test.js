@@ -88,9 +88,9 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
-test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, Lapras, Machamp, Poliwrath, Espeon, Xatu, Crobat, Ariados, and Beautifly art',()=>{
+test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, Lapras, Machamp, Poliwrath, Espeon, Xatu, Crobat, Ariados, Beautifly, and Kingdra art',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly'].includes(mega.base);
+  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
@@ -164,3 +164,6 @@ test('Mega Ariados uses its approved height and weight',()=>{const dex=Dex.mod('
 
 
 test('Mega Beautifly uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const beautifly=dex.species.get('Beautifly-Mega');assert.equal(beautifly.heightm,1.2);assert.equal(beautifly.weightkg,35);});
+
+
+test('Mega Kingdra uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const kingdra=dex.species.get('Kingdra-Mega');assert.equal(kingdra.heightm,2.3);assert.equal(kingdra.weightkg,185);});
