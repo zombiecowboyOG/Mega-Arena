@@ -88,9 +88,9 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
-test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, and Lapras art',()=>{
+test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, Lapras, and Machamp art',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras'].includes(mega.base);
+  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
@@ -149,3 +149,5 @@ test('Mega Muk uses its approved height and weight',()=>{const dex=Dex.mod('mega
 test('Mega Nidoking uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const nidoking=dex.species.get('Nidoking-Mega');assert.equal(nidoking.heightm,2);assert.equal(nidoking.weightkg,120);});
 
 test('Mega Lapras uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const lapras=dex.species.get('Lapras-Mega');assert.equal(lapras.heightm,3.2);assert.equal(lapras.weightkg,380);});
+
+test('Mega Machamp uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const machamp=dex.species.get('Machamp-Mega');assert.equal(machamp.heightm,2);assert.equal(machamp.weightkg,185);});
