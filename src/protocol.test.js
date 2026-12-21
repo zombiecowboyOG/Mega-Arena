@@ -88,9 +88,9 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
-test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, and Golem art',()=>{
+test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, and Vileplume art',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem'].includes(mega.base);
+  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
@@ -141,3 +141,5 @@ test('independent sprite mirror preserves identity and provides alternate views'
 });
 
  test('Mega Golem uses its approved height and weight',()=>{ const dex=Dex.mod('megaarena',makeMod(Dex));const golem=dex.species.get('Golem-Mega');assert.equal(golem.heightm,1.6);assert.equal(golem.weightkg,340);});
+
+test('Mega Vileplume uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const vileplume=dex.species.get('Vileplume-Mega');assert.equal(vileplume.heightm,1.7);assert.equal(vileplume.weightkg,35);});
