@@ -3,7 +3,7 @@ export function sideOf(s=''){return s.slice(0,2)}
 export function speciesOf(s=''){return s.split(',')[0]}
 import {customMegas} from './roster.js';
 import {zaSpriteKeys,zaSprites,zaSpriteSource} from './za-sprites.js';
-const customBattleSprites=new Map([['butterfreemega','butterfree-mega'],['arcaninemega','arcanine-mega'],['jolteonmega','jolteon-mega'],['roserademega','roserade-mega'],['miltankmega','miltank-mega'],['carracostamega','carracosta-mega'],['fearowmega','fearow-mega'],['pluslemega','plusle-mega'],['golemmega','golem-mega'],['vileplumemega','vileplume-mega'],['mukmega','muk-mega'],['nidokingmega','nidoking-mega'],['laprasmega','lapras-mega'],['machampmega','machamp-mega'],['poliwrathmega','poliwrath-mega'],['espeonmega','espeon-mega'],['xatumega','xatu-mega'],['crobatmega','crobat-mega']]);
+const customBattleSprites=new Map([['butterfreemega','butterfree-mega'],['arcaninemega','arcanine-mega'],['jolteonmega','jolteon-mega'],['roserademega','roserade-mega'],['miltankmega','miltank-mega'],['carracostamega','carracosta-mega'],['fearowmega','fearow-mega'],['pluslemega','plusle-mega'],['golemmega','golem-mega'],['vileplumemega','vileplume-mega'],['mukmega','muk-mega'],['nidokingmega','nidoking-mega'],['laprasmega','lapras-mega'],['machampmega','machamp-mega'],['poliwrathmega','poliwrath-mega'],['espeonmega','espeon-mega'],['xatumega','xatu-mega'],['crobatmega','crobat-mega'],['ariadosmega','ariados-mega']]);
 const zaByKey=new Map(zaSprites.map(s=>[s.key,s.id]));
 const spriteId=species=>speciesOf(species).toLowerCase().replace(/[^a-z0-9]/g,'');
 // Exact alternate-form filenames, shared by base and custom Mega lookup.
