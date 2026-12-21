@@ -88,9 +88,9 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
-test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, and Plusle art',()=>{
+test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, and Golem art',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle'].includes(mega.base);
+  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
@@ -139,3 +139,5 @@ test('independent sprite mirror preserves identity and provides alternate views'
  assert.match(decodeURIComponent(placeholder),/Pikachu — artwork unavailable/);
  assert.match(decodeURIComponent(missingSpriteArtwork('A & B')),/A &amp; B/);
 });
+
+ test('Mega Golem uses its approved height and weight',()=>{ const dex=Dex.mod('megaarena',makeMod(Dex));const golem=dex.species.get('Golem-Mega');assert.equal(golem.heightm,1.6);assert.equal(golem.weightkg,340);});

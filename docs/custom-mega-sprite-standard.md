@@ -1,0 +1,25 @@
+# Custom Mega sprite standard (Golem refinement workflow)
+
+Apply to every custom Mega, including revisiting previously approved artwork. Preserve already approved design concepts unless a redesign is explicitly requested.
+
+1. Consult the latest master Mega design reference and the base species' actual site sprite. Keep recognizable anatomy, characteristic features, and silhouette while making the Mega distinctive.
+2. Compare at native resolution and at the same displayed scale against the base sprite and two or three relevant official Mega forms as represented on the site. Golem's calibration references were Mega Pidgeot, Mega Blastoise, and Mega Ampharos. Choose useful analogues for each species.
+3. Refine pixel clusters, selective dark outlines, controlled palettes, meaningful highlights and shadow planes. Use visible, consistent square pixels, no smoothing or gradients, no excessive texture or isolated noise. The goal is cohesive Gen V-style battle artwork, not simply maximizing or minimizing pixelation.
+4. Make a four-view set: regular front, anatomically consistent regular rear, shiny front, shiny rear. The rear is a true opposite-facing view, not a mirrored front; match limb count, claws, hide/markings, attachment points, occlusion, body proportions, and silhouette. The shiny is a palette variation of the same geometry. Check details at native size before approval.
+5. Keep each species' appropriate physical size rather than imposing a universal scale ratio. Propose and approve height/weight per Mega, record them in customMegaMeasurements, and consider the effect of weight on battle mechanics. Compare the actual visible bounds against the base and other Megas in the site layout; only adjust display scale when justified.
+6. Export all four sprites as transparent PNGs on 96×96 canvases using nearest-neighbor sampling and consistent view alignment. Confirm native pixel clarity, margins, grounding/floating pose, and shiny correspondence. Keep the same palette-specific file naming scheme in public/sprites.
+7. Show the proposed artwork and refinements for approval before replacing earlier approved art. For retrospective passes, do not change an approved design merely for stylistic consistency; target only issues identified in comparison.
+8. Add the resolver entry, validate all four paths and the marked base fallback, update measurements and tests, run the build/test workflow, and verify deployment before declaring the change live.
+
+## Retrospective review queue
+
+- Butterfree: review wing highlights, pixel clusters and rear occlusion; preserve turquoise features and approved wing design.
+- Arcanine: review mane and leg-fur shading/outline; do not restore discarded spirals.
+- Jolteon: check spike clusters, neck-ruff alignment, leg separation and right-facing rear.
+- Roserade: review clarity of foliage and flower clusters at game size.
+- Miltank: compare pixel density, face, udder and anatomy; preserve slightly enlarged display.
+- Carracosta: check shell planes and selective outlines; preserve exposed hooked beak and dark head markings.
+- Fearow: check feather clusters and front/rear alignment; retain approved revised pixelation.
+- Plusle: preserve its compact display; review readable facial and positive-charge details at native size.
+
+Golem is the approved baseline for the workflow, not a template for every creature's size, palette, or silhouette.
