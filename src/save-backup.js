@@ -51,12 +51,14 @@ function validateProgress(p){
  }
  const r=p.run;
  if(r===null)return;
- assert(obj(r)&&str(r.id)&&getRegion(r.region)&&formats.includes(r.format)&&difficulties.includes(r.difficulty)&&['draft','ready','failed','complete'].includes(r.status)&&Array.isArray(r.picks)&&r.picks.length<=6&&r.picks.every(safeId)&&new Set(r.picks).size===r.picks.length&&Array.isArray(r.choices)&&r.choices.every(safeId)&&Array.isArray(r.history),'regional run (cannot restore a battle in progress)');
+ assert(obj(r)&&str(r.id)&&getRegion(r.region)&&formats.includes(r.format)&&difficulties.includes(r.difficulty)&&['draft','refill','ready','failed','complete'].includes(r.status)&&Array.isArray(r.picks)&&r.picks.length<=6&&r.picks.every(safeId)&&new Set(r.picks).size===r.picks.length&&Array.isArray(r.choices)&&r.choices.every(safeId)&&Array.isArray(r.history),'regional run (cannot restore a battle in progress)');
  assert(validLeague(r.league),'regional league restriction');
  assert(Array.isArray(r.route)&&r.route.length>0&&r.route.every(k=>str(k)&&getTrainer(k))&&count(r.stage)&&r.stage<=r.route.length,'regional route');
- if(r.status==='ready'||r.status==='complete')assert(teamShape(r.team)&&safeId(r.mega)&&r.picks.length===6,'locked regional team');
+ if(['refill','ready','complete'].includes(r.status))assert(teamShape(r.team)&&safeId(r.mega)&&r.picks.length===6,'locked regional team');
  assert(r.permanentFainting===undefined||typeof r.permanentFainting==='boolean'&&validFaintedSlots(r.faintedSlots),'regional fainted slots');
  assert(r.conditions===undefined||r.permanentFainting===true&&validCarriedStatuses(r.conditions,6)&&!r.conditions.some((s,i)=>s!==null&&r.faintedSlots.includes(i)),'regional persistent conditions');
+ assert(r.bannedFamilies===undefined||r.permanentFainting===true&&Array.isArray(r.bannedFamilies)&&r.bannedFamilies.every(safeId)&&new Set(r.bannedFamilies).size===r.bannedFamilies.length,'regional banned families');
+ if(r.status==='refill')assert(r.permanentFainting===true&&r.stage<r.route.length&&r.faintedSlots.length>0&&Array.isArray(r.refillChoices)&&r.refillChoices.length>=1&&r.refillChoices.length<=3&&r.refillChoices.every(safeId)&&new Set(r.refillChoices).size===r.refillChoices.length,'replacement draft');
  if(r.status==='ready')assert(r.stage<r.route.length&&challengeSurvivors(r).length>=minimumSurvivors(r.format),'ready run stage');
  if(r.status==='complete')assert(r.stage===r.route.length,'completed run stage');
  if(r.status==='draft'){

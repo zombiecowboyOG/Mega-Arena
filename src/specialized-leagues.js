@@ -26,11 +26,11 @@ export function leagueAvailability(dex,catalog,league){
  // Restricted drafts allow fewer offers when the pool is small.
  return {available:families.size>=6&&megaFamilies.size>=1,families:families.size,megaFamilies:megaFamilies.size};
 }
-export function requireLeagueTeam(dex,catalog,league,team,mega){
+export function requireLeagueTeam(dex,catalog,league,team,mega,{allowShort=false}={}){
  if(!league)return;
  const builds=leagueCatalog(dex,catalog,league);
  const chosen=builds.find(p=>p.mega&&p.id===mega);
- if(!chosen||team.length!==6||team.filter(s=>occupiesMegaSlot(dex,s)).length!==1||!team.some(s=>id(s.species)===id(chosen.set.species)&&occupiesMegaSlot(dex,s)&&(rayquazaMegaSet(chosen.set)?rayquazaMegaSet(s)&&!isMegaEquivalentItem(dex.items.get(s.item||'')):chosen.id==='arceusmega'?arceusMegaSet(s)&&(league.kind!=='monotype'||arceusAttunement(s.item)===league.value):id(s.item||'')===id(chosen.set.item||''))))throw Error('The selected Mega is not eligible for this league.');
+ if(!chosen||(allowShort?team.length<1||team.length>6:team.length!==6)||team.filter(s=>occupiesMegaSlot(dex,s)).length!==1||!team.some(s=>id(s.species)===id(chosen.set.species)&&occupiesMegaSlot(dex,s)&&(rayquazaMegaSet(chosen.set)?rayquazaMegaSet(s)&&!isMegaEquivalentItem(dex.items.get(s.item||'')):chosen.id==='arceusmega'?arceusMegaSet(s)&&(league.kind!=='monotype'||arceusAttunement(s.item)===league.value):id(s.item||'')===id(chosen.set.item||''))))throw Error('The selected Mega is not eligible for this league.');
  for(const s of team){
   if(!builds.some(p=>!p.mega&&id(p.set.species)===id(s.species)))throw Error(s.species+' is not eligible for '+leagueLabel(league)+'.');
  }

@@ -69,3 +69,9 @@ test('pre-reset and foreign-era full backups cannot restore any data',()=>{
  assert.throws(()=>restoreBackup(storage,{...doc,saveEra:'another-era'}),/not compatible/);
  assert.deepEqual([...storage.map],before);
 });
+
+test('replacement draft survives full backup export and restore',()=>{
+ const d=data(),team=['Jolteon','Blastoise','Nidoking','Arcanine','Clefable','Dugtrio'].map(species=>({...set,species}));
+ d.nuzlocke.run={id:'refill-save',region:'kanto',format:'singles',difficulty:'hard',status:'refill',picks:team.map(s=>s.species.toLowerCase()),choices:[],team,mega:'jolteonmega',route:['brock','misty'],history:[{trainer:'brock',outcome:'win'}],stage:1,permanentFainting:true,faintedSlots:[1],faints:1,faintTracking:true,conditions:[{id:'tox'},null,null,null,null,null],bannedFamilies:['blastoise'],refillChoices:['skarmory','pinsir']};
+ const saved=makeBackup(d),restored=parseBackup(JSON.stringify(saved));assert.deepEqual(restored.data.nuzlocke.run,d.nuzlocke.run);
+});

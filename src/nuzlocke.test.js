@@ -6,7 +6,7 @@ import {buildCatalog,doublesCatalog} from './builds.js';
 import {getTrainer,makeTrainerTeam,trainers} from './trainers.js';
 import {validateTeam} from './validation.js';
 import {draftOptions,draftMegas,finishDraft} from './team-modes.js';
-import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun as gatedBeginRun,pickPokemon,lockTeam,nextTrainer,enterBattle as gatedEnterBattle,finishBattle,abandonRun,badgesFor,requiredRegionalOpponents,regionalMegaReadiness,ownedChallengeCatalog,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,trainerVictoryKeys,practiceTrainerUnlocked,challengeSurvivors} from './nuzlocke.js';
+import {regions,getRegion,createRoute,routeFor,formatFor,championPools,crestGames,crestName,ballTier,potentialBall,recordFaint,mergeCrestRecords,hallRecords,hallSummary,freshProgress,loadProgress,beginRun as gatedBeginRun,pickPokemon,lockTeam,nextTrainer,enterBattle as gatedEnterBattle,finishBattle,abandonRun,badgesFor,requiredRegionalOpponents,regionalMegaReadiness,ownedChallengeCatalog,challengeDraftOptions,recoverDraftOffers,hasCrestAtDifficulty,trainerVictoryKeys,practiceTrainerUnlocked,challengeSurvivors,prepareRefill,pickReplacement,refillNeedsMega} from './nuzlocke.js';
 import {createPlayback} from './playback.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex);
 // Lifecycle tests model a future fully released roster; actual battle teams still use the real catalog.
@@ -335,16 +335,49 @@ test('existing Nuzlocke statistics, Hall records and trainer variants migrate wi
  assert.equal(practiceTrainerUnlocked({...p,defeatedTrainers:['hoenn-tate']},'hoenn-tate-liza'),false);
 });
 
-test('permanent fainting is locked at draft, keeps original team and excludes casualties on later battles',()=>{
+function completeRefill(p,builds=catalog,owned=builds,personal=builds){
+ p=prepareRefill(p,dex,owned,builds,()=>.2);
+ for(let n=0;p.run.status==='refill'&&n<7;n++)p=pickReplacement(p,p.run.refillChoices[0],dex,owned,builds,personal,()=>.2);
+ return p;
+}
+test('permanent-fainting victories require saved replacement drafts and preserve the surviving sets',()=>{
  for(const format of ['singles','doubles']){
-  let p=draft('hard','kanto',()=>0,format,true);const original=JSON.stringify(p.run.team);
-  p=finishBattle(enterBattle(p),'win',[0,2,2]);assert.deepEqual(p.run.faintedSlots,[0,2]);assert.deepEqual(challengeSurvivors(p.run),[1,3,4,5]);assert.equal(JSON.stringify(p.run.team),original);
-  p=loadProgress(JSON.stringify(p));const retry=finishBattle(enterBattle(p),'error',[1]);assert.deepEqual(retry.run.faintedSlots,[0,2]);
+  const builds=format==='doubles'?(doublePresets||(doublePresets=doublesCatalog(Dex,dex,catalog))):catalog;
+  let p=draft('hard','kanto',()=>0,format,true);const original=JSON.parse(JSON.stringify(p.run.team)),megaSlot=original.findIndex(s=>occupiesMegaSlot(dex,s)),dead=[0,1,2,3,4,5].filter(i=>i!==megaSlot).slice(0,2);
+  p=finishBattle(enterBattle(p),'win',[...dead,dead[0]]);assert.equal(p.run.status,'refill');
+  assert.deepEqual(p.run.faintedSlots,dead);assert.equal(challengeSurvivors(p.run).length,4);assert.deepEqual(p.run.team,original);
+  assert.throws(()=>enterBattle(p),/No challenge battle is ready/);
+  p=prepareRefill(p,dex,builds,builds,()=>.2);const snapshot=loadProgress(JSON.stringify(p));
+  assert.deepEqual(prepareRefill(snapshot,dex,builds,builds,()=>.9).run.refillChoices,p.run.refillChoices);
+  const banned=[...p.run.bannedFamilies];assert.equal(banned.length,2);
+  p=completeRefill(p,builds);assert.equal(p.run.status,'ready');assert.deepEqual(p.run.faintedSlots,[]);
+  assert.deepEqual(p.run.bannedFamilies,banned);assert.equal(p.run.team.length,6);assert.equal(p.run.team.filter(s=>occupiesMegaSlot(dex,s)).length,1);
+  for(const i of [0,1,2,3,4,5].filter(i=>!dead.includes(i)))assert.deepEqual(p.run.team[i],original[i]);
+  assert.deepEqual(validateTeam(Dex,dex,p.run.team),[]);
+  p=finishBattle(enterBattle(p),'win',[dead[0]]);p=completeRefill(p,builds);assert.equal(p.run.bannedFamilies.length,3);
   while(p.run.status==='ready')p=finishBattle(enterBattle(p),'win',[]);
-  assert.equal(p.hall[0].tier,'masterball');assert.deepEqual(p.hall[0].faintedSlots,[0,2]);
-  let lost=draft('hard','kanto',()=>0,format,true);lost=finishBattle(enterBattle(lost),'win',[0,1,2,3,4,5]);assert.equal(lost.run.status,'failed');
+  assert.equal(p.hall[0].tier,'masterball');assert.deepEqual(p.hall[0].faintedSlots,[]);
  }
- let ordinary=draft('hard');ordinary=finishBattle(enterBattle(ordinary),'win',[0]);assert.deepEqual(challengeSurvivors(ordinary.run),[0,1,2,3,4,5]);
+ let ordinary=draft('hard');ordinary=finishBattle(enterBattle(ordinary),'win',[0]);assert.deepEqual(challengeSurvivors(ordinary.run),[0,1,2,3,4,5]);assert.equal(ordinary.run.status,'ready');
+});
+test('fainted Mega must be replaced; losing all eligible unlocked Megas ends the run',()=>{
+ let p=draft('hard','kanto',()=>0,'singles',true),oldMega=p.run.mega;
+ const megaSlot=p.run.team.findIndex(s=>occupiesMegaSlot(dex,s));
+ p=finishBattle(enterBattle(p),'win',[megaSlot]);
+ const offers=prepareRefill(p,dex,catalog,catalog,()=>.2);
+ assert.ok(refillNeedsMega(dex,offers.run));
+ assert.ok(offers.run.refillChoices.every(k=>k!==oldMega&&catalog.some(q=>q.id===k&&q.mega)));
+ const replaced=completeRefill(offers);assert.equal(replaced.run.status,'ready');assert.notEqual(replaced.run.mega,oldMega);
+ assert.equal(replaced.run.team.filter(s=>occupiesMegaSlot(dex,s)).length,1);assert.deepEqual(validateTeam(Dex,dex,replaced.run.team),[]);
+ const noMega=catalog.filter(q=>!q.mega||q.id===oldMega);
+ const failed=prepareRefill(p,dex,noMega,catalog,()=>.2);assert.equal(failed.run.status,'failed');assert.match(failed.run.reason,/No eligible unlocked Mega/);
+});
+test('when regular unlocked replacements run out, only legal run-only rentals fill vacancies',()=>{
+ let p=draft('hard','kanto',()=>0,'singles',true);const original=p.run.team,megaSlot=original.findIndex(s=>occupiesMegaSlot(dex,s)),dead=[0,1,2,3,4,5].find(i=>i!==megaSlot);
+ p=finishBattle(enterBattle(p),'win',[dead]);
+ const owned=catalog.filter(q=>q.id===p.run.mega||original.some(s=>s.species===q.set.species&&!q.mega));
+ p=prepareRefill(p,dex,owned,catalog,()=>.2);assert.equal(p.run.status,'refill');assert.ok(p.run.refillChoices.every(k=>!owned.some(q=>q.id===k)&&catalog.some(q=>q.id===k&&!q.mega)));
+ p=completeRefill(p,catalog,owned);assert.equal(p.run.status,'ready');assert.equal(challengeSurvivors(p.run).length,6);
 });
 test('simulator faint hook follows original Pokemon references after team preview reordering',()=>{
  const p=draft('hard'),team=JSON.parse(JSON.stringify(p.run.team)),opponent=makeTrainerTeam(Dex,dex,catalog,getTrainer('brock'));
@@ -358,9 +391,12 @@ test('simulator faint hook follows original Pokemon references after team previe
  assert.equal(battle.p1.active[0],refs[1]);battle.choose('p1','move 1');battle.choose('p2','move 1');assert.equal(refs[1].fainted,true);assert.deepEqual(casualties,[1]);battle.destroy();
 });
 
-test('one surviving Pokémon can advance a permanent-fainting Doubles league',()=>{
+test('one surviving Mega can continue if all regular replacements are exhausted',()=>{
  let p=draft('hard','kanto',()=>0,'doubles',true);
- p=finishBattle(enterBattle(p),'win',[0,1,2,3,4]);assert.equal(p.run.status,'ready');assert.deepEqual(challengeSurvivors(p.run),[5]);assert.equal(enterBattle(p).run.status,'battle');
+ const i=p.run.team.findIndex(s=>occupiesMegaSlot(dex,s)),dead=[0,1,2,3,4,5].filter(j=>j!==i),only=catalog.filter(q=>q.id===p.run.mega||q.set.species===p.run.team[i].species&&!q.mega);
+ p=finishBattle(enterBattle(p),'win',dead);
+ p=prepareRefill(p,dex,only,only,()=>0);
+ assert.equal(p.run.status,'ready');assert.deepEqual(challengeSurvivors(p.run),[i]);assert.equal(enterBattle(p).run.status,'battle');
 });
 
 test('permanent-fainting status persists by original slot, casualties clear it and technical retries preserve prior conditions',()=>{
@@ -369,6 +405,7 @@ test('permanent-fainting status persists by original slot, casualties clear it a
  p=finishBattle(enterBattle(p),'win',[0],conditions);
  assert.deepEqual(p.run.conditions,[null,{id:'slp',time:2},{id:'tox'},null,null,{id:'frz'}]);
  assert.deepEqual(loadProgress(JSON.stringify(p)).run.conditions,p.run.conditions);
+ p=completeRefill(p);assert.equal(p.run.status,'ready');
  assert.deepEqual(finishBattle(enterBattle(p),'error',[],Array(6).fill(null)).run.conditions,p.run.conditions);
  p=finishBattle(enterBattle(p),'win',[],Array(6).fill(null));assert.ok(p.run.conditions.every(s=>s===null));
  let ordinary=draft('hard');ordinary=finishBattle(enterBattle(ordinary),'win',[],conditions);assert.equal(ordinary.run.conditions,undefined);

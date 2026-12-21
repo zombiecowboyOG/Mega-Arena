@@ -1,6 +1,7 @@
 import {carriedStatuses,validCarriedStatuses} from './carried-status.js';
 // A draft-based regional gauntlet. A fresh engine battle restores the exact locked
-// team after victory unless permanent fainting is enabled. A loss/draw/forfeit ends it.
+// team after victory unless permanent fainting is enabled. Permanent-fainting wins
+// instead refill vacant slots through a saved replacement draft. A loss/draw/forfeit ends it.
 import {regionalRoutes} from './regional-trainers.js';
 import {getTrainer,trainerAceMega} from './trainers.js';
 import {draftOptions,draftMegas} from './team-modes.js';
@@ -183,7 +184,7 @@ export function loadProgress(raw){
   if(!Array.isArray(p.hall))p.hall=[];
   if(p.specializedHall!==undefined&&!Array.isArray(p.specializedHall))p.specializedHall=[];
   const r=p.run;
-  if(r&&(!validLeague(r.league)||!getRegion(r.region)?.trainers.length||!['draft','ready','battle','failed','complete'].includes(r.status)||!Array.isArray(r.picks)||!Array.isArray(r.choices)))p.run=null;
+  if(r&&(!validLeague(r.league)||!getRegion(r.region)?.trainers.length||!['draft','refill','ready','battle','failed','complete'].includes(r.status)||!Array.isArray(r.picks)||!Array.isArray(r.choices)))p.run=null;
   // Older runs keep their original, pre-randomization route.
   if(p.run&&!Array.isArray(p.run.route))p.run.route=[...getRegion(p.run.region).trainers];
   // A legacy run with earlier battles has no proof of a flawless clear.
@@ -206,7 +207,7 @@ export function beginRun(progress,region,difficulty,options,rng=Math.random,form
  if(!r?.trainers.length)throw Error('This regional league is not available yet.');
  if(!['singles','doubles'].includes(format))throw Error('Choose Singles or Doubles.');
  if(!['easy','normal','hard'].includes(difficulty))throw Error('Choose a difficulty.');
- if(progress.run&&['draft','ready','battle'].includes(progress.run.status))throw Error('Finish or abandon your active challenge first.');
+ if(progress.run&&['draft','refill','ready','battle'].includes(progress.run.status))throw Error('Finish or abandon your active challenge first.');
  requireRegionalMegas(region,catalog);
  if(!validLeague(league))throw Error('Choose a valid league restriction.');
  if(league){if(!dex||!leagueAvailability(dex,catalog,league).available)throw Error('Not enough eligible Pokémon or released Megas for this league.');const allowed=leagueCatalog(dex,catalog,league);if(!options.every(k=>allowed.some(p=>!p.mega&&p.id===k)))throw Error('Invalid specialized draft options.');}
@@ -233,7 +234,7 @@ export function nextTrainer(run){return routeFor(run)[run?.stage]||null;}
 export function enterBattle(progress,catalog,dex){
  const r=progress.run;if(r?.status!=='ready'||!nextTrainer(r)||!r.team)throw Error('No challenge battle is ready.');
  requireRegionalMegas(r.region,catalog);
- if(r.league)requireLeagueTeam(dex,catalog,r.league,r.team,r.mega);
+ if(r.league)requireLeagueTeam(dex,catalog,r.league,challengeSurvivors(r).map(i=>r.team[i]),r.mega,{allowShort:r.permanentFainting===true});
  if(challengeSurvivors(r).length<minimumSurvivors(formatFor(r)))throw Error('Too few surviving Pokémon for this battle format.');
  return {...progress,run:{...r,status:'battle'}};
 }
@@ -244,8 +245,8 @@ export function finishBattle(progress,outcome,casualties=[],conditions=undefined
  if(outcome!=='win')return {...progress,run:{...r,status:'failed',history,reason:outcome==='forfeit'?'Battle forfeited.':outcome==='draw'?'Battle ended in a draw.':'Battle lost.'}};
  const stage=r.stage+1,complete=stage===routeFor(r).length;
  const faintedSlots=r.permanentFainting?[...new Set([...(r.faintedSlots||[]),...casualties.filter(i=>Number.isInteger(i)&&i>=0&&i<r.team.length)])].sort((a,b)=>a-b):[];
- const insufficient=r.permanentFainting&&r.team.length-faintedSlots.length<minimumSurvivors(formatFor(r));
- const next={...progress,run:{...r,stage,status:complete?'complete':insufficient?'failed':'ready',history,reason:!complete&&insufficient?'Too few surviving Pokémon to continue this '+formatFor(r)+' league.':'',...(r.permanentFainting===undefined?{}:{faintedSlots}),...(r.permanentFainting?{conditions:carriedStatuses(conditions??r.conditions,r.team.length,faintedSlots)}:{})}};
+ const refill=r.permanentFainting&&faintedSlots.length>0;
+ const next={...progress,run:{...r,stage,status:complete?'complete':refill?'refill':'ready',history,reason:'',...(r.permanentFainting===undefined?{}:{faintedSlots}),...(r.permanentFainting?{conditions:carriedStatuses(conditions??r.conditions,r.team.length,faintedSlots)}:{})}};
  next.defeatedTrainers=trainerVictoryKeys(next);
  if(complete){
   const key=formatFor(r)==='doubles'?r.region+':doubles':r.region;
@@ -258,8 +259,74 @@ export function finishBattle(progress,outcome,casualties=[],conditions=undefined
  }
  return next;
 }
+
+const draftFamily=p=>p.family||id(p.base);
+const setBase=(catalog,set)=>catalog.find(p=>!p.mega&&regularUnlockId(p.set.species)===regularUnlockId(set.species));
+const setFamily=(catalog,set)=>{const p=setBase(catalog,set);return p?draftFamily(p):regularUnlockId(set.species);};
+
+// The six physical slots remain stable, so living sets and carried conditions do
+// not shift when replacements are drafted. Fainted slots are excluded from battles.
+function refillContext(dex,run,owned,full){
+ const banned=new Set(Array.isArray(run.bannedFamilies)?run.bannedFamilies:[]);
+ for(const i of run.faintedSlots||[])if(run.team[i])banned.add(setFamily(full,run.team[i]));
+ const survivors=challengeSurvivors(run),livingFamilies=new Set(survivors.map(i=>setFamily(full,run.team[i])));
+ const activeMega=survivors.some(i=>occupiesMegaSlot(dex,run.team[i]));
+ const regulars=c=>c.filter(p=>!p.mega&&!occupiesMegaSlot(dex,p.set)&&!banned.has(draftFamily(p))&&!livingFamilies.has(draftFamily(p)));
+ const ownedRegular=regulars(owned);
+ // Unowned regulars are run-only emergency rentals, never collection unlocks.
+ // The Mega itself must always be owned and compatible with the league.
+ const regularPool=ownedRegular.length?ownedRegular:regulars(full);
+ const megaPool=owned.filter(p=>p.mega&&!banned.has(setFamily(full,p.set))&&(
+  !livingFamilies.has(setFamily(full,p.set))&&ownedRegular.some(q=>regularUnlockId(q.set.species)===regularUnlockId(p.set.species))||
+  survivors.some(i=>regularUnlockId(run.team[i].species)===regularUnlockId(p.set.species))
+ ));
+ return {banned:[...banned],survivors,activeMega,pool:activeMega?regularPool:megaPool};
+}
+function refillOffers(pool,full,rng){
+ let remaining=[...pool],choices=[];
+ while(remaining.length&&choices.length<3){
+  const p=remaining[Math.min(remaining.length-1,Math.max(0,Math.floor(rng()*remaining.length)))];
+  choices.push(p.id);const family=setFamily(full,p.set);
+  remaining=remaining.filter(q=>setFamily(full,q.set)!==family);
+ }
+ return choices;
+}
+// Integrate previous-version saved runs (ready with fainted slots) as well as
+// new refills. Persist valid offers unchanged on reload.
+export function prepareRefill(progress,dex,owned,full=owned,rng=Math.random){
+ const r=progress.run;if(!r?.permanentFainting||!['ready','refill'].includes(r.status)||!r.faintedSlots?.length)return progress;
+ const {banned,activeMega,pool}=refillContext(dex,r,owned,full);
+ const base={...r,bannedFamilies:banned};
+ if(!pool.length){
+  const {refillChoices,...rest}=base;
+  return {...progress,run:{...rest,status:activeMega?'ready':'failed',reason:activeMega?'No eligible replacement Pokémon remain. Continue with your surviving Mega.':'No eligible unlocked Mega remains. Your Nuzlocke is over.'}};
+ }
+ const offers=Array.isArray(r.refillChoices)?r.refillChoices:[],byId=new Map(pool.map(p=>[p.id,p]));
+ const valid=offers.length>0&&offers.length<=3&&offers.every(k=>byId.has(k))&&new Set(offers.map(k=>setFamily(full,byId.get(k).set))).size===offers.length;
+ return {...progress,run:{...base,status:'refill',reason:'',refillChoices:valid?offers:refillOffers(pool,full,rng)}};
+}
+export function refillNeedsMega(dex,run){return !challengeSurvivors(run).some(i=>occupiesMegaSlot(dex,run.team[i]));}
+export function pickReplacement(progress,key,dex,owned,full=owned,personal=full,rng=Math.random){
+ const r=progress.run;if(r?.status!=='refill'||!r.refillChoices?.includes(key))throw Error('Choose one of the offered replacements.');
+ const context=refillContext(dex,r,owned,full),p=context.pool.find(p=>p.id===key);
+ if(!p)throw Error('This replacement is no longer eligible.');
+ // A surviving compatible Pokémon may take over the Mega slot, otherwise
+ // the new Mega fills a vacant slot. Existing living sets are never rerolled.
+ const promotion=p.mega?context.survivors.find(i=>regularUnlockId(r.team[i].species)===regularUnlockId(p.set.species)):undefined;
+ const slot=promotion??r.faintedSlots[0];
+ const replacement=personal.find(q=>q.id===p.id&&regularUnlockId(q.set.species)===regularUnlockId(p.set.species)&&occupiesMegaSlot(dex,q.set)===p.mega)||p;
+ const team=clone(r.team),picks=[...r.picks],conditions=carriedStatuses(r.conditions,6,r.faintedSlots);
+ team[slot]=clone(replacement.set);
+ picks[slot]=setBase(full,p.set)?.id||regularUnlockId(p.set.species);
+ // Promotion does not cure an existing survivor's carried status.
+ if(promotion===undefined)conditions[slot]=null;
+ const faintedSlots=r.faintedSlots.filter(i=>i!==slot),{refillChoices,...rest}=r;
+ const next={...progress,run:{...rest,team,picks,conditions,faintedSlots,bannedFamilies:context.banned,mega:p.mega?p.id:r.mega,status:faintedSlots.length?'refill':'ready',reason:''}};
+ return prepareRefill(next,dex,owned,full,rng);
+}
+
 export function abandonRun(progress){
- const r=progress.run;if(!r||!['draft','ready','battle'].includes(r.status))return progress;
+ const r=progress.run;if(!r||!['draft','refill','ready','battle'].includes(r.status))return progress;
  return {...progress,run:{...r,status:'failed',reason:'Challenge abandoned.'}};
 }
 export function badgesFor(progress,megaId){return Object.entries(progress.badges[megaId]||{}).map(([key,record])=>{const [id,mode]=key.split(':');const region=getRegion(id),format=mode==='doubles'?'doubles':'singles';return {...record,region,format,tier:ballTier(record),ball:ballNames[ballTier(record)],games:crestGames[id],badge:region?crestName(region,format):null};}).filter(x=>x.region);}

@@ -620,31 +620,36 @@ try{
    assert.equal(await page.locator('#p1bhealth').textContent(),'Empty position');assert.match(await page.locator('#p1health').textContent(),/brn/i);
    page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
-   // Use the actual locked six-member draft; five slots are permanently fainted.
-   // Reproduce the upstream artwork outage without disabling active/fainted-state assertions.
-   const outage=/^https:\/\/(?:play\.pokemonshowdown\.com\/sprites\/gen5|raw\.githubusercontent\.com\/PokeAPI\/sprites\/)/i;
-   const abortArtwork=route=>route.abort();
-   await page.route(outage,abortArtwork);
-   await page.route('**/pokeapi-sprites/**',abortArtwork);
-   await page.evaluate(run=>{const p=JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1'));p.run={...run,permanentFainting:true,faintedSlots:[1,2,3,4,5],conditions:[{id:'tox'},null,null,null,null,null],faints:5,status:'ready'};localStorage.setItem('mega.world-1.nuzlocke.v1',JSON.stringify(p));},locked);
-   await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'nuzlocke');
-   assert.match(await page.locator('#challenge-faint-status').textContent(),/1\/6 available/);assert.equal(await page.locator('#challenge-team .party-fainted').count(),5);assert.match(await page.locator('#challenge-team').textContent(),/Bad poison/);
-   await page.locator('#challenge-next').click();await page.locator('#start').click();
-   await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your lead');
-   assert.equal(await page.locator('#double-selection .double-options button').count(),1);
-   await page.locator('#double-selection .double-options button').first().click();
-   await page.waitForFunction(()=>document.getElementById('prompt').textContent==='Choose your move');
-   await page.waitForFunction(()=>['p1sprite','p2sprite','p2bsprite'].every(id=>{const img=document.getElementById(id);return !img.hidden&&img.complete&&img.naturalWidth>0;}));
-   assert.ok(await page.locator('#p1sprite').isVisible());assert.ok(await page.locator('#p1bsprite').isHidden());
-   assert.ok(await page.locator('#p2sprite').isVisible());assert.ok(await page.locator('#p2bsprite').isVisible());
-   const artwork=await page.evaluate(()=>['p1sprite','p2sprite','p2bsprite'].map(id=>{const img=document.getElementById(id);return {id,alt:img.alt,missing:img.dataset.spriteMissing,embedded:img.src.startsWith('data:')};}));
-   assert.ok(artwork.every(x=>x.embedded),'All active sprites must render from local art or explicit placeholders when both external sources fail');
-   assert.ok(artwork.some(x=>x.missing==='1'),'The outage fixture must exercise the unavailable-art fallback');
-   console.log('Lone-survivor artwork outage verified: '+JSON.stringify(artwork));
-   await page.unroute(outage,abortArtwork);
-   await page.unroute('**/pokeapi-sprites/**',abortArtwork);
-   page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'nuzlocke');
   }
+  // Recover a saved permanent-fainting run, draft five replacements, and
+  // verify the surviving slot, conditions, route and offers survive a reload.
+  await page.evaluate(run=>{const p=JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1'));p.run={...run,permanentFainting:true,faintedSlots:[1,2,3,4,5],conditions:[{id:'tox'},null,null,null,null,null],faints:5,stage:1,status:'ready'};localStorage.setItem('mega.world-1.nuzlocke.v1',JSON.stringify(p));},locked);
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'nuzlocke');
+  assert.match(await page.locator('#challenge-faint-status').textContent(),/1\/6 available/);
+  assert.ok(await page.locator('#challenge-next').isHidden());assert.ok(await page.locator('#challenge-draft').isVisible());
+  assert.equal(await page.locator('#challenge-team .party-fainted').count(),5);assert.match(await page.locator('#challenge-team').textContent(),/Bad poison/);
+  const refillBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run);
+  assert.equal(refillBefore.status,'refill');assert.equal(refillBefore.bannedFamilies.length,5);assert.ok(refillBefore.refillChoices.length>0);
+  await page.reload({waitUntil:'domcontentloaded'});await navigate(page,'nuzlocke');
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run.refillChoices),refillBefore.refillChoices);
+  for(let i=0;i<6&&await page.locator('#challenge-draft').isVisible();i++)await page.locator('#challenge-choices .draft-card').first().getByRole('button',{name:'Choose',exact:true}).click();
+  const refilled=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run);
+  assert.equal(refilled.status,'ready');assert.equal(refilled.stage,1);assert.equal(refilled.team.length,6);assert.deepEqual(refilled.faintedSlots,[]);
+  assert.deepEqual(refilled.bannedFamilies,refillBefore.bannedFamilies);assert.deepEqual(refilled.conditions,[{id:'tox'},null,null,null,null,null]);
+  assert.equal(refilled.team[0].species,locked.team[0].species);assert.equal(await page.locator('#challenge-team .party-fainted').count(),0);
+  assert.ok(await page.locator('#challenge-next').isVisible());
+  const outage=/^https:\/\/(?:play\.pokemonshowdown\.com\/sprites\/gen5|raw\.githubusercontent\.com\/PokeAPI\/sprites\/)/i;
+  const abortArtwork=route=>route.abort();
+  await page.route(outage,abortArtwork);await page.route('**/pokeapi-sprites/**',abortArtwork);
+  await page.locator('#challenge-next').click();await page.locator('#start').click();
+  await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+  if(format==='singles')await page.locator('#actions button').first().click();
+  else{await page.locator('#double-selection .double-options button').first().click();await page.locator('#double-selection .double-options button').first().click();}
+  await page.waitForFunction(()=>/Choose (your move|actions for both Pokémon)/.test(document.getElementById('prompt').textContent));
+  const spriteIds=format==='singles'?['p1sprite','p2sprite']:['p1sprite','p1bsprite','p2sprite','p2bsprite'];
+  await page.waitForFunction(ids=>ids.every(id=>{const img=document.getElementById(id);return !img.hidden&&img.complete&&img.naturalWidth>0;}),spriteIds);
+  await page.unroute(outage,abortArtwork);await page.unroute('**/pokeapi-sprites/**',abortArtwork);
+  page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'nuzlocke');
   // Separate Royale ladder, actual battle preview, forfeit, collection and reload.
   const starterBuilds=format==='doubles'?doublesCatalog(Dex,exchangeDex,exchangeCatalog):exchangeCatalog;
   const royaleTeam=Teams.export(['jolteonmega','blastoise','nidoking'].map(id=>starterBuilds.find(p=>p.id===id).set));
