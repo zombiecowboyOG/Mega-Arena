@@ -88,9 +88,9 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
-test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, Lapras, Machamp, Poliwrath, Espeon, Xatu, Crobat, Ariados, Beautifly, Kingdra, and Diggersby art',()=>{
+test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, Lapras, Machamp, Poliwrath, Espeon, Xatu, Crobat, Ariados, Beautifly, Kingdra, Diggersby, and Bouffalant art',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby'].includes(mega.base);
+  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby','Bouffalant'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
@@ -170,3 +170,5 @@ test('Mega Kingdra uses its approved height and weight',()=>{const dex=Dex.mod('
 
 
 test('Mega Diggersby uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const diggersby=dex.species.get('Diggersby-Mega');assert.equal(diggersby.heightm,0.9);assert.equal(diggersby.weightkg,85);});
+
+test('Mega Bouffalant uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const bouffalant=dex.species.get('Bouffalant-Mega');assert.equal(bouffalant.heightm,1.7);assert.equal(bouffalant.weightkg,185);});
