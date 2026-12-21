@@ -1,6 +1,6 @@
-# Custom Mega sprite standard (Golem refinement workflow)
+# Custom Mega sprite standard
 
-Apply to every custom Mega, including revisiting previously approved artwork. Preserve already approved design concepts unless a redesign is explicitly requested.
+Apply to every custom Mega. The user selected the original approved Mega Roserade and Mega Arcanine sprites as the gold-standard visual benchmarks. Golem remains a useful benchmark for hard surfaces and layered rock. Consult the current approved sprite reference sheet alongside the base sprite and master design. Preserve already approved designs, and do not replace artwork solely to force identical pixel density.
 
 1. Consult the latest master Mega design reference and the base species' actual site sprite. Keep recognizable anatomy, characteristic features, and silhouette while making the Mega distinctive.
 2. Compare at native resolution and at the same displayed scale against the base sprite and two or three relevant official Mega forms as represented on the site. Golem's calibration references were Mega Pidgeot, Mega Blastoise, and Mega Ampharos. Choose useful analogues for each species.
@@ -11,15 +11,14 @@ Apply to every custom Mega, including revisiting previously approved artwork. Pr
 7. Show the proposed artwork and refinements for approval before replacing earlier approved art. For retrospective passes, do not change an approved design merely for stylistic consistency; target only issues identified in comparison.
 8. Add the resolver entry, validate all four paths and the marked base fallback, update measurements and tests, run the build/test workflow, and verify deployment before declaring the change live.
 
-## Retrospective review queue
+## Current review guidance
 
-- Butterfree: review wing highlights, pixel clusters and rear occlusion; preserve turquoise features and approved wing design.
-- Arcanine: review mane and leg-fur shading/outline; do not restore discarded spirals.
-- Jolteon: check spike clusters, neck-ruff alignment, leg separation and right-facing rear.
-- Roserade: review clarity of foliage and flower clusters at game size.
-- Miltank: compare pixel density, face, udder and anatomy; preserve slightly enlarged display.
-- Carracosta: check shell planes and selective outlines; preserve exposed hooked beak and dark head markings.
-- Fearow: check feather clusters and front/rear alignment; retain approved revised pixelation.
-- Plusle: preserve its compact display; review readable facial and positive-charge details at native size.
+- Arcanine and Roserade: retain approved gold-standard artwork.
+- Butterfree: retain original approval; earlier refinement attempts were reverted.
+- Miltank and Carracosta: approved finer-pixel refinements address their former coarse appearance.
+- Golem: retain approved rock shading and crystal detailing.
+- Jolteon: if reviewed, assess electrical accents, neck-ruff shape, limb readability and controlled highlights at game size.
+- Fearow: retain approved pixelation; consider selective feather contrast only if comparison identifies an issue.
+- Plusle: preserve compact size and simple, readable features; do not add detail solely to match larger Megas.
 
-Golem is the approved baseline for the workflow, not a template for every creature's size, palette, or silhouette.
+Use the benchmarks to judge rendering, not as a universal template for size, palette, anatomy or complexity. Each proposed revision requires approval.
