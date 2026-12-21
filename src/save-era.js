@@ -10,6 +10,7 @@ export const LEGACY_SAVE_KEYS=Object.freeze([
  "mega.nuzlocke.v1",
  "mega.stats.v1",
  "mega.replays.v1",
+ "mega.active-battle.v1",
  "mega.feats.v1",
  "mega.collection.v1",
  "mega.frontier.v1",

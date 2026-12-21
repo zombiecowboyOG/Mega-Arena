@@ -52,7 +52,8 @@ test('loss, tie, forfeit and interrupted battle end the run without a crest',()=
  for(const outcome of ['loss','draw','forfeit']){
   const p=finishBattle(enterBattle(draft()),outcome);assert.equal(p.run.status,'failed');assert.equal(p.run.stage,0);assert.deepEqual(p.badges,{});
  }
- const interrupted=loadProgress(JSON.stringify(enterBattle(draft())));assert.equal(interrupted.run.status,'failed');
+ const active=enterBattle(draft()),interrupted=loadProgress(JSON.stringify(active));assert.equal(interrupted.run.status,'failed');
+ assert.equal(loadProgress(JSON.stringify(active),r=>r.id===active.run.id).run.status,'battle');
  assert.equal(abandonRun(draft()).run.status,'failed');
 });
 test('technical failures retry the same opponent; a duplicate win cannot advance a completed battle',()=>{

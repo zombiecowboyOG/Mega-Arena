@@ -36,7 +36,7 @@ export function createShinyBattle(collection,{rng=Math.random,onUnlock=()=>{},en
   enter(key,name,side='p1'){
    if(!enabled||side!=='p1'||!key||seen.has(key))return false;
    seen.add(key);
-   if(hasShiny(collection,key)||rng()>=1/SHINY_ODDS)return false;
+   if(hasShiny(collection,key)||rng(key)>=1/SHINY_ODDS)return false;
    collection.unlocked[key]=true;selected.set(key,true);discoveries.set(key,name);
    onUnlock(key);return true;
   },

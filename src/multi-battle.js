@@ -132,7 +132,7 @@ export function chooseMultiAI(dex,battle,side,r,difficulty='normal',rng=Math.ran
 }
 // Own stream requests are authoritative. AI sees public active species/HP only;
 // no opponent sets or private requests are used in its scoring.
-export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest=()=>{},onLine=()=>{},onEnd=()=>{},onError=()=>{},onEntry=()=>{},onChoice=()=>{},royal=false,onStandings=()=>{},chooseAI=chooseMultiAI}){
+export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest=()=>{},onLine=()=>{},onEnd=()=>{},onError=()=>{},onEntry=()=>{},onChoice=()=>{},royal=false,onStandings=()=>{},chooseAI=chooseMultiAI,journal=null}){
  const stream=new BattleStreams.BattleStream({},dex),streams=BattleStreams.getPlayerStreams(stream);
  const observers=Object.fromEntries(keys.filter(k=>k!=='p1').map(k=>[k,new ArenaAI(streams[k],dex,stream,{difficulty,ownSide:k})]));
  const lastAIChoice=new Map(),aiRecovery=new Map();
@@ -141,7 +141,7 @@ export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest
  function done(outcome,result=null){if(ended)return;ended=true;close();onEnd(outcome,result);}
  function checkRoyal(side='p1'){if(!royal||!hasFaint||!stream.battle)return false;const rows=scoring.standings(stream.battle);onStandings(rows);const result=royalPending||royalResult(rows);if(!result)return false;royalPending=result;if(side==='p1')done(result.outcome,result);else if(royalTimer===null)royalTimer=setTimeout(()=>{if(live)done(result.outcome,result);},0);return true;}
  const fail=e=>{if(!live)return;console.error('Four-trainer battle error:',e?.stack||String(e),'Last AI actions:',JSON.stringify(Object.fromEntries(lastAIChoice)));close();onError(e);};
- async function write(side,command){if(live)await streams[side].write(command);}
+ async function write(side,command){if(live)await streams[side].write(journal?journal.command(side,command):command);}
  async function read(side){for await(const chunk of streams[side]){if(!live)return;for(const line of String(chunk).split('\n')){
   if(!live)return;
   observers[side]?.observe(line);
@@ -172,7 +172,7 @@ export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest
  return {get battle(){return stream.battle;},get request(){return request;},async start(){
   try{if(keys.some(k=>!streams[k]))throw Error('The installed simulator does not expose all four player streams.');
    for(const k of keys)read(k).catch(fail);
-   await streams.omniscient.write('>start '+JSON.stringify({formatid:royal?'gen9megaarenabattleroyal':'gen9megaarenamulti'}));
+   await streams.omniscient.write('>start '+JSON.stringify({formatid:royal?'gen9megaarenabattleroyal':'gen9megaarenamulti',...(journal?{seed:journal.seed}:{})}));
    stream.battle.megaArenaShinyEntry=p=>{if(p.side.id==='p1')onEntry(p.set.species);};
    if(royal)stream.battle.megaArenaRoyalFaint=(p,source)=>{hasFaint=true;scoring.faint(p,source);};
    await streams.omniscient.write(keys.map(k=>'>player '+k+' '+JSON.stringify({name:names[k],team:Teams.pack(teams[k])})).join('\n'));

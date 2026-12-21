@@ -11,7 +11,7 @@ test('Tower fixes size, team and level; Factory offers three legal distinct-part
 });
 test('streak progresses only on wins; interruption, draw and loss end it, technical error retries',()=>{
  const p=tower(),battle=enterFrontier(p);assert.ok(validFrontier(battle,{allowBattle:true}));assert.equal(validFrontier(battle),false);
- assert.equal(loadFrontier(JSON.stringify(battle)).run.status,'failed');assert.equal(finishFrontier(battle,'error').run.status,'ready');
+ assert.equal(loadFrontier(JSON.stringify(battle)).run.status,'failed');assert.equal(loadFrontier(JSON.stringify(battle),r=>r.id===battle.run.id).run.status,'battle');assert.equal(finishFrontier(battle,'error').run.status,'ready');
  for(const outcome of ['loss','draw','forfeit']){const next=finishFrontier(battle,outcome);assert.equal(next.run.status,'failed');assert.equal(next.run.wins,0);assert.equal(frontierRewardSources(next).length,0);}
  assert.equal(abandonFrontier(p).run.status,'failed');
  assert.equal(finishFrontier(p,'win'),p);

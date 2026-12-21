@@ -358,9 +358,9 @@ export function validFrontier(p,{allowBattle=false}={}){
  if(r.team===null)return r.status==='failed'&&r.wins===0&&r.mega===null;
  return validTeam(r.team,r.format,r.facility)&&(r.status==='complete'?r.wins===frontierThresholds(r.facility).gold:r.wins<frontierThresholds(r.facility).gold);
 }
-export function loadFrontier(raw){
+export function loadFrontier(raw,canResume=()=>false){
  try{const p=JSON.parse(raw);if(validFrontier(p,{allowBattle:true})){
-  if(p.run?.status==='battle')p.run={...p.run,status:'failed',reason:'Battle interrupted; streak ended.'};
+  if(p.run?.status==='battle'&&!canResume(p.run))p.run={...p.run,status:'failed',reason:'Battle interrupted; streak ended.'};
   return p;
  }}catch{}return freshFrontier();
 }

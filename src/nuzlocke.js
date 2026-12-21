@@ -177,7 +177,7 @@ export function hallSummary(progress){
  const totalClears=Object.values(progress.badges||{}).reduce((sum,records)=>sum+Object.values(records).reduce((n,r)=>n+(r.clears||0),0),0);
  return {recorded:rows.length,legacyUnrecorded:Math.max(0,totalClears-rows.length),singles:rows.filter(r=>r.format==='singles').length,doubles:rows.filter(r=>r.format==='doubles').length,master:rows.filter(r=>r.tier==='masterball').length,regions:new Set(rows.map(r=>r.region)).size};
 }
-export function loadProgress(raw){
+export function loadProgress(raw,canResume=()=>false){
  try{
   const p=JSON.parse(raw);
   if(p?.version!==1||!p.badges||typeof p.badges!=='object')return freshProgress();
@@ -196,8 +196,8 @@ export function loadProgress(raw){
   if(p.run){p.run.id=p.run.id||runID();const entries=p.run.league?(p.specializedHall??=[]):p.hall;if(p.run.status==='complete'&&Array.isArray(p.run.team)&&p.run.team.length===6&&p.run.mega&&p.run.stage===routeFor(p.run).length&&!entries.some(h=>h.id===p.run.id))entries.push(hallEntry(p.run,p.run.completedAt||null));}
   if(p.run&&p.run.permanentFainting===true&&!validFaintedSlots(p.run.faintedSlots)){p.run.status='failed';p.run.reason='Invalid permanent-fainting record; start a new run.';p.run.faintedSlots=[];}
   if(p.run?.permanentFainting&&p.run.conditions!==undefined){if(!validCarriedStatuses(p.run.conditions,6)){p.run.status='failed';p.run.reason='Invalid persistent status record; start a new run.';delete p.run.conditions;}else p.run.conditions=carriedStatuses(p.run.conditions,6,p.run.faintedSlots||[]);}
-  // No battle resumption is supported. Refreshing during a battle counts as forfeiting.
-  if(p.run?.status==='battle'){p.run.status='failed';p.run.reason='Battle interrupted by reload or closing the page.';}
+  // Legacy interrupted battles without a reconstructable checkpoint cannot resume.
+  if(p.run?.status==='battle'&&!canResume(p.run)){p.run.status='failed';p.run.reason='Battle interrupted by reload or closing the page.';}
   p.defeatedTrainers=trainerVictoryKeys(p);
   return p;
  }catch{return freshProgress();}

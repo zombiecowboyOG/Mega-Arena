@@ -222,7 +222,35 @@ try{
   assert.deepEqual(previewSeen,['charizard'],'Team preview must not count as an encounter');
 
   assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
+  // Browser reload must preserve the actual active battle, not merely its run.
+  const resumePreview=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.active-battle.v1')));
+  assert.equal(resumePreview.config.mode,'challenge');
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+  await assertCurrentTab(page,'battle');
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run.status),'battle');
+  if(format==='singles')await page.locator('#actions button').first().click();
+  else{await page.locator('#double-selection .double-options button').first().click();await page.locator('#double-selection .double-options button').first().click();}
+  await page.waitForFunction(()=>/Choose (your move|actions for both Pokémon)/.test(document.getElementById('prompt').textContent));
+  const beforeResume=await page.locator('#p1health,#p2health,#p1bhealth,#p2bhealth').allTextContents();
+  const savedAfterLead=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.active-battle.v1')));
+  assert.equal(savedAfterLead.id,resumePreview.id);assert.deepEqual(savedAfterLead.seed,resumePreview.seed);assert.ok(savedAfterLead.commands.p1.length>0);
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>/Choose (your move|actions for both Pokémon)/.test(document.getElementById('prompt').textContent));
+  assert.deepEqual(await page.locator('#p1health,#p2health,#p1bhealth,#p2bhealth').allTextContents(),beforeResume);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.active-battle.v1')).commands.p1),savedAfterLead.commands.p1);
+  if(format==='singles'){
+   // Verify a resolved turn (damage, conditions, turn count), not just the preview.
+   await page.locator('#actions .battle-move:not([disabled])').first().click();
+   await page.waitForFunction(()=>/Choose your move|Choose a replacement/.test(document.getElementById('prompt').textContent));
+   const turnState=await page.locator('#p1health,#p2health,#prompt').allTextContents();
+   const resolved=await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.active-battle.v1')));
+   assert.ok(resolved.commands.p1.length>savedAfterLead.commands.p1.length);
+   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#stop').disabled===false&&/Choose your move|Choose a replacement/.test(document.getElementById('prompt').textContent)&&JSON.parse(localStorage.getItem('mega.world-1.active-battle.v1')).commands.p1.length>=2);
+   // Wait for replay catch-up, since an intermediate request can be presented briefly.
+   await page.waitForFunction(expected=>['p2health','p1health','prompt'].map(id=>document.getElementById(id).textContent).join('|')===expected.join('|'),turnState);
+   assert.deepEqual(await page.locator('#p1health,#p2health,#prompt').allTextContents(),turnState);
+  }
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mega.world-1.active-battle.v1')),null);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run.status),'failed');
   let recorded=await page.evaluate(()=>localStorage.getItem('mega.world-1.stats.v1'));
   assert.ok(Object.values(JSON.parse(recorded).rows).some(row=>row.mode==='challenge'&&row.forfeits===1));
@@ -376,6 +404,8 @@ try{
   await page.locator('#frontier-next').click();await page.locator('#start').click();
   await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')).run.status),'battle');
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+  await assertCurrentTab(page,'battle');assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')).run.status),'battle');
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'frontier');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.frontier.v1')).run.status),'failed');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.stats.v1')).rows),JSON.parse(beforeFrontier).rows);
@@ -675,6 +705,8 @@ try{
   assert.match(await page.locator('#pwt-progress').textContent(),/Round 1\/3/);assert.equal(await page.locator('#pwt-bracket .panel').count(),3);
   await page.locator('#pwt-next').click();await page.locator('#start').click();await page.waitForFunction(()=>['Choose your lead','Choose two leads'].includes(document.getElementById('prompt').textContent));
   assert.match(await page.locator('#arena-message').textContent(),/wants to battle/);
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>/Choose (your lead|two leads)/.test(document.getElementById('prompt').textContent));
+  await assertCurrentTab(page,'battle');assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.pwt.v1')).run.status),'battle');
   page.once('dialog',d=>d.accept());await page.locator('#stop').click();await assertCurrentTab(page,'pwt');assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.pwt.v1')).run.status),'failed');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.replays.v1')).replays[0].mode),'pwt');
   // Restricted drafts use the actual UI and stay separate from standard progress.
@@ -740,6 +772,9 @@ try{
   await page.locator('#multi-actions button').first().click();await page.waitForFunction(()=>document.querySelector('#multi-status').textContent==='Choose your move or switch.');
   assert.equal(await page.locator('#multi-p1 progress,#multi-p2 progress,#multi-p3 progress,#multi-p4 progress').count(),4);
   assert.ok(await page.locator('#multi-actions input[type="checkbox"]').count());
+  const beforeMultiResume=await page.locator('#multi-p1,#multi-p2,#multi-p3,#multi-p4').allTextContents();
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#multi-status').textContent==='Choose your move or switch.');
+  await assertCurrentTab(page,'multi');assert.deepEqual(await page.locator('#multi-p1,#multi-p2,#multi-p3,#multi-p4').allTextContents(),beforeMultiResume);
   const attack=page.locator('#multi-actions button').filter({hasText:'→'}).first();if(await attack.count())await attack.click();else await page.locator('#multi-actions button').first().click();
   await page.waitForFunction(()=>document.querySelector('#multi-actions button')||document.querySelector('#multi-stop').hidden);
   if(await page.locator('#multi-stop').isVisible()){page.once('dialog',d=>d.accept());await page.locator('#multi-stop').click();}
@@ -757,6 +792,9 @@ try{
   assert.equal(await page.locator('#royal-scores li').count(),4);
   assert.equal(await page.locator('#multi-p1 progress,#multi-p2 progress,#multi-p3 progress,#multi-p4 progress').count(),4);
   assert.equal((await page.locator('#multi-actions button').allTextContents()).some(s=>s.includes('(ally)')),false);
+  const beforeRoyalResume=await page.locator('#royal-scores li').allTextContents();
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#multi-status').textContent==='Choose your move or switch.');
+  await assertCurrentTab(page,'battleroyal');assert.deepEqual(await page.locator('#royal-scores li').allTextContents(),beforeRoyalResume);
   await page.locator('#multi-actions button').filter({hasText:'→'}).first().click();
   await page.waitForFunction(()=>document.querySelector('#multi-actions button')||document.querySelector('#multi-stop').hidden);
   if(await page.locator('#multi-stop').isVisible()){page.once('dialog',d=>d.accept());await page.locator('#multi-stop').click();}

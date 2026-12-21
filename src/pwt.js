@@ -50,7 +50,7 @@ export function validPwt(p){
  const r=p.run;
  return !!r&&typeof r.id==='string'&&r.id.length>0&&validDivision(r.division)&&validFormat(r.format)&&validTeam(r.team,r.format)&&typeof r.mega==='string'&&!!r.mega&&Array.isArray(r.entrants)&&r.entrants.length===7&&r.entrants.every(k=>!!lookup(k)&&pwtPool(r.division).some(t=>t.key===lookup(k).key))&&new Set(r.entrants.map(k=>owner(lookup(k)))).size===7&&count(r.seed)&&r.seed<=0xffffffff&&count(r.round)&&r.round<=3&&['ready','battle','failed','complete'].includes(r.status)&&(r.status==='complete'?r.round===3:r.round<3);
 }
-export function loadPwt(raw){try{const p=JSON.parse(raw);if(validPwt(p)){if(p.run?.status==='battle')p.run={...p.run,status:'failed'};return p;}}catch{}return freshPwt();}
+export function loadPwt(raw,canResume=()=>false){try{const p=JSON.parse(raw);if(validPwt(p)){if(p.run?.status==='battle'&&!canResume(p.run))p.run={...p.run,status:'failed'};return p;}}catch{}return freshPwt();}
 // The endgame collection loop requires both formats of every major mode.
 export function pwtEndgameStatus(challenge,frontier,royale,pwt){
  const regional=new Set((challenge?.hall||[]).map(h=>h.region+':'+(h.format==='doubles'?'doubles':'singles')));
