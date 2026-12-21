@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-  "workflowRun": "50123540718",
+  "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+  "workflowRun": "50717915428",
   "summary": [
     {
       "focus": "raichualolamega",
@@ -139,8 +139,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "raichualolamega",
@@ -279,8 +279,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "raichualolamega",
@@ -419,148 +419,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
-    },
-    {
-      "focus": "sandslashalolamega",
-      "format": "doubles",
-      "variant": "control",
-      "set": {
-        "species": "Sandslash-Alola",
-        "item": "Sandslashite",
-        "ability": "Slush Rush",
-        "nature": "Adamant",
-        "evs": {
-          "hp": 252,
-          "atk": 252,
-          "spd": 4
-        },
-        "moves": [
-          "Icicle Crash",
-          "Iron Head",
-          "Rock Slide",
-          "Protect"
-        ],
-        "level": 100,
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        }
-      },
-      "stats": {
-        "hp": 75,
-        "atk": 130,
-        "def": 145,
-        "spa": 35,
-        "spd": 85,
-        "spe": 80
-      },
-      "megaTypes": [
-        "Ice",
-        "Steel"
-      ],
-      "megaAbility": "Shard Scatter",
-      "games": 100,
-      "wins": 41,
-      "losses": 59,
-      "draws": 0,
-      "limited": 0,
-      "winRate": 41,
-      "transformed": 97,
-      "survived": 27,
-      "transformedCompleted": 97,
-      "averageDamage": 59.606766776558985,
-      "averageTurns": 12.58,
-      "averageActivations": 0.5670103092783505,
-      "rolePerformance": {
-        "samples": 97,
-        "totals": {
-          "activeTurns": 237,
-          "switchIns": 27,
-          "attackAttempts": 153,
-          "damagingActions": 124,
-          "directKOs": 55,
-          "setupKOs": 0,
-          "revengeKOs": 11,
-          "priorityKOs": 0,
-          "physicalTaken": 2397.74011299435,
-          "specialTaken": 4791.242937853107,
-          "healing": 0,
-          "allyHealing": 0,
-          "friendlyDamage": 0,
-          "selfBoostStages": 0,
-          "allyBoostStages": 0,
-          "foeDebuffStages": 0,
-          "foeStatuses": 1,
-          "protectionEvents": 81,
-          "pivotExits": 0,
-          "hazardsSet": 0,
-          "hazardsRemoved": 0,
-          "hazardDamage": 0,
-          "damage": 5781.856377326221,
-          "multiKOBattles": 13
-        },
-        "averages": {
-          "activeTurns": 2.443298969072165,
-          "switchIns": 0.27835051546391754,
-          "attackAttempts": 1.577319587628866,
-          "damagingActions": 1.2783505154639174,
-          "directKOs": 0.5670103092783505,
-          "setupKOs": 0,
-          "revengeKOs": 0.1134020618556701,
-          "priorityKOs": 0,
-          "physicalTaken": 24.718970237055157,
-          "specialTaken": 49.39425709126915,
-          "healing": 0,
-          "allyHealing": 0,
-          "friendlyDamage": 0,
-          "selfBoostStages": 0,
-          "allyBoostStages": 0,
-          "foeDebuffStages": 0,
-          "foeStatuses": 0.010309278350515464,
-          "protectionEvents": 0.8350515463917526,
-          "pivotExits": 0,
-          "hazardsSet": 0,
-          "hazardsRemoved": 0,
-          "hazardDamage": 0,
-          "damage": 59.606766776558985,
-          "multiKOBattles": 0.13402061855670103
-        },
-        "damagePerAttack": 37.78991096291648
-      },
-      "roomMetrics": {
-        "samples": 100,
-        "totals": {
-          "roomStarts": 22,
-          "ownSetterStarts": 3,
-          "activeTurns": 21,
-          "attacks": 12,
-          "damage": 439.88959048801667,
-          "kos": 7,
-          "partnerTurns": 0
-        },
-        "roomGames": 17,
-        "ownSetterGames": 3,
-        "megaRoomGames": 11,
-        "averages": {
-          "roomStarts": 0.22,
-          "ownSetterStarts": 0.03,
-          "activeTurns": 0.21,
-          "attacks": 0.12,
-          "damage": 4.398895904880167,
-          "kos": 0.07,
-          "partnerTurns": 0
-        }
-      },
-      "movesUsed": {},
-      "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "sandslashalolamega",
@@ -699,8 +559,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "sandslashalolamega",
@@ -839,8 +699,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "dugtrioalolamega",
@@ -979,8 +839,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "dugtrioalolamega",
@@ -1119,8 +979,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "dugtrioalolamega",
@@ -1259,8 +1119,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "persianalolamega",
@@ -1399,8 +1259,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "persianalolamega",
@@ -1539,8 +1399,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "mukalolamega",
@@ -1679,8 +1539,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "mukalolamega",
@@ -1819,8 +1679,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "mukalolamega",
@@ -1959,8 +1819,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "exeggutoralolamega",
@@ -2099,8 +1959,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "exeggutoralolamega",
@@ -2239,8 +2099,8 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     },
     {
       "focus": "exeggutoralolamega",
@@ -2379,11 +2239,16 @@
       },
       "movesUsed": {},
       "errors": [],
-      "sourceCommit": "17d28e7e9368d12ab8ea36be45e7e572fbcbfab3",
-      "workflowRun": "50123540718"
+      "sourceCommit": "deb6471a3af4b93c875fd007089f4da32f98816f",
+      "workflowRun": "50717915428"
     }
   ],
   "missing": [
+    {
+      "focus": "sandslashalolamega",
+      "format": "doubles",
+      "variant": "control"
+    },
     {
       "focus": "dugtrioalolamega",
       "format": "singles",
