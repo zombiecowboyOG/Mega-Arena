@@ -88,9 +88,9 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
-test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, Lapras, Machamp, Poliwrath, and Espeon art',()=>{
+test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, Lapras, Machamp, Poliwrath, Espeon, and Xatu art',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon'].includes(mega.base);
+  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
@@ -155,3 +155,5 @@ test('Mega Machamp uses its approved height and weight',()=>{const dex=Dex.mod('
  test('Mega Poliwrath uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const poliwrath=dex.species.get('Poliwrath-Mega');assert.equal(poliwrath.heightm,1.6);assert.equal(poliwrath.weightkg,84);});
 
 test('Mega Espeon uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const espeon=dex.species.get('Espeon-Mega');assert.equal(espeon.heightm,1.1);assert.equal(espeon.weightkg,29.5);});
+
+test('Mega Xatu uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const xatu=dex.species.get('Xatu-Mega');assert.equal(xatu.heightm,1.8);assert.equal(xatu.weightkg,24);});
