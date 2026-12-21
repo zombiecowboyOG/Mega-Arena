@@ -819,13 +819,12 @@ function renderChallenge(){
   $('challenge-round').textContent=needMega?'Draft a replacement Mega':'Replacement draft · '+challengeSurvivors(r).length+' of 6 Pokémon';
   for(const i of challengeSurvivors(r)){const set=r.team[i],p=full.find(q=>q.id===r.mega&&occupiesMegaSlot(dex,set)&&id(q.set.species)===id(set.species));picks.append(refButton('species',p?.label||set.species,displaySpecies(p?.label||set.species)));}
   for(const key of r.refillChoices||[]){
-   const p=full.find(q=>q.id===key);if(!p)continue;const chosen=personal.find(q=>q.id===key)||p;
+   const p=builds.find(q=>q.id===key);if(!p)continue;const chosen=personal.find(q=>q.id===key)||p;
    const card=renderDraftCard(chosen,()=>{try{
     if(session)throw Error('Finish the current battle first.');
     const next=pickReplacement(challengeProgress,key,dex,challengeBuilds(r),full,personal);requireValidTeam(Dex,dex,challengeSurvivors(next.run).map(i=>next.run.team[i]));saveChallenge(next);
    }catch(e){$('challenge-status').textContent=e.message;}});
-   if(!builds.some(q=>q.id===key))card.append(element('small','Run-only rental'));
-   else if(p.mega&&challengeSurvivors(r).some(i=>regularUnlockId(r.team[i].species)===regularUnlockId(p.set.species)))card.append(element('small','Promote surviving teammate'));
+   if(p.mega&&challengeSurvivors(r).some(i=>regularUnlockId(r.team[i].species)===regularUnlockId(p.set.species)))card.append(element('small','Promote surviving teammate'));
    choices.append(card);
   }
  }else if(draft&&!paused){

@@ -273,14 +273,13 @@ function refillContext(dex,run,owned,full){
  const activeMega=survivors.some(i=>occupiesMegaSlot(dex,run.team[i]));
  const regulars=c=>c.filter(p=>!p.mega&&!occupiesMegaSlot(dex,p.set)&&!banned.has(draftFamily(p))&&!livingFamilies.has(draftFamily(p)));
  const ownedRegular=regulars(owned);
- // Unowned regulars are run-only emergency rentals, never collection unlocks.
- // The Mega itself must always be owned and compatible with the league.
- const regularPool=ownedRegular.length?ownedRegular:regulars(full);
+ // All replacements must be owned and compatible with the league. The full
+ // catalog is used only for family identity, never as a replacement pool.
  const megaPool=owned.filter(p=>p.mega&&!banned.has(setFamily(full,p.set))&&(
   !livingFamilies.has(setFamily(full,p.set))&&ownedRegular.some(q=>regularUnlockId(q.set.species)===regularUnlockId(p.set.species))||
   survivors.some(i=>regularUnlockId(run.team[i].species)===regularUnlockId(p.set.species))
  ));
- return {banned:[...banned],survivors,activeMega,pool:activeMega?regularPool:megaPool};
+ return {banned:[...banned],survivors,activeMega,pool:activeMega?ownedRegular:megaPool};
 }
 function refillOffers(pool,full,rng){
  let remaining=[...pool],choices=[];
@@ -299,7 +298,7 @@ export function prepareRefill(progress,dex,owned,full=owned,rng=Math.random){
  const base={...r,bannedFamilies:banned};
  if(!pool.length){
   const {refillChoices,...rest}=base;
-  return {...progress,run:{...rest,status:activeMega?'ready':'failed',reason:activeMega?'No eligible replacement Pokémon remain. Continue with your surviving Mega.':'No eligible unlocked Mega remains. Your Nuzlocke is over.'}};
+  return {...progress,run:{...rest,status:activeMega?'ready':'failed',reason:activeMega?'No eligible unlocked replacement Pokémon remain. Continue with your remaining team.':'No eligible unlocked Mega remains. Your Nuzlocke is over.'}};
  }
  const offers=Array.isArray(r.refillChoices)?r.refillChoices:[],byId=new Map(pool.map(p=>[p.id,p]));
  const valid=offers.length>0&&offers.length<=3&&offers.every(k=>byId.has(k))&&new Set(offers.map(k=>setFamily(full,byId.get(k).set))).size===offers.length;

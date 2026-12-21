@@ -372,12 +372,15 @@ test('fainted Mega must be replaced; losing all eligible unlocked Megas ends the
  const noMega=catalog.filter(q=>!q.mega||q.id===oldMega);
  const failed=prepareRefill(p,dex,noMega,catalog,()=>.2);assert.equal(failed.run.status,'failed');assert.match(failed.run.reason,/No eligible unlocked Mega/);
 });
-test('when regular unlocked replacements run out, only legal run-only rentals fill vacancies',()=>{
+test('when unlocked replacements run out, vacancies remain and no unowned Pokémon are offered',()=>{
  let p=draft('hard','kanto',()=>0,'singles',true);const original=p.run.team,megaSlot=original.findIndex(s=>occupiesMegaSlot(dex,s)),dead=[0,1,2,3,4,5].find(i=>i!==megaSlot);
  p=finishBattle(enterBattle(p),'win',[dead]);
  const owned=catalog.filter(q=>q.id===p.run.mega||original.some(s=>s.species===q.set.species&&!q.mega));
- p=prepareRefill(p,dex,owned,catalog,()=>.2);assert.equal(p.run.status,'refill');assert.ok(p.run.refillChoices.every(k=>!owned.some(q=>q.id===k)&&catalog.some(q=>q.id===k&&!q.mega)));
- p=completeRefill(p,catalog,owned);assert.equal(p.run.status,'ready');assert.equal(challengeSurvivors(p.run).length,6);
+ // Even with the full roster available for family lookups, unowned forms are never offered.
+ p=prepareRefill(p,dex,owned,catalog,()=>.2);assert.equal(p.run.status,'ready');assert.equal(p.run.refillChoices,undefined);
+ assert.deepEqual(p.run.faintedSlots,[dead]);assert.equal(challengeSurvivors(p.run).length,5);
+ assert.match(p.run.reason,/No eligible unlocked replacement/);assert.equal(enterBattle(p).run.status,'battle');
+ assert.throws(()=>pickReplacement(p,'charizard',dex,owned,catalog),/offered replacements/);
 });
 test('simulator faint hook follows original Pokemon references after team preview reordering',()=>{
  const p=draft('hard'),team=JSON.parse(JSON.stringify(p.run.team)),opponent=makeTrainerTeam(Dex,dex,catalog,getTrainer('brock'));
