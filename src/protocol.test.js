@@ -88,9 +88,9 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
-test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, and Nidoking art',()=>{
+test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, and Lapras art',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking'].includes(mega.base);
+  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
@@ -147,3 +147,5 @@ test('Mega Vileplume uses its approved height and weight',()=>{const dex=Dex.mod
 test('Mega Muk uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const muk=dex.species.get('Muk-Mega');assert.equal(muk.heightm,1.8);assert.equal(muk.weightkg,85);});
 
 test('Mega Nidoking uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const nidoking=dex.species.get('Nidoking-Mega');assert.equal(nidoking.heightm,2);assert.equal(nidoking.weightkg,120);});
+
+test('Mega Lapras uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const lapras=dex.species.get('Lapras-Mega');assert.equal(lapras.heightm,3.2);assert.equal(lapras.weightkg,380);});
