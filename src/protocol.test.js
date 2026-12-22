@@ -88,14 +88,14 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
-test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, Lapras, Machamp, Poliwrath, Espeon, Xatu, Crobat, Ariados, Beautifly, Kingdra, Diggersby, Bouffalant, Emolga, Leavanny, and Mamoswine art',()=>{
+test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, Lapras, Machamp, Poliwrath, Espeon, Xatu, Crobat, Ariados, Beautifly, Kingdra, Diggersby, Bouffalant, Emolga, Leavanny, Mamoswine, and Sirfetch’d art',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby','Bouffalant','Emolga','Leavanny','Mamoswine'].includes(mega.base);
+  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby','Bouffalant','Emolga','Leavanny','Mamoswine','Sirfetch’d'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
    const base=spriteURL(mega.base,back,options);
-   const file=mega.base.toLowerCase()+'-mega'+(back?'-back':'')+(shiny?'-shiny':'');
+   const file=mega.base.toLowerCase().replace(/[^a-z0-9-]/g,'')+'-mega'+(back?'-back':'')+(shiny?'-shiny':'');
    for(const form of forms){
     assert.equal(spriteURL(form,back,options),dedicated?'./sprites/'+file+'.png':base,form);
     assert.equal(spriteNeedsMegaMark(form,back,options),!dedicated,form);
