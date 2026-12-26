@@ -56,10 +56,10 @@ test('Mega Raichu X and Y use dedicated bundled Gen V artwork',()=>{
 });
 
 
-function checkPNG(file){
+function checkPNG(file,canvas=96){
  const data=readFileSync(new URL('../public/sprites/'+file+'.png',import.meta.url));
  const png=PNG.sync.read(data);
- assert.equal(png.width,96,file);assert.equal(png.height,96,file);
+ assert.equal(png.width,canvas,file);assert.equal(png.height,canvas,file);
  let opaque=0,transparent=0;
  for(let i=3;i<png.data.length;i+=4){if(png.data[i])opaque++;else transparent++}
  assert.ok(opaque>0&&transparent>0,file+' must be a visible transparent battle sprite');
@@ -88,9 +88,9 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
  assert.equal(spriteURL('Meowstic-M-Mega',true),spriteURL('Meowstic-F-Mega',true));
 });
 
-test('custom Megas use marked base sprites in both palettes and views, except for dedicated Butterfree, Arcanine, Jolteon, Roserade, Miltank, Carracosta, Fearow, Plusle, Golem, Vileplume, Muk, Nidoking, Lapras, Machamp, Poliwrath, Espeon, Xatu, Crobat, Ariados, Beautifly, Kingdra, Diggersby, Bouffalant, Emolga, Leavanny, Mamoswine, and Sirfetch’d art',()=>{
+test('custom Megas use marked base sprites in both palettes and views, except where dedicated approved artwork is available',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby','Bouffalant','Emolga','Leavanny','Mamoswine','Sirfetch’d'].includes(mega.base);
+  const dedicated=['Butterfree','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby','Bouffalant','Emolga','Leavanny','Mamoswine','Sirfetch’d','Hitmonlee','Hitmonchan','Weezing','Weezing-Galar','Seaking'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
@@ -102,7 +102,7 @@ test('custom Megas use marked base sprites in both palettes and views, except fo
    }
    assert.equal(spriteNeedsMegaMark(mega.base,back,options),false,mega.base);
    if(dedicated){
-    checkPNG(file);
+    checkPNG(file,mega.base==='Weezing-Galar'?112:96);
     assert.equal(spriteURL(mega.name,back,{shiny,fallback:true}),base);
     assert.equal(spriteNeedsMegaMark(mega.name,back,{shiny,fallback:true}),true);
    }
@@ -174,3 +174,19 @@ test('Mega Diggersby uses its approved height and weight',()=>{const dex=Dex.mod
 test('Mega Bouffalant uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const bouffalant=dex.species.get('Bouffalant-Mega');assert.equal(bouffalant.heightm,1.7);assert.equal(bouffalant.weightkg,185);});
 
 test('Mega Emolga uses its approved height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));const emolga=dex.species.get('Emolga-Mega');assert.equal(emolga.heightm,0.5);assert.equal(emolga.weightkg,7.5);});
+
+
+test('Volume 10 approved normal and shiny sprite pairs preserve binary alpha and native geometry',()=>{
+ for(const [name,canvas] of [['hitmonlee',96],['hitmonchan',96],['weezing',96],['weezing-galar',112],['seaking',96]]){
+  for(const back of [false,true]){
+   const stem=name+'-mega'+(back?'-back':'');
+   const normal=PNG.sync.read(checkPNG(stem,canvas));
+   const shiny=PNG.sync.read(checkPNG(stem+'-shiny',canvas));
+   for(let i=3;i<normal.data.length;i+=4){
+    assert.ok(normal.data[i]===0||normal.data[i]===255,stem+' alpha must be binary');
+    assert.equal(shiny.data[i],normal.data[i],stem+' shiny silhouette must match');
+   }
+   assert.notDeepEqual(normal.data,shiny.data,stem+' shiny must have distinct colors');
+  }
+ }
+});
