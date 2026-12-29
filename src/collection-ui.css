@@ -1,0 +1,77 @@
+/* Phase 5: collection workspace, scoped away from battle layouts. */
+#teams .team-workspace-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;margin:0 0 12px;border:1px solid var(--line);background:var(--surface);border-radius:14px}
+#teams .team-workspace-nav button{min-width:0;padding:7px 4px;font-size:12px;font-weight:700;background:#1c3047;border-color:#405870}
+#teams :is(#team-library-heading,#team-count,#build-picker-heading,#draft-heading){scroll-margin-top:16px;overflow-wrap:anywhere}
+#teams .team-library .toolbar,#teams .starter-draft .toolbar,#teams .builder .toolbar{gap:6px}
+#teams .team-library-fields{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#teams .team-library :is(select,input),#teams .builder :is(select,input),#teams .starter-draft select,#teams #collection-redeem select{max-width:100%;min-width:0;min-height:44px}
+#teams #team-editor-status{display:table;padding:4px 8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;color:var(--muted);font-weight:700}
+#teams #team-editor-status[data-state=saved]{color:var(--accent);border-color:#437a72}
+#teams #team-editor-status[data-state=dirty]{color:#f5c66d;border-color:#977b47}
+#teams .team-capacity{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:8px 0 12px}
+#teams .team-capacity span{height:6px;border-radius:8px;background:#31435a}
+#teams .team-capacity .filled{background:var(--accent)}
+#teams #team-slots{display:grid;gap:7px}
+#teams #team-slots .team-slot{margin:0;padding:9px;min-width:0}
+#teams #team-slots .empty-slot{min-height:46px;display:grid;align-items:center;color:var(--muted)}
+#teams .slot-header{gap:7px;min-width:0}
+#teams .slot-identity{min-width:0;flex:1}
+#teams .slot-identity strong{overflow-wrap:anywhere}
+#teams .slot-actions{flex:0 0 auto}
+#teams .slot-actions button{min-height:44px;min-width:44px}
+#teams #team-slots .team-set-details summary{min-height:44px;display:flex;align-items:center}
+#teams #build-preview{margin-bottom:9px;padding:12px;border-color:#46647e;background:radial-gradient(ellipse at 15% 10%,#284861 0%,transparent 62%),var(--surface)}
+#teams #build-add,#teams #save{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:750}
+#teams #build-add{width:100%}
+#teams .team-text-actions button,#teams .save-tools button{min-height:44px}
+#teams #collection-panel>summary{font-weight:750;min-height:44px;padding:8px 0}
+#teams #collection-panel>summary span{margin-top:3px}
+#teams #draft-options{gap:7px}
+#dex #dex-overview{background:linear-gradient(135deg,#223a50,#142238);border-color:#46647e}
+#dex .dex-progress-row{gap:8px}
+#dex .dex-progress-cell{padding:8px;background:#101d30;border:1px solid #395169;border-radius:10px}
+#dex .dex-progress-cell span{font-size:12px;color:var(--muted)}
+#dex .dex-progress-cell strong{color:var(--text);font-size:13px;overflow-wrap:anywhere}
+#dex .dex-progress-cell progress{height:8px}
+#dex #dex-overview p{margin:10px 0 0;font-size:12px}
+#dex .roster-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+#dex .roster-filters label{min-width:0;font-size:13px}
+#dex .roster-filters :is(select,input){min-height:44px;min-width:0;max-width:100%;font-size:16px}
+#dex .dex-filter-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1}
+#dex .dex-filter-footer button{font-size:12px;min-height:44px}
+#dex #roster{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));align-items:stretch;gap:10px}
+#dex .dex-card{min-height:194px;padding:10px;justify-content:flex-start;gap:7px;background:linear-gradient(155deg,#203248,#121f31);border-color:#405a74}
+#dex .dex-card[data-state=owned]{border-top:3px solid var(--accent)}
+#dex .dex-card[data-state=encountered]{border-top:3px solid #e5b874}
+#dex .dex-card[data-state=unseen]{border:1px dashed var(--line);background:var(--surface)}
+#dex .dex-card .roster-sprite-frame{width:100%;height:88px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#50799148,transparent 70%)}
+#dex .dex-card .roster-sprite{width:82px;height:82px;max-width:100%;object-fit:contain}
+#dex .dex-card h3{font-size:15px;min-height:20px}
+#dex .dex-card small{line-height:1.3;overflow-wrap:anywhere}
+#dex .dex-card button{width:100%;min-height:44px;margin-top:auto}
+#dex .dex-card .shiny-toggle{margin-top:0}
+#dex #dex-entry .roster-heading{flex-direction:row;align-items:center;gap:14px;padding:10px;background:var(--surface);border-radius:12px}
+#dex #dex-entry .roster-sprite{width:96px;height:96px}
+#dex #dex-entry .toolbar{position:sticky;top:-1px;background:var(--panel);z-index:2;padding:4px 0}
+#dex #dex-entry-close{flex:0 0 auto}
+#dex #dex-entry-title{overflow-wrap:anywhere}
+#dex #dex-entry summary{min-height:44px;padding:10px 0}
+#dex .dex-pagination button{min-width:78px}
+@media(max-width:700px){
+ #teams .team-workspace-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #teams .builder{grid-template-columns:minmax(0,1fr)}
+ #teams .builder .panel{min-width:0}
+ #teams .slot-header{flex-wrap:wrap}
+ #teams .slot-identity{flex:1 1 125px}
+ #teams .slot-actions button{padding:7px}
+ #teams .team-library-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #dex #roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #dex .dex-progress-cell{padding:5px}
+ #dex .dex-progress-cell span{font-size:10px}
+ #dex .dex-progress-cell strong{font-size:11px}
+ #dex .dex-card{min-height:170px;padding:8px}
+ #dex .dex-card .roster-sprite-frame{height:75px}
+ #dex .dex-card .roster-sprite{height:72px;width:72px}
+ #dex #dex-entry .roster-sprite{width:72px;height:72px}
+}
+@media(max-width:350px){#teams .slot-identity{flex-basis:100%}#teams .slot-actions{width:100%;justify-content:stretch}#teams .slot-actions button{flex:1}#dex .dex-card h3{font-size:13px}}
