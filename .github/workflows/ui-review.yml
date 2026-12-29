@@ -26,4 +26,14 @@ jobs:
       - run: node scripts/phase1-browser-smoke.mjs
       - run: node scripts/phase2-browser-smoke.mjs
       - run: node scripts/phase3-browser-smoke.mjs
+      - name: Verify Battle Royal and capture visual review
+        run: |
+          mkdir -p /tmp/phase4-screenshots
+          SHELL_SCREENSHOTS=/tmp/phase4-screenshots node scripts/phase4-browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase4-visual-review
+          path: /tmp/phase4-screenshots
+          if-no-files-found: ignore
       - run: node scripts/nuzlocke-browser-smoke.mjs
