@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{try{let f=resolve(root,'.'+decodeURIC
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
 const url='http://127.0.0.1:'+server.address().port+'/',key='mega.world-1.active-battle.v1';
-const sizes=[[320,568],[390,844],[430,932],[844,390],[768,1024],[1440,900]];
+const sizes=[[320,568],[390,844],[430,932],[844,390],[768,1024],[1440,900]].filter(([w])=>!process.env.PHASE3_WIDTH||w===Number(process.env.PHASE3_WIDTH));
 const journal=page=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
 const waitPrompt=(page,pattern)=>page.waitForFunction(re=>new RegExp(re).test(document.querySelector('#prompt').textContent),pattern);
 
@@ -80,8 +80,14 @@ try{
   const j=await journal(page);assert.ok(j);
   if(width===390||width===1440){await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#multi-status').textContent==='Choose your move or switch.');assert.equal((await journal(page)).id,j.id);}
   const attack=page.locator('#multi-actions .tactical-multi-move').first();
-  await attack.click();const multiTarget=page.locator('#multi-actions .tactical-target').first();if(await multiTarget.count()){await shot(page,width,height,'multi-target');await multiTarget.click();}
-  await page.waitForFunction(n=>JSON.parse(localStorage.getItem('mega.world-1.active-battle.v1'))?.commands.p1.length>n,j.commands.p1.length);
+  await page.locator('#multi-actions .reference-button').first().click();assert.ok(await page.locator('#reference-dialog').isVisible());await page.locator('#reference-dialog').evaluate(d=>d.close());assert.deepEqual((await journal(page)).commands.p1,j.commands.p1);
+  const useMega=width===390&&await page.locator('#multi-actions input').count()>0;if(useMega)await page.locator('#multi-actions input').check();
+  await attack.click();const multiTarget=page.locator('#multi-actions .tactical-target').first();if(await multiTarget.count()){
+   assert.deepEqual((await journal(page)).commands.p1,j.commands.p1);await shot(page,width,height,'multi-target');
+   await page.locator('#multi-actions .tactical-back').click();assert.deepEqual((await journal(page)).commands.p1,j.commands.p1);
+   await attack.click();await multiTarget.click();
+  }
+  await page.waitForFunction(n=>JSON.parse(localStorage.getItem('mega.world-1.active-battle.v1'))?.commands.p1.length>n,j.commands.p1.length);if(useMega)assert.match(String((await journal(page)).commands.p1[j.commands.p1.length]),/ mega[x-y]?$/);
   await page.locator('#multi-stop').click();assert.equal(await journal(page),null);
   assert.ok(!await page.locator('body').evaluate(e=>e.classList.contains('multi-focus')));
   if(width===390){await navigate(page,'battleroyal');await page.locator('#multi-team-source').selectOption('phase3-multi');await page.locator('#multi-start').click();await page.locator('#multi-actions button').first().waitFor();assert.ok(!await page.locator('body').evaluate(e=>e.classList.contains('multi-focus')||e.classList.contains('doubles-focus')));assert.ok(await page.locator('#royal-scoreboard').isVisible());await page.locator('#multi-stop').click();}

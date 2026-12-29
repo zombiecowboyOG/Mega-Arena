@@ -1589,7 +1589,7 @@ function renderMultiRequest(r,battle){
    });
    b.className='tactical-multi-action tactical-multi-move';b.style.setProperty('--type-color',typeColors[d.type]||'#9ea9bd');
    b.append(element('small',d.type+' · PP '+(x.move.pp??'—')+'/'+(x.move.maxpp??'—')));
-   if(choices.length>1)b.append(element('small','Choose target'));
+   if(choices.length>1)b.append(element('small','Choose target'));else if(x.label!==x.move.move)b.append(element('small',x.label.replace(x.move.move,'').trim()));
    const row=element('div');row.className='move-option';const info=refButton('moves',x.move.id||x.move.move,'Info');info.setAttribute('aria-label','Info: '+x.move.move);row.append(b,info);box.insertBefore(row,firstSwitch);
   }
  }

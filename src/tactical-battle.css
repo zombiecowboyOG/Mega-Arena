@@ -148,3 +148,6 @@
  .doubles-focus #double-selection .battle-move,.multi-focus #multi-actions .move-option>.tactical-multi-move{font-size:11px;padding:4px}
  .doubles-focus #double-selection .reference-button,.multi-focus #multi-actions .reference-button{font-size:10px}
 }
+/* The inherited toolbar flex rule must not expand Info to half a move card. */
+.multi-focus #multi-actions .move-option>.reference-button{flex:0 0 44px;width:44px;padding:4px}
+.multi-focus #multi-actions .move-option>.tactical-multi-move{flex:1 1 0;min-width:0}
