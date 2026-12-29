@@ -362,7 +362,7 @@ function initBattleSetup(){
  $('load-trainer').onclick=()=>{try{const t=getTrainer($('side1-source').value);if(!t||!confirmDiscard())return;if(!practiceTrainerUnlocked(challengeProgress,t.key))throw Error('Defeat '+t.name+' in a regional Nuzlocke first.');const format=$('battle-format').value;const builds=format==='doubles'?doubleBuilds():catalog;const next=makeTrainerTeam(Dex,dex,builds,t,{ai:false,mega:$('player-mega').value});requireOwned(next,format);beginEditor(format,null,t.name);currentTeam=next;syncTeam();$('side1-source').value='current';updateBattleSetup();document.querySelector('[data-tab="teams"]').click();$('saveinfo').textContent=t.name+"'s team loaded. Edit or save it here."}catch(e){setStatus(e.message)}};
  updateBattleSetup();
 }
-function lockSetup(locked){for(const k of ['battle-format','difficulty','difficulty1','battle-mode','side1-source','side2-source','player-mega','load-trainer'])$(k).disabled=locked}
+function lockSetup(locked){for(const k of ['battle-format','difficulty','difficulty1','battle-mode','side1-source','side2-source','player-mega','load-trainer'])$(k).disabled=locked;syncShell()}
 function battleTeam(key,side,watch,size=6,builds=catalog){
  const saved=savedSource(key);if(saved){if(saved.format!==$('battle-format').value)throw Error('Saved team format does not match this battle.');return Teams.import(saved.text)||[];}
  const t=getTrainer(key);
@@ -534,11 +534,49 @@ function initBuilder(){
  $('import-library').onchange=async()=>{const input=$('import-library'),file=input.files?.[0];if(!file)return;try{teamLibrary=importLibrary(teamLibrary,await file.text());renderTeamCollection();const ok=persistLibrary();refreshBattleSources();if(ok)$('saveinfo').textContent='Team collection merged. Existing teams preserved.';}catch(e){$('saveinfo').textContent=e.message}finally{input.value='';}};
  updatePicker();
 }
-const navLast={play:'battle',collection:'teams',progress:'stats'};
-function openTab(key){if(key==='playtest'&&!labMode)return;const target=document.querySelector('[data-tab="'+key+'"]');if(!target)return;if(multiLive&&key!==fourMode)return;if(['multi','battleroyal'].includes(key)){selectFourMode(key);renderMulti();}if(key!=='battle'&&(pendingChallenge||pendingFrontier||pendingRoyale)&&!session){pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;$('start').textContent='Start battle';}const group=target.closest('[data-nav-panel]').dataset.navPanel;navLast[group]=key;for(const el of document.querySelectorAll('[data-nav-panel]'))el.hidden=el.dataset.navPanel!==group;for(const b of document.querySelectorAll('[data-nav-group]'))b.setAttribute('aria-pressed',String(b.dataset.navGroup===group));for(const tab of document.querySelectorAll('[data-tab]')){const selected=tab.dataset.tab===key;tab.classList.toggle('selected',selected);if(selected)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=!selected}if(key==='battle'&&!session)showOpponentPreview();if(key==='dex')filterRoster();if(key==='stats')renderStats();if(key==='legendary')renderLegendary();if(key==='royale')renderRoyale();else if(key!=='battle'&&!session)$('royale-battle').hidden=true;if(key==='pwt')renderPwt();else if(key!=='battle'&&!session)$('pwt-battle').hidden=true;if(key==='frontier')renderFrontier();else if(key!=='battle'&&!session)$('frontier-battle').hidden=true;if(key==='achievements'){renderAchievements();renderDaily();}window.scrollTo({top:0,behavior:'instant'})}
-for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>openTab(b.dataset.tab);
-for(const b of document.querySelectorAll('[data-nav-group]'))b.onclick=()=>{if(b.getAttribute('aria-pressed')!=='true')openTab(navLast[b.dataset.navGroup]);};
- document.querySelector('[data-tab="playtest"]').hidden=!labMode;
+// App-shell routing is presentation only. The existing page IDs, mode callbacks,
+ // battle journals and simulator commands remain the source of truth.
+ const shellLabels={play:'Play',collection:'Collection',progress:'Progress'};
+ let shellGroup='play';
+ function setShellGroup(group){
+  shellGroup=group;
+  for(const b of document.querySelectorAll('[data-nav-group]'))b.setAttribute('aria-pressed',String(b.dataset.navGroup===group));
+  $('hub-title').textContent=shellLabels[group];$('hub-back-label').textContent=shellLabels[group];
+ }
+ function syncShell(){
+  const hub=document.body.dataset.shellView==='hub';
+  const activeKey=multiLive?fourMode:session?'battle':null;
+  const focus=Boolean(activeKey&&!hub&&!$(activeKey).hidden);
+  document.body.classList.toggle('battle-focus',focus);
+  $('game-nav').hidden=focus;
+  $('battle-hub').hidden=!focus||!!multiLive;
+  $('nav-hub-heading').hidden=!hub;
+  for(const el of document.querySelectorAll('[data-nav-panel]'))el.hidden=!hub||el.dataset.navPanel!==shellGroup;
+  $('app-page-bar').hidden=hub||focus;
+  $('hub-resume').hidden=!activeKey;
+  $('page-resume').hidden=!activeKey||focus;
+ }
+ function openHub(group){
+  if(!shellLabels[group])return;
+  if(multiLive){openTab(fourMode);return;}
+  // Leaving an unstarted challenge follows the same cancellation path as an
+  // ordinary navigation away from the Practice setup.
+  if((pendingChallenge||pendingFrontier||pendingRoyale)&&!session){pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;$('start').textContent='Start battle';}
+  setShellGroup(group);document.body.dataset.shellView='hub';
+  for(const tab of document.querySelectorAll('[data-tab]')){tab.classList.remove('selected');tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=true;}
+  syncShell();window.scrollTo({top:0,behavior:'instant'});$('hub-title').focus({preventScroll:true});
+ }
+ function resumeShellBattle(){if(multiLive)openTab(fourMode);else if(session)openTab('battle');}
+ function openTab(key){if(key==='playtest'&&!labMode)return;const target=document.querySelector('[data-tab="'+key+'"]');if(!target)return;if(multiLive&&key!==fourMode)return;if(['multi','battleroyal'].includes(key)){selectFourMode(key);renderMulti();}if(key!=='battle'&&(pendingChallenge||pendingFrontier||pendingRoyale)&&!session){pendingChallenge=null;pendingFrontier=null;pendingRoyale=null;$('match-settings').hidden=false;$('start').textContent='Start battle';}const group=target.closest('[data-nav-panel]').dataset.navPanel;
+ setShellGroup(group);document.body.dataset.shellView='page';
+ for(const tab of document.querySelectorAll('[data-tab]')){const selected=tab.dataset.tab===key;tab.classList.toggle('selected',selected);if(selected)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');$(tab.dataset.tab).hidden=!selected}
+ syncShell();if(key==='battle'&&!session)showOpponentPreview();if(key==='dex')filterRoster();if(key==='stats')renderStats();if(key==='legendary')renderLegendary();if(key==='royale')renderRoyale();else if(key!=='battle'&&!session)$('royale-battle').hidden=true;if(key==='pwt')renderPwt();else if(key!=='battle'&&!session)$('pwt-battle').hidden=true;if(key==='frontier')renderFrontier();else if(key!=='battle'&&!session)$('frontier-battle').hidden=true;if(key==='achievements'){renderAchievements();renderDaily();}window.scrollTo({top:0,behavior:'instant'});const heading=$(key).querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
+ for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>openTab(b.dataset.tab);
+ for(const b of document.querySelectorAll('[data-nav-group]'))b.onclick=()=>openHub(b.dataset.navGroup);
+ $('hub-back').onclick=()=>openHub(shellGroup);
+ $('battle-hub').onclick=()=>openHub('play');
+ $('hub-resume').onclick=resumeShellBattle;$('page-resume').onclick=resumeShellBattle;
+  document.querySelector('[data-tab="playtest"]').hidden=!labMode;
 $('team-to-battle').onclick=()=>{if(!session){$('battle-format').value=$('build-format').value;$('battle-mode').value='human';refreshBattleSources();$('side1-source').value='current';updateBattleSetup()}openTab('battle')};
 function renderParties(){
  if(!partyTracker)return;
@@ -1437,7 +1475,7 @@ function renderMulti(){
  if(multiLive)$('four-arena').hidden=false;
  for(const nav of document.querySelectorAll('#game-nav button'))nav.disabled=!!multiLive&&nav.dataset.tab!==fourMode&&nav.dataset.navGroup!=='play';
  for(const key of ['multi-partner','multi-team-source','multi-difficulty'])$(key).disabled=!!multiLive;
- $('multi-stop').hidden=!multiLive;
+ $('multi-stop').hidden=!multiLive;syncShell();
 }
 function multiSlots(){return Object.fromEntries(multiSides.map(k=>{const p=multiField[k];return [multiReplayKeys[k],p?[p.species,Math.max(0,Math.min(100,Math.round(p.hp*100/p.max))),p.status||'',k==='p1'&&collectionShiny(p.species)]:null]}));}
 function paintMulti(){
@@ -1900,4 +1938,4 @@ function resumeLiveBattle(){
  void start(challenge,frontier,royale,savedBattle);
 }
 
-try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();if(labMode)initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();initReplays();initAchievements();initCollection();initFrontier();initRoyale();initPwt();initDaily();initMulti();initLegendary();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;resumeLiveBattle();}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
+try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();if(labMode)initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();initReplays();initAchievements();initCollection();initFrontier();initRoyale();initPwt();initDaily();initMulti();initLegendary();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;resumeLiveBattle();syncShell();}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}

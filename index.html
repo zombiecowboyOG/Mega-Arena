@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101a2b">
+<meta name="theme-color" content="#090f1d">
 <title>Mega Arena</title>
 <link rel="stylesheet" href="./src/style.css">
+<link rel="stylesheet" href="./src/app-shell.css">
 </head>
-<body>
+<body data-shell-view="hub">
 <header>
 <div class="brand">
 <span class="brand-mark" aria-hidden="true">
@@ -21,56 +22,59 @@
 <h1>Mega Arena</h1>
 </div>
 </div>
+<button id="battle-hub" class="battle-hub" type="button" hidden>Menu</button>
 </header>
 <main>
 <nav id="game-nav" aria-label="Main navigation">
 <div class="nav-groups" role="group" aria-label="Navigation categories">
-<button type="button" data-nav-group="play" aria-controls="nav-play" aria-pressed="true">Play</button>
-<button type="button" data-nav-group="collection" aria-controls="nav-collection" aria-pressed="false">Collection</button>
-<button type="button" data-nav-group="progress" aria-controls="nav-progress" aria-pressed="false">Progress</button>
+<button type="button" data-nav-group="play" aria-controls="nav-play" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 14 8-14 8z"/></svg><span>Play</span></button>
+<button type="button" data-nav-group="collection" aria-controls="nav-collection" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Collection</span></button>
+<button type="button" data-nav-group="progress" aria-controls="nav-progress" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M7 17v-5m5 5V8m5 9V3"/></svg><span>Progress</span></button>
 </div>
-<div id="nav-play" class="nav-pages" data-nav-panel="play"><button data-tab="battle" class="selected" aria-current="page">
+<div id="nav-hub-heading" class="hub-heading"><h2 id="hub-title" tabindex="-1">Play</h2><button id="hub-resume" type="button" hidden>Resume battle</button></div>
+<div id="nav-play" class="nav-pages" data-nav-panel="play"><button data-tab="battle">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 20 20 4M14 4h6v6M4 14v6h6M4 4l16 16M4 10V4h6M14 20h6v-6"/>
 </svg>
-<span>Practice</span>
+<span class="mode-copy"><strong>Practice</strong><small>Singles or doubles against the AI</small></span>
 </button>
 <button data-tab="nuzlocke">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6"/>
 </svg>
-<span>Nuzlocke</span>
+<span class="mode-copy"><strong>Nuzlocke</strong><small>Draft a team and challenge the leagues</small></span>
 </button>
-<button data-tab="frontier"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12M8 21V11h8v10M3 21h18M12 3v5"/></svg><span>Frontier</span></button>
-<button data-tab="royale"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h18L3 20h18M12 4v5M12 15v5"/></svg><span>Z-A Royale</span></button>
-<button data-tab="pwt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h10v8a5 5 0 0 1-10 0V3M7 5H3v3a5 5 0 0 0 4 5M17 5h4v3a5 5 0 0 1-4 5M12 16v4M7 21h10"/></svg><span>World Masters</span></button>
-<button data-tab="multi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6m12-6v6"/></svg><span>Multi Battles</span></button>
-<button data-tab="battleroyal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 5 9 7-9 7m18-14-9 7 9 7M12 2v20"/></svg><span>Battle Royal</span></button>
-<button data-tab="legendary"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg><span>Boss Battles</span></button></div>
+<button data-tab="frontier"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12M8 21V11h8v10M3 21h18M12 3v5"/></svg><span class="mode-copy"><strong>Frontier</strong><small>Battle through unique facilities</small></span></button>
+<button data-tab="royale"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h18L3 20h18M12 4v5M12 15v5"/></svg><span class="mode-copy"><strong>Z-A Royale</strong><small>Climb the trainer ranks</small></span></button>
+<button data-tab="pwt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h10v8a5 5 0 0 1-10 0V3M7 5H3v3a5 5 0 0 0 4 5M17 5h4v3a5 5 0 0 1-4 5M12 16v4M7 21h10"/></svg><span class="mode-copy"><strong>World Masters</strong><small>Compete in tournaments</small></span></button>
+<button data-tab="multi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6m12-6v6"/></svg><span class="mode-copy"><strong>Multi Battles</strong><small>Team up with an AI partner</small></span></button>
+<button data-tab="battleroyal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 5 9 7-9 7m18-14-9 7 9 7M12 2v20"/></svg><span class="mode-copy"><strong>Battle Royal</strong><small>Four trainers, free-for-all</small></span></button>
+<button data-tab="legendary"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg><span class="mode-copy"><strong>Boss Battles</strong><small>Challenge legendary opponents</small></span></button></div>
 <div id="nav-collection" class="nav-pages" data-nav-panel="collection" hidden><button data-tab="teams">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/>
 </svg>
-<span>Teams</span>
+<span class="mode-copy"><strong>Teams</strong><small>Build, save and manage your teams</small></span>
 </button>
 <button data-tab="dex">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="m12 2 8 10-8 10-8-10zM8 12h8"/>
 </svg>
-<span>Pokédex</span>
+<span class="mode-copy"><strong>Pokédex</strong><small>Explore your discovered Pokémon</small></span>
 </button></div>
-<div id="nav-progress" class="nav-pages" data-nav-panel="progress" hidden><button data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-5M12 16V6M16 16v-8M20 16v-3"/></svg><span>Records</span></button>
-<button data-tab="achievements"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span>Achievements</span></button>
-<button data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span>Hall of Fame</span></button>
+<div id="nav-progress" class="nav-pages" data-nav-panel="progress" hidden><button data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-5M12 16V6M16 16v-8M20 16v-3"/></svg><span class="mode-copy"><strong>Records</strong><small>Review your battle statistics</small></span></button>
+<button data-tab="achievements"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span class="mode-copy"><strong>Achievements</strong><small>Milestones and daily challenges</small></span></button>
+<button data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span class="mode-copy"><strong>Hall of Fame</strong><small>Celebrate your winning teams</small></span></button>
 <button data-tab="playtest" hidden>
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 20V4M4 20h16M8 15v-4M12 15V7M16 15v-8M20 15V3"/>
 </svg>
-<span>Lab</span>
+<span class="mode-copy"><strong>Lab</strong><small>Run battle simulations</small></span>
 </button></div>
 </nav>
+<div id="app-page-bar" class="app-page-bar" hidden><button id="hub-back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span id="hub-back-label">Play</span></button><button id="page-resume" type="button" hidden>Resume battle</button></div>
 <div id="achievement-notice" class="panel achievement-notice" hidden><span id="achievement-message" role="status" aria-live="polite"></span><div class="toolbar"><button id="achievement-view" type="button">View</button><button id="achievement-dismiss" type="button">Dismiss</button></div></div>
-<section id="battle" class="page">
+<section id="battle" class="page" hidden>
 <div class="page-heading">
 <div>
 <h2>Practice</h2>
