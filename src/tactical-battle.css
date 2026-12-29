@@ -151,3 +151,29 @@
 /* The inherited toolbar flex rule must not expand Info to half a move card. */
 .multi-focus #multi-actions .move-option>.reference-button{flex:0 0 44px;width:44px;padding:4px}
 .multi-focus #multi-actions .move-option>.tactical-multi-move{flex:1 1 0;min-width:0}
+
+
+/* Setup is not an empty battle. Keep the controls and post-battle log;
+   named challenges retain a compact trainer introduction, without a field. */
+#battle[data-battle-view]:not([data-battle-view="active"]) #matchup,
+#battle[data-battle-view]:not([data-battle-view="active"]) .battlegrid>div>.battle-command,
+#battle[data-battle-view]:not([data-battle-view="active"]) .battlegrid>div>.active-effects-panel,
+#battle[data-battle-view]:not([data-battle-view="active"]) .battlegrid>div>#damage-calculator,
+#battle[data-battle-view]:not([data-battle-view="active"]) #battle-effects{display:none}
+#battle[data-battle-view="setup"] .battlegrid>div{display:none}
+#battle[data-battle-view]:not([data-battle-view="active"]) .battlegrid{grid-template-columns:minmax(0,1fr)}
+#battle[data-battle-view]:not([data-battle-view="active"]) .logpanel:not(:has(#log>div)),
+#battle[data-battle-view="opponent"] .logpanel{display:none}
+#battle[data-battle-view="opponent"] .arena-layout{display:block}
+#battle[data-battle-view="opponent"] .arena-layout>.party-panel,
+#battle[data-battle-view="opponent"] #battle-arena>:not(.opponent),
+#battle[data-battle-view="opponent"] #battle-arena .battle-sprite-frame,
+#battle[data-battle-view="opponent"] #battle-arena .battlefield-hazards{display:none}
+#battle[data-battle-view="opponent"] #battle-arena{height:auto;min-height:0;padding:12px;background:linear-gradient(155deg,#1b2b42,#121f31);border:1px solid #456b82;color:var(--text);border-radius:14px;box-shadow:none}
+#battle[data-battle-view="opponent"] #battle-arena .opponent{position:static;width:100%;height:auto;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
+#battle[data-battle-view="opponent"] #battle-arena .health{padding:10px;background:none;border:0;box-shadow:none;color:var(--text);font-size:16px;width:auto;min-width:0;max-width:none;flex:1}
+#battle[data-battle-view="opponent"] #battle-arena .health div{font-size:13px;color:var(--muted);margin-top:3px}
+#battle[data-battle-view="opponent"] #battle-arena .platform{width:106px;height:106px;flex:0 0 106px}
+#battle[data-battle-view="opponent"] #battle-arena .platform:has(#opponent-trainer-frame[hidden]){display:none}
+#battle[data-battle-view="opponent"] #battle-arena .platform::before{display:none}
+#battle[data-battle-view="opponent"] #battle-arena .trainer-preview-frame img{width:100%;height:100%;max-height:106px}

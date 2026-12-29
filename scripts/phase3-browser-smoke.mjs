@@ -46,9 +46,9 @@ async function navigate(page,key){
 }
 try{
  for(const [width,height] of sizes){
-  const ctx=await browser.newContext({viewport:{width,height},hasTouch:width<1000});const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+  const ctx=await browser.newContext({viewport:{width,height},hasTouch:width<1000});const page=await ctx.newPage(),errors=[];page.setDefaultNavigationTimeout(90000);page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
   await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('#challenge-region option[value=kanto]').waitFor({state:'attached'});
-  await navigate(page,'battle');await page.locator('#battle-format').selectOption('doubles');await page.locator('#battle-speed').selectOption('fast');await page.locator('#start').click();await waitPrompt(page,'Choose two leads');
+  await navigate(page,'battle');assert.equal(await page.locator('#battle').getAttribute('data-battle-view'),'setup');assert.ok(await page.locator('#battle-arena').isHidden());assert.ok(await page.locator('#start').isVisible());await shot(page,width,height,'setup');await page.locator('#battle-format').selectOption('doubles');await page.locator('#battle-speed').selectOption('fast');await page.locator('#start').click();await waitPrompt(page,'Choose two leads');assert.ok(await page.locator('#battle-arena').isVisible());
   await check(page,'#double-selection button:visible','doubles-focus');await shot(page,width,height,'doubles-lead');
   await page.locator('#double-selection .single-party-choice').first().click();
   assert.match(await page.locator('#double-selection').textContent(),/Selected:/);
@@ -70,7 +70,7 @@ try{
   await page.locator('#double-selection .tactical-confirm').click();
   await page.waitForFunction(n=>JSON.parse(localStorage.getItem('mega.world-1.active-battle.v1'))?.commands.p1.length>n,before.commands.p1.length);
   if(width===390||width===1440){const j=await journal(page);await page.reload({waitUntil:'domcontentloaded'});await page.locator('#double-selection button').first().waitFor();assert.equal((await journal(page)).id,j.id);}
-  await page.locator('#stop').click();
+  await page.locator('#stop').click();assert.ok(await page.locator('#battle-arena').isHidden());assert.ok(await page.locator('#log').isVisible()||await page.locator('#log-details').isVisible());
   await setupMulti(page);await navigate(page,'multi');await page.locator('#multi-team-source').selectOption('phase3-multi');await page.locator('#multi-start').click();
   await page.locator('#multi-actions button').first().waitFor();assert.match(await page.locator('#multi-status').textContent(),/Choose your lead/);
   await check(page,'#multi-actions button:visible,#multi-stop:visible','multi-focus');

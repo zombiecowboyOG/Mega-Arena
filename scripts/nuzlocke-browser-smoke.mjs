@@ -201,6 +201,7 @@ try{
   await page.locator('#battle').waitFor({state:'visible'});
   assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Brock trainer sprite');
   assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
+  assert.equal(await page.locator('#battle').getAttribute('data-battle-view'),'opponent');assert.ok(await page.locator('#battle-arena .platform').first().evaluate(el=>getComputedStyle(el,'::before').display==='none'));
   assert.ok(await page.locator('#p2sprite').isHidden());
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run.status),'ready');
   await page.locator('#challenge-return').click();

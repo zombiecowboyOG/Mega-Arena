@@ -548,6 +548,7 @@ function initBuilder(){
   const activeKey=multiLive?fourMode:session?'battle':null;
   const focus=Boolean(activeKey&&!hub&&!$(activeKey).hidden);
   document.body.classList.toggle('battle-focus',focus);
+  $('battle').dataset.battleView=session?'active':(pendingChallenge||pendingFrontier||pendingRoyale)?'opponent':'setup';
   document.body.classList.toggle('singles-focus',Boolean(focus&&activeKey==='battle'&&session&&!session.doubles));
   document.body.classList.toggle('doubles-focus',Boolean(focus&&activeKey==='battle'&&session?.doubles));
   document.body.classList.toggle('multi-focus',Boolean(focus&&activeKey==='multi'&&multiLive&&!multiLive.royal));
