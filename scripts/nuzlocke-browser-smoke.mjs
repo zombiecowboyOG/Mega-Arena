@@ -796,7 +796,8 @@ try{
   const beforeRoyalResume=await page.locator('#royal-scores li').allTextContents();
   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#multi-status').textContent==='Choose your move or switch.');
   await assertCurrentTab(page,'battleroyal');assert.deepEqual(await page.locator('#royal-scores li').allTextContents(),beforeRoyalResume);
-  await page.locator('#multi-actions button').filter({hasText:'→'}).first().click();
+  await page.locator('#multi-actions .tactical-multi-move').filter({hasText:'Choose target'}).first().click();
+  await page.locator('#multi-actions .tactical-target').first().click();
   await page.waitForFunction(()=>document.querySelector('#multi-actions button')||document.querySelector('#multi-stop').hidden);
   if(await page.locator('#multi-stop').isVisible()){page.once('dialog',d=>d.accept());await page.locator('#multi-stop').click();}
   await assertCurrentTab(page,'battleroyal');

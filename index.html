@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="./src/app-shell.css">
 <link rel="stylesheet" href="./src/singles-battle.css">
 <link rel="stylesheet" href="./src/tactical-battle.css">
+<link rel="stylesheet" href="./src/royal-battle.css">
 </head>
 <body data-shell-view="hub">
 <header>
@@ -331,7 +332,7 @@
 <section id="multi" class="page" hidden><div id="four-trainer-content">
 <div class="page-heading"><div><h2 id="four-title">Multi Battles</h2><p id="four-description">Two teams of two trainers.</p></div><button id="multi-rewards" type="button">Claim rewards</button></div>
 <div class="panel" id="four-setup"><div class="collection-grid"><label id="multi-partner-label">AI partner<select id="multi-partner"></select></label><label>Your team<select id="multi-team-source"></select></label><label>AI difficulty<select id="multi-difficulty"><option value="normal">Normal</option><option value="hard">Hard</option></select></label></div><img id="multi-partner-portrait" width="96" height="96" style="object-fit:contain;image-rendering:pixelated" alt="" hidden><p id="multi-partner-info"></p><details class="rules-note compact-rules"><summary>Rules &amp; rewards</summary><p id="four-rules"></p></details><div class="toolbar"><button id="multi-start" type="button">Begin Multi Battle</button><button id="multi-stop" type="button" hidden>Forfeit</button></div><p id="multi-setup-message" role="status"></p></div>
-<div class="panel" id="four-arena" hidden><h3 id="multi-matchup">Multi Battle arena</h3><div class="collection-grid four-field"><div class="panel" id="multi-p2"></div><div class="panel" id="multi-p4"></div><div class="panel" id="multi-p1"></div><div class="panel" id="multi-p3"></div></div><div id="royal-scoreboard" hidden><h3>Battle Royal standings</h3><ul id="royal-scores"></ul></div><p id="multi-status" role="status"></p><div id="multi-actions" class="toolbar"></div><h3>Your party</h3><ul id="multi-own-party"></ul><details open><summary>Battle log</summary><div id="multi-log" style="max-height:240px;overflow:auto" aria-live="polite"></div></details></div>
+<div class="panel" id="four-arena" hidden><h3 id="multi-matchup">Multi Battle arena</h3><p id="royal-turn" aria-live="off">Lead selection</p><div class="collection-grid four-field"><div class="panel" id="multi-p2"></div><div class="panel" id="multi-p4"></div><div class="panel" id="multi-p1"></div><div class="panel" id="multi-p3"></div></div><div id="royal-scoreboard" hidden><h3 id="royal-standing-title">Live standings</h3><ul id="royal-scores"></ul></div><p id="multi-status" role="status"></p><div id="multi-actions" class="toolbar"></div><h3>Your party</h3><ul id="multi-own-party"></ul><details open><summary>Battle log</summary><div id="multi-log" style="max-height:240px;overflow:auto" aria-live="polite"></div></details></div>
 <div class="panel" id="four-record-panel"><h3 id="four-record-title">Partner records</h3><p id="multi-completion"></p><ul id="multi-records"></ul></div>
 </div></section>
 <section id="battleroyal" class="page" hidden></section>

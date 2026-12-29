@@ -1,0 +1,77 @@
+/* Battle Royal: three independent rivals, not two allied teams. */
+#royal-turn {display:none}
+#battleroyal #royal-turn {display:block;margin:0;color:var(--muted);font-size:12px;font-weight:700}
+#battleroyal [data-side=p1],#battleroyal [data-target-side=p1]{--royal-color:#63e5ce}
+#battleroyal [data-side=p2],#battleroyal [data-target-side=p2]{--royal-color:#f3b777}
+#battleroyal [data-side=p3],#battleroyal [data-target-side=p3]{--royal-color:#bba6fc}
+#battleroyal [data-side=p4],#battleroyal [data-target-side=p4]{--royal-color:#8ccafa}
+.royal-focus #four-trainer-content>.page-heading,.royal-focus #four-record-panel,.royal-focus #multi-start{display:none}
+.royal-focus #four-setup{margin:0;padding:4px 7px}
+.royal-focus #four-setup>:not(.toolbar):not(#multi-setup-message){display:none}
+.royal-focus #four-setup .toolbar{justify-content:flex-end;margin:0}
+.royal-focus #multi-stop{border-color:#80525e;color:#f5c3c9;background:#3b2533}
+#battleroyal #four-arena:not([hidden]){display:grid;gap:8px;padding:10px;background:linear-gradient(150deg,#1e3047,#111d30);border:1px solid #456278}
+#battleroyal #multi-matchup{font-size:15px;margin:0;overflow-wrap:anywhere}
+#battleroyal .four-field{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px;border:1px solid #54758e;border-radius:14px;background:radial-gradient(ellipse at center,#436e83 0%,#243e59 40%,#102239 100%);box-shadow:inset 0 0 32px #091321b0}
+#battleroyal .four-field::before{content:'';position:absolute;inset:8%;border:2px solid #85d6e046;border-radius:50%;box-shadow:0 0 0 12px #7ad1df0c;z-index:-1;pointer-events:none}
+#battleroyal .four-field>.panel{position:relative;margin:0;padding:6px;display:grid;grid-template-columns:minmax(0,1fr) 40px;grid-template-rows:auto auto auto minmax(62px,1fr) auto auto auto;gap:2px 4px;min-width:0;border:1px solid var(--royal-color,#7895a9);border-top-width:3px;background:#102035ed;border-radius:11px;box-shadow:0 4px 12px #08111c70;align-items:center}
+#battleroyal .four-field>.panel[data-targetable=true]{outline:2px solid var(--royal-color);outline-offset:1px}
+#battleroyal .royal-role{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--royal-color);grid-column:1}
+#battleroyal .four-field strong{font-size:13px;grid-column:1;line-height:1.2;overflow-wrap:anywhere}
+#battleroyal .royal-card-score{font-size:11px;font-weight:750;color:var(--royal-color);grid-column:1/-1}
+#battleroyal .four-field .upcoming-trainer-sprite{grid-area:1/2/3/3;width:40px;height:40px;object-fit:contain}
+#battleroyal .four-field .pokemon-thumb-frame{grid-column:1/-1;grid-row:4;height:76px;width:100%;display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 87%,#78a5b355 0%,transparent 48%)}
+#battleroyal .four-field .pokemon-thumb{max-width:100%;width:100%;height:76px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 2px #07132299)}
+#battleroyal .four-field p{grid-column:1/-1;margin:0;font-size:12px;line-height:1.2;overflow-wrap:anywhere;color:var(--text)}
+#battleroyal .four-field progress{grid-column:1/-1;width:100%;height:7px;margin:3px 0 0;accent-color:#63e5b8}
+#battleroyal .four-field progress.tactical-low{accent-color:#ff9a84}
+#battleroyal .four-field small{grid-column:1/-1;color:var(--muted);font-size:11px}
+#battleroyal #multi-status{font-size:15px;font-weight:750;color:var(--text);margin:2px 0}
+#battleroyal #multi-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+#battleroyal #multi-actions>label{grid-column:1/-1;display:flex;gap:8px;align-items:center;min-height:44px;padding:7px 10px;border:1px solid #a890ed;border-radius:10px;background:#30294a}
+#battleroyal #multi-actions>label:has(input:checked){background:#4a366d}
+#battleroyal #multi-actions .move-option{display:flex;gap:0;min-width:0}
+#battleroyal #multi-actions .move-option>.reference-button{width:44px;min-width:44px;min-height:44px;flex:0 0 44px;padding:4px}
+#battleroyal #multi-actions .tactical-multi-move{flex:1 1 0;border-left:4px solid var(--type-color,#54758e)}
+#battleroyal #multi-actions :is(.tactical-multi-action,.single-party-choice){min-width:0;min-height:52px;text-align:left;font-size:13px;overflow-wrap:anywhere;padding:6px;background:#1c3148}
+#battleroyal #multi-actions .tactical-multi-action small{display:block;color:#dce7f4;font-size:11px;margin-top:3px}
+#battleroyal #multi-actions .tactical-target{border-color:var(--royal-color,#54758e);border-left-width:4px;flex-wrap:wrap}
+#battleroyal #multi-actions .tactical-target small{flex:0 0 100%}
+#battleroyal #multi-actions .tactical-back{grid-column:1/-1}
+#battleroyal #multi-actions .single-party-choice{display:flex;align-items:center;gap:5px}
+#battleroyal #multi-actions .single-choice-sprite-frame{width:32px;height:32px;flex:0 0 32px}
+#battleroyal #multi-actions .single-choice-sprite{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}
+#battleroyal #multi-actions .single-choice-name{min-width:0;overflow-wrap:anywhere}
+#battleroyal #royal-scoreboard h3,#battleroyal #four-arena>h3:not(#multi-matchup){font-size:14px;margin:2px 0}
+#battleroyal #royal-scores,#battleroyal #multi-own-party{display:grid;list-style:none;padding:0;margin:5px 0;gap:5px}
+#battleroyal #royal-scores{grid-template-columns:repeat(2,minmax(0,1fr))}
+#battleroyal #royal-scores li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px;padding:7px;border:1px solid #3e5970;border-left:3px solid var(--royal-color);background:#102035;border-radius:9px;min-width:0}
+#battleroyal #royal-scores strong{font-size:12px;overflow-wrap:anywhere}
+#battleroyal .royal-points{color:var(--royal-color);font-size:15px;font-weight:800;white-space:nowrap}
+#battleroyal #royal-scores small{grid-column:1/-1;color:var(--muted);font-size:11px}
+#battleroyal #royal-scores [data-winner=true]{border-color:var(--victory);background:#322f2c}
+#battleroyal #royal-scores [data-winner=true] small:last-child{color:var(--victory);font-weight:750}
+#battleroyal #multi-own-party{grid-template-columns:repeat(3,minmax(0,1fr))}
+#battleroyal #multi-own-party li{display:flex;align-items:center;flex-direction:column;text-align:center;gap:3px;border:1px solid var(--line);border-radius:8px;padding:5px;font-size:11px;overflow-wrap:anywhere;min-width:0}
+#battleroyal #multi-own-party .tactical-ready{border-color:var(--accent);background:#18383f}
+#battleroyal #four-arena>details{min-width:0}
+@media(min-width:760px){
+ #battleroyal #four-arena:not([hidden]){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:8px 16px}
+ #battleroyal #multi-matchup,#battleroyal #royal-turn,#battleroyal #four-arena>details{grid-column:1/-1}
+ #battleroyal .four-field{grid-column:1;grid-row:3/8}
+ #battleroyal :is(#multi-status,#multi-actions,#royal-scoreboard,#four-arena>h3:not(#multi-matchup),#multi-own-party){grid-column:2}
+ #battleroyal .four-field .pokemon-thumb-frame,#battleroyal .four-field .pokemon-thumb{height:122px}
+}
+@media(max-width:759px){
+ .royal-focus main{padding:4px 8px 14px}
+ #battleroyal #four-arena:not([hidden]){padding:7px;gap:6px}
+ #battleroyal .four-field{gap:5px;padding:5px}
+ #battleroyal .four-field>.panel{padding:5px}
+ #battleroyal #multi-status{grid-row:4}
+ #battleroyal #multi-actions{grid-row:5}
+ #battleroyal #royal-scoreboard{grid-row:6}
+}
+@media(max-width:350px){
+ #battleroyal #multi-actions :is(.tactical-multi-action,.single-party-choice){font-size:11px;padding:4px}
+ #battleroyal .four-field .pokemon-thumb-frame,#battleroyal .four-field .pokemon-thumb{height:62px}
+}
