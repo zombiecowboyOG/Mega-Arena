@@ -83,6 +83,10 @@ try{
    assert.ok(await page.locator('#multi-stop').isHidden(),'Royal did not finish in 65 actions');
    assert.equal(await page.locator('#royal-standing-title').textContent(),'Final standings');assert.ok(await page.locator('#royal-scores [data-winner=true]').count()>=1);
    for(const li of await page.locator('#royal-scores li').all()){const text=await li.textContent(),m=text.match(/(\d+) pts(\d+) KO · (\d+)\/3 surviving/);assert.ok(m,text);assert.equal(Number(m[1]),Number(m[2])+Number(m[3]));}
+   const own=await page.locator('#royal-scores li[data-side=p1]').textContent(),remaining=Number(own.match(/(\d+)\/3 surviving/)[1]);
+   assert.equal(await page.locator('#multi-own-party li').count(),3);
+   assert.equal(await page.locator('#multi-own-party li:not(.party-fainted)').count(),remaining);
+   assert.equal(await page.locator('#multi-own-party .tactical-ready').count(),0);
    await shot(page,width,height,'royal-result');
   }else if(await page.locator('#multi-stop').isVisible())await page.locator('#multi-stop').click();
   assert.equal(await journal(page),null);assert.ok(!await page.locator('body').evaluate(e=>e.classList.contains('royal-focus')));
