@@ -11,6 +11,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -28,6 +29,38 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Restore verified sprite bytes from latest successful production build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cache="$(mktemp -d)"
+          run="$(gh run list --workflow pages.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId' || true)"
+          if [ -n "$run" ] && gh run download "$run" --name github-pages --dir "$cache"; then
+            # Only copy manifest-listed assets whose exact Git blob hash matches.
+            # The normal importer still checks every PNG and downloads any missing asset.
+            tar -xf "$cache/artifact.tar" -C "$cache" || true
+            SPRITE_CACHE="$cache" node --input-type=module <<'JS'
+          import {createHash} from 'node:crypto';
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {resolve} from 'node:path';
+          import {zaSprites} from './src/za-sprites.js';
+          let restored=0;
+          for(const s of zaSprites)for(const back of [false,true]){
+            if(!back&&s.keepFront)continue;
+            const file=s.key+(back?'-back':'')+'.png',hash=back?s.back:s.front;
+            try {
+              const bytes=await readFile(resolve(process.env.SPRITE_CACHE,'sprites',file));
+              if(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!==hash)continue;
+              await writeFile(resolve('public/sprites',file),bytes);
+              restored++;
+            } catch {}
+          }
+          console.log('Restored '+restored+' hash-matching credited sprite assets');
+          JS
+          else
+            echo "No reusable deployment artifact; normal sprite importer remains enabled."
+          fi
+          rm -rf "$cache"
       - run: npm test
       - run: npm run build
       - name: Install browser smoke-test tools
