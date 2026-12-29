@@ -138,7 +138,14 @@ export function createMultiBattle(dex,{teams,names,difficulty='normal',onRequest
  const lastAIChoice=new Map(),aiRecovery=new Map();
  let live=true,request=null,lastRequest=null,ended=false;const scoring=royal?createRoyalScoring():null;let hasFaint=false,royalPending=null,royalTimer=null;
  const close=()=>{live=false;if(royalTimer!==null)clearTimeout(royalTimer);Promise.resolve(streams.omniscient.writeEnd()).catch(()=>{});};
- function done(outcome,result=null){if(ended)return;ended=true;close();onEnd(outcome,result);}
+ function done(outcome,result=null){
+  if(ended)return;ended=true;
+  // writeEnd destroys the simulator; capture only the player's display fields first.
+  let finalParty=[];
+  try{finalParty=(stream.battle?.sides?.find(side=>side.id==='p1')?.pokemon||[]).map(p=>({details:p.details,condition:p.getHealth().secret}));}
+  catch(e){console.warn('Final party snapshot unavailable',e);}
+  close();onEnd(outcome,result,finalParty);
+ }
  function checkRoyal(side='p1'){if(!royal||!hasFaint||!stream.battle)return false;const rows=scoring.standings(stream.battle);onStandings(rows);const result=royalPending||royalResult(rows);if(!result)return false;royalPending=result;if(side==='p1')done(result.outcome,result);else if(royalTimer===null)royalTimer=setTimeout(()=>{if(live)done(result.outcome,result);},0);return true;}
  const fail=e=>{if(!live)return;console.error('Four-trainer battle error:',e?.stack||String(e),'Last AI actions:',JSON.stringify(Object.fromEntries(lastAIChoice)));close();onError(e);};
  async function write(side,command){if(live)await streams[side].write(journal?journal.command(side,command):command);}
