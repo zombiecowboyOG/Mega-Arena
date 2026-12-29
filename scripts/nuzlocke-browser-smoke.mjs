@@ -201,6 +201,7 @@ try{
   await page.locator('#battle').waitFor({state:'visible'});
   assert.equal(await page.locator('#opponent-trainer-sprite').getAttribute('alt'),'Brock trainer sprite');
   assert.ok(await page.locator('#opponent-trainer-sprite').isVisible());
+  assert.equal(await page.locator('#battle').getAttribute('data-battle-view'),'opponent');assert.ok(await page.locator('#battle-arena .platform').first().evaluate(el=>getComputedStyle(el,'::before').display==='none'));
   assert.ok(await page.locator('#p2sprite').isHidden());
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.nuzlocke.v1')).run.status),'ready');
   await page.locator('#challenge-return').click();
@@ -775,7 +776,7 @@ try{
   const beforeMultiResume=await page.locator('#multi-p1,#multi-p2,#multi-p3,#multi-p4').allTextContents();
   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#multi-status').textContent==='Choose your move or switch.');
   await assertCurrentTab(page,'multi');assert.deepEqual(await page.locator('#multi-p1,#multi-p2,#multi-p3,#multi-p4').allTextContents(),beforeMultiResume);
-  const attack=page.locator('#multi-actions button').filter({hasText:'→'}).first();if(await attack.count())await attack.click();else await page.locator('#multi-actions button').first().click();
+  const attack=page.locator('#multi-actions .tactical-multi-move').first();if(await attack.count()){await attack.click();const target=page.locator('#multi-actions .tactical-target').first();if(await target.count())await target.click();}else await page.locator('#multi-actions button').first().click();
   await page.waitForFunction(()=>document.querySelector('#multi-actions button')||document.querySelector('#multi-stop').hidden);
   if(await page.locator('#multi-stop').isVisible()){page.once('dialog',d=>d.accept());await page.locator('#multi-stop').click();}
   await assertCurrentTab(page,'multi');

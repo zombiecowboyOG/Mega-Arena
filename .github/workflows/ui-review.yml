@@ -25,4 +25,5 @@ jobs:
           npx playwright install --with-deps chromium
       - run: node scripts/phase1-browser-smoke.mjs
       - run: node scripts/phase2-browser-smoke.mjs
+      - run: node scripts/phase3-browser-smoke.mjs
       - run: node scripts/nuzlocke-browser-smoke.mjs
