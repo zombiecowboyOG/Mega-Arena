@@ -64,12 +64,14 @@ try{
   await page.waitForFunction(()=>{const i=document.querySelector('#roster .dex-card img');return i?.complete&&i.naturalWidth>0;});
   const sprite=await art.boundingBox();assert.ok(sprite.width>=128&&sprite.height>=128,JSON.stringify(sprite));
   assert.equal(await art.evaluate(el=>getComputedStyle(el).imageRendering),'pixelated');
+  assert.equal(await art.evaluate(el=>getComputedStyle(el).scale),'1','Pokédex must not apply the battle-scale reduction');
   await shot(page,width,height,'mega-front-card');
   await card.getByRole('button',{name:'View entry'}).click();
   const entryArt=page.locator('#dex-entry .roster-heading img');assert.equal(await entryArt.count(),1);
   await page.waitForFunction(()=>{const i=document.querySelector('#dex-entry .roster-heading img');return i?.complete&&i.naturalWidth>0;});
   const enlarged=await entryArt.boundingBox();assert.ok(enlarged.width>=sprite.width);
   assert.equal(await entryArt.getAttribute('src'),await art.getAttribute('src'));
+  assert.equal(await entryArt.evaluate(el=>getComputedStyle(el).scale),'1');
   await shot(page,width,height,'mega-front-entry');
   await page.locator('#dex-entry-close').click();
   await page.selectOption('#dex-form','normal');
