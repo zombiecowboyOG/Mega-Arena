@@ -55,7 +55,24 @@ try{
   assert.ok((await page.locator('#roster .dex-card h3').allTextContents()).every(x=>x==='Unknown'));
   await page.locator('#dex-clear-filters').click();
   assert.equal(await page.locator('#roster-filter').inputValue(),'discovered');
-  await page.locator('#roster-search').fill('Jolteon');await page.selectOption('#dex-form','normal');
+  // Owned Mega front art has one crisp, substantially larger sprite, not a composite.
+  await page.locator('#roster-search').fill('Jolteon');await page.selectOption('#dex-form','mega');
+  // Display names may use 'Jolteon-Mega'; the filtered list has exactly one owned form.
+  const card=page.locator('#roster .dex-card');assert.equal(await card.count(),1);
+  assert.equal(await card.locator('img').count(),1);
+  const art=card.locator('img');await art.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>{const i=document.querySelector('#roster .dex-card img');return i?.complete&&i.naturalWidth>0;});
+  const sprite=await art.boundingBox();assert.ok(sprite.width>=128&&sprite.height>=128,JSON.stringify(sprite));
+  assert.equal(await art.evaluate(el=>getComputedStyle(el).imageRendering),'pixelated');
+  await shot(page,width,height,'mega-front-card');
+  await card.getByRole('button',{name:'View entry'}).click();
+  const entryArt=page.locator('#dex-entry .roster-heading img');assert.equal(await entryArt.count(),1);
+  await page.waitForFunction(()=>{const i=document.querySelector('#dex-entry .roster-heading img');return i?.complete&&i.naturalWidth>0;});
+  const enlarged=await entryArt.boundingBox();assert.ok(enlarged.width>=sprite.width);
+  assert.equal(await entryArt.getAttribute('src'),await art.getAttribute('src'));
+  await shot(page,width,height,'mega-front-entry');
+  await page.locator('#dex-entry-close').click();
+  await page.selectOption('#dex-form','normal');
   await page.locator('#roster .dex-card button').first().click();
   await page.locator('#dex-entry').waitFor({state:'visible'});
   const dialog=await page.locator('#dex-entry').boundingBox();assert.ok(dialog.width<=width+1);
