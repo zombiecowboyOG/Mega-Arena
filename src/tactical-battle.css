@@ -1,0 +1,150 @@
+/* Phase 3: active Doubles and cooperative Multi only. Royal is deliberately isolated. */
+.doubles-focus #battle>.page-heading,.multi-focus #four-trainer-content>.page-heading {display:none}
+.doubles-focus #battle>.battle-toolbar {display:flex;flex-wrap:wrap;gap:6px;padding:6px;margin-bottom:5px}
+.doubles-focus #battle>.battle-toolbar #start {display:none}
+.doubles-focus #battle>.battle-toolbar #status {flex:1 1 auto;min-width:0;font-size:11px;text-align:center}
+.doubles-focus #battle>.battle-toolbar .battle-speed-control {flex:0 0 auto;margin:0 0 0 auto}
+.doubles-focus #matchup {padding:3px 0 7px;font-size:13px;color:var(--muted)}
+.doubles-focus #battle .battlegrid {grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:12px}
+.doubles-focus #battle .battle-effects {padding:6px 9px;margin-bottom:5px}
+.doubles-focus #battle .battle-effects:not(:has(.effect-chip)){display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.doubles-focus #battle .battle-effects:not(:has(.effect-chip)) :is(.field-heading span,.side-effect-grid){display:none}
+.doubles-focus #battle .battle-effects:not(:has(.effect-chip)) .global-effects{border:0;padding:0;margin:0}
+.doubles-focus #battle .arena-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'foe' 'arena' 'own';gap:5px}
+.doubles-focus #battle .arena-layout>aside:first-child{grid-area:own}
+.doubles-focus #battle .arena-layout>aside:last-child{grid-area:foe}
+.doubles-focus #battle .party-panel{padding:4px 7px;border-radius:11px}
+.doubles-focus #battle .party-panel h3{margin:0 0 3px;text-align:left;font-size:11px}
+.doubles-focus #battle .party-list{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.doubles-focus #battle .party-member{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:46px;padding:3px;position:relative}
+.doubles-focus #battle .party-member img{width:25px;height:25px}
+.doubles-focus #battle .party-member small{font-size:10px}
+.doubles-focus #battle .party-name{font-size:10px}
+.doubles-focus #battle .party-hp{width:100%;height:4px}
+.doubles-focus #battle .party-active{border-color:#93d8d0;background:#173b40}
+.doubles-focus #battle #battle-arena,.multi-focus #multi .four-field {background:radial-gradient(ellipse at 70% 12%,#426a89 0%,transparent 64%),linear-gradient(180deg,#142c48 0%,#223b57 47%,#172e44 49%,#101e32 100%);border:1px solid #456b82;border-radius:14px;box-shadow:inset 0 0 28px #06132399;isolation:isolate}
+.doubles-focus #battle #battle-arena{grid-area:arena;height:clamp(355px,47vh,460px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;gap:4px 9px;padding:7px;position:relative}
+.doubles-focus #battle #battle-arena::before,.multi-focus #multi .four-field::before{content:'';position:absolute;inset:48% 0 0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 19%,#88d8df18 19.5% 20%),repeating-linear-gradient(0deg,transparent 0 23%,#88d8df20 23.5% 24%);pointer-events:none}
+.doubles-focus #battle #battle-arena :is(.player,.opponent,.double-slot){position:relative;inset:auto;width:100%;height:auto;min-height:0;display:flex;flex-direction:column;gap:2px;justify-content:space-between;align-items:center}
+.doubles-focus #battle #battle-arena .opponent{grid-area:1/1}
+.doubles-focus #battle #battle-arena .double-foe{grid-area:1/2}
+.doubles-focus #battle #battle-arena .player{grid-area:2/1}
+.doubles-focus #battle #battle-arena .double-own{grid-area:2/2}
+.doubles-focus #battle #battle-arena .platform{width:100%;height:auto;flex:1;min-height:0}
+.doubles-focus #battle #battle-arena .platform::before{background:radial-gradient(ellipse,#3c82996b,#1e3e53cc);border:2px solid #86e0db77;width:72%;height:24%;box-shadow:0 0 13px #61c8c540}
+.doubles-focus #battle #battle-arena :is(.player,.double-own) .platform::before{border-color:#a996eaaa;box-shadow:0 0 13px #9f89ed38}
+.doubles-focus #battle #battle-arena .platform .battle-sprite-frame{max-height:100%;height:100%;width:100%;display:flex;justify-content:center;align-items:end}
+.doubles-focus #battle #battle-arena .platform img{width:auto;height:100%;max-width:140px;max-height:136px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 4px 3px #080e1b66)}
+.doubles-focus #battle #battle-arena .health{background:#0f2033ed;color:#f1f5fb;width:100%;max-width:270px;min-width:0;padding:6px 8px;border:1px solid #7696ae;border-radius:10px;box-shadow:0 3px 10px #050e1e66}
+.doubles-focus #battle #battle-arena :is(.player,.double-own) .health{border-color:#a48add}
+.doubles-focus #battle #battle-arena .health .reference-button{color:var(--text);font-size:13px;font-weight:750;overflow-wrap:anywhere;line-height:1.15}
+.doubles-focus #battle #battle-arena .condition{color:#c5d4e4;font-size:11px}
+.doubles-focus #battle #battle-arena .hp{height:7px;background:#31465e;border-radius:999px}
+.doubles-focus #battle #battle-arena .hp i{background:linear-gradient(90deg,#45bba8,#83f0bb)}
+.doubles-focus #battle #battle-arena .hp.low i{background:#ff9a84}
+.doubles-focus #battle #battle-arena .health-boosts{max-height:30px;overflow:auto}
+.doubles-focus #battle #arena-message{position:relative;inset:auto;grid-area:3/1/4/3;min-height:44px;max-height:70px;padding:8px;border-radius:9px;overflow:auto;background:#0b1729ed;border-color:#50788f;font-size:13px}
+.doubles-focus #battle :is(#arena-judging,#arcade-modifier){position:absolute;z-index:5;top:46%;left:8px;right:8px;padding:5px;font-size:11px;text-align:center}
+.doubles-focus #battle .battle-command,.multi-focus #four-arena{background:linear-gradient(155deg,#1b2b42,#121f31);border-color:#46657e;border-radius:14px;padding:10px;margin-top:6px}
+.doubles-focus #battle #prompt{font-size:16px;margin:0 0 5px}
+.doubles-focus #double-selection .double-summary{gap:6px;margin:5px 0 8px}
+.doubles-focus #double-selection .tactical-slot{display:flex;gap:6px;align-items:center;border-radius:10px;background:#14243a;padding:6px;min-height:52px}
+.tactical-slot>div{min-width:0;overflow-wrap:anywhere}
+.tactical-slot strong,.tactical-slot small{display:block;line-height:1.3}
+.tactical-slot small{color:var(--muted);font-size:11px}
+.doubles-focus #double-selection .tactical-current{border-color:#bca8ff;box-shadow:0 0 0 1px #bca8ff66;background:#342c50}
+.doubles-focus #double-selection .tactical-ready{border-color:#76d3bd;background:#203d3e}
+.tactical-icon{width:32px;height:32px;image-rendering:pixelated;object-fit:contain;flex:0 0 auto}
+.tactical-step{font-size:13px;margin:5px 0;color:var(--muted)}
+.doubles-focus #double-selection h3{font-size:14px;margin:8px 0}
+.doubles-focus #double-selection .double-options{gap:6px;margin:6px 0}
+.doubles-focus #double-selection .battle-move{font-size:14px;font-weight:700;text-align:left;min-height:54px;padding:7px}
+.doubles-focus #double-selection .battle-move small{font-size:10px;color:#dce7f4;display:block}
+.doubles-focus #double-selection .reference-button{min-width:44px;min-height:44px}
+:is(.doubles-focus #double-selection,.multi-focus #multi-actions) .single-party-choice {display:flex;gap:6px;align-items:center;text-align:left;min-width:0;min-height:46px;background:#1c3148;border-color:#405a72;padding:5px 7px;font-size:12px}
+:is(.doubles-focus #double-selection,.multi-focus #multi-actions) .single-choice-sprite{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}
+:is(.doubles-focus #double-selection,.multi-focus #multi-actions) .single-choice-name{min-width:0;overflow-wrap:anywhere}
+:is(.doubles-focus #double-selection,.multi-focus #multi-actions)>label{display:flex;align-items:center;gap:8px;padding:6px 9px;min-height:44px;background:#30294a;border:1px solid #a890ed;border-radius:9px;margin:6px 0}
+:is(.doubles-focus #double-selection,.multi-focus #multi-actions)>label:has(input:checked){background:#4a366d}
+.doubles-focus #double-selection .tactical-confirm{width:100%;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:750}
+.tactical-target{display:flex;align-items:center;gap:6px;text-align:left}
+:is(.doubles-focus #double-selection,.multi-focus #multi-actions) .target-ally{border-color:#a48add;background:#312b4c}
+:is(.doubles-focus #double-selection,.multi-focus #multi-actions) .target-foe{border-color:#76b6c6;background:#20374b}
+.multi-focus #four-setup{padding:5px 8px;margin:0}
+.multi-focus #four-setup>:not(.toolbar){display:none}
+.multi-focus #four-setup .toolbar{margin:0;justify-content:flex-end}
+.multi-focus #multi-start,.multi-focus #four-record-panel{display:none}
+.multi-focus #multi-stop{border-color:#80525e;color:#f5c3c9;background:#3b2533}
+.multi-focus #multi-matchup{font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}
+.multi-focus #multi .four-field{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px;position:relative}
+.multi-focus #multi .tactical-combatant{min-width:0;margin:0;padding:6px;display:grid;grid-template-columns:minmax(0,1fr) 42px;grid-template-rows:auto auto 84px auto auto auto;gap:1px 4px;align-items:center;border:1px solid #75a5b9;background:#0f2033d9;border-radius:10px;box-shadow:none}
+.multi-focus #multi .tactical-combatant[data-side=ally]{border-color:#a48add}
+.multi-focus #multi .tactical-combatant .tactical-role{font-size:10px;font-weight:750;color:#aee6ef;text-transform:uppercase;grid-column:1}
+.multi-focus #multi .tactical-combatant[data-side=ally] .tactical-role{color:#d6c7ff}
+.multi-focus #multi .tactical-combatant strong{font-size:13px;grid-column:1;overflow-wrap:anywhere}
+.multi-focus #multi .tactical-combatant .upcoming-trainer-sprite{grid-area:1/2/3/3;width:42px;height:42px;object-fit:contain}
+.multi-focus #multi .tactical-combatant .pokemon-thumb{grid-column:1/-1;grid-row:3;width:100%;height:84px;max-height:100%;object-fit:contain;filter:drop-shadow(0 5px 3px #080e1b66)}
+.multi-focus #multi .tactical-combatant p{grid-column:1/-1;margin:0;font-size:12px;line-height:1.2;color:var(--text);overflow-wrap:anywhere}
+.multi-focus #multi .tactical-combatant progress{grid-column:1/-1;margin:3px 0 0;height:7px}
+.multi-focus #multi .tactical-combatant small{grid-column:1/-1;color:var(--muted);font-size:11px}
+.multi-focus #multi .tactical-low::-webkit-progress-value{background:#ff9a84}
+.multi-focus #multi .tactical-low::-moz-progress-bar{background:#ff9a84}
+.multi-focus #multi-status{font-size:14px;font-weight:700;color:var(--text);margin:9px 0 5px}
+.multi-focus #multi-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+.multi-focus #multi-actions>label{grid-column:1/-1;margin:0}
+.multi-focus #multi-actions .tactical-multi-action{min-height:52px;border-left:4px solid var(--type-color,#43617e);text-align:left;font-size:13px;overflow-wrap:anywhere;padding:7px}
+.multi-focus #multi-actions .tactical-multi-action small{display:block;font-size:10px;color:#dce7f4;margin-top:3px}
+.multi-focus #multi-own-party{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0;list-style:none;margin:5px 0 12px}
+.multi-focus #multi-own-party li{display:flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:8px;padding:4px;font-size:11px;overflow-wrap:anywhere;min-width:0}
+.multi-focus #multi-own-party .tactical-ready{border-color:#a48add;background:#312b4c}
+@media(max-width:1000px){.doubles-focus #battle .battlegrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ :is(.doubles-focus,.multi-focus) main{padding:4px 8px 14px}
+ .doubles-focus #battle>.battle-toolbar #status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .doubles-focus #battle>.battle-toolbar>button{padding:5px 8px;font-size:12px}
+ .doubles-focus #battle .party-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .doubles-focus #battle #battle-arena{height:clamp(282px,39vh,360px)}
+ .doubles-focus #battle #battle-arena .health{padding:4px 6px}
+ .doubles-focus #battle #battle-arena .health .reference-button{font-size:12px}
+ .doubles-focus #battle #battle-arena .condition{font-size:10px}
+ .doubles-focus #battle #battle-arena .platform img{max-width:100px;max-height:96px}
+ .doubles-focus #double-selection .battle-move{font-size:12px;padding:5px}
+ .multi-focus #multi-own-party li{flex-direction:column;text-align:center}
+}
+@media(min-width:701px) and (max-height:520px){
+ .doubles-focus #battle .battlegrid>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'field field' 'arena command' 'arena effects' 'arena calc';gap:6px;align-items:start}
+ .doubles-focus #battle .battle-effects{grid-area:field;margin:0}
+ .doubles-focus #battle .arena-layout{grid-area:arena}
+ .doubles-focus #battle .battle-command{grid-area:command;margin:0}
+ .doubles-focus #battle .active-effects-panel{grid-area:effects}
+ .doubles-focus #battle #damage-calculator{grid-area:calc}
+ .doubles-focus #battle #battle-arena{height:290px}
+ .doubles-focus #battle #battle-arena .platform img{max-height:90px}
+}
+@media(min-width:701px){
+ .multi-focus #four-arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;align-items:start}
+ .multi-focus #multi-matchup{grid-column:1/-1}
+ .multi-focus #multi .four-field{grid-column:1;grid-row:2/6}
+ .multi-focus #multi-status,.multi-focus #multi-actions,.multi-focus #four-arena>h3:not(#multi-matchup),.multi-focus #multi-own-party{grid-column:2}
+ .multi-focus #four-arena>details{grid-column:1/-1}
+ .multi-focus #multi .tactical-combatant{grid-template-rows:auto auto 130px auto auto auto}
+ .multi-focus #multi .tactical-combatant .pokemon-thumb{height:130px}
+}
+.tactical-icon-frame{width:32px;height:32px;flex:0 0 32px}
+:is(.doubles-focus #double-selection,.multi-focus #multi-actions) .single-choice-sprite-frame{width:32px;height:32px;flex:0 0 32px}
+.multi-focus #multi .tactical-combatant .pokemon-thumb-frame{grid-column:1/-1;grid-row:3;width:100%;height:100%;min-height:0;display:flex;justify-content:center}
+.doubles-focus #battle #arena-message{color:#f3f8ff}
+.doubles-focus #battle #battle-arena[data-choosing-slot="0"] .player .health,.doubles-focus #battle #battle-arena[data-choosing-slot="1"] .double-own .health{border-color:#cebaff;box-shadow:0 0 0 1px #cebaff99,0 0 12px #a996ea55}
+.multi-focus #multi-actions .move-option{gap:0}
+.multi-focus #multi-actions .move-option>.tactical-multi-move{border-left:4px solid var(--type-color,#43617e);min-height:54px;font-size:13px;padding:6px;overflow-wrap:anywhere}
+.multi-focus #multi-actions .reference-button{min-width:44px;min-height:44px}
+.multi-focus #multi-actions .tactical-back{grid-column:1/-1}
+@media(max-width:700px){
+ .multi-focus #multi .tactical-combatant{grid-template-rows:auto auto 68px auto auto auto}
+ .multi-focus #multi .tactical-combatant .pokemon-thumb{height:68px}
+ .doubles-focus #battle #battle-arena{height:clamp(270px,35vh,320px)}
+}
+@media(max-width:350px){
+ .doubles-focus #double-selection .battle-move,.multi-focus #multi-actions .move-option>.tactical-multi-move{font-size:11px;padding:4px}
+ .doubles-focus #double-selection .reference-button,.multi-focus #multi-actions .reference-button{font-size:10px}
+}
