@@ -1,0 +1,143 @@
+/* Phase 2 — presentation for active standard Singles only. Existing doubles,
+   four-trainer, non-combat and replay geometry is deliberately untouched. */
+.single-switch-heading { display:none; }
+.singles-focus #battle > .page-heading { display:none; }
+.singles-focus #battle > .battle-toolbar { display:flex; padding:6px 9px; margin:0 0 6px; gap:6px; }
+.singles-focus #battle > .battle-toolbar #start { display:none; }
+.singles-focus #battle > .battle-toolbar > button { flex:0 0 auto; font-size:12px; min-height:44px; padding:5px 11px; }
+.singles-focus #battle > .battle-toolbar #stop { border-color:#80525e; color:#f5c3c9; background:#3b2533; }
+.singles-focus #battle > .battle-toolbar #status { flex:1 1 auto; text-align:center; font-size:11px; min-width:0; padding:0; }
+.singles-focus #battle > .battle-toolbar .battle-speed-control { flex:0 0 auto; margin:0 0 0 auto; }
+.singles-focus #matchup { font-size:13px; padding:4px 0 8px; color:var(--muted); }
+.singles-focus #battle .battlegrid { gap:12px; grid-template-columns:minmax(0,1fr) minmax(220px,280px); }
+.singles-focus #battle .battle-effects { padding:8px 12px; border-radius:12px; margin-bottom:7px; }
+.singles-focus #battle .field-heading strong { color:var(--accent); font-size:13px; }
+.singles-focus #battle .global-effects { padding:3px 0 5px; }
+.singles-focus #battle .side-effect-grid { margin-top:4px; }
+.singles-focus #battle .effect-chips { margin-top:3px; }
+.singles-focus #battle .arena-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:'foe' 'arena' 'own'; gap:5px; }
+.singles-focus #battle .arena-layout > aside:first-child { grid-area:own; }
+.singles-focus #battle .arena-layout > aside:last-child { grid-area:foe; }
+.singles-focus #battle .party-panel { border-radius:12px; padding:5px 8px 7px; }
+.singles-focus #battle .party-panel h3 { font-size:11px; text-align:left; margin:0 0 4px; }
+.singles-focus #battle .party-list { grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
+.singles-focus #battle .party-member { display:grid; grid-template-columns:32px minmax(0,1fr); grid-template-rows:auto auto auto; min-height:48px; padding:4px; gap:1px 4px; align-items:center; }
+.singles-focus #battle .party-member .sprite-frame { grid-row:1/4; }
+.singles-focus #battle .party-member img { width:32px; height:32px; }
+.singles-focus #battle .party-name { line-height:1.15; font-size:10px; }
+.singles-focus #battle .party-member small { font-size:9px; }
+.singles-focus #battle .party-unknown { display:flex; min-height:48px; }
+.singles-focus #battle .party-hp { width:100%; height:4px; }
+.singles-focus #battle .party-active { border-color:var(--accent); background:#173b40; }
+.singles-focus #battle .arena-layout > .arena { grid-area:arena; height:clamp(320px,43vh,440px); isolation:isolate; border-radius:16px; border:1px solid #456b82; color:var(--text); background:radial-gradient(ellipse at 73% 12%,#426a89 0%,transparent 56%),linear-gradient(180deg,#142c48 0%,#223b57 48%,#172e44 49%,#101e32 100%); box-shadow:inset 0 0 30px #06132399; }
+.singles-focus #battle .arena::before { content:''; position:absolute; inset:48% -12% 0; z-index:-1; background:repeating-linear-gradient(90deg,transparent 0 19%,#88d8df18 19.5% 20%),repeating-linear-gradient(0deg,transparent 0 23%,#88d8df20 23.5% 24%); transform:perspective(360px) rotateX(32deg); transform-origin:bottom; pointer-events:none; }
+.singles-focus #battle .arena .opponent,.singles-focus #battle .arena .player { left:5%; right:5%; gap:10px; }
+.singles-focus #battle .arena .opponent { top:3%; }
+.singles-focus #battle .arena .player { bottom:clamp(62px,17%,84px); }
+.singles-focus #battle .arena .platform { width:45%; height:clamp(128px,17vh,168px); }
+.singles-focus #battle .arena .platform::before { width:90%; height:24%; bottom:0; background:radial-gradient(ellipse,#3c82986b,#1e3e53cc); border:2px solid #86e0db77; box-shadow:0 0 14px #61c8c52e,inset 0 0 10px #83d4d622; }
+.singles-focus #battle .arena .player .platform::before { border-color:#a996eaaa; box-shadow:0 0 14px #9f89ed38; }
+.singles-focus #battle .arena .battle-sprite-frame { max-width:100%; max-height:100%; }
+.singles-focus #battle .arena .platform .battle-sprite-frame img { width:clamp(120px,18vw,160px); height:clamp(120px,17vh,160px); max-width:100%; object-fit:contain; image-rendering:pixelated; filter:drop-shadow(0 5px 4px #080e1b55); }
+.singles-focus #battle .arena .health { background:#0f2033ed; color:#f1f5fb; width:49%; max-width:270px; padding:11px; border:1px solid #7696ae; border-radius:13px; box-shadow:0 4px 15px #050e1e66; }
+.singles-focus #battle .arena .player .health { border-color:#a48add; }
+.singles-focus #battle .arena .health .reference-button { color:var(--text); font-size:clamp(13px,1.4vw,17px); font-weight:750; line-height:1.15; overflow-wrap:anywhere; }
+.singles-focus #battle .arena .hp { height:9px; background:#31465e; border-radius:999px; margin:8px 0 5px; }
+.singles-focus #battle .arena .hp i { background:linear-gradient(90deg,#45bba8,#83f0bb); }
+.singles-focus #battle .arena .hp.low i { background:#ff9a84; }
+.singles-focus #battle .arena .condition { color:#c5d4e4; font-size:11px; font-variant-numeric:tabular-nums; }
+.singles-focus #battle .arena .health-boosts { max-height:45px; overflow-y:auto; }
+.singles-focus #battle #arena-message { padding:9px 12px; min-height:55px; max-height:78px; overflow-y:auto; border-color:#50788f; background:#0b1729ed; font-size:14px; line-height:1.3; }
+.singles-focus #battle #arena-judging,.singles-focus #battle #arcade-modifier { font-size:11px; padding:5px 9px; position:absolute; top:49%; left:8px; right:8px; z-index:4; margin:0; text-align:center; }
+.singles-focus #battle .battle-command { display:flex; flex-direction:column; padding:12px; margin-top:8px; background:linear-gradient(155deg,#1b2b42,#121f31); border-radius:16px; border-color:#46657e; }
+.singles-focus #battle #prompt { font-size:18px; line-height:1.15; margin:0 0 8px; order:0; }
+.singles-focus #battle #mega { order:1; }
+.singles-focus #battle #actions { order:2; }
+.singles-focus #battle .single-switch-heading { order:3; display:none; }
+.singles-focus #battle .battle-command:has(#switches:not(:empty)) .single-switch-heading { display:block; margin:10px 0 0; color:var(--muted); font-size:12px; }
+.singles-focus #battle #switches { order:4; }
+.singles-focus #battle #actions:empty,.singles-focus #battle #mega:empty,.singles-focus #battle #switches:empty { display:none; }
+.singles-focus #battle .moves { gap:7px; margin:4px 0 0; }
+.singles-focus #battle .move-option { border-radius:12px; gap:0; background:#142238; }
+.singles-focus #battle .move-option .battle-move { font-size:15px; font-weight:700; min-height:62px; padding:8px 9px; background:#243b54; text-align:left; }
+.singles-focus #battle .move-option .battle-move:hover:not(:disabled) { background:#31526a; }
+.singles-focus #battle .move-option .battle-move small { color:#dae5f3; font-weight:400; font-size:11px; }
+.singles-focus #battle .move-option .reference-button { min-width:44px; min-height:44px; padding:4px; text-align:center; }
+.singles-focus #battle #mega:not(:empty) { border:1px solid #a890ed; background:#2e2849; border-radius:11px; padding:0; margin:0 0 6px; }
+.singles-focus #battle #mega label { display:flex; align-items:center; gap:8px; min-height:44px; padding:8px 12px; color:#e6daff; font-size:13px; cursor:pointer; }
+.singles-focus #battle #mega input { width:20px; height:20px; margin:0; flex:none; }
+.singles-focus #battle #mega:has(input:checked) { background:#4a366d; box-shadow:0 0 0 1px #cdbbff; }
+.singles-focus #battle .single-party-choice { display:flex; align-items:center; gap:7px; min-width:0; min-height:50px; padding:5px 7px; background:#1c3148; border-color:#405a72; font-size:13px; font-weight:650; }
+.singles-focus #battle .single-choice-sprite { width:36px; height:36px; image-rendering:pixelated; object-fit:contain; }
+.singles-focus #battle .single-choice-name { min-width:0; overflow-wrap:anywhere; }
+.singles-focus #battle .battle-command #actions > p { grid-column:1/-1; margin:0; }
+.singles-focus #battle .logpanel { border-radius:16px; align-self:start; }
+.singles-focus #battle #log { height:clamp(260px,57vh,520px); }
+@media(max-width:1000px){.singles-focus #battle .battlegrid { grid-template-columns:minmax(0,1fr); }.singles-focus #battle #log {height:220px}}
+@media(max-width:700px){
+ .singles-focus main { padding:4px 8px 14px; }
+ .singles-focus #battle .battle-toolbar #status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .singles-focus #battle .battle-toolbar .battle-speed-control select { min-height:44px; }
+ .singles-focus #battle .battle-effects { padding:5px 8px; }
+ .singles-focus #battle .field-heading span { font-size:10px; }
+ .singles-focus #battle .global-effects { padding:2px 0; }
+ .singles-focus #battle .side-effect-grid { margin-top:3px; }
+ .singles-focus #battle .party-panel { padding:4px 5px; }
+ .singles-focus #battle .party-list { gap:3px; }
+ .singles-focus #battle .party-member { display:flex; flex-direction:column; justify-content:center; gap:2px; min-height:48px; padding:3px 2px; }
+ .singles-focus #battle .party-member img { width:26px; height:26px; }
+ .singles-focus #battle .party-name { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .singles-focus #battle .party-member small { font-size:9px; }
+ .singles-focus #battle .party-panel h3 { font-size:10px; margin:0 0 3px; }
+ .singles-focus #battle .arena-layout > .arena { height:clamp(238px,31vh,295px); }
+ .singles-focus #battle .arena .opponent,.singles-focus #battle .arena .player { left:3%; right:3%; gap:5px; }
+ .singles-focus #battle .arena .player { bottom:58px; }
+ .singles-focus #battle .arena .platform { height:clamp(90px,13vh,122px); width:46%; }
+ .singles-focus #battle .arena .platform .battle-sprite-frame img { width:clamp(97px,29vw,122px); height:clamp(90px,13vh,120px); }
+ .singles-focus #battle .arena .health { padding:7px 8px; font-size:12px; }
+ .singles-focus #battle .arena .health .reference-button { font-size:13px; }
+ .singles-focus #battle .arena .hp { height:7px; margin:5px 0 3px; }
+ .singles-focus #battle .arena .condition { font-size:10px; }
+ .singles-focus #battle .arena #arena-message { min-height:52px; max-height:62px; padding:7px 10px; font-size:13px; }
+ .singles-focus #battle .battle-command { padding:9px; }
+ .singles-focus #battle #prompt { font-size:16px; margin-bottom:4px; }
+ .singles-focus #battle .move-option .battle-move { min-height:59px; font-size:13px; padding:7px 5px; }
+ .singles-focus #battle .move-option .battle-move small { font-size:10px; }
+ .singles-focus #battle .single-party-choice { font-size:12px; gap:4px; }
+ .singles-focus #battle .single-choice-sprite { width:29px; height:29px; }
+}
+@media(max-width:350px){.singles-focus #battle .move-option .battle-move{font-size:12px}.singles-focus #battle .move-option .reference-button{min-width:44px;font-size:10px}.singles-focus #battle .battle-toolbar>button{padding:5px 8px}.singles-focus #battle .arena .health{padding:6px}.singles-focus #battle .arena .health .reference-button{font-size:12px}}
+/* A clear field needs one compact row; every actual effect remains visible. */
+.singles-focus #battle .battle-effects:not(:has(.effect-chip)) {
+ display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.singles-focus #battle .battle-effects:not(:has(.effect-chip)) .field-heading span,
+.singles-focus #battle .battle-effects:not(:has(.effect-chip)) .side-effect-grid { display:none; }
+.singles-focus #battle .battle-effects:not(:has(.effect-chip)) .global-effects { border:0; padding:0; margin:0; text-align:right; }
+@media(max-width:700px){
+ .singles-focus #battle .battle-effects:not(:has(.effect-chip)) { min-height:32px; }
+ .singles-focus #battle .battle-toolbar { padding:4px 6px; }
+ .singles-focus #battle #matchup { padding:2px 0 5px; font-size:12px; }
+}
+/* Landscape phones: battle and command panel side-by-side instead of one tall column. */
+@media(min-width:701px) and (max-width:1000px) and (max-height:520px){
+ .singles-focus main { padding:4px 10px 12px; }
+ .singles-focus #battle .battlegrid > div { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); grid-template-areas:'field field' 'arena command' 'arena effects' 'arena calc'; gap:5px 9px; align-items:start; }
+ .singles-focus #battle .battle-effects { grid-area:field; margin:0; }
+ .singles-focus #battle .arena-layout { grid-area:arena; }
+ .singles-focus #battle .battle-command { grid-area:command; margin:0; padding:8px; }
+ .singles-focus #battle .active-effects-panel { grid-area:effects; margin:0; }
+ .singles-focus #battle #damage-calculator { grid-area:calc; margin:0; }
+ .singles-focus #battle .arena-layout > .arena { height:248px; }
+ .singles-focus #battle .arena .platform { height:92px; }
+ .singles-focus #battle .arena .platform .battle-sprite-frame img { width:108px; height:105px; }
+ .singles-focus #battle .arena .player { bottom:56px; }
+ .singles-focus #battle .arena .health { padding:7px; }
+ .singles-focus #battle .party-member { display:flex; flex-direction:column; min-height:48px; gap:2px; padding:2px; }
+ .singles-focus #battle .party-member img { width:24px; height:24px; }
+ .singles-focus #battle .party-name { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .singles-focus #battle #prompt{font-size:16px}
+ .singles-focus #battle .move-option .battle-move{font-size:13px;padding:6px}
+ .singles-focus #battle .single-party-choice{font-size:12px;padding:4px;gap:4px}
+ .singles-focus #battle .single-choice-sprite{width:29px;height:29px}
+}
