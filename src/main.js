@@ -1627,13 +1627,11 @@ function renderRoyalScores(rows,names=multiLive?.names||{},winners=null){
  }));
  for(const side of multiSides)paintRoyalCardScore(side);
 }
-function endMulti(outcome,resultOrError){
+function endMulti(outcome,resultOrError,finalParty=[]){
  const game=multiLive;if(!game)return;const result=resultOrError?.rows?resultOrError:null,error=outcome==='error'?resultOrError:null;
  const mode=game.royal?'battleroyal':'multi',label=game.royal?'Battle Royal':'Multi Battle';
  if(game.royal&&!result)$('royal-standing-title').textContent=outcome==='forfeit'?'Standings at forfeit':'Last standings';
  if(result){renderRoyalScores(result.rows,game.names,result.winners);multiLog('Final standings: '+result.rows.map(r=>game.names[r.side]+' '+r.score).join(' · '));}
- // The final simulator snapshot is authoritative, not the last move request.
- let finalParty=[];try{finalParty=game.controller?.battle?.sides.find(side=>side.id==='p1')?.getRequestData()?.pokemon||[];}catch(e){console.warn('Final party snapshot unavailable',e);}
  clearRoyalTarget();game.journal?.clear();multiLive=null;game.controller?.close();
  if(['win','loss','draw','forfeit'].includes(outcome)){
   battleStats=recordExpanded(battleStats,{mode,format:mode,difficulty:game.difficulty},outcome,game.recordTelemetry.data);persistStats();renderStats();
