@@ -4,9 +4,6 @@ import {getFirestore,doc,getDocFromServer,runTransaction,serverTimestamp} from '
 import {CLOUD_PROTOCOL,splitCheckpoint,validateHead} from './cloud-save-core.js';
 export function connectCloud(config,era){
  const app=initializeApp(config,'mega-arena-cloud'),auth=getAuth(app),db=getFirestore(app);
- const path=uid=>['players',uid,'saves',era];
- const headRef=uid=>doc(db,...path(uid));
- const partRef=(uid,index)=>doc(db,...path(uid),'parts',String(index));
  function ensureUser(uid){
   if(auth.currentUser?.uid!==uid||!auth.currentUser.emailVerified)throw Error('Sign in with a verified email to sync saves.');
  }
@@ -18,6 +15,14 @@ export function connectCloud(config,era){
   resend:()=>sendEmailVerification(auth.currentUser),
   reset:email=>sendPasswordResetEmail(auth,email),
   signOut:()=>signOut(auth),
+  ...createCheckpointStore(db,era,ensureUser)
+ };
+}
+export function createCheckpointStore(db,era,ensureUser){
+ const path=uid=>['players',uid,'saves',era];
+ const headRef=uid=>doc(db,...path(uid));
+ const partRef=(uid,index)=>doc(db,...path(uid),'parts',String(index));
+ return {
   head:async uid=>{ensureUser(uid);const snap=await getDocFromServer(headRef(uid));return snap.exists()?validateHead(snap.data()):null;},
   read:uid=>{ensureUser(uid);return runTransaction(db,async tx=>{
    const snap=await tx.get(headRef(uid));if(!snap.exists())return null;
