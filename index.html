@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./src/singles-battle.css">
 <link rel="stylesheet" href="./src/tactical-battle.css">
 <link rel="stylesheet" href="./src/royal-battle.css">
+<link rel="stylesheet" href="./src/collection-ui.css">
 </head>
 <body data-shell-view="hub">
 <header>
@@ -221,6 +222,7 @@
 </div>
 <button id="team-to-battle">Go to battle</button>
 </div>
+<nav class="team-workspace-nav" aria-label="Team builder shortcuts"><button type="button" data-team-jump="team-library-heading">Saved teams</button><button type="button" data-team-jump="team-count">Your team</button><button type="button" data-team-jump="build-picker-heading">Add Pokémon</button><button type="button" data-team-jump="draft-heading">Draft</button></nav>
 <details class="rules-note">
 <summary>Team rules</summary>
 <p>Up to six Pokémon · Level 100 by default · One Mega or Primal. No other battle gimmicks or Totem forms.</p>
@@ -230,7 +232,7 @@
 <p id="collection-pending" role="status"></p><div id="collection-redeem" hidden><label>Reward source<select id="collection-source"></select></label><div class="collection-grid"><label>Reward type<select id="collection-kind"><option value="pokemon">Pokémon</option><option value="megas">Mega / Primal</option></select></label><label>Unlock choice<select id="collection-choice"></select></label></div><p id="collection-reward-note"></p><button id="collection-claim" type="button">Claim unlock</button></div><p id="collection-status" role="status"></p>
 <button type="button" id="collection-browse">Browse Collection Pokédex</button></details>
 <div class="panel team-library">
-<div class="toolbar"><h2>Saved teams</h2><span id="team-collection-count" class="result-count"></span></div>
+<div class="toolbar"><h2 id="team-library-heading">Saved teams</h2><span id="team-collection-count" class="result-count"></span></div>
 <div class="team-library-fields">
 <label>Format<select id="build-format"><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label>
 <label>Saved team<select id="saved-team"></select></label>
@@ -241,7 +243,7 @@
 </div>
 <div class="panel starter-draft">
 <div class="toolbar">
-<h2>Draft a team</h2>
+<h2 id="draft-heading">Draft a team</h2>
 <label>Draft restriction<select id="draft-league"><option value="standard">Standard</option><option value="monotype">Monotype</option><option value="generation">Generational</option></select></label><label hidden>Type / generation<select id="draft-league-value"></select></label>
 <button id="start-draft">Start draft</button>
 </div>
@@ -263,7 +265,7 @@
 </div>
 <div class="builder">
 <div class="panel">
-<h2>Add Pokémon</h2>
+<h2 id="build-picker-heading">Add Pokémon</h2>
 <div class="builder-filters">
 <label>Search<input id="build-search" placeholder="Search Pokémon..." type="search" autocomplete="off">
 </label>
@@ -291,6 +293,7 @@
 <button id="clear-team">Clear team</button>
 </div>
 
+<div id="team-capacity" class="team-capacity" role="group" aria-label="Team capacity"></div>
 <div id="team-slots">
 </div>
 <div class="toolbar">
@@ -323,7 +326,7 @@
   <label>Discovery<select id="roster-filter"><option value="discovered" selected>Discovered</option><option value="all">All entries</option><option value="owned">Owned</option><option value="locked">Unowned</option><option value="encountered">Encountered, unowned</option><option value="unseen">Unseen</option><option value="shiny">Shiny unlocked</option></select></label>
   <label>Form<select id="dex-form"><option value="all">All forms</option><option value="normal">Pokémon</option><option value="mega">Mega / Primal</option></select></label>
   <label>Search discovered Pokémon<input id="roster-search" type="search" placeholder="Encountered or owned name" autocomplete="off"></label>
-  <p id="roster-count" class="result-count" role="status"></p>
+  <div class="dex-filter-footer"><p id="roster-count" class="result-count" role="status"></p><button type="button" id="dex-clear-filters">Reset filters</button></div>
  </div>
  <div id="roster"></div>
  <div class="toolbar dex-pagination"><button type="button" id="dex-prev">Previous</button><span id="dex-page-label"></span><button type="button" id="dex-next">Next</button></div>

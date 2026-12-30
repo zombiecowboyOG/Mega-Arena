@@ -35,10 +35,10 @@ async function assertCurrentTab(page,key){
  const tab=page.locator('[data-tab="'+key+'"]');
  assert.ok(await page.locator('#'+key).isVisible(),'Expected active tab: '+key);
  assert.equal(await tab.getAttribute('aria-current'),'page');
- assert.equal(await page.locator('nav [data-tab][aria-current="page"]').count(),1);
+ assert.equal(await page.locator('#game-nav [data-tab][aria-current="page"]').count(),1);
  const group=await tab.evaluate(el=>el.closest('[data-nav-panel]').dataset.navPanel);
  assert.equal(await page.locator('[data-nav-group="'+group+'"]').getAttribute('aria-pressed'),'true');
- assert.equal(await page.locator('nav [data-nav-group][aria-pressed="true"]').count(),1);
+ assert.equal(await page.locator('#game-nav [data-nav-group][aria-pressed="true"]').count(),1);
 }
 async function navigate(page,key){
  const tab=page.locator('[data-tab="'+key+'"]');
@@ -91,11 +91,11 @@ try{
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('Browser exception:',e.message)});page.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource'))console.error('Browser console:',m.text())});
   const url='http://127.0.0.1:'+server.address().port+'/';
   await page.goto(url,{waitUntil:'domcontentloaded'});
-  assert.equal(await page.locator('nav [data-tab]').count(),14);
-  assert.ok(await page.locator('nav').evaluate(el=>el.scrollWidth<=el.clientWidth),'Mobile navigation fits the viewport');
-  assert.equal(await page.locator('nav [data-tab]:visible').count(),8);
+  assert.equal(await page.locator('#game-nav [data-tab]').count(),14);
+  assert.ok(await page.locator('#game-nav').evaluate(el=>el.scrollWidth<=el.clientWidth),'Mobile navigation fits the viewport');
+  assert.equal(await page.locator('#game-nav [data-tab]:visible').count(),8);
   assert.equal(await page.locator('[data-tab="playtest"]').isVisible(),false);
-  assert.ok(await page.locator('nav [data-tab="battle"]').evaluate(el=>el.getBoundingClientRect().height>=44),'Navigation has touch-sized controls');
+  assert.ok(await page.locator('#game-nav [data-tab="battle"]').evaluate(el=>el.getBoundingClientRect().height>=44),'Navigation has touch-sized controls');
   assert.equal(await page.locator('#collection-panel .compact-rules').evaluate(el=>el.open),false);
   await navigate(page,'pwt');assert.equal(await page.locator('#pwt-ace-count').count(),0);assert.ok(await page.locator('#pwt-start').isDisabled());assert.match(await page.locator('#pwt-unlock').textContent(),/seven trainers/);
   await navigate(page,'multi');assert.ok(await page.locator('#multi-start').isDisabled());assert.match(await page.locator('#multi-completion').textContent(),/\/3 distinct trainers unlocked/);

@@ -92,3 +92,31 @@ test('four-trainer controller recovers a rejected AI action without aborting the
   }finally{controller?.close();}
  }
 });
+
+test('four-trainer controller captures current party HP before ending either mode',{timeout:15000},async()=>{
+ const ids={p1:['jolteonmega','blastoise','nidoking'],p2:['blastoisemega','arcanine','clefable'],p3:['arcaninemega','skarmory','umbreon'],p4:['ampharosmega','miltank','pelipper']};
+ const teams=Object.fromEntries(Object.entries(ids).map(([k,values])=>[k,values.map(id=>builds.find(p=>p.id===id).set)]));
+ const names={p1:'Player',p2:'Opponent One',p3:'Partner',p4:'Opponent Two'};
+ for(const royal of [false,true]){
+  let controller,expected;
+  try{
+   await new Promise((resolve,reject)=>{
+    controller=createMultiBattle(dex,{teams,names,royal,onError:reject,
+     onRequest:(request,battle)=>{
+      try{
+       // Simulate an HP change after the latest request to detect stale snapshots.
+       const party=battle.sides.find(s=>s.id==='p1').pokemon;
+       party[0].hp=1;
+       expected=party.map(p=>({details:p.details,condition:p.getHealth().secret}));
+       assert.notEqual(request.side.pokemon[0].condition,expected[0].condition);
+       controller.forfeit();
+      }catch(e){reject(e);}
+     },
+     onEnd:(outcome,result,finalParty)=>{
+      try{assert.equal(outcome,'forfeit');assert.equal(result,null);assert.equal(finalParty.length,3);assert.deepEqual(finalParty,expected);resolve();}catch(e){reject(e);}
+     }});
+    controller.start();
+   });
+  }finally{controller?.close();}
+ }
+});
