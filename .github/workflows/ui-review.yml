@@ -84,3 +84,15 @@ jobs:
       - name: Verify full gameplay and save regression
         if: ${{ !cancelled() && steps.browser_tools.outcome == 'success' }}
         run: node scripts/nuzlocke-browser-smoke.mjs
+
+      - name: Verify game modes and progression across six viewports
+        if: ${{ !cancelled() && steps.browser_tools.outcome == 'success' }}
+        run: |
+          mkdir -p /tmp/progression-screenshots
+          SHELL_SCREENSHOTS=/tmp/progression-screenshots node scripts/progression-browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: progression-visual-review
+          path: /tmp/progression-screenshots
+          if-no-files-found: ignore
