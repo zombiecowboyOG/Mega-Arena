@@ -65,6 +65,9 @@
 #teams #collection-redeem{padding:12px;background:#142438;border:1px solid #3a556f;border-radius:12px}
 #teams #collection-redeem select{font-size:16px;min-height:44px}
 #teams #collection-claim{background:var(--accent);color:var(--accent-ink);font-weight:750}
+@media(min-width:960px){
+ .progression-page .stats-filters:has(#records-mode),.progression-page .stats-filters:has(#stats-format){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 @media(max-width:700px){
  .progression-page .page-heading{padding:12px}
  .progression-page .mode-setup .toolbar{flex-wrap:wrap}

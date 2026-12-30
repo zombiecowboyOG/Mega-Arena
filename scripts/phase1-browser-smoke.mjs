@@ -43,6 +43,12 @@ async function checkWorkspace(page,width,height){
    assert.ok(await page.locator('#'+key).isVisible(),key);
    assert.equal(await page.locator('.page:visible').count(),1);
    await inspect(key);
+   if(key==='multi'||key==='battleroyal'){
+    assert.ok(await page.locator('#multi-partner-label').isHidden());
+    assert.ok(await page.locator('#multi-start').isDisabled());
+    assert.ok(await page.locator('#four-unlock').isVisible());
+    assert.match(await page.locator('#four-unlock-label').textContent(),/distinct trainers unlocked/);
+   }
    if(key==='stats')assert.ok(await page.locator('#stats-summary > *').count());
    if(key==='hall')assert.ok(await page.locator('#hall-summary > *').count());
    if(key==='achievements'){

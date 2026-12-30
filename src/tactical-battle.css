@@ -187,6 +187,17 @@ body:not(.battle-focus) :is(#multi-start,#battle #start){
  background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:750;
 }
 #battle[data-battle-view=setup] #stop:disabled{display:none}
+@media(max-width:700px){
+ #battle[data-battle-view=setup] .battle-toolbar:has(#stop:disabled){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #battle[data-battle-view=setup] .battle-toolbar:has(#stop:disabled) :is(#status,.battle-speed-control){grid-column:auto}
+}
+#four-unlock{background:var(--surface);padding:12px;margin:12px 0;border-radius:12px;color:var(--muted);font-size:14px;line-height:1.4}
+#four-unlock-meter{display:block;accent-color:var(--accent);width:100%;height:10px;margin-top:8px}
+#four-setup #multi-start:disabled{opacity:1;color:#bad0db;background:#27394d;border-color:#40536c}
+#four-setup #multi-setup-message:empty{display:none}
+@media(min-width:900px){
+ #four-setup .collection-grid:has(#multi-partner-label:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .battle-focus #multi-stop{background:#3b2533;border-color:#925565;color:#ffd2d7}
 .battle-focus :is(#mega,#multi-actions,#double-selection) label:has(input[type=checkbox]:checked){
  box-shadow:inset 4px 0 #d3bdff;border-color:#d3bdff;color:#fff;

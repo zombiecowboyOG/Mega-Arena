@@ -1715,7 +1715,9 @@ function renderMulti(){
  $('four-title').textContent=royal?'Battle Royal':'Multi Battles';
  $('four-description').textContent=royal?'Four trainers · Free-for-all':'Two teams of two trainers';
  $('four-rules').textContent=royal?'Use an owned three-Pokémon Doubles team with one Mega or Primal. The battle ends when one trainer loses all Pokémon and the current update resolves. Score one point per KO and surviving Pokémon. Ties use survivor count, then remaining HP%; exact ties draw. First Normal win: 1 Pokémon + 1 Mega credit. First Hard win: 2 Pokémon + 1 Mega credit.':'Use an owned three-Pokémon Doubles team with one Mega or Primal. Trainers come from the eligible World Masters roster. Win with 5, 10, 25, 50 and 100 distinct partners for 2 Pokémon + 1 Mega credit per milestone. Repeat wins grant no credits.';
- $('multi-partner-label').hidden=royal;$('multi-partner-info').hidden=royal;$('royal-scoreboard').hidden=!royal;
+ $('multi-partner-label').hidden=royal||!partners.length;
+ $('multi-partner-info').hidden=royal||!partner;
+ $('royal-scoreboard').hidden=!royal;
  setTrainerPortrait($('multi-partner-portrait'),!royal&&partner&&{...partner,key:partner.portraitKey||partner.key});
  $('multi-partner-info').textContent=partner?partner.role+' '+partner.name+' · Ace: '+partner.ace:'No eligible partners';
  $('multi-start').textContent=royal?'Begin Battle Royal':'Begin Multi Battle';
@@ -1724,8 +1726,13 @@ function renderMulti(){
  const entries=royal?['normal','hard'].map(k=>({name:k==='hard'?'Hard':'Normal',win:0,loss:0,draw:0,forfeit:0,...royalRecord[k]})):Object.values(record).sort((a,b)=>b.win-a.win||a.name.localeCompare(b.name));
  $('multi-records').replaceChildren(...entries.map(r=>element('li',r.name+' · '+r.win+' wins / '+r.loss+' losses / '+r.draw+' draws / '+r.forfeit+' forfeits')));
  $('multi-completion').textContent=royal?Object.values(royalRecord).filter(r=>r.win>0).length+' / 2 difficulty first wins':Object.values(record).filter(r=>r.win>0).length+' / '+partners.length+' partners with a victory';
- if(partners.length<3)$('multi-completion').textContent+=' · '+partners.length+'/3 distinct trainers unlocked. Defeat more named trainers to play.';
- $('multi-start').disabled=!!multiLive||!!session||!!testController||partners.length<3;
+ const locked=partners.length<3;
+ const progress=partners.length+'/3 distinct trainers unlocked';
+ $('four-unlock').hidden=!locked;
+ $('four-unlock-label').textContent=locked?progress+'. Defeat named trainers to unlock this mode.':'';
+ $('four-unlock-meter').value=Math.min(3,partners.length);
+ if(locked)$('multi-completion').textContent=progress;
+ $('multi-start').disabled=!!multiLive||!!session||!!testController||locked;
  if(multiLive)$('four-arena').hidden=false;
  for(const nav of document.querySelectorAll('#game-nav button'))nav.disabled=!!multiLive&&nav.dataset.tab!==fourMode&&nav.dataset.navGroup!=='play';
  for(const key of ['multi-partner','multi-team-source','multi-difficulty'])$(key).disabled=!!multiLive;
