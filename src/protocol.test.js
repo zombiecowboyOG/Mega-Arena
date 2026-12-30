@@ -90,7 +90,7 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
 
 test('custom Megas use marked base sprites in both palettes and views, except where dedicated approved artwork is available',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Raticate','Raticate-Alola','Arbok','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby','Bouffalant','Emolga','Leavanny','Mamoswine','Sirfetch’d','Hitmonlee','Hitmonchan','Weezing','Weezing-Galar','Seaking','Slurpuff'].includes(mega.base);
+  const dedicated=['Butterfree','Raticate','Raticate-Alola','Arbok','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby','Bouffalant','Emolga','Leavanny','Mamoswine','Sirfetch’d','Hitmonlee','Hitmonchan','Weezing','Weezing-Galar','Seaking','Slurpuff','Clawitzer'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
@@ -188,5 +188,18 @@ test('Volume 10 approved normal and shiny sprite pairs preserve binary alpha and
    }
    assert.notDeepEqual(normal.data,shiny.data,stem+' shiny must have distinct colors');
   }
+ }
+});
+
+// Clawitzer's approved high-resolution quartet was directly sampled as for Slurpuff.
+// Its independently approved shiny views are not palette-only masks.
+test('Clawitzer approved quartet resolves and preserves release PNG integrity',()=>{
+ for(const back of [false,true])for(const shiny of [false,true]){
+  const url=spriteURL('Clawitzer-Mega',back,{shiny});
+  const file='clawitzer-mega'+(back?'-back':'')+(shiny?'-shiny':'');
+  assert.equal(url,'./sprites/'+file+'.png');
+  assert.equal(spriteNeedsMegaMark('Clawitzer-Mega',back,{shiny}),false);
+  const png=PNG.sync.read(checkPNG(file));
+  for(let i=3;i<png.data.length;i+=4)assert.ok(png.data[i]===0||png.data[i]===255);
  }
 });
