@@ -1,0 +1,6 @@
+# Phase 7 — Application polish
+- Installable web app: relative manifest, standalone mode, original Mega Arena brand icon in 192/512px and maskable sizes, Apple touch icon, browser-native install prompt where available and manual instructions elsewhere. The online game remains usable without installation.
+- Scoped service worker: fetch current HTML from network, cache only immutable hashed production JS/CSS (eight entries), no forced reloads, no offline gameplay promise, no storage migration, no caching of saved data or external sprite hosts. Offline opening shows a reconnect screen.
+- Accessibility: keyboard skip link, focus states, forced-colors selection indicators, larger collection search targets, and motion-reduction support. Subtle opacity transitions are restricted to nonbattle navigation/pages; battle animation/timing remains unchanged.
+- Performance: reuse Pokédex presentation data across search/filter/pagination, invalidate on ownership/encounter/shiny unlock; batch card replacement and asynchronously decode collection images without changing original sprites.
+- Verification: full existing regression workflow plus six-viewport install/keyboard/reduced-motion coverage, subpath deployment and service worker tests. No Phase 8 work, production merge or deployment without approval.

@@ -4,7 +4,7 @@ import {Dex} from '@pkmn/sim';
 import {makeMod} from './roster.js';
 import {buildCatalog} from './builds.js';
 import {freshCollection,validCollection,loadCollection} from './collection.js';
-import {dexRegion,dexEntries,dexTotals,dexPage,recordEncounter,encounterFromLine} from './collection-dex.js';
+import {dexRegion,dexEntries,dexTotals,dexPage,recordEncounter,encounterFromLine,createDexPresentationCache} from './collection-dex.js';
 import {loadShinies} from './shinies.js';
 const dex=Dex.mod('megaarena',makeMod(Dex)),catalog=buildCatalog(Dex,dex),find=k=>catalog.find(p=>p.id===k);
 const sample=['jolteon','jolteonmega','charizard','charizardmegax','raichualola','mamoswine','ursaluna','ursalunabloodmoon'].map(find).filter(Boolean);
@@ -44,4 +44,16 @@ test('region completion denominators separate exact owned regular forms, Megas a
  for(const k of ['pokemon','megas','shinies'])assert.equal(regions.reduce((sum,r)=>sum+r[k].total,0),total[k].total);
  const first=dexPage(entries,{page:0,size:12}),last=dexPage(entries,{page:999,size:12});assert.equal(first.rows.length,12);assert.equal(last.page,last.pages-1);
  assert.ok(dexPage(entries,{state:'shiny'}).rows.every(r=>r.state==='owned'&&r.shiny));
+});
+
+test('presentation cache reuses filter-independent data and invalidates for every ownership change',()=>{
+ const read=createDexPresentationCache(),c=freshCollection(),s=loadShinies(null);
+ const first=read(dex,sample,c,s);assert.equal(read(dex,sample,c,s),first);
+ const encountered=recordEncounter(c,'charizard'),second=read(dex,sample,encountered,s);
+ assert.notEqual(second,first);assert.deepEqual(dexPage(second.entries,{query:'charizard'}).rows,[{state:'encountered',name:'Charizard'}]);
+ encountered.pokemon.push('charizard');const third=read(dex,sample,encountered,s);assert.notEqual(third,second);
+ assert.equal(dexPage(third.entries,{query:'charizard'}).rows[0].state,'owned');
+ s.unlocked.jolteon=true;const fourth=read(dex,sample,encountered,s);assert.notEqual(fourth,third);
+ assert.equal(dexPage(fourth.entries,{query:'jolteon',state:'shiny'}).rows.length,2);
+ s.unlocked.jolteon=false;assert.equal(read(dex,sample,encountered,s),fourth,'appearance preference does not change unlock state');
 });
