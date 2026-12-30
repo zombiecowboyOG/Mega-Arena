@@ -69,7 +69,8 @@
  #teams .slot-header{flex-wrap:wrap}
  #teams .slot-identity{flex:1 1 125px}
  #teams .slot-actions button{padding:7px}
- #teams .team-library-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #teams .team-library-fields,#teams .builder-filters,#teams #collection-redeem .collection-grid{grid-template-columns:minmax(0,1fr)}
+ #dex .roster-filters :is(.dex-search,.dex-discovery){grid-column:1/-1}
  #dex #roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  #dex .dex-progress-cell{padding:5px}
  #dex .dex-progress-cell span{font-size:10px}
@@ -85,7 +86,17 @@
 #teams .team-name-field{grid-column:1/-1}
 #teams #build-choice[hidden]{display:none!important}
 #teams .build-picker-toolbar,.build-page-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
-#teams .build-picker-toolbar strong{font-size:13px}
+#teams .build-picker-toolbar{min-height:44px}
+#teams .build-picker-toolbar #build-reset{order:1;font-size:13px}
+#teams .build-cards>p{grid-column:1/-1;color:var(--muted)}
+#teams .build-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#teams .build-actions button{font-size:14px;padding:8px}
+#teams #build-manage{background:#1d4149;border-color:var(--accent);color:var(--accent)}
+#teams #build-feedback{color:var(--muted);font-size:13px;margin:8px 0;line-height:1.4}
+#teams #build-preview,#teams .build-card{scroll-margin-top:16px}
+#teams #build-preview:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#teams .empty-slot button{background:transparent;border:0;color:var(--accent)}
+#teams .builder-filters :is(input,select){width:100%;font-size:16px}
 #teams .build-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #teams .build-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:8px 5px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(155deg,#243a50,var(--surface));color:var(--text);text-align:center}
 #teams .build-card[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:linear-gradient(155deg,#2f535b,var(--surface))}
@@ -118,9 +129,19 @@
 #dex .dex-art-controls button{min-height:44px;flex:1}
 #dex #dex-entry .dex-art-expanded .roster-sprite{width:min(100%,384px)}
 #dex #dex-entry .dex-art-expanded .roster-sprite-frame{max-height:none}
-#set-editor .set-editor-nav{position:sticky;top:65px;display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}
+#set-editor[open]{display:flex;flex-direction:column;overflow:hidden}
+#set-editor .set-editor-head,#set-editor .set-editor-footer{position:static;flex:none}
+#set-editor-error:empty{display:none}
+#set-editor #set-editor-body{overflow:auto;overscroll-behavior:contain;min-height:0}
+#set-editor .set-editor-nav{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}
 #set-editor .set-editor-nav button{flex:1;min-height:44px}
-#set-editor .set-editor-section{scroll-margin-top:128px}
+#set-editor .set-editor-section{scroll-margin-top:72px}
+@media(max-height:480px){
+ #set-editor .set-editor-head,#set-editor .set-editor-footer,#set-editor .set-editor-nav{padding:4px 10px}
+ #set-editor .set-editor-nav{position:static}
+ #set-editor .set-editor-section{scroll-margin-top:4px}
+ #set-editor-error{max-height:3.5em;overflow:auto}
+}
 #set-editor .searchable-field{padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 #set-editor .searchable-field input,#set-editor .searchable-field select{min-height:44px;background:var(--panel)}
 #set-editor .searchable-field .search-match-count{min-height:0;color:var(--muted);font-size:11px;margin:0}

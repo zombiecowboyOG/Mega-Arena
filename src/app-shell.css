@@ -1,5 +1,4 @@
-/* Phase 1: shared application shell. Battle geometry, sprites and engine
-   conventions remain in style.css until their format-specific phases. */
+/* Shared shell, navigation and controls. */
 :root {
   --bg: #090f1d;
   --panel: #141f32;
@@ -21,7 +20,7 @@
   color-scheme: dark;
 }
 body {
-  background: radial-gradient(ellipse at 25% 0%, #1d344b 0%, transparent 42%), var(--bg);
+  background: radial-gradient(ellipse 850px 580px at 16% 0%, #1a354d, transparent), var(--bg);
   color: var(--text);
   min-height: 100dvh;
 }
@@ -35,6 +34,16 @@ header { padding-top: max(20px, env(safe-area-inset-top, 0px)); padding-bottom: 
 .panel,.party-panel,.roster-card,.match-settings { border-radius: var(--panel-radius); }
 button,select,input:not([type=checkbox]),textarea { border-radius: var(--control-radius); }
 button:not(.reference-button) { min-height: 44px; }
+button,summary {touch-action:manipulation}
+button:enabled:active {filter:brightness(1.18)}
+.page-heading h2 {letter-spacing:-.035em;text-wrap:balance}
+.page-heading p {line-height:1.45}
+body:not(.battle-focus) .page :is(input:not([type=checkbox]),select,textarea):focus {
+ border-color:var(--accent);box-shadow:0 0 0 2px #63e5ce26;
+}
+@media(max-width:700px) {
+ html:has(body:not(.battle-focus)){scroll-padding-bottom:calc(var(--app-nav-height) + env(safe-area-inset-bottom,0px) + 12px)}
+}
 button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 3px;
 }
@@ -62,27 +71,36 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 .hub-heading h2 { font-size:clamp(25px,4vw,34px);letter-spacing:-.04em;margin:0; }
 .nav-pages { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .nav-pages button {
+  --tone:var(--accent);
   position:relative; display:flex; align-items:flex-start; flex-direction:column; gap:14px; text-align:left;
   min-width:0; min-height:136px; padding:17px; overflow:hidden;
   border:1px solid var(--line); border-radius:var(--panel-radius);
-  background:linear-gradient(145deg,#1c2d42,var(--panel)); color:var(--text); box-shadow:var(--shadow);
+  background:linear-gradient(140deg,color-mix(in srgb,var(--tone) 9%,var(--panel)),var(--panel) 80%); color:var(--text); box-shadow:var(--shadow);
 }
 .nav-pages button::after { content:"";position:absolute;right:15px;top:20px;width:8px;height:8px;border-top:2px solid #9aafc4;border-right:2px solid #9aafc4;transform:rotate(45deg); }
-.nav-pages button:hover:not(:disabled) { background:linear-gradient(145deg,#294258,#172a3d); border-color:var(--accent); }
-.nav-pages button>svg { width:36px;height:36px;padding:7px;flex:none;border-radius:10px;background:#183c43;color:var(--accent); }
+.nav-pages button:hover:not(:disabled) { border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone),var(--shadow); }
+.nav-pages button>svg:first-child {
+ width:36px;height:36px;padding:7px;flex:none;border-radius:10px;
+ color:var(--tone);background:color-mix(in srgb,var(--tone) 14%,#101a2b);
+}
+.nav-pages :is([data-tab="nuzlocke"],[data-tab="battleroyal"]){--tone:#ff9e99}
+.nav-pages :is([data-tab="frontier"],[data-tab="stats"],[data-tab="teams"]){--tone:#95ceff}
+.nav-pages :is([data-tab="royale"],[data-tab="multi"],[data-tab="dex"]){--tone:#ccb4ff}
+.nav-pages :is([data-tab="pwt"],[data-tab="legendary"],[data-tab="hall"]){--tone:var(--victory)}
 .nav-pages .mode-copy { display:flex; flex-direction:column; gap:5px; min-width:0; width:100%; }
 .mode-copy strong { font-size:clamp(15px,2vw,20px);font-weight:750;line-height:1.17;overflow-wrap:anywhere; }
-.mode-copy small { color:var(--muted);font-size:12px;line-height:1.35;font-weight:450; }
+.mode-copy small { color:#c7d5e6;font-size:clamp(12px,1.2vw,14px);line-height:1.35;font-weight:450; }
 #nav-play [data-tab="battle"] {
   grid-column:1/-1; min-height:145px; padding:23px; gap:12px;
-  background:radial-gradient(ellipse at 90% 5%,#255e61,transparent 65%),linear-gradient(120deg,#194447,#17283e);
+  background:radial-gradient(ellipse 43% 90% at 79% 59%,#288082aa,transparent),
+    linear-gradient(115deg,#17494e,#112d43 80%);
   border-color:#4d9e98;
 }
-#nav-play [data-tab="battle"] .mode-copy strong { font-size:clamp(23px,4vw,30px); }
-#nav-play [data-tab="battle"]>svg { background:#63e5ce;color:#102c2b; }
-#nav-play [data-tab="multi"]>svg,#nav-play [data-tab="battleroyal"]>svg { color:#d7c6ff;background:#382d56; }
+#nav-play [data-tab="battle"] .mode-copy {position:relative;width:58%}
+#nav-play [data-tab="battle"] strong { font-size:clamp(23px,4vw,30px);letter-spacing:-.035em }
+#nav-play [data-tab="battle"]>svg:first-child { background:var(--accent);color:var(--accent-ink); }
+#nav-play .arena-emblem {position:absolute;width:44%;height:100%;right:1%;top:0;pointer-events:none}
 #nav-play [data-tab="legendary"] { grid-column:1/-1; }
-#nav-play [data-tab="legendary"]>svg,#nav-play [data-tab="pwt"]>svg { color:var(--victory);background:#443823; }
 .app-page-bar { display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px; }
 #hub-back { display:flex;align-items:center;gap:4px;background:transparent;border-color:transparent;color:var(--muted);padding:6px 10px 6px 0; }
 #hub-back svg {width:22px;height:22px}
@@ -113,16 +131,21 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
   .nav-groups button svg {width:22px;height:22px;flex-basis:22px}
   .hub-heading {margin:12px 0 12px}
   .nav-pages {gap:10px}
-  .nav-pages button {padding:13px;min-height:132px;gap:10px}
+  .nav-pages button {padding:12px;min-height:116px;gap:8px}
+  #nav-play [data-tab="legendary"],#nav-collection button,#nav-progress button {
+   flex-direction:row;align-items:center;min-height:76px;gap:12px;padding-right:32px;
+  }
+  #nav-collection,#nav-progress {grid-template-columns:1fr}
+  :is(#nav-collection,#nav-progress) button::after,#nav-play [data-tab="legendary"]::after {top:calc(50% - 5px)}
   .nav-pages button::after {right:12px;top:17px}
-  #nav-play [data-tab="battle"] {min-height:137px;padding:17px}
+  #nav-play [data-tab="battle"] {min-height:120px;padding:14px;gap:8px}
   .battle-focus {padding-bottom:env(safe-area-inset-bottom,0px)}
   .app-page-bar {margin-bottom:8px}
   .page-heading h2 {font-size:23px}
 }
 @media(max-width:360px) {
   .nav-pages {gap:8px}
-  .nav-pages button {padding:11px;min-height:135px}
+  .nav-pages button {padding:10px;min-height:116px}
   .mode-copy small {font-size:11px}
 }
 @media(prefers-reduced-motion:reduce) {

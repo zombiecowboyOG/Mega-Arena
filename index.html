@@ -49,20 +49,35 @@
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 20 20 4M14 4h6v6M4 14v6h6M4 4l16 16M4 10V4h6M14 20h6v-6"/>
 </svg>
-<span class="mode-copy"><strong>Practice</strong><small>Singles or doubles against the AI</small></span>
+<svg class="arena-emblem" aria-hidden="true" viewBox="0 0 260 160" fill="none">
+ <defs>
+  <linearGradient id="crystal" x2=".65" y2="1"><stop stop-color="#d8fff7"/><stop offset=".5" stop-color="#56ebd6"/><stop offset="1" stop-color="#3289b9"/></linearGradient>
+ </defs>
+ <g stroke="#70eadc" transform="translate(130 118)">
+  <ellipse rx="115" ry="29" opacity=".28"/><ellipse rx="98" ry="23" opacity=".62" stroke-width="2" stroke-dasharray="49 5 20 7"/>
+  <ellipse rx="75" ry="17" opacity=".44"/><ellipse rx="50" ry="11" fill="#5bffe3" fill-opacity=".16"/>
+  <path d="M-129 0h78M51 0h78M-96 48l58-38M96 48L38 10" opacity=".48"/>
+ </g>
+ <path fill="url(#crystal)" d="M130 14l40 46-40 48-40-48z"/>
+ <path fill="#1c598b" opacity=".65" d="M90 60l40 48-17-48 17-46zM147 60l-17 48 40-48z"/>
+ <path fill="#defffc" opacity=".7" d="M130 14v46h-17zM130 108V60h17z"/>
+ <path d="M103 25L74 60l27 33m56-68 29 35-27 33" stroke="#9affeb" stroke-width="3" opacity=".55"/>
+ <path fill="#d8fff7" d="M193 25l2 8 8 2-8 2-2 8-2-8-8-2 8-2zM60 71l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+</svg>
+<span class="mode-copy"><strong>Practice</strong><small>Singles or doubles vs. AI</small></span>
 </button>
 <button data-tab="nuzlocke">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6"/>
 </svg>
-<span class="mode-copy"><strong>Nuzlocke</strong><small>Draft a team and challenge the leagues</small></span>
+<span class="mode-copy"><strong>Nuzlocke</strong><small>Draft a team for a league</small></span>
 </button>
-<button data-tab="frontier"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12M8 21V11h8v10M3 21h18M12 3v5"/></svg><span class="mode-copy"><strong>Frontier</strong><small>Battle through unique facilities</small></span></button>
+<button data-tab="frontier"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12M8 21V11h8v10M3 21h18M12 3v5"/></svg><span class="mode-copy"><strong>Frontier</strong><small>Take on each facility</small></span></button>
 <button data-tab="royale"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h18L3 20h18M12 4v5M12 15v5"/></svg><span class="mode-copy"><strong>Z-A Royale</strong><small>Climb the trainer ranks</small></span></button>
-<button data-tab="pwt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h10v8a5 5 0 0 1-10 0V3M7 5H3v3a5 5 0 0 0 4 5M17 5h4v3a5 5 0 0 1-4 5M12 16v4M7 21h10"/></svg><span class="mode-copy"><strong>World Masters</strong><small>Compete in tournaments</small></span></button>
-<button data-tab="multi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6m12-6v6"/></svg><span class="mode-copy"><strong>Multi Battles</strong><small>Team up with an AI partner</small></span></button>
-<button data-tab="battleroyal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 5 9 7-9 7m18-14-9 7 9 7M12 2v20"/></svg><span class="mode-copy"><strong>Battle Royal</strong><small>Four trainers, free-for-all</small></span></button>
-<button data-tab="legendary"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg><span class="mode-copy"><strong>Boss Battles</strong><small>Challenge legendary opponents</small></span></button></div>
+<button data-tab="pwt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h10v8a5 5 0 0 1-10 0V3M7 5H3v3a5 5 0 0 0 4 5M17 5h4v3a5 5 0 0 1-4 5M12 16v4M7 21h10"/></svg><span class="mode-copy"><strong>World Masters</strong><small>Win a tournament</small></span></button>
+<button data-tab="multi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6m12-6v6"/></svg><span class="mode-copy"><strong>Multi Battles</strong><small>Join an AI partner</small></span></button>
+<button data-tab="battleroyal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 5 9 7-9 7m18-14-9 7 9 7M12 2v20"/></svg><span class="mode-copy"><strong>Battle Royal</strong><small>Four-way free-for-all</small></span></button>
+<button data-tab="legendary"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg><span class="mode-copy"><strong>Boss Battles</strong><small>Challenge a legendary</small></span></button></div>
 <div id="nav-collection" class="nav-pages" data-nav-panel="collection" hidden><button data-tab="teams">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/>
@@ -279,19 +294,23 @@
 <label>Search<input id="build-search" placeholder="Search Pokémon..." type="search" autocomplete="off">
 </label>
 <label>Form<select id="build-filter">
-<option value="all">All final-stage Pokémon</option>
+<option value="all">All forms</option>
 <option value="mega">Mega / Primal</option>
 <option value="normal">Regular Pokémon</option>
 </select>
 </label>
 </div>
 <select id="build-choice" size="6" aria-label="Available Pokémon builds" hidden></select>
-<div class="build-picker-toolbar"><strong>Available builds</strong><span id="build-count" class="result-count" role="status"></span></div>
+<div class="build-picker-toolbar"><button id="build-reset" type="button" hidden>Reset filters</button><span id="build-count" class="result-count" role="status"></span></div>
 <div id="build-cards" class="build-cards" role="group" aria-label="Available Pokémon builds"></div>
 <div class="build-page-controls"><button id="build-prev" type="button">Previous</button><span id="build-page" aria-live="polite"></span><button id="build-next" type="button">Next</button></div>
-<div id="build-preview">
+<div id="build-preview" tabindex="-1" role="region" aria-label="Selected build"></div>
+<div class="build-actions">
+ <button id="build-return" type="button">Back to builds</button>
+ <button id="build-add" type="button" disabled>Add to team</button>
+ <button id="build-manage" type="button" hidden>Manage team</button>
 </div>
-<button id="build-add" disabled>Add to team</button>
+<p id="build-feedback" role="status"></p>
 <button id="random-with-mega" class="random-with-mega" disabled>Complementary team with this Mega</button>
 <p class="builder-help">Replaces the current team.</p>
 </div>
@@ -331,14 +350,14 @@
  <details class="panel" id="dex-region-progress"><summary>Regional completion</summary><p>Megas count in their base form’s region. Shiny completion counts owned regular forms.</p><div id="dex-regions"></div></details>
  <div class="panel roster-filters">
   <label>Region<select id="dex-region"><option value="all">All regions</option></select></label>
-  <label>Discovery<select id="roster-filter"><option value="discovered" selected>Discovered</option><option value="all">All entries</option><option value="owned">Owned</option><option value="locked">Unowned</option><option value="encountered">Encountered, unowned</option><option value="unseen">Unseen</option><option value="shiny">Shiny unlocked</option></select></label>
+  <label class="dex-discovery">Discovery<select id="roster-filter"><option value="discovered" selected>Discovered</option><option value="all">All entries</option><option value="owned">Owned</option><option value="locked">Unowned</option><option value="encountered">Encountered, unowned</option><option value="unseen">Unseen</option><option value="shiny">Shiny unlocked</option></select></label>
   <label>Form<select id="dex-form"><option value="all">All forms</option><option value="normal">Pokémon</option><option value="mega">Mega / Primal</option></select></label>
-  <label>Search discovered Pokémon<input id="roster-search" type="search" placeholder="Encountered or owned name" autocomplete="off"></label>
+  <label class="dex-search">Search discovered Pokémon<input id="roster-search" type="search" placeholder="Encountered or owned name" autocomplete="off"></label>
   <div class="dex-filter-footer"><p id="roster-count" class="result-count" role="status"></p><button type="button" id="dex-clear-filters">Reset filters</button></div>
  </div>
  <div id="roster"></div>
  <div class="toolbar dex-pagination"><button type="button" id="dex-prev">Previous</button><span id="dex-page-label"></span><button type="button" id="dex-next">Next</button></div>
- <dialog id="dex-entry"><div class="toolbar"><h2 id="dex-entry-title"></h2><button id="dex-entry-close" type="button">Close</button></div><div id="dex-entry-body"></div></dialog>
+ <dialog id="dex-entry" aria-labelledby="dex-entry-title"><div class="toolbar"><h2 id="dex-entry-title"></h2><button id="dex-entry-close" type="button">Close</button></div><div id="dex-entry-body"></div></dialog>
 </section>
 <section id="multi" class="page" hidden><div id="four-trainer-content">
 <div class="page-heading"><div><h2 id="four-title">Multi Battles</h2><p id="four-description">Two teams of two trainers.</p></div><button id="multi-rewards" type="button">Claim rewards</button></div>
@@ -426,8 +445,8 @@
 <option value="hard">Hard</option>
 </select>
 </label>
-<label class="permanent-fainting-option"><input id="challenge-permanent-fainting" type="checkbox"> Permanent fainting, replacement drafts and persistent status (Hard clear earns Master Ball)</label>
 <label>Draft restriction<select id="challenge-league"><option value="standard">Standard</option><option value="monotype">Monotype</option><option value="generation">Generational</option></select></label><label hidden>Type / generation<select id="challenge-league-value"></select></label>
+<label class="permanent-fainting-option"><input id="challenge-permanent-fainting" type="checkbox"> Permanent fainting, replacement drafts and persistent status (Hard clear earns Master Ball)</label>
 <p id="challenge-league-status"></p>
 <button id="challenge-start">Start regional draft</button>
 <button id="challenge-resume-draft" hidden>Resume draft</button>

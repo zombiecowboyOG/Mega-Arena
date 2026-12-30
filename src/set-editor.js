@@ -12,11 +12,13 @@ function searchable(label,values,current,onChange){
  const title=el('span',label),search=el('input'),list=el('select'),count=el('small');count.className='search-match-count';count.setAttribute('aria-live','polite');
  search.type='search';search.placeholder='Filter '+label.toLowerCase()+'…';search.autocomplete='off';search.setAttribute('aria-label','Search '+label);
  list.setAttribute('aria-label',label);
+ const index=values.map(item=>({item,label:item.label.toLowerCase(),key:id(item.label)}));
  let selected=current;
  function render(){const q=search.value.toLowerCase().trim();list.replaceChildren();
-  const matched=values.filter(v=>!q||v.label.toLowerCase().includes(q)||id(v.label).includes(id(q)));
+  const key=id(q);
+  const matched=q?index.filter(v=>v.label.includes(q)||key&&v.key.includes(key)).map(v=>v.item):values;
   if(!matched.some(v=>v.value===selected))list.append(option(selected,values.find(v=>v.value===selected)?.label||selected||'None'));
-  for(const v of matched)list.append(option(v.value,v.label));
+  list.append(...matched.map(v=>option(v.value,v.label)));
   list.value=selected;count.textContent=matched.length+' matching option'+(matched.length===1?'':'s');
  }
  search.oninput=render;list.onchange=()=>{selected=list.value;onChange(selected);};render();
