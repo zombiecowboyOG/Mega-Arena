@@ -5,10 +5,10 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 const expected = {
-  "butterfree-mega.png": "b697040b6f4aae82b128040027697fd54841223fd42cf3f0c85fd2ab04a21882",
-  "butterfree-mega-shiny.png": "55b33e79be32d94b9b61d2465cbfbbc134d690907c7c2266d77f3e216ecc4c67",
-  "butterfree-mega-back.png": "a3be0eca7d99e52ce0ba5f14f85925f7e1d9ad49b511920f2f16c5e5dcb16023",
-  "butterfree-mega-back-shiny.png": "95a5851814f97086f225ae95c5e2a94a805a34cfde58bf5cde734fa0bc266a07",
+  "butterfree-mega.png": "18e88e52387af27f9d91a2dbce49b0ee947a36d869b74b4a7b3118d11bc81f36",
+  "butterfree-mega-shiny.png": "488b82a2516105ab32db38b37baec34526d23da04bdaeb9c71690d9ace9052db",
+  "butterfree-mega-back.png": "3020eb8fed3b781acdc77becd5e96e4495b004a0882c9519aaea5964fbbd7ac6",
+  "butterfree-mega-back-shiny.png": "b4a1eabea0dbaf9d5ef4a4922c6e131232316e468e5c8d2bf02b4a5b5adb1488",
   "raticate-mega.png": "21df43eb110f76b99813718bc7a2d18eb47707285ba6a1ed094d14a0467f2953",
   "raticate-mega-shiny.png": "fffcdb1ad3327a8c5901f961590d63864029740790655bbeb78245096c95f31b",
   "raticate-mega-back.png": "39a5d17ab35b68f51fba892f4d78c777a7a6bf3174c2f75a9250b0caaecb801d",
@@ -27,8 +27,8 @@ const expected = {
   "arbok-mega-back-shiny.png": "85e8dc3e57644122bb04bf3dbab793b179e326f273e66193be53019fdaa1e140"
 };
 // Exact archived approved legacy assets remain in use until the new remake quartet is approved.
-// Only these legacy pairs have different alpha masks; retain the exact known differences.
-const legacyAlphaDifferences = {'butterfree-mega':362,'butterfree-mega-back':232,'fearow-mega':185,'fearow-mega-back':119};
+// Independently approved normal/shiny pairs may have exact recorded silhouette differences.
+const legacyAlphaDifferences = {'butterfree-mega':140,'butterfree-mega-back':171,'fearow-mega':185,'fearow-mega-back':119};
 test('approved custom batch uses exact native PNGs in all four views',()=>{
  for(const [species,key] of [['Butterfree-Mega','butterfree-mega'],['Raticate-Mega','raticate-mega'],['Raticate-Alola-Mega','raticate-alola-mega'],['Fearow-Mega','fearow-mega'],['Arbok-Mega','arbok-mega']]){
   for(const back of [false,true]){
