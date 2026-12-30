@@ -24,7 +24,7 @@ export function eraKey(key){
  if(!LEGACY_SAVE_KEYS.includes(key))throw Error('Unknown Arena save key: '+key);
  return 'mega.'+SAVE_ERA+'.'+key.slice(5);
 }
-export function openArenaStorage(getStorage){
+export function openArenaStorage(getStorage,onWrite=()=>{}){
  let reset=false,hasCurrentSave=false;
  try{hasCurrentSave=LEGACY_SAVE_KEYS.some(key=>getStorage().getItem(eraKey(key))!==null);}catch{}
  // Best effort even when browser storage is blocked or an old tab rewrites
@@ -34,7 +34,7 @@ export function openArenaStorage(getStorage){
  }
  return {reset:reset&&!hasCurrentSave,storage:{
   getItem:key=>getStorage().getItem(eraKey(key)),
-  setItem:(key,value)=>getStorage().setItem(eraKey(key),value),
-  removeItem:key=>getStorage().removeItem(eraKey(key))
+  setItem:(key,value)=>{getStorage().setItem(eraKey(key),value);onWrite();},
+  removeItem:key=>{getStorage().removeItem(eraKey(key));onWrite();}
  }};
 }

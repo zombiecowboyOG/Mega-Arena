@@ -65,9 +65,10 @@ function setSpriteDisplayScale(img,url){
  img.dataset.compactSprite=scale===undefined?'false':'true';
  img.style.scale=scale===undefined?'':String(scale);
 }
-import {openArenaStorage} from './save-era.js';
+import {openArenaStorage,SAVE_ERA} from './save-era.js';
+import {initCloudPanel} from './cloud-panel.js';
 import {BATTLE_RESUME_KEY,readBattleResume,matchesBattleResume,makeBattleJournal,clearBattleResume,battleShinyRoll} from './battle-resume.js';
-const {storage:arenaStorage}=openArenaStorage(()=>window.localStorage);
+const {storage:arenaStorage}=openArenaStorage(()=>window.localStorage,()=>window.dispatchEvent(new Event('arena-save-changed')));
 const savedBattle=readBattleResume(localStorageSafe(BATTLE_RESUME_KEY));
 const labMode=new URLSearchParams(location.search).get('lab')==='1'||import.meta.env.DEV;
 const shinyCollection=loadShinies(localStorageSafe(SHINY_STORAGE_KEY));
@@ -558,6 +559,23 @@ function currentSaveData(){
  return {teams:teamLibrary,presets:personalPresets,shinies:shinyCollection,nuzlocke:challengeProgress,stats:competitiveStats(battleStats),replays:replayLibrary,feats:battleFeatProgress,collection:pokemonCollection,frontier:frontierProgress,royale:royaleProgress,pwt:pwtProgress,preferences:Object.fromEntries(['difficulty','difficulty1','battle-speed'].map(k=>[k,$(k).value]))};
 }
 function backupBusy(){return !!session||!!testController||!!multiLive;}
+function initCloudSaves(){
+ for(const b of document.querySelectorAll('[data-cloud-link]'))b.onclick=()=>{
+  if(multiLive)return;
+  openTab('teams');$('cloud-save').open=true;
+  showSection($('cloud-save').querySelector('summary'));
+ };
+ initCloudPanel({
+  era:SAVE_ERA,
+  snapshot:()=>makeBackup(currentSaveData()),
+  validate:parseBackup,
+  canSync:()=>!backupBusy()&&!readBattleResume(localStorageSafe(BATTLE_RESUME_KEY))&&!updateEditorStatus(),
+  apply:doc=>restoreBackup(arenaStorage,doc),
+  compare:showSaveComparison,
+  exportRemote:doc=>downloadText(backupFilename(),JSON.stringify(doc,null,2),'application/json')
+ });
+}
+
 function backupFilename(){return 'mega-arena-save-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';}
 function exportFullBackup(){
  if(backupBusy())throw Error('Finish the current battle or playtest before backing up.');
@@ -2326,4 +2344,4 @@ function resumeLiveBattle(){
  void start(challenge,frontier,royale,savedBattle);
 }
 
-try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();if(labMode)initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();initReplays();initAchievements();initCollection();initFrontier();initRoyale();initPwt();initDaily();initMulti();initLegendary();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;resumeLiveBattle();syncShell();}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}
+try{dex=Dex.mod('megaarena',makeMod(Dex));battleLog=createBattleLog({dex});if(!dex.species.get('Jolteon-Mega').exists||!dex.items.get('Jolteonite').exists)throw Error('Custom Dex did not load.');initBuilder();initDraft();initBattleSetup();if(labMode)initPlaytest();initStats();initHall();initChallenge();initRoster();initBackup();initDamageCalculator();initReplays();initAchievements();initCollection();initFrontier();initRoyale();initPwt();initDaily();initMulti();initLegendary();if(window.matchMedia('(max-width:700px)').matches)$('log-details').open=false;resumeLiveBattle();syncShell();initCloudSaves();}catch(e){setStatus('Engine initialization error: '+e.message);log(String(e));$('start').disabled=true}

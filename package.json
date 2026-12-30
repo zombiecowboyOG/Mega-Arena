@@ -18,7 +18,8 @@
     "sprites:pokeapi": "node scripts/import-pokeapi-sprites.mjs"
   },
   "dependencies": {
-    "@pkmn/sim": "0.11.0"
+    "@pkmn/sim": "0.11.0",
+    "firebase": "^12.0.0"
   },
   "devDependencies": {
     "vite": "^7.0.0",

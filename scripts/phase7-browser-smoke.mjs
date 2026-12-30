@@ -132,6 +132,7 @@ try{
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.locator('#challenge-region option[value=kanto]').waitFor({state:'attached'});
+  assert.ok(await page.locator('#cloud-save').isHidden(),'Unconfigured cloud saves must stay disabled');
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const manifest=await page.evaluate(async()=>{const link=document.querySelector('link[rel=manifest]');return (await fetch(link.href)).json()});
   assert.equal(manifest.display,'standalone');assert.equal(manifest.scope,'./');assert.equal(manifest.start_url,'./');

@@ -342,6 +342,20 @@
 </div>
 </div>
 <div class="save-tools"><h3>Save &amp; transfer</h3><details class="panel team-backup"><summary>Team collection files</summary><div class="toolbar"><button id="export-library">Export all teams</button><label class="import-library-label">Import teams<input id="import-library" type="file" accept=".json,application/json"></label></div><p>Imports merge with saved teams.</p></details>
+<details class="panel full-backup" id="cloud-save" hidden>
+<summary>Cloud saves</summary>
+<p id="cloud-status" role="status">Connecting to cloud saves…</p>
+<div id="cloud-auth">
+<label>Email<input id="cloud-email" type="email" autocomplete="email"></label>
+<label>Password<input id="cloud-password" type="password" autocomplete="current-password"></label>
+<div class="toolbar"><button id="cloud-signin" type="button">Sign in</button><button id="cloud-register" type="button">Create account</button><button id="cloud-reset" type="button">Reset password</button></div>
+</div>
+<div id="cloud-account" hidden><p id="cloud-user"></p><button id="cloud-signout" type="button">Sign out</button>
+<div id="cloud-verified" hidden><p>Verify your email before syncing.</p><div class="toolbar"><button id="cloud-resend" type="button">Resend verification</button><button id="cloud-refresh-auth" type="button">I've verified my email</button></div></div>
+<div id="cloud-sync-controls" hidden><p>Cloud checkpoints sync between battles. Suspended battles remain on the device where they started.</p><button id="cloud-check" type="button">Check cloud save</button></div>
+</div>
+<div id="cloud-review" hidden><h3>Compare saves</h3><div id="cloud-summary"></div><p>Export both saves before replacing conflicting progress.</p><div class="toolbar"><button id="cloud-use-local" type="button">Use this device's save</button><button id="cloud-use-remote" type="button">Use cloud save</button><button id="cloud-export-remote" type="button" hidden>Export cloud backup</button><button id="cloud-cancel" type="button">Cancel</button></div></div>
+</details>
 <details class="panel full-backup" id="full-backup"><summary>Game save backup</summary><p>Safari and the iPhone Home Screen app keep separate saves. To transfer progress, save team edits and export a full save from each copy. In the destination, choose the source file and compare both saves before replacing anything.</p><div class="toolbar"><button id="full-backup-export" type="button">Export full save</button><label class="import-library-label">Choose backup file<input id="full-backup-file" type="file" accept=".json,application/json"></label></div><p id="full-backup-status" role="status"></p><div id="full-backup-review" hidden><h3>Restore preview</h3><div id="full-backup-summary"></div><p><strong>Restoring replaces this entire save. Progress does not merge or sync. Export this save first.</strong> Battles in progress cannot be backed up or restored.</p><div class="toolbar"><button id="full-backup-restore" type="button">Replace save from backup</button><button id="full-backup-cancel" type="button">Cancel restore</button></div></div></details></div>
 </section>
 <section id="dex" class="page" hidden>
@@ -501,7 +515,7 @@
 </div>
 <details class="rules-note compact-rules"><summary>Run rules</summary><p>Survivors recover after victories. With permanent fainting, fainted Pokémon and their families are banned for the run, and replacement drafts refill vacant slots before your next battle. If your Mega faints, draft another unlocked Mega or promote an eligible surviving teammate. If no eligible unlocked Mega remains, the run ends. Only unlocked Pokémon may be drafted. If no eligible regular replacements remain, continue with the smaller team as long as your Mega survives. Loss, draw or choosing Forfeit ends the run. Battles auto-save your submitted actions; close or refresh the browser to continue later.</p></details>
 </section>
-<section id="achievements" class="page progression-page" hidden><div class="page-heading"><div><h2>Achievements &amp; Daily Challenges</h2></div></div><div class="panel"><h3>Daily challenges</h3><p id="daily-date"></p><div id="daily-tasks"></div><div class="mode-wallet"><p id="daily-credits"></p><button id="daily-claim" type="button">Unlock random shiny</button></div><p id="daily-status" role="status"></p><p>1 shiny credit per completed objective. Each credit unlocks a random shiny for an owned Pokémon without one. Credits carry over.</p></div><details open id="achievement-panel" class="panel achievement-panel"><summary>Achievements <span id="achievement-count"></span></summary>
+<section id="achievements" class="page progression-page" hidden><div class="page-heading"><div><h2>Achievements &amp; Daily Challenges</h2></div><button type="button" data-cloud-link hidden>Cloud saves</button></div><div class="panel"><h3>Daily challenges</h3><p id="daily-date"></p><div id="daily-tasks"></div><div class="mode-wallet"><p id="daily-credits"></p><button id="daily-claim" type="button">Unlock random shiny</button></div><p id="daily-status" role="status"></p><p>1 shiny credit per completed objective. Each credit unlocks a random shiny for an owned Pokémon without one. Credits carry over.</p></div><details open id="achievement-panel" class="panel achievement-panel"><summary>Achievements <span id="achievement-count"></span></summary>
 
 <div id="app-transfer" hidden><p>Played in Safari? The iPhone Home Screen app has a separate save.</p><button type="button" data-open-backup>Transfer save</button></div>
 <progress id="achievement-total" aria-label="Total achievement progress" max="1" value="0"></progress>
