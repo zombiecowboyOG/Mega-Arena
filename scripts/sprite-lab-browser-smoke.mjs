@@ -44,10 +44,15 @@ try {
   const pilot=page.locator('.sprite-tile').filter({hasText:'Pilot front · approved'});
   await pilot.locator('.details').filter({hasText:stem==='espeon-mega'?'24.5% isolated':'16.1% isolated'}).waitFor();
   assert.equal(await pilot.locator('img').evaluate(e=>e.naturalWidth),96);
-  const rear=page.locator('.sprite-tile').filter({hasText:'Pilot rear · pending approval'});
+  const rear=page.locator('.sprite-tile').filter({hasText:'Pilot rear · approved'});
   await rear.locator('.details').filter({hasText:stem==='espeon-mega'?'22.2% isolated':'13.7% isolated'}).waitFor();
   assert.equal(await rear.locator('img').evaluate(e=>e.naturalWidth),96);
-  assert.equal(await page.locator('.sprite-tile').count(),14);
+  const sf=page.locator('.sprite-tile').filter({hasText:'Pilot shiny front · pending approval'});
+  const sr=page.locator('.sprite-tile').filter({hasText:'Pilot shiny rear · pending approval'});
+  await sf.locator('.details').filter({hasText:stem==='espeon-mega'?'24.5% isolated':'16.1% isolated'}).waitFor();
+  await sr.locator('.details').filter({hasText:stem==='espeon-mega'?'22.2% isolated':'13.7% isolated'}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('#metrics').textContent.includes('Candidate normal/shiny alpha differences: front 0, rear 0 pixels.'));
+  assert.equal(await page.locator('.sprite-tile').count(),16);
  }
  await page.setViewportSize({width:390,height:844});
  assert.deepEqual(await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth})),{viewport:390,documentWidth:390});

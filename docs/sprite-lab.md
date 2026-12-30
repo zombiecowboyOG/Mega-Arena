@@ -21,10 +21,12 @@ Reference measurement: the 96 official-design normal front sprites had a median 
 
 ## Front and rear art pilot
 
-Espeon and Carracosta show a second, development-only front candidate when selected. Neither replaces production art. Both fronts are approved; matching normal rear candidates now await visual approval, and shiny variants have not been staged. The 96×96 exports have hard alpha, 17 and 17 foreground colors, and isolated interior rates of 24.5% and 16.1%, respectively (current 32.4% and 23.3%). Compare at the battle-size presets, and review silhouette changes: Espeon overall visible bounds 85×84 vs 88×84; Carracosta 82×62 vs 89×62. The native metrics are not visual approval. Both fronts approved by the user.
+Espeon and Carracosta show a second, development-only front candidate when selected. Neither replaces production art. Both fronts and rears are approved; palette-only shiny candidates now await visual approval. The 96×96 exports have hard alpha, 17 and 17 foreground colors, and isolated interior rates of 24.5% and 16.1%, respectively (current 32.4% and 23.3%). Compare at the battle-size presets, and review silhouette changes: Espeon overall visible bounds 85×84 vs 88×84; Carracosta 82×62 vs 89×62. The native metrics are not visual approval. Both fronts approved by the user.
 
 The richer Espeon front reinstates volumetric shading after the flat 9.0% isolated pixel pass was rejected for visual simplicity. Its 20.4% score is still an improvement on 32.4%, but remains above the official reference range; visual judgment is necessary.
 
 Symmetry revision: matching ear height, width, motifs and three tassels each; the tail remains separate. Native isolated interior rate is 24.5%, so the richer shading remains a visual-quality tradeoff.
 
 Rear candidates: Carracosta 82×62 foreground (matches front), 16 colors, 13.7% isolated interior colors. Espeon 81×84 foreground vs front 85×84, 17 colors, 22.2% isolated interior colors. Both 96×96 and hard alpha with matched foot baselines. No production sprites replaced.
+
+Shiny candidates use deterministic color substitutions on the exact approved 96×96 raster, matching the existing yellow-green/teal Espeon and turquoise/olive Carracosta palette families. All four normal/shiny alpha comparisons are exactly zero. Espeon front preserves the red jewel while remapping the shared source shade elsewhere on the body to olive, resulting in 18 foreground colors. No normal asset or production sprite changed.
