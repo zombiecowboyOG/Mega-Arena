@@ -10,7 +10,7 @@
 .progression-page .mode-setup label:not(.permanent-fainting-option),.progression-page :is(.stats-filters,.hall-filters,.achievement-filters) label{min-width:0;color:var(--muted);font-size:13px;font-weight:650}
 .progression-page .mode-setup :is(select,input:not([type=checkbox])),.progression-page :is(.stats-filters,.hall-filters,.achievement-filters) :is(select,input){max-width:100%;min-width:0;min-height:44px;font-size:16px}
 .progression-page .mode-setup>label:not(.permanent-fainting-option){display:block;margin-bottom:8px}
-.progression-page .mode-setup>label:not(.permanent-fainting-option)>select{display:block;width:100%;margin-top:5px}
+.progression-page .mode-setup label:not(.permanent-fainting-option)>select{display:block;width:100%;margin-top:5px}
 .progression-page .mode-setup label[hidden]{display:none!important}
 .progression-page .mode-meter{padding:12px;margin:12px 0;border:1px solid #38546d;border-radius:12px;background:#101d31}
 .progression-page .mode-meter p{margin:0 0 7px;line-height:1.4;font-size:14px;font-weight:650;overflow-wrap:anywhere}
@@ -48,7 +48,14 @@
 .progression-page .achievement-card{background:#142238;border-color:#3b526c;border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}
 .progression-page .achievement-earned{border-inline-start:3px solid var(--mode-green)}
 .progression-page #daily-tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
-.progression-page #daily-tasks .achievement-card>strong{font-size:15px}
+.progression-page #daily-tasks .achievement-card{display:grid;grid-template-rows:auto 1fr auto auto;gap:6px}
+.progression-page #daily-tasks .achievement-card>small:first-child{color:var(--accent);font-weight:750;text-transform:uppercase;letter-spacing:.07em}
+.progression-page #daily-tasks .achievement-card>strong{font-size:15px;line-height:1.35}
+.progression-page #daily-tasks progress{margin:3px 0}
+.progression-page :is(#challenge-league-status,#challenge-start,#challenge-resume-draft,#challenge-abandon){grid-column:1/-1}
+#challenge-league-status{color:var(--muted);font-size:13px;line-height:1.5;margin:2px 0 6px}
+.progression-page .permanent-fainting-option{padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.progression-page .mode-setup .collection-grid{align-items:start}
 .progression-page .mode-wallet,#teams .reward-wallet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8px;padding:10px;border:1px solid #49647c;border-radius:12px;background:linear-gradient(145deg,#20374d,#152336);margin:12px 0}
 .progression-page .mode-wallet p{margin:0;font-weight:750;color:var(--mode-gold);overflow-wrap:anywhere}
 #teams .reward-wallet>div{display:flex;flex-direction:column;gap:5px;padding:9px;border-radius:8px;background:#101d31;text-align:center;min-width:0}
@@ -58,6 +65,9 @@
 #teams #collection-redeem{padding:12px;background:#142438;border:1px solid #3a556f;border-radius:12px}
 #teams #collection-redeem select{font-size:16px;min-height:44px}
 #teams #collection-claim{background:var(--accent);color:var(--accent-ink);font-weight:750}
+@media(min-width:960px){
+ .progression-page .stats-filters:has(#records-mode),.progression-page .stats-filters:has(#stats-format){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 @media(max-width:700px){
  .progression-page .page-heading{padding:12px}
  .progression-page .mode-setup .toolbar{flex-wrap:wrap}
@@ -67,6 +77,13 @@
  .progression-page :is(#frontier-records,#royale-ranks){grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
  .progression-page :is(.hall-summary,.stats-summary){grid-template-columns:repeat(2,minmax(0,1fr))}
  .progression-page .mode-wallet{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .progression-page .stats-filters label:has(:is(#records-mode,#records-facility,#records-region,#records-pokemon,#stats-opponent,#stats-mega,#acquisition-kind,#acquisition-order)),
+ .progression-page .achievement-filters label:has(:is(#achievement-category,#achievement-search,#achievement-filter)),
+ .progression-page .hall-filters label:has(:is(#hall-search,#hall-tier)){grid-column:1/-1}
+ .progression-page .mode-setup .collection-grid{grid-template-columns:minmax(0,1fr)}
+ .progression-page .mode-setup label:has(#challenge-league-value){grid-column:1/-1}
 }
 @media(max-width:350px){
  .progression-page .page-heading{flex-wrap:wrap}
