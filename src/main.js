@@ -251,7 +251,7 @@ function shinyToggle(species,onChange=()=>{}){
  const key=shinyKey(dex,species),unlocked=hasShiny(shinyCollection,key),enabled=shinyEnabled(shinyCollection,key);
  const b=button(unlocked?(enabled?'★ Shiny: On':'☆ Shiny: Off'):'Shiny locked',()=>{
   if(!toggleShiny(shinyCollection,key))return;
-  persistShinies();renderTeamSlots();updatePreview();filterRoster();onChange();
+  persistShinies();renderTeamSlots();renderBuildCards();updatePreview();filterRoster();onChange();
   if(shinyStorageError)$('saveinfo').textContent='Shiny preference could not be saved: browser storage unavailable.';
  },!unlocked);
  b.className='shiny-toggle';b.setAttribute('aria-pressed',String(enabled));
@@ -267,12 +267,17 @@ function describeSet(set,megaAbility){
  const ev=Object.entries(set.evs||{}).filter(([,n])=>n>0).map(([k,n])=>n+' '+k.toUpperCase()).join(' / ');const meta=element('small',[set.nature?set.nature+' nature':'',ev||'Default EVs'].filter(Boolean).join(' · '));meta.className='set-meta';wrap.append(meta);
  const moves=element('div');moves.className='set-moves';for(const m of set.moves){const d=dex.moves.get(m),btn=refButton('moves',m);btn.style.setProperty('--type-color',typeColors[d.type]||'#9ea9bd');btn.classList.add('move-chip');moves.append(btn)}wrap.append(moves);return wrap;
 }
-function compactPokemon(p){const row=element('div');row.className='pokemon-heading';const title=element('div');title.append(refButton('species',p.label,displaySpecies(p.label)),typeRow(p.types));row.append(pokemonImage(p.label),title);return row}
+function compactPokemon(p){const row=element('div');row.className='pokemon-heading';const title=element('div');title.append(refButton('species',p.label,displaySpecies(p.label)),typeRow(p.types));row.append(pokemonImage(p.label,'build-front',collectionShiny(p.set.species)),title);return row}
 function renderDraftCard(p,onPick){
  const card=element('article');card.className='draft-card';const img=pokemonImage(p.label,'draft-sprite');
  const title=refButton('species',p.label,displaySpecies(p.label));title.classList.add('draft-name');
  const details=element('details');details.className='draft-details';details.append(element('summary',p.personal?'View personal moveset':'View moveset'),describeSet(p.set));
- card.append(img,title,typeRow(p.types),button('Choose',onPick),details);return card;
+ const identity=element('div');identity.className='draft-identity';identity.append(title,typeRow(p.types),element('small',p.megaAbility||p.set.ability||''));
+ card.append(img,identity,button('Choose',onPick),details);return card;
+}
+function draftPickChip(label){
+ const b=refButton('species',label,displaySpecies(label));b.classList.add('draft-pick-chip');
+ b.prepend(pokemonImage(label,'draft-pick-sprite'));return b;
 }
 function spectating(){return $('battle-mode').value==='spectate'}
 function savedSource(key){return key?.startsWith('saved:')?getTeam(teamLibrary,key.slice(6)):null}
@@ -370,13 +375,38 @@ function battleTeam(key,side,watch,size=6,builds=catalog){
  if(key==='current')return Teams.import($('team1').value)||[];
  const player=side==='p1'&&!watch,team=randomTeam(player?ownedCatalog(pokemonCollection,builds):builds,size,Math.random,null,{rarityWeighted:true});return player?applyPlayerDefaults(Dex,dex,builds,personalPresets,$('battle-format').value,team):team;
 }
+const BUILDS_PER_PAGE=12;
+let pickerPage=0,pickerResults=[];
 function chosen(){return pickerCatalog().find(p=>p.id===$('build-choice').value)}
-function updatePreview(){const p=chosen(),box=$('build-preview');box.replaceChildren();$('build-add').disabled=!p||currentTeam.length>=6;$('random-with-mega').disabled=!p?.mega;if(!p)return;box.append(compactPokemon(p),describeSet(p.set,p.megaAbility));if(p.personal)box.append(element('small','Personal default · '+teamFormatLabel($('build-format').value)));if(p.mega){const crests=element('div');crests.dataset.megaCrests=p.id;crests.append(crestList(p.id));box.append(crests)}}
-function updatePicker(){const query=id($('build-search').value),filter=$('build-filter').value,sel=$('build-choice'),prev=sel.value;sel.replaceChildren();for(const p of pickerCatalog()){if(filter==='mega'&&!p.mega||filter==='normal'&&p.mega||query&&!id(displaySpecies(p.label)).includes(query)&&!id(p.base).includes(query))continue;const option=element('option',displaySpecies(p.label));option.value=p.id;sel.append(option)}if(Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;else if(sel.options.length)sel.selectedIndex=0;$('build-count').textContent=sel.options.length+' available build'+(sel.options.length===1?'':'s');updatePreview()}
+function syncBuildCards(){
+ const selected=$('build-choice').value;
+ for(const card of $('build-cards').children)if(card.dataset.build)card.setAttribute('aria-pressed',String(card.dataset.build===selected));
+}
+function renderBuildCards(){
+ const grid=$('build-cards'),pages=Math.max(1,Math.ceil(pickerResults.length/BUILDS_PER_PAGE));
+ pickerPage=Math.max(0,Math.min(pickerPage,pages-1));grid.replaceChildren();
+ for(const p of pickerResults.slice(pickerPage*BUILDS_PER_PAGE,(pickerPage+1)*BUILDS_PER_PAGE)){
+  const card=button(displaySpecies(p.label),()=>{$('build-choice').value=p.id;updatePreview()});
+  card.dataset.build=p.id;card.className='build-card';const types=element('span');types.className='type-row';for(const t of p.types||[])types.append(typeChip(t));card.replaceChildren(pokemonImage(p.label,'build-card-sprite',collectionShiny(p.set.species)),element('strong',displaySpecies(p.label)),types);
+  card.setAttribute('aria-label',displaySpecies(p.label));grid.append(card);
+ }
+ if(!pickerResults.length)grid.append(element('p','No owned builds match your search.'));
+ $('build-prev').disabled=pickerPage===0;$('build-next').disabled=pickerPage>=pages-1;$('build-page').textContent='Page '+(pickerPage+1)+' / '+pages;
+ $('build-prev').hidden=$('build-next').hidden=$('build-page').hidden=pages===1;syncBuildCards();
+}
+function updatePreview(){const p=chosen(),box=$('build-preview');box.replaceChildren();syncBuildCards();$('build-add').disabled=!p||currentTeam.length>=6;$('random-with-mega').disabled=!p?.mega;if(!p){box.hidden=true;return;}box.hidden=false;box.append(compactPokemon(p),describeSet(p.set,p.megaAbility));if(p.personal)box.append(element('small','Personal default · '+teamFormatLabel($('build-format').value)));if(p.mega){const crests=element('div');crests.dataset.megaCrests=p.id;crests.append(crestList(p.id));box.append(crests)}}
+function updatePicker(){
+ const query=id($('build-search').value),filter=$('build-filter').value,sel=$('build-choice'),prev=sel.value;sel.replaceChildren();
+ pickerResults=pickerCatalog().filter(p=>!(filter==='mega'&&!p.mega||filter==='normal'&&p.mega||query&&!id(displaySpecies(p.label)).includes(query)&&!id(p.base).includes(query)));
+ for(const p of pickerResults){const option=element('option',displaySpecies(p.label));option.value=p.id;sel.append(option)}
+ if(pickerResults.some(p=>p.id===prev))sel.value=prev;else if(sel.options.length)sel.selectedIndex=0;
+ pickerPage=Math.max(0,Math.floor(pickerResults.findIndex(p=>p.id===sel.value)/BUILDS_PER_PAGE));
+ $('build-count').textContent=sel.options.length+' available build'+(sel.options.length===1?'':'s');renderBuildCards();updatePreview();
+}
 let visualTeamText='';
 function visualReady(){if($('team1').value.trim()!==visualTeamText.trim()){$('team-text-panel').open=true;$('saveinfo').textContent='Apply or discard the pending Showdown text before editing team slots.';return false;}return true;}
 function editSlot(i){if(!visualReady())return;const format=editorFormat;openSetEditor({Dex,dex,catalog:ownedCatalog(pokemonCollection,originalBuilds(format)),set:currentTeam[i],index:i,...defaultEditorOptions(format),onApply:(set,makeDefault)=>{requireOwned([set],format);const next=replaceTeamSlot(Dex,dex,currentTeam,i,set);if(makeDefault)storeDefault(format,set);currentTeam=next;syncTeam();$('saveinfo').textContent=makeDefault?'Pokémon updated and personal '+teamFormatLabel(format)+' default saved. Save the team separately to keep this team.':'Pokémon updated. Save the team to keep your changes.';}});}
-function renderTeamSlots(){const box=$('team-slots');box.replaceChildren();$('team-count').textContent='Your team ('+currentTeam.length+'/6)';const capacity=$('team-capacity');capacity.replaceChildren(...Array.from({length:6},(_,i)=>{const mark=element('span');mark.className=i<currentTeam.length?'filled':'';mark.setAttribute('aria-hidden','true');return mark;}));capacity.setAttribute('aria-label',currentTeam.length+' of 6 team slots filled');for(let i=0;i<6;i++){const set=currentTeam[i],row=element('article');row.className='team-slot';if(!set){row.classList.add('empty-slot');row.append(element('span','Empty slot '+(i+1)));box.append(row);continue}const mega=megaFormForSet(dex,originalBuilds(editorFormat),set);const h=element('div');h.className='slot-header';const label=mega?.name||set.species;const heading=element('div');heading.className='slot-identity';heading.append(pokemonImage(label,'pokemon-thumb',collectionShiny(set.species)),element('strong',displaySpecies(label)));const ownership=requiredBuild(dex,originalBuilds(editorFormat),set);if(!ownership||!ownedBuild(pokemonCollection,ownership))heading.append(element('small','Locked'));const actions=element('div');actions.className='slot-actions';actions.append(button('Edit',()=>editSlot(i)),button('Remove',()=>{if(!visualReady())return;currentTeam.splice(i,1);syncTeam()}));h.append(heading,actions);const details=element('details');details.className='team-set-details';details.append(element('summary','Moveset & held item'),describeSet(set,mega?.abilities[0]));row.append(h,shinyToggle(set.species),details);box.append(row)}
+function renderTeamSlots(){const box=$('team-slots');box.replaceChildren();$('team-count').textContent='Your team ('+currentTeam.length+'/6)';const capacity=$('team-capacity');capacity.replaceChildren(...Array.from({length:6},(_,i)=>{const mark=element('span');mark.className=i<currentTeam.length?'filled':'';mark.setAttribute('aria-hidden','true');return mark;}));capacity.setAttribute('aria-label',currentTeam.length+' of 6 team slots filled');for(let i=0;i<6;i++){const set=currentTeam[i],row=element('article');row.className='team-slot';if(!set){row.classList.add('empty-slot');row.append(element('span','Empty slot '+(i+1)));box.append(row);continue}const mega=megaFormForSet(dex,originalBuilds(editorFormat),set);const h=element('div');h.className='slot-header';const label=mega?.name||set.species;const heading=element('div');heading.className='slot-identity';const identity=element('div');identity.className='slot-title';identity.append(element('strong',displaySpecies(label)),typeRow(dex.species.get(label).types));heading.append(pokemonImage(label,'pokemon-thumb',collectionShiny(set.species)),identity);const ownership=requiredBuild(dex,originalBuilds(editorFormat),set);if(!ownership||!ownedBuild(pokemonCollection,ownership))identity.append(element('small','Locked'));const actions=element('div');actions.className='slot-actions';actions.append(button('Edit',()=>editSlot(i)),button('Remove',()=>{if(!visualReady())return;currentTeam.splice(i,1);syncTeam()}));h.append(heading,actions);const details=element('details');details.className='team-set-details';details.append(element('summary','Moveset & held item'),describeSet(set,mega?.abilities[0]));const shiny=shinyToggle(set.species);if(shiny.disabled)shiny.classList.add('slot-shiny-locked');row.append(h,shiny,details);box.append(row)}
 }
 function syncTeam(){renderTeamSlots();
  $('team1').value=currentTeam.length?Teams.export(currentTeam):'';visualTeamText=$('team1').value;updatePreview();updateEditorStatus();
@@ -387,7 +417,7 @@ function draftBuilds(){return leagueCatalog(dex,playerBuilds(draftFormat),draftL
 function renderDraft(){
  draftProgress('draft-progress',draftPicks.length);
  const picks=$('draft-picked'),choices=$('draft-options'),final=$('draft-final'),select=$('draft-mega');picks.replaceChildren();choices.replaceChildren();
- for(const p of draftPicks){const b=refButton('species',p.label,displaySpecies(p.label));picks.append(b)}
+ for(const p of draftPicks)picks.append(draftPickChip(p.label))
  final.hidden=draftPicks.length!==6;
  if(draftPicks.length===6){
   select.replaceChildren();for(const x of draftMegas(draftBuilds(),draftPicks)){const o=element('option',displaySpecies(x.preset.label));o.value=x.key;select.append(o)}
@@ -508,7 +538,7 @@ function initBuilder(){
  $('new-team').onclick=()=>{if(confirmDiscard())beginEditor(editorFormat);};
  $('team-name').oninput=updateEditorStatus;$('team1').oninput=updateEditorStatus;
  $('build-format').onchange=()=>{const wanted=$('build-format').value;if(!confirmDiscard()){$('build-format').value=editorFormat;return;}const saved=getTeam(teamLibrary,teamLibrary.selected[wanted]);beginEditor(wanted,saved?.format===wanted?saved.id:null);};
- $('build-search').oninput=updatePicker;$('build-filter').onchange=updatePicker;$('build-choice').onchange=updatePreview;
+ $('build-search').oninput=updatePicker;$('build-filter').onchange=updatePicker;$('build-choice').onchange=updatePreview;$('build-prev').onclick=()=>{pickerPage--;renderBuildCards()};$('build-next').onclick=()=>{pickerPage++;renderBuildCards()};
  $('build-add').onclick=()=>{const p=chosen();if(!p||currentTeam.length>=6||!visualReady())return;const next=[...currentTeam,cloneSet(p.set)];const problems=validateTeam(Dex,dex,next);if(problems.length){$('saveinfo').textContent=problems.join(' ');return;}currentTeam=next;syncTeam();};
  $('random-with-mega').onclick=()=>{
   const p=chosen();if(!p?.mega)return;
@@ -910,7 +940,7 @@ function renderChallenge(){
   draftProgress('challenge-draft-progress',challengeSurvivors(r).length);
   picks.replaceChildren();choices.replaceChildren();$('challenge-mega-step').hidden=true;
   $('challenge-round').textContent=needMega?'Draft a replacement Mega':'Replacement draft · '+challengeSurvivors(r).length+' of 6 Pokémon';
-  for(const i of challengeSurvivors(r)){const set=r.team[i],p=full.find(q=>q.id===r.mega&&occupiesMegaSlot(dex,set)&&id(q.set.species)===id(set.species));picks.append(refButton('species',p?.label||set.species,displaySpecies(p?.label||set.species)));}
+  for(const i of challengeSurvivors(r)){const set=r.team[i],p=full.find(q=>q.id===r.mega&&occupiesMegaSlot(dex,set)&&id(q.set.species)===id(set.species));picks.append(draftPickChip(p?.label||set.species));}
   for(const key of r.refillChoices||[]){
    const p=builds.find(q=>q.id===key);if(!p)continue;const chosen=personal.find(q=>q.id===key)||p;
    const card=renderDraftCard(chosen,()=>{try{
@@ -923,7 +953,7 @@ function renderChallenge(){
  }else if(draft&&!paused){
   draftProgress('challenge-draft-progress',r.picks.length);
   const picks=r.picks.map(x=>builds.find(p=>p.id===x)).filter(Boolean),picked=$('challenge-picks'),choices=$('challenge-choices'),select=$('challenge-mega');picked.replaceChildren();choices.replaceChildren();
-  for(const p of picks)picked.append(refButton('species',p.label,displaySpecies(p.label)));
+  for(const p of picks)picked.append(draftPickChip(p.label));
   $('challenge-round').textContent=picks.length===6?'Select your Mega and customize your team':'Round '+(picks.length+1)+' of 6';
   $('challenge-mega-step').hidden=picks.length!==6;
   if(picks.length===6){
@@ -1985,22 +2015,21 @@ function showDexEntry(key){
  $('dex-entry-title').textContent=displaySpecies(p.label);body.replaceChildren();
  const head=element('div');head.className='roster-heading';
  const title=element('div');title.append(element('strong','Owned · #'+String(form.num).padStart(4,'0')),typeRow(form.types));
- head.append(pokemonImage(p.label,'roster-sprite',collectionShiny(p.set.species)),title);body.append(head);if(hasShiny(shinyCollection,shinyKey(dex,p.set.species)))body.append(shinyToggle(p.set.species,()=>showDexEntry(key)));
+ head.append(pokemonImage(p.label,'roster-sprite',collectionShiny(p.set.species)),title);body.append(head);const artControls=element('div');artControls.className='dex-art-controls';const zoom=button('Enlarge sprite',()=>{const expanded=head.classList.toggle('dex-art-expanded');zoom.textContent=expanded?'Reduce sprite':'Enlarge sprite';zoom.setAttribute('aria-pressed',String(expanded));});zoom.setAttribute('aria-pressed','false');artControls.append(zoom,shinyToggle(p.set.species,()=>showDexEntry(key)));body.append(artControls);
  const height=Number(form.heightm),weight=Number(form.weightkg);
  const custom=customMegas.find(m=>id(m.name)===key);
  const profile=element('p','Height: '+(height>0?height+' m':'Not recorded')+' · Weight: '+(weight>0?weight+' kg':'Not recorded')+(custom&&custom.heightm==null?' (base-form measurements until Mega dimensions are finalized)':''));
- body.append(profile);
+ const overview=element('section');overview.className='dex-detail-panel';overview.append(profile);body.append(overview);
  if(p.mega){
-  body.append(element('h3','Form entry'));
+  overview.append(element('h3','Form entry'));
   const stats=form.baseStats,highest=Object.entries(stats).sort((a,b)=>b[1]-a[1])[0],names={hp:'HP',atk:'Attack',def:'Defense',spa:'Special Attack',spd:'Special Defense',spe:'Speed'};
-  body.append(element('p',displaySpecies(p.label)+' is a '+form.types.join('/')+' '+(form.forme==='Primal'?'Primal Reversion':'Mega Evolution')+' of '+displaySpecies(base.name)+'. Its highest base stat is '+names[highest[0]]+' ('+highest[1]+'), and its ability is '+form.abilities[0]+'.'));
-  body.append(element('p','Evolution requirement: '+(form.requiredItem||form.requiredItems?.join(' / ')||form.requiredMove||p.set.item||'Special battle requirement')));
+  overview.append(element('p',displaySpecies(p.label)+' is a '+form.types.join('/')+' '+(form.forme==='Primal'?'Primal Reversion':'Mega Evolution')+' of '+displaySpecies(base.name)+'. Its highest base stat is '+names[highest[0]]+' ('+highest[1]+'), and its ability is '+form.abilities[0]+'.'));
+  overview.append(element('p','Evolution requirement: '+(form.requiredItem||form.requiredItems?.join(' / ')||form.requiredMove||p.set.item||'Special battle requirement')));
  }
- body.append(element('h3','Abilities'));
- for(const name of [...new Set(Object.values(form.abilities||{}))]){const ab=dex.abilities.get(name),row=element('div');row.className='dex-ability';row.append(refButton('abilities',name),element('p',ab.desc||ab.shortDesc||'No description available.'));body.append(row);}
- body.append(element('h3','Base stats · BST '+Object.values(form.baseStats).reduce((a,b)=>a+b,0)));
- for(const [k,v] of Object.entries(form.baseStats)){const row=element('div');row.className='stat';const bar=element('div');bar.className='bar';const fill=element('i');fill.style.width=Math.min(100,v/180*100)+'%';bar.append(fill);row.append(element('span',k.toUpperCase()),element('strong',v),bar);body.append(row);}
- body.append(element('h3','Shiny'),shinyToggle(p.set.species));
+ const abilities=element('section');abilities.className='dex-detail-panel';abilities.append(element('h3','Abilities'));body.append(abilities);
+ for(const name of [...new Set(Object.values(form.abilities||{}))]){const ab=dex.abilities.get(name),row=element('div');row.className='dex-ability';row.append(refButton('abilities',name),element('p',ab.desc||ab.shortDesc||'No description available.'));abilities.append(row);}
+ const statPanel=element('section');statPanel.className='dex-detail-panel dex-stat-panel';statPanel.append(element('h3','Base stats · BST '+Object.values(form.baseStats).reduce((a,b)=>a+b,0)));body.append(statPanel);
+ for(const [k,v] of Object.entries(form.baseStats)){const row=element('div');row.className='stat';const bar=element('div');bar.className='bar';const fill=element('i');fill.style.width=Math.min(100,v/180*100)+'%';bar.append(fill);row.append(element('span',k.toUpperCase()),element('strong',v),bar);statPanel.append(row);}
  if(p.mega){const crests=element('div');crests.append(crestList(p.id));body.append(crests);}
  // Legal moves come from the same National Dex pool as the set editor.
  const moves=element('details');moves.className='roster-details';moves.append(element('summary','Legal moves and battle properties'));
@@ -2008,7 +2037,7 @@ function showDexEntry(key){
  moves.ontoggle=()=>{if(!moves.open||moveList.childElementCount)return;for(const m of legalMoves(Dex,dex,p.set.species)){const row=element('div');row.className='dex-move';row.append(refButton('moves',m.name),element('small',[m.type,m.category,m.basePower?m.basePower+' BP':'',m.accuracy===true?'Always hits':m.accuracy+'% accuracy',m.pp+' PP'].filter(Boolean).join(' · ')));moveList.append(row);}};
  body.append(moves);
  const sample=element('details');sample.className='roster-details';sample.append(element('summary','Sample Singles build'),describeSet(p.set,p.megaAbility));body.append(sample);
- body.append(button('View team build',()=>{dialog.close();$('build-filter').value=p.mega?'mega':'normal';$('build-search').value='';updatePicker();$('build-choice').value=p.id;updatePreview();openTab('teams');$('build-preview').scrollIntoView({block:'center',behavior:'instant'});}));
+ body.append(button('View team build',()=>{dialog.close();$('build-filter').value=p.mega?'mega':'normal';$('build-search').value='';updatePicker();$('build-choice').value=p.id;pickerPage=Math.max(0,Math.floor(pickerResults.findIndex(x=>x.id===p.id)/BUILDS_PER_PAGE));renderBuildCards();updatePreview();openTab('teams');$('build-preview').scrollIntoView({block:'center',behavior:'instant'});}));
  if(!dialog.open)dialog.showModal();
 }
 function filterRoster(){
