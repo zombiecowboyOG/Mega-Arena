@@ -38,6 +38,14 @@ try {
  assert.equal(await page.locator('.sprite-tile').count(),16);
  await page.locator('#clear').click();
  assert.equal(await page.locator('.sprite-tile').count(),12);
+ await page.selectOption('#filter','all');
+ for(const stem of ['espeon-mega','carracosta-mega']){
+  await page.selectOption('#custom',stem);
+  const pilot=page.locator('.sprite-tile').filter({hasText:'Pilot front · pending approval'});
+  await pilot.locator('.details').filter({hasText:stem==='espeon-mega'?'7.7% isolated':'16.1% isolated'}).waitFor();
+  assert.equal(await pilot.locator('img').evaluate(e=>e.naturalWidth),96);
+  assert.equal(await page.locator('.sprite-tile').count(),13);
+ }
  await page.setViewportSize({width:390,height:844});
  assert.deepEqual(await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth})),{viewport:390,documentWidth:390});
  assert.deepEqual(errors,[]);
