@@ -59,6 +59,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.51.1
           npx playwright install --with-deps chromium webkit
+      - run: node scripts/balance-browser-smoke.mjs
       - name: Verify navigation and layouts across all player screens
         run: |
           mkdir -p /tmp/site-screenshots

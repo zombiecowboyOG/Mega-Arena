@@ -352,7 +352,23 @@
 </div>
 <div id="cloud-account" hidden><p id="cloud-user"></p><button id="cloud-signout" type="button">Sign out</button>
 <div id="cloud-verified" hidden><p>Verify your email before syncing.</p><div class="toolbar"><button id="cloud-resend" type="button">Resend verification</button><button id="cloud-refresh-auth" type="button">I've verified my email</button></div></div>
-<div id="cloud-sync-controls" hidden><p>Cloud checkpoints sync between battles. Suspended battles remain on the device where they started.</p><button id="cloud-check" type="button">Check cloud save</button></div>
+<div id="cloud-sync-controls" hidden><p>Cloud checkpoints sync between battles. Suspended battles remain on the device where they started.</p><button id="cloud-check" type="button">Check cloud save</button>
+<div id="balance-panel" hidden><h3>Balance statistics</h3>
+<p>Help balance Mega Arena by sharing lifetime and future competitive battle totals. Sharing is optional, follows your account across devices, and includes Mega usage, outcomes, knockouts, and league clears. Your email, teams, replays and private save are not included. Account IDs prevent duplicate contributions; the in-game report shows only combined totals.</p>
+<button id="balance-consent" type="button" disabled>Share balance statistics</button><p id="balance-status" role="status"></p>
+<details id="balance-report" hidden><summary>Admin balance dashboard</summary>
+<p>Player-reported PvE data. Win rate excludes draws and counts forfeits as losses. Usage measures appearances per recorded battle; not recorded fainted includes forfeits. League clears are lifetime counts, available with all difficulties. Small samples are flagged.</p>
+<button id="balance-refresh" type="button">Refresh report</button>
+<div class="balance-filters">
+<label>Balance version<select id="balance-version"></select></label>
+<label>Mode<select id="balance-mode"></select></label>
+<label>Format<select id="balance-format"><option value="all">All formats</option><option value="singles">Singles</option><option value="doubles">Doubles</option><option value="multi">Multi</option><option value="battleroyal">Battle Royal</option></select></label>
+<label>Difficulty<select id="balance-difficulty"><option value="all">All difficulties</option></select></label>
+<label>Sort<select id="balance-sort"><option value="battles">Most appearances</option><option value="winRate">Win rate</option><option value="koAverage">KOs per appearance</option><option value="name">Name</option></select></label>
+<label>Find Mega<input type="search" id="balance-search" placeholder="Search Mega forms"></label>
+</div><p id="balance-report-status" role="status">Refresh to load the latest contributed statistics.</p><div id="balance-results"></div>
+<div class="toolbar"><button id="balance-prev" type="button" disabled>Previous</button><span id="balance-page">0 / 0</span><button id="balance-next" type="button" disabled>Next</button></div>
+</details></div></div>
 </div>
 <div id="cloud-review" hidden><h3>Compare saves</h3><div id="cloud-summary"></div><p>Export both saves before replacing conflicting progress.</p><div class="toolbar"><button id="cloud-use-local" type="button">Use this device's save</button><button id="cloud-use-remote" type="button">Use cloud save</button><button id="cloud-export-remote" type="button" hidden>Export cloud backup</button><button id="cloud-cancel" type="button">Cancel</button></div></div>
 </details>

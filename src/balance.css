@@ -1,0 +1,13 @@
+#balance-panel { margin-block: 1rem; padding-block: .75rem; border-top: 1px solid var(--border, #506079); }
+#balance-panel h3, #balance-panel h4 { margin: .4rem 0; }
+#balance-panel button { min-height: 44px; max-width: 100%; white-space: normal; }
+.balance-filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 150px),1fr)); gap: .75rem; margin-block: 1rem; }
+.balance-filters label { display: grid; gap: .3rem; min-width: 0; }
+.balance-filters select, .balance-filters input { width: 100%; min-width: 0; min-height: 44px; }
+#balance-results { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 300px),1fr)); gap: .75rem; }
+.balance-card { border: 1px solid var(--border, #506079); border-radius: 12px; padding: .85rem; min-width: 0; overflow-wrap: anywhere; }
+.balance-card p { margin: .25rem 0 .75rem; font-size: .85rem; }
+.balance-metrics { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin: 0; }
+.balance-metrics dt { font-size: .8rem; opacity:.85; }
+.balance-metrics dd { font-size: 1.1rem; font-weight: 700; margin: .2rem 0 0; font-variant-numeric:tabular-nums; }
+#balance-report .toolbar { flex-wrap:wrap; align-items:center; }

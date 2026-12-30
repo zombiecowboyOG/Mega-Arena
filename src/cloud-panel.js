@@ -1,3 +1,4 @@
+import {createBalancePanel} from './balance-panel.js';
 import {firebaseConfig} from './cloud-config.js';
 import {decideSync,checkpointDigest} from './cloud-save-core.js';
 
@@ -14,6 +15,7 @@ export async function initCloudPanel({era,snapshot,validate,canSync,apply,compar
  panel.hidden=false;
  for(const button of document.querySelectorAll('[data-cloud-link]'))button.hidden=false;
  let api,user=null,busy=false,link=readLink(),preview=null,interval,timer,paused=false;
+ const balance=createBalancePanel({getUser:()=>user,getApi:()=>api.balance,check:()=>check(true)});
  const notify=message=>{status.textContent=message;};
  const resetPreview=()=>{preview=null;$('cloud-review').hidden=true;$('cloud-summary').replaceChildren();};
  function view(){
@@ -21,7 +23,7 @@ export async function initCloudPanel({era,snapshot,validate,canSync,apply,compar
   $('cloud-verified').hidden=!user||user.emailVerified;
   $('cloud-sync-controls').hidden=!user?.emailVerified;
   $('cloud-user').textContent=user?.email||'';
-  for(const button of panel.querySelectorAll('button'))button.disabled=busy;
+  for(const button of panel.querySelectorAll('button'))if(!$('balance-panel').contains(button))button.disabled=busy;
  }
  function capture(){
   if(!canSync())throw Error('Finish your current battle or save your team edits before syncing. Progress is still saved here.');
@@ -79,6 +81,7 @@ export async function initCloudPanel({era,snapshot,validate,canSync,apply,compar
   mark(uid,saved,local.digest);
   paused=false;resetPreview();
   notify('Cloud save synchronized. '+new Date().toLocaleTimeString());
+  void balance.publish(uid,local,saved);
  }
  async function check(manual=false){
   if(!user?.emailVerified||busy||document.hidden||(!manual&&(paused||!link||link.uid!==user.uid||preview)))return;
@@ -89,7 +92,7 @@ export async function initCloudPanel({era,snapshot,validate,canSync,apply,compar
    const local=await localCheckpoint(),head=await api.head(uid);
    await checkedLocal(uid,local.digest);
    const decision=decideSync(link?.era===era?link:null,uid,local.digest,head);
-   if(decision==='equal'){mark(uid,head);paused=false;resetPreview();notify('Cloud save synchronized.');}
+   if(decision==='equal'){mark(uid,head);paused=false;resetPreview();notify('Cloud save synchronized.');void balance.publish(uid,local,head);}
    else if(decision==='upload')await push(uid,local,head);
    else if(decision==='download')await pull(uid,local,head,await loadRemote(uid,head));
    else await review(uid,local,head);
@@ -111,7 +114,7 @@ export async function initCloudPanel({era,snapshot,validate,canSync,apply,compar
   bind('cloud-register',async()=>{await api.register(email(),password());$('cloud-password').value='';notify('Check your email to verify your account.');});
   bind('cloud-reset',async()=>{await api.reset(email());notify('If this address is registered, check its inbox for a password reset.');});
   bind('cloud-resend',async()=>{await api.resend();notify('Check your inbox for verification.');});
-  bind('cloud-refresh-auth',async()=>{user=await api.verify();view();notify(user?.emailVerified?'Email verified. Select Check cloud save.':'Email is still unverified.');});
+  bind('cloud-refresh-auth',async()=>{user=await api.verify();view();void balance.refreshAccess(user);notify(user?.emailVerified?'Email verified. Select Check cloud save.':'Email is still unverified.');});
   bind('cloud-signout',async()=>{await api.signOut();localStorage.removeItem(LINK_KEY);link=null;paused=true;resetPreview();notify('Signed out. Local progress remains here.');});
   $('cloud-check').onclick=()=>check(true);
   bind('cloud-use-local',async()=>{
@@ -129,7 +132,7 @@ export async function initCloudPanel({era,snapshot,validate,canSync,apply,compar
   bind('cloud-export-remote',async()=>{if(preview?.remote)exportRemote(preview.remote);});
   bind('cloud-cancel',async()=>{paused=true;resetPreview();notify('Sync paused pending review. Local progress remains available.');});
   api.observe(next=>{
-   user=next;paused=false;resetPreview();view();
+   user=next;paused=false;resetPreview();view();void balance.refreshAccess(next);
    if(!next){notify('Local play. Sign in to enable cloud saves.');return;}
    notify(next.emailVerified?'Select Check cloud save to connect this account.':'Verify your email to enable cloud saves.');
    // Automatic sync only for explicitly linked accounts on this browser.
@@ -143,3 +146,4 @@ export async function initCloudPanel({era,snapshot,validate,canSync,apply,compar
   window.addEventListener('focus',()=>check());
  }catch(e){notify('Cloud saves could not initialize. Local progress remains available.');if(interval)clearInterval(interval);}
 }
+

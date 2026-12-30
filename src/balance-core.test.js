@@ -1,0 +1,40 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {contribution,readContribution,aggregateBalance,BALANCE_VERSION} from './balance-core.js';
+import {recordExpanded} from './expanded-records.js';
+const meta={mode:'challenge',format:'singles',difficulty:'normal'};
+const t=(species='charizardmegax')=>({forms:{[species]:{kos:2,fainted:0,megaUses:1},pikachu:{kos:1}},recorded:false});
+const initial=()=>({version:1,rows:{}});
+const payload=(stats,badges={})=>readContribution(contribution({stats,nuzlocke:{badges},email:'never-share@example.org',teams:{private:true}}));
+test('actual Mega forms, all eligible modes, versioned recording, deduplication and privacy',()=>{
+ let s=initial();const tele=t();
+ s=recordExpanded(s,meta,'win',tele);assert.equal(recordExpanded(s,meta,'win',tele),s);
+ s=recordExpanded(s,{...meta,mode:'practice'},'win',t());
+ s=recordExpanded(s,{mode:'multi',format:'multi',difficulty:'hard'},'loss',t());
+ s=recordExpanded(s,{mode:'battleroyal',format:'battleroyal',difficulty:'normal'},'draw',t());
+ s=recordExpanded(s,{...meta,format:'doubles'},'forfeit',t());
+ const raw=contribution({stats:s,nuzlocke:{badges:{charizardmegax:{kanto:{clears:2}}}},email:'secret',teams:['private'],replays:['secret']});
+ assert.ok(!raw.includes('secret')&&!raw.includes('private')&&!raw.includes('pikachu')&&!raw.includes('practice'));
+ const p=readContribution(raw);assert.ok(p);
+ const a=aggregateBalance([p]);assert.equal(a.battles,4);assert.equal(a.accounts,1);assert.equal(a.rows[0].battles,4);assert.equal(a.rows[0].clears,2);
+ assert.equal(a.rows[0].winRate,100/3);assert.equal(a.rows[0].usage,100);assert.equal(a.rows[0].koAverage,2);
+ const v=aggregateBalance([p],{version:BALANCE_VERSION,format:'doubles'});assert.equal(v.battles,1);assert.equal(v.rows[0].forfeits,1);assert.equal(v.rows[0].clears,0);
+ assert.equal(aggregateBalance([p],{mode:'multi'}).rows[0].losses,1);
+ assert.equal(aggregateBalance([p],{mode:'battleroyal'}).rows[0].winRate,null);
+});
+test('lifetime and new versions are not added together; account weighting uses battle counts',()=>{
+ let s=recordExpanded(initial(),meta,'win',t());delete s.balance;
+ s=recordExpanded(s,meta,'loss',t());
+ const p=payload(s),q=payload(recordExpanded(initial(),meta,'win',t()));
+ assert.equal(aggregateBalance([p,q]).rows[0].battles,3);
+ assert.equal(aggregateBalance([p,q]).rows[0].accounts,2);
+ assert.equal(aggregateBalance([p,q],{version:BALANCE_VERSION}).rows[0].battles,2);
+ assert.equal(aggregateBalance([p,q],{version:BALANCE_VERSION}).rows[0].winRate,50);
+});
+test('base-only battles remain in denominator; malformed rows are rejected',()=>{
+ let s=recordExpanded(initial(),meta,'win',t());s=recordExpanded(s,meta,'loss',{forms:{venusaur:{kos:1}},recorded:false});
+ const p=payload(s);assert.equal(aggregateBalance([p]).rows[0].usage,50);
+ assert.equal(readContribution('not json'),null);
+ assert.equal(readContribution(JSON.stringify({...p,lifetime:{b:[['practice','singles','normal',1,0,0,0]],m:[]}})),null);
+ assert.equal(readContribution(JSON.stringify({...p,lifetime:{b:[],m:[['challenge','singles','normal','charizardmegax',1,0,0,0,0,2,1]]}})),null);
+});
