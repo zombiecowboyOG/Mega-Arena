@@ -5,28 +5,40 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 const expected={
-  "butterfree-mega-back-shiny.png": "6915beee7265015a3a8eed698809155096a0abab44d34c51480d1afc567448f6",
-  "butterfree-mega-back.png": "abee138572eb139e300cdeb6e9ff7806a1bb538039d0a2acf77ea79439312c79",
-  "butterfree-mega-shiny.png": "85245e9aad4a7dc1a16d129dc178ec11340791817b5dc1780d0527615d5c917e",
-  "butterfree-mega.png": "22a021c8fa1bfa3888bf15f5e6e08f4db4e7f2a24111425711b886a6b147b0ed",
-  "carracosta-mega-back-shiny.png": "16ff88bab68684eb01e49d189dbd13691a31f48306b00cd2f54f0b566ca0464e",
-  "carracosta-mega-back.png": "95788e597655d4fcdaefebfe08b883f76763f8f300fe6a02ad7319189a6dab96",
-  "carracosta-mega-shiny.png": "82316b626de1f40169a30f55924d67c3263362f02f581d9e15cc50d089faa3be",
-  "carracosta-mega.png": "1dd76b3fcd7e60be264555893dbe0c0064f588235a2e3de6763e0751dfe0f084",
-  "espeon-mega-back-shiny.png": "c527608720c1f9554924baa8dfc434a7f6242e70e049d5457521331754f97cc1",
-  "espeon-mega-back.png": "d3e5958a0c5c985545f094ab98a58a61846035801fb6489b9f4dafb7b2e56d1b",
-  "espeon-mega-shiny.png": "aedf7e3d225c3a688da3355f5ece46e95c3cc29c86368ac6fe09fef9187c2a2f",
-  "espeon-mega.png": "5a81e9c1de5c9c4a2be3c405166fbf915ffb77f2b5b1b9c091c2f009ccf41541",
-  "lapras-mega-back-shiny.png": "2101764483a28e8d5cd59dcee4ad87a82cddd5c0406ba38415dce209d4b97789",
-  "lapras-mega-back.png": "f11a00f5382c445f2176a407f2eea637edbf921802c97955682c0a76e8737faf",
-  "lapras-mega-shiny.png": "4ab755d5b0a9b6fe837738a1c0d816319d5b19bea2828bd3c7eebba39778f7e2",
-  "lapras-mega.png": "3e2c96af59452e38b2ab423b607c51bb0f7dbe6b978831f5c7130679cc44cc2e",
-  "weezing-galar-mega-back-shiny.png": "c772058289a1128e71f3126361071c5c9ea5a716cfb5570152207cd7e73fdff0",
-  "weezing-galar-mega-back.png": "e1a8e26e5c8865911a1424fcdd982a0cdefe39604d3e90f0797135b487462a1e",
-  "weezing-galar-mega-shiny.png": "db658a1caf5e0d36dfe1d34c8b92911027eb5a4fb96469e846639e28685f594d",
-  "weezing-galar-mega.png": "57effa1ca459c9aea1f6469e4788e72954b391a007b44094107438b933ac560f"
+  "hitmonchan-mega-back-shiny.png": "d9893ff7cceb2c3c616d0a974d00e37c51f93310de46db7edaa8726b02c23e07",
+  "hitmonchan-mega-back.png": "d9807576966fbeb9c9fba84580689d0d8df4a610d5b09ea9e820fb5aa8a686ac",
+  "hitmonchan-mega-shiny.png": "14b980b1c287efd91341f88a06bf7d5ed54ae37127b56cdffc12d088eacbf40a",
+  "hitmonchan-mega.png": "4cbd1e58fab9406560e44ad88007c77db9455b9abe0d9bd1101b94ee562cedb0",
+  "hitmonlee-mega-back-shiny.png": "b74543f58d1308f669d7fbfd60a7ceb76e08cf3f4f6bd4dfd575f637e9e71135",
+  "hitmonlee-mega-back.png": "fbd1f0a48c67935bb10df1d3b70a2f0a301d4d190f725d2330b31f3b9c17d500",
+  "hitmonlee-mega-shiny.png": "36757119d12f995c298fcd3014b8ef55fc0a474d32a47beb993ae296f038b392",
+  "hitmonlee-mega.png": "73e2be91c33322cd4603467068c5cc71b844dbd3f9d43b051657eb4e2c6c51d1",
+  "weezing-mega-back-shiny.png": "0e6f1e2bc30ceec46346358ce5ba548df973b6c74c6e0177c04423321f314a6c",
+  "weezing-mega-back.png": "fd897fdd4a9ababea2958661378100ab23509e714a50746d518c3f474ecf73dc",
+  "weezing-mega-shiny.png": "7e084bee446bafe9516b9fb3afe17054b3f5669469f4be533821cb47aae2b971",
+  "weezing-mega.png": "4931b5e77d2824d47c77cb1060237b43f2a454bc44c1f74c3b88f1b60fb3016f",
+  "butterfree-mega-back-shiny.png": "abff43c9fb431a4e75959183001eebcb05ff70e1a44e918cdaa30bd036104ac0",
+  "butterfree-mega-back.png": "db511648c7a767ad0298111c376c2d925653eb44c28327b47ce536f36007888e",
+  "butterfree-mega-shiny.png": "bce7ee7a50f905f6650769a204ee604ea5ac6fc1b5580bd0488b44d4513da1fe",
+  "butterfree-mega.png": "3505d8660d5c58c73c9aa000833b4cedd097bc096fcdf79774c0de07d2e94616",
+  "carracosta-mega-back-shiny.png": "3066cbf5c9fa59cba9431c0f602f85436bda3bf3a275d0818339952a85847a2a",
+  "carracosta-mega-back.png": "3597f526420a072bec5e4ef5c201d7dc6f148aa3c0351b80c46c9fd7f55e3f6d",
+  "carracosta-mega-shiny.png": "105c187fb310a77d8a329d074907f5840306e04d06caa401ae4707b925368bc3",
+  "carracosta-mega.png": "4e5bb52d50c1be9c3b88fccb9e214f61f62d56fdaab0247e63741cb64e411d31",
+  "espeon-mega-back-shiny.png": "f418684745439b328dd716bf9a05b75e661dcb2b1c84adffac02fc0a198370e7",
+  "espeon-mega-back.png": "cba8fb98739d3914e23959f5afc4d85c48e9fde7b38d185657f84818ccc68e90",
+  "espeon-mega-shiny.png": "5c0dc5ed108524a42f6e53226ca4275c704470bd7fead55818f7cf35a9906663",
+  "espeon-mega.png": "9f1efb85295ebbb8e3632886cf715310450b9e52c55057fca740e3fe002d5e30",
+  "lapras-mega-back-shiny.png": "d7bbe8b845f2f4c2c7d4fe5138a612c906f9e27e3d20b5fee42fd3941f960127",
+  "lapras-mega-back.png": "42deb2ea204cd0715d5d4fa81953ceea15954f56090f417b25f8fb8d8eb4ae0e",
+  "lapras-mega-shiny.png": "46005d6c862ec3e11a52277aeb187ce28b45097d43fbfef81d89127dab047592",
+  "lapras-mega.png": "26c81cb801aa1bf2b8e5b4b0a25aef8c0c848fef15751bf7f69fb87a6fde5c93",
+  "weezing-galar-mega-back-shiny.png": "d3a35fb8685cc7ff92bd74c43e1f293faa45937eed49f1ab533747351025f2a2",
+  "weezing-galar-mega-back.png": "3a04e5332e4844c8474d65a09e512d65bb7c7852866f5b68825018e332c511b1",
+  "weezing-galar-mega-shiny.png": "4c86298abf6a6b372598ce5e8e7ede0a85c7c160c3884800ad6e8753007fbb9f",
+  "weezing-galar-mega.png": "a8aa4d395a0db894b97bde8d4d51415c994dbafec8934cb2cfa777ab4f9e456b"
 };
-const forms=[['Butterfree-Mega','butterfree',96,140,171],['Espeon-Mega','espeon',96,504,786],['Lapras-Mega','lapras',96,379,507],['Carracosta-Mega','carracosta',96,304,216],['Weezing-Galar-Mega','weezing-galar',112,191,509]];
+const forms=[['Butterfree-Mega','butterfree',96,141,171],['Espeon-Mega','espeon',96,550,788],['Lapras-Mega','lapras',96,383,497],['Carracosta-Mega','carracosta',96,418,194],['Weezing-Galar-Mega','weezing-galar',112,190,511],['Hitmonlee-Mega','hitmonlee',96,0,0],['Hitmonchan-Mega','hitmonchan',96,0,0],['Weezing-Mega','weezing',96,0,0]];
 test('approved December 30 sprite revisions retain native dimensions, explicit alpha differences and exact asset hashes',()=>{
  for(const [species,stem,size,frontDiff,backDiff] of forms)for(const back of [false,true]){
   const images=[];

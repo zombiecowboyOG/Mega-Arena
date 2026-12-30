@@ -5,10 +5,10 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 const expected = {
-  "butterfree-mega.png": "22a021c8fa1bfa3888bf15f5e6e08f4db4e7f2a24111425711b886a6b147b0ed",
-  "butterfree-mega-shiny.png": "85245e9aad4a7dc1a16d129dc178ec11340791817b5dc1780d0527615d5c917e",
-  "butterfree-mega-back.png": "abee138572eb139e300cdeb6e9ff7806a1bb538039d0a2acf77ea79439312c79",
-  "butterfree-mega-back-shiny.png": "6915beee7265015a3a8eed698809155096a0abab44d34c51480d1afc567448f6",
+  "butterfree-mega.png": "3505d8660d5c58c73c9aa000833b4cedd097bc096fcdf79774c0de07d2e94616",
+  "butterfree-mega-shiny.png": "bce7ee7a50f905f6650769a204ee604ea5ac6fc1b5580bd0488b44d4513da1fe",
+  "butterfree-mega-back.png": "db511648c7a767ad0298111c376c2d925653eb44c28327b47ce536f36007888e",
+  "butterfree-mega-back-shiny.png": "abff43c9fb431a4e75959183001eebcb05ff70e1a44e918cdaa30bd036104ac0",
   "raticate-mega.png": "21df43eb110f76b99813718bc7a2d18eb47707285ba6a1ed094d14a0467f2953",
   "raticate-mega-shiny.png": "fffcdb1ad3327a8c5901f961590d63864029740790655bbeb78245096c95f31b",
   "raticate-mega-back.png": "39a5d17ab35b68f51fba892f4d78c777a7a6bf3174c2f75a9250b0caaecb801d",
@@ -28,7 +28,7 @@ const expected = {
 };
 // Exact archived approved legacy assets remain in use until the new remake quartet is approved.
 // Independently approved normal/shiny pairs may have exact recorded silhouette differences.
-const legacyAlphaDifferences = {'butterfree-mega':140,'butterfree-mega-back':171,'fearow-mega':185,'fearow-mega-back':119};
+const legacyAlphaDifferences = {'butterfree-mega':141,'butterfree-mega-back':171,'fearow-mega':185,'fearow-mega-back':119};
 test('approved custom batch uses exact native PNGs in all four views',()=>{
  for(const [species,key] of [['Butterfree-Mega','butterfree-mega'],['Raticate-Mega','raticate-mega'],['Raticate-Alola-Mega','raticate-alola-mega'],['Fearow-Mega','fearow-mega'],['Arbok-Mega','arbok-mega']]){
   for(const back of [false,true]){

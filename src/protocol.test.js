@@ -189,7 +189,7 @@ test('Volume 10 approved normal and shiny sprite pairs preserve binary alpha and
    }
    if(name==='weezing-galar'){
     let differences=0;for(let i=3;i<normal.data.length;i+=4) differences+=Number(normal.data[i]!==shiny.data[i]);
-    assert.equal(differences,back?509:191,stem+' approved independently rendered shiny silhouette difference');
+    assert.equal(differences,back?511:190,stem+' approved independently rendered shiny silhouette difference');
    }
    assert.notDeepEqual(normal.data,shiny.data,stem+' shiny must have distinct colors');
   }

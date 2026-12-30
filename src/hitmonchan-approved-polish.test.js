@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 test('approved Hitmonchan polish preserves exact native exports and shiny silhouettes',()=>{
- const hashes=["fd9b9d57dc09eb1306fcb4f34eb4d944b3c6dc9d578ed5b99adf55824fd6dd1c","da2f10b884aa8367776b2459adc7a9be583b937716355b01669352f6288601a9","2cc9c990a3d045fb1c349a85bf57696b53f18ebc1a293a813e82b2d5120c35bb","b3fc61a78b0ad36fac21a22d577b80852b375531b065e8ca1d1596bf5cd4f4c6"];
+ const hashes=["4cbd1e58fab9406560e44ad88007c77db9455b9abe0d9bd1101b94ee562cedb0","14b980b1c287efd91341f88a06bf7d5ed54ae37127b56cdffc12d088eacbf40a","d9807576966fbeb9c9fba84580689d0d8df4a610d5b09ea9e820fb5aa8a686ac","d9893ff7cceb2c3c616d0a974d00e37c51f93310de46db7edaa8726b02c23e07"];
  for(const back of [false,true]){
   let geometry;
   for(const shiny of [false,true]){

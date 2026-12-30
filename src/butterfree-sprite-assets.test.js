@@ -23,7 +23,7 @@ test('approved prism Butterfree artwork is a transparent native-scale four-view 
     // Its independently drawn shinies have these exact known silhouette differences.
     // batch01-polished-sprite-assets.test.js additionally pins all four PNG byte hashes.
     const alphaDifferences=variants[0].alpha.reduce((count,value,i)=>count+Number(value!==variants[1].alpha[i]),0);
-    assert.equal(alphaDifferences,back?171:140);
+    assert.equal(alphaDifferences,back?171:141);
     assert.notDeepEqual(variants[0].image.data,variants[1].image.data);
   }
 });
