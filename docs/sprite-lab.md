@@ -21,6 +21,8 @@ Reference measurement: the 96 official-design normal front sprites had a median 
 
 ## Front-art pilot (pending visual approval)
 
-Espeon and Carracosta show a second, development-only front candidate when selected. Neither replaces production art; rear and shiny variants are intentionally not staged before front approval. The 96×96 exports have hard alpha, 17 and 17 foreground colors, and isolated interior rates of 20.4% and 16.1%, respectively (current 32.4% and 23.3%). Compare at the battle-size presets, and review silhouette changes: Espeon overall visible bounds 86×84 vs 88×84; Carracosta 82×62 vs 89×62. The native metrics are not visual approval. Carracosta front approved; Espeon front revised to separate the upper tail from the right ear while restoring all three tassels and awaits approval.
+Espeon and Carracosta show a second, development-only front candidate when selected. Neither replaces production art; rear and shiny variants are intentionally not staged before front approval. The 96×96 exports have hard alpha, 17 and 17 foreground colors, and isolated interior rates of 24.5% and 16.1%, respectively (current 32.4% and 23.3%). Compare at the battle-size presets, and review silhouette changes: Espeon overall visible bounds 85×84 vs 88×84; Carracosta 82×62 vs 89×62. The native metrics are not visual approval. Carracosta front approved; Espeon front revised to separate the upper tail from the right ear while restoring all three tassels and awaits approval.
 
 The richer Espeon front reinstates volumetric shading after the flat 9.0% isolated pixel pass was rejected for visual simplicity. Its 20.4% score is still an improvement on 32.4%, but remains above the official reference range; visual judgment is necessary.
+
+Symmetry revision: matching ear height, width, motifs and three tassels each; the tail remains separate. Native isolated interior rate is 24.5%, so the richer shading remains a visual-quality tradeoff.
