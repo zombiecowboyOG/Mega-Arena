@@ -1,7 +1,21 @@
 /* Phase 7 — restrained app motion, keyboard access, install support.
    Battle geometry, command timings, sprite scales, and engine logic unchanged. */
-.skip-link{position:fixed;z-index:100;left:12px;top:max(8px,env(safe-area-inset-top,0px));padding:12px 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:750;transform:translateY(-160%);text-decoration:none}
-.skip-link:focus{transform:none}
+/* Keep the link in the tab order without leaving a strip under the iOS status bar. */
+.skip-link{
+ --safe-top:env(safe-area-inset-top,0px);
+ --safe-left:env(safe-area-inset-left,0px);
+ --safe-right:env(safe-area-inset-right,0px);
+ position:fixed;z-index:100;
+ top:calc(var(--safe-top) + 12px);left:calc(var(--safe-left) + 12px);
+ max-width:calc(100% - var(--safe-left) - var(--safe-right) - 24px);
+}
+.skip-link:not(:focus){
+ width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none;
+}
+.skip-link:focus{
+ min-height:44px;padding:12px 16px;border-radius:10px;text-decoration:none;
+ background:var(--accent);color:var(--accent-ink);font-weight:750;
+}
 #main-content:focus{outline:none}
 :where(button,a,summary,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #install-open{margin-left:auto;white-space:nowrap;font-size:13px;min-height:44px;padding:8px 12px;color:var(--accent);border-color:#4d9e98;background:var(--surface)}
@@ -13,6 +27,13 @@
 #install-dialog p{line-height:1.55;margin:14px 0 0}
 #install-dialog .install-note{font-size:13px;color:var(--muted)}
 #install-status:empty{display:none}
+#install-dialog [data-open-backup]{margin-top:12px}
+#app-transfer:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+#app-transfer p{flex:1 1 14rem;margin:0;font-size:14px;color:var(--muted)}
+.full-backup .save-comparison{width:100%;border-collapse:collapse;font-size:14px}
+.save-comparison :is(th,td){padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}
+.save-comparison th:first-child{text-align:left;overflow-wrap:anywhere}
+.full-backup .save-loss{padding:10px;border-left:3px solid var(--accent);background:var(--surface);font-weight:650}
 @media(max-width:700px){
  html:has(body:not(.battle-focus)) {scroll-padding-bottom:calc(var(--app-nav-height) + env(safe-area-inset-bottom,0px) + 12px)}
  :is(#teams,#dex,#achievements) input[type=search]{font-size:16px;min-height:44px}
