@@ -18,6 +18,10 @@ const pilotFronts=new Map([
  ['espeon-mega',new URL('./sprite-lab-candidates/espeon-mega.png',import.meta.url).href],
  ['carracosta-mega',new URL('./sprite-lab-candidates/carracosta-mega.png',import.meta.url).href],
 ]);
+const pilotRears=new Map([
+ ['espeon-mega',new URL('./sprite-lab-candidates/espeon-mega-back.png',import.meta.url).href],
+ ['carracosta-mega',new URL('./sprite-lab-candidates/carracosta-mega-back.png',import.meta.url).href],
+]);
 const cachePath=(id,suffix)=>cached.has(id+suffix+'.png')?'./pokeapi-sprites/'+id+suffix+'.png':null;
 const customPath=(stem,suffix)=>'./sprites/'+stem+suffix+'.png';
 const officialRows=pokeapiRows.filter(r=>/-mega(?:-|$)/.test(r[1])&&views.every(v=>cached.has(r[0]+v.suffix+'.png'))).map(r=>({stem:r[1],id:r[0],name:'Official design · '+r[1].replace(/-/g,' ')}));
@@ -89,8 +93,8 @@ function render(){
  ['custom',{label:r.name+' (current)',url:customPath(r.stem,v.suffix),scale:scales[r.base]||1}],
  ['benchmark',benchmarkAsset(v)],
  ];
- const pilot=!v.suffix?pilotFronts.get(r.stem):null;
- if(candidates.size||pilot)specs.push(['candidate',{label:candidates.has(v.suffix)?'Local candidate':pilot?(r.stem==='carracosta-mega'?'Pilot front · approved':'Pilot front · pending approval'):'Local candidate',url:candidates.get(v.suffix)||pilot,scale:scales[r.base]||1}]);
+ const pilot=!v.suffix?pilotFronts.get(r.stem):v.suffix==='-back'?pilotRears.get(r.stem):null;
+ if(candidates.size||pilot)specs.push(['candidate',{label:candidates.has(v.suffix)?'Local candidate':pilot?(v.suffix==='-back'?'Pilot rear · pending approval':'Pilot front · approved'):'Local candidate',url:candidates.get(v.suffix)||pilot,scale:scales[r.base]||1}]);
  for(const [key,spec] of specs)grid.append(makeTile(spec,v,box,integer,results,key+i));section.append(grid);comparison.append(section);
  }
 }
