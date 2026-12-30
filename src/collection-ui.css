@@ -46,7 +46,7 @@
 #dex .dex-card[data-state=unseen]{border:1px dashed var(--line);background:var(--surface)}
 #dex .dex-card .roster-sprite-frame{width:100%;aspect-ratio:1;max-height:208px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#50799148,transparent 70%);border-radius:10px}
 /* The Pokédex is an inspection view, not a battle arena: show the full front artwork even for proportionally compact Megas. */
-#dex .roster-sprite{scale:1!important}
+#dex .roster-sprite{scale:none!important}
 #dex .dex-card .roster-sprite{width:min(100%,192px);height:auto;aspect-ratio:1;max-height:100%;object-fit:contain;image-rendering:pixelated}
 #dex .dex-card h3{font-size:15px;min-height:20px}
 #dex .dex-card small{line-height:1.3;overflow-wrap:anywhere}
@@ -54,7 +54,7 @@
 #dex .dex-card .shiny-toggle{margin-top:0}
 #dex #dex-entry .roster-heading{flex-direction:column;align-items:center;gap:10px;padding:12px;background:var(--surface);border-radius:12px}
 #dex #dex-entry .roster-sprite-frame{width:100%;display:grid;place-items:center;background:radial-gradient(ellipse at center,#50799148,transparent 70%)}
-#dex #dex-entry .roster-sprite{width:min(100%,256px);height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}
+#dex #dex-entry .roster-sprite{width:min(100%,288px);height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}
 #dex #dex-entry .roster-heading>div{text-align:center}
 #dex #dex-entry .roster-heading .type-row{justify-content:center}
 #dex #dex-entry .toolbar{position:sticky;top:-1px;background:var(--panel);z-index:2;padding:4px 0}
@@ -80,3 +80,8 @@
 
 /* Use a single tile column on narrow phones instead of shrinking the artwork. */
 @media(max-width:360px){#dex #roster{grid-template-columns:minmax(0,1fr)}}
+
+/* Pixel inspection: a 96px native canvas is exactly 192 or 288 CSS pixels.
+   On narrow phones use one column rather than squeeze two sprites to fractional zoom. */
+@media(max-width:440px){#dex #roster{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){#dex #dex-entry .roster-sprite{width:min(100%,192px)}}

@@ -1,0 +1,22 @@
+# Sprite rendering and native artwork audit (2026-12-29)
+
+## Findings
+- The deployed Singles battle was inspected read-only on desktop: cached Pokémon PNGs were 96×96 and had computed `image-rendering: pixelated`. The saved battle was not altered.
+- The current Pokédex rules already request pixelated rendering. The cards use up to 192 CSS px, while the detail view used 256 (2.67× for a 96px source). Fractional scaling is not guaranteed to be a single hard nearest-neighbor operation in all browsers. The previous inspection override used an identity CSS scale; compact dedicated battle sprites have separate approved fractional display scales.
+- `scripts/embed-sprites.mjs` decodes and re-encodes RGBA PNGs at their original dimensions; there is no resizing. The legacy Z-A importer verifies hashes and 96px dimensions. The committed files are already reduced artwork; a later website upscaler cannot recover detail lost in an earlier HD-to-native conversion.
+- Audited all 193 committed dedicated PNGs in `public/sprites`: 189 are 96×96, four Galarian Weezing views are 112×112, and none contain partially transparent pixels. This establishes a hard alpha grid, not hand-drawn pixel quality. No committed PNG is changed in this PR.
+
+## Comparative native-pixel quality
+A visible pixel that has no identically colored orthogonal neighbor is an isolated pixel. This is a useful noise/cluster-review heuristic, not a pass/fail measure: intentional dithering, outlines, glints and eyes can raise it. The official-Mega representation sampled from the site's own static cache has normal-front isolated percentages Blastoise 9.7%, Ampharos 8.4%, Mawile 9.8%, Pidgeot 7.2% (rear: 4.8%, 8.2%, 4.1%, 7.2%).
+The matching custom normal fronts include Arcanine 15.7%, Roserade 14.8%, Jolteon 15.4%, Arbok 21.2%, Raticate 20.7%, Alolan Raticate 27.0%, Fearow 29.5%, Butterfree 39.8%. Butterfree's front and rear were particularly dense; this is not proof that those pixels were produced by a specific resize algorithm. The HD input and original conversion history are not available in the repository.
+
+Prioritize individual native-grid review for Butterfree, Fearow, Alolan Raticate, Weezing, Galarian Weezing, and Nidoking's rear (25.1%). Among other committed front PNGs, Dodrio (51.3%), Rapidash (45.8%), Nidoqueen (44.7%), Venomoth (36.8%), Tentacruel (35.1%), Dewgong (32.3%), Persian (32.3%), Golduck (29.2%), Sandslash (28.9%), and Dugtrio (27.7%) also warrant review. Some committed files are not currently selected by the custom sprite resolver; their presence on disk is not proof of live availability. All approvals remain valid; these are QC candidates, not permission to replace artwork. The metrics can be regenerated with `node scripts/audit-sprite-pixels.mjs`.
+
+## Rendering change
+One scoped sampling policy for every Pokémon sprite frame (including static battle sprites, drafts, team builder, collection, rewards and replays), with pixelated fallback and crisp-edges where supported. Remove the identity transform in inspection views. Retain the old approved per-form battle scale values and source/fallback URLs. Prefer 2× native 96px artwork on cards and 3× in the entry when space permits, keeping a single column on narrow phones. Responsive small thumbnails and the 112px exception may still require fractional sizes; no change to relative battle scale or layout geometry. Existing Phase 5 browser checks verify custom and official Mega images and capture both at six viewports. No save/progression/engine changes.
+
+## Sprite production recommendation
+Treat HD illustrations as concept/pose references, not finished sprite approvals. Reconstruct the artwork on the actual 96×96 (or explicitly approved larger) logical canvas; use deliberate pixel clusters and controlled colors. If reducing an HD reference, isolate the silhouette and use the reduction only as a starting point for native hand cleanup. Show the exact final RGBA PNG at 1× and at 2×/3× nearest-neighbor BEFORE approval. Confirm normal front/back anatomy and derive shiny geometry from the approved normals. Retain source PNG hashes and do not silently replace prior approvals.
+
+## Verification
+Repository asset analysis and syntax check completed locally. Full production browser tests and screenshot artifacts are required on the PR; local Chromium binary is unavailable and direct Git clone failed certificate verification in this environment. No claim of candidate mobile/desktop visual approval until those artifacts are reviewed.
