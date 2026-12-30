@@ -54,7 +54,28 @@ export function inspectPixels(data,width,height){
     colors.add((data[i]<<16)|(data[i+1]<<8)|data[i+2]);const p=i/4,x=p%width,y=Math.floor(p/width);
     minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
   }
-  return {width,height,colors:colors.size,partialAlpha,opaque,bounds:maxX<0?null:[minX,minY,maxX+1,maxY+1],alpha};
+  // Restrict to fully surrounded foreground pixels so thin outlines and wing veins
+  // are not mistaken for texture noise simply because they form a silhouette.
+  let interior=0,isolatedInterior=0,interiorTransitions=0;
+  for(let y=1;y<height-1;y++)for(let x=1;x<width-1;x++){
+    const p=y*width+x,near=[p-1,p+1,p-width,p+width];
+    if(alpha[p]!==255||near.some(q=>alpha[q]!==255))continue;
+    interior++;const i=p*4;let same=0;
+    for(const q of near){const j=q*4;if(data[i]===data[j]&&data[i+1]===data[j+1]&&data[i+2]===data[j+2])same++;}
+    if(!same)isolatedInterior++;interiorTransitions+=4-same;
+  }
+  return {width,height,colors:colors.size,partialAlpha,opaque,bounds:maxX<0?null:[minX,minY,maxX+1,maxY+1],alpha,interior,isolatedInterior,interiorTransitions,
+    isolatedRate:interior?isolatedInterior/interior:null,
+    transitionRate:interior?interiorTransitions/(interior*4):null};
+}
+// Snap the effective displayed sprite width to an integer number of physical
+// display pixels per native pixel. This is an A/B diagnostic, not a new default.
+export function snapSpriteSize(box,scale,nativeWidth,dpr,available=Infinity){
+  if(![box,scale,nativeWidth,dpr].every(n=>Number.isFinite(n)&&n>0))return null;
+  const maxMultiplier=Math.floor(available*dpr/nativeWidth);
+  if(maxMultiplier<1)return null;
+  const multiplier=Math.min(maxMultiplier,Math.max(1,Math.round(box*scale*dpr/nativeWidth)));
+  return {css:multiplier*nativeWidth/dpr,multiplier};
 }
 export function alphaDifference(a,b){
   if(!a||!b||a.width!==b.width||a.height!==b.height)return null;

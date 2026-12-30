@@ -4,3 +4,5 @@
 header{flex-wrap:wrap}
 @media(max-width:760px){.controls,.uploads{grid-template-columns:repeat(2,minmax(0,1fr))}header>div{min-width:0;flex:1 1 240px}.tile-name{overflow-wrap:anywhere}}
 @media(max-width:340px){.controls,.uploads{grid-template-columns:minmax(0,1fr)}}
+
+@media(min-width:761px){.controls{grid-template-columns:repeat(5,minmax(0,1fr))}}

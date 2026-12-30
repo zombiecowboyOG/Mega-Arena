@@ -3,7 +3,7 @@ import mainText from './main.js?raw';
 import {pokeapiRows} from './pokeapi-sprite-index.js';
 import {cachedPokeapiFiles} from './pokeapi-sprite-cache.generated.js';
 import {zaSprites} from './za-sprites.js';
-import {views,parseSpriteCatalog,parseDisplayScales,displayName,reviewFor,reviewLabels,inspectPixels,alphaDifference} from './sprite-lab-data.js';
+import {views,parseSpriteCatalog,parseDisplayScales,displayName,reviewFor,reviewLabels,inspectPixels,alphaDifference,snapSpriteSize} from './sprite-lab-data.js';
 
 const $=id=>document.getElementById(id);
 const catalog=parseSpriteCatalog(protocolText).sort((a,b)=>a.name.localeCompare(b.name));
@@ -41,7 +41,7 @@ for(const v of views){
 }
 $('clear').onclick=()=>{for(const url of candidates.values())URL.revokeObjectURL(url);candidates.clear();for(const input of $('uploads').querySelectorAll('input'))input.value='';render();};
 $('filter').onchange=()=>{populate();render();};
-for(const id of ['custom','benchmark','mode'])$(id).onchange=render;
+for(const id of ['custom','benchmark','mode','sampling'])$(id).onchange=render;
 function benchmarkAsset(v){
  const [type,stem]=$('benchmark').value.split(':');
  if(type==='custom'){const r=customByStem.get(stem);return {label:r.name+' (benchmark)',url:customPath(stem,v.suffix),scale:scales[r.base]||1};}
@@ -56,7 +56,10 @@ function makeTile(spec,v,box,integer,results,key){
  card.append(title,field,details);
  if(!spec.url){field.textContent='Not available';field.classList.add('empty');details.textContent='No exact asset for this view';return card;}
  const image=new Image();image.alt=spec.label+' — '+v.label;
- image.onload=()=>{if(integer&&image.naturalWidth<=192&&image.naturalWidth===image.naturalHeight)field.style.setProperty('--sprite-box',(image.naturalWidth*(box===192?2:1))+'px');try{const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);const stats=inspectPixels(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height);results[key]=stats;details.textContent=stats.width+'×'+stats.height+' · '+stats.colors.toLocaleString()+' colors · '+(stats.partialAlpha?stats.partialAlpha+' partial-alpha pixels':'hard alpha')+(stats.bounds?' · bounds '+(stats.bounds[2]-stats.bounds[0])+'×'+(stats.bounds[3]-stats.bounds[1]):' · no foreground');if(stats.colors>41||stats.partialAlpha)details.classList.add('warn');refreshMetrics(results);}catch(e){details.textContent='Metrics unavailable: '+e.message;}};
+ image.onload=()=>{if($('sampling').value==='snap'&&!integer){
+   const snapped=snapSpriteSize(box,spec.scale||1,image.naturalWidth,window.devicePixelRatio,field.clientWidth);
+   if(snapped){image.style.width=snapped.css+'px';image.style.height=(snapped.css*image.naturalHeight/image.naturalWidth)+'px';image.style.scale='1';image.style.filter='none';}
+ }if(integer&&image.naturalWidth<=192&&image.naturalWidth===image.naturalHeight)field.style.setProperty('--sprite-box',(image.naturalWidth*(box===192?2:1))+'px');try{const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);const stats=inspectPixels(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height);results[key]=stats;details.textContent=stats.width+'×'+stats.height+' · '+stats.colors.toLocaleString()+' colors · '+(stats.partialAlpha?stats.partialAlpha+' partial-alpha pixels':'hard alpha')+(stats.bounds?' · bounds '+(stats.bounds[2]-stats.bounds[0])+'×'+(stats.bounds[3]-stats.bounds[1]):' · no foreground');if(stats.isolatedRate!==null)details.textContent+=' · '+(100*stats.isolatedRate).toFixed(1)+'% isolated interior colors';if(stats.transitionRate!==null)details.textContent+=' · '+(100*stats.transitionRate).toFixed(1)+'% interior transitions';if(stats.colors>41||stats.partialAlpha)details.classList.add('warn');refreshMetrics(results);}catch(e){details.textContent='Metrics unavailable: '+e.message;}};
  image.onerror=()=>{field.textContent='Asset unavailable';details.textContent='Exact sprite did not load';details.classList.add('warn');};
  field.append(image);image.src=spec.url;return card;
 }

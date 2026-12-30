@@ -28,6 +28,12 @@ try {
  assert.equal(await page.locator('.details').filter({hasText:'2,739 colors'}).count(),1);
  await page.selectOption('#mode','108');
  assert.equal(await page.locator('.field img').first().evaluate(e=>getComputedStyle(e).width),'108px');
+ await page.selectOption('#sampling','snap');
+ await page.waitForFunction(()=>document.querySelector('.field img').style.width==='96px');
+ assert.equal(await page.locator('.field img').first().evaluate(e=>getComputedStyle(e).scale),'1');
+ assert.equal(await page.locator('.details').filter({hasText:'isolated interior colors'}).count()>0,true);
+ await page.selectOption('#sampling','current');
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector('.field img')).width==='108px');
  await page.locator('#uploads input').first().setInputFiles('public/sprites/golem-mega.png');
  assert.equal(await page.locator('.sprite-tile').count(),16);
  await page.locator('#clear').click();
