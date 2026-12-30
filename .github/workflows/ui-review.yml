@@ -96,3 +96,14 @@ jobs:
           name: progression-visual-review
           path: /tmp/progression-screenshots
           if-no-files-found: ignore
+      - name: Verify collection interfaces and capture Phase 6 visual review
+        if: ${{ !cancelled() && steps.browser_tools.outcome == 'success' }}
+        run: |
+          mkdir -p /tmp/phase6-screenshots
+          SHELL_SCREENSHOTS=/tmp/phase6-screenshots node scripts/phase6-browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase6-visual-review
+          path: /tmp/phase6-screenshots
+          if-no-files-found: ignore

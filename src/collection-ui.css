@@ -80,3 +80,68 @@
 
 /* Use a single tile column on narrow phones instead of shrinking the artwork. */
 @media(max-width:360px){#dex #roster{grid-template-columns:minmax(0,1fr)}}
+
+/* Phase 6: art-forward collection workflows. Battle sprites and battle layout are untouched. */
+#teams .team-name-field{grid-column:1/-1}
+#teams #build-choice[hidden]{display:none!important}
+#teams .build-picker-toolbar,.build-page-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+#teams .build-picker-toolbar strong{font-size:13px}
+#teams .build-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#teams .build-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:8px 5px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(155deg,#243a50,var(--surface));color:var(--text);text-align:center}
+#teams .build-card[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:linear-gradient(155deg,#2f535b,var(--surface))}
+#teams .build-card strong{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+#teams .build-card .type-row{justify-content:center;flex-wrap:wrap}
+#teams .build-card-sprite-frame{width:100%;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(ellipse,#527c9540,transparent 70%)}
+#teams .build-card-sprite{width:min(100%,88px);height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;scale:1!important}
+#teams .build-page-controls button{min-height:44px;min-width:74px}
+#teams .build-page-controls span{font-size:12px;color:var(--muted)}
+#teams #build-preview .pokemon-heading{align-items:center;gap:12px}
+#teams .build-front-frame{width:124px;max-width:45%;aspect-ratio:1;display:grid;place-items:center;flex:none;background:radial-gradient(ellipse,#527c9555,transparent 70%)}
+#teams .build-front{width:100%;height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;scale:1!important}
+#teams .slot-identity .pokemon-thumb{width:72px;height:72px;scale:1!important}
+#teams .slot-title{min-width:0;display:flex;flex-direction:column;gap:4px}
+#teams .slot-shiny-locked{font-size:11px;min-height:0;padding:4px 8px;opacity:.7}
+#teams #team-slots .team-slot{background:linear-gradient(135deg,#203348,var(--surface))}
+#teams #team-slots .empty-slot{background:var(--surface);border-style:dashed}
+:is(#draft-picked,#challenge-picks){display:flex;flex-wrap:wrap;gap:5px}
+:is(#draft-picked,#challenge-picks) .draft-pick-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;min-height:44px;font-size:12px;max-width:100%;overflow-wrap:anywhere}
+.draft-pick-sprite{width:34px;height:34px;object-fit:contain;image-rendering:pixelated;scale:1!important}
+:is(#draft-options,#challenge-choices){grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+:is(#draft-options,#challenge-choices) .draft-card{display:flex;flex-direction:column;gap:8px;padding:10px;background:linear-gradient(150deg,#20374d,var(--surface));border-color:#405a74;text-align:center;min-width:0}
+:is(#draft-options,#challenge-choices) .draft-sprite-frame{display:grid;place-items:center;width:100%;aspect-ratio:1;max-height:154px;background:radial-gradient(ellipse,#527c9555,transparent 70%);border-radius:10px}
+:is(#draft-options,#challenge-choices) .draft-sprite{width:min(100%,136px);height:auto;aspect-ratio:1;object-fit:contain;scale:1!important}
+.draft-identity{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;min-width:0;width:100%}
+.draft-identity small{color:var(--muted);overflow-wrap:anywhere}
+:is(#draft-options,#challenge-choices) .draft-name{font-size:14px;min-height:32px;max-width:100%;overflow-wrap:anywhere}
+:is(#draft-options,#challenge-choices) .draft-details summary{min-height:44px;display:grid;place-items:center;font-size:12px}
+#dex .dex-art-controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#dex .dex-art-controls button{min-height:44px;flex:1}
+#dex #dex-entry .dex-art-expanded .roster-sprite{width:min(100%,384px)}
+#dex #dex-entry .dex-art-expanded .roster-sprite-frame{max-height:none}
+#set-editor .set-editor-nav{position:sticky;top:65px;display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}
+#set-editor .set-editor-nav button{flex:1;min-height:44px}
+#set-editor .set-editor-section{scroll-margin-top:128px}
+#set-editor .searchable-field{padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+#set-editor .searchable-field input,#set-editor .searchable-field select{min-height:44px;background:var(--panel)}
+#set-editor .searchable-field .search-match-count{min-height:0;color:var(--muted);font-size:11px;margin:0}
+#set-editor .ev-budget-track{width:100%;height:10px;accent-color:var(--accent)}
+#set-editor .ev-budget.invalid+.ev-budget-track{accent-color:#f2a4a4}
+@media(max-width:700px){
+ #teams .build-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #teams .build-card-sprite{width:min(100%,104px)}
+ #teams .slot-identity .pokemon-thumb{width:64px;height:64px}
+ :is(#draft-options,#challenge-choices){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ :is(#draft-options,#challenge-choices) .draft-card{padding:8px}
+ :is(#draft-options,#challenge-choices) .draft-sprite{width:min(100%,112px)}
+ :is(#draft-options,#challenge-choices) .draft-name{font-size:13px}
+}
+@media(max-width:360px){
+ :is(#draft-options,#challenge-choices){grid-template-columns:minmax(0,1fr)}
+ :is(#draft-options,#challenge-choices) .draft-card{display:grid;grid-template-columns:94px minmax(0,1fr);align-items:center}
+ :is(#draft-options,#challenge-choices) .draft-card>button,:is(#draft-options,#challenge-choices) .draft-card>.draft-details{grid-column:1/-1}
+}
+#dex #dex-entry .dex-detail-panel{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+#dex #dex-entry .dex-detail-panel h3{margin:0 0 10px;font-size:15px}
+#dex #dex-entry .dex-detail-panel p{margin:6px 0;line-height:1.5}
+#dex #dex-entry .dex-stat-panel .stat{margin:5px 0}
+#dex #dex-entry .roster-details{padding:10px 12px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}

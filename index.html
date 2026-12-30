@@ -277,11 +277,10 @@
 </select>
 </label>
 </div>
-<label>Available builds<select id="build-choice" size="6" aria-label="Available Pokémon builds">
-</select>
-</label>
-<div id="build-count" class="result-count" role="status">
-</div>
+<select id="build-choice" size="6" aria-label="Available Pokémon builds" hidden></select>
+<div class="build-picker-toolbar"><strong>Available builds</strong><span id="build-count" class="result-count" role="status"></span></div>
+<div id="build-cards" class="build-cards" role="group" aria-label="Available Pokémon builds"></div>
+<div class="build-page-controls"><button id="build-prev" type="button">Previous</button><span id="build-page" aria-live="polite"></span><button id="build-next" type="button">Next</button></div>
 <div id="build-preview">
 </div>
 <button id="build-add" disabled>Add to team</button>
