@@ -33,7 +33,7 @@ try {
  await page.locator('#clear').click();
  assert.equal(await page.locator('.sprite-tile').count(),12);
  await page.setViewportSize({width:390,height:844});
- assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true);
+ assert.deepEqual(await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth})),{viewport:390,documentWidth:390});
  assert.deepEqual(errors,[]);
  console.log('Sprite Lab: catalog, benchmark choices, native metrics, queue, local candidate and mobile layout passed.');
 } finally {await browser?.close();server.kill();}
