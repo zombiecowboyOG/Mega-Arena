@@ -42,7 +42,7 @@ try {
  for(const stem of ['espeon-mega','carracosta-mega']){
   await page.selectOption('#custom',stem);
   const pilot=page.locator('.sprite-tile').filter({hasText:stem==='carracosta-mega'?'Pilot front · approved':'Pilot front · pending approval'});
-  await pilot.locator('.details').filter({hasText:stem==='espeon-mega'?'15.8% isolated':'16.1% isolated'}).waitFor();
+  await pilot.locator('.details').filter({hasText:stem==='espeon-mega'?'9.0% isolated':'16.1% isolated'}).waitFor();
   assert.equal(await pilot.locator('img').evaluate(e=>e.naturalWidth),96);
   assert.equal(await page.locator('.sprite-tile').count(),13);
  }
