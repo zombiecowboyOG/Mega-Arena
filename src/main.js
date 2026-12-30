@@ -104,9 +104,10 @@ let pickerIndex;
 function pickerCatalog(){
  const format=$('build-format').value;
  if(pickerIndex?.format!==format||pickerIndex.collection!==pokemonCollection||pickerIndex.presets!==personalPresets){
-  const rows=playerBuilds(format).map(build=>({
-   build, label:displaySpecies(build.label), name:id(displaySpecies(build.label)), base:id(build.base)
-  }));
+  const rows=playerBuilds(format).map(build=>{
+   const label=displaySpecies(build.label);
+   return {build,label,name:id(label),base:id(build.base)};
+  });
   pickerIndex={format,collection:pokemonCollection,presets:personalPresets,rows,
    byId:new Map(rows.map(({build})=>[build.id,build]))};
  }
@@ -125,7 +126,7 @@ function followLog(box){
  pendingLogs.add(box);
  requestAnimationFrame(()=>{
   pendingLogs.delete(box);
-  if(box.getClientRects().length)box.scrollTop=box.scrollHeight;
+  if(box.closest('details').open)box.scrollTop=box.scrollHeight;
  });
 }
 for(const key of ['log','multi-log']){
@@ -409,6 +410,11 @@ function showSection(node,block='start'){
  node.focus({preventScroll:true});
  node.scrollIntoView({block,behavior:'instant'});
 }
+function jumpToTeamSection(id){
+ const heading=$(id);
+ heading.tabIndex=-1;
+ showSection(heading);
+}
 function changeBuildPage(delta){
  const next=pickerPage+delta,first=pickerResults[next*BUILDS_PER_PAGE];
  if(!first)return;
@@ -588,7 +594,7 @@ function initBackup(){
  };
 }
 function initBuilder(){
- for(const button of document.querySelectorAll('[data-team-jump]'))button.onclick=()=>{const heading=$(button.dataset.teamJump);heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'instant'});};
+ for(const button of document.querySelectorAll('[data-team-jump]'))button.onclick=()=>jumpToTeamSection(button.dataset.teamJump);
  catalog=buildCatalog(Dex,dex);
  const format=teamLibrary.format,initial=getTeam(teamLibrary,teamLibrary.selected[format]);
  beginEditor(format,initial?.format===format?initial.id:null);
@@ -605,7 +611,7 @@ function initBuilder(){
   $('build-search').value='';$('build-filter').value='all';updatePicker();$('build-search').focus();
  };
  $('build-return').onclick=()=>showSection($('build-cards').querySelector('[aria-pressed=true]')||$('build-search'),'center');
- $('build-manage').onclick=()=>document.querySelector('[data-team-jump="team-count"]').click();
+ $('build-manage').onclick=()=>jumpToTeamSection('team-count');
  $('build-add').onclick=()=>{
   const p=chosen();
   if(!p||currentTeam.length>=6)return;
@@ -733,30 +739,51 @@ function initBuilder(){
 $('team-to-battle').onclick=()=>{if(!session){$('battle-format').value=$('build-format').value;$('battle-mode').value='human';refreshBattleSources();$('side1-source').value='current';updateBattleSetup()}openTab('battle')};
 // Keep keyboard focus and decoded images for party members unaffected by an event.
 const partyRows=new WeakMap();
+function mountPartyRow(side,p,i,shiny){
+ const row=element('div'),view={row,member:p,species:p.species,revealed:p.revealed,shiny};
+ partyRows.set(row,view);
+ if(!p.revealed){
+  row.className='party-member party-unknown';
+  row.append(element('span','?'));
+  row.title='Unrevealed Pokémon '+(i+1);
+  return view;
+ }
+ const name=element('span',(shiny?'★ ':'')+displaySpecies(p.species));
+ name.className='party-name';
+ view.bar=element('div');
+ view.fill=element('i');
+ view.bar.append(view.fill);
+ view.info=element('small');
+ row.append(pokemonImage(p.species,'party-sprite',shiny),name,view.bar,view.info);
+ row.tabIndex=0;
+ row.setAttribute('role','button');
+ row.onclick=()=>showReference('species',p.species,side==='p1'&&!partyTracker.spectator?p:null);
+ row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();row.click()}};
+ return view;
+}
 function renderParties(){
  if(!partyTracker)return;
  for(const side of ['p1','p2']){
   const list=$('party-'+side),members=partyTracker.state[side];
   while(list.childElementCount>members.length)list.lastElementChild.remove();
   for(const [i,p] of members.entries()){
-   const previous=list.children[i],cached=partyRows.get(previous);
-   const shiny=p.revealed&&battleShiny(p.species,side,p.ident);
-   const state=[p,p.revealed,p.active,p.species,p.hp,p.max,p.status,shiny];
-   if(cached&&state.every((value,j)=>value===cached[j]))continue;
-   const row=element('div');
-   partyRows.set(row,state);
-   if(previous)previous.replaceWith(row);else list.append(row);
-   row.className='party-member'+(p.active?' party-active':'')+(p.status==='fnt'?' party-fainted':'');
-   if(!p.revealed){row.classList.add('party-unknown');row.append(element('span','?'));row.title='Unrevealed Pokémon '+(i+1);continue;}
-   const img=pokemonImage(p.species,'party-sprite',shiny);
-   const name=element('span',(shiny?'★ ':'')+displaySpecies(p.species));name.className='party-name';
+   const previous=list.children[i],shiny=p.revealed&&battleShiny(p.species,side,p.ident);
+   let view=partyRows.get(previous);
+   if(!view||view.member!==p||view.species!==p.species||view.revealed!==p.revealed||view.shiny!==shiny){
+    view=mountPartyRow(side,p,i,shiny);
+    if(previous)previous.replaceWith(view.row);else list.append(view.row);
+   }
+   if(!p.revealed)continue;
    const percent=p.max?Math.max(0,Math.min(100,Math.round(100*p.hp/p.max))):null;
-   const h=element('div');h.className='party-hp'+(percent<25?' party-low':'');
-   const fill=element('i');fill.style.width=(percent??100)+'%';h.append(fill);
-   const info=element('small',p.status==='fnt'?'FNT':(percent===null?'—':percent+'%')+(p.status?' '+p.status.toUpperCase():''));
+   if(view.percent===percent&&view.status===p.status&&view.active===p.active)continue;
+   const {row,bar,fill,info}=view;
+   row.className='party-member'+(p.active?' party-active':'')+(p.status==='fnt'?' party-fainted':'');
+   bar.className='party-hp'+(percent<25?' party-low':'');
+   fill.style.width=(percent??100)+'%';
+   info.textContent=p.status==='fnt'?'FNT':(percent===null?'—':percent+'%')+(p.status?' '+p.status.toUpperCase():'');
    row.title=displaySpecies(p.species)+' · '+info.textContent+(p.active?' · Active':'');
    row.setAttribute('aria-label',row.title);
-   row.append(img,name,h,info);row.tabIndex=0;row.setAttribute('role','button');const openDetails=()=>showReference('species',p.species,side==='p1'&&!partyTracker.spectator?p:null);row.onclick=openDetails;row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetails()}};
+   view.percent=percent;view.status=p.status;view.active=p.active;
   }
  }
 }
@@ -1371,7 +1398,6 @@ function initStats(){
  for(const k of ['records-mode','records-format','records-difficulty','records-region','records-facility','records-pokemon'])$(k).onchange=renderExpandedRecords;
  for(const key of ['stats-format','stats-difficulty','stats-mega','stats-opponent'])$(key).onchange=renderRegionalStats;
  $('stats-export').onclick=()=>downloadText('mega-arena-statistics.json',JSON.stringify({...competitiveStats(battleStats),acquisitionHistory:acquisitionHistory(pokemonCollection)},null,2),'application/json');
- renderStats();
 }
 let achievementRows=null;
 function dailyContext(){const modes=['practice','frontier','royale'];const count=unlockedTrainerCount(challengeProgress,frontierProgress,royaleProgress,pwtProgress);if(count>=7)modes.push('pwt');if(count>=3)modes.push('multi','battleroyal');if(legendaryBosses.some(b=>legendaryForms(catalog,b.id).base&&legendaryGate(b.id,legendaryContext()).unlocked))modes.push('legendary');if(regions.some(r=>regionalMegaReadiness(r.id,catalog).unlocked))modes.push('challenge');return dailyEligibility(dex,[...personalBuilds('singles'),...personalBuilds('doubles')],pokemonCollection,modes);}
@@ -1435,7 +1461,6 @@ function initAchievements(){
  for(const [key,delta] of [['achievement-prev',-1],['achievement-next',1]])$(key).onclick=()=>{achievementPage+=delta;renderAchievements();$('achievement-panel').scrollIntoView({block:'start'});};
  $('achievement-dismiss').onclick=()=>{$('achievement-notice').hidden=true;};
  $('achievement-view').onclick=()=>{openTab('achievements');$('achievement-panel').open=true;$('achievement-panel').scrollIntoView({block:'start'});$('achievement-notice').hidden=true;};
- renderAchievements();
 }
 function openRewards(){
  if(multiLive)return;
@@ -1707,20 +1732,52 @@ function renderMulti(){
  $('multi-stop').hidden=!multiLive;syncShell();
 }
 function multiSlots(){return Object.fromEntries(multiSides.map(k=>{const p=multiField[k];return [multiReplayKeys[k],p?[p.species,Math.max(0,Math.min(100,Math.round(p.hp*100/p.max))),p.status||'',k==='p1'&&collectionShiny(p.species)]:null]}));}
+// Score changes are independent of occupant changes (see renderRoyalScores).
+// Keep portraits and sprites mounted on HP updates, moves and turn messages.
+const fieldCards=new Map();
+function mountFieldCard(k,trainer,species,shiny){
+ const box=$('multi-'+k);
+ box.replaceChildren(element('strong',multiLive?.names[k]||k));
+ if(fourMode==='multi'){
+  box.classList.add('tactical-combatant');box.dataset.side=k==='p1'||k==='p3'?'ally':'foe';
+  const role=element('span',k==='p1'?'You':k==='p3'?'Partner':'Opponent');role.className='tactical-role';box.prepend(role);
+ }else{
+  box.classList.remove('tactical-combatant');box.dataset.side=k;
+  const role=element('span',k==='p1'?'You':'Rival');role.className='royal-role';box.prepend(role);
+  const score=element('span');score.className='royal-card-score';box.append(score);paintRoyalCardScore(k);
+ }
+ if(trainer){
+  const img=element('img');
+  img.className='upcoming-trainer-sprite';
+  setTrainerPortrait(img,trainer);
+  box.append(img);
+ }
+ const card={names:multiLive?.names,mode:fourMode,species,shiny};
+ if(!species)box.append(element('p','Awaiting lead'));
+ else{
+  card.name=element('p');
+  card.bar=element('progress');
+  card.bar.setAttribute('aria-label',displaySpecies(species)+' HP');
+  card.percent=element('small');
+  box.append(pokemonImage(species,'pokemon-thumb',shiny),card.name,card.bar,card.percent);
+ }
+ fieldCards.set(k,card);
+ return card;
+}
 function paintMulti(){
- for(const k of multiSides){const box=$('multi-'+k),p=multiField[k];box.replaceChildren(element('strong',multiLive?.names[k]||k));
-  if(fourMode==='multi'){
-   box.classList.add('tactical-combatant');box.dataset.side=k==='p1'||k==='p3'?'ally':'foe';
-   const role=element('span',k==='p1'?'You':k==='p3'?'Partner':'Opponent');role.className='tactical-role';box.prepend(role);
-  }else{
-   box.classList.remove('tactical-combatant');box.dataset.side=k;
-   const role=element('span',k==='p1'?'You':'Rival');role.className='royal-role';box.prepend(role);
-   const score=element('span');score.className='royal-card-score';box.append(score);paintRoyalCardScore(k);
+ for(const key of multiSides){
+  const p=multiField[key],species=p?.species,shiny=!!species&&key==='p1'&&collectionShiny(species);
+  let card=fieldCards.get(key);
+  if(!card||card.names!==multiLive?.names||card.mode!==fourMode||card.species!==species||card.shiny!==shiny){
+   card=mountFieldCard(key,multiLive?.portraitTrainers?.[key],species,shiny);
   }
-  const trainer=multiLive?.portraitTrainers?.[k];if(trainer){const img=element('img');img.className='upcoming-trainer-sprite';setTrainerPortrait(img,trainer);box.append(img);}
-  if(!p){box.append(element('p','Awaiting lead'));continue;}
-  box.append(pokemonImage(p.species,'pokemon-thumb',k==='p1'&&collectionShiny(p.species)),element('p',displaySpecies(p.species)+(p.hp<=0?' · Fainted':p.status?' · '+p.status:'')));
-  const hp=element('progress');hp.max=p.max;hp.value=p.hp;hp.classList.toggle('tactical-low',p.hp/p.max<.25);hp.setAttribute('aria-label',displaySpecies(p.species)+' HP');box.append(hp,element('small',Math.round(p.hp*100/p.max)+'% HP'));
+  if(!p||card.hp===p.hp&&card.max===p.max&&card.status===p.status)continue;
+  card.name.textContent=displaySpecies(species)+(p.hp<=0?' · Fainted':p.status?' · '+p.status:'');
+  card.bar.max=p.max;
+  card.bar.value=p.hp;
+  card.bar.classList.toggle('tactical-low',p.hp/p.max<.25);
+  card.percent.textContent=Math.round(p.hp*100/p.max)+'% HP';
+  card.hp=p.hp;card.max=p.max;card.status=p.status;
  }
 }
 function multiLog(message){if(!message)return;const box=$('multi-log');box.append(element('div',message));while(box.children.length>200)box.firstChild.remove();followLog(box);}
@@ -1973,7 +2030,6 @@ function initHall(){
  $('hall-export').onclick=()=>downloadText('mega-arena-hall-of-fame.json',JSON.stringify({version:1,hall:challengeProgress.hall||[],badges:challengeProgress.badges},null,2),'application/json');
  $('challenge-hall').onclick=()=>openTab('hall');
  $('challenge-rewards').onclick=openRewards;
- renderHall();
 }
 let syncChallengeLeague;
 function initChallenge(){

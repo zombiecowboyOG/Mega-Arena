@@ -33,10 +33,12 @@ try{
   const move=page.locator('#actions .battle-move:not([disabled])').first();assert.ok(await move.isEnabled());
   if(process.env.SHELL_SCREENSHOTS){await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:process.env.SHELL_SCREENSHOTS+'/'+width+'x'+height+'-moves.png',fullPage:true});}
   if(width===390||width===1440){
+   const bench=await page.locator('#party-p1 .party-member:not(.party-active)').last().elementHandle();
    const before=await journal(page);await page.locator('#actions .move-option .reference-button').first().click();assert.ok(await page.locator('#reference-dialog').isVisible());await page.locator('#reference-dialog').evaluate(d=>d.close());
    assert.deepEqual((await journal(page)).commands.p1,before.commands.p1,'Info must not send a player action');
    const mega=page.locator('#mega input');const useMega=width===390&&await mega.count()>0;if(useMega)await mega.check();
    await move.click();await waitPrompt(page,'Choose your move|Choose a replacement');const after=await journal(page);assert.ok(after.commands.p1.length>before.commands.p1.length);if(useMega)assert.match(String(after.commands.p1[before.commands.p1.length]),/ mega[x-y]?$/);
+   assert.ok(await bench.evaluate(node=>node.isConnected),'A move should preserve unchanged party rows');
    await page.locator('#battle-hub').click();assert.ok(await page.locator('#hub-resume').isVisible());assert.ok(!await page.locator('body').evaluate(e=>e.classList.contains('singles-focus')));await page.locator('#hub-resume').click();assert.ok(await page.locator('body').evaluate(e=>e.classList.contains('singles-focus')));
    await page.reload({waitUntil:'domcontentloaded'});await waitPrompt(page,'Choose your move|Choose a replacement');assert.equal((await journal(page)).id,after.id);await checkLayout(page,width);
    const sw=page.locator('#switches .single-party-choice:not([disabled])').first();if(await sw.count()){const n=(await journal(page)).commands.p1.length;await sw.click();await waitPrompt(page,'Choose your move|Choose a replacement');assert.ok((await journal(page)).commands.p1.length>n);}

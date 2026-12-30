@@ -76,9 +76,9 @@
  .progression-page .mode-wallet{grid-template-columns:1fr}
 }
 @media(max-width:560px){
- .progression-page .stats-filters label:has(:is(#records-mode,#records-pokemon,#stats-opponent,#stats-mega)),
- .progression-page .achievement-filters label:has(:is(#achievement-category,#achievement-search)),
- .progression-page .hall-filters label:has(#hall-search){grid-column:1/-1}
+ .progression-page .stats-filters label:has(:is(#records-mode,#records-facility,#records-region,#records-pokemon,#stats-opponent,#stats-mega,#acquisition-kind,#acquisition-order)),
+ .progression-page .achievement-filters label:has(:is(#achievement-category,#achievement-search,#achievement-filter)),
+ .progression-page .hall-filters label:has(:is(#hall-search,#hall-tier)){grid-column:1/-1}
  .progression-page .mode-setup .collection-grid{grid-template-columns:minmax(0,1fr)}
  .progression-page .mode-setup label:has(#challenge-league-value){grid-column:1/-1}
 }
