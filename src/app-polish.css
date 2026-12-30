@@ -1,0 +1,32 @@
+/* Phase 7 — restrained app motion, keyboard access, install support.
+   Battle geometry, command timings, sprite scales, and engine logic unchanged. */
+.skip-link{position:fixed;z-index:100;left:12px;top:max(8px,env(safe-area-inset-top,0px));padding:12px 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:750;transform:translateY(-160%);text-decoration:none}
+.skip-link:focus{transform:none}
+#main-content:focus{outline:none}
+:where(button,a,summary,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#install-open{margin-left:auto;white-space:nowrap;font-size:13px;min-height:44px;padding:8px 12px;color:var(--accent);border-color:#4d9e98;background:var(--surface)}
+#install-open[hidden],.battle-focus #install-open{display:none!important}
+#install-dialog{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:20px;border:1px solid var(--line);border-radius:var(--panel-radius);background:var(--panel);color:var(--text);box-shadow:0 18px 60px #030812b0}
+#install-dialog::backdrop{background:#080f1dc9}
+.install-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.install-head h2{font-size:20px;margin:0;overflow-wrap:anywhere}
+#install-dialog p{line-height:1.55;margin:14px 0 0}
+#install-dialog .install-note{font-size:13px;color:var(--muted)}
+#install-status:empty{display:none}
+@media(max-width:700px){
+ html:has(body:not(.battle-focus)) {scroll-padding-bottom:calc(var(--app-nav-height) + env(safe-area-inset-bottom,0px) + 12px)}
+ :is(#teams,#dex,#achievements) input[type=search]{font-size:16px;min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .nav-pages:not([hidden]),body:not(.battle-focus) .page:not([hidden]){animation:polish-enter 150ms ease-out both}
+ .nav-groups button,.nav-pages button,.build-card,.dex-card button{transition:background-color 120ms ease,border-color 120ms ease,box-shadow 120ms ease}
+ @keyframes polish-enter{from{opacity:.6}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ .nav-pages,.page,#install-dialog{animation:none!important;transition:none!important}
+}
+@media(forced-colors:active){
+ .nav-groups button[aria-pressed=true],#teams .build-card[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+ .draft-step.current{outline:2px solid Highlight}
+ :where(button,a,summary,input,select,textarea,[tabindex]):focus-visible{outline:3px solid Highlight}
+}

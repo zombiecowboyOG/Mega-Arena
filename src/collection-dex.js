@@ -46,3 +46,16 @@ export function dexPage(entries,{region='all',state='all',form='all',query='',pa
  const pages=Math.max(1,Math.ceil(rows.length/size)),index=Math.max(0,Math.min(page,pages-1));
  return {total:rows.length,pages,page:index,rows:rows.slice(index*size,(index+1)*size).map(x=>x.state==='unseen'?{state:'unseen'}:x.state==='encountered'?{state:'encountered',name:x.p.label}:{state:'owned',name:x.p.label,key:x.p.id,shiny:x.shiny})};
 }
+
+// Only presentation data is memoized. Search, region, and page changes do not
+// alter ownership. Fingerprint IDs (including in-place mutations) so unlocks and
+// encounters cannot leave stale visibility or collection totals.
+export function createDexPresentationCache(){
+ let previous=null;
+ return (dex,catalog,collection,shinies)=>{
+  const key=JSON.stringify([collection.pokemon,collection.megas,collection.seen||[],Object.keys(shinies.unlocked)]);
+  if(previous?.dex===dex&&previous.catalog===catalog&&previous.key===key)return previous.value;
+  const entries=dexEntries(dex,catalog,collection,shinies),value={entries,totals:dexTotals(entries)};
+  previous={dex,catalog,key,value};return value;
+ };
+}

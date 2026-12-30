@@ -1,4 +1,4 @@
-import {dexRegion,dexEntries,dexTotals,dexPage,recordEncounter,encounterFromLine} from './collection-dex.js';
+import {dexRegion,createDexPresentationCache,dexPage,recordEncounter,encounterFromLine} from './collection-dex.js';
 import {legendaryBosses,legendaryForms,legendaryGate,legendaryEncounter,legendaryOpponentTeam,finishLegendary,installLegendaryBattle} from './legendary-battles.js';
 import {infiniteStatus} from './infinite-royale.js';
 import {ROYALE_KEY,royaleTrainers,loadRoyale,royaleEncounter,royaleOpponentTeam,finishRoyale,ROYALE_MILESTONES} from './royale.js';
@@ -244,7 +244,7 @@ function applySprite(img,species,back=false,shiny=false){
 }
 function pokemonImage(species,klass='pokemon-thumb',shiny=false){
  const frame=element('span');frame.className='sprite-frame '+klass+'-frame';
- const img=element('img');img.className=klass;img.alt=shiny?'Shiny '+displaySpecies(species):'';img.loading='lazy';frame.append(img);
+ const img=element('img');img.className=klass;img.alt=shiny?'Shiny '+displaySpecies(species):'';img.loading='lazy';if(['roster-sprite','build-card-sprite','build-front','draft-sprite','draft-pick-sprite'].includes(klass))img.decoding='async';frame.append(img);
  applySprite(img,species,false,shiny);return frame;
 }
 function shinyToggle(species,onChange=()=>{}){
@@ -1990,6 +1990,7 @@ async function start(challenge=false,frontier=false,royale=null,resume=null){
 $('start').onclick=()=>start(!!pendingTrainer(),!!pendingFrontier,pendingRoyale);$('stop').onclick=()=>{const old=session;if((old?.challenge||old?.frontier||old?.royale)&&!confirm(old.royale?.legendary?'Forfeit this legendary boss battle?':old.royale?.pwt?'Forfeit this battle and end the PWT tournament?':old.royale?'Forfeit this Royale battle? Rank clears are retained.':old.frontier?'Forfeit this battle and end the Frontier streak?':'Forfeit this battle and end the regional challenge?'))return;finish('Battle ended','forfeit');try{old?.streams.omniscient.write('>forcewin p2')}catch{}};
 $('exportlog').onclick=()=>{const url=URL.createObjectURL(new Blob([$('log').innerText],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='mega-arena-battle.txt';a.click();URL.revokeObjectURL(url)};
 let dexPageIndex=0;
+const readDexPresentation=createDexPresentationCache();let renderedDexPresentation=null;
 function observeDexEncounter(line){
  const key=encounterFromLine(Dex,dex,catalog,line),next=recordEncounter(pokemonCollection,key);
  if(next===pokemonCollection)return;
@@ -2042,13 +2043,16 @@ function showDexEntry(key){
 }
 function filterRoster(){
  if(!catalog||!$('roster')||$('dex').hidden)return;
- const entries=dexEntries(dex,catalog,pokemonCollection,shinyCollection),totals=dexTotals(entries),all=totals[0];
+ const presentation=readDexPresentation(dex,catalog,pokemonCollection,shinyCollection),{entries,totals}=presentation,all=totals[0];
+ const region=$('dex-region');
+ if(renderedDexPresentation!==presentation){
  const overview=$('dex-overview');overview.replaceChildren(dexProgressBlock(all,true),element('p',(all.pokemon.encountered+all.megas.encountered)+' encountered, not owned · '+(all.pokemon.unseen+all.megas.unseen)+' undiscovered'));
- const region=$('dex-region'),old=region.value;region.replaceChildren();const allOption=element('option','All regions');allOption.value='all';region.append(allOption);for(const t of totals.slice(1)){const o=element('option',t.region);o.value=t.region;region.append(o);}if([...region.options].some(o=>o.value===old))region.value=old;
- $('dex-regions').replaceChildren(...totals.slice(1).map(row=>dexProgressBlock(row)));
+ const old=region.value;region.replaceChildren();const allOption=element('option','All regions');allOption.value='all';region.append(allOption);for(const t of totals.slice(1)){const o=element('option',t.region);o.value=t.region;region.append(o);}if([...region.options].some(o=>o.value===old))region.value=old;
+ $('dex-regions').replaceChildren(...totals.slice(1).map(row=>dexProgressBlock(row)));renderedDexPresentation=presentation;
+ }
  const page=dexPage(entries,{region:region.value,state:$('roster-filter').value,form:$('dex-form').value,query:$('roster-search').value,page:dexPageIndex});
  dexPageIndex=page.page;
- const list=$('roster');list.replaceChildren();
+ const list=$('roster'),fragment=document.createDocumentFragment();
  for(const row of page.rows){
   const card=element('article');card.className='roster-card dex-card';card.dataset.state=row.state;
   if(row.state==='unseen'){
@@ -2059,9 +2063,9 @@ function filterRoster(){
    if(row.state==='encountered')card.append(element('small','Encountered · Not owned'));
    else{card.append(element('small','Owned'+(row.shiny?' · Shiny unlocked':'')));if(row.shiny)card.append(shinyToggle(row.name));card.append(button('View entry',()=>showDexEntry(row.key)));}
   }
-  list.append(card);
+  fragment.append(card);
  }
- if(!page.total)list.append(element('p','No matching discovered forms.'));
+ if(!page.total)fragment.append(element('p','No matching discovered forms.'));list.replaceChildren(fragment);
  $('roster-count').textContent=page.total+' matching entries';
  $('dex-page-label').textContent='Page '+(page.page+1)+' / '+page.pages;
  $('dex-prev').disabled=page.page===0;$('dex-next').disabled=page.page+1>=page.pages;
