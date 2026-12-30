@@ -20,7 +20,73 @@ async function layout(page,w,label){
  assert.ok(sizes.document<=sizes.viewport+1,label+' exceeds viewport: '+JSON.stringify(sizes));
  assert.equal(sizes.viewport,w);
 }
-async function checkHomeScreen(engine){
+async function exportBrowserSave(){
+ const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
+ try{
+  await context.addInitScript(()=>{
+   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();e.stopImmediatePropagation();},{capture:true});
+   localStorage.setItem('mega.world-1.nuzlocke.v1',JSON.stringify({version:1,run:null,hall:[],badges:{jolteonmega:{kanto:{difficulty:'easy',clears:1}}}}));
+   localStorage.setItem('mega.world-1.feats.v1',JSON.stringify({version:1,earned:['feat-horn-to-horn']}));
+   localStorage.setItem('mega.world-1.collection.v1',JSON.stringify({version:1,pokemon:['charizard'],megas:[],claimed:{},history:[]}));
+  });
+  const page=await context.newPage();
+  await page.goto(url,{waitUntil:'domcontentloaded'});
+  await page.locator('#challenge-region option[value=kanto]').waitFor({state:'attached'});
+  await group(page,'progress').click();await tab(page,'achievements').click();
+  const earned=await page.locator('#achievement-total').evaluate(el=>el.value);
+  assert.ok(earned>=3);
+  await page.locator('#install-open').click();
+  await page.locator('#install-dialog [data-open-backup]').click();
+  assert.ok(await page.locator('#full-backup-export').isVisible());
+  const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#full-backup-export').click()]);
+  const buffer=await readFile(await download.path());
+  assert.ok(JSON.parse(buffer).data.collection.pokemon.includes('charizard'));
+  return {earned,buffer};
+ }finally{await context.close();}
+}
+async function checkTransfer(page,{earned,buffer}){
+ // A separate profile with matching ownership but no Safari achievements or crests.
+ await page.evaluate(()=>localStorage.setItem('mega.world-1.collection.v1',JSON.stringify({version:1,pokemon:['charizard'],megas:[],claimed:{},history:[]})));
+ await page.reload({waitUntil:'domcontentloaded'});
+ const ready=()=>page.locator('#challenge-region option[value=kanto]').waitFor({state:'attached'});
+ await ready();
+ await group(page,'progress').click();await tab(page,'achievements').click();
+ assert.equal(await page.locator('#achievement-total').evaluate(el=>el.value),0);
+ await page.locator('#app-transfer [data-open-backup]').click();
+ const choose=async bytes=>{
+  await page.locator('#full-backup-file').setInputFiles({name:'browser.json',mimeType:'application/json',buffer:bytes});
+  await page.locator('#full-backup-review').waitFor({state:'visible'});
+ };
+ const other=JSON.parse(buffer);
+ other.data.collection.pokemon=other.data.collection.pokemon.map(id=>id==='charizard'?'pikachu':id);
+ await choose(Buffer.from(JSON.stringify(other)));
+ assert.match(await page.locator('.save-loss').innerText(),/Owned Pokémon missing from backup: 1/);
+ await page.locator('#full-backup-cancel').click();
+ assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.collection.v1')).pokemon.includes('charizard')));
+ await choose(buffer);
+ assert.equal(await page.locator('.save-loss').count(),0);
+ const values=await page.locator('.save-comparison tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(c=>c.textContent)));
+ assert.deepEqual(values[1],['Achievements','0',String(earned)]);
+ assert.deepEqual(values[2],['Regional crests','0','1']);
+ await layout(page,390,'Save comparison');
+ if(process.env.SHELL_SCREENSHOTS){
+  await page.locator('.save-comparison').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await page.screenshot({path:process.env.SHELL_SCREENSHOTS+'/'+page.context().browser().browserType().name()+'-transfer.png'});
+ }
+ page.once('dialog',d=>d.accept());
+ await Promise.all([page.waitForEvent('framenavigated',{predicate:f=>f===page.mainFrame()}),page.locator('#full-backup-restore').click()]);
+ await ready();
+ await group(page,'progress').click();await tab(page,'achievements').click();
+ assert.equal(await page.locator('#achievement-total').evaluate(el=>el.value),earned);
+ assert.equal(await page.locator('[data-achievement="clears-1"]').getAttribute('data-earned'),'true');
+ await page.selectOption('#achievement-category','Battle Feats');
+ assert.equal(await page.locator('[data-achievement="feat-horn-to-horn"]').getAttribute('data-earned'),'true');
+ await group(page,'play').click();await tab(page,'nuzlocke').click();
+ assert.equal(await page.locator('#challenge-badges .crest-kanto').count(),1);
+ assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('mega.world-1.collection.v1')).pokemon.includes('charizard')));
+ console.log('Separate Home Screen save transfer passed',earned,'achievements, 1 crest, same Pokémon');
+}
+async function checkHomeScreen(engine,source){
  // Desktop runners have zero hardware insets. Model a status bar and a landscape cutout.
  for(const [width,height,top,left,right] of [[390,844,59,0,0],[844,390,0,59,59]]){
   const context=await engine.newContext({viewport:{width,height},isMobile:true,hasTouch:true});
@@ -47,14 +113,16 @@ async function checkHomeScreen(engine){
    assert.equal(await page.evaluate(()=>document.activeElement.id),'main-content');
    assert.ok(await hidden(),'Skip link must hide again after activation');
    console.log('Home Screen skip link passed',engine.browserType().name(),width,height);
+   if(width===390)await checkTransfer(page,source);
   }finally{await context.close();}
  }
 }
 try{
- await checkHomeScreen(browser);
+ const source=await exportBrowserSave();
+ await checkHomeScreen(browser,source);
  if(process.env.CHECK_WEBKIT==='1'){
   const safariEngine=await webkit.launch();
-  try{await checkHomeScreen(safariEngine);}finally{await safariEngine.close();}
+  try{await checkHomeScreen(safariEngine,source);}finally{await safariEngine.close();}
  }
  for(const [width,height] of viewports){
   const context=await browser.newContext({viewport:{width,height},hasTouch:width<=844,reducedMotion:'reduce'});

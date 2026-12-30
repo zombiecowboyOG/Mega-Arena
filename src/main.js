@@ -40,6 +40,7 @@ import {FRONTIER_KEY,facilities,frontierFormats,frontierFormatsFor,frontierSize,
 import {COLLECTION_KEY,loadCollection,grandfatherRewards,bankInfiniteCredits,ownedBuild,ownedCatalog,requiredBuild,requireOwnedTeam,pendingRewards,rewardChoices,redeemReward,acquisitionHistory,STARTER_POKEMON,STARTER_MEGAS} from './collection.js';
 import {FEAT_KEY,loadFeats,earnFeats,createBattleFeatTracker} from './battle-feats.js';
 import {REPLAY_KEY,REPLAY_LIMIT,MAX_REPLAY_CHARS,loadReplays,addReplay,removeReplay,createReplayRecorder,exportReplay,parseReplay,replayTimeline} from './replays.js';
+import {compareTransfer} from './save-comparison.js';
 import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} from './save-backup.js';
 import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,personalPresetForSet,playerPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
 import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
@@ -553,19 +554,45 @@ function persistReplays(){try{arenaStorage.setItem(REPLAY_KEY,JSON.stringify(rep
 function replaySlots(){return Object.fromEntries(Object.entries(active).map(([key,p])=>[key,p?[p.species,Math.max(0,Math.min(100,Math.round(100*p.hp/p.max))),p.status||'',battleShiny(p.species,key.startsWith('p1')?'p1':'p2',p.ident)]:null]));}
 function recordReplayFrame(message){session?.replay?.capture(effects.state.turn,message,replaySlots());}
 function storeFinishedReplay(outcome,message){try{const replay=session?.replay?.finish(outcome,message,effects.state.turn,replaySlots());if(replay){replayLibrary=addReplay(replayLibrary,replay);persistReplays();renderReplayLibrary();}}catch(e){console.error('Replay save:',e);}}
-function currentBackup(){
- return makeBackup({teams:teamLibrary,presets:personalPresets,shinies:shinyCollection,nuzlocke:challengeProgress,stats:competitiveStats(battleStats),replays:replayLibrary,feats:battleFeatProgress,collection:pokemonCollection,frontier:frontierProgress,royale:royaleProgress,pwt:pwtProgress,preferences:Object.fromEntries(['difficulty','difficulty1','battle-speed'].map(k=>[k,$(k).value]))});
+function currentSaveData(){
+ return {teams:teamLibrary,presets:personalPresets,shinies:shinyCollection,nuzlocke:challengeProgress,stats:competitiveStats(battleStats),replays:replayLibrary,feats:battleFeatProgress,collection:pokemonCollection,frontier:frontierProgress,royale:royaleProgress,pwt:pwtProgress,preferences:Object.fromEntries(['difficulty','difficulty1','battle-speed'].map(k=>[k,$(k).value]))};
 }
 function backupBusy(){return !!session||!!testController||!!multiLive;}
 function backupFilename(){return 'mega-arena-save-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';}
 function exportFullBackup(){
  if(backupBusy())throw Error('Finish the current battle or playtest before backing up.');
  if(updateEditorStatus()&&!confirm('Your current team has unsaved edits. Export the saved teams only?'))return false;
- const doc=currentBackup();downloadText(backupFilename(),JSON.stringify(doc,null,2),'application/json');return true;
+ const doc=makeBackup(currentSaveData());downloadText(backupFilename(),JSON.stringify(doc,null,2),'application/json');return true;
+}
+function showSaveComparison(summary,data){
+ const table=element('table'),header=element('tr'),warnings=[];
+ table.className='save-comparison';
+ table.setAttribute('aria-label','Save comparison');
+ for(const title of ['Progress','Here','Backup'])header.append(element('th',title));
+ table.append(header);
+ for(const {label,here,backup,missing,reduced} of compareTransfer(currentSaveData(),data)){
+  const row=element('tr');
+  row.append(element('th',label),element('td',String(here)),element('td',String(backup)));
+  table.append(row);
+  if(missing)warnings.push(label+' missing from backup: '+missing);
+  if(reduced)warnings.push('Crests with a lower tier or fewer clears: '+reduced);
+ }
+ summary.append(table);
+ if(!warnings.length)return '';
+ const warning='You would lose progress. '+warnings.join('. ')+'.';
+ const note=element('p',warning);note.className='save-loss';summary.append(note);
+ return warning+' ';
 }
 function initBackup(){
- const status=$('full-backup-status'),input=$('full-backup-file'),review=$('full-backup-review'),summary=$('full-backup-summary');let pending=null;
- function closeReview(){pending=null;review.hidden=true;summary.replaceChildren();input.value='';}
+ for(const button of document.querySelectorAll('[data-open-backup]'))button.onclick=()=>{
+  if(multiLive)return;
+  if($('install-dialog').open)$('install-dialog').close();
+  openTab('teams');
+  $('full-backup').open=true;
+  showSection($('full-backup').querySelector('summary'));
+ };
+ const status=$('full-backup-status'),input=$('full-backup-file'),review=$('full-backup-review'),summary=$('full-backup-summary');let pending=null,warning='';
+ function closeReview(){pending=null;warning='';review.hidden=true;summary.replaceChildren();input.value='';}
  $('full-backup-export').onclick=()=>{try{if(exportFullBackup())status.textContent='Full save backup exported.';}catch(e){status.textContent=e.message;}};
  input.onchange=async()=>{
   const file=input.files?.[0];closeReview();if(!file)return;
@@ -575,7 +602,8 @@ function initBackup(){
    const doc=parseBackup(await file.text());
    pending=doc;const counts=backupSummary(doc);
    summary.append(element('p','Backup created: '+new Date(doc.createdAt).toLocaleString()));
-   for(const [label,value] of [['Saved teams',counts.teams],['Personal defaults',counts.presets],['Shiny unlocks',counts.shinies],['Regional crests',counts.crests],['Hall of Fame entries',counts.hall],['Recorded Nuzlocke battles',counts.battles],['Recent replays',counts.replays],['Battle feats',counts.feats],['Owned Pokémon',counts.pokemon],['Owned Megas',counts.megas],['Frontier symbols',counts.frontierSymbols],['Royale rank clears',counts.royaleClears],['PWT championships',counts.pwtWins],['Regional run',counts.run]]){
+   warning=showSaveComparison(summary,doc.data);
+   for(const [label,value] of [['Saved teams',counts.teams],['Personal defaults',counts.presets],['Hall of Fame entries',counts.hall],['Recorded Nuzlocke battles',counts.battles],['Recent replays',counts.replays],['Battle feats',counts.feats],['Frontier symbols',counts.frontierSymbols],['Royale rank clears',counts.royaleClears],['PWT championships',counts.pwtWins],['Regional run',counts.run]]){
     const row=element('div');row.className='report-row';row.append(element('span',label),element('strong',String(value)));summary.append(row);
    }
    review.hidden=false;status.textContent='Backup validated. Review the contents before restoring.';
@@ -587,8 +615,9 @@ function initBackup(){
   try{
    if(backupBusy())throw Error('Finish the current battle or playtest before restoring.');
    const unsaved=updateEditorStatus()?' Unsaved team edits will also be lost.':'';
-   if(!confirm('Replace ALL current Mega Arena save data with this backup? This is not a merge.'+unsaved))return;
-   restoreBackup(arenaStorage,pending);clearBattleResume(arenaStorage);
+   if(readBattleResume(arenaStorage.getItem(BATTLE_RESUME_KEY)))throw Error('Finish your suspended battle before replacing this save.');
+   if(!confirm(warning+'Replace ALL current Mega Arena save data with this backup? This is not a merge.'+unsaved))return;
+   restoreBackup(arenaStorage,pending);
    closeReview();status.textContent='Backup restored. Reloading saved data…';location.reload();
   }catch(e){status.textContent=e.message;}
  };

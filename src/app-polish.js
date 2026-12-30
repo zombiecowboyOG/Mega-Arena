@@ -8,6 +8,7 @@ let installPrompt=null,installed=false;
 const isStandalone=()=>installed||standalone.matches||navigator.standalone===true;
 function refreshInstall(){
  installButton.hidden=isStandalone();
+ document.getElementById('app-transfer').hidden=navigator.standalone!==true;
 }
 function manualHelp(){
  const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform));

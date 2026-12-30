@@ -68,7 +68,7 @@ export const crestGames={
 export const crestName=(region,format='singles')=>(crestGames[region.id]||[region.name]).join('/')+' '+(format==='doubles'?'Doubles':'Singles')+' Crest';
 export const ballNames={pokeball:'Poké Ball',greatball:'Great Ball',ultraball:'Ultra Ball',masterball:'Master Ball'};
 export const ballTier=record=>record?.difficulty==='hard'?((record.permanentFainting===true||record.permanentFainting===undefined&&record.flawless===true)?'masterball':'ultraball'):record?.difficulty==='normal'?'greatball':'pokeball';
-const ballRank=record=>['pokeball','greatball','ultraball','masterball'].indexOf(ballTier(record));
+export const ballRank=record=>['pokeball','greatball','ultraball','masterball'].indexOf(ballTier(record));
 export function mergeCrestRecords(old,next){
  if(!old)return {...next,flawless:next.flawless===true};
  const best=ballRank(next)>ballRank(old)?next:old;
