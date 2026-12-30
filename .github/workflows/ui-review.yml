@@ -6,6 +6,8 @@ on:
       - 'index.html'
       - 'src/**'
       - 'scripts/*browser-smoke.mjs'
+      - 'scripts/prepare-release-baseline.sh'
+      - '.github/workflows/pages.yml'
       - '.github/workflows/ui-review.yml'
 permissions:
   contents: read
@@ -117,4 +119,21 @@ jobs:
         with:
           name: phase7-visual-review
           path: /tmp/phase7-screenshots
+          if-no-files-found: ignore
+      - name: Verify cross-release battle and save compatibility
+        if: ${{ !cancelled() && steps.browser_tools.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_BASELINE_RUN: '52757563435'
+          RELEASE_BASELINE_REQUIRED: ${{ github.head_ref == 'ui/phase-8-release-verification' && '1' || '0' }}
+        run: |
+          export RELEASE_BASELINE_DIR="$RUNNER_TEMP/mega-arena-release-baseline"
+          bash scripts/prepare-release-baseline.sh
+          mkdir -p /tmp/phase8-screenshots
+          SHELL_SCREENSHOTS=/tmp/phase8-screenshots node scripts/phase8-browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase8-release-review
+          path: /tmp/phase8-screenshots
           if-no-files-found: ignore
