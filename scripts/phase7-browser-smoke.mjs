@@ -1,6 +1,6 @@
 // Phase 7: actual build at its GitHub Pages subpath, with disposable profiles.
 import assert from 'node:assert/strict';
-import {chromium} from 'playwright';
+import {chromium,webkit} from 'playwright';
 import {createServer} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
@@ -20,7 +20,42 @@ async function layout(page,w,label){
  assert.ok(sizes.document<=sizes.viewport+1,label+' exceeds viewport: '+JSON.stringify(sizes));
  assert.equal(sizes.viewport,w);
 }
+async function checkHomeScreen(engine){
+ // Desktop runners have zero hardware insets. Model a status bar and a landscape cutout.
+ for(const [width,height,top,left,right] of [[390,844,59,0,0],[844,390,0,59,59]]){
+  const context=await engine.newContext({viewport:{width,height},isMobile:true,hasTouch:true});
+  try{
+   await context.addInitScript(()=>Object.defineProperty(navigator,'standalone',{value:true}));
+   const page=await context.newPage();
+   await page.goto(url,{waitUntil:'domcontentloaded'});
+   await page.locator('#challenge-region option[value=kanto]').waitFor({state:'attached'});
+   assert.ok(await page.locator('#install-open').isHidden());
+   const link=page.locator('.skip-link');
+   await link.evaluate((el,insets)=>{
+    for(const [edge,px] of Object.entries(insets))el.style.setProperty('--safe-'+edge,px+'px');
+   },{top,left,right});
+   const hidden=()=>link.evaluate(el=>{
+    const style=getComputedStyle(el);
+    return el.offsetWidth===1&&el.offsetHeight===1&&style.clipPath!=='none'&&style.pointerEvents==='none';
+   });
+   assert.ok(await hidden(),'Skip link must be fully clipped on launch');
+   await link.focus();
+   const box=await link.boundingBox();
+   assert.ok(box.x>=left+6&&box.y>=top+6&&box.x+box.width<=width-right-6&&box.height>=44);
+   if(process.env.SHELL_SCREENSHOTS)await page.screenshot({path:process.env.SHELL_SCREENSHOTS+'/'+engine.browserType().name()+'-'+width+'-skip-focus.png'});
+   await link.tap({timeout:5000});
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'main-content');
+   assert.ok(await hidden(),'Skip link must hide again after activation');
+   console.log('Home Screen skip link passed',engine.browserType().name(),width,height);
+  }finally{await context.close();}
+ }
+}
 try{
+ await checkHomeScreen(browser);
+ if(process.env.CHECK_WEBKIT==='1'){
+  const safariEngine=await webkit.launch();
+  try{await checkHomeScreen(safariEngine);}finally{await safariEngine.close();}
+ }
  for(const [width,height] of viewports){
   const context=await browser.newContext({viewport:{width,height},hasTouch:width<=844,reducedMotion:'reduce'});
   // Headless does not present actual operating-system install UI. Exercise
