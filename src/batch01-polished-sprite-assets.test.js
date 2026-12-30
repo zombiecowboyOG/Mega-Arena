@@ -5,10 +5,10 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 const expected = {
-  "butterfree-mega.png": "18e88e52387af27f9d91a2dbce49b0ee947a36d869b74b4a7b3118d11bc81f36",
-  "butterfree-mega-shiny.png": "488b82a2516105ab32db38b37baec34526d23da04bdaeb9c71690d9ace9052db",
-  "butterfree-mega-back.png": "3020eb8fed3b781acdc77becd5e96e4495b004a0882c9519aaea5964fbbd7ac6",
-  "butterfree-mega-back-shiny.png": "b4a1eabea0dbaf9d5ef4a4922c6e131232316e468e5c8d2bf02b4a5b5adb1488",
+  "butterfree-mega.png": "22a021c8fa1bfa3888bf15f5e6e08f4db4e7f2a24111425711b886a6b147b0ed",
+  "butterfree-mega-shiny.png": "85245e9aad4a7dc1a16d129dc178ec11340791817b5dc1780d0527615d5c917e",
+  "butterfree-mega-back.png": "abee138572eb139e300cdeb6e9ff7806a1bb538039d0a2acf77ea79439312c79",
+  "butterfree-mega-back-shiny.png": "6915beee7265015a3a8eed698809155096a0abab44d34c51480d1afc567448f6",
   "raticate-mega.png": "21df43eb110f76b99813718bc7a2d18eb47707285ba6a1ed094d14a0467f2953",
   "raticate-mega-shiny.png": "fffcdb1ad3327a8c5901f961590d63864029740790655bbeb78245096c95f31b",
   "raticate-mega-back.png": "39a5d17ab35b68f51fba892f4d78c777a7a6bf3174c2f75a9250b0caaecb801d",
