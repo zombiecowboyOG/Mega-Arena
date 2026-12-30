@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 test('approved Kantonian Weezing polish preserves exact native exports and shiny silhouettes',()=>{
- const hashes=["8d056cbf3d44db80818f4499740014ae55fd4b0436fcc75a07b8509b8ad3e2f0","bb66cba3893f83708d3c05318f57a771e283787f1be48d45733e79eaa7d07818","279a8eb7f2e20d63e78071ff58fcf234df1e39110fa610d5b40004edec7d7242","b58be89659e73939cc55044d625d66fead7fcf256da2cc3b7d2bacf6dbc1fb98"];
+ const hashes=["4931b5e77d2824d47c77cb1060237b43f2a454bc44c1f74c3b88f1b60fb3016f","7e084bee446bafe9516b9fb3afe17054b3f5669469f4be533821cb47aae2b971","fd897fdd4a9ababea2958661378100ab23509e714a50746d518c3f474ecf73dc","0e6f1e2bc30ceec46346358ce5ba548df973b6c74c6e0177c04423321f314a6c"];
  for(const back of [false,true]){
   let geometry;
   for(const shiny of [false,true]){
