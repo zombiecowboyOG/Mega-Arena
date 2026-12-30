@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 
-test('approved Butterfree artwork is a transparent native-scale four-view set with palette-only shinies',()=>{
+test('approved legacy Butterfree artwork is a transparent native-scale four-view set',()=>{
   for(const back of [false,true]){
     const variants=[false,true].map(shiny=>{
       const url=spriteURL('Butterfree-Mega',back,{shiny});
@@ -19,7 +19,11 @@ test('approved Butterfree artwork is a transparent native-scale four-view set wi
       assert.ok(alpha.every(v=>v===0||v===255));
       return {image,alpha};
     });
-    assert.deepEqual(variants[0].alpha,variants[1].alpha);
+    // The approved archived quartet was restored while the remake is pending.
+    // Its independently drawn shinies have these exact known silhouette differences.
+    // batch01-polished-sprite-assets.test.js additionally pins all four PNG byte hashes.
+    const alphaDifferences=variants[0].alpha.reduce((count,value,i)=>count+Number(value!==variants[1].alpha[i]),0);
+    assert.equal(alphaDifferences,back?232:362);
     assert.notDeepEqual(variants[0].image.data,variants[1].image.data);
   }
 });
