@@ -46,6 +46,9 @@ async function checkWorkspace(page,width,height){
    if(key==='multi'||key==='battleroyal'){
     assert.ok(await page.locator('#multi-partner-label').isHidden());
     assert.ok(await page.locator('#multi-start').isDisabled());
+    const lockedColor=await page.locator('#multi-start').evaluate(b=>getComputedStyle(b).backgroundColor);
+    const activeColor=await page.locator('#start').evaluate(b=>getComputedStyle(b).backgroundColor);
+    assert.notEqual(lockedColor,activeColor,'A locked start button must look different from a playable one');
     assert.ok(await page.locator('#four-unlock').isVisible());
     assert.match(await page.locator('#four-unlock-label').textContent(),/distinct trainers unlocked/);
    }
