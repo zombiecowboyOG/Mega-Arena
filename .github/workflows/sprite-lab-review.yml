@@ -1,0 +1,25 @@
+name: Sprite Lab review (no deployment)
+on:
+  push:
+    branches: [feature/sprite-lab]
+    paths:
+      - 'sprite-lab.html'
+      - 'src/sprite-lab*'
+      - 'scripts/sprite-lab-browser-smoke.mjs'
+      - '.github/workflows/sprite-lab-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test src/sprite-lab.test.js
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/sprite-lab-browser-smoke.mjs
