@@ -90,7 +90,7 @@ function render(){
  ['benchmark',benchmarkAsset(v)],
  ];
  const pilot=!v.suffix?pilotFronts.get(r.stem):null;
- if(candidates.size||pilot)specs.push(['candidate',{label:candidates.has(v.suffix)?'Local candidate':pilot?'Pilot front · pending approval':'Local candidate',url:candidates.get(v.suffix)||pilot,scale:scales[r.base]||1}]);
+ if(candidates.size||pilot)specs.push(['candidate',{label:candidates.has(v.suffix)?'Local candidate':pilot?(r.stem==='carracosta-mega'?'Pilot front · approved':'Pilot front · pending approval'):'Local candidate',url:candidates.get(v.suffix)||pilot,scale:scales[r.base]||1}]);
  for(const [key,spec] of specs)grid.append(makeTile(spec,v,box,integer,results,key+i));section.append(grid);comparison.append(section);
  }
 }
