@@ -1,0 +1,13 @@
+/* Every Pokémon sprite, including fixed battle images, uses the shared .sprite-frame.
+   Inherit the sampling hint through the frame as well. Scope to sprites only:
+   never apply pixel sampling to trainer portraits, icons, or other artwork.
+   pixelated is the widely supported fallback; crisp-edges requests hard
+   nearest-neighbor-like sampling, including at fractional sizes, where supported.
+   Approved per-form scale factors outside the Pokédex are deliberately retained. */
+.sprite-frame,
+.sprite-frame > img {
+  image-rendering: pixelated !important;
+  image-rendering: crisp-edges !important;
+}
+/* Inspect native artwork without an identity transform/compositing layer. */
+#dex .sprite-frame > img.roster-sprite { scale: none !important; }
