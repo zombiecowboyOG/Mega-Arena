@@ -47,6 +47,7 @@ import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,dr
 import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,mirrorSpriteURLs,missingSpriteArtwork,createBattleLog,displaySpecies} from './protocol.js';
 import {bundledSpriteData} from './bundled-sprite-data.generated.js';
 import {localPokeapiSprite} from './pokeapi-sprites.js';
+import {genderOptions,setGender,genderMark,genderFromDetails,hasFemaleArtwork} from './gender.js';
 import {trainerSpriteData} from './trainer-sprite-data.generated.js';
 import {createDailyBattle} from './daily-battle.js';
 import {currentDaily,dailyDay,validDaily,dailyTasks,dailyEligibility,recordDailyWin,dailyShinyChoices,redeemDailyShiny} from './daily-challenges.js';
@@ -238,7 +239,7 @@ function markMegaSprite(img,species,back=false,fallback=false,shiny=false,force=
  if(marked)img.parentElement.title='Mega Evolution (base sprite)';
  else img.parentElement.removeAttribute('title');
 }
-function applySprite(img,species,back=false,shiny=false){
+function applySprite(img,species,back=false,shiny=false,gender=''){
  const s=dex.species.get(species),isMega=!!s?.isMega||/^mega/i.test(s?.forme||'');
  const base=isMega?(typeof s.battleOnly==='string'?s.battleOnly:Array.isArray(s.battleOnly)?s.battleOnly[0]:s.baseSpecies):null;
  const candidates=[];
@@ -248,6 +249,16 @@ function applySprite(img,species,back=false,shiny=false){
  for(const palette of palettes)for(const view of views){
   const raw=resolveSpriteURL(species,view,{shiny:palette,dexSpecies:s});
   if(raw.startsWith('./sprites/')&&bundledSpriteData[raw])add(bundledSpriteData[raw],spriteNeedsMegaMark(species,view,{shiny:palette}));
+ }
+ // Prefer available female sprite variants, preserving protected custom artwork.
+ const cosmetic=s;
+ if(!isMega&&gender==='F'&&hasFemaleArtwork(cosmetic)){
+  const root='https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/';
+  for(const view of views){
+   const path=(view?'back/':'')+(shiny?'shiny/':'')+'female/'+cosmetic.num+'.png';
+   if(cosmetic.num<=649)add(root+'versions/generation-v/black-white/'+path,isMega);
+   add(root+path,isMega);
+  }
  }
  // The separately audited 96x96 static PNG cache is the primary source for all other art.
  // Exact regional/form IDs and the custom Mega base mapping prevent wrong-form sprites.
@@ -278,10 +289,10 @@ function applySprite(img,species,back=false,shiny=false){
  };
  img.onerror=advance;advance();
 }
-function pokemonImage(species,klass='pokemon-thumb',shiny=false){
+function pokemonImage(species,klass='pokemon-thumb',shiny=false,gender=''){
  const frame=element('span');frame.className='sprite-frame '+klass+'-frame';
  const img=element('img');img.className=klass;img.alt=shiny?'Shiny '+displaySpecies(species):'';img.loading='lazy';if(['roster-sprite','build-card-sprite','build-front','draft-sprite','draft-pick-sprite'].includes(klass))img.decoding='async';frame.append(img);
- applySprite(img,species,false,shiny);return frame;
+ applySprite(img,species,false,shiny,gender);return frame;
 }
 function shinyToggle(species,onChange=()=>{}){
  const key=shinyKey(dex,species),unlocked=hasShiny(shinyCollection,key),enabled=shinyEnabled(shinyCollection,key);
@@ -480,7 +491,15 @@ function updatePicker(){
 let visualTeamText='';
 function visualReady(){if($('team1').value.trim()!==visualTeamText.trim()){$('team-text-panel').open=true;$('saveinfo').textContent='Apply or discard the pending Showdown text before editing team slots.';return false;}return true;}
 function editSlot(i){if(!visualReady())return;const format=editorFormat;openSetEditor({Dex,dex,catalog:ownedCatalog(pokemonCollection,originalBuilds(format)),set:currentTeam[i],index:i,...defaultEditorOptions(format),onApply:(set,makeDefault)=>{requireOwned([set],format);const next=replaceTeamSlot(Dex,dex,currentTeam,i,set);if(makeDefault)storeDefault(format,set);currentTeam=next;syncTeam();$('saveinfo').textContent=makeDefault?'Pokémon updated and personal '+teamFormatLabel(format)+' default saved. Save the team separately to keep this team.':'Pokémon updated. Save the team to keep your changes.';}});}
-function renderTeamSlots(){const box=$('team-slots');box.replaceChildren();$('team-count').textContent='Your team ('+currentTeam.length+'/6)';const capacity=$('team-capacity');capacity.replaceChildren(...Array.from({length:6},(_,i)=>{const mark=element('span');mark.className=i<currentTeam.length?'filled':'';mark.setAttribute('aria-hidden','true');return mark;}));capacity.setAttribute('aria-label',currentTeam.length+' of 6 team slots filled');for(let i=0;i<6;i++){const set=currentTeam[i],row=element('article');row.className='team-slot';if(!set){row.classList.add('empty-slot');row.append(button('+ Add Pokémon · Slot '+(i+1),()=>showSection($('build-search'),'center')));box.append(row);continue}const mega=megaFormForSet(dex,originalBuilds(editorFormat),set);const h=element('div');h.className='slot-header';const label=mega?.name||set.species;const heading=element('div');heading.className='slot-identity';const identity=element('div');identity.className='slot-title';identity.append(element('strong',displaySpecies(label)),typeRow(dex.species.get(label).types));heading.append(pokemonImage(label,'pokemon-thumb',collectionShiny(set.species)),identity);const ownership=requiredBuild(dex,originalBuilds(editorFormat),set);if(!ownership||!ownedBuild(pokemonCollection,ownership))identity.append(element('small','Locked'));const actions=element('div');actions.className='slot-actions';actions.append(button('Edit',()=>editSlot(i)),button('Remove',()=>{if(!visualReady())return;currentTeam.splice(i,1);syncTeam()}));h.append(heading,actions);const details=element('details');details.className='team-set-details';details.append(element('summary','Moveset & held item'),describeSet(set,mega?.abilities[0]));const shiny=shinyToggle(set.species);if(shiny.disabled)shiny.classList.add('slot-shiny-locked');row.append(h,shiny,details);box.append(row)}
+function teamGenderControl(set,change){
+ const base=dex.species.get(set.species),options=genderOptions(base),value=setGender(base,set);
+ const label=element('label');label.className='team-gender-control';label.append(element('span','Gender'));
+ if(options.length===1){label.append(element('strong',options[0].label));return label;}
+ const select=element('select');select.setAttribute('aria-label','Gender of '+displaySpecies(set.species));
+ for(const option of options){const o=element('option',option.label);o.value=option.value;select.append(o);}
+ select.value=value;select.onchange=()=>{const next=cloneSet(set);if(select.value)next.gender=select.value;else delete next.gender;try{change(next);}catch(e){select.value=value;$('saveinfo').textContent=e.message;}};label.append(select);return label;
+}
+function renderTeamSlots(){const box=$('team-slots');box.replaceChildren();$('team-count').textContent='Your team ('+currentTeam.length+'/6)';const capacity=$('team-capacity');capacity.replaceChildren(...Array.from({length:6},(_,i)=>{const mark=element('span');mark.className=i<currentTeam.length?'filled':'';mark.setAttribute('aria-hidden','true');return mark;}));capacity.setAttribute('aria-label',currentTeam.length+' of 6 team slots filled');for(let i=0;i<6;i++){const set=currentTeam[i],row=element('article');row.className='team-slot';if(!set){row.classList.add('empty-slot');row.append(button('+ Add Pokémon · Slot '+(i+1),()=>showSection($('build-search'),'center')));box.append(row);continue}const mega=megaFormForSet(dex,originalBuilds(editorFormat),set);const h=element('div');h.className='slot-header';const label=mega?.name||set.species;const heading=element('div');heading.className='slot-identity';const identity=element('div');identity.className='slot-title';identity.append(element('strong',displaySpecies(label)),typeRow(dex.species.get(label).types));heading.append(pokemonImage(label,'pokemon-thumb',collectionShiny(set.species),setGender(dex.species.get(set.species),set)),identity);const ownership=requiredBuild(dex,originalBuilds(editorFormat),set);if(!ownership||!ownedBuild(pokemonCollection,ownership))identity.append(element('small','Locked'));const actions=element('div');actions.className='slot-actions';actions.append(button('Edit',()=>editSlot(i)),button('Remove',()=>{if(!visualReady())return;currentTeam.splice(i,1);syncTeam()}));h.append(heading,actions);const details=element('details');details.className='team-set-details';details.append(element('summary','Moveset & held item'),describeSet(set,mega?.abilities[0]));const shiny=shinyToggle(set.species);if(shiny.disabled)shiny.classList.add('slot-shiny-locked');row.append(h,teamGenderControl(set,next=>{if(!visualReady())throw Error('Apply or discard the pending team text first.');currentTeam=replaceTeamSlot(Dex,dex,currentTeam,i,next);syncTeam();$('saveinfo').textContent='Gender updated. Save the team to keep your changes.';}),shiny,details);box.append(row)}
 }
 function syncTeam(){renderTeamSlots();
  $('team1').value=currentTeam.length?Teams.export(currentTeam):'';visualTeamText=$('team1').value;updatePreview();updateEditorStatus();
@@ -793,7 +812,7 @@ $('team-to-battle').onclick=()=>{if(!session){$('battle-format').value=$('build-
 // Keep keyboard focus and decoded images for party members unaffected by an event.
 const partyRows=new WeakMap();
 function mountPartyRow(side,p,i,shiny){
- const row=element('div'),view={row,member:p,species:p.species,revealed:p.revealed,shiny};
+ const row=element('div'),view={row,member:p,species:p.species,revealed:p.revealed,shiny,gender:p.gender};
  partyRows.set(row,view);
  if(!p.revealed){
   row.className='party-member party-unknown';
@@ -801,13 +820,13 @@ function mountPartyRow(side,p,i,shiny){
   row.title='Unrevealed Pokémon '+(i+1);
   return view;
  }
- const name=element('span',(shiny?'★ ':'')+displaySpecies(p.species));
+ const name=element('span',(shiny?'★ ':'')+displaySpecies(p.species)+genderMark(p.gender));
  name.className='party-name';
  view.bar=element('div');
  view.fill=element('i');
  view.bar.append(view.fill);
  view.info=element('small');
- row.append(pokemonImage(p.species,'party-sprite',shiny),name,view.bar,view.info);
+ row.append(pokemonImage(p.species,'party-sprite',shiny,p.gender),name,view.bar,view.info);
  row.tabIndex=0;
  row.setAttribute('role','button');
  row.onclick=()=>showReference('species',p.species,side==='p1'&&!partyTracker.spectator?p:null);
@@ -822,7 +841,7 @@ function renderParties(){
   for(const [i,p] of members.entries()){
    const previous=list.children[i],shiny=p.revealed&&battleShiny(p.species,side,p.ident);
    let view=partyRows.get(previous);
-   if(!view||view.member!==p||view.species!==p.species||view.revealed!==p.revealed||view.shiny!==shiny){
+   if(!view||view.member!==p||view.species!==p.species||view.revealed!==p.revealed||view.shiny!==shiny||view.gender!==p.gender){
     view=mountPartyRow(side,p,i,shiny);
     if(previous)previous.replaceWith(view.row);else list.append(view.row);
    }
@@ -874,14 +893,14 @@ function renderEffects(){
  }
  if(!list.childElementCount)list.append(element('p','Active Pokémon effects appear once leads enter.'));
 }
-function paint(side){const a=active[side],box=$(side+'health'),img=$(side+'sprite');if(!a){box.textContent=side==='p1b'&&session?.loneDoubles?'Empty position':side.startsWith('p1')?'Your Pokémon':'Opponent';img.hidden=true;return}box.replaceChildren();const name=document.createElement('div');name.append(refButton('species',a.species,displaySpecies(a.species)));const h=document.createElement('div');h.className='hp'+(a.hp/a.max<.25?' low':'');const fill=document.createElement('i');fill.style.width=Math.max(0,Math.min(100,100*a.hp/a.max))+'%';h.append(fill);const condition=document.createElement('div');condition.className='condition';condition.textContent=(side.startsWith('p1')?a.hp+' / '+a.max:Math.round(100*a.hp/a.max)+'%')+(a.status?' · '+a.status:'');box.append(name,h,condition);
+function paint(side){const a=active[side],box=$(side+'health'),img=$(side+'sprite');if(!a){box.textContent=side==='p1b'&&session?.loneDoubles?'Empty position':side.startsWith('p1')?'Your Pokémon':'Opponent';img.hidden=true;return}box.replaceChildren();const name=document.createElement('div');name.append(refButton('species',a.species,displaySpecies(a.species)+genderMark(a.gender)));const h=document.createElement('div');h.className='hp'+(a.hp/a.max<.25?' low':'');const fill=document.createElement('i');fill.style.width=Math.max(0,Math.min(100,100*a.hp/a.max))+'%';h.append(fill);const condition=document.createElement('div');condition.className='condition';condition.textContent=(side.startsWith('p1')?a.hp+' / '+a.max:Math.round(100*a.hp/a.max)+'%')+(a.status?' · '+a.status:'');box.append(name,h,condition);
  const changes=activeEffects(effects.state,side).filter(e=>e.kind==='up'||e.kind==='down');
  if(changes.length){const boosts=element('div');boosts.className='health-boosts';for(const e of changes)boosts.append(effectChip(e));box.append(boosts);}
- const back=side.startsWith('p1'),shiny=battleShiny(a.species,back?'p1':'p2',a.ident),identity=a.species+'|'+back+'|'+shiny;
+ const back=side.startsWith('p1'),shiny=battleShiny(a.species,back?'p1':'p2',a.ident),identity=a.species+'|'+back+'|'+shiny+'|'+(a.gender||'');
  if(shiny){const star=element('span',' ★');star.className='shiny-star';star.title='Shiny Pokémon';name.append(star);}
  // Base and custom Mega can share a URL, so use the form identity to update the mark.
  if(img.dataset.spriteIdentity!==identity){
-  img.dataset.spriteIdentity=identity;applySprite(img,a.species,back,shiny);
+  img.dataset.spriteIdentity=identity;applySprite(img,a.species,back,shiny,a.gender);
   img.alt=(shiny?'Shiny ':'')+displaySpecies(a.species)+' (static sprite)';
  }
  // Active/fainted state is independent of artwork availability.
@@ -993,7 +1012,7 @@ function doubleRequest(r){
 function singlePartyChoice(p,label,choose,disabled=false,shiny=null){
  const species=speciesOf(p.details),b=button(label,choose,disabled);
  b.classList.add('single-party-choice');b.setAttribute('aria-label',label);
- const icon=pokemonImage(species,'single-choice-sprite',shiny??battleShiny(species,'p1',p.ident));
+ const icon=pokemonImage(species,'single-choice-sprite',shiny??battleShiny(species,'p1',p.ident),genderFromDetails(p.details,dex.species.get(species)));
  const text=element('span',label);text.className='single-choice-name';
  b.replaceChildren(icon,text);return b;
 }
@@ -1107,7 +1126,7 @@ function renderChallengeLoadout(run,builds){
  for(const [i,set] of run.draftLoadout.team.entries()){
   const sample=draftSlotSample(builds,run,i),card=element('article');card.className='team-slot';
   const head=element('div');head.className='slot-header';const identity=element('div');identity.className='slot-identity';
-  identity.append(pokemonImage(sample.label,'pokemon-thumb',collectionShiny(set.species)),element('strong',displaySpecies(sample.label)));
+  identity.append(pokemonImage(sample.label,'pokemon-thumb',collectionShiny(set.species),setGender(dex.species.get(set.species),set)),element('strong',displaySpecies(sample.label)));
   head.append(identity,button('Edit',()=>{
    try{
     const live=challengeProgress.run;if(live?.status!=='draft'||live.id!==run.id||live.draftLoadout?.key!==run.draftLoadout.key||session)throw Error('This draft is not editable.');
@@ -1117,7 +1136,7 @@ function renderChallengeLoadout(run,builds){
     }});
    }catch(e){$('challenge-status').textContent=e.message;}
   },!!session));
-  const details=element('details');details.className='team-set-details';details.append(element('summary','Moveset & held item'),describeSet(set,sample.mega?sample.megaAbility:undefined));card.append(head,details);box.append(card);
+  const details=element('details');details.className='team-set-details';details.append(element('summary','Moveset & held item'),describeSet(set,sample.mega?sample.megaAbility:undefined));card.append(head,teamGenderControl(set,next=>{const current=challengeProgress.run;if(current?.status!=='draft'||current.id!==run.id||current.draftLoadout?.key!==run.draftLoadout.key||session)throw Error('This draft is not editable.');saveDraftLoadout(editDraftSlot(Dex,dex,builds,current,i,next));}),details);box.append(card);
  }
 }
 function renderChallenge(){
@@ -1795,7 +1814,7 @@ function multiSlots(){return Object.fromEntries(multiSides.map(k=>{const p=multi
 // Score changes are independent of occupant changes (see renderRoyalScores).
 // Keep portraits and sprites mounted on HP updates, moves and turn messages.
 const fieldCards=new Map();
-function mountFieldCard(k,trainer,species,shiny){
+function mountFieldCard(k,trainer,species,shiny,gender){
  const box=$('multi-'+k);
  box.replaceChildren(element('strong',multiLive?.names[k]||k));
  if(fourMode==='multi'){
@@ -1812,14 +1831,14 @@ function mountFieldCard(k,trainer,species,shiny){
   setTrainerPortrait(img,trainer);
   box.append(img);
  }
- const card={names:multiLive?.names,mode:fourMode,species,shiny};
+ const card={names:multiLive?.names,mode:fourMode,species,shiny,gender};
  if(!species)box.append(element('p','Awaiting lead'));
  else{
   card.name=element('p');
   card.bar=element('progress');
   card.bar.setAttribute('aria-label',displaySpecies(species)+' HP');
   card.percent=element('small');
-  box.append(pokemonImage(species,'pokemon-thumb',shiny),card.name,card.bar,card.percent);
+  box.append(pokemonImage(species,'pokemon-thumb',shiny,gender),card.name,card.bar,card.percent);
  }
  fieldCards.set(k,card);
  return card;
@@ -1828,11 +1847,11 @@ function paintMulti(){
  for(const key of multiSides){
   const p=multiField[key],species=p?.species,shiny=!!species&&key==='p1'&&collectionShiny(species);
   let card=fieldCards.get(key);
-  if(!card||card.names!==multiLive?.names||card.mode!==fourMode||card.species!==species||card.shiny!==shiny){
-   card=mountFieldCard(key,multiLive?.portraitTrainers?.[key],species,shiny);
+  if(!card||card.names!==multiLive?.names||card.mode!==fourMode||card.species!==species||card.shiny!==shiny||card.gender!==p?.gender){
+   card=mountFieldCard(key,multiLive?.portraitTrainers?.[key],species,shiny,p?.gender);
   }
   if(!p||card.hp===p.hp&&card.max===p.max&&card.status===p.status)continue;
-  card.name.textContent=displaySpecies(species)+(p.hp<=0?' · Fainted':p.status?' · '+p.status:'');
+  card.name.textContent=displaySpecies(species)+genderMark(p.gender)+(p.hp<=0?' · Fainted':p.status?' · '+p.status:'');
   card.bar.max=p.max;
   card.bar.value=p.hp;
   card.bar.classList.toggle('tactical-low',p.hp/p.max<.25);
@@ -1846,10 +1865,10 @@ function observeMulti(line){
  const [,kind,a='',b='',c='']=line.split('|'),side=/^(p[1-4])[a-d]?: /.exec(a)?.[1];
  if(kind==='turn'){multiTurn=Number(a)||0;if(game.royal)$('royal-turn').textContent='Turn '+multiTurn;}
  if(side){
-  if(['switch','drag','replace'].includes(kind))multiField[side]={species:speciesOf(b),...parseCondition(c)};
+  if(['switch','drag','replace'].includes(kind))multiField[side]={species:speciesOf(b),gender:genderFromDetails(b,dex.species.get(speciesOf(b))),...parseCondition(c)};
   else if(multiField[side]){
    const p=multiField[side];if(['-damage','-heal','-sethp'].includes(kind))Object.assign(p,parseCondition(b));
-   else if(['detailschange','-formechange'].includes(kind))p.species=speciesOf(b);
+   else if(['detailschange','-formechange'].includes(kind)){p.species=speciesOf(b);p.gender=genderFromDetails(b)||p.gender;}
    else if(kind==='faint'){p.hp=0;p.status='fnt';}
    else if(kind==='-status')p.status=b;
    else if(kind==='-curestatus')p.status='';

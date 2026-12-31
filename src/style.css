@@ -382,3 +382,5 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outli
 /* Keep the tiny custom Mega Plusle proportional without changing its original sprite pixels. */
 .sprite-frame>img[data-compact-sprite="true"]{scale:.6667;transform-origin:center}
 .platform .sprite-frame>img[data-compact-sprite="true"]{transform-origin:center bottom}
+
+.team-gender-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0;color:var(--muted);font-size:12px}.team-gender-control select{width:auto;max-width:100%;min-height:36px;padding:5px 10px;margin:0;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:inherit;font:inherit}.team-gender-control strong{color:inherit;font-weight:600}
