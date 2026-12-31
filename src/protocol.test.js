@@ -56,10 +56,10 @@ test('Mega Raichu X and Y use dedicated bundled Gen V artwork',()=>{
 });
 
 
-function checkPNG(file,canvas=96){
+function checkPNG(file,canvas=96,height=canvas){
  const data=readFileSync(new URL('../public/sprites/'+file+'.png',import.meta.url));
  const png=PNG.sync.read(data);
- assert.equal(png.width,canvas,file);assert.equal(png.height,canvas,file);
+ assert.equal(png.width,canvas,file);assert.equal(png.height,height,file);
  let opaque=0,transparent=0;
  for(let i=3;i<png.data.length;i+=4){if(png.data[i])opaque++;else transparent++}
  assert.ok(opaque>0&&transparent>0,file+' must be a visible transparent battle sprite');
@@ -102,7 +102,7 @@ test('custom Megas use marked base sprites in both palettes and views, except wh
    }
    assert.equal(spriteNeedsMegaMark(mega.base,back,options),false,mega.base);
    if(dedicated){
-    checkPNG(file,mega.base==='Butterfree'?1254:mega.base==='Weezing-Galar'?112:96);
+    checkPNG(file,mega.base==='Butterfree'?1312:mega.base==='Weezing-Galar'?112:96,mega.base==='Butterfree'?1199:mega.base==='Weezing-Galar'?112:96);
     assert.equal(spriteURL(mega.name,back,{shiny,fallback:true}),base);
     assert.equal(spriteNeedsMegaMark(mega.name,back,{shiny,fallback:true}),true);
    }

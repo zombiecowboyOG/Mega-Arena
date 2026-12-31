@@ -5,10 +5,10 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 const expected = {
-  "butterfree-mega.png": "fd8499be44391716eb5a213c2b1690c479789141dd76b97e2ff417dae23c6b58",
-  "butterfree-mega-shiny.png": "c0abeecc5bfa1922022d8dfd6aceae47757b6204bfba4c42218b79ea48403dbd",
-  "butterfree-mega-back.png": "476ad7b2744fa74f544f12986a919239a105bb1919b2b9df0f40bdea2ad83595",
-  "butterfree-mega-back-shiny.png": "24ce16cfbbca6a51447ab6de7378f5fd36150eb0d81b347de066ebe61ac2e012",
+  "butterfree-mega.png": "1566ab7290cedc36ecad9cfb78b1bed5fe784e0c00661e1e8205f5153233b3f7",
+  "butterfree-mega-shiny.png": "8cf6651d7500fa2199d70bd2f1f89191df281162324f5973f5375fb54dcef026",
+  "butterfree-mega-back.png": "1e297eeb7b6d1f46a3906d4e7cc76ab012dd331b5d8194db3bb5099367213489",
+  "butterfree-mega-back-shiny.png": "ad0a78ae3fc693ab7f512a0b2f224e8817471f11baf01310995554d24b129abe",
   "raticate-mega.png": "21df43eb110f76b99813718bc7a2d18eb47707285ba6a1ed094d14a0467f2953",
   "raticate-mega-shiny.png": "fffcdb1ad3327a8c5901f961590d63864029740790655bbeb78245096c95f31b",
   "raticate-mega-back.png": "39a5d17ab35b68f51fba892f4d78c777a7a6bf3174c2f75a9250b0caaecb801d",
@@ -44,7 +44,7 @@ test('approved custom batch uses exact native PNGs in all four views',()=>{
     assert.equal(createHash('sha256').update(bytes).digest('hex'),expected[file]);
     const img=PNG.sync.read(bytes);
     const master=key==='butterfree-mega';
-    assert.equal(img.width,master?1254:96);assert.equal(img.height,master?1254:96);
+    assert.equal(img.width,master?1312:96);assert.equal(img.height,master?1199:96);
     const alpha=Buffer.from(img.data.filter((_,i)=>i%4===3));
     assert.ok(alpha.includes(0)&&alpha.includes(255));
     if(!master)assert.ok(alpha.every(v=>v===0||v===255));
