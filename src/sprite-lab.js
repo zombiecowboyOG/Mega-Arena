@@ -15,18 +15,22 @@ const za=new Map(zaSprites.map(r=>[normalized(r.key),r.key]));
 const customByStem=new Map(catalog.map(r=>[r.stem,r]));
 const candidates=new Map();
 const pilotFronts=new Map([
+ ['butterfree-mega',new URL('./sprite-lab-candidates/butterfree-mega.png',import.meta.url).href],
  ['espeon-mega',new URL('./sprite-lab-candidates/espeon-mega.png',import.meta.url).href],
  ['carracosta-mega',new URL('./sprite-lab-candidates/carracosta-mega.png',import.meta.url).href],
 ]);
 const pilotRears=new Map([
+ ['butterfree-mega',new URL('./sprite-lab-candidates/butterfree-mega-back.png',import.meta.url).href],
  ['espeon-mega',new URL('./sprite-lab-candidates/espeon-mega-back.png',import.meta.url).href],
  ['carracosta-mega',new URL('./sprite-lab-candidates/carracosta-mega-back.png',import.meta.url).href],
 ]);
 const pilotShinyFronts=new Map([
+ ['butterfree-mega',new URL('./sprite-lab-candidates/butterfree-mega-shiny.png',import.meta.url).href],
  ['espeon-mega',new URL('./sprite-lab-candidates/espeon-mega-shiny.png',import.meta.url).href],
  ['carracosta-mega',new URL('./sprite-lab-candidates/carracosta-mega-shiny.png',import.meta.url).href],
 ]);
 const pilotShinyRears=new Map([
+ ['butterfree-mega',new URL('./sprite-lab-candidates/butterfree-mega-back-shiny.png',import.meta.url).href],
  ['espeon-mega',new URL('./sprite-lab-candidates/espeon-mega-back-shiny.png',import.meta.url).href],
  ['carracosta-mega',new URL('./sprite-lab-candidates/carracosta-mega-back-shiny.png',import.meta.url).href],
 ]);

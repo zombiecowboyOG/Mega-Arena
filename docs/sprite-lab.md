@@ -30,3 +30,7 @@ Symmetry revision: matching ear height, width, motifs and three tassels each; th
 Rear candidates: Carracosta 82×62 foreground (matches front), 16 colors, 13.7% isolated interior colors. Espeon 81×84 foreground vs front 85×84, 17 colors, 22.2% isolated interior colors. Both 96×96 and hard alpha with matched foot baselines. No production sprites replaced.
 
 Shiny candidates use deterministic color substitutions on the exact approved 96×96 raster, matching the existing yellow-green/teal Espeon and turquoise/olive Carracosta palette families. All four normal/shiny alpha comparisons are exactly zero. Espeon front preserves the red jewel while remapping the shared source shade elsewhere on the body to olive, resulting in 18 foreground colors. No normal asset or production sprite changed.
+
+## Butterfree fresh-art gameplay conversion
+
+New front/rear source artwork approved before conversion; exact palette-only high-resolution shinies retain the same alpha. The 96×96 native export is staged for visual review, not deployed. Nearest sampling, hard alpha, same 88px foreground width and hovering center, no dither. Front/rear bounds 88×75 and 88×72; normal colors 30/31, shiny colors 38/40; alpha differences zero. Isolated color rates 37.7/40.2% on normal front/rear and 36.4/39.7% shiny. Prismatic membranes remain more noisy than Ariados; do not treat this export as a final quality pass. Existing display scale 80% preserved.
