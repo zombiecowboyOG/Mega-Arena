@@ -45,8 +45,7 @@ import {makeBackup,parseBackup,backupSummary,restoreBackup,MAX_BACKUP_BYTES} fro
 import {PERSONAL_PRESETS_KEY,loadPersonalPresets,savePersonalPreset,clearPersonalPreset,personalPresetForSet,playerPreset,playerCatalog,applyPlayerDefaults} from './personal-presets.js';
 import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,draftItemAllowed} from './challenge-loadout.js';
 import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,mirrorSpriteURLs,missingSpriteArtwork,createBattleLog,displaySpecies} from './protocol.js';
-import {bundledSpriteData,staticMasterSprites} from './bundled-sprite-data.generated.js';
-const masterSpriteURLs=new Set(staticMasterSprites);
+import {bundledSpriteData} from './bundled-sprite-data.generated.js';
 import {localPokeapiSprite} from './pokeapi-sprites.js';
 import {trainerSpriteData} from './trainer-sprite-data.generated.js';
 import {createDailyBattle} from './daily-battle.js';
@@ -242,7 +241,7 @@ function applySprite(img,species,back=false,shiny=false){
  // Protected, already-approved artwork always wins for its matching palette/view.
  for(const palette of palettes)for(const view of views){
   const raw=resolveSpriteURL(species,view,{shiny:palette,dexSpecies:s});
-  if(raw.startsWith('./sprites/')&&(bundledSpriteData[raw]||masterSpriteURLs.has(raw)))add(bundledSpriteData[raw]||raw,spriteNeedsMegaMark(species,view,{shiny:palette}));
+  if(raw.startsWith('./sprites/')&&bundledSpriteData[raw])add(bundledSpriteData[raw],spriteNeedsMegaMark(species,view,{shiny:palette}));
  }
  // The separately audited 96x96 static PNG cache is the primary source for all other art.
  // Exact regional/form IDs and the custom Mega base mapping prevent wrong-form sprites.
@@ -262,13 +261,11 @@ function applySprite(img,species,back=false,shiny=false){
   for(const url of mirrorSpriteURLs(dex.species.get(base),view,{shiny:palette}))add(url,true);
  }
  let next=0;
- img.dataset.spriteMissing='0';img.dataset.shiny=shiny?'true':'false';img.style.imageRendering='';setSpriteDisplayScale(img);
+ img.dataset.spriteMissing='0';img.dataset.shiny=shiny?'true':'false';setSpriteDisplayScale(img);
  const advance=()=>{
   const candidate=candidates[next++];
   if(!candidate){img.onerror=null;img.dataset.spriteMissing='1';img.dataset.megaFallback='false';setSpriteDisplayScale(img);img.parentElement.title='Artwork unavailable: '+displaySpecies(species);img.src=missingSpriteArtwork(species);return;}
   img.dataset.megaFallback=candidate.marked?'true':'false';setSpriteDisplayScale(img,candidate.url);
-  // The source is already pixel art; let the browser downsample the shared master for small screens.
-  img.style.imageRendering=masterSpriteURLs.has(candidate.url)?'auto':'';
   if(candidate.marked)img.parentElement.title='Mega Evolution (base sprite)';
   else img.parentElement.removeAttribute('title');
   img.src=candidate.url;
@@ -2262,28 +2259,6 @@ function dexProgressBlock(row,compact=false){
  }
  return box;
 }
-function dexBattlePreview(species,initialShiny=false){
- const section=element('details');section.className='dex-detail-panel dex-battle-preview';
- section.append(element('summary','Battle sprites'));
- const grid=element('div');grid.className='dex-battle-grid';
- let shiny=initialShiny;
- const render=()=>{
-  grid.replaceChildren();
-  for(const back of [false,true]){
-   const tile=element('div');tile.className='dex-battle-tile '+(back?'dex-battle-rear':'dex-battle-front');
-   const platform=element('div');platform.className='platform';
-   const frame=element('span');frame.className='sprite-frame battle-sprite-frame';
-   const img=element('img');img.alt=(shiny?'Shiny ':'')+displaySpecies(species)+(back?' rear':' front');frame.append(img);platform.append(frame);
-   tile.append(platform,element('small',back?'Rear · player':'Front · opponent'));grid.append(tile);
-   applySprite(img,species,back,shiny);
-  }
-  palette.textContent=shiny?'Preview normal':'Preview shiny';palette.setAttribute('aria-pressed',String(shiny));
- };
- const palette=button(shiny?'Preview normal':'Preview shiny',()=>{shiny=!shiny;render();});
- palette.className='dex-preview-palette';palette.setAttribute('aria-pressed',String(shiny));
- section.append(palette,grid);section.addEventListener('toggle',()=>{if(section.open&&!grid.children.length)render();});
- return section;
-}
 function showDexEntry(key){
  const p=catalog.find(x=>x.id===key);
  if(!p||!ownedBuild(pokemonCollection,p))return;
@@ -2291,12 +2266,7 @@ function showDexEntry(key){
  $('dex-entry-title').textContent=displaySpecies(p.label);body.replaceChildren();
  const head=element('div');head.className='roster-heading';
  const title=element('div');title.append(element('strong','Owned · #'+String(form.num).padStart(4,'0')),typeRow(form.types));
- const shiny=collectionShiny(p.set.species);
- head.append(pokemonImage(p.label,'roster-sprite',shiny),title);body.append(head);
- const artControls=element('div');artControls.className='dex-art-controls';
- const zoom=button('Enlarge sprite',()=>{const expanded=head.classList.toggle('dex-art-expanded');zoom.textContent=expanded?'Reduce sprite':'Enlarge sprite';zoom.setAttribute('aria-pressed',String(expanded));});
- zoom.setAttribute('aria-pressed','false');artControls.append(zoom,shinyToggle(p.set.species,()=>showDexEntry(key)));body.append(artControls);
- body.append(dexBattlePreview(p.label,shiny));
+ head.append(pokemonImage(p.label,'roster-sprite',collectionShiny(p.set.species)),title);body.append(head);const artControls=element('div');artControls.className='dex-art-controls';const zoom=button('Enlarge sprite',()=>{const expanded=head.classList.toggle('dex-art-expanded');zoom.textContent=expanded?'Reduce sprite':'Enlarge sprite';zoom.setAttribute('aria-pressed',String(expanded));});zoom.setAttribute('aria-pressed','false');artControls.append(zoom,shinyToggle(p.set.species,()=>showDexEntry(key)));body.append(artControls);
  const height=Number(form.heightm),weight=Number(form.weightkg);
  const custom=customMegas.find(m=>id(m.name)===key);
  const profile=element('p','Height: '+(height>0?height+' m':'Not recorded')+' · Weight: '+(weight>0?weight+' kg':'Not recorded')+(custom&&custom.heightm==null?' (base-form measurements until Mega dimensions are finalized)':''));
