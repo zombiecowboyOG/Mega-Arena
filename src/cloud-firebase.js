@@ -1,3 +1,4 @@
+import {createBalanceStore} from './balance-firebase.js';
 import {initializeApp} from 'firebase/app';
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,reload,getIdToken} from 'firebase/auth';
 import {getFirestore,doc,getDocFromServer,runTransaction,serverTimestamp} from 'firebase/firestore';
@@ -15,6 +16,7 @@ export function connectCloud(config,era){
   resend:()=>sendEmailVerification(auth.currentUser),
   reset:email=>sendPasswordResetEmail(auth,email),
   signOut:()=>signOut(auth),
+  balance:createBalanceStore(db,era,ensureUser),
   ...createCheckpointStore(db,era,ensureUser)
  };
 }
@@ -45,3 +47,4 @@ export function createCheckpointStore(db,era,ensureUser){
   }
  };
 }
+

@@ -1,10 +1,11 @@
 // Run against the local emulator only. No production credentials or billing.
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {createBalanceStore} from '../src/balance-firebase.js';
 import {createCheckpointStore} from '../src/cloud-firebase.js';
 import {checkpointDigest} from '../src/cloud-save-core.js';
 import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
-import {doc,getDoc,collection,getDocs,writeBatch,serverTimestamp,setDoc} from 'firebase/firestore';
+import {doc,getDoc,collection,getDocs,writeBatch,serverTimestamp,setDoc,query,where,limit} from 'firebase/firestore';
 if(!process.env.FIRESTORE_EMULATOR_HOST)throw Error('Refusing to test a live database.');
 const env=await initializeTestEnvironment({projectId:'demo-mega-arena',firestore:{rules:await readFile('firestore.rules','utf8')}});
 const owner=env.authenticatedContext('player-one',{email_verified:true}).firestore();
@@ -59,6 +60,39 @@ try{
  assert.deepEqual(JSON.parse((await safari.read(account)).content),changed);
  await assert.rejects(safari.write(account,first,digest,JSON.stringify(save)),/Cloud save changed/);
  assert.equal((await home.head(account)).revision,2);
+
+ // Balance participation is independent of private checkpoints. Only the project owner can grant admin access.
+ const balanceA=createBalanceStore(a,'world-1',guard),balanceB=createBalanceStore(b,'world-1',guard);
+ const contributionRef=db=>doc(db,'balanceContributions',account);
+ assert.deepEqual(await balanceA.access(account),{enabled:false,admin:false});
+ assert.equal(await balanceA.publish(account,updated,'{}'),false);
+ await balanceA.consent(account,true);
+ assert.equal((await balanceB.access(account)).enabled,true);
+ assert.equal(await balanceA.publish(account,first,'{}'),null);
+ assert.equal(await balanceA.publish(account,updated,'{"schema":1}'),true);
+ assert.equal((await getDoc(contributionRef(b))).data().payload,'{"schema":1}');
+ for(const db of [other,guest,unverified]){
+  await assertFails(getDoc(contributionRef(db)));
+  await assertFails(setDoc(contributionRef(db),{schema:1,enabled:false,revision:0,digest:'',payload:'',updatedAt:serverTimestamp()}));
+ }
+ await assertFails(setDoc(doc(a,'balanceAdmins',account),{enabled:true}));
+ await assertFails(getDocs(query(collection(a,'balanceContributions'),where('enabled','==',true),limit(200))));
+ await assertFails(setDoc(contributionRef(a),{schema:1,enabled:true,revision:updated.revision,digest:updated.digest,payload:'x'.repeat(200001),updatedAt:serverTimestamp()}));
+ const admin=env.authenticatedContext('balance-admin',{email_verified:true}).firestore();
+ await env.withSecurityRulesDisabled(async ctx=>setDoc(doc(ctx.firestore(),'balanceAdmins','balance-admin'),{enabled:true}));
+ const adminStore=createBalanceStore(admin,'world-1',uid=>assert.equal(uid,'balance-admin'));
+ assert.equal((await adminStore.access('balance-admin')).admin,true);
+ assert.deepEqual((await adminStore.report('balance-admin')).payloads,['{"schema":1}']);
+ await assertFails(getDoc(head(admin)));
+ await assertFails(getDoc(doc(admin,'players',account,'saves','world-1')));
+ await assertFails(getDoc(contributionRef(admin)));
+ await assertFails(getDocs(collection(admin,'balanceContributions')));
+ await assertFails(getDocs(query(collection(admin,'balanceContributions'),where('enabled','==',true),limit(201))));
+ await balanceB.consent(account,false);
+ assert.equal(await balanceA.publish(account,updated,'{}'),false);
+ assert.equal((await getDoc(contributionRef(a))).data().payload,'');
+ assert.deepEqual((await adminStore.report('balance-admin')).payloads,[]);
+ console.log('Balance rules passed: opt-in, cross-device consent, revocation, stale checkpoint, bounds, admin-only aggregate source and private save isolation.');
  console.log('Two isolated clients passed checkpoint upload, download, update and stale-write rejection.');
  console.log('Firestore checkpoint rules passed: ownership, verification, revisions, bounds, and save era.');
 }finally{await env.cleanup();}

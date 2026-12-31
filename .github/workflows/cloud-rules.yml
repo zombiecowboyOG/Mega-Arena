@@ -6,6 +6,7 @@ on:
       - 'firestore.rules'
       - 'firebase.json'
       - 'src/cloud-*.js'
+      - 'src/balance-*.js'
       - 'scripts/cloud-rules-test.mjs'
       - '.github/workflows/cloud-rules.yml'
 permissions:

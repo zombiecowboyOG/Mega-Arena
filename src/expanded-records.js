@@ -1,3 +1,4 @@
+import {recordBalance} from './balance-core.js';
 // Compact per-mode and per-form aggregates, kept separate from legacy Nuzlocke stats.
 const id=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 export const modes=['challenge','practice','frontier','royale','pwt','multi','battleroyal','legendary'];
@@ -29,7 +30,8 @@ export function recordExpanded(stats,meta,outcome,t){
   const s=data.streaks[scope]||{current:0,best:0},current=outcome==='win'?s.current+1:0;
   data.streaks[scope]={current,best:Math.max(current,s.best)};
  }
- return {...stats,expanded:data};
+ const balance=recordBalance(stats,m,outcome,t);
+ return {...stats,expanded:data,...(balance?{balance}:{})};
 }
 export const matchesRecord=(r,f)=>Object.entries(f).every(([k,v])=>!v||v==='all'||(k==='mode'&&v==='competitive'?r.mode!=='practice':r[k]===v));
 export function summarizeRecords(rows){const r=blank();for(const row of rows)add(r,row);return {...r,winRate:r.wins+r.losses+r.forfeits?100*r.wins/(r.wins+r.losses+r.forfeits):null};}
@@ -63,3 +65,4 @@ export function createRecordTelemetry({multi=false,freeforall=false}={}){
   if(kind==='faint'){if(own(p))ensure(mon.species).fainted++;const s=lastHit.get(p);if(s)ensure(s).kos++;lastHit.delete(p);active.delete(p);}
  }return {data,event};
 }
+
