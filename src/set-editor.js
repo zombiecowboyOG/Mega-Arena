@@ -1,3 +1,4 @@
+import {genderOptions,setGender} from './gender.js';
 import {id,arceusMegaSet,arceusAttunement} from './roster.js';
 import {statKeys,statNames,cloneSet,sampleForSet,megaFormForSet,legalItems,legalMoves,calculatedStats} from './team-builder.js';
 const el=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x};
@@ -54,8 +55,8 @@ export function openSetEditor({Dex,dex,catalog,set,index,onApply,fixedSample=nul
   const natures=Dex.natures.all().map(n=>({value:n.name,label:n.name+(n.plus&&n.minus?' (+'+statNames[n.plus]+', −'+statNames[n.minus]+')':'')})).sort((a,b)=>a.value.localeCompare(b.value));
   fields.append(field('Nature',selectField(natures,draft.nature||'Serious',v=>{draft.nature=v;refreshStats()})));
   fields.append(field('Level',numberInput(draft.level??100,1,100,v=>{draft.level=v;refreshStats()})));
-  const genders=base.gender?[{value:base.gender,label:base.gender==='M'?'Male':base.gender==='F'?'Female':'Genderless'}]:[{value:'',label:'Automatic'},{value:'M',label:'Male'},{value:'F',label:'Female'}];
-  fields.append(field('Gender',selectField(genders,draft.gender||base.gender||'',v=>{if(v)draft.gender=v;else delete draft.gender})));
+  const genders=genderOptions(base);
+  fields.append(field('Gender',selectField(genders,setGender(base,draft),v=>{if(v)draft.gender=v;else delete draft.gender})));
   fields.append(field('Happiness',numberInput(draft.happiness??255,0,255,v=>draft.happiness=v)));
   if(onClearDefault){const clear=btn('Restore original default',()=>{try{if(!confirm('Remove this Pokémon’s saved '+defaultLabel+' default for future drafts and teams?'))return;const removed=onClearDefault(draft);error.textContent=removed?'Original sample restored as the default for future teams. Current set is unchanged.':'No personal default saved for this form.';}catch(e){error.textContent=e.message;}});section.append(clear);}
   section.append(fields);
