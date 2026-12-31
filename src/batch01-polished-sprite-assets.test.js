@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 const expected = {
-  "butterfree-mega.png": "b697040b6f4aae82b128040027697fd54841223fd42cf3f0c85fd2ab04a21882",
+  "butterfree-mega.png": "89d7ac2d68ac7bd06fe0e62ddd08598932061a8a16430ec3b5cbf3439cf185df",
   "butterfree-mega-shiny.png": "55b33e79be32d94b9b61d2465cbfbbc134d690907c7c2266d77f3e216ecc4c67",
   "butterfree-mega-back.png": "a3be0eca7d99e52ce0ba5f14f85925f7e1d9ad49b511920f2f16c5e5dcb16023",
   "butterfree-mega-back-shiny.png": "95a5851814f97086f225ae95c5e2a94a805a34cfde58bf5cde734fa0bc266a07",
@@ -28,7 +28,7 @@ const expected = {
 };
 // Exact archived approved legacy assets remain in use until the new remake quartet is approved.
 // Only these legacy pairs have different alpha masks; retain the exact known differences.
-const legacyAlphaDifferences = {'butterfree-mega':362,'butterfree-mega-back':232,'fearow-mega':185,'fearow-mega-back':119};
+const legacyAlphaDifferences = {'butterfree-mega-back':232,'fearow-mega':185,'fearow-mega-back':119};
 test('approved custom batch uses exact native PNGs in all four views',()=>{
  for(const [species,key] of [['Butterfree-Mega','butterfree-mega'],['Raticate-Mega','raticate-mega'],['Raticate-Alola-Mega','raticate-alola-mega'],['Fearow-Mega','fearow-mega'],['Arbok-Mega','arbok-mega']]){
   for(const back of [false,true]){
@@ -43,13 +43,18 @@ test('approved custom batch uses exact native PNGs in all four views',()=>{
     const bytes=readFileSync(new URL('../public/sprites/'+file,import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),expected[file]);
     const img=PNG.sync.read(bytes);
-    assert.equal(img.width,96);assert.equal(img.height,96);
+    const master=file==='butterfree-mega.png';
+    assert.equal(img.width,master?1254:96);assert.equal(img.height,master?1254:96);
     const alpha=Buffer.from(img.data.filter((_,i)=>i%4===3));
-    assert.ok(alpha.every(v=>v===0||v===255)&&alpha.includes(0)&&alpha.includes(255));
+    assert.ok(alpha.includes(0)&&alpha.includes(255));
+    if(!master)assert.ok(alpha.every(v=>v===0||v===255));
     pair.push({alpha,data:img.data});
    }
    const stem=key+(back?'-back':'');
-   if(Object.hasOwn(legacyAlphaDifferences,stem)){
+   if(stem==='butterfree-mega'){
+    // Normal front uses the exact original artwork; the 96px legacy shiny remains until approved.
+    assert.notEqual(pair[0].alpha.length,pair[1].alpha.length);
+   }else if(Object.hasOwn(legacyAlphaDifferences,stem)){
     const different=pair[0].alpha.reduce((sum,v,i)=>sum+Number(v!==pair[1].alpha[i]),0);
     assert.equal(different,legacyAlphaDifferences[stem],stem+' exact legacy alpha-difference count');
    }else assert.deepEqual(pair[0].alpha,pair[1].alpha);
