@@ -47,6 +47,7 @@ import {selectDraftLoadout,editDraftSlot,validateDraftLoadout,draftSlotSample,dr
 import {parseCondition,sideOf,speciesOf,spriteURL as resolveSpriteURL,spriteNeedsMegaMark,mirrorSpriteURLs,missingSpriteArtwork,createBattleLog,displaySpecies} from './protocol.js';
 import {bundledSpriteData} from './bundled-sprite-data.generated.js';
 import {localPokeapiSprite} from './pokeapi-sprites.js';
+import {expandedDexArtworkURL} from './dex-art.js';
 import {trainerSpriteData} from './trainer-sprite-data.generated.js';
 import {createDailyBattle} from './daily-battle.js';
 import {currentDaily,dailyDay,validDaily,dailyTasks,dailyEligibility,recordDailyWin,dailyShinyChoices,redeemDailyShiny} from './daily-challenges.js';
@@ -2266,7 +2267,30 @@ function showDexEntry(key){
  $('dex-entry-title').textContent=displaySpecies(p.label);body.replaceChildren();
  const head=element('div');head.className='roster-heading';
  const title=element('div');title.append(element('strong','Owned · #'+String(form.num).padStart(4,'0')),typeRow(form.types));
- head.append(pokemonImage(p.label,'roster-sprite',collectionShiny(p.set.species)),title);body.append(head);const artControls=element('div');artControls.className='dex-art-controls';const zoom=button('Enlarge sprite',()=>{const expanded=head.classList.toggle('dex-art-expanded');zoom.textContent=expanded?'Reduce sprite':'Enlarge sprite';zoom.setAttribute('aria-pressed',String(expanded));});zoom.setAttribute('aria-pressed','false');artControls.append(zoom,shinyToggle(p.set.species,()=>showDexEntry(key)));body.append(artControls);
+ const shiny=collectionShiny(p.set.species),spriteFrame=pokemonImage(p.label,'roster-sprite',shiny);
+ const nativeSprite=spriteFrame.querySelector('img'),artURL=expandedDexArtworkURL(p.label,shiny);
+ let expandedArt=null,artReady=false;
+ const updateArt=()=>{
+  const showArt=head.classList.contains('dex-art-expanded')&&artReady;
+  nativeSprite.hidden=showArt;
+  if(expandedArt)expandedArt.hidden=!showArt;
+ };
+ head.append(spriteFrame,title);body.append(head);
+ const artControls=element('div');artControls.className='dex-art-controls';
+ const zoom=button('Enlarge sprite',()=>{
+  const expanded=head.classList.toggle('dex-art-expanded');
+  if(expanded&&artURL&&!expandedArt){
+   expandedArt=element('img');expandedArt.className='roster-sprite';expandedArt.alt=nativeSprite.alt;
+   expandedArt.hidden=true;expandedArt.decoding='async';
+   // The master is already pixel artwork. Downsample it naturally for this large view.
+   expandedArt.style.imageRendering='auto';
+   expandedArt.onload=()=>{artReady=true;updateArt();};
+   expandedArt.onerror=()=>{artReady=false;updateArt();};
+   spriteFrame.append(expandedArt);expandedArt.src=artURL;
+  }
+  updateArt();zoom.textContent=expanded?'Reduce sprite':'Enlarge sprite';zoom.setAttribute('aria-pressed',String(expanded));
+ });
+ zoom.setAttribute('aria-pressed','false');artControls.append(zoom,shinyToggle(p.set.species,()=>showDexEntry(key)));body.append(artControls);
  const height=Number(form.heightm),weight=Number(form.weightkg);
  const custom=customMegas.find(m=>id(m.name)===key);
  const profile=element('p','Height: '+(height>0?height+' m':'Not recorded')+' · Weight: '+(weight>0?weight+' kg':'Not recorded')+(custom&&custom.heightm==null?' (base-form measurements until Mega dimensions are finalized)':''));
