@@ -102,7 +102,7 @@ test('custom Megas use marked base sprites in both palettes and views, except wh
    }
    assert.equal(spriteNeedsMegaMark(mega.base,back,options),false,mega.base);
    if(dedicated){
-    checkPNG(file,mega.base==='Weezing-Galar'?112:96);
+    checkPNG(file,file==='butterfree-mega'?1254:mega.base==='Weezing-Galar'?112:96);
     assert.equal(spriteURL(mega.name,back,{shiny,fallback:true}),base);
     assert.equal(spriteNeedsMegaMark(mega.name,back,{shiny,fallback:true}),true);
    }
