@@ -19,11 +19,9 @@ test('approved prism Butterfree artwork is a transparent native-scale four-view 
       assert.ok(alpha.every(v=>v===0||v===255));
       return {image,alpha};
     });
-    // The approved prism quartet uses separately approved shiny artwork.
-    // Its independently drawn shinies have these exact known silhouette differences.
-    // batch01-polished-sprite-assets.test.js additionally pins all four PNG byte hashes.
+    // Shiny artwork is a palette-only remap of the approved normal pose.
     const alphaDifferences=variants[0].alpha.reduce((count,value,i)=>count+Number(value!==variants[1].alpha[i]),0);
-    assert.equal(alphaDifferences,back?171:141);
+    assert.equal(alphaDifferences,0);
     assert.notDeepEqual(variants[0].image.data,variants[1].image.data);
   }
 });

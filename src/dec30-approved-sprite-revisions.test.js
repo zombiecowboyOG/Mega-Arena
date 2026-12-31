@@ -17,10 +17,10 @@ const expected={
   "weezing-mega-back.png": "fd897fdd4a9ababea2958661378100ab23509e714a50746d518c3f474ecf73dc",
   "weezing-mega-shiny.png": "7e084bee446bafe9516b9fb3afe17054b3f5669469f4be533821cb47aae2b971",
   "weezing-mega.png": "4931b5e77d2824d47c77cb1060237b43f2a454bc44c1f74c3b88f1b60fb3016f",
-  "butterfree-mega-back-shiny.png": "abff43c9fb431a4e75959183001eebcb05ff70e1a44e918cdaa30bd036104ac0",
-  "butterfree-mega-back.png": "db511648c7a767ad0298111c376c2d925653eb44c28327b47ce536f36007888e",
-  "butterfree-mega-shiny.png": "bce7ee7a50f905f6650769a204ee604ea5ac6fc1b5580bd0488b44d4513da1fe",
-  "butterfree-mega.png": "3505d8660d5c58c73c9aa000833b4cedd097bc096fcdf79774c0de07d2e94616",
+  "butterfree-mega-back-shiny.png": "9b47a392bde3ce34b97133aa057cafaa81ca684b507a470eb1b839ed0530f0d0",
+  "butterfree-mega-back.png": "9435f85bd94d68ad6cb21b17ad792316edab43c4bba37411b16eae6ea233edfa",
+  "butterfree-mega-shiny.png": "e039b312a30e932309b23b4dcf5d75533fcb602db32f3ee2e99da1117583f943",
+  "butterfree-mega.png": "b78a7286cdea1a3c9adcf37249cd3d30fe0351f9249b599d2f58967da5ef0961",
   "carracosta-mega-back-shiny.png": "3066cbf5c9fa59cba9431c0f602f85436bda3bf3a275d0818339952a85847a2a",
   "carracosta-mega-back.png": "3597f526420a072bec5e4ef5c201d7dc6f148aa3c0351b80c46c9fd7f55e3f6d",
   "carracosta-mega-shiny.png": "105c187fb310a77d8a329d074907f5840306e04d06caa401ae4707b925368bc3",
@@ -38,7 +38,7 @@ const expected={
   "weezing-galar-mega-shiny.png": "4c86298abf6a6b372598ce5e8e7ede0a85c7c160c3884800ad6e8753007fbb9f",
   "weezing-galar-mega.png": "a8aa4d395a0db894b97bde8d4d51415c994dbafec8934cb2cfa777ab4f9e456b"
 };
-const forms=[['Butterfree-Mega','butterfree',96,141,171],['Espeon-Mega','espeon',96,550,788],['Lapras-Mega','lapras',96,383,497],['Carracosta-Mega','carracosta',96,418,194],['Weezing-Galar-Mega','weezing-galar',112,190,511],['Hitmonlee-Mega','hitmonlee',96,0,0],['Hitmonchan-Mega','hitmonchan',96,0,0],['Weezing-Mega','weezing',96,0,0]];
+const forms=[['Butterfree-Mega','butterfree',96,0,0],['Espeon-Mega','espeon',96,550,788],['Lapras-Mega','lapras',96,383,497],['Carracosta-Mega','carracosta',96,418,194],['Weezing-Galar-Mega','weezing-galar',112,190,511],['Hitmonlee-Mega','hitmonlee',96,0,0],['Hitmonchan-Mega','hitmonchan',96,0,0],['Weezing-Mega','weezing',96,0,0]];
 test('approved December 30 sprite revisions retain native dimensions, explicit alpha differences and exact asset hashes',()=>{
  for(const [species,stem,size,frontDiff,backDiff] of forms)for(const back of [false,true]){
   const images=[];
@@ -52,7 +52,9 @@ test('approved December 30 sprite revisions retain native dimensions, explicit a
    const alpha=img.data.filter((_,i)=>i%4===3);
    assert.ok(alpha.every(v=>v===0||v===255)&&alpha.includes(0)&&alpha.includes(255));
    const colors=new Set();for(let i=0;i<img.data.length;i+=4)if(img.data[i+3]===255) colors.add((img.data[i]<<16)|(img.data[i+1]<<8)|img.data[i+2]);
-   assert.ok(colors.size<=36,name+' must retain a disciplined native palette');
+   // Butterfree uses the user-approved direct, non-quantized point-sampled artwork.
+   // Exact hashes above pin every pixel; retain the existing palette guard for other revisions.
+   if(stem!=='butterfree')assert.ok(colors.size<=36,name+' must retain a disciplined native palette');
    images.push(img);
   }
   let differences=0;for(let i=3;i<images[0].data.length;i+=4) differences+=Number(images[0].data[i]!==images[1].data[i]);

@@ -5,10 +5,10 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 const expected = {
-  "butterfree-mega.png": "3505d8660d5c58c73c9aa000833b4cedd097bc096fcdf79774c0de07d2e94616",
-  "butterfree-mega-shiny.png": "bce7ee7a50f905f6650769a204ee604ea5ac6fc1b5580bd0488b44d4513da1fe",
-  "butterfree-mega-back.png": "db511648c7a767ad0298111c376c2d925653eb44c28327b47ce536f36007888e",
-  "butterfree-mega-back-shiny.png": "abff43c9fb431a4e75959183001eebcb05ff70e1a44e918cdaa30bd036104ac0",
+  "butterfree-mega.png": "b78a7286cdea1a3c9adcf37249cd3d30fe0351f9249b599d2f58967da5ef0961",
+  "butterfree-mega-shiny.png": "e039b312a30e932309b23b4dcf5d75533fcb602db32f3ee2e99da1117583f943",
+  "butterfree-mega-back.png": "9435f85bd94d68ad6cb21b17ad792316edab43c4bba37411b16eae6ea233edfa",
+  "butterfree-mega-back-shiny.png": "9b47a392bde3ce34b97133aa057cafaa81ca684b507a470eb1b839ed0530f0d0",
   "raticate-mega.png": "21df43eb110f76b99813718bc7a2d18eb47707285ba6a1ed094d14a0467f2953",
   "raticate-mega-shiny.png": "fffcdb1ad3327a8c5901f961590d63864029740790655bbeb78245096c95f31b",
   "raticate-mega-back.png": "39a5d17ab35b68f51fba892f4d78c777a7a6bf3174c2f75a9250b0caaecb801d",
@@ -28,7 +28,7 @@ const expected = {
 };
 // Exact archived approved legacy assets remain in use until the new remake quartet is approved.
 // Independently approved normal/shiny pairs may have exact recorded silhouette differences.
-const legacyAlphaDifferences = {'butterfree-mega':141,'butterfree-mega-back':171,'fearow-mega':185,'fearow-mega-back':119};
+const legacyAlphaDifferences = {'fearow-mega':185,'fearow-mega-back':119};
 test('approved custom batch uses exact native PNGs in all four views',()=>{
  for(const [species,key] of [['Butterfree-Mega','butterfree-mega'],['Raticate-Mega','raticate-mega'],['Raticate-Alola-Mega','raticate-alola-mega'],['Fearow-Mega','fearow-mega'],['Arbok-Mega','arbok-mega']]){
   for(const back of [false,true]){
