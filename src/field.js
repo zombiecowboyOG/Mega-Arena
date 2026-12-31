@@ -1,3 +1,4 @@
+import {genderFromDetails} from './gender.js';
 import {parseCondition,speciesOf} from './protocol.js';
 export const battleIdentity=ident=>{
  const m=/^(p[12])([ab])?: (.+)$/.exec(String(ident||''));
@@ -22,7 +23,7 @@ export function createFieldTracker(dex){
   if(['switch','drag','replace'].includes(kind)){
    if(!ref.position)return [];
    const key=keyFor(ref.side,ref.position);
-   state[key]={ident:a,species:speciesOf(b),...parseCondition(c)};
+   state[key]={ident:a,species:speciesOf(b),gender:genderFromDetails(b,dex.species?.get(speciesOf(b))),...parseCondition(c)};
    changed.add(key);return [...changed];
   }
   if(kind==='swap'&&ref.position&&/^[01]$/.test(b)){
@@ -43,7 +44,7 @@ export function createFieldTracker(dex){
   if(['-damage','-heal','-sethp'].includes(kind)){
    Object.assign(x,parseCondition(b));changed.add(key);
    if(kind==='-sethp'){const other=findFieldSlot(state,c);if(other){Object.assign(state[other],parseCondition(d));changed.add(other);}}
-  }else if(['detailschange','-formechange'].includes(kind)){x.species=speciesOf(b);changed.add(key);}
+  }else if(['detailschange','-formechange'].includes(kind)){x.species=speciesOf(b);x.gender=genderFromDetails(b)||x.gender;changed.add(key);}
   else if(kind==='-transform'){
    const target=findFieldSlot(state,b);
    if(target){x.species=state[target].species;changed.add(key);}
