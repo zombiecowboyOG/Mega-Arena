@@ -5,10 +5,10 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 const expected = {
-  "butterfree-mega.png": "89d7ac2d68ac7bd06fe0e62ddd08598932061a8a16430ec3b5cbf3439cf185df",
-  "butterfree-mega-shiny.png": "55b33e79be32d94b9b61d2465cbfbbc134d690907c7c2266d77f3e216ecc4c67",
-  "butterfree-mega-back.png": "a3be0eca7d99e52ce0ba5f14f85925f7e1d9ad49b511920f2f16c5e5dcb16023",
-  "butterfree-mega-back-shiny.png": "95a5851814f97086f225ae95c5e2a94a805a34cfde58bf5cde734fa0bc266a07",
+  "butterfree-mega.png": "fd8499be44391716eb5a213c2b1690c479789141dd76b97e2ff417dae23c6b58",
+  "butterfree-mega-shiny.png": "c0abeecc5bfa1922022d8dfd6aceae47757b6204bfba4c42218b79ea48403dbd",
+  "butterfree-mega-back.png": "476ad7b2744fa74f544f12986a919239a105bb1919b2b9df0f40bdea2ad83595",
+  "butterfree-mega-back-shiny.png": "24ce16cfbbca6a51447ab6de7378f5fd36150eb0d81b347de066ebe61ac2e012",
   "raticate-mega.png": "21df43eb110f76b99813718bc7a2d18eb47707285ba6a1ed094d14a0467f2953",
   "raticate-mega-shiny.png": "fffcdb1ad3327a8c5901f961590d63864029740790655bbeb78245096c95f31b",
   "raticate-mega-back.png": "39a5d17ab35b68f51fba892f4d78c777a7a6bf3174c2f75a9250b0caaecb801d",
@@ -28,7 +28,7 @@ const expected = {
 };
 // Exact archived approved legacy assets remain in use until the new remake quartet is approved.
 // Only these legacy pairs have different alpha masks; retain the exact known differences.
-const legacyAlphaDifferences = {'butterfree-mega-back':232,'fearow-mega':185,'fearow-mega-back':119};
+const legacyAlphaDifferences = {'fearow-mega':185,'fearow-mega-back':119};
 test('approved custom batch uses exact native PNGs in all four views',()=>{
  for(const [species,key] of [['Butterfree-Mega','butterfree-mega'],['Raticate-Mega','raticate-mega'],['Raticate-Alola-Mega','raticate-alola-mega'],['Fearow-Mega','fearow-mega'],['Arbok-Mega','arbok-mega']]){
   for(const back of [false,true]){
@@ -43,7 +43,7 @@ test('approved custom batch uses exact native PNGs in all four views',()=>{
     const bytes=readFileSync(new URL('../public/sprites/'+file,import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),expected[file]);
     const img=PNG.sync.read(bytes);
-    const master=file==='butterfree-mega.png';
+    const master=key==='butterfree-mega';
     assert.equal(img.width,master?1254:96);assert.equal(img.height,master?1254:96);
     const alpha=Buffer.from(img.data.filter((_,i)=>i%4===3));
     assert.ok(alpha.includes(0)&&alpha.includes(255));
@@ -51,10 +51,7 @@ test('approved custom batch uses exact native PNGs in all four views',()=>{
     pair.push({alpha,data:img.data});
    }
    const stem=key+(back?'-back':'');
-   if(stem==='butterfree-mega'){
-    // Normal front uses the exact original artwork; the 96px legacy shiny remains until approved.
-    assert.notEqual(pair[0].alpha.length,pair[1].alpha.length);
-   }else if(Object.hasOwn(legacyAlphaDifferences,stem)){
+   if(Object.hasOwn(legacyAlphaDifferences,stem)){
     const different=pair[0].alpha.reduce((sum,v,i)=>sum+Number(v!==pair[1].alpha[i]),0);
     assert.equal(different,legacyAlphaDifferences[stem],stem+' exact legacy alpha-difference count');
    }else assert.deepEqual(pair[0].alpha,pair[1].alpha);
