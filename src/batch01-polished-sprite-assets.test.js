@@ -5,8 +5,8 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 const expected = {
-  "butterfree-mega.png": "1566ab7290cedc36ecad9cfb78b1bed5fe784e0c00661e1e8205f5153233b3f7",
-  "butterfree-mega-shiny.png": "8cf6651d7500fa2199d70bd2f1f89191df281162324f5973f5375fb54dcef026",
+  "butterfree-mega.png": "e3e46f8e59d1cf0fa1b75ca549b29ff9b9b06e91b5131cf99fe9e91520a15d8d",
+  "butterfree-mega-shiny.png": "7400544fb7b75e5571fe47512501a2aca76fbfc3edc7099a7563d4fbbff64fd8",
   "butterfree-mega-back.png": "1e297eeb7b6d1f46a3906d4e7cc76ab012dd331b5d8194db3bb5099367213489",
   "butterfree-mega-back-shiny.png": "ad0a78ae3fc693ab7f512a0b2f224e8817471f11baf01310995554d24b129abe",
   "raticate-mega.png": "21df43eb110f76b99813718bc7a2d18eb47707285ba6a1ed094d14a0467f2953",
