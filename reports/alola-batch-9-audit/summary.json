@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "ad99c75e08e799dd7c0dd2229bb09626269610be",
-  "workflowRun": "52977682673",
+  "sourceCommit": "017805ac8a2a0a2c259faa11760c096e10e067c3",
+  "workflowRun": "53010209615",
   "summary": [
     {
       "focus": "necrozmaduskmanemega",
@@ -143,8 +143,8 @@
         "lunarTerrainEvents": 0
       },
       "errors": [],
-      "sourceCommit": "ad99c75e08e799dd7c0dd2229bb09626269610be",
-      "workflowRun": "52977682673"
+      "sourceCommit": "017805ac8a2a0a2c259faa11760c096e10e067c3",
+      "workflowRun": "53010209615"
     },
     {
       "focus": "necrozmaduskmanemega",
@@ -296,8 +296,8 @@
         "lunarTerrainEvents": 0
       },
       "errors": [],
-      "sourceCommit": "ad99c75e08e799dd7c0dd2229bb09626269610be",
-      "workflowRun": "52977682673"
+      "sourceCommit": "017805ac8a2a0a2c259faa11760c096e10e067c3",
+      "workflowRun": "53010209615"
     },
     {
       "focus": "necrozmaduskmanemega",
@@ -439,8 +439,8 @@
         "lunarTerrainEvents": 0
       },
       "errors": [],
-      "sourceCommit": "ad99c75e08e799dd7c0dd2229bb09626269610be",
-      "workflowRun": "52977682673"
+      "sourceCommit": "017805ac8a2a0a2c259faa11760c096e10e067c3",
+      "workflowRun": "53010209615"
     },
     {
       "focus": "necrozmadawnwingsmega",
@@ -507,7 +507,7 @@
       "survived": 53,
       "transformedCompleted": 93,
       "averageDamage": 268.40047710551255,
-      "averageTurns": 23.96,
+      "averageTurns": 23.89,
       "averageActivations": 0,
       "rolePerformance": {
         "samples": 93,
@@ -582,8 +582,8 @@
         "lunarTerrainEvents": 146
       },
       "errors": [],
-      "sourceCommit": "ad99c75e08e799dd7c0dd2229bb09626269610be",
-      "workflowRun": "52977682673"
+      "sourceCommit": "017805ac8a2a0a2c259faa11760c096e10e067c3",
+      "workflowRun": "53010209615"
     },
     {
       "focus": "necrozmadawnwingsmega",
@@ -735,8 +735,8 @@
         "lunarTerrainEvents": 96
       },
       "errors": [],
-      "sourceCommit": "ad99c75e08e799dd7c0dd2229bb09626269610be",
-      "workflowRun": "52977682673"
+      "sourceCommit": "017805ac8a2a0a2c259faa11760c096e10e067c3",
+      "workflowRun": "53010209615"
     },
     {
       "focus": "necrozmadawnwingsmega",
@@ -878,8 +878,8 @@
         "lunarTerrainEvents": 89
       },
       "errors": [],
-      "sourceCommit": "ad99c75e08e799dd7c0dd2229bb09626269610be",
-      "workflowRun": "52977682673"
+      "sourceCommit": "017805ac8a2a0a2c259faa11760c096e10e067c3",
+      "workflowRun": "53010209615"
     }
   ],
   "missing": [

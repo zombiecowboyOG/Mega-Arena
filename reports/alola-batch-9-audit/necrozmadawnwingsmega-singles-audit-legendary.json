@@ -63,7 +63,7 @@
   "survived": 53,
   "transformedCompleted": 93,
   "averageDamage": 268.40047710551255,
-  "averageTurns": 23.96,
+  "averageTurns": 23.89,
   "averageActivations": 0,
   "rolePerformance": {
     "samples": 93,
@@ -4907,7 +4907,7 @@
       "fainted": true,
       "damage": 67.68867924528303,
       "activations": 0,
-      "turns": 32,
+      "turns": 25,
       "moves": 1,
       "roleMetricsVersion": 1,
       "roleMetrics": {
@@ -9205,6 +9205,6 @@
       }
     }
   ],
-  "sourceCommit": "ad99c75e08e799dd7c0dd2229bb09626269610be",
-  "workflowRun": "52977682673"
+  "sourceCommit": "017805ac8a2a0a2c259faa11760c096e10e067c3",
+  "workflowRun": "53010209615"
 }
