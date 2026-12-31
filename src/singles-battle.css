@@ -38,7 +38,7 @@
 .singles-focus #battle .arena .platform::before { width:90%; height:24%; bottom:0; background:radial-gradient(ellipse,#3c82986b,#1e3e53cc); border:2px solid #86e0db77; box-shadow:0 0 14px #61c8c52e,inset 0 0 10px #83d4d622; }
 .singles-focus #battle .arena .player .platform::before { border-color:#a996eaaa; box-shadow:0 0 14px #9f89ed38; }
 .singles-focus #battle .arena .battle-sprite-frame { max-width:100%; max-height:100%; }
-.singles-focus #battle .arena .platform .battle-sprite-frame img { width:clamp(120px,18vw,160px); height:clamp(120px,17vh,160px); max-width:100%; object-fit:contain; image-rendering:pixelated; filter:drop-shadow(0 5px 4px #080e1b55); }
+.singles-focus #battle .arena .platform .battle-sprite-frame img, #dex .dex-battle-preview .platform .battle-sprite-frame img { width:clamp(120px,18vw,160px); height:clamp(120px,17vh,160px); max-width:100%; object-fit:contain; image-rendering:pixelated; filter:drop-shadow(0 5px 4px #080e1b55); }
 .singles-focus #battle .arena .health { background:#0f2033ed; color:#f1f5fb; width:49%; max-width:270px; padding:11px; border:1px solid #7696ae; border-radius:13px; box-shadow:0 4px 15px #050e1e66; }
 .singles-focus #battle .arena .player .health { border-color:#a48add; }
 .singles-focus #battle .arena .health .reference-button { color:var(--text); font-size:clamp(13px,1.4vw,17px); font-weight:750; line-height:1.15; overflow-wrap:anywhere; }
@@ -93,7 +93,7 @@
  .singles-focus #battle .arena .opponent,.singles-focus #battle .arena .player { left:3%; right:3%; gap:5px; }
  .singles-focus #battle .arena .player { bottom:58px; }
  .singles-focus #battle .arena .platform { height:clamp(90px,13vh,122px); width:46%; }
- .singles-focus #battle .arena .platform .battle-sprite-frame img { width:clamp(97px,29vw,122px); height:clamp(90px,13vh,120px); }
+ .singles-focus #battle .arena .platform .battle-sprite-frame img, #dex .dex-battle-preview .platform .battle-sprite-frame img { width:clamp(97px,29vw,122px); height:clamp(90px,13vh,120px); }
  .singles-focus #battle .arena .health { padding:7px 8px; font-size:12px; }
  .singles-focus #battle .arena .health .reference-button { font-size:13px; }
  .singles-focus #battle .arena .hp { height:7px; margin:5px 0 3px; }
@@ -130,7 +130,7 @@
  .singles-focus #battle #damage-calculator { grid-area:calc; margin:0; }
  .singles-focus #battle .arena-layout > .arena { height:248px; }
  .singles-focus #battle .arena .platform { height:92px; }
- .singles-focus #battle .arena .platform .battle-sprite-frame img { width:108px; height:105px; }
+ .singles-focus #battle .arena .platform .battle-sprite-frame img, #dex .dex-battle-preview .platform .battle-sprite-frame img { width:108px; height:105px; }
  .singles-focus #battle .arena .player { bottom:56px; }
  .singles-focus #battle .arena .health { padding:7px; }
  .singles-focus #battle .party-member { display:flex; flex-direction:column; min-height:48px; gap:2px; padding:2px; }

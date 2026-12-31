@@ -164,6 +164,26 @@ try{
   await page.locator('#dex-clear-filters').click();await page.selectOption('#roster-filter','unseen');
   assert.equal(await page.locator('#roster img,#roster button').count(),0);
   if(width===390){
+   // The preview, large Pokédex display and battle renderer all use the same sprite path.
+   await page.locator('#dex-clear-filters').click();
+   await page.locator('#roster-search').fill('Butterfree');
+   await page.selectOption('#dex-form','mega');
+   await page.locator('#roster .dex-card').getByRole('button',{name:'View entry'}).click();
+   const entry=page.locator('#dex-entry'),art=entry.locator('.roster-sprite');
+   await page.waitForFunction(()=>document.querySelector('#dex-entry .roster-sprite')?.naturalWidth===1312);
+   const source=await art.getAttribute('src');assert.equal(source,'./sprites/butterfree-mega.png');
+   await entry.getByRole('button',{name:'Enlarge sprite'}).click();assert.equal(await art.getAttribute('src'),source);
+   const pane=entry.locator('.dex-battle-preview');
+   await pane.locator('summary').click();
+   await page.waitForFunction(()=>[...document.querySelectorAll('#dex-entry .dex-battle-grid img')].length===2&&[...document.querySelectorAll('#dex-entry .dex-battle-grid img')].every(img=>img.naturalWidth===1312));
+   const sources=()=>pane.locator('img').evaluateAll(imgs=>imgs.map(i=>i.getAttribute('src')));
+   assert.deepEqual(await sources(),['./sprites/butterfree-mega.png','./sprites/butterfree-mega-back.png']);
+   const saveBefore=await page.evaluate(()=>Object.entries(localStorage).sort());
+   await pane.getByRole('button',{name:'Preview shiny'}).click();
+   assert.deepEqual(await sources(),['./sprites/butterfree-mega-shiny.png','./sprites/butterfree-mega-back-shiny.png']);
+   assert.deepEqual(await page.evaluate(()=>Object.entries(localStorage).sort()),saveBefore);
+   await layout(page,width,'Battle sprite preview');
+   await page.locator('#dex-entry-close').click();
    // A second online load populates only scope-owned hashed assets.
    const existing=await page.evaluate(()=>localStorage.getItem('mega.world-1.teams.v1'));
    await page.reload({waitUntil:'domcontentloaded'});

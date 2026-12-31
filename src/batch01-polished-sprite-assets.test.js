@@ -5,10 +5,10 @@ import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 const expected = {
-  "butterfree-mega.png": "b78a7286cdea1a3c9adcf37249cd3d30fe0351f9249b599d2f58967da5ef0961",
-  "butterfree-mega-shiny.png": "e039b312a30e932309b23b4dcf5d75533fcb602db32f3ee2e99da1117583f943",
-  "butterfree-mega-back.png": "9435f85bd94d68ad6cb21b17ad792316edab43c4bba37411b16eae6ea233edfa",
-  "butterfree-mega-back-shiny.png": "9b47a392bde3ce34b97133aa057cafaa81ca684b507a470eb1b839ed0530f0d0",
+  "butterfree-mega.png": "49d9443cf7f3c8558df73b6847b66674bfa130305f12ab81ca26882d6ca84885",
+  "butterfree-mega-shiny.png": "60d2b7bd6c629bcc86b5f67a235a4cc0251fb91e83f799a7c99271d3c19d6927",
+  "butterfree-mega-back.png": "d499d1417fcb988cb1208567ef03eb4f289ef76084629feeb0116fdbe89aa22b",
+  "butterfree-mega-back-shiny.png": "2dddedf38358f61057dd6a36444df0d2d14952c623d1fcc866a4873aea4377ca",
   "raticate-mega.png": "21df43eb110f76b99813718bc7a2d18eb47707285ba6a1ed094d14a0467f2953",
   "raticate-mega-shiny.png": "fffcdb1ad3327a8c5901f961590d63864029740790655bbeb78245096c95f31b",
   "raticate-mega-back.png": "39a5d17ab35b68f51fba892f4d78c777a7a6bf3174c2f75a9250b0caaecb801d",
@@ -43,9 +43,10 @@ test('approved custom batch uses exact native PNGs in all four views',()=>{
     const bytes=readFileSync(new URL('../public/sprites/'+file,import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),expected[file]);
     const img=PNG.sync.read(bytes);
-    assert.equal(img.width,96);assert.equal(img.height,96);
+    assert.equal(img.width,key==='butterfree-mega'?1312:96);assert.equal(img.height,key==='butterfree-mega'?1199:96);
     const alpha=Buffer.from(img.data.filter((_,i)=>i%4===3));
-    assert.ok(alpha.every(v=>v===0||v===255)&&alpha.includes(0)&&alpha.includes(255));
+    assert.ok(alpha.includes(0)&&alpha.includes(255));
+    if(key!=='butterfree-mega')assert.ok(alpha.every(v=>v===0||v===255));
     pair.push({alpha,data:img.data});
    }
    const stem=key+(back?'-back':'');

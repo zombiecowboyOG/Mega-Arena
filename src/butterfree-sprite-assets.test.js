@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {PNG} from 'pngjs';
 import {spriteURL,spriteNeedsMegaMark} from './protocol.js';
 
-test('approved prism Butterfree artwork is a transparent native-scale four-view set',()=>{
+test('approved prism Butterfree artwork is a transparent shared original-art four-view set',()=>{
   for(const back of [false,true]){
     const variants=[false,true].map(shiny=>{
       const url=spriteURL('Butterfree-Mega',back,{shiny});
@@ -13,10 +13,10 @@ test('approved prism Butterfree artwork is a transparent native-scale four-view 
       assert.equal(spriteNeedsMegaMark('Butterfree-Mega',back,{shiny}),false);
       assert.equal(spriteNeedsMegaMark('Butterfree-Mega',back,{shiny,fallback:true}),true);
       const image=PNG.sync.read(readFileSync(new URL('../public/'+url.slice(2),import.meta.url)));
-      assert.equal(image.width,96);assert.equal(image.height,96);
+      assert.equal(image.width,1312);assert.equal(image.height,1199);
       const alpha=Buffer.from(image.data.filter((_,i)=>i%4===3));
       assert.ok(alpha.includes(0)&&alpha.includes(255));
-      assert.ok(alpha.every(v=>v===0||v===255));
+      assert.ok(alpha.some(v=>v>0&&v<255),'preserve the approved master transparency');
       return {image,alpha};
     });
     // Shiny artwork is a palette-only remap of the approved normal pose.

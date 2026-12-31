@@ -17,10 +17,10 @@ const expected={
   "weezing-mega-back.png": "fd897fdd4a9ababea2958661378100ab23509e714a50746d518c3f474ecf73dc",
   "weezing-mega-shiny.png": "7e084bee446bafe9516b9fb3afe17054b3f5669469f4be533821cb47aae2b971",
   "weezing-mega.png": "4931b5e77d2824d47c77cb1060237b43f2a454bc44c1f74c3b88f1b60fb3016f",
-  "butterfree-mega-back-shiny.png": "9b47a392bde3ce34b97133aa057cafaa81ca684b507a470eb1b839ed0530f0d0",
-  "butterfree-mega-back.png": "9435f85bd94d68ad6cb21b17ad792316edab43c4bba37411b16eae6ea233edfa",
-  "butterfree-mega-shiny.png": "e039b312a30e932309b23b4dcf5d75533fcb602db32f3ee2e99da1117583f943",
-  "butterfree-mega.png": "b78a7286cdea1a3c9adcf37249cd3d30fe0351f9249b599d2f58967da5ef0961",
+  "butterfree-mega-back-shiny.png": "2dddedf38358f61057dd6a36444df0d2d14952c623d1fcc866a4873aea4377ca",
+  "butterfree-mega-back.png": "d499d1417fcb988cb1208567ef03eb4f289ef76084629feeb0116fdbe89aa22b",
+  "butterfree-mega-shiny.png": "60d2b7bd6c629bcc86b5f67a235a4cc0251fb91e83f799a7c99271d3c19d6927",
+  "butterfree-mega.png": "49d9443cf7f3c8558df73b6847b66674bfa130305f12ab81ca26882d6ca84885",
   "carracosta-mega-back-shiny.png": "3066cbf5c9fa59cba9431c0f602f85436bda3bf3a275d0818339952a85847a2a",
   "carracosta-mega-back.png": "3597f526420a072bec5e4ef5c201d7dc6f148aa3c0351b80c46c9fd7f55e3f6d",
   "carracosta-mega-shiny.png": "105c187fb310a77d8a329d074907f5840306e04d06caa401ae4707b925368bc3",
@@ -48,11 +48,12 @@ test('approved December 30 sprite revisions retain native dimensions, explicit a
    assert.equal(spriteNeedsMegaMark(species,back,{shiny}),false);
    const bytes=readFileSync(new URL('../public/sprites/'+name,import.meta.url));
    assert.equal(createHash('sha256').update(bytes).digest('hex'),expected[name]);
-   const img=PNG.sync.read(bytes); assert.equal(img.width,size);assert.equal(img.height,size);
+   const img=PNG.sync.read(bytes); assert.equal(img.width,stem==='butterfree'?1312:size);assert.equal(img.height,stem==='butterfree'?1199:size);
    const alpha=img.data.filter((_,i)=>i%4===3);
-   assert.ok(alpha.every(v=>v===0||v===255)&&alpha.includes(0)&&alpha.includes(255));
+   assert.ok(alpha.includes(0)&&alpha.includes(255));
+   if(stem!=='butterfree')assert.ok(alpha.every(v=>v===0||v===255));
    const colors=new Set();for(let i=0;i<img.data.length;i+=4)if(img.data[i+3]===255) colors.add((img.data[i]<<16)|(img.data[i+1]<<8)|img.data[i+2]);
-   // Butterfree uses the user-approved direct, non-quantized point-sampled artwork.
+   // Butterfree uses the exact approved high-resolution artwork shared by every view.
    // Exact hashes above pin every pixel; retain the existing palette guard for other revisions.
    if(stem!=='butterfree')assert.ok(colors.size<=36,name+' must retain a disciplined native palette');
    images.push(img);
