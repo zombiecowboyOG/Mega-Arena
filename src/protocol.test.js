@@ -102,7 +102,7 @@ test('custom Megas use marked base sprites in both palettes and views, except wh
    }
    assert.equal(spriteNeedsMegaMark(mega.base,back,options),false,mega.base);
    if(dedicated){
-    checkPNG(file,mega.base==='Butterfree'?1312:mega.base==='Weezing-Galar'?112:96,mega.base==='Butterfree'?1199:mega.base==='Weezing-Galar'?112:96);
+    checkPNG(file,['Butterfree','Raticate'].includes(mega.base)?1312:mega.base==='Weezing-Galar'?112:96,['Butterfree','Raticate'].includes(mega.base)?1199:mega.base==='Weezing-Galar'?112:96);
     assert.equal(spriteURL(mega.name,back,{shiny,fallback:true}),base);
     assert.equal(spriteNeedsMegaMark(mega.name,back,{shiny,fallback:true}),true);
    }
@@ -203,3 +203,5 @@ test('Clawitzer approved quartet resolves and preserves release PNG integrity',(
   for(let i=3;i<png.data.length;i+=4)assert.ok(png.data[i]===0||png.data[i]===255);
  }
 });
+
+test('Mega Raticate and Butterfree use their measured height and weight',()=>{const dex=Dex.mod('megaarena',makeMod(Dex));for(const [name,height,weight] of [['Raticate-Mega',0.9,30],['Butterfree-Mega',1.3,39]]){const s=dex.species.get(name);assert.equal(s.heightm,height);assert.equal(s.weightkg,weight);}});

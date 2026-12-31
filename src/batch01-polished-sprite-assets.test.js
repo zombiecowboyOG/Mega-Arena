@@ -9,10 +9,10 @@ const expected = {
   "butterfree-mega-shiny.png": "7400544fb7b75e5571fe47512501a2aca76fbfc3edc7099a7563d4fbbff64fd8",
   "butterfree-mega-back.png": "1e297eeb7b6d1f46a3906d4e7cc76ab012dd331b5d8194db3bb5099367213489",
   "butterfree-mega-back-shiny.png": "ad0a78ae3fc693ab7f512a0b2f224e8817471f11baf01310995554d24b129abe",
-  "raticate-mega.png": "21df43eb110f76b99813718bc7a2d18eb47707285ba6a1ed094d14a0467f2953",
-  "raticate-mega-shiny.png": "fffcdb1ad3327a8c5901f961590d63864029740790655bbeb78245096c95f31b",
-  "raticate-mega-back.png": "39a5d17ab35b68f51fba892f4d78c777a7a6bf3174c2f75a9250b0caaecb801d",
-  "raticate-mega-back-shiny.png": "37ff4b6b12153c25c5bcf133aaac75ae1a138eee1655bfd6568cb2d17bdffd85",
+  "raticate-mega.png": "533c4d7fe0ea07e481fad79955855e1bb86bdb7c3ac23a99968f86d7a5483a5f",
+  "raticate-mega-shiny.png": "379e5d018384c58c705d2914a4e014a29196bad7b35478783d6047cb1f02363e",
+  "raticate-mega-back.png": "0c5015669bb31e00dabde611ac6938cee758289258f9f94f1c2132a269148dac",
+  "raticate-mega-back-shiny.png": "6e47501255bf9eca0a80a8fd720192f8ff8869697fd68adcccb2f736c602f490",
   "raticate-alola-mega.png": "e011c20009d2341c17c44c7de2912fcedc415b795d63fba051c3b62338bcd10e",
   "raticate-alola-mega-shiny.png": "5dced4ceada39cfc876f9b0d58667e5fdf0b47e3f9112912b1711839c69442f8",
   "raticate-alola-mega-back.png": "517db6af696b7b3506fef54891ad948a3a3afe344be5639c67a77dc7a7d3832d",
@@ -43,7 +43,7 @@ test('approved custom batch uses exact native PNGs in all four views',()=>{
     const bytes=readFileSync(new URL('../public/sprites/'+file,import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),expected[file]);
     const img=PNG.sync.read(bytes);
-    const master=key==='butterfree-mega';
+    const master=key==='butterfree-mega'||key==='raticate-mega';
     assert.equal(img.width,master?1312:96);assert.equal(img.height,master?1199:96);
     const alpha=Buffer.from(img.data.filter((_,i)=>i%4===3));
     assert.ok(alpha.includes(0)&&alpha.includes(255));

@@ -46,7 +46,7 @@
 #dex .dex-card[data-state=unseen]{border:1px dashed var(--line);background:var(--surface)}
 #dex .dex-card .roster-sprite-frame{width:100%;aspect-ratio:1;max-height:208px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#50799148,transparent 70%);border-radius:10px}
 /* The Pokédex is an inspection view, not a battle arena: show the full front artwork even for proportionally compact Megas. */
-#dex .roster-sprite{scale:1!important}
+#dex .roster-sprite{scale:var(--measured-sprite-scale,1)!important}
 #dex .dex-card .roster-sprite{width:min(100%,192px);height:auto;aspect-ratio:1;max-height:100%;object-fit:contain;image-rendering:pixelated}
 #dex .dex-card h3{font-size:15px;min-height:20px}
 #dex .dex-card small{line-height:1.3;overflow-wrap:anywhere}
@@ -103,24 +103,24 @@
 #teams .build-card strong{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
 #teams .build-card .type-row{justify-content:center;flex-wrap:wrap}
 #teams .build-card-sprite-frame{width:100%;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(ellipse,#527c9540,transparent 70%)}
-#teams .build-card-sprite{width:min(100%,88px);height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;scale:1!important}
+#teams .build-card-sprite{width:min(100%,88px);height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;scale:var(--measured-sprite-scale,1)!important}
 #teams .build-page-controls button{min-height:44px;min-width:74px}
 #teams .build-page-controls span{font-size:12px;color:var(--muted)}
 #teams #build-preview .pokemon-heading{align-items:center;gap:12px}
 #teams .build-front-frame{width:124px;max-width:45%;aspect-ratio:1;display:grid;place-items:center;flex:none;background:radial-gradient(ellipse,#527c9555,transparent 70%)}
-#teams .build-front{width:100%;height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;scale:1!important}
-#teams .slot-identity .pokemon-thumb{width:72px;height:72px;scale:1!important}
+#teams .build-front{width:100%;height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;scale:var(--measured-sprite-scale,1)!important}
+#teams .slot-identity .pokemon-thumb{width:72px;height:72px;scale:var(--measured-sprite-scale,1)!important}
 #teams .slot-title{min-width:0;display:flex;flex-direction:column;gap:4px}
 #teams .slot-shiny-locked{font-size:11px;min-height:0;padding:4px 8px;opacity:.7}
 #teams #team-slots .team-slot{background:linear-gradient(135deg,#203348,var(--surface))}
 #teams #team-slots .empty-slot{background:var(--surface);border-style:dashed}
 :is(#draft-picked,#challenge-picks){display:flex;flex-wrap:wrap;gap:5px}
 :is(#draft-picked,#challenge-picks) .draft-pick-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;min-height:44px;font-size:12px;max-width:100%;overflow-wrap:anywhere}
-.draft-pick-sprite{width:34px;height:34px;object-fit:contain;image-rendering:pixelated;scale:1!important}
+.draft-pick-sprite{width:34px;height:34px;object-fit:contain;image-rendering:pixelated;scale:var(--measured-sprite-scale,1)!important}
 :is(#draft-options,#challenge-choices){grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
 :is(#draft-options,#challenge-choices) .draft-card{display:flex;flex-direction:column;gap:8px;padding:10px;background:linear-gradient(150deg,#20374d,var(--surface));border-color:#405a74;text-align:center;min-width:0}
 :is(#draft-options,#challenge-choices) .draft-sprite-frame{display:grid;place-items:center;width:100%;aspect-ratio:1;max-height:154px;background:radial-gradient(ellipse,#527c9555,transparent 70%);border-radius:10px}
-:is(#draft-options,#challenge-choices) .draft-sprite{width:min(100%,136px);height:auto;aspect-ratio:1;object-fit:contain;scale:1!important}
+:is(#draft-options,#challenge-choices) .draft-sprite{width:min(100%,136px);height:auto;aspect-ratio:1;object-fit:contain;scale:var(--measured-sprite-scale,1)!important}
 .draft-identity{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;min-width:0;width:100%}
 .draft-identity small{color:var(--muted);overflow-wrap:anywhere}
 :is(#draft-options,#challenge-choices) .draft-name{font-size:14px;min-height:32px;max-width:100%;overflow-wrap:anywhere}

@@ -54,16 +54,22 @@ import {SHINY_STORAGE_KEY,loadShinies,shinyKey,hasShiny,shinyEnabled,toggleShiny
 // Embedded PNGs avoid separate asset requests and stale/missing public paths.
 function spriteURL(species,back=false,options){const url=resolveSpriteURL(species,back,{...options,dexSpecies:dex?.species.get(species)});return bundledSpriteData[url]||url;}
 // Preserve the original pixel art; adjust only the display size of dedicated Mega assets.
-const dedicatedMegaDisplayScales={butterfree:.8,jolteon:.75,roserade:.9,miltank:.8,carracosta:.9,plusle:.6667,espeon:.8,xatu:.8,ariados:.9,beautifly:.9,emolga:.75,vileplume:.9,bouffalant:.95,'weezing-galar':112/96};
+import {measuredSpriteScales} from './measured-sprite-scale.js';
+const dedicatedMegaDisplayScales={jolteon:.75,roserade:.9,miltank:.8,carracosta:.9,plusle:.6667,espeon:.8,xatu:.8,ariados:.9,beautifly:.9,emolga:.75,vileplume:.9,bouffalant:.95,'weezing-galar':112/96};
 const compactSpriteURLs=new Map(Object.entries(dedicatedMegaDisplayScales).flatMap(([name,scale])=>
  ['', '-back', '-shiny', '-back-shiny'].flatMap(suffix=>{
   const url='./sprites/'+name+'-mega'+suffix+'.png';
   return [url,bundledSpriteData[url]].filter(Boolean).map(source=>[source,scale]);
  })));
+const measuredSpriteURLs=new Map(Object.entries(measuredSpriteScales).flatMap(([url,scale])=>
+ [url,bundledSpriteData[url]].filter(Boolean).map(source=>[source,scale])));
 function setSpriteDisplayScale(img,url){
- const scale=compactSpriteURLs.get(url);
+ const measured=measuredSpriteURLs.get(url);
+ const scale=measured??compactSpriteURLs.get(url);
  img.dataset.compactSprite=scale===undefined?'false':'true';
  img.style.scale=scale===undefined?'':String(scale);
+ if(measured===undefined)img.style.removeProperty('--measured-sprite-scale');
+ else img.style.setProperty('--measured-sprite-scale',String(measured));
 }
 import {openArenaStorage,SAVE_ERA} from './save-era.js';
 import {initCloudPanel} from './cloud-panel.js';

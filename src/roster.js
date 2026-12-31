@@ -758,6 +758,7 @@ entries.push(...remainingMegaEntries);
 // Approved custom Mega designs: canonical Arena height (m) and weight (kg).
 export const customMegaMeasurements={
  Butterfree:{heightm:1.3,weightkg:39},
+ Raticate:{heightm:0.9,weightkg:30},
  Arcanine:{heightm:2.2,weightkg:190},
  Jolteon:{heightm:0.9,weightkg:29},
  Roserade:{heightm:1.1,weightkg:19},
