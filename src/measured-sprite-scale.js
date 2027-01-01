@@ -3,7 +3,17 @@
 // Each view records occupied base height, occupied Mega height and longest Mega canvas edge.
 const measurements = {
  butterfree: {baseHeight:1.1, megaHeight:1.3, front:[51,1075,1341], back:[51,990,1254]},
- raticate: {baseHeight:0.7, megaHeight:0.9, front:[51,900,1254], back:[52,876,1459]},
+ 'carracosta': {baseHeight:1.2, megaHeight:1.5, front:[59,990,1536], back:[61,880,1536]},
+ 'clawitzer': {baseHeight:1.3, megaHeight:1.7, front:[78,1120,1265], back:[70,992,1268]},
+ 'espeon': {baseHeight:0.9, megaHeight:1.1, front:[53,1088,1254], back:[50,1064,1254]},
+ 'golem': {baseHeight:1.4, megaHeight:1.6, front:[57,1036,1312], back:[55,1008,1312]},
+ 'hitmonchan': {baseHeight:1.4, megaHeight:1.6, front:[59,1015,1254], back:[56,1022,1254]},
+ 'hitmonlee': {baseHeight:1.5, megaHeight:1.9, front:[69,880,1254], back:[66,896,1254]},
+ 'lapras': {baseHeight:2.5, megaHeight:3.2, front:[66,1184,1254], back:[71,1152,1254]},
+ 'raticate': {baseHeight:0.7, megaHeight:0.9, front:[51,896,1254], back:[52,880,1459]},
+ 'seaking': {baseHeight:1.3, megaHeight:1.7, front:[50,744,1254], back:[56,880,1448]},
+ 'weezing-galar': {baseHeight:3, megaHeight:3.4, front:[93,1192,1254], back:[92,1192,1254]},
+ 'weezing': {baseHeight:1.2, megaHeight:1.5, front:[64,1096,1254], back:[63,1048,1254]},
  'raticate-alola': {baseHeight:0.7, megaHeight:0.9, front:[48,1032,1323], back:[52,1032,1319]},
  fearow: {baseHeight:1.2, megaHeight:1.4, front:[72,924,1470], back:[77,906,1470]},
  arbok: {baseHeight:3.5, megaHeight:4.3, front:[65,1140,1254], back:[66,1140,1254]},

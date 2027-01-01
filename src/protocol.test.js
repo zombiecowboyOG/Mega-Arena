@@ -102,7 +102,7 @@ test('custom Megas use marked base sprites in both palettes and views, except wh
    }
    assert.equal(spriteNeedsMegaMark(mega.base,back,options),false,mega.base);
    if(dedicated){
-    const hdSizes={Butterfree:back?[1254,1254]:[1341,1173],Raticate:back?[1459,1078]:[1254,1254],'Raticate-Alola':back?[1319,1192]:[1323,1189],Fearow:[1470,1070],Arbok:[1254,1254],Sandslash:[1312,1199],'Sandslash-Alola':back?[1306,1205]:[1304,1206]};
+    const hdSizes={'Carracosta':[1536,1024],'Clawitzer':back?[1268,1241]:[1265,1244],'Espeon':[1254,1254],'Golem':[1312,1199],'Hitmonchan':[1254,1254],'Hitmonlee':[1254,1254],'Lapras':[1254,1254],'Seaking':back?[1448,1086]:[1254,1254],'Weezing-Galar':[1254,1254],'Weezing':[1254,1254],Butterfree:back?[1254,1254]:[1341,1173],Raticate:back?[1459,1078]:[1254,1254],'Raticate-Alola':back?[1319,1192]:[1323,1189],Fearow:[1470,1070],Arbok:[1254,1254],Sandslash:[1312,1199],'Sandslash-Alola':back?[1306,1205]:[1304,1206]};
     checkPNG(file,...(hdSizes[mega.base]??[mega.base==='Weezing-Galar'?112:96]));
     assert.equal(spriteURL(mega.name,back,{shiny,fallback:true}),base);
     assert.equal(spriteNeedsMegaMark(mega.name,back,{shiny,fallback:true}),true);
@@ -178,11 +178,12 @@ test('Mega Emolga uses its approved height and weight',()=>{const dex=Dex.mod('m
 
 
 test('Volume 10 approved normal and shiny sprite pairs preserve binary alpha and native geometry',()=>{
- for(const [name,canvas] of [['hitmonlee',96],['hitmonchan',96],['weezing',96],['weezing-galar',112],['seaking',96],['slurpuff',96]]){
+ for(const name of ['hitmonlee','hitmonchan','weezing','weezing-galar','seaking','slurpuff']){
   for(const back of [false,true]){
    const stem=name+'-mega'+(back?'-back':'');
-   const normal=PNG.sync.read(checkPNG(stem,canvas));
-   const shiny=PNG.sync.read(checkPNG(stem+'-shiny',canvas));
+   const size=name==='slurpuff'?[96]:name==='seaking'&&back?[1448,1086]:[1254];
+   const normal=PNG.sync.read(checkPNG(stem,...size));
+   const shiny=PNG.sync.read(checkPNG(stem+'-shiny',...size));
    for(let i=3;i<normal.data.length;i+=4){
     assert.ok(normal.data[i]===0||normal.data[i]===255,stem+' alpha must be binary');
     assert.equal(shiny.data[i],normal.data[i],stem+' shiny silhouette must match');
@@ -192,15 +193,13 @@ test('Volume 10 approved normal and shiny sprite pairs preserve binary alpha and
  }
 });
 
-// Clawitzer's approved high-resolution quartet was directly sampled as for Slurpuff.
-// Its independently approved shiny views are not palette-only masks.
 test('Clawitzer approved quartet resolves and preserves release PNG integrity',()=>{
  for(const back of [false,true])for(const shiny of [false,true]){
   const url=spriteURL('Clawitzer-Mega',back,{shiny});
   const file='clawitzer-mega'+(back?'-back':'')+(shiny?'-shiny':'');
   assert.equal(url,'./sprites/'+file+'.png');
   assert.equal(spriteNeedsMegaMark('Clawitzer-Mega',back,{shiny}),false);
-  const png=PNG.sync.read(checkPNG(file));
+  const png=PNG.sync.read(checkPNG(file,...(back?[1268,1241]:[1265,1244])));
   for(let i=3;i<png.data.length;i+=4)assert.ok(png.data[i]===0||png.data[i]===255);
  }
 });

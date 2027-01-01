@@ -31,7 +31,7 @@ test('Mega Raticate assets retain native geometry and palette-only shiny changes
     if(normal.data[i]!==shiny.data[i]||normal.data[i+1]!==shiny.data[i+1]||normal.data[i+2]!==shiny.data[i+2])changed++;
    }
   }
-  assert.deepEqual([xmin,ymin,xmax,ymax],suffix==='-back'?[168,90,1307,965]:[24,210,1181,1109]);
+  assert.deepEqual([xmin,ymin,xmax,ymax],suffix==='-back'?[169,91,1304,970]:[27,211,1186,1106]);
   assert.ok(transparent>0&&opaque>0);
   assert.ok(changed>0);
  }
