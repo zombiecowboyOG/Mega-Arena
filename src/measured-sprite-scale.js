@@ -2,6 +2,8 @@
 // The PNGs remain unchanged; front/rear factors compensate for their different transparent margins.
 // Each view records occupied base height, occupied Mega height and longest Mega canvas edge.
 const measurements = {
+ // Nidoqueen: 1.3 m / 60 kg → 1.6 m / 91.5 kg. Retain approved HD pixels; silhouette conveys mass.
+ nidoqueen: {baseHeight:1.3, megaHeight:1.6, front:[69,1165,1305], back:[68,1175,1306]},
  butterfree: {baseHeight:1.1, megaHeight:1.3, front:[51,1075,1341], back:[51,990,1254]},
  'carracosta': {baseHeight:1.2, megaHeight:1.5, front:[59,990,1536], back:[61,880,1536]},
  'clawitzer': {baseHeight:1.3, megaHeight:1.7, front:[78,1120,1265], back:[70,992,1268]},
