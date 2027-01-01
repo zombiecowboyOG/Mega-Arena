@@ -6,10 +6,9 @@ const data={};
 for(const file of (await readdir(dir)).filter(f=>f.endsWith('.png')).sort()){
  const original=await readFile(new URL(file,dir));
  const image=PNG.sync.read(original);
- // Sandslash's approved original PNGs already use browser-compatible 8-bit RGBA.
- // Embed their exact bytes, so neither the asset copy nor the browser image is re-encoded.
- const exactOriginal=/^sandslash-mega(?:-back)?(?:-shiny)?\.png$/.test(file);
- if(exactOriginal&&(original[24]!==8||original[25]!==6))throw Error('Expected approved RGBA PNG: '+file);
+ // Keep the approved HD PNG bytes intact, including indexed palettes and transparency.
+ const exactOriginal=/^(?:butterfree|raticate(?:-alola)?|fearow|arbok|sandslash)-mega(?:-back)?(?:-shiny)?\.png$/.test(file);
+ if(exactOriginal&&(original[24]!==8||![3,6].includes(original[25])))throw Error('Expected approved 8-bit PNG: '+file);
  const rgba=exactOriginal?original:PNG.sync.write(image,{colorType:6});
  data['./sprites/'+file]='data:image/png;base64,'+rgba.toString('base64');
 }

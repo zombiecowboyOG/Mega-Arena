@@ -102,7 +102,8 @@ test('custom Megas use marked base sprites in both palettes and views, except wh
    }
    assert.equal(spriteNeedsMegaMark(mega.base,back,options),false,mega.base);
    if(dedicated){
-    checkPNG(file,['Butterfree','Raticate','Sandslash'].includes(mega.base)?1312:mega.base==='Weezing-Galar'?112:96,['Butterfree','Raticate','Sandslash'].includes(mega.base)?1199:mega.base==='Weezing-Galar'?112:96);
+    const hdSizes={Butterfree:back?[1254,1254]:[1341,1173],Raticate:back?[1459,1078]:[1254,1254],'Raticate-Alola':back?[1319,1192]:[1323,1189],Fearow:[1470,1070],Arbok:[1254,1254],Sandslash:[1312,1199]};
+    checkPNG(file,...(hdSizes[mega.base]??[mega.base==='Weezing-Galar'?112:96]));
     assert.equal(spriteURL(mega.name,back,{shiny,fallback:true}),base);
     assert.equal(spriteNeedsMegaMark(mega.name,back,{shiny,fallback:true}),true);
    }

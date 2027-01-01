@@ -13,7 +13,7 @@ test('approved Butterfree original-resolution quartet uses shared sprite routes 
       assert.equal(spriteNeedsMegaMark('Butterfree-Mega',back,{shiny}),false);
       assert.equal(spriteNeedsMegaMark('Butterfree-Mega',back,{shiny,fallback:true}),true);
       const image=PNG.sync.read(readFileSync(new URL('../public/'+url.slice(2),import.meta.url)));
-      assert.equal(image.width,1312);assert.equal(image.height,1199);
+      assert.deepEqual([image.width,image.height],back?[1254,1254]:[1341,1173]);
       const alpha=Buffer.from(image.data.filter((_,i)=>i%4===3));
       assert.ok(alpha.includes(0)&&alpha.includes(255));
       return {image,alpha};
