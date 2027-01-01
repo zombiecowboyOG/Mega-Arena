@@ -24,7 +24,7 @@ test('Mega Kantonian Ninetales uses the exact approved HD normal and shiny front
     assert.equal(spriteURL(name,back,{shiny,fallback:true}),spriteURL('Ninetales',back,{shiny}));
     assert.equal(spriteNeedsMegaMark(name,back,{shiny,fallback:true}),true);
    }
-   assert.equal(spriteNeedsMegaMark('Ninetales-Alola-Mega',back,{shiny}),true);
+   assert.equal(spriteNeedsMegaMark('Ninetales-Alola-Mega',back,{shiny}),false);
    const bytes=readFileSync(new URL('../public/sprites/'+file,import.meta.url));
    assert.equal(createHash('sha256').update(bytes).digest('hex'),hashes[file]);
    assert.equal(bytes[24],8);assert.equal(bytes[25],6);

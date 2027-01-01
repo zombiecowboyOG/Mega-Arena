@@ -90,7 +90,7 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
 
 test('custom Megas use marked base sprites in both palettes and views, except where dedicated approved artwork is available',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Raticate','Raticate-Alola','Arbok','Sandslash','Sandslash-Alola','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoqueen','Nidoking','Ninetales','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby','Bouffalant','Emolga','Leavanny','Mamoswine','Sirfetch’d','Hitmonlee','Hitmonchan','Weezing','Weezing-Galar','Seaking','Slurpuff','Clawitzer'].includes(mega.base);
+  const dedicated=['Butterfree','Raticate','Raticate-Alola','Arbok','Sandslash','Sandslash-Alola','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoqueen','Nidoking','Ninetales','Ninetales-Alola','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby','Bouffalant','Emolga','Leavanny','Mamoswine','Sirfetch’d','Hitmonlee','Hitmonchan','Weezing','Weezing-Galar','Seaking','Slurpuff','Clawitzer'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
@@ -102,7 +102,7 @@ test('custom Megas use marked base sprites in both palettes and views, except wh
    }
    assert.equal(spriteNeedsMegaMark(mega.base,back,options),false,mega.base);
    if(dedicated){
-    const hdSizes={Ninetales:[1424,1105],Nidoking:[1374,1145],Nidoqueen:back?[1306,1205]:[1305,1205],'Carracosta':[1536,1024],'Clawitzer':back?[1268,1241]:[1265,1244],'Espeon':[1254,1254],'Golem':[1312,1199],'Hitmonchan':[1254,1254],'Hitmonlee':[1254,1254],'Lapras':[1254,1254],'Seaking':back?[1448,1086]:[1254,1254],'Weezing-Galar':[1254,1254],'Weezing':[1254,1254],Butterfree:back?[1254,1254]:[1341,1173],Raticate:back?[1459,1078]:[1254,1254],'Raticate-Alola':back?[1319,1192]:[1323,1189],Fearow:[1470,1070],Arbok:[1254,1254],Sandslash:[1312,1199],'Sandslash-Alola':back?[1306,1205]:[1304,1206]};
+    const hdSizes={Ninetales:[1424,1105],'Ninetales-Alola':[1312,1199],Nidoking:[1374,1145],Nidoqueen:back?[1306,1205]:[1305,1205],'Carracosta':[1536,1024],'Clawitzer':back?[1268,1241]:[1265,1244],'Espeon':[1254,1254],'Golem':[1312,1199],'Hitmonchan':[1254,1254],'Hitmonlee':[1254,1254],'Lapras':[1254,1254],'Seaking':back?[1448,1086]:[1254,1254],'Weezing-Galar':[1254,1254],'Weezing':[1254,1254],Butterfree:back?[1254,1254]:[1341,1173],Raticate:back?[1459,1078]:[1254,1254],'Raticate-Alola':back?[1319,1192]:[1323,1189],Fearow:[1470,1070],Arbok:[1254,1254],Sandslash:[1312,1199],'Sandslash-Alola':back?[1306,1205]:[1304,1206]};
     checkPNG(file,...(hdSizes[mega.base]??[mega.base==='Weezing-Galar'?112:96]));
     assert.equal(spriteURL(mega.name,back,{shiny,fallback:true}),base);
     assert.equal(spriteNeedsMegaMark(mega.name,back,{shiny,fallback:true}),true);
