@@ -60,11 +60,11 @@ jobs:
               done <<< "$changes"
               if [[ "$valid" == true && "$has_sprite" == true ]]; then sprite_only=true; fi
             fi
-            # One-time retry of run 53078266214: 765 passed, 199 normal skips,
-            # and the sole failure was the obsolete Nidoqueen fallback assertion.
+            # One-time retry of run 53086388507: 766 passed, 199 normal skips,
+            # and the sole failure was the obsolete Nidoking 96x96 assertion.
             # Compare with the exact already-tested runtime; concurrent audit reports
             # are non-runtime output. No other source or asset change may qualify.
-            tested_sha=66ad2c40f392d7c7508583c70632e2ba582ba40b
+            tested_sha=db6577eea7c6528ddd266a45ffb97ae3c54b1572
             if git fetch --no-tags --depth=1 origin "$tested_sha"; then
               retry_changes="$(git diff --no-renames --name-only "$tested_sha" HEAD -- . ':!reports/**' | LC_ALL=C sort)"
               if [[ "$retry_changes" == $'.github/workflows/pages.yml\nsrc/protocol.test.js' ]]; then

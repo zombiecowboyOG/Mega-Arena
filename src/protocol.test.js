@@ -102,7 +102,7 @@ test('custom Megas use marked base sprites in both palettes and views, except wh
    }
    assert.equal(spriteNeedsMegaMark(mega.base,back,options),false,mega.base);
    if(dedicated){
-    const hdSizes={Nidoqueen:back?[1306,1205]:[1305,1205],'Carracosta':[1536,1024],'Clawitzer':back?[1268,1241]:[1265,1244],'Espeon':[1254,1254],'Golem':[1312,1199],'Hitmonchan':[1254,1254],'Hitmonlee':[1254,1254],'Lapras':[1254,1254],'Seaking':back?[1448,1086]:[1254,1254],'Weezing-Galar':[1254,1254],'Weezing':[1254,1254],Butterfree:back?[1254,1254]:[1341,1173],Raticate:back?[1459,1078]:[1254,1254],'Raticate-Alola':back?[1319,1192]:[1323,1189],Fearow:[1470,1070],Arbok:[1254,1254],Sandslash:[1312,1199],'Sandslash-Alola':back?[1306,1205]:[1304,1206]};
+    const hdSizes={Nidoking:[1374,1145],Nidoqueen:back?[1306,1205]:[1305,1205],'Carracosta':[1536,1024],'Clawitzer':back?[1268,1241]:[1265,1244],'Espeon':[1254,1254],'Golem':[1312,1199],'Hitmonchan':[1254,1254],'Hitmonlee':[1254,1254],'Lapras':[1254,1254],'Seaking':back?[1448,1086]:[1254,1254],'Weezing-Galar':[1254,1254],'Weezing':[1254,1254],Butterfree:back?[1254,1254]:[1341,1173],Raticate:back?[1459,1078]:[1254,1254],'Raticate-Alola':back?[1319,1192]:[1323,1189],Fearow:[1470,1070],Arbok:[1254,1254],Sandslash:[1312,1199],'Sandslash-Alola':back?[1306,1205]:[1304,1206]};
     checkPNG(file,...(hdSizes[mega.base]??[mega.base==='Weezing-Galar'?112:96]));
     assert.equal(spriteURL(mega.name,back,{shiny,fallback:true}),base);
     assert.equal(spriteNeedsMegaMark(mega.name,back,{shiny,fallback:true}),true);
