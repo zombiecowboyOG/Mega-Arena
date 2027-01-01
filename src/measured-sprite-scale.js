@@ -2,6 +2,8 @@
 // The PNGs remain unchanged; front/rear factors compensate for their different transparent margins.
 // Each view records occupied base height, occupied Mega height and longest Mega canvas edge.
 const measurements = {
+ // Nidoking: 1.4 m / 62 kg → 2.0 m / 120 kg. Height governs scale; armor conveys bulk.
+ nidoking: {baseHeight:1.4, megaHeight:2.0, front:[67,1050,1374], back:[63,1030,1374]},
  // Nidoqueen: 1.3 m / 60 kg → 1.6 m / 91.5 kg. Retain approved HD pixels; silhouette conveys mass.
  nidoqueen: {baseHeight:1.3, megaHeight:1.6, front:[69,1165,1305], back:[68,1175,1306]},
  butterfree: {baseHeight:1.1, megaHeight:1.3, front:[51,1075,1341], back:[51,990,1254]},
