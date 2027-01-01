@@ -66,11 +66,13 @@ const measuredSpriteURLs=new Map(Object.entries(measuredSpriteScales).flatMap(([
  [url,bundledSpriteData[url]].filter(Boolean).map(source=>[source,scale])));
 function setSpriteDisplayScale(img,url){
  const measured=measuredSpriteURLs.get(url);
- const scale=measured??compactSpriteURLs.get(url);
+ // The layout allocates one full sprite slot. Preserve every smaller scale.
+ const requested=measured??compactSpriteURLs.get(url);
+ const scale=requested===undefined?undefined:Math.min(1,requested);
  img.dataset.compactSprite=scale===undefined?'false':'true';
  img.style.scale=scale===undefined?'':String(scale);
  if(measured===undefined)img.style.removeProperty('--measured-sprite-scale');
- else img.style.setProperty('--measured-sprite-scale',String(measured));
+ else img.style.setProperty('--measured-sprite-scale',String(scale));
 }
 import {openArenaStorage,SAVE_ERA} from './save-era.js';
 import {initCloudPanel} from './cloud-panel.js';
