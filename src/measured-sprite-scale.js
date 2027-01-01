@@ -2,6 +2,8 @@
 // The PNGs remain unchanged; front/rear factors compensate for their different transparent margins.
 // Each view records occupied base height, occupied Mega height and longest Mega canvas edge.
 const measurements = {
+ // Wigglytuff: 1.0 m / 12 kg → 1.3 m / 17.6 kg; the approved Angora coat conveys the added volume.
+ wigglytuff: {baseHeight:1.0, megaHeight:1.3, front:[57,1170,1312], back:[54,1115,1312]},
  // Alolan Ninetales: 1.1 m / 19.9 kg → 1.4 m / 16.8 kg; spectral tails convey volume, not mass.
  'ninetales-alola': {baseHeight:1.1, megaHeight:1.4, front:[65,1180,1312], back:[62,1175,1312]},
  // Kantonian Ninetales: 1.1 m / 19.9 kg → 1.3 m / 21.2 kg. The tails and flames convey the approved silhouette.
