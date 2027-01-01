@@ -4,6 +4,9 @@
 const measurements = {
  butterfree: {baseHeight:1.1, megaHeight:1.3, front:[51,938], back:[51,890]},
  raticate: {baseHeight:0.7, megaHeight:0.9, front:[51,910], back:[52,897]},
+ // Kantonian Sandslash: 1.0 m / 29.5 kg → 1.2 m / 49.8 kg.
+ // Height controls display scale; the approved armor silhouette conveys the extra mass.
+ sandslash: {baseHeight:1.0, megaHeight:1.2, front:[49,805], back:[48,772]},
 };
 export const measuredSpriteScales = Object.fromEntries(Object.entries(measurements).flatMap(([name,m]) =>
  [false,true].flatMap(back => [false,true].map(shiny => {

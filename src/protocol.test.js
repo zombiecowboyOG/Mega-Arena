@@ -90,7 +90,7 @@ test('Tatsugiri and Meowstic form labels and sprites preserve their identities',
 
 test('custom Megas use marked base sprites in both palettes and views, except where dedicated approved artwork is available',()=>{
  for(const mega of customMegas){
-  const dedicated=['Butterfree','Raticate','Raticate-Alola','Arbok','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby','Bouffalant','Emolga','Leavanny','Mamoswine','Sirfetch’d','Hitmonlee','Hitmonchan','Weezing','Weezing-Galar','Seaking','Slurpuff','Clawitzer'].includes(mega.base);
+  const dedicated=['Butterfree','Raticate','Raticate-Alola','Arbok','Sandslash','Arcanine','Jolteon','Roserade','Miltank','Carracosta','Fearow','Plusle','Golem','Vileplume','Muk','Nidoking','Lapras','Machamp','Poliwrath','Espeon','Xatu','Crobat','Ariados','Beautifly','Kingdra','Diggersby','Bouffalant','Emolga','Leavanny','Mamoswine','Sirfetch’d','Hitmonlee','Hitmonchan','Weezing','Weezing-Galar','Seaking','Slurpuff','Clawitzer'].includes(mega.base);
   const forms=[mega.name,mega.name.toLowerCase().replace(/[^a-z0-9]/g,''),mega.name+', L100'];
   for(const back of [false,true])for(const shiny of [false,true]){
    const options={shiny};
@@ -102,7 +102,7 @@ test('custom Megas use marked base sprites in both palettes and views, except wh
    }
    assert.equal(spriteNeedsMegaMark(mega.base,back,options),false,mega.base);
    if(dedicated){
-    checkPNG(file,['Butterfree','Raticate'].includes(mega.base)?1312:mega.base==='Weezing-Galar'?112:96,['Butterfree','Raticate'].includes(mega.base)?1199:mega.base==='Weezing-Galar'?112:96);
+    checkPNG(file,['Butterfree','Raticate','Sandslash'].includes(mega.base)?1312:mega.base==='Weezing-Galar'?112:96,['Butterfree','Raticate','Sandslash'].includes(mega.base)?1199:mega.base==='Weezing-Galar'?112:96);
     assert.equal(spriteURL(mega.name,back,{shiny,fallback:true}),base);
     assert.equal(spriteNeedsMegaMark(mega.name,back,{shiny,fallback:true}),true);
    }
