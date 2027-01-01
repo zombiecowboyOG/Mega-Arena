@@ -7,7 +7,7 @@ for(const file of (await readdir(dir)).filter(f=>f.endsWith('.png')).sort()){
  const original=await readFile(new URL(file,dir));
  const image=PNG.sync.read(original);
  // Keep the approved HD PNG bytes intact, including indexed palettes and transparency.
- const exactOriginal=/^(?:butterfree|raticate(?:-alola)?|fearow|arbok|sandslash)-mega(?:-back)?(?:-shiny)?\.png$/.test(file);
+ const exactOriginal=/^(?:butterfree|raticate(?:-alola)?|fearow|arbok|sandslash(?:-alola)?)-mega(?:-back)?(?:-shiny)?\.png$/.test(file);
  if(exactOriginal&&(original[24]!==8||![3,6].includes(original[25])))throw Error('Expected approved 8-bit PNG: '+file);
  const rgba=exactOriginal?original:PNG.sync.write(image,{colorType:6});
  data['./sprites/'+file]='data:image/png;base64,'+rgba.toString('base64');

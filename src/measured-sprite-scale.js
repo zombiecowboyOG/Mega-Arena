@@ -10,6 +10,9 @@ const measurements = {
  // Kantonian Sandslash: 1.0 m / 29.5 kg → 1.2 m / 49.8 kg.
  // Height controls display scale; the approved armor silhouette conveys the extra mass.
  sandslash: {baseHeight:1.0, megaHeight:1.2, front:[49,805,1312], back:[48,772,1312]},
+ // Alolan Sandslash: 1.2 m / 55 kg → 1.4 m / 71.3 kg.
+ // Use each approved full-resolution canvas and alpha bounds; bulk is already in the artwork.
+ 'sandslash-alola': {baseHeight:1.2, megaHeight:1.4, front:[57,1143,1304], back:[55,1118,1306]},
 };
 export const measuredSpriteScales = Object.fromEntries(Object.entries(measurements).flatMap(([name,m]) =>
  [false,true].flatMap(back => [false,true].map(shiny => {
