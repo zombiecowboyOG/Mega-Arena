@@ -2,6 +2,8 @@
 // The PNGs remain unchanged; front/rear factors compensate for their different transparent margins.
 // Each view records occupied base height, occupied Mega height and longest Mega canvas edge.
 const measurements = {
+ // Kantonian Ninetales: 1.1 m / 19.9 kg → 1.3 m / 21.2 kg. The tails and flames convey the approved silhouette.
+ ninetales: {baseHeight:1.1, megaHeight:1.3, front:[69,1095,1424], back:[64,1060,1424]},
  // Nidoking: 1.4 m / 62 kg → 2.0 m / 120 kg. Height governs scale; armor conveys bulk.
  nidoking: {baseHeight:1.4, megaHeight:2.0, front:[67,1050,1374], back:[63,1030,1374]},
  // Nidoqueen: 1.3 m / 60 kg → 1.6 m / 91.5 kg. Retain approved HD pixels; silhouette conveys mass.

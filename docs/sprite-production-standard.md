@@ -1,5 +1,7 @@
 # Mega Arena sprite production standard v1.2
 
+> **Original-resolution approval (Mega Kantonian Ninetales, December 31, 2026):** Approved polished normal and shiny fronts Rev. 03 and polished rears (normal rear Rev. 03 source) ship byte-for-byte at 1424 × 1105. Consistent 5-pixel clusters, identical normal/shiny alpha masks, solid original red eyes (#A43C3F), blue normal foxfire and red-orange shiny foxfire. Base/Mega measurements: 1.1 m / 19.9 kg → 1.3 m / 21.2 kg. Occupied base/Mega heights: 69/1095 px (front), 64/1060 px (rear). Display-only sizing; no resampling or re-encoding.
+
 > **Original-resolution approval (Mega Nidoking, December 31, 2026):** Front Rev. 05 and rear Rev. 02, polished normal and shiny 1374 × 1145 PNGs, ship byte-for-byte. Consistent 5-pixel clusters and exact matching normal/shiny alpha masks. Existing measurements: 1.4 m / 62 kg → 2.0 m / 120 kg. Occupied base/Mega heights: 67/1050 px (front), 63/1030 px (rear). Display-only sizing; armor already conveys extra mass. No resampling or re-encoding.
 
 > **Original-resolution approval (Mega Nidoqueen, December 31, 2026):** Install the polished normal and shiny front Rev. 04 (1305 × 1205) and rear Rev. 02 (1306 × 1205) PNGs byte-for-byte. The approved polish uses a consistent 5-pixel grid with solid color clusters and matching shiny geometry. Base/Mega measurements: 1.3 m / 60 kg → 1.6 m / 91.5 kg. Occupied base/Mega heights: 69/1165 px (front), 68/1175 px (rear). Display scaling only; no resampling or re-encoding.
